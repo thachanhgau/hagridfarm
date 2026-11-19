@@ -145,7 +145,8 @@ function guideTab(view) {
 
 /**
  * «Kệ» and «Hướng dẫn» in one frame, one segmented row. `view` = snapshot.shelf (own) or visit.shelf (readonly);
- * `save(slots)` sends the action and resolves the server's resolved slots (or null on a refusal).
+ * `save(slots)` sends the action and resolves the server's slots (after a refusal: the re-read ones, so the dialog
+ * never keeps a stale row), or null.
  */
 export function openShelf(view, {readonly = false, title = 'Kệ kỷ vật', decorAsset = () => null, save = async () => null, tab = 'shelf'} = {}) {
  const state = {slots: (view?.slots || []).slice(0, SLOTS).concat(Array(SLOTS).fill(null)).slice(0, SLOTS), pick: null};

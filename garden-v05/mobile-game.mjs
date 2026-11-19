@@ -499,7 +499,7 @@ function loadShelfKit(){if(!shelfKit&&!shelfKitLoading){shelfKitLoading=true;imp
 function shelfRender(){const v=currentShelf();if(!v||!loadShelfKit())return null;return {kit:shelfKit,view:v};}
 function openShelf(){const v=currentShelf();if(!v||!loadShelfKit())return;const host=!!activeTourSnapshot;audio.play('care');
  shelfKit.openShelf(v,{readonly:host,title:host?`Kệ kỷ vật của ${activeTourSnapshot.tour.ownerName}`:'Kệ kỷ vật',decorAsset:id=>decorAssets.get(id),
-  save:async slots=>{const r=await serverClaim({action:'shelf',slots},null);if(!r.ok){if(r.reason==='BUSY')message('Đang chờ thao tác trước xong, chạm lại sau.');return null;}draw();message(shelfKit.shelfReceiptText(slots));return currentShelf()?.slots||null;}});}
+  save:async slots=>{const r=await serverClaim({action:'shelf',slots},null);if(!r.ok){if(r.reason==='BUSY')message('Đang chờ thao tác trước xong, chạm lại sau.');return currentShelf()?.slots||null;}draw();message(shelfKit.shelfReceiptText(slots));return currentShelf()?.slots||null;}});}
 function openNightPond(tab){if(!loadNightKit()||!currentNight())return;nightKit.openNightPond(currentNight(),Date.now()+serverOffset,tab);}
 function nightTap(cell){const v=currentNight();if(!v||!nightKit)return;audio.play('care');const name=nightKit.VISITORS[cell.visitor]?.name||'Khách hồ',guide={label:'Hướng dẫn',run:()=>openNightPond('guide')};
  if(activeTourSnapshot){message(`${name} đang ghé hồ của ${activeTourSnapshot.tour.ownerName}. Chỉ chủ vườn được nhận quà.`,null,guide);return;}
