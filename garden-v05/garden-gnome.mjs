@@ -36,9 +36,14 @@ export const GNOME_FILES = Object.keys(GNOMES).flatMap(id => ['wriggle-1', 'wrig
 export const DUTY_FLY_FILE = 'environment/elves/ma-lum/flung.png';
 export {drawGnome, GNOME_FRAME};
 
-/** Gnomes up now: slots from the view that have popped up, are not thrown and are not in `skip` (held, flying). */
+const vnDay = now => new Date(now + VN_OFFSET).toISOString().slice(0, 10);
+/** True once the view's schedule is from an earlier VN day than `now` (the game re-reads the garden). */
+export const gnomeViewStale = (view, now) => (view?.slots || []).some(s => s.at < Date.parse(`${vnDay(now)}T00:00:00Z`) - VN_OFFSET);
+
+/** Gnomes up now: today's slots from the view that have popped up, are not thrown and are not in `skip` (held, flying). */
 export function gnomeSpots(view, now, skip = new Set()) {
- const day = new Date(now + VN_OFFSET).toISOString().slice(0, 10);
+ const day = vnDay(now);
+ if (gnomeViewStale(view, now)) return []; // yesterday's gnomes the server would refuse
  return (view?.slots || []).filter(s => !s.thrown && s.at <= now && !skip.has(s.slot))
   .map(s => ({key: `toss:${s.slot}`, slot: s.slot, id: s.rare || 'gnome_common', seed: fnv(`gnome-plot:${day}:${s.slot}`)}));
 }

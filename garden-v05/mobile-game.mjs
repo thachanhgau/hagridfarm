@@ -467,7 +467,12 @@ function syncDuty(){syncWeather();const d=currentDuty(),now=Date.now();dutyChip.
   const owlDay='owlDay' in d?d.owlDay:localStorage.getItem('hagrid-duty-owl');
   if(soon&&!d.leave&&owlDay!==today&&owlShown!==today){owlShown=today;localStorage.setItem('hagrid-duty-owl',today);if('owlDay' in d)wallet.owl?.().catch(()=>{});audio.play('owl');message(todo?`🦉 Thư cú: vườn có ${todo} việc cần con ngay.`:`🦉 Thư cú: còn ${duration(next-now)} là vườn gặp chuyện.`,null,{label:'Xem',run:openDuty});}
  }catch{}}
-setInterval(()=>{if(!document.hidden)syncDuty();},60000);
+// After VN midnight yesterday's toss gnomes hide at once (gnomeSpots); re-read the garden once for today's schedule.
+var gnomeReadDay=null;
+function gnomeRollover(){const v=currentGnome(),now=Date.now()+serverOffset,day=new Date(now+7*3600000).toISOString().slice(0,10);
+ if(!gnomeKit||busy||gnomeBusy()||gnomeReadDay===day||!gnomeKit.gnomeViewStale(v,now))return;gnomeReadDay=day;
+ wallet.read().then(()=>{acceptWallet(state,'',false);draw();}).catch(()=>{gnomeReadDay=null;});}
+setInterval(()=>{if(!document.hidden){syncDuty();gnomeRollover();}},60000);
 // «Chữa cháy» (owner 01/11/2026): the owner or a visitor pays Galleons (10 G per hour left) to put the fire out.
 function fireOutButton(f,hostUid){const price=fireOutPrice(f.until);return button(`💧 Dập lửa · ${price} G`,()=>fireOut(hostUid,price),{class:'primary fire-out','data-fire-out':hostUid||'self'});}
 async function fireOut(hostUid,price){

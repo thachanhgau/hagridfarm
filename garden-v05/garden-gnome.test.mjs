@@ -2,7 +2,7 @@
 // HPVN garden-gnome.test.js), the swing needs a turn, metres/combo/best stay in this browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSwing,gnomeReceiptText,gnomeSpots,readBest,scoreThrow,throwText,tossSchedule,GNOMES,RARE_GNOMES,SWING} from './garden-gnome.mjs';
+import {createSwing,gnomeReceiptText,gnomeSpots,gnomeViewStale,readBest,scoreThrow,throwText,tossSchedule,GNOMES,RARE_GNOMES,SWING} from './garden-gnome.mjs';
 
 const vnClock = at => new Date(at + 7 * 3600000).toISOString().slice(11, 16);
 test('schedule parity with the server: uid m1 on 2026-11-20', () => {
@@ -17,6 +17,16 @@ test('spots: only popped-up, unthrown, not held; rare look from the view', () =>
  assert.deepEqual(gnomeSpots(view, at).map(s => [s.key, s.id]), [['toss:1', 'gnome_mud'], ['toss:2', 'gnome_common']]);
  assert.deepEqual(gnomeSpots(view, at, new Set([1])).map(s => s.slot), [2]);
  assert.deepEqual(gnomeSpots(null, at), []);
+});
+
+test('after VN midnight yesterday\'s gnomes hide and the view counts as stale', () => {
+ const view = {slots: tossSchedule('m1', '2026-11-20').map(s => ({...s, thrown: false, rare: null}))};
+ const late = Date.parse('2026-11-20T16:59:00Z'), midnight = Date.parse('2026-11-20T17:00:00Z'); // 23:59 / 00:00 VN
+ assert.equal(gnomeSpots(view, late).length, 5);
+ assert.equal(gnomeViewStale(view, late), false);
+ assert.deepEqual(gnomeSpots(view, midnight), []);
+ assert.equal(gnomeViewStale(view, midnight), true);
+ assert.equal(gnomeViewStale(null, midnight), false);
 });
 
 test('swing: under a turn drops back, more turns throw further, capped', () => {

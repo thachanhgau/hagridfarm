@@ -87,3 +87,22 @@ test('a garden corner at the map edge can be dragged out from under the dock and
   assert.ok(d.y>=96&&d.x>=0,'top edge comes down below the HUD');
  }finally{globalThis.document=oldDocument;globalThis.ResizeObserver=oldObserver;}
 });
+
+test('a spin (gnome toss) never reaches a plot tap or pick, held or missed',()=>{
+ const oldDocument=globalThis.document,oldObserver=globalThis.ResizeObserver;
+ try{
+  globalThis.document={querySelectorAll:()=>[],getElementById:()=>({setAttribute(){}}),addEventListener(){}};
+  globalThis.ResizeObserver=class{observe(){}};
+  for(const held of [true,false]){
+   const calls={tap:0,pick:0,end:0};
+   const viewport={clientWidth:800,clientHeight:600,dataset:{},style:{setProperty(){}},getBoundingClientRect:()=>({top:0,left:0,width:800,height:600}),setPointerCapture(){},addEventListener(){},classList:{add(){},remove(){}}};
+   const drag={hit:()=>held,move(){},cancel(){},end(){calls.end++;}};
+   setupCamera({viewport,canvas:{style:{}},map:{width:2560,height:1440,objects:[],props:[]},iso:()=>[0,0],getRenderer:()=>({growthBounds:()=>({left:0,top:0,right:2560,bottom:1440}),pick:()=>({plot:0})}),onTap:()=>{calls.tap++;return false;},onPick:()=>calls.pick++,getDragTarget:()=>drag});
+   const e=(x,y,type='pointermove')=>({pointerId:1,clientX:x,clientY:y,button:0,type});
+   viewport.onpointerdown(e(400,300,'pointerdown'));
+   for(let i=1;i<=24;i++){const a=i/12*Math.PI;viewport.onpointermove(e(400+30*Math.cos(a)-30,300+30*Math.sin(a)));}
+   viewport.onpointerup(e(400,300,'pointerup'));
+   assert.deepEqual([calls.tap,calls.pick,calls.end],[0,0,held?1:0],held?'held gnome':'missed gnome');
+  }
+ }finally{globalThis.document=oldDocument;globalThis.ResizeObserver=oldObserver;}
+});
