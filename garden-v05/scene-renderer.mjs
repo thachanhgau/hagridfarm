@@ -1931,6 +1931,7 @@ export async function createGarden(canvas, options = {}) {
     const gnomes = options.gnomes || null; // mở rộng 2 A: {kit: garden-gnome, spots: [{key, id, seed}], sprites: [{file, xy, flip}]}
     for (const file of gnomes?.kit.GNOME_FILES ?? []) deferredFiles.add(file);
     if (gnomes) deferredFiles.add(gnomes.kit.DUTY_FLY_FILE);
+    for (const file of options.pumpkin?.kit.PUMPKIN_FILES ?? []) deferredFiles.add(file); // art loads late; code draws meanwhile
     storedBuildings = new Set(asArray(options.decorations?.storedBuildings));
     const builtPlotCount = Math.min(map.plots.length, asArray(state.plots).length);
     lastBuiltPlotCount = builtPlotCount;

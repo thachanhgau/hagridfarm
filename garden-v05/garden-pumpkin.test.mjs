@@ -43,3 +43,16 @@ test('sprite hook and receipt text', () => {
  assert.equal(pumpkinReceiptText({week: '2026-11-16', rank: 1, kg: 300, pumpkins: 6, cup: 'ev_pumpkin_cup_gold', frame: 'hagrid-bi-ro'}),
   'Hạng 1 · 300 kg · +6 trái bí ngô · Cúp vàng · khung Floo «Bí rợ bự chảng»');
 });
+
+test('pumpkin art and cups are in the runtime WebP pack (the HPVN sync drops PNGs that are not)', async () => {
+  const {PUMPKIN_FILES} = await import('./garden-pumpkin.mjs');
+  const {readFileSync} = await import('node:fs');
+  const sources = new Set(JSON.parse(readFileSync(new URL('./runtime-webp-manifest.json', import.meta.url))).images.map(i => i.source));
+  for (const file of [...PUMPKIN_FILES, ...['gold', 'silver', 'bronze'].map(c => `decor-assets/native/ev_pumpkin_cup_${c}.png`)]) assert.ok(sources.has(file), file);
+});
+
+test('the sowing day is never a missed dot (the server does not count it)', () => {
+ const p = {kg: 40, plantDay: '2026-11-17', cracked: false, streak: 0, today: [], days: {}};
+ const tray = pumpkinTray(view(p), '2026-11-19', {});
+ assert.deepEqual(tray.dots.slice(0, 4).map(d => d.state), ['empty', 'empty', 'miss', 'today']);
+});

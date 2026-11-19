@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "8e698f6df6da",
+  "revision": "c3c14cb7f7e1",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -7892,6 +7892,36 @@
       "sha256": "bb17018208cb9e5ed2b56870158a05314eb3b8b2a6b5ef2aeeaae0f8d81c7c9c"
     },
     {
+      "source": "decor-assets/native/ev_gnome_statue_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_gnome_statue_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 12130,
+      "bytes": 9042,
+      "sourceSha256": "6617833d16ed9f94720f6e6531734e6b7092aef0b7ae04cef5e3aa7f2977bd69",
+      "sha256": "0a9481b9d0679a06053888a7594a5c9defe5c372b630011d8bbd15450d66cfb7"
+    },
+    {
+      "source": "decor-assets/native/ev_gnome_statue_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_gnome_statue_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 6199,
+      "bytes": 4638,
+      "sourceSha256": "591df8c00d1cc5addb5bfa239cc359c4388b2c09b38faf16a1dabac4e3ae46b8",
+      "sha256": "d605c0bb255fc91ddce54111d4f9fbda0b9478f7313807f71be503cec243240c"
+    },
+    {
+      "source": "decor-assets/native/ev_gnome_statue.png",
+      "file": "runtime-webp/decor-assets/native/ev_gnome_statue.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 6225,
+      "bytes": 4662,
+      "sourceSha256": "9cf3af8eb62a83502f679a5fecd37eae2bd9f82431a349391958d53ba7c551a4",
+      "sha256": "afa16b3c566a41f23d10b4654e010ef073c7ef1592454bc8c52f72251bd9e55c"
+    },
+    {
       "source": "decor-assets/native/ev_kitchen_corner_atlas.png",
       "file": "runtime-webp/decor-assets/native/ev_kitchen_corner_atlas.webp",
       "width": 384,
@@ -7920,6 +7950,96 @@
       "bytes": 1754,
       "sourceSha256": "c9a6a6b554d8bc4faba24afebf55966f06319192627c68ce1eed7aa5e46f5e74",
       "sha256": "627cf9a683a2d1bb0d51f10979a03c83b0d28c3aafe1aeac78e3a7860f0aa9b3"
+    },
+    {
+      "source": "decor-assets/native/ev_pumpkin_cup_bronze_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_pumpkin_cup_bronze_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 9135,
+      "bytes": 6992,
+      "sourceSha256": "3f987efc1aeb6bbae4eedea831b5582406931590ba1c82fa26c30e4e72cb1943",
+      "sha256": "a9df3dfefc13d5ffc0838b36803354f1bd75abf00bff8f5f1f02197a87af1d10"
+    },
+    {
+      "source": "decor-assets/native/ev_pumpkin_cup_bronze_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_pumpkin_cup_bronze_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 4703,
+      "bytes": 3592,
+      "sourceSha256": "6b7bc756c1f31d26d39f01585f0ab5bd2d85f89732bfa770df74cd00eb1b7f96",
+      "sha256": "954fba573dbe16827dfa628de11a6385ce261c047aca8e9c95f5bf50c5617002"
+    },
+    {
+      "source": "decor-assets/native/ev_pumpkin_cup_bronze.png",
+      "file": "runtime-webp/decor-assets/native/ev_pumpkin_cup_bronze.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 4715,
+      "bytes": 3594,
+      "sourceSha256": "6148c96874219cef60fbc8cbb3aac8738785fd1179180fc4140f91250bad7c1f",
+      "sha256": "49cc4009db97bce3797b3ed2fe2d1f1d9f158481237774a15f4b203f2bdba3ef"
+    },
+    {
+      "source": "decor-assets/native/ev_pumpkin_cup_gold_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_pumpkin_cup_gold_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 9469,
+      "bytes": 7340,
+      "sourceSha256": "dcca1a5b5218bc8ec8c4a2c92cf5f8bbebb7781286a7bee891a6117e123f58ce",
+      "sha256": "701a82e39a6b2a65289a3b4a01dcc262c7bf6031dd5d23fca790ee9bb3085e6d"
+    },
+    {
+      "source": "decor-assets/native/ev_pumpkin_cup_gold_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_pumpkin_cup_gold_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 4851,
+      "bytes": 3700,
+      "sourceSha256": "0fdb75bd210c8079ad7a3a435b40764884e5d721939282a9a4763552d3bf44ed",
+      "sha256": "ffb3b18e4a6fc33995e341b60d4195c72e509610196f7d60a2236694bde5a40c"
+    },
+    {
+      "source": "decor-assets/native/ev_pumpkin_cup_gold.png",
+      "file": "runtime-webp/decor-assets/native/ev_pumpkin_cup_gold.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 4869,
+      "bytes": 3714,
+      "sourceSha256": "50c4701ee1b6a9ef840c3b7c660f511ab7489f56dfd5db3e4b18bbdfbec631c9",
+      "sha256": "12249353a44a9531b4b1dd55d7cc090a941d00a9e1da29b237b826d1adb3d6bd"
+    },
+    {
+      "source": "decor-assets/native/ev_pumpkin_cup_silver_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_pumpkin_cup_silver_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 9382,
+      "bytes": 7080,
+      "sourceSha256": "8f0a1964ec27e9412e876182799663f93ca93b435d6dc502dd2c1d277f5d6051",
+      "sha256": "79e940f6a637e55f47ee571cd56a164f07c8965338996fc2c8382801e87d3b54"
+    },
+    {
+      "source": "decor-assets/native/ev_pumpkin_cup_silver_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_pumpkin_cup_silver_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 4794,
+      "bytes": 3542,
+      "sourceSha256": "860846368090b3e8e79196ca0bdb6a7d138e21143d045582d244326ad199b6d1",
+      "sha256": "be7c4c35d1202000363218042798a5a7e08c167e68c3961b5ca12d11427ce4fe"
+    },
+    {
+      "source": "decor-assets/native/ev_pumpkin_cup_silver.png",
+      "file": "runtime-webp/decor-assets/native/ev_pumpkin_cup_silver.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 4834,
+      "bytes": 3582,
+      "sourceSha256": "b4ad34f648da1068363cc75254189e0bef887f8de5dbc7f31c0d8ab7b3e9b367",
+      "sha256": "f10cc7795144334197c301e88bd423c2316e7f8cd144bdbeb2d2f323d9aa16b8"
     },
     {
       "source": "decor-assets/native/flow-hw_blinking_chest_right.png",
@@ -20142,6 +20262,286 @@
       "sha256": "44a4cb56bb8da266ccbc437125368a6ae354b823fa8c2dd60d48aa521ca5bf4f"
     },
     {
+      "source": "environment/gnomes/gnome_beard/book.png",
+      "file": "runtime-webp/environment/gnomes/gnome_beard/book.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3816,
+      "bytes": 2826,
+      "sourceSha256": "392dba3293f4bc971518e632e0078483c81dcfb354e4d298354846acf226ddba",
+      "sha256": "23dde467a56da7d1e1b052217328475f412c70b8ed289d12ee50c7551c255c32"
+    },
+    {
+      "source": "environment/gnomes/gnome_beard/fly.png",
+      "file": "runtime-webp/environment/gnomes/gnome_beard/fly.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3572,
+      "bytes": 2630,
+      "sourceSha256": "df6765102ebeb168ae78a7f506224d937195b6b8cc413c0d55a285a383376b00",
+      "sha256": "038c27adeb6e366c5e3cbc59b2e3ae9ae23dbeedac2327d47c8f65a7df0edc50"
+    },
+    {
+      "source": "environment/gnomes/gnome_beard/wriggle-1.png",
+      "file": "runtime-webp/environment/gnomes/gnome_beard/wriggle-1.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 4081,
+      "bytes": 3060,
+      "sourceSha256": "218a494fde0bab4d1026de51a2eddb7da2a18b71f0b3fa17687ddc0522c17609",
+      "sha256": "f12218790a1d913dfa85d906c780cee93eef3d0ac90d40a087490398323a63a9"
+    },
+    {
+      "source": "environment/gnomes/gnome_beard/wriggle-2.png",
+      "file": "runtime-webp/environment/gnomes/gnome_beard/wriggle-2.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 4262,
+      "bytes": 3214,
+      "sourceSha256": "89455fea1ab76579a0b8318d21d1df4c510b6479a896db4b7975963db802715d",
+      "sha256": "09e4b580cd0368b1d6a46c4ddb0f2cf082ad9cd2314d83e4c22a9ee9dde5ef89"
+    },
+    {
+      "source": "environment/gnomes/gnome_common/book.png",
+      "file": "runtime-webp/environment/gnomes/gnome_common/book.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3723,
+      "bytes": 2728,
+      "sourceSha256": "7f5dd39e0f998e59054a0fc716c7a25ac7c8acd50fa4877c9fe76340fe64685e",
+      "sha256": "9a7ee78fe660e522181a3ec1d4e58dab79991a1928b757f5d176cd506870ef3d"
+    },
+    {
+      "source": "environment/gnomes/gnome_common/fly.png",
+      "file": "runtime-webp/environment/gnomes/gnome_common/fly.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3555,
+      "bytes": 2618,
+      "sourceSha256": "acf6d55e14c07f53ac1d432193f7bcd92f11ecc14edada62aed3b6017a357e50",
+      "sha256": "9d61437f3784d2d623cbbc6f1ebdbe5c21d3601ba0b541e8461886e40365d9e9"
+    },
+    {
+      "source": "environment/gnomes/gnome_common/wriggle-1.png",
+      "file": "runtime-webp/environment/gnomes/gnome_common/wriggle-1.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3940,
+      "bytes": 2944,
+      "sourceSha256": "9f7988f0bed433952cfe68af76ae9b68ada4bf06619232c066e600e0e370e079",
+      "sha256": "dd992c50b56c174c89c69762517ddbe177525ce47bd7a3da128973e8517c3da9"
+    },
+    {
+      "source": "environment/gnomes/gnome_common/wriggle-2.png",
+      "file": "runtime-webp/environment/gnomes/gnome_common/wriggle-2.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 4117,
+      "bytes": 3138,
+      "sourceSha256": "8afce9955e6524e78039e03ba185b5266bab7910876a49009386a879b9cf71e4",
+      "sha256": "a1c7b0705bebb41121f26739bdc698c2146d5d7835b6e7dbb26c4bfdd118a028"
+    },
+    {
+      "source": "environment/gnomes/gnome_gold/book.png",
+      "file": "runtime-webp/environment/gnomes/gnome_gold/book.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3783,
+      "bytes": 2904,
+      "sourceSha256": "a396a8fd3dae1ae66a1b9ec4a56f079fd24d08a1d586f89a66a1e7febf899bc3",
+      "sha256": "d016633d5b6b67d88fc976809b5eda093affa6aa5429ec8c6053967479709115"
+    },
+    {
+      "source": "environment/gnomes/gnome_gold/fly.png",
+      "file": "runtime-webp/environment/gnomes/gnome_gold/fly.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3649,
+      "bytes": 2782,
+      "sourceSha256": "49155828f281d362295921e40c8bd2ed70eacef0752a8c31964610a37e214566",
+      "sha256": "751651b4b3916854797f89f26f2b30e0210d4f3e529a58f39d377819f9d6e7d0"
+    },
+    {
+      "source": "environment/gnomes/gnome_gold/wriggle-1.png",
+      "file": "runtime-webp/environment/gnomes/gnome_gold/wriggle-1.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 4166,
+      "bytes": 3222,
+      "sourceSha256": "48871f999c8a93a34703283cc3f31c329583c7420bfecfbcc610fb5e5ff2cc3a",
+      "sha256": "c759b98d42734c5d6647cf4998e0d7e49e5199074e6a30a9793648097ec8c20f"
+    },
+    {
+      "source": "environment/gnomes/gnome_gold/wriggle-2.png",
+      "file": "runtime-webp/environment/gnomes/gnome_gold/wriggle-2.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 4213,
+      "bytes": 3248,
+      "sourceSha256": "3aebdaa4b7dd7841dd55a7971477c5b184af6ba6a7f66c4d6e6529872a8100ff",
+      "sha256": "670806a9b6abfb4bc67fe65de4551db114b7036e471e1ccf662062a7b650d714"
+    },
+    {
+      "source": "environment/gnomes/gnome_hat/book.png",
+      "file": "runtime-webp/environment/gnomes/gnome_hat/book.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3190,
+      "bytes": 2466,
+      "sourceSha256": "fe5613059cbf2e4004d9995bdcfb247e43934c90e5700450bede9be8009a14ee",
+      "sha256": "5a263a12f907bbaeffcad39589aa7d3538a76af7d16dfb663ef390522dee0d4a"
+    },
+    {
+      "source": "environment/gnomes/gnome_hat/fly.png",
+      "file": "runtime-webp/environment/gnomes/gnome_hat/fly.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 2836,
+      "bytes": 2110,
+      "sourceSha256": "e3f1c54fcf958606a7f6d514069c567791bbaf3bd2a1245a8b8a8f52d7be147a",
+      "sha256": "1ec788046ceda435b4832b6ad8d53faba2a08a8aa911c6140bb8ac80a45a3127"
+    },
+    {
+      "source": "environment/gnomes/gnome_hat/wriggle-1.png",
+      "file": "runtime-webp/environment/gnomes/gnome_hat/wriggle-1.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3569,
+      "bytes": 2752,
+      "sourceSha256": "bea07f686b34635e90ca2a076f21b9d0eda4f59865ecfb67e43c683b5c9575b3",
+      "sha256": "f0d25a6caf1cbab95f8261063371139f436db700e63cdd8acf786f302e28bfe5"
+    },
+    {
+      "source": "environment/gnomes/gnome_hat/wriggle-2.png",
+      "file": "runtime-webp/environment/gnomes/gnome_hat/wriggle-2.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3751,
+      "bytes": 2894,
+      "sourceSha256": "9c70cc4026c0edb56085a0444ce977bddad2552581dcfc6e5db91e7a1fdd39d6",
+      "sha256": "3a4272f38df4741f9346aa15b0807ad62aceeac02cc033d74ec1f2f4372c8de1"
+    },
+    {
+      "source": "environment/gnomes/gnome_mud/book.png",
+      "file": "runtime-webp/environment/gnomes/gnome_mud/book.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3812,
+      "bytes": 2856,
+      "sourceSha256": "2bbf62bf160ffed8688c660ddeda61e51e200bfe75122a6a0ecfe242c26f49c6",
+      "sha256": "e08cf28fbc45aa1b78e67afcab301321486cdbfbde7a3d5091c737eae020ec52"
+    },
+    {
+      "source": "environment/gnomes/gnome_mud/fly.png",
+      "file": "runtime-webp/environment/gnomes/gnome_mud/fly.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3307,
+      "bytes": 2406,
+      "sourceSha256": "c8e56ea9db0ccd18651840cb6891658a65ff55641ee9d43cfa3406b4c426f7b4",
+      "sha256": "d7173c16936477953ae46a8729b2cc17cba20a8ba94ab7f932461d58f13dbb03"
+    },
+    {
+      "source": "environment/gnomes/gnome_mud/wriggle-1.png",
+      "file": "runtime-webp/environment/gnomes/gnome_mud/wriggle-1.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3931,
+      "bytes": 2910,
+      "sourceSha256": "275d100593b9e0247cbbec734f398a23920935f6e4e4217e9853b01b0a399403",
+      "sha256": "78043ec35182e78f4e79fc6d35852be74cf90a1d55461f5f18e99cdc177191e5"
+    },
+    {
+      "source": "environment/gnomes/gnome_mud/wriggle-2.png",
+      "file": "runtime-webp/environment/gnomes/gnome_mud/wriggle-2.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 4139,
+      "bytes": 3030,
+      "sourceSha256": "3d79da9dd70782b51f235fa053a8c3a9ba33b404352280261af5afde4eb31751",
+      "sha256": "fb4c0d570e1d280cfad7b98ad969bda73337aade2e6c61a0c8466bff13ec4265"
+    },
+    {
+      "source": "environment/gnomes/gnome_noel/book.png",
+      "file": "runtime-webp/environment/gnomes/gnome_noel/book.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3689,
+      "bytes": 2866,
+      "sourceSha256": "2eae15a5e9b0499af549f2e5e6c71d6eb9a16ec516d4fc2c11ef3b80c371825e",
+      "sha256": "9c0b906526a07593e007facba110b55a1dd06d45f9b542a5dfdbde80b8597478"
+    },
+    {
+      "source": "environment/gnomes/gnome_noel/fly.png",
+      "file": "runtime-webp/environment/gnomes/gnome_noel/fly.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3012,
+      "bytes": 2322,
+      "sourceSha256": "750d69876f4466b70c98fdd4861a4922d56e2c6604058f691e1e8a36c6fce900",
+      "sha256": "84d33c2d983a17ee47f490b818caff713d53c11dfb329009398c2f7f92203c13"
+    },
+    {
+      "source": "environment/gnomes/gnome_noel/wriggle-1.png",
+      "file": "runtime-webp/environment/gnomes/gnome_noel/wriggle-1.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3807,
+      "bytes": 2998,
+      "sourceSha256": "bde278e67d3f1e20eee82146f62792cff9200c19203cbeb5a4f7adfa508e6905",
+      "sha256": "55ed43a7a7a0de3dcfc2966af028a9a60d7b1c363d77561e56667a640fed0fc4"
+    },
+    {
+      "source": "environment/gnomes/gnome_noel/wriggle-2.png",
+      "file": "runtime-webp/environment/gnomes/gnome_noel/wriggle-2.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3912,
+      "bytes": 3082,
+      "sourceSha256": "7df5d6f2971ea5b5e7932b5dacb643041776328d22425d15340c57295f343cf7",
+      "sha256": "6da2b756a4fac5dbca226d8770bb7340693dda4eca8c4d0e50059ce36ba072e6"
+    },
+    {
+      "source": "environment/gnomes/gnome_sleepy/book.png",
+      "file": "runtime-webp/environment/gnomes/gnome_sleepy/book.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3478,
+      "bytes": 2654,
+      "sourceSha256": "bae2ab9de513f750415960e94da63ef44a885fdb6a7baecf23ce0111fe8624b7",
+      "sha256": "5a7fbe59e91222a63c10b3cd193c31525fbc6002c98c307c26d0118b2bbbf1d3"
+    },
+    {
+      "source": "environment/gnomes/gnome_sleepy/fly.png",
+      "file": "runtime-webp/environment/gnomes/gnome_sleepy/fly.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 2904,
+      "bytes": 2158,
+      "sourceSha256": "dafc22de9c498e31e16fae419f7981ad34048c43ccd001abfd109fac1eeb3ebb",
+      "sha256": "f3bd7afcc415ff3aad5febfcc181bbba0011ab5bdcfa3d366e4a255853f7e20b"
+    },
+    {
+      "source": "environment/gnomes/gnome_sleepy/wriggle-1.png",
+      "file": "runtime-webp/environment/gnomes/gnome_sleepy/wriggle-1.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3916,
+      "bytes": 3070,
+      "sourceSha256": "76b202cb1e1604e04a6acb5f15d89038ed36c15bbf2ad55473929f6c91e23623",
+      "sha256": "9046f0361e79adf319abd1d98da4040074e61ad60acb2215ceae953c8f44e579"
+    },
+    {
+      "source": "environment/gnomes/gnome_sleepy/wriggle-2.png",
+      "file": "runtime-webp/environment/gnomes/gnome_sleepy/wriggle-2.webp",
+      "width": 80,
+      "height": 80,
+      "sourceBytes": 3854,
+      "bytes": 2964,
+      "sourceSha256": "db4b0ab0d458c5115c72817b2941074a7983404ff9425b02c9f305359e1d3e4f",
+      "sha256": "b8d390e3d42f388dbb7b793e7c9c4e96efbd5cf3f22a81da9e69fd2137c635f0"
+    },
+    {
       "source": "environment/layers/fenceNE.png",
       "file": "runtime-webp/environment/layers/fenceNE.webp",
       "width": 112,
@@ -20440,6 +20840,66 @@
       "bytes": 3996,
       "sourceSha256": "0afb107074e3596bc9792e291557c90a7a0fc1cf6bc9d5e27424f91dcc1de76e",
       "sha256": "7688d6c6f4a9b2cf448db20dae57bc5dcd0373ef7d2705cd6fb32d5d026da75b"
+    },
+    {
+      "source": "environment/pumpkin/cracked.png",
+      "file": "runtime-webp/environment/pumpkin/cracked.webp",
+      "width": 160,
+      "height": 120,
+      "sourceBytes": 21804,
+      "bytes": 16154,
+      "sourceSha256": "f966d39a060bd643dd07239c20f7b1609ae76191ac8e460814650f5ed2f0811b",
+      "sha256": "bc28b12f849a2e4959a14f90ca086d821b17f642aa870f3a2a3518bba14cb2b9"
+    },
+    {
+      "source": "environment/pumpkin/patch.png",
+      "file": "runtime-webp/environment/pumpkin/patch.webp",
+      "width": 160,
+      "height": 120,
+      "sourceBytes": 12659,
+      "bytes": 9686,
+      "sourceSha256": "baffb56437646ceb9fbb8091780144684c3b36465792b9c4e1677a4a92eae7ec",
+      "sha256": "4ea2f69ae8dfd6f2b09b9f84a0b548c9f356180b192a454885d8b1a1b071f59a"
+    },
+    {
+      "source": "environment/pumpkin/stage-1.png",
+      "file": "runtime-webp/environment/pumpkin/stage-1.webp",
+      "width": 160,
+      "height": 120,
+      "sourceBytes": 14589,
+      "bytes": 11236,
+      "sourceSha256": "4e923267c855ddb74497136c186c2b5acde671e00c4d9c174c2dfb3c43488829",
+      "sha256": "1e3b2a769f183c6164c5c810b42528186c04dcb3683b58ac910b97d6f91748d5"
+    },
+    {
+      "source": "environment/pumpkin/stage-2.png",
+      "file": "runtime-webp/environment/pumpkin/stage-2.webp",
+      "width": 160,
+      "height": 120,
+      "sourceBytes": 15537,
+      "bytes": 11424,
+      "sourceSha256": "f08acecb616e7e1dea1f68d3cda790c7a760c1dcb9819395c0578521c64b6156",
+      "sha256": "f78919dfba318b33331981dac52af21ea5c29d6353fee9f685d131f022a62f11"
+    },
+    {
+      "source": "environment/pumpkin/stage-3.png",
+      "file": "runtime-webp/environment/pumpkin/stage-3.webp",
+      "width": 160,
+      "height": 120,
+      "sourceBytes": 19822,
+      "bytes": 14882,
+      "sourceSha256": "5d8c47ea65d4c5ce1c494973e01ae2b8f83261ace8d01e452fcb5cd4888b0e48",
+      "sha256": "20346d48beda1a4992aed3ab75bee509214cc24a7fadf3153a2d8933e40b0806"
+    },
+    {
+      "source": "environment/pumpkin/stage-4.png",
+      "file": "runtime-webp/environment/pumpkin/stage-4.webp",
+      "width": 160,
+      "height": 120,
+      "sourceBytes": 24328,
+      "bytes": 18022,
+      "sourceSha256": "fc4e26d9542690dd1a0480a9f3c720d1c2ee2568ca51cb646385011bbe54f905",
+      "sha256": "5f3c9aa2965bb13f253dff6139eb440ed628c14b533637876c5f3956a9ccc838"
     },
     {
       "source": "environment/statue-night/ev_dark_dobby_red_right-n0.png",
@@ -21764,6 +22224,11 @@
       "sha256": "0f3a50d01cbe490b646bb6c87ade835e59ccde8966ee6d2b18ec3181544d4093"
     },
     {
+      "file": "decor-assets/hd/0f3c9585e7e3e5efa44551ad.webp",
+      "bytes": 5756,
+      "sha256": "0f3c9585e7e3e5efa44551ad484a11bf80153d1de5fb9197613060f5d21c5728"
+    },
+    {
       "file": "decor-assets/hd/0f408aed3be2eec6593b12a8-atlas.webp",
       "bytes": 36328,
       "sha256": "0f408aed3be2eec6593b12a821763e659359a843d80a142fe3aca33a4cf1259e"
@@ -21974,6 +22439,11 @@
       "sha256": "14771d8c2f52c84cda1fcca6bbf17f4b2e4b9c0b0d716fa4c0fefbf2ae788612"
     },
     {
+      "file": "decor-assets/hd/1486d5aacbafc0fd11c59452.webp",
+      "bytes": 16060,
+      "sha256": "1486d5aacbafc0fd11c59452d549d254011661b31a885fe2b3d0cefb6892f62e"
+    },
+    {
       "file": "decor-assets/hd/14ae85b83d0ff0a1e03f1792.webp",
       "bytes": 490,
       "sha256": "14ae85b83d0ff0a1e03f17928b94630f664ced1f69e219ca398f279d7e91b0e6"
@@ -22122,6 +22592,11 @@
       "file": "decor-assets/hd/18f83b4bff1721535b044019.webp",
       "bytes": 1632,
       "sha256": "18f83b4bff1721535b044019bb38edbb3e5ba3ab49bbf6447efc119988477d02"
+    },
+    {
+      "file": "decor-assets/hd/191d93de4ee95e294e5b7b48.webp",
+      "bytes": 5572,
+      "sha256": "191d93de4ee95e294e5b7b488a7751cf372dabcd2b006c2fa4330fd4a522bd16"
     },
     {
       "file": "decor-assets/hd/1948c584eadc459fd9a97f64.webp",
@@ -22459,6 +22934,11 @@
       "sha256": "238fab1f606846b2d7311f31ad18bb2a545f142bee9829e3df84cb54cc17cde9"
     },
     {
+      "file": "decor-assets/hd/23bbc547c316c9211e458aab.webp",
+      "bytes": 6818,
+      "sha256": "23bbc547c316c9211e458aabe1a2f6d98d89308c26b373c313895817b814ba6f"
+    },
+    {
       "file": "decor-assets/hd/23c4bfd6906b7d813dd6f5f4.webp",
       "bytes": 6570,
       "sha256": "23c4bfd6906b7d813dd6f5f40fd9a64c1085cae0a3344bf9970f96358e13d0f6"
@@ -22689,6 +23169,11 @@
       "sha256": "29a6cf7df9b9e94a2a8d9271e470b546c6409f3ec18cf7dcd5c81b4c2a688bbc"
     },
     {
+      "file": "decor-assets/hd/29c8ce8fce84e87b40742e05.webp",
+      "bytes": 21712,
+      "sha256": "29c8ce8fce84e87b40742e053f1fa34c28d0efb061df0102d44a60d41eaf9a27"
+    },
+    {
       "file": "decor-assets/hd/29cb4ed1e872f22a3b6c84db.webp",
       "bytes": 3096,
       "sha256": "29cb4ed1e872f22a3b6c84dbc465d648867f4c1a563e7bf0d2f62925035a059d"
@@ -22739,6 +23224,11 @@
       "sha256": "2ae1db32d1284ecee93cc3b72e615ab9e4fd1b3fe1dafc4123aade945494f828"
     },
     {
+      "file": "decor-assets/hd/2aefedceaceb1508e4241b3a.webp",
+      "bytes": 5744,
+      "sha256": "2aefedceaceb1508e4241b3a965e86e3d9380ce06642c9d8a4fd17d2129220db"
+    },
+    {
       "file": "decor-assets/hd/2af3c3e60f83d37d71cee288.webp",
       "bytes": 3002,
       "sha256": "2af3c3e60f83d37d71cee288ad25180990534345a08bb9197290f62ba4b00c64"
@@ -22772,6 +23262,11 @@
       "file": "decor-assets/hd/2c995a55b4e975c67373f763-atlas.webp",
       "bytes": 46474,
       "sha256": "2c995a55b4e975c67373f763d2336c4e2aa6f86dd8fb4408adb5947b4bed3da4"
+    },
+    {
+      "file": "decor-assets/hd/2ca672b2cc538d92b4ee2f8c.webp",
+      "bytes": 5540,
+      "sha256": "2ca672b2cc538d92b4ee2f8c73f208de9537ed4d3b7ceb1fae49d7dfeac49150"
     },
     {
       "file": "decor-assets/hd/2cb7d2a112f40f62aacff452.webp",
@@ -22832,6 +23327,11 @@
       "file": "decor-assets/hd/2e4d4c20cc89ece451f76a7b-atlas.webp",
       "bytes": 7752,
       "sha256": "2e4d4c20cc89ece451f76a7b6bc1d71111332218e1723063956d177bc856af46"
+    },
+    {
+      "file": "decor-assets/hd/2e6311a8de210c3c15954280.webp",
+      "bytes": 15498,
+      "sha256": "2e6311a8de210c3c15954280322efcbb1b7aa70a434c17fc5542586a321cab13"
     },
     {
       "file": "decor-assets/hd/2e680c57787f49a0da15e217-atlas.webp",
@@ -22929,6 +23429,11 @@
       "sha256": "31846e31793a2a8687d19a5e9653bbb6e08de67d16154cb7cf72a97e11f5ec6d"
     },
     {
+      "file": "decor-assets/hd/318ae32d98d88377650f9fab.webp",
+      "bytes": 5144,
+      "sha256": "318ae32d98d88377650f9fab05e7bade4bf387f097b8a5fc381cbc55f87e1ca1"
+    },
+    {
       "file": "decor-assets/hd/31987f0223ee787e8a98e54d.webp",
       "bytes": 1006,
       "sha256": "31987f0223ee787e8a98e54d0a36fb3758699a5d199ce17a1af558cc34fe4b72"
@@ -22952,6 +23457,11 @@
       "file": "decor-assets/hd/31d89d0153c75c9ae758b883.webp",
       "bytes": 1226,
       "sha256": "31d89d0153c75c9ae758b88332762d345f90380e1bbb1f4bfe50d441a22f42ae"
+    },
+    {
+      "file": "decor-assets/hd/31e6103e3a97673cf73b7df8.webp",
+      "bytes": 6680,
+      "sha256": "31e6103e3a97673cf73b7df8b60c531c6aba7a362dcbb5c50dc7216ca87e9feb"
     },
     {
       "file": "decor-assets/hd/321a8f527fcff4b8373c064d.webp",
@@ -23254,6 +23764,11 @@
       "sha256": "3807789345fca1395d24110f1644a005130751aea868e479f2fd3cdba097d000"
     },
     {
+      "file": "decor-assets/hd/38811da24cf1afe5d2c7a22e.webp",
+      "bytes": 6676,
+      "sha256": "38811da24cf1afe5d2c7a22eebb2c9d13641f5d6179cefa3a017036d1c0a3abf"
+    },
+    {
       "file": "decor-assets/hd/389e34e82ff5b7fa14e517b0.webp",
       "bytes": 1600,
       "sha256": "389e34e82ff5b7fa14e517b08b54e1fa72a4123e0baf352b696f58174b58ddff"
@@ -23387,6 +23902,11 @@
       "file": "decor-assets/hd/3ccfe45c5a5a2d48b74aa10d-atlas.webp",
       "bytes": 16724,
       "sha256": "3ccfe45c5a5a2d48b74aa10d2dd9f87ac4c425e560cc8fc54aee3879ce8798b1"
+    },
+    {
+      "file": "decor-assets/hd/3cdad382eaea964a30d62c2d.webp",
+      "bytes": 4634,
+      "sha256": "3cdad382eaea964a30d62c2db7595aa723bbdcdb9ed599b11b0d30552a9df3f9"
     },
     {
       "file": "decor-assets/hd/3cfd71a02efdea7c05b8fa6f-atlas.webp",
@@ -24024,6 +24544,11 @@
       "sha256": "4f7f90b4dd2ebc633cb400bec578c7928fb24ac68c35a0b04f4a84ab05af6ca4"
     },
     {
+      "file": "decor-assets/hd/4fdbbf7786cabf15b0579113.webp",
+      "bytes": 4760,
+      "sha256": "4fdbbf7786cabf15b05791136ce152dde5fa84fb2106d9856c3add4f0173df8c"
+    },
+    {
       "file": "decor-assets/hd/4fffa445ed1711cf40db2e78.webp",
       "bytes": 1528,
       "sha256": "4fffa445ed1711cf40db2e7826f11f72b2cb3283cf02d5d02082dc8d4e8714cb"
@@ -24082,6 +24607,11 @@
       "file": "decor-assets/hd/51a2be0f19791c26412abd82.webp",
       "bytes": 1968,
       "sha256": "51a2be0f19791c26412abd829fd431f2195af0af69a58fd14da271766aff22c3"
+    },
+    {
+      "file": "decor-assets/hd/51b86c2ef0a5bc0de1d22378.webp",
+      "bytes": 5088,
+      "sha256": "51b86c2ef0a5bc0de1d223781053d683a8d6620c22573a9cd307296213dff9ca"
     },
     {
       "file": "decor-assets/hd/51bcaf70ab44bf91065647e6.webp",
@@ -24514,6 +25044,11 @@
       "sha256": "5dc632ec73eac0622db5b08bbd27ee701d552ac230e431648c53c22d1354703d"
     },
     {
+      "file": "decor-assets/hd/5e4f2fe44b6fe620e0cd5fa1-atlas.webp",
+      "bytes": 12426,
+      "sha256": "5e4f2fe44b6fe620e0cd5fa129a198b07b76c884c8727022ec42baf0dc4c8b79"
+    },
+    {
       "file": "decor-assets/hd/5e52613a00c9000b15020962.webp",
       "bytes": 5462,
       "sha256": "5e52613a00c9000b150209629f093a6e666f074a96e9288c1d8eb614a8e81565"
@@ -24557,6 +25092,11 @@
       "file": "decor-assets/hd/6034524d9099ab3b9a5784cf.webp",
       "bytes": 30194,
       "sha256": "6034524d9099ab3b9a5784cf86f9dddb5a2034fa93c2d9f9c77cadc0a1e0dc8f"
+    },
+    {
+      "file": "decor-assets/hd/60586ba7a7feb59d89809969.webp",
+      "bytes": 4862,
+      "sha256": "60586ba7a7feb59d89809969ef1eb90feaeee9ee430a4cf10dc7b50bb8f58233"
     },
     {
       "file": "decor-assets/hd/6076cf64001184928f696b41.webp",
@@ -24614,6 +25154,11 @@
       "sha256": "61c8eb7fa2ea2746da6a0c27866f1df5c4c3ea0cfd32321753176e401b6a295b"
     },
     {
+      "file": "decor-assets/hd/61d537c06a01758558011be8.webp",
+      "bytes": 13564,
+      "sha256": "61d537c06a01758558011be8dd5118029fa07976483ace2ef8523278e1649f80"
+    },
+    {
       "file": "decor-assets/hd/61e4f8a3aa0011b3bbe6ec5a-atlas.webp",
       "bytes": 16242,
       "sha256": "61e4f8a3aa0011b3bbe6ec5a6718796557f447ae30d445301d66c0b2e5ccb27b"
@@ -24632,6 +25177,11 @@
       "file": "decor-assets/hd/62f3bcaebd1b600a27ca2b9b-atlas.webp",
       "bytes": 12934,
       "sha256": "62f3bcaebd1b600a27ca2b9b6a4f3277689b72420686ec1044fa340bf8e9f58b"
+    },
+    {
+      "file": "decor-assets/hd/630951a6f5ab6a5693a3667a-atlas.webp",
+      "bytes": 12456,
+      "sha256": "630951a6f5ab6a5693a3667a55249649d228d663532667026e2c17535c7f1982"
     },
     {
       "file": "decor-assets/hd/633137aa37f81cc3bdeab013-atlas.webp",
@@ -24752,6 +25302,11 @@
       "file": "decor-assets/hd/67201b182beac553ce4351c1.webp",
       "bytes": 1978,
       "sha256": "67201b182beac553ce4351c11193a8b50cc37652dbd2f93dc80457d997b29f9a"
+    },
+    {
+      "file": "decor-assets/hd/6754a6208f0f8f3ed40aba47.webp",
+      "bytes": 4968,
+      "sha256": "6754a6208f0f8f3ed40aba475fc7be21217d0589580c2522ab2548f8300104f0"
     },
     {
       "file": "decor-assets/hd/675e12a07924de8a60893a7a.webp",
@@ -25099,6 +25654,11 @@
       "sha256": "727b26eb5de17155bfb5f8fa441fe2af70c98910aee856b93f674d0366bbb807"
     },
     {
+      "file": "decor-assets/hd/72deb86a314fd5abb228e3f6.webp",
+      "bytes": 7154,
+      "sha256": "72deb86a314fd5abb228e3f6c976313bb43ffc4bf9565454a0b0f4c98f2f0a35"
+    },
+    {
       "file": "decor-assets/hd/737d730233efdf7cdc8eea07.webp",
       "bytes": 1968,
       "sha256": "737d730233efdf7cdc8eea078891cfcbe060ba51d9dcaf79d9121aba2d6d0c53"
@@ -25224,6 +25784,11 @@
       "sha256": "7676e0d0b93008cd66619d1deb5c670b02b6d02dd6a9091a4a1d024351e4c80f"
     },
     {
+      "file": "decor-assets/hd/76a7d9968fcaa523d31f62f3.webp",
+      "bytes": 6002,
+      "sha256": "76a7d9968fcaa523d31f62f3677791331b81c7df04446682dc3786197ab2d4e1"
+    },
+    {
       "file": "decor-assets/hd/76e0a633de94bd002d0f4803.webp",
       "bytes": 5916,
       "sha256": "76e0a633de94bd002d0f4803bbd9059ea27e37bb1a6b8a4f66cd66e8ee87d6f6"
@@ -25242,6 +25807,11 @@
       "file": "decor-assets/hd/772ba719231ccf86c1cd8d83.webp",
       "bytes": 2100,
       "sha256": "772ba719231ccf86c1cd8d83f4c67067bd7d5e6e6720246507ec22633a707bfb"
+    },
+    {
+      "file": "decor-assets/hd/772efa98328908672729efb6.webp",
+      "bytes": 5636,
+      "sha256": "772efa98328908672729efb65e8e71b7e1628a4230f2c88c6d1cde9f5aeee943"
     },
     {
       "file": "decor-assets/hd/7750b1ce284235bae275dcce-atlas.webp",
@@ -25849,6 +26419,11 @@
       "sha256": "868aa20f3409549241a5e85c8ac9dc1fe74161097ab1b1d2cf553bcbe724cac8"
     },
     {
+      "file": "decor-assets/hd/8693cda0a1b4e36d160f93c9.webp",
+      "bytes": 5910,
+      "sha256": "8693cda0a1b4e36d160f93c9a779b7772d9d48ad2948c9d141a1dbb0a208d023"
+    },
+    {
       "file": "decor-assets/hd/86ac544665bef973641600f0.webp",
       "bytes": 6620,
       "sha256": "86ac544665bef973641600f0eefbed4a134554ead38c78a0e65dd4597b67860e"
@@ -25887,6 +26462,11 @@
       "file": "decor-assets/hd/876ee76b9ecb07f1993a2620.webp",
       "bytes": 10294,
       "sha256": "876ee76b9ecb07f1993a2620bd3b5cababced8dee13d4b6f6ed2386f8f3cd333"
+    },
+    {
+      "file": "decor-assets/hd/87750ad03660d14230a0f511.webp",
+      "bytes": 6774,
+      "sha256": "87750ad03660d14230a0f5116d40fda3438eaf6d8cf6317d0a110eedf638cbbf"
     },
     {
       "file": "decor-assets/hd/87ad25428beee4a642c94f1a.webp",
@@ -26674,6 +27254,11 @@
       "sha256": "9fcb8a0f4b3deae1e2fedfc389446dfd65a20f13b161ac7fe9314f820be5e0af"
     },
     {
+      "file": "decor-assets/hd/9fd449729755a7394e52f2ab.webp",
+      "bytes": 7072,
+      "sha256": "9fd449729755a7394e52f2ab5e99ae538c978a074b5a00529a2ce85e1d0fb3b0"
+    },
+    {
       "file": "decor-assets/hd/a02f9eee061e559ce859e341.webp",
       "bytes": 2760,
       "sha256": "a02f9eee061e559ce859e3419bf1575ed55bf3144db0a8ec4a105f2fad0f3b4a"
@@ -26919,6 +27504,11 @@
       "sha256": "a5a57a607187eba0ef1950e2dee0bd8bfe2de4d271967f59478addeb3cef586c"
     },
     {
+      "file": "decor-assets/hd/a5f3c312ff5e4e2e5da9343b.webp",
+      "bytes": 5472,
+      "sha256": "a5f3c312ff5e4e2e5da9343b60ae210f989c61a08d775962f7d06ba945410585"
+    },
+    {
       "file": "decor-assets/hd/a652a638739392bb44bbd703.webp",
       "bytes": 2626,
       "sha256": "a652a638739392bb44bbd70355132eeede55e1b904a09b2a5f5bb8c624586f21"
@@ -27059,6 +27649,11 @@
       "sha256": "aa32ceb8d306f951a68250e10e0c3504785d8e696f9460b47a9fb0b3204be5c2"
     },
     {
+      "file": "decor-assets/hd/aa69b29b6c5014013187cf5a.webp",
+      "bytes": 5464,
+      "sha256": "aa69b29b6c5014013187cf5a932b61008a6df0340854437158a444575e5c89fe"
+    },
+    {
       "file": "decor-assets/hd/aab0b3bb3dc95c29b375a1c0.webp",
       "bytes": 2772,
       "sha256": "aab0b3bb3dc95c29b375a1c0691fc64aea33cd96d7d8c376b34508fcf9d77dde"
@@ -27147,6 +27742,11 @@
       "file": "decor-assets/hd/acb98cc291de3ceb19cdc582.webp",
       "bytes": 2668,
       "sha256": "acb98cc291de3ceb19cdc5824966a810e60c3d6d185f6a6a8b8a6133b504d2b5"
+    },
+    {
+      "file": "decor-assets/hd/acb99232e3a0caec9399672c.webp",
+      "bytes": 5402,
+      "sha256": "acb99232e3a0caec9399672c77c066fe76b30f4eb791135a710267fe1896abb2"
     },
     {
       "file": "decor-assets/hd/acc384b15a8649362592dd7f.webp",
@@ -27317,6 +27917,11 @@
       "file": "decor-assets/hd/b2117ee26b3b5b2ce5dc97fe.webp",
       "bytes": 16832,
       "sha256": "b2117ee26b3b5b2ce5dc97fecea8d470c71a5661ee9f2c44b4d8973945bfe734"
+    },
+    {
+      "file": "decor-assets/hd/b23b4d80b333ff483967fa41-atlas.webp",
+      "bytes": 12728,
+      "sha256": "b23b4d80b333ff483967fa41e417502d8f93a487fd9a54316f6ad2a28dac5d37"
     },
     {
       "file": "decor-assets/hd/b2449addb2b89ea7f67eff19.webp",
@@ -27659,6 +28264,11 @@
       "sha256": "b9b9b9398375ee04bf24974350193dad0096b52e5814edd6c26d87e54810cee0"
     },
     {
+      "file": "decor-assets/hd/b9d3f64576830792ed42c328.webp",
+      "bytes": 5066,
+      "sha256": "b9d3f64576830792ed42c328196f97f1f6a4417188a4feddc00c0d57ed9cd0fb"
+    },
+    {
       "file": "decor-assets/hd/ba2d1826248dd01e682fb243.webp",
       "bytes": 18222,
       "sha256": "ba2d1826248dd01e682fb24310526d2b9146f34f745cd5bebdb537cc4e3e437f"
@@ -27874,6 +28484,11 @@
       "sha256": "bee92ebebf86b3172f14f7ef611b81c6c429308dbd9d7bc19c229ec68b7a43d0"
     },
     {
+      "file": "decor-assets/hd/beecc4da7ec4a94ed9fd8e80.webp",
+      "bytes": 5818,
+      "sha256": "beecc4da7ec4a94ed9fd8e8076a1b188fc5808173a4cd7274359225e4b3b0347"
+    },
+    {
       "file": "decor-assets/hd/bf2d4d192bd247c868367542.webp",
       "bytes": 1072,
       "sha256": "bf2d4d192bd247c8683675424572894f431c8ebebae332a32b611c045627c8f8"
@@ -27929,9 +28544,19 @@
       "sha256": "c0a4f62b98bc427781e0e93b50c15d578dffc1e9754b44537186adf7856a2ba8"
     },
     {
+      "file": "decor-assets/hd/c0a8754e90f4f1a039bcc0d2.webp",
+      "bytes": 21336,
+      "sha256": "c0a8754e90f4f1a039bcc0d254db3a8a0ab7c6fdbc95e5977c89b842e4065ec8"
+    },
+    {
       "file": "decor-assets/hd/c0a9c276187f1c0ae612deb3.webp",
       "bytes": 874,
       "sha256": "c0a9c276187f1c0ae612deb39f51120831cb44db6231a9e18bb846b29631db2d"
+    },
+    {
+      "file": "decor-assets/hd/c0fb57f8173dd525244af911.webp",
+      "bytes": 4862,
+      "sha256": "c0fb57f8173dd525244af911988aa9ce12dd3cd89dc40dcaac1793e48b9b1264"
     },
     {
       "file": "decor-assets/hd/c103e74acfbdaa39c8014d7c.webp",
@@ -28267,6 +28892,11 @@
       "file": "decor-assets/hd/c996d4dec5e0711ce6efafe9-atlas.webp",
       "bytes": 19556,
       "sha256": "c996d4dec5e0711ce6efafe9a63ac2d9b38bc9d3f17d4da1e81722bac0c2f5e2"
+    },
+    {
+      "file": "decor-assets/hd/c997c1bb247afcebfddb272c.webp",
+      "bytes": 6290,
+      "sha256": "c997c1bb247afcebfddb272cf058bb7256dca012aa8de279940604e33cc62172"
     },
     {
       "file": "decor-assets/hd/c99baf3621f1aff794a4c08a.webp",
@@ -28654,6 +29284,11 @@
       "sha256": "d3b775f4321a11344493683d9c2966e517bd953f2d34da6e0e00a591a6f929d5"
     },
     {
+      "file": "decor-assets/hd/d3bdb7ee3df59f3f6b732cce-atlas.webp",
+      "bytes": 13414,
+      "sha256": "d3bdb7ee3df59f3f6b732cced98f8e1ba7930a3af35c4c0423c324514eb3dfe6"
+    },
+    {
       "file": "decor-assets/hd/d3d89f679ad1a9abdf82b3e2.webp",
       "bytes": 2026,
       "sha256": "d3d89f679ad1a9abdf82b3e26ae317faf2fc99788f0c494ba95f17e36f7eeea6"
@@ -28794,6 +29429,11 @@
       "sha256": "d73c2cecd319261a525f2546713ff6931c086a78af6ce25b42bf65648151d472"
     },
     {
+      "file": "decor-assets/hd/d75dd0bf655428660c971aca.webp",
+      "bytes": 19500,
+      "sha256": "d75dd0bf655428660c971aca8ddf22d684a90199177214b1a6d714abdf151719"
+    },
+    {
       "file": "decor-assets/hd/d760c34180cfb5684db2c2ae.webp",
       "bytes": 894,
       "sha256": "d760c34180cfb5684db2c2ae6fc20c452ab212d5a2161bfec854a2814e10b6d1"
@@ -28897,6 +29537,11 @@
       "file": "decor-assets/hd/d97ee8a13c284dcf1bb448b1-atlas.webp",
       "bytes": 15084,
       "sha256": "d97ee8a13c284dcf1bb448b133ebcc5a1b93404e44f8b90616ce00db8c0510a8"
+    },
+    {
+      "file": "decor-assets/hd/d9927305383ec658e3128a39.webp",
+      "bytes": 6152,
+      "sha256": "d9927305383ec658e3128a390f7e69872af981cf6f4e8f1f2bec575fa6434596"
     },
     {
       "file": "decor-assets/hd/d9b61a680cfaa44a56e79634.webp",
@@ -29052,6 +29697,11 @@
       "file": "decor-assets/hd/dda6452430d3d25a3899c63c.webp",
       "bytes": 11658,
       "sha256": "dda6452430d3d25a3899c63cd430617ebde98ba988d688b2b172e4e53dca8ddb"
+    },
+    {
+      "file": "decor-assets/hd/de005d52da60641d3d32e4d8.webp",
+      "bytes": 4736,
+      "sha256": "de005d52da60641d3d32e4d8e8a27451687c48d41ac08a3584473f4b41151f99"
     },
     {
       "file": "decor-assets/hd/de0919d3c009f1fec02dddf6-atlas.webp",
@@ -29534,6 +30184,11 @@
       "sha256": "ea4281400179d8943a889e26b452e573cae662809a6bf1bca2d666afe81594e0"
     },
     {
+      "file": "decor-assets/hd/ea42877f4d1208d54ca88b3f.webp",
+      "bytes": 5626,
+      "sha256": "ea42877f4d1208d54ca88b3f4a8ad8237022080a07986519afd2b35bf4e96113"
+    },
+    {
       "file": "decor-assets/hd/ea49be943b93cde39df5dd84.webp",
       "bytes": 6952,
       "sha256": "ea49be943b93cde39df5dd84f4616d38594ed58cb479b03fa45227271db95b08"
@@ -29769,6 +30424,11 @@
       "sha256": "f1b7745c9fe5bee6f3d9d7ad4758e20513cbf01049579acfadfd181c1fcc9f24"
     },
     {
+      "file": "decor-assets/hd/f1da19836bfc90389138ede5.webp",
+      "bytes": 4726,
+      "sha256": "f1da19836bfc90389138ede5ddf6a50abba2c65b95a6134081e336fb83dc48b2"
+    },
+    {
       "file": "decor-assets/hd/f1dd8fbfa7cc141452dbf7ad-atlas.webp",
       "bytes": 33180,
       "sha256": "f1dd8fbfa7cc141452dbf7ad5e158e69370dc6a69aaa5f8766ba3cfc5d4ae16b"
@@ -29837,6 +30497,16 @@
       "file": "decor-assets/hd/f3a081705ee0edab62259c86.webp",
       "bytes": 12740,
       "sha256": "f3a081705ee0edab62259c865e06de4e8f7a1a221528b0a0ca315b8cf4ac0e04"
+    },
+    {
+      "file": "decor-assets/hd/f3c88b99e41d79785a87251e.webp",
+      "bytes": 5880,
+      "sha256": "f3c88b99e41d79785a87251e8f7a306c02fe793061d3d06584dcb3f6d122b45d"
+    },
+    {
+      "file": "decor-assets/hd/f404f52baecdc25a88e6372c.webp",
+      "bytes": 6028,
+      "sha256": "f404f52baecdc25a88e6372c1b950a9a0e42f88ba1cd0eeceb29d254fbb8ba7f"
     },
     {
       "file": "decor-assets/hd/f44682a233dea5b5c391811a-atlas.webp",
@@ -29989,6 +30659,11 @@
       "sha256": "f906df63aaa95caa874760233d3624b94efee4cab49597b73d620fe8b503b11b"
     },
     {
+      "file": "decor-assets/hd/f90991d992a80199f996504b.webp",
+      "bytes": 6620,
+      "sha256": "f90991d992a80199f996504b03ccd992c5c68b3dec4b38869cf5b9b6b35b6315"
+    },
+    {
       "file": "decor-assets/hd/f94b80e0693704e3604c9e56.webp",
       "bytes": 3024,
       "sha256": "f94b80e0693704e3604c9e56aacfd5ac012612c665c8f809a76a8a734c69b9c2"
@@ -30134,6 +30809,11 @@
       "sha256": "fde46bec6b76326d15b99ed5ad98651093ad0f23903cd2896914ba5752a2714a"
     },
     {
+      "file": "decor-assets/hd/fdf48613cd0093b5091c91df.webp",
+      "bytes": 6666,
+      "sha256": "fdf48613cd0093b5091c91dfe5851e4d29abd881a5104d5c5df2a6a2d8cce9ec"
+    },
+    {
       "file": "decor-assets/hd/fe34ba44e727bf07775624d2.webp",
       "bytes": 9734,
       "sha256": "fe34ba44e727bf07775624d2cac873170ef51063c5e720b690144ceac77ff2cd"
@@ -30184,9 +30864,19 @@
       "sha256": "ff9db152374b469e8cf5a45cf067e1ec0d65bda52f2683cde67f2d428e16fa01"
     },
     {
+      "file": "decor-assets/hd/ffb7412a0d1de615a6ba32ad.webp",
+      "bytes": 5476,
+      "sha256": "ffb7412a0d1de615a6ba32ad6bc38188013ddf0c8dc23003c941ca11262e3210"
+    },
+    {
       "file": "decor-assets/hd/ffd6f4539741986938ac6b98.webp",
       "bytes": 2246,
       "sha256": "ffd6f4539741986938ac6b98818df3cfdb43526a0e7b2e41e954ee08453eefe5"
+    },
+    {
+      "file": "decor-assets/hd/ffed71bcd4ea43fd7886540a.webp",
+      "bytes": 5608,
+      "sha256": "ffed71bcd4ea43fd7886540a3496206c9e63a8c11083c4852e1afed5437fe18f"
     },
     {
       "file": "environment/creature-sleep/bowtruckle-0-hd.webp",
@@ -30590,11 +31280,11 @@
     }
   ],
   "totals": {
-    "converted": 2122,
-    "existingWebp": 1869,
-    "originalBytes": 29596846,
-    "webpBytes": 25210302,
-    "savedBytes": 4386544,
-    "savedPercent": 14.82
+    "converted": 2168,
+    "existingWebp": 1915,
+    "originalBytes": 30256251,
+    "webpBytes": 25797412,
+    "savedBytes": 4458839,
+    "savedPercent": 14.74
   }
 }

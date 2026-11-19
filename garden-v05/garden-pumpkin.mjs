@@ -29,7 +29,7 @@ export function pumpkinTray(view, dayKey, inventory = {}) {
  });
  const dots = DAY_NAMES.map((name, i) => {
   const day = addDays(view.week, i), n = p?.days?.[day] || 0;
-  const state = day > dayKey || !p || day < p.plantDay ? 'empty' : n ? 'done' : day === dayKey ? 'today' : 'miss';
+  const state = day > dayKey || !p || day < p.plantDay || (day === p.plantDay && !n && day < dayKey) ? 'empty' : n ? 'done' : day === dayKey ? 'today' : 'miss';
   return {day, name, n, state};
  });
  return {status, kg: p?.kg ?? null, cracked: Boolean(p?.cracked), actions, dots, claim, feeds, weighAt: view.weighAt};

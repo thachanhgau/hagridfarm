@@ -77,3 +77,14 @@ test('the duty chip stays left of the icon rows and drops below an open row on p
   assert.match(css, /#gameShell \.hud-chips\{position:fixed;top:116px;left:/);
   assert.match(css, /@media \(max-width:599px\)\{#gameShell \.hud-chips\{top:108px\}\}/);
 });
+
+test('the week pumpkin draws by code while its art is missing, instead of throwing out of the frame', async () => {
+  const {canvas} = fakeCanvas((url) => url.includes('environment/pumpkin/'));
+  const garden = await createGarden(canvas, {});
+  const kit = await import('./garden-pumpkin.mjs');
+  const options = {now: NOW, clock: 0, propsVisible: true, eventMode: 'none', pumpkin: {kit, kg: 40, cracked: false}};
+  garden.render(E.testProfile(100, NOW), options);
+  await settle();
+  assert.doesNotThrow(() => garden.render(E.testProfile(100, NOW), options));
+  assert.ok(garden.order().some((o) => o.id === 'pumpkin'));
+});
