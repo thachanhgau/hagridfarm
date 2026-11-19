@@ -471,7 +471,9 @@ function syncDuty(){syncWeather();const d=currentDuty(),now=Date.now();dutyChip.
 var gnomeReadDay=null;
 function gnomeRollover(){const v=currentGnome(),now=Date.now()+serverOffset,day=new Date(now+7*3600000).toISOString().slice(0,10);
  if(!gnomeKit||busy||gnomeBusy()||gnomeReadDay===day||!gnomeKit.gnomeViewStale(v,now))return;gnomeReadDay=day;
- wallet.read().then(()=>{acceptWallet(state,'',false);draw();}).catch(()=>{gnomeReadDay=null;});}
+ // The read also fixes serverOffset (a fast device clock): latch the day only while the server still sends a stale view.
+ wallet.read().then(()=>{const sn=wallet.snapshot?.serverNow;if(Number.isFinite(sn))serverOffset=sn-Date.now();
+  if(!gnomeKit.gnomeViewStale(currentGnome(),Date.now()+serverOffset))gnomeReadDay=null;acceptWallet(state,'',false);draw();}).catch(()=>{gnomeReadDay=null;});}
 setInterval(()=>{if(!document.hidden){syncDuty();gnomeRollover();}},60000);
 // «Chữa cháy» (owner 01/11/2026): the owner or a visitor pays Galleons (10 G per hour left) to put the fire out.
 function fireOutButton(f,hostUid){const price=fireOutPrice(f.until);return button(`💧 Dập lửa · ${price} G`,()=>fireOut(hostUid,price),{class:'primary fire-out','data-fire-out':hostUid||'self'});}
