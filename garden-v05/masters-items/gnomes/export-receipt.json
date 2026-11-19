@@ -1,0 +1,485 @@
+{
+  "pipeline": "ImageGen master -> Lanczos HD in own colours -> native rebuilt from decoded HD, alpha >=128",
+  "frames": [
+    {
+      "file": "environment/gnomes/gnome_common/wriggle-1.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 21,
+        "y": 32,
+        "w": 38,
+        "h": 44
+      },
+      "sha256": "9f7988f0bed433952cfe68af76ae9b68ada4bf06619232c066e600e0e370e079",
+      "hd": "decor-assets/hd/2ca672b2cc538d92b4ee2f8c.webp",
+      "hdSha256": "2ca672b2cc538d92b4ee2f8c73f208de9537ed4d3b7ceb1fae49d7dfeac49150"
+    },
+    {
+      "file": "environment/gnomes/gnome_common/wriggle-2.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 19,
+        "y": 32,
+        "w": 42,
+        "h": 44
+      },
+      "sha256": "8afce9955e6524e78039e03ba185b5266bab7910876a49009386a879b9cf71e4",
+      "hd": "decor-assets/hd/191d93de4ee95e294e5b7b48.webp",
+      "hdSha256": "191d93de4ee95e294e5b7b488a7751cf372dabcd2b006c2fa4330fd4a522bd16"
+    },
+    {
+      "file": "environment/gnomes/gnome_common/fly.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 19,
+        "y": 32,
+        "w": 41,
+        "h": 44
+      },
+      "sha256": "acf6d55e14c07f53ac1d432193f7bcd92f11ecc14edada62aed3b6017a357e50",
+      "hd": "decor-assets/hd/a5f3c312ff5e4e2e5da9343b.webp",
+      "hdSha256": "a5f3c312ff5e4e2e5da9343b60ae210f989c61a08d775962f7d06ba945410585"
+    },
+    {
+      "file": "environment/gnomes/gnome_common/book.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 23,
+        "y": 32,
+        "w": 34,
+        "h": 44
+      },
+      "sha256": "7f5dd39e0f998e59054a0fc716c7a25ac7c8acd50fa4877c9fe76340fe64685e",
+      "hd": "decor-assets/hd/de005d52da60641d3d32e4d8.webp",
+      "hdSha256": "de005d52da60641d3d32e4d8e8a27451687c48d41ac08a3584473f4b41151f99"
+    },
+    {
+      "file": "environment/gnomes/gnome_hat/wriggle-1.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 22,
+        "y": 32,
+        "w": 36,
+        "h": 44
+      },
+      "sha256": "bea07f686b34635e90ca2a076f21b9d0eda4f59865ecfb67e43c683b5c9575b3",
+      "hd": "decor-assets/hd/772efa98328908672729efb6.webp",
+      "hdSha256": "772efa98328908672729efb65e8e71b7e1628a4230f2c88c6d1cde9f5aeee943"
+    },
+    {
+      "file": "environment/gnomes/gnome_hat/wriggle-2.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 18,
+        "y": 32,
+        "w": 43,
+        "h": 44
+      },
+      "sha256": "9c70cc4026c0edb56085a0444ce977bddad2552581dcfc6e5db91e7a1fdd39d6",
+      "hd": "decor-assets/hd/ea42877f4d1208d54ca88b3f.webp",
+      "hdSha256": "ea42877f4d1208d54ca88b3f4a8ad8237022080a07986519afd2b35bf4e96113"
+    },
+    {
+      "file": "environment/gnomes/gnome_hat/fly.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 21,
+        "y": 32,
+        "w": 38,
+        "h": 44
+      },
+      "sha256": "e3f1c54fcf958606a7f6d514069c567791bbaf3bd2a1245a8b8a8f52d7be147a",
+      "hd": "decor-assets/hd/b9d3f64576830792ed42c328.webp",
+      "hdSha256": "b9d3f64576830792ed42c328196f97f1f6a4417188a4feddc00c0d57ed9cd0fb"
+    },
+    {
+      "file": "environment/gnomes/gnome_hat/book.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 23,
+        "y": 32,
+        "w": 34,
+        "h": 44
+      },
+      "sha256": "fe5613059cbf2e4004d9995bdcfb247e43934c90e5700450bede9be8009a14ee",
+      "hd": "decor-assets/hd/3cdad382eaea964a30d62c2d.webp",
+      "hdSha256": "3cdad382eaea964a30d62c2db7595aa723bbdcdb9ed599b11b0d30552a9df3f9"
+    },
+    {
+      "file": "environment/gnomes/gnome_beard/wriggle-1.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 20,
+        "y": 32,
+        "w": 40,
+        "h": 44
+      },
+      "sha256": "218a494fde0bab4d1026de51a2eddb7da2a18b71f0b3fa17687ddc0522c17609",
+      "hd": "decor-assets/hd/8693cda0a1b4e36d160f93c9.webp",
+      "hdSha256": "8693cda0a1b4e36d160f93c9a779b7772d9d48ad2948c9d141a1dbb0a208d023"
+    },
+    {
+      "file": "environment/gnomes/gnome_beard/wriggle-2.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 20,
+        "y": 32,
+        "w": 40,
+        "h": 44
+      },
+      "sha256": "89455fea1ab76579a0b8318d21d1df4c510b6479a896db4b7975963db802715d",
+      "hd": "decor-assets/hd/d9927305383ec658e3128a39.webp",
+      "hdSha256": "d9927305383ec658e3128a390f7e69872af981cf6f4e8f1f2bec575fa6434596"
+    },
+    {
+      "file": "environment/gnomes/gnome_beard/fly.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 20,
+        "y": 32,
+        "w": 40,
+        "h": 44
+      },
+      "sha256": "df6765102ebeb168ae78a7f506224d937195b6b8cc413c0d55a285a383376b00",
+      "hd": "decor-assets/hd/f404f52baecdc25a88e6372c.webp",
+      "hdSha256": "f404f52baecdc25a88e6372c1b950a9a0e42f88ba1cd0eeceb29d254fbb8ba7f"
+    },
+    {
+      "file": "environment/gnomes/gnome_beard/book.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 23,
+        "y": 32,
+        "w": 34,
+        "h": 44
+      },
+      "sha256": "392dba3293f4bc971518e632e0078483c81dcfb354e4d298354846acf226ddba",
+      "hd": "decor-assets/hd/4fdbbf7786cabf15b0579113.webp",
+      "hdSha256": "4fdbbf7786cabf15b05791136ce152dde5fa84fb2106d9856c3add4f0173df8c"
+    },
+    {
+      "file": "environment/gnomes/gnome_noel/wriggle-1.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 22,
+        "y": 32,
+        "w": 36,
+        "h": 44
+      },
+      "sha256": "bde278e67d3f1e20eee82146f62792cff9200c19203cbeb5a4f7adfa508e6905",
+      "hd": "decor-assets/hd/ffb7412a0d1de615a6ba32ad.webp",
+      "hdSha256": "ffb7412a0d1de615a6ba32ad6bc38188013ddf0c8dc23003c941ca11262e3210"
+    },
+    {
+      "file": "environment/gnomes/gnome_noel/wriggle-2.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 18,
+        "y": 33,
+        "w": 44,
+        "h": 43
+      },
+      "sha256": "7df5d6f2971ea5b5e7932b5dacb643041776328d22425d15340c57295f343cf7",
+      "hd": "decor-assets/hd/2aefedceaceb1508e4241b3a.webp",
+      "hdSha256": "2aefedceaceb1508e4241b3a965e86e3d9380ce06642c9d8a4fd17d2129220db"
+    },
+    {
+      "file": "environment/gnomes/gnome_noel/fly.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 20,
+        "y": 32,
+        "w": 40,
+        "h": 44
+      },
+      "sha256": "750d69876f4466b70c98fdd4861a4922d56e2c6604058f691e1e8a36c6fce900",
+      "hd": "decor-assets/hd/318ae32d98d88377650f9fab.webp",
+      "hdSha256": "318ae32d98d88377650f9fab05e7bade4bf387f097b8a5fc381cbc55f87e1ca1"
+    },
+    {
+      "file": "environment/gnomes/gnome_noel/book.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 21,
+        "y": 32,
+        "w": 37,
+        "h": 44
+      },
+      "sha256": "2eae15a5e9b0499af549f2e5e6c71d6eb9a16ec516d4fc2c11ef3b80c371825e",
+      "hd": "decor-assets/hd/60586ba7a7feb59d89809969.webp",
+      "hdSha256": "60586ba7a7feb59d89809969ef1eb90feaeee9ee430a4cf10dc7b50bb8f58233"
+    },
+    {
+      "file": "environment/gnomes/gnome_mud/wriggle-1.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 20,
+        "y": 32,
+        "w": 40,
+        "h": 44
+      },
+      "sha256": "275d100593b9e0247cbbec734f398a23920935f6e4e4217e9853b01b0a399403",
+      "hd": "decor-assets/hd/76a7d9968fcaa523d31f62f3.webp",
+      "hdSha256": "76a7d9968fcaa523d31f62f3677791331b81c7df04446682dc3786197ab2d4e1"
+    },
+    {
+      "file": "environment/gnomes/gnome_mud/wriggle-2.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 19,
+        "y": 32,
+        "w": 42,
+        "h": 44
+      },
+      "sha256": "3d79da9dd70782b51f235fa053a8c3a9ba33b404352280261af5afde4eb31751",
+      "hd": "decor-assets/hd/c997c1bb247afcebfddb272c.webp",
+      "hdSha256": "c997c1bb247afcebfddb272cf058bb7256dca012aa8de279940604e33cc62172"
+    },
+    {
+      "file": "environment/gnomes/gnome_mud/fly.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 20,
+        "y": 32,
+        "w": 40,
+        "h": 44
+      },
+      "sha256": "c8e56ea9db0ccd18651840cb6891658a65ff55641ee9d43cfa3406b4c426f7b4",
+      "hd": "decor-assets/hd/f3c88b99e41d79785a87251e.webp",
+      "hdSha256": "f3c88b99e41d79785a87251e8f7a306c02fe793061d3d06584dcb3f6d122b45d"
+    },
+    {
+      "file": "environment/gnomes/gnome_mud/book.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 23,
+        "y": 32,
+        "w": 33,
+        "h": 44
+      },
+      "sha256": "2bbf62bf160ffed8688c660ddeda61e51e200bfe75122a6a0ecfe242c26f49c6",
+      "hd": "decor-assets/hd/51b86c2ef0a5bc0de1d22378.webp",
+      "hdSha256": "51b86c2ef0a5bc0de1d223781053d683a8d6620c22573a9cd307296213dff9ca"
+    },
+    {
+      "file": "environment/gnomes/gnome_sleepy/wriggle-1.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 21,
+        "y": 32,
+        "w": 38,
+        "h": 44
+      },
+      "sha256": "76b202cb1e1604e04a6acb5f15d89038ed36c15bbf2ad55473929f6c91e23623",
+      "hd": "decor-assets/hd/acb99232e3a0caec9399672c.webp",
+      "hdSha256": "acb99232e3a0caec9399672c77c066fe76b30f4eb791135a710267fe1896abb2"
+    },
+    {
+      "file": "environment/gnomes/gnome_sleepy/wriggle-2.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 19,
+        "y": 32,
+        "w": 41,
+        "h": 44
+      },
+      "sha256": "db4b0ab0d458c5115c72817b2941074a7983404ff9425b02c9f305359e1d3e4f",
+      "hd": "decor-assets/hd/aa69b29b6c5014013187cf5a.webp",
+      "hdSha256": "aa69b29b6c5014013187cf5a932b61008a6df0340854437158a444575e5c89fe"
+    },
+    {
+      "file": "environment/gnomes/gnome_sleepy/fly.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 21,
+        "y": 32,
+        "w": 37,
+        "h": 44
+      },
+      "sha256": "dafc22de9c498e31e16fae419f7981ad34048c43ccd001abfd109fac1eeb3ebb",
+      "hd": "decor-assets/hd/6754a6208f0f8f3ed40aba47.webp",
+      "hdSha256": "6754a6208f0f8f3ed40aba475fc7be21217d0589580c2522ab2548f8300104f0"
+    },
+    {
+      "file": "environment/gnomes/gnome_sleepy/book.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 23,
+        "y": 32,
+        "w": 34,
+        "h": 44
+      },
+      "sha256": "bae2ab9de513f750415960e94da63ef44a885fdb6a7baecf23ce0111fe8624b7",
+      "hd": "decor-assets/hd/f1da19836bfc90389138ede5.webp",
+      "hdSha256": "f1da19836bfc90389138ede5ddf6a50abba2c65b95a6134081e336fb83dc48b2"
+    },
+    {
+      "file": "environment/gnomes/gnome_gold/wriggle-1.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 21,
+        "y": 32,
+        "w": 39,
+        "h": 44
+      },
+      "sha256": "48871f999c8a93a34703283cc3f31c329583c7420bfecfbcc610fb5e5ff2cc3a",
+      "hd": "decor-assets/hd/ffed71bcd4ea43fd7886540a.webp",
+      "hdSha256": "ffed71bcd4ea43fd7886540a3496206c9e63a8c11083c4852e1afed5437fe18f"
+    },
+    {
+      "file": "environment/gnomes/gnome_gold/wriggle-2.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 20,
+        "y": 32,
+        "w": 41,
+        "h": 44
+      },
+      "sha256": "3aebdaa4b7dd7841dd55a7971477c5b184af6ba6a7f66c4d6e6529872a8100ff",
+      "hd": "decor-assets/hd/0f3c9585e7e3e5efa44551ad.webp",
+      "hdSha256": "0f3c9585e7e3e5efa44551ad484a11bf80153d1de5fb9197613060f5d21c5728"
+    },
+    {
+      "file": "environment/gnomes/gnome_gold/fly.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 19,
+        "y": 32,
+        "w": 42,
+        "h": 44
+      },
+      "sha256": "49155828f281d362295921e40c8bd2ed70eacef0752a8c31964610a37e214566",
+      "hd": "decor-assets/hd/beecc4da7ec4a94ed9fd8e80.webp",
+      "hdSha256": "beecc4da7ec4a94ed9fd8e8076a1b188fc5808173a4cd7274359225e4b3b0347"
+    },
+    {
+      "file": "environment/gnomes/gnome_gold/book.png",
+      "width": 80,
+      "height": 80,
+      "pivotX": 40,
+      "pivotY": 76,
+      "bounds": {
+        "x": 23,
+        "y": 32,
+        "w": 33,
+        "h": 44
+      },
+      "sha256": "a396a8fd3dae1ae66a1b9ec4a56f079fd24d08a1d586f89a66a1e7febf899bc3",
+      "hd": "decor-assets/hd/c0fb57f8173dd525244af911.webp",
+      "hdSha256": "c0fb57f8173dd525244af911988aa9ce12dd3cd89dc40dcaac1793e48b9b1264"
+    },
+    {
+      "file": "decor-assets/native/ev_gnome_statue.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 11,
+        "y": 16,
+        "w": 42,
+        "h": 64
+      },
+      "sha256": "9cf3af8eb62a83502f679a5fecd37eae2bd9f82431a349391958d53ba7c551a4",
+      "hd": "decor-assets/hd/72deb86a314fd5abb228e3f6.webp",
+      "hdSha256": "72deb86a314fd5abb228e3f6c976313bb43ffc4bf9565454a0b0f4c98f2f0a35"
+    },
+    {
+      "file": "decor-assets/native/ev_gnome_statue_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 11,
+        "y": 16,
+        "w": 42,
+        "h": 64
+      },
+      "sha256": "591df8c00d1cc5addb5bfa239cc359c4388b2c09b38faf16a1dabac4e3ae46b8",
+      "hd": "decor-assets/hd/9fd449729755a7394e52f2ab.webp",
+      "hdSha256": "9fd449729755a7394e52f2ab5e99ae538c978a074b5a00529a2ce85e1d0fb3b0"
+    }
+  ]
+}

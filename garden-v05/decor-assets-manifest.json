@@ -28823,6 +28823,114 @@
       "framesIdentical": true,
       "artRevision": "authored-rare-fish-20261117",
       "master": "masters-items/rare-fish/ev_fish_tank.png"
+    },
+    {
+      "id": "ev_gnome_statue",
+      "file": "decor-assets/native/ev_gnome_statue.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 11,
+        "y": 16,
+        "w": 42,
+        "h": 64
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Tượng ma lùm",
+      "group": "Sổ ma lùm",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_gnome_statue_right.png",
+      "rightBounds": {
+        "x": 11,
+        "y": 16,
+        "w": 42,
+        "h": 64
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_gnome_statue_atlas.png",
+        "decor-assets/native/ev_gnome_statue_atlas.png",
+        "decor-assets/native/ev_gnome_statue_atlas.png",
+        "decor-assets/native/ev_gnome_statue_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_gnome_statue_atlas.png",
+        "decor-assets/native/ev_gnome_statue_atlas.png",
+        "decor-assets/native/ev_gnome_statue_atlas.png",
+        "decor-assets/native/ev_gnome_statue_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-gnome-20261119",
+      "master": "masters-items/gnomes/ev_gnome_statue.png"
     }
   ]
 }
