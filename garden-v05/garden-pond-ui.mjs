@@ -1,12 +1,12 @@
-import {POND_SCENERY} from './pond-art.mjs?v=26.29';
+import {POND_SCENERY} from './pond-art.mjs?v=26.30';
 export {POND_SCENERY};
 // Garden expansion phase 1 «Hồ nuôi» (docs/garden-expansion-plan.md §2.1, §6): the pond dock, the fishing game and the
 // pond art paths. Everything comes from the server's snapshot.pond (HPVNN garden pond core); the server keeps every
 // number and rule, this module only shows them and sends {action:'pond', kind, …}.
-import {DB} from './balance-data.mjs?v=26.29';
-import {el, button, closeOnBackdrop, num, duration, itemDisplayName, itemArtKey, itemArtVisual, visualItemIcon, icon, packTotal} from './ui-utils.mjs?v=26.29';
-import {pixelIcon, ICONS, costChips} from './pixel-icons.mjs?v=26.29';
-import {flowArtSpec} from './flow-item-ui.mjs?v=26.29';
+import {DB} from './balance-data.mjs?v=26.30';
+import {el, button, closeOnBackdrop, num, duration, itemDisplayName, itemArtKey, itemArtVisual, visualItemIcon, icon, packTotal} from './ui-utils.mjs?v=26.30';
+import {pixelIcon, ICONS, costChips} from './pixel-icons.mjs?v=26.30';
+import {flowArtSpec} from './flow-item-ui.mjs?v=26.30';
 
 export const POND_LEVEL = 130;
 export const POND_TIERS = Object.freeze(DB.expansions.filter(e => e.kind === 'pond'));
@@ -134,7 +134,7 @@ export function pondReceiptText(receipt) {
  * primary buys the packs (`buy(storeId, packs)` resolves true once paid; ctx.catalog, ctx.galleons) and fills them; the
  * portrait shows the store price and `openStore(storeId)` opens the store on that item (creatures: their ration).
  */
-export function createPondDock({dock, items, act, openCast, care, buy = null, openStore = null}) {
+export function createPondDock({dock, items, act, openCast, care, buy = null, openStore = null, openNight = null}) {
  let section = 'fish', fry = 'carp', crop = null, pet = null, working = false;
  const actionButton = (name, fallback, label, short, fn, {disabled = false, id} = {}) => {
   const b = button('', fn, {class: 'pond-tool', disabled, id, 'aria-label': label, title: label});
@@ -251,6 +251,7 @@ export function createPondDock({dock, items, act, openCast, care, buy = null, op
     // «Rải rong cho cá» (owner 18/11/2026): 5 Rong thủy quái, every growing lot a quarter sooner, once a day (server pond `feed`).
     ...(lotTiles(pond, now).some(l => l.state === 'growing') && ctx.rong >= 5 && !ctx.fed ? [actionButton('algae', 'quill', 'Rải rong cho cá · 5 Rong thủy quái', 'Rải rong', () => act({action: 'pond', kind: 'feed'}, 'Đã rải rong: cá lớn nhanh hơn.'), {id: 'pondFeed'})] : []),
     actionButton('rod', 'quill', a.castOpen ? 'Câu cá' : 'Hôm nay đã câu · mai câu tiếp', a.castOpen ? 'Câu' : 'Đã câu', () => openCast(), {disabled: !a.castOpen, id: 'pondCast'}),
+    ...(openNight ? [actionButton('night', 'quill', 'Hồ sâu về đêm · khách ghé và hướng dẫn', 'Khách đêm', () => openNight(), {id: 'pondNight'})] : []), // mở rộng 2 C
    ]),
    go,
    el('div', {class: 'seed-side'}, [tray]),
