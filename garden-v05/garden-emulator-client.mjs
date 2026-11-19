@@ -1,4 +1,4 @@
-import {packTotal} from './ui-utils.mjs?v=26.28';
+import {packTotal} from './ui-utils.mjs?v=26.29';
 const PROJECT='demo-hpvnn-garden', UID='garden-demo-member';
 // ?functionsPort=5002: a second Functions emulator beside the shared Firestore/Auth one (one per worktree).
 const PORT=/^\d{4,5}$/.test(new URLSearchParams(globalThis.location?.search||'').get('functionsPort')||'')?new URLSearchParams(globalThis.location.search).get('functionsPort'):'5001';
@@ -37,6 +37,8 @@ export function createGardenClient(transport){
   frame:frameKey=>queue(async()=>{const r=await transport('setHagridFlooFrame',{frameKey});if(snapshot&&r?.frames)snapshot={...snapshot,flooFrames:{frames:r.frames,worn:r.worn}};return r;}),
   // HPH's in-game ACP (manageHagridGardenSales): its own answer.
   sales:data=>queue(()=>transport('manageHagridGardenSales',data)),
+  // «Bảng cân bí» (hagridPumpkinBoard): {week:'this'|'last'} → top 50 + me; its own answer.
+  pumpkinBoard:data=>queue(()=>transport('hagridPumpkinBoard',data)),
   // «Chữa cháy» (extinguishHagridGarden): pay Galleons to put a fire out, own garden or the one being visited.
   fireOut:data=>queue(()=>transport('extinguishHagridGarden',{...data,requestId:requestId()})),
   // Quầy chợ bác Hagrid (sellHagridGardenCrops): {cropId: n} and the total the player saw; items null = the one-time xả kho.

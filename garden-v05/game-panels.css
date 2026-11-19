@@ -837,6 +837,33 @@
 #gameShell .soil-guide-row.is-mine{background:#3A6152}
 #gameShell .gnome-guide .soil-guide-row{grid-template-columns:minmax(80px,22%) minmax(0,1fr);gap:8px;padding:6px 8px}
 #gameShell .gnome-guide .soil-guide-row>span:first-child{color:#F5D69A;font-weight:700}#gameShell .gnome-guide .soil-guide-row>span+span::before{content:none} /* Dọn ma lùm: short labels, long answers */
+/* Mở rộng 2 B «Bí rợ bự chảng»: weight + 7 day dots, four care cells, the board as separate cells (podium glow). */
+#gameShell .pumpkin-guide .soil-guide-row{grid-template-columns:minmax(80px,22%) minmax(0,1fr);gap:8px;padding:6px 8px}
+#gameShell .pumpkin-guide .soil-guide-row>span:first-child{color:#F5D69A;font-weight:700}#gameShell .pumpkin-guide .soil-guide-row>span+span::before{content:none}
+#gameShell .pumpkin-head{display:grid;justify-items:center;gap:4px;margin:0 0 10px;text-align:center}
+#gameShell .pumpkin-kg{font-size:22px;color:#F5D69A}
+#gameShell .pumpkin-dots{display:flex;gap:6px}
+#gameShell .pumpkin-dot{display:grid;justify-items:center;gap:2px;font-size:11px;color:#C9D6D0}
+#gameShell .pumpkin-dot i{width:12px;height:12px;border-radius:50%;border:1px solid #735044;background:#231F2E}
+#gameShell .pumpkin-dot.is-done i{background:#7FB65A;border-color:#7FB65A}
+#gameShell .pumpkin-dot.is-miss i{background:#8A3B2B;border-color:#8A3B2B}
+#gameShell .pumpkin-dot.is-today i{border-color:#F5D69A;box-shadow:0 0 0 1px #F5D69A}
+#gameShell :is(.pumpkin-actions,.pumpkin-feeds){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#gameShell :is(.pumpkin-action,.pumpkin-feed){display:grid;gap:2px;padding:8px 10px;border:0;border-radius:6px;background:#2E5446;color:#E8F0ED;text-align:left;font:inherit;cursor:pointer}
+#gameShell :is(.pumpkin-action,.pumpkin-feed) small{color:#C9D6D0}
+#gameShell .pumpkin-action:disabled{opacity:.55;cursor:default}
+#gameShell :is(.pumpkin-claim,.pumpkin-plant){display:block;width:100%;margin:0 0 10px}
+#gameShell .pumpkin-weeks{margin:0 0 8px}
+#gameShell .pumpkin-board{display:grid;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+#gameShell .pumpkin-board.is-mine{margin-top:10px}
+#gameShell .pumpkin-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:#2E5446;color:#E8F0ED}
+#gameShell .pumpkin-row.is-me{background:#3A6152}
+#gameShell .pumpkin-row small{color:#C9D6D0}
+#gameShell .pumpkin-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gameShell .pumpkin-rank{color:#F5D69A;text-align:center}
+#gameShell .pumpkin-row.is-rank-1{box-shadow:0 0 10px rgba(245,214,154,.55)}
+#gameShell .pumpkin-row.is-rank-2{box-shadow:0 0 8px rgba(214,220,230,.45)}
+#gameShell .pumpkin-row.is-rank-3{box-shadow:0 0 8px rgba(205,140,80,.45)}
 #gameShell .soil-guide-row>.is-tier{color:#F5D69A;font-weight:700}
 @media(max-width:640px){#gameShell .soil-guide-table.is-wide .soil-guide-row{grid-template-columns:1fr;gap:2px}#gameShell .soil-guide-table.is-wide .soil-guide-row.is-head{display:none}#gameShell .soil-guide-table.is-wide .soil-guide-row>span:first-child{color:#F5D69A;font-weight:700}#gameShell .soil-guide-table.is-wide .soil-guide-row>span+span::before{content:attr(data-label) ": ";color:#C9D3C4}}
 @media(max-width:420px){#gameShell .soil-guide-row{grid-template-columns:1fr;gap:2px}#gameShell .soil-guide-row.is-head{display:none}#gameShell .soil-guide-row>span:first-child{color:#F5D69A;font-weight:700}#gameShell .soil-guide-row>span+span::before{content:attr(data-label) ": ";color:#C9D3C4}}
