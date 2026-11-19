@@ -24,6 +24,8 @@ test('visitors here: only while the visit lasts, minus tonight\'s taken; a host 
  assert.deepEqual(visitorsHere(null, t), []);
  assert.deepEqual(visitorsHere(view, Date.UTC(2026, 10, 21, 5)), [], 'daytime');
  assert.deepEqual([giftsLeft(view, t), giftsLeft({...view, night: '2026-11-19'}, t)], [1, 2]);
+ // The emulator QA clock: the view's qaShift moves the client's clock like the server's.
+ assert.deepEqual(visitorsHere({...view, visits: [], qaShift: -4 * 3600000}, t + 4 * 3600000).map(v => v.id), ['squid:0']);
 });
 
 test('frames, files and the receipt line', () => {

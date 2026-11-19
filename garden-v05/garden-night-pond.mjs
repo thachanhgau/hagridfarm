@@ -58,16 +58,19 @@ export function nightSchedule(key) {
  return visits.sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
 }
 
+// The emulator's QA clock (server GARDEN_QA_NIGHT_MINUTES, sent as view.qaShift); 0 in production.
+const shifted = (view, now) => now + (Number.isFinite(view?.qaShift) ? view.qaShift : 0);
 /** Visitors at the pond now: [{id, kind, at, until}], without the ones this account was gifted tonight. */
-export function visitorsHere(view, now, skip = new Set()) {
+export function visitorsHere(view, realNow, skip = new Set()) {
  if (!view) return [];
+ const now = shifted(view, realNow);
  const key = nightKeyAt(now);
  if (!key) return [];
  const taken = new Set(!view.host && view.night === key ? (view.visits || []).filter(v => v.taken).map(v => v.id) : []);
  return nightSchedule(key).filter(v => v.at <= now && now < v.until && !taken.has(v.id) && !skip.has(v.id));
 }
 /** Gifts left tonight for this account (the view's count, reset when the night changes). */
-export const giftsLeft = (view, now) => Math.max(0, (view?.perNight || GIFTS_PER_NIGHT) - (view?.night === nightKeyAt(now) ? view?.taken || 0 : 0));
+export const giftsLeft = (view, now) => Math.max(0, (view?.perNight || GIFTS_PER_NIGHT) - (view?.night === nightKeyAt(shifted(view, now)) ? view?.taken || 0 : 0));
 
 // Art (build-night-pond-art.mjs). The scene draws the code fallback below while a frame is missing.
 export const nightFile = frame => `environment/night-pond/${frame}.png`;
@@ -118,7 +121,8 @@ const rows = (head, list) => el('div', {class: 'soil-guide-table', role: 'table'
  ...list.map(cells => el('div', {class: 'soil-guide-row', role: 'row'}, cells.map((text, i) => el('span', {role: 'cell', 'data-label': head[i], text})))),
 ]);
 
-function tonightTab(view, now) {
+function tonightTab(view, realNow) {
+ const now = shifted(view, realNow);
  const key = nightKeyAt(now) ?? new Date(now + VN_OFFSET).toISOString().slice(0, 10);
  const taken = new Set(!view?.host && view?.night === key ? (view.visits || []).filter(v => v.taken).map(v => v.id) : []);
  const state = v => taken.has(v.id) ? 'Đã nhận quà' : now >= v.until ? 'Đã về' : now >= v.at ? 'Đang ở hồ' : 'Chưa tới';
