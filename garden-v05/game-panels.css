@@ -859,6 +859,8 @@
 #gameShell .pumpkin-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:#2E5446;color:#E8F0ED}
 #gameShell .pumpkin-row.is-me{background:#3A6152}
 #gameShell .pumpkin-row small{color:#C9D6D0}
+#gameShell .pumpkin-row:has(.pumpkin-hide){grid-template-columns:28px minmax(0,1fr) auto auto auto}
+#gameShell .pumpkin-hide{min-height:32px;padding:0 10px;border:0;border-radius:6px;background:#7A3B32;color:#FFF;font:inherit;font-size:12px}
 #gameShell .pumpkin-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #gameShell .pumpkin-rank{color:#F5D69A;text-align:center}
 #gameShell .pumpkin-row.is-rank-1{box-shadow:0 0 10px rgba(245,214,154,.55)}

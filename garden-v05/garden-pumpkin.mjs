@@ -106,7 +106,7 @@ function feedTab(tray, ctx) {
    [el('strong', {text: itemDisplayName(id, id)}), el('small', {text: `Còn ${n}`})])))];
 }
 
-function boardTab(board, which) {
+function boardTab(board, which, hide) {
  if (!board) return [el('small', {class: 'pond-label', text: 'Đang mở Bảng cân bí…'})];
  if (board.error) return [el('small', {class: 'pond-label', text: board.error})];
  const head = el('small', {class: 'pond-label', text: `${which === 'last' ? 'Tuần trước' : 'Tuần này'} · ${board.total || 0} trái bí${board.weighed ? ' · đã cân' : ' · chưa cân'}`});
@@ -114,6 +114,7 @@ function boardTab(board, which) {
  const cell = r => el('li', {class: 'pumpkin-row' + (r.rank <= 3 ? ` is-podium is-rank-${r.rank}` : '') + (r.uid === board.me?.uid ? ' is-me' : '')}, [
   el('b', {class: 'pumpkin-rank', text: String(r.rank)}), el('span', {class: 'pumpkin-name', text: r.name || 'Phù thủy'}),
   el('span', {class: 'pumpkin-row-kg', text: kgText(r.kg) + (r.cracked ? ' · nứt' : '')}), el('small', {text: `${r.cheers || 0} cổ vũ`}),
+  ...(hide ? [el('button', {type: 'button', class: 'pumpkin-hide', text: 'Ẩn', onclick: () => hide(board.week, r.uid)})] : []),
  ]);
  const list = el('ol', {class: 'pumpkin-board'}, board.rows.map(cell));
  const mine = board.me && !board.rows.some(r => r.uid === board.me.uid) ? [el('ol', {class: 'pumpkin-board is-mine'}, [cell(board.me)])] : [];
@@ -136,7 +137,7 @@ function guideTab(view) {
 }
 
 /** One frame, one segmented row: «Chăm bí» | «Bảng cân bí» | «Hướng dẫn».
- * opts: {view, dayKey, inventory, claim(command) → Promise<{ok}>, board(data) → Promise, gnome(), onDone()} */
+ * opts: {view, dayKey, inventory, claim(command) → Promise<{ok}>, board(data) → Promise, admin (HPH: «Ẩn» per board row), gnome(), onDone()} */
 export function openPumpkin(opts, tab = 'care') {
  const content = el('div', {class: 'soil-guide-body pumpkin-body'});
  const seg = el('div', {class: 'creature-seg soil-guide-seg', role: 'tablist', 'aria-label': 'Bí rợ bự chảng'});
@@ -152,6 +153,8 @@ export function openPumpkin(opts, tab = 'care') {
   boards[w] = null;
   opts.board({week: w}).then(b => { boards[w] = b; }, e => { boards[w] = {error: e?.message || 'Không mở được Bảng cân bí.'}; }).finally(() => current === 'board' && show('board'));
  };
+ // ACP: the server checks shout_admins and audits; the row leaves the board on reload.
+ const hide = opts.admin ? (week, uid) => opts.board({mode: 'hide', week, uid}).then(() => { delete boards[which]; show('board'); }, e => { boards[which] = {error: e?.message || 'Không ẩn được dòng.'}; show('board'); }) : null;
  const show = id => {
   current = id;
   const tray = pumpkinTray(opts.view, opts.dayKey, opts.inventory?.() ?? {});
@@ -159,7 +162,7 @@ export function openPumpkin(opts, tab = 'care') {
    loadBoard(which);
    const weeks = el('div', {class: 'creature-seg pumpkin-weeks', role: 'tablist'}, [['this', 'Tuần này'], ['last', 'Tuần trước']].map(([w, text]) =>
     el('button', {type: 'button', role: 'tab', 'aria-selected': String(w === which), text, onclick: () => { which = w; show('board'); }})));
-   content.replaceChildren(weeks, ...boardTab(boards[which], which));
+   content.replaceChildren(weeks, ...boardTab(boards[which], which, hide));
   } else content.replaceChildren(...(id === 'guide' ? guideTab(opts.view) : !tray ? [] : feeding ? feedTab(tray, ctx) : careTab(tray, ctx)));
   for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
  };

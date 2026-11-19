@@ -479,7 +479,7 @@ function pumpkinRender(){const host=activeTourSnapshot?.visit?.pumpkin,v=current
 const pumpkinGnomeHint=()=>message('Giữ con ma lùm ngồi trên bí, kéo tay quay một vòng rồi thả để đuổi nó.');
 function openPumpkinBox(tab){if(!pumpkinKit||!currentPumpkin())return;audio.play('care');
  pumpkinKit.openPumpkin({view:currentPumpkin(),getView:currentPumpkin,dayKey:new Date(Date.now()+serverOffset+7*3600000).toISOString().slice(0,10),inventory:()=>state.inventory,
-  claim:c=>serverClaim(c,'care').then(r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));draw();return r;}),board:d=>wallet.pumpkinBoard(d),gnome:pumpkinGnomeHint},tab);}
+  claim:c=>serverClaim(c,'care').then(r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));draw();return r;}),board:d=>wallet.pumpkinBoard(d),admin:!!wallet?.snapshot?.saleAdmin,gnome:pumpkinGnomeHint},tab);}
 function pumpkinVisitTap(){const p=activeTourSnapshot?.visit?.pumpkin,t=activeTourSnapshot?.tour;if(!p||!pumpkinKit||!t)return;
  const cheer=()=>serverClaim({action:'pumpkin',care:'cheer',target:t.uid},'care').then(r=>{if(!r.ok)return;p.cheered=true;p.cheers=r.receipt?.pumpkin?.cheers??p.cheers+1;message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));});
  message(`Bí của ${t.ownerName} nặng ${pumpkinKit.kgText(p.kg)}${p.cracked?' · đã nứt':''} · ${p.cheers||0} lượt cổ vũ${p.cheered?' · hôm nay bạn đã cổ vũ':''}.`,null,p.cheered?null:{label:'Cổ vũ',run:cheer});}
