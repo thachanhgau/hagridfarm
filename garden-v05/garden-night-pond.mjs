@@ -70,6 +70,7 @@ export function visitorsHere(view, realNow, skip = new Set()) {
  return nightSchedule(key).filter(v => v.at <= now && now < v.until && !taken.has(v.id) && !skip.has(v.id));
 }
 /** Gifts left tonight for this account (the view's count, reset when the night changes). */
+// giftsLeft takes the real clock (it applies view.qaShift itself), like visitorsHere.
 export const giftsLeft = (view, now) => Math.max(0, (view?.perNight || GIFTS_PER_NIGHT) - (view?.night === nightKeyAt(shifted(view, now)) ? view?.taken || 0 : 0));
 
 // Art (build-night-pond-art.mjs). The scene draws the code fallback below while a frame is missing.
@@ -127,7 +128,7 @@ function tonightTab(view, realNow) {
  const taken = new Set(!view?.host && view?.night === key ? (view.visits || []).filter(v => v.taken).map(v => v.id) : []);
  const state = v => taken.has(v.id) ? 'Đã nhận quà' : now >= v.until ? 'Đã về' : now >= v.at ? 'Đang ở hồ' : 'Chưa tới';
  return [rows(['Khách', 'Giờ ghé', 'Quà', 'Lúc này'], nightSchedule(key).map(v => [VISITORS[v.kind].name, `${hhmm(v.at)} – ${hhmm(v.until)}`, view?.host ? 'Chỉ ở vườn của chủ' : VISITORS[v.kind].gift, state(v)])),
-  rows(['Đêm', 'Quà còn nhận'], [[fullMoon(key) ? 'Trăng tròn: người cá ghé hai lần' : 'Đêm thường', view?.host ? 'Không có quà khi đi thăm' : `${giftsLeft(view, now)}/${view?.perNight || GIFTS_PER_NIGHT}`]])];
+  rows(['Đêm', 'Quà còn nhận'], [[fullMoon(key) ? 'Trăng tròn: người cá ghé hai lần' : 'Đêm thường', view?.host ? 'Không có quà khi đi thăm' : `${giftsLeft(view, realNow)}/${view?.perNight || GIFTS_PER_NIGHT}`]])];
 }
 
 function guideTab(view) {
