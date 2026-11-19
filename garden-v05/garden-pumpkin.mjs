@@ -5,7 +5,9 @@ import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.29';
 import {iconButton} from './pixel-icons.mjs?v=26.29';
 
 const DAY = 86_400_000;
-export const PUMPKIN_PATCH = Object.freeze({col: 0, row: 7, cols: 2, rows: 2}); // beside Hagrid's hut (col 0 row 4)
+// Hut yard, on the grass between the two paths south-east of the owl post (col 1 row 8): clear of the owl, Hagrid,
+// Thửa 1 and every default decoration home (the first spot, col 0 row 7, stood under the owl post).
+export const PUMPKIN_PATCH = Object.freeze({col: 3, row: 9, cols: 2, rows: 2});
 export const CARE_LABEL = Object.freeze({water: 'Tưới', cover: 'Che sương', gnome: 'Đuổi ma lùm', feed: 'Bón'});
 export const DAY_NAMES = Object.freeze(['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
 const CUP_LABEL = ['Cúp vàng', 'Cúp bạc', 'Cúp đồng'];

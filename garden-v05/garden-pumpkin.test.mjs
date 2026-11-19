@@ -56,3 +56,13 @@ test('the sowing day is never a missed dot (the server does not count it)', () =
  const tray = pumpkinTray(view(p), '2026-11-19', {});
  assert.deepEqual(tray.dots.slice(0, 4).map(d => d.state), ['empty', 'empty', 'miss', 'today']);
 });
+
+test('the pumpkin patch overlaps no wizard scenery and no default decoration home', async () => {
+ const {PUMPKIN_PATCH: P} = await import('./garden-pumpkin.mjs');
+ const {DECORATION_LAYOUT} = await import('./default-decor.mjs');
+ const {WIZARD_LAYOUT} = await import('./wizard-scenery.mjs');
+ const rects = [...Object.entries(DECORATION_LAYOUT).map(([id, d]) => [id, d.col, d.row, d.width, d.height]),
+  ...Object.values(WIZARD_LAYOUT).map(w => [w.id, w.col - 0.5, w.row - 0.5, 1, 1]), ['hut', -1.5, 2.5, 3, 3]];
+ const x = P.col - 0.5, y = P.row - 0.5; // cells are centred on whole numbers
+ assert.deepEqual(rects.filter(([, rx, ry, w, h]) => x < rx + w && x + P.cols > rx && y < ry + h && y + P.rows > ry).map(r => r[0]), []);
+});
