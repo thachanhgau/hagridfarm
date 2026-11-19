@@ -61,10 +61,12 @@ export const nightFile = frame => `environment/night-pond/${frame}.png`;
 export const NIGHT_FRAMES = Object.freeze(['squid-rise', 'squid-sink', 'ripple', 'merperson-sit', 'merperson-sing', 'merperson-rise']);
 export const NIGHT_FILES = NIGHT_FRAMES.map(nightFile);
 export const NIGHT_FRAME = Object.freeze({width: 96, height: 96, pivotX: 48, pivotY: 80});
-/** The frame a visitor shows at `tick` ms: the squid rises then sinks, the merperson sits then sings. */
-export function visitorFrame(kind, tick) {
- const phase = Math.floor(tick / 1400) % 2;
- return kind === 'squid' ? (phase ? 'squid-sink' : 'squid-rise') : (phase ? 'merperson-sing' : 'merperson-sit');
+/** The frame a visit shows at `tick` ms: the squid rises, sinks, leaves a ripple; the merperson sits and sings on the
+ * rock, and on the full moon's second visit rises from the water. Every frame carries its own water ellipse. */
+export function visitorFrame({id, kind}, tick) {
+ const phase = Math.floor(tick / 1400);
+ if (kind === 'squid') return ['squid-rise', 'squid-sink', 'ripple'][phase % 3];
+ return id === 'merperson:1' ? 'merperson-rise' : phase % 2 ? 'merperson-sing' : 'merperson-sit';
 }
 
 /** Code fallback, feet (water line) at x, y. */

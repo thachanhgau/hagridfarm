@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "c3c14cb7f7e1",
+  "revision": "50d6e9ee40dc",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -20642,6 +20642,66 @@
       "sha256": "bfec26aa1294fa91c462d5dddc5562b43cd24f7c2e474e44fd2036ede5b3476b"
     },
     {
+      "source": "environment/night-pond/merperson-rise.png",
+      "file": "runtime-webp/environment/night-pond/merperson-rise.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 9975,
+      "bytes": 7824,
+      "sourceSha256": "b86abb8691b7bc59c55212f9208fd23b03e9ecdf0e7580de74ce27aab53094b0",
+      "sha256": "2816aa37400c537373b31d477a758689dc6a36f84b0a107b4019277c0b17ec19"
+    },
+    {
+      "source": "environment/night-pond/merperson-sing.png",
+      "file": "runtime-webp/environment/night-pond/merperson-sing.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 11633,
+      "bytes": 9270,
+      "sourceSha256": "5736a040f960dfae364f4a929b197d43093f60a02c35dc965d289abed084c0a1",
+      "sha256": "15ba9932a828cd4ea9587e6d537ef5283bbba3f37b7e75e44387fdee533551fe"
+    },
+    {
+      "source": "environment/night-pond/merperson-sit.png",
+      "file": "runtime-webp/environment/night-pond/merperson-sit.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 11252,
+      "bytes": 8952,
+      "sourceSha256": "b1496edf150236cbfcff0481f4abdcb08c47896fd1f9ed7c2dd4934a323d9061",
+      "sha256": "4edc10150d67a4881d0a000b52ce40104bdd7f0528145598d3f65f0ce1a8dded"
+    },
+    {
+      "source": "environment/night-pond/ripple.png",
+      "file": "runtime-webp/environment/night-pond/ripple.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 5111,
+      "bytes": 3940,
+      "sourceSha256": "c0ae35b0435fffdd19e5460a73158d2d398b88be88bef25f8686a8d0c61238b2",
+      "sha256": "edae34933eeec28c2151d1de549c05e0ae0987b7ee6cc5d4558c644913ff05f7"
+    },
+    {
+      "source": "environment/night-pond/squid-rise.png",
+      "file": "runtime-webp/environment/night-pond/squid-rise.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 12635,
+      "bytes": 10060,
+      "sourceSha256": "66351047936fdce467bce854d13f381d8848fb9d926cc49002c5fb0c0a564e68",
+      "sha256": "b1f5e3febd0467b03487c1010e7eaabdae682cedacf0640b6f796f1fc1576c37"
+    },
+    {
+      "source": "environment/night-pond/squid-sink.png",
+      "file": "runtime-webp/environment/night-pond/squid-sink.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 6293,
+      "bytes": 4920,
+      "sourceSha256": "9082e30c6f55cfeda781c07d76d8a5e7dd6df3281531a20f7a9710ddb2696f66",
+      "sha256": "e9c3aa399259e42394d5149d27d70058a99b6a31fb8d36cd5c6a3d94fb2135d6"
+    },
+    {
       "source": "environment/plot-props/book_stand.png",
       "file": "runtime-webp/environment/plot-props/book_stand.webp",
       "width": 64,
@@ -23604,6 +23664,11 @@
       "sha256": "34b3932a7cad453a864c5f3e577ced30bb0f5d42a7e63aecbd8664cffcc7d0c7"
     },
     {
+      "file": "decor-assets/hd/34c7c762aa984ddab853e8a6.webp",
+      "bytes": 6026,
+      "sha256": "34c7c762aa984ddab853e8a64d50611562be265b0270f24540ca83004f024beb"
+    },
+    {
       "file": "decor-assets/hd/34e5093f967e0971351e5009.webp",
       "bytes": 1648,
       "sha256": "34e5093f967e0971351e5009ca27f6dcceafc4742e10ae7f4d90cd7cf6f96d29"
@@ -24839,6 +24904,11 @@
       "sha256": "5771e7a5c2b9074ce65363db6c3670b3bf94b0d5c60bcde6f6f66c133e94dbac"
     },
     {
+      "file": "decor-assets/hd/57835705a1d34a1c12dd571b.webp",
+      "bytes": 16346,
+      "sha256": "57835705a1d34a1c12dd571b9ad157407a87aecb80b49f5b786cbafcce8a26ab"
+    },
+    {
       "file": "decor-assets/hd/5799e1901f47ca2c83ff97aa.webp",
       "bytes": 1008,
       "sha256": "5799e1901f47ca2c83ff97aa83e64777491258fe22424c2bcb5bb8d44fe76baf"
@@ -25689,6 +25759,11 @@
       "sha256": "74583908c599aa17501288eb2b33906c1e837827d2af70981c6a9b7f5ab08757"
     },
     {
+      "file": "decor-assets/hd/7473fee59ecede2b344d7333.webp",
+      "bytes": 15128,
+      "sha256": "7473fee59ecede2b344d73335759a318a5a0c9004ae222119dd1cb6a5826437f"
+    },
+    {
       "file": "decor-assets/hd/747da330f44d387f27da4104.webp",
       "bytes": 1986,
       "sha256": "747da330f44d387f27da41046b6b58b09628781791315a9fa76efaa72fbb1ce7"
@@ -25897,6 +25972,11 @@
       "file": "decor-assets/hd/79327913532cc4dc23daa2f1.webp",
       "bytes": 2872,
       "sha256": "79327913532cc4dc23daa2f1d346d64d3765286fa50db5acc7764f25beb7a299"
+    },
+    {
+      "file": "decor-assets/hd/795070f27734dd025ea5498c.webp",
+      "bytes": 18402,
+      "sha256": "795070f27734dd025ea5498c88154c5bc64d6e97c21454592dce3b19e31ea8bf"
     },
     {
       "file": "decor-assets/hd/7974472ee8976abe7961547c.webp",
@@ -26162,6 +26242,11 @@
       "file": "decor-assets/hd/7f8aef3367eefde048a97012.webp",
       "bytes": 9784,
       "sha256": "7f8aef3367eefde048a970129b75df634d2a4bbe8c22a0858337e4666aa07295"
+    },
+    {
+      "file": "decor-assets/hd/7fe9c4aa4bf2bb942293ee6d.webp",
+      "bytes": 8636,
+      "sha256": "7fe9c4aa4bf2bb942293ee6d2424dbbd485148d512badbb5ddc73ed96af58d87"
     },
     {
       "file": "decor-assets/hd/7feca9cc30d8ab85436bf99e.webp",
@@ -28824,6 +28909,11 @@
       "sha256": "c81dcb6566b0f8508aa53bc6b001c7a25c74486dbbc91f02df79eeac70b67f04"
     },
     {
+      "file": "decor-assets/hd/c81de0d0f133dfbd31006bae.webp",
+      "bytes": 12634,
+      "sha256": "c81de0d0f133dfbd31006bae6a55c8204e9beeb5a6ddd706b2cd1995fca9d8a6"
+    },
+    {
       "file": "decor-assets/hd/c86205ed39f5f0d8d9c3ba86.webp",
       "bytes": 2580,
       "sha256": "c86205ed39f5f0d8d9c3ba860b3030dd77bf84162eca8809ffe2c921b58bb554"
@@ -31280,11 +31370,11 @@
     }
   ],
   "totals": {
-    "converted": 2168,
-    "existingWebp": 1915,
-    "originalBytes": 30256251,
-    "webpBytes": 25797412,
-    "savedBytes": 4458839,
-    "savedPercent": 14.74
+    "converted": 2174,
+    "existingWebp": 1921,
+    "originalBytes": 30390322,
+    "webpBytes": 25919550,
+    "savedBytes": 4470772,
+    "savedPercent": 14.71
   }
 }

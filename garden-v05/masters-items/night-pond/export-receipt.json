@@ -1,0 +1,102 @@
+{
+  "pipeline": "ImageGen master → own-colour Lanczos HD WebP (no palette snap or quantise) → decoded HD Lanczos native with binary alpha >=128",
+  "scale": 0.2359249329758713,
+  "frames": [
+    {
+      "file": "environment/night-pond/squid-rise.png",
+      "width": 96,
+      "height": 96,
+      "pivotX": 48,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 4,
+        "w": 86,
+        "h": 86
+      },
+      "sha256": "66351047936fdce467bce854d13f381d8848fb9d926cc49002c5fb0c0a564e68",
+      "hd": "decor-assets/hd/795070f27734dd025ea5498c.webp",
+      "hdSha256": "795070f27734dd025ea5498c88154c5bc64d6e97c21454592dce3b19e31ea8bf"
+    },
+    {
+      "file": "environment/night-pond/squid-sink.png",
+      "width": 96,
+      "height": 96,
+      "pivotX": 48,
+      "pivotY": 80,
+      "bounds": {
+        "x": 4,
+        "y": 59,
+        "w": 88,
+        "h": 31
+      },
+      "sha256": "9082e30c6f55cfeda781c07d76d8a5e7dd6df3281531a20f7a9710ddb2696f66",
+      "hd": "decor-assets/hd/7fe9c4aa4bf2bb942293ee6d.webp",
+      "hdSha256": "7fe9c4aa4bf2bb942293ee6d2424dbbd485148d512badbb5ddc73ed96af58d87"
+    },
+    {
+      "file": "environment/night-pond/ripple.png",
+      "width": 96,
+      "height": 96,
+      "pivotX": 48,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 65,
+        "w": 85,
+        "h": 25
+      },
+      "sha256": "c0ae35b0435fffdd19e5460a73158d2d398b88be88bef25f8686a8d0c61238b2",
+      "hd": "decor-assets/hd/34c7c762aa984ddab853e8a6.webp",
+      "hdSha256": "34c7c762aa984ddab853e8a64d50611562be265b0270f24540ca83004f024beb"
+    },
+    {
+      "file": "environment/night-pond/merperson-sit.png",
+      "width": 96,
+      "height": 96,
+      "pivotX": 48,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 13,
+        "w": 85,
+        "h": 77
+      },
+      "sha256": "b1496edf150236cbfcff0481f4abdcb08c47896fd1f9ed7c2dd4934a323d9061",
+      "hd": "decor-assets/hd/7473fee59ecede2b344d7333.webp",
+      "hdSha256": "7473fee59ecede2b344d73335759a318a5a0c9004ae222119dd1cb6a5826437f"
+    },
+    {
+      "file": "environment/night-pond/merperson-sing.png",
+      "width": 96,
+      "height": 96,
+      "pivotX": 48,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 10,
+        "w": 85,
+        "h": 80
+      },
+      "sha256": "5736a040f960dfae364f4a929b197d43093f60a02c35dc965d289abed084c0a1",
+      "hd": "decor-assets/hd/57835705a1d34a1c12dd571b.webp",
+      "hdSha256": "57835705a1d34a1c12dd571b9ad157407a87aecb80b49f5b786cbafcce8a26ab"
+    },
+    {
+      "file": "environment/night-pond/merperson-rise.png",
+      "width": 96,
+      "height": 96,
+      "pivotX": 48,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 24,
+        "w": 86,
+        "h": 66
+      },
+      "sha256": "b86abb8691b7bc59c55212f9208fd23b03e9ecdf0e7580de74ce27aab53094b0",
+      "hd": "decor-assets/hd/c81de0d0f133dfbd31006bae.webp",
+      "hdSha256": "c81de0d0f133dfbd31006bae6a55c8204e9beeb5a6ddd706b2cd1995fca9d8a6"
+    }
+  ]
+}

@@ -1312,19 +1312,17 @@ export async function createGarden(canvas, options = {}) {
   }
 
   // Mở rộng 2 C «Hồ sâu về đêm»: the squid rises in the middle of the water, the merperson sits on the near bank
-  // (the water ellipse of drawPondLife: centre y − 32·footLift, radii 50k × 18k). Each stands on a night ripple.
+  // (the water ellipse of drawPondLife: centre y − 32·footLift, radii 50k × 18k). Each frame has its own night water.
   function nightVisitorObjects(night, at, tier, tick = 0) {
     const k = tierScale(tier), [x, y] = iso(...at), cy = y - 32 * footLift(orientedFootprint(tierFootprint(tier), 'right')), rx = 50 * k, ry = 18 * k;
     const spot = {squid: [0.05, -0.2], merperson: [-0.62, 0.55]};
     return night.visitors.map((visitor) => {
-      const [u, v] = spot[visitor.kind], vx = Math.round(x + u * rx), vy = Math.round(cy + v * ry), frame = night.kit.visitorFrame(visitor.kind, tick);
-      const file = night.kit.nightFile(frame), ripple = night.kit.nightFile('ripple');
+      const [u, v] = spot[visitor.kind], vx = Math.round(x + u * rx), vy = Math.round(cy + v * ry), frame = night.kit.visitorFrame(visitor, tick);
+      const file = night.kit.nightFile(frame);
       nightHits.push({id: visitor.id, kind: visitor.kind, xy: [vx, vy]});
       return {kind: 'fx', id: `night:${visitor.id}`, xy: [vx, y + 1], draw: () => {
-        if (imageFor(file)) {
-          if (visitor.kind === 'squid' && imageFor(ripple)) drawAsset({...night.kit.NIGHT_FRAME, file: ripple}, vx, vy);
-          drawAsset({...night.kit.NIGHT_FRAME, file}, vx, vy);
-        } else night.kit.drawVisitor(context, visitor.kind, vx, vy, tick);
+        if (imageFor(file)) drawAsset({...night.kit.NIGHT_FRAME, file}, vx, vy);
+        else night.kit.drawVisitor(context, visitor.kind, vx, vy, tick);
       }};
     });
   }
