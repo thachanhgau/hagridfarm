@@ -1315,7 +1315,7 @@ export async function createGarden(canvas, options = {}) {
   // (the water ellipse of drawPondLife: centre y − 32·footLift, radii 50k × 18k). Each frame has its own night water.
   function nightVisitorObjects(night, at, tier, tick = 0) {
     const k = tierScale(tier), [x, y] = iso(...at), cy = y - 32 * footLift(orientedFootprint(tierFootprint(tier), 'right')), rx = 50 * k, ry = 18 * k;
-    const spot = {squid: [0.05, -0.2], merperson: [-0.62, 0.55]};
+    const spot = {squid: [0.9, 0], merperson: [-0.88, 1.5]}; // checked by screenshot on the 9×6 pond: clear of the paddy beds
     return night.visitors.map((visitor) => {
       const [u, v] = spot[visitor.kind], vx = Math.round(x + u * rx), vy = Math.round(cy + v * ry), frame = night.kit.visitorFrame(visitor, tick);
       const file = night.kit.nightFile(frame);
