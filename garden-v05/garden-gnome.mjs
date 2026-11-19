@@ -1,0 +1,155 @@
+// Mở rộng 2 phần A «Dọn ma lùm» (HPVN docs/garden/expansion-2-plan.md §2, server functions/games/garden-gnome-core.js).
+// The server owns the day's schedule, what is thrown, the water and «Sổ ma lùm»; the game draws snapshot.gnome and
+// sends {action:'gnome', slot}. Where a gnome stands, the swing, the distance, the combo and the personal best are
+// client-only and never sent. tossSchedule mirrors the server for the parity test (garden-gnome.test.mjs).
+import {el,closeOnBackdrop} from './ui-utils.mjs?v=26.28';
+import {iconButton} from './pixel-icons.mjs?v=26.28';
+import {drawGnome,GNOME_FRAME} from './garden-duty-art.mjs?v=26.28';
+
+const HOUR = 3_600_000, VN_OFFSET = 7 * HOUR, FIRST_HOUR = 6, LAST_HOUR = 22;
+export const TOSS_PER_DAY = 5;
+export const GNOMES = Object.freeze({
+ gnome_common: 'Ma lùm', gnome_hat: 'Ma lùm đội nón', gnome_beard: 'Ma lùm râu dài', gnome_noel: 'Ma lùm Noel',
+ gnome_mud: 'Ma lùm bùn', gnome_sleepy: 'Ma lùm ngủ gật', gnome_gold: 'Ma lùm vàng',
+});
+export const RARE_GNOMES = Object.freeze(Object.keys(GNOMES).slice(1));
+
+// FNV-1a 32-bit, same as the server.
+export function fnv(text) {
+ let h = 0x811c9dc5;
+ for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+ return h;
+}
+
+/** Same as the server's tossSchedule: [{slot, at}], one gnome per equal window of 06:00–22:00 VN. */
+export function tossSchedule(uid, dayKey) {
+ const start = Date.parse(`${dayKey}T00:00:00Z`) - VN_OFFSET + FIRST_HOUR * HOUR;
+ const windowMin = ((LAST_HOUR - FIRST_HOUR) * 60) / TOSS_PER_DAY;
+ return Array.from({length: TOSS_PER_DAY}, (_, slot) => ({
+  slot, at: start + Math.round((slot * windowMin + (fnv(`gnome:${uid}:${dayKey}:${slot}`) % Math.floor(windowMin))) * 60_000),
+ }));
+}
+
+// Art (build-gnome-art.mjs, 80 × 80, feet at 40, 76). The scene falls back to drawGnome while a frame is missing.
+export const gnomeFile = (id, frame) => `environment/gnomes/${id}/${frame}.png`;
+export const GNOME_FILES = Object.keys(GNOMES).flatMap(id => ['wriggle-1', 'wriggle-2', 'fly', 'book'].map(f => gnomeFile(id, f)));
+export const DUTY_FLY_FILE = 'environment/elves/ma-lum/flung.png';
+export {drawGnome, GNOME_FRAME};
+
+/** Gnomes up now: slots from the view that have popped up, are not thrown and are not in `skip` (held, flying). */
+export function gnomeSpots(view, now, skip = new Set()) {
+ const day = new Date(now + VN_OFFSET).toISOString().slice(0, 10);
+ return (view?.slots || []).filter(s => !s.thrown && s.at <= now && !skip.has(s.slot))
+  .map(s => ({key: `toss:${s.slot}`, slot: s.slot, id: s.rare || 'gnome_common', seed: fnv(`gnome-plot:${day}:${s.slot}`)}));
+}
+
+// The swing: angle swept around the gnome's spot while held. One turn (with a little slack) throws it.
+// Calibration knobs: MIN_TURNS, the metres per turn and per rad/s, the cap.
+export const SWING = Object.freeze({minTurns: 0.75, base: 4, perTurn: 5, perSpeed: 1.5, cap: 60, recentMs: 300, minRadius: 8});
+export function createSwing(center, swing = SWING) {
+ let last = null, total = 0;
+ const trail = [];
+ return {
+  move(x, y, t) {
+   const dx = x - center[0], dy = y - center[1];
+   if (Math.hypot(dx, dy) < swing.minRadius) return;
+   const a = Math.atan2(dy, dx);
+   if (last !== null) {
+    let d = a - last;
+    if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI;
+    total += d;
+    trail.push([t, d]);
+   }
+   last = a;
+  },
+  /** {turns, metres} at `t`; metres null when the swing is too short to throw. */
+  release(t) {
+   const turns = Math.abs(total) / (2 * Math.PI);
+   const recent = Math.abs(trail.filter(([at]) => at >= t - swing.recentMs).reduce((sum, [, d]) => sum + d, 0));
+   const speed = recent / (swing.recentMs / 1000);
+   return {turns, metres: turns < swing.minTurns ? null : Math.min(swing.cap, Math.round(swing.base + turns * swing.perTurn + speed * swing.perSpeed))};
+  },
+ };
+}
+
+// Personal best and combo: this browser only (localStorage may throw or be empty in private windows).
+const BEST_KEY = 'hagrid.gnome.best', COMBO_MS = 20_000;
+export function readBest(store = globalThis.localStorage) { try { return Math.max(0, Number(store?.getItem(BEST_KEY)) || 0); } catch { return 0; } }
+function writeBest(metres, store) { try { store?.setItem(BEST_KEY, String(metres)); } catch { /* private window */ } }
+/** Records one throw: {metres, combo, best, record}. `memo` holds the last throw time and combo between calls. */
+export function scoreThrow(metres, now, memo, store = globalThis.localStorage) {
+ memo.combo = memo.at && now - memo.at <= COMBO_MS ? memo.combo + 1 : 1;
+ memo.at = now;
+ const before = readBest(store), record = metres > before;
+ if (record) writeBest(metres, store);
+ return {metres, combo: memo.combo, best: Math.max(before, metres), record};
+}
+export const throwText = ({metres, combo, record}) => `Ném xa ${metres} m${combo > 1 ? ` · combo ×${combo}` : ''}${record ? ' · kỷ lục mới' : ''}`;
+
+/** A gnome receipt as a toast tail: water, the rare gnome recorded, the statue. */
+export function gnomeReceiptText(receipt) {
+ if (!receipt) return '';
+ return [` · +${receipt.water} nước tưới`, receipt.rare && ` · Sổ ma lùm ghi thêm ${GNOMES[receipt.rare] || receipt.rare}`,
+  receipt.gift && ' · đủ sáu loài, nhận Tượng ma lùm'].filter(Boolean).join('');
+}
+
+/** The arc from `from` over the fence to `to` at `k` in [0, 1]. */
+export function arcPoint(from, to, k, peak) {
+ return [Math.round(from[0] + (to[0] - from[0]) * k), Math.round(from[1] + (to[1] - from[1]) * k - Math.sin(k * Math.PI) * peak)];
+}
+
+const rows = (head, list) => el('div', {class: 'soil-guide-table', role: 'table', style: `--cols:${head.length}`}, [
+ el('div', {class: 'soil-guide-row is-head', role: 'row'}, head.map(text => el('span', {role: 'columnheader', text}))),
+ ...list.map(cells => el('div', {class: 'soil-guide-row', role: 'row'}, cells.map((text, i) => el('span', {role: 'cell', 'data-label': head[i], text})))),
+]);
+
+function bookTab(view) {
+ const caught = new Set(view?.book?.caught || []), all = view?.book?.all || RARE_GNOMES;
+ const today = (view?.slots || []).filter(s => s.thrown).length;
+ return [
+  el('div', {class: 'cast-book gnome-book'}, [
+   el('small', {class: 'pond-label', text: `Sổ ma lùm ${all.filter(id => caught.has(id)).length}/${all.length}`}),
+   el('div', {class: 'cast-fishes'}, all.map(id => {
+    const label = caught.has(id) ? GNOMES[id] || id : 'Chưa gặp';
+    return el('span', {class: 'cast-fish gnome-cell' + (caught.has(id) ? '' : ' is-locked'), title: label, 'aria-label': label},
+     [el('img', {src: gnomeFile(id, 'book'), alt: '', width: 40, height: 40, onerror: e => { e.target.hidden = true; }})]);
+   })),
+  ]),
+  rows(['Hôm nay', 'Kỷ lục ném xa của bạn'], [[`Đã ném ${today}/${view?.perDay || TOSS_PER_DAY} ma lùm`, readBest() ? `${readBest()} m` : 'Chưa có']]),
+ ];
+}
+
+function guideTab(view) {
+ const level = view?.unlockLevel || 15, perDay = view?.perDay || TOSS_PER_DAY;
+ return [
+  rows(['Việc', 'Cách làm và kết quả'], [
+   ['Khi nào có ma lùm', `Từ cấp ${level}, mỗi ngày có ${perDay} con ma lùm chui lên ruộng, rải từ 6 giờ sáng tới 10 giờ tối theo giờ Việt Nam. Con nào chưa ném vẫn ở lại tới hết ngày.`],
+   ['Cách ném', 'Chạm và giữ con ma lùm, kéo tay quay vòng tròn quanh chỗ nó đứng, rồi thả tay. Quay đủ một vòng thì nó bay qua hàng rào; quay chưa đủ thì nó rơi lại chỗ cũ.'],
+   ['Quãng ném', 'Quay càng nhiều vòng và càng nhanh trước khi thả thì ném càng xa. Kỷ lục chỉ lưu trên trình duyệt này, không có bảng xếp hạng và không ảnh hưởng phần thưởng.'],
+   ['Chuỗi ném', 'Ném con tiếp theo trong vòng 20 giây thì chuỗi ném tăng thêm một.'],
+   ['Phần thưởng', `Mỗi con ma lùm ném đi được 1 nước tưới thường, tối đa ${perDay} nước mỗi ngày.`],
+   ['Sổ ma lùm', 'Mỗi lần ném có cơ hội gặp một ma lùm hiếm chưa có trong sổ (ma lùm vàng hiếm nhất). Sổ chỉ ghi lại để sưu tầm. Đủ sáu loài thì nhận một lần món trang trí Tượng ma lùm.'],
+   ['Ma lùm phá ruộng', 'Từ cấp 130, ma lùm trong việc của bác Hagrid ném bằng cùng cách quay tay. Ma lùm dọn chơi ở trên không bao giờ cắn cây và chó đuôi nĩa không ăn chúng.'],
+  ]),
+ ];
+}
+
+/** «Sổ ma lùm» and «Hướng dẫn» in one frame, one segmented row. `view` = snapshot.gnome. */
+export function openGnomeBook(view, tab = 'book') {
+ const content = el('div', {class: 'soil-guide-body'});
+ const seg = el('div', {class: 'creature-seg soil-guide-seg', role: 'tablist', 'aria-label': 'Dọn ma lùm'});
+ const show = id => {
+  content.replaceChildren(...(id === 'guide' ? guideTab : bookTab)(view));
+  for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
+ };
+ for (const [id, text] of [['book', 'Sổ ma lùm'], ['guide', 'Hướng dẫn']]) seg.append(el('button', {type: 'button', role: 'tab', 'data-tab': id, text, onclick: () => show(id)}));
+ const dialog = el('dialog', {class: 'owl-letter soil-guide gnome-guide', 'aria-labelledby': 'gnomeGuideTitle'}, [
+  el('div', {class: 'popover-heading'}, [el('h2', {id: 'gnomeGuideTitle', text: 'Dọn ma lùm'}), iconButton('close', 'Đóng', () => dialog.close(), {class: 'gp-close'})]),
+  seg, content,
+ ]);
+ show(tab);
+ (document.getElementById('gameShell') || document.body).append(dialog);
+ closeOnBackdrop(dialog);
+ dialog.addEventListener('close', () => dialog.remove());
+ dialog.showModal();
+}

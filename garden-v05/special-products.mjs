@@ -1,4 +1,4 @@
-import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=26.27';
+import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=26.28';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -215,6 +215,7 @@ const EVENT_ROWS = [
   // Big update 25.0: the gift of Giáng sinh chapter 1 «Gia tinh đón đông» (S7, ten stockings).
   ['ev_elf_tent', 'Lều gia tinh', [2,2], 'Cái lều gia tinh khâu từ áo gối cũ, treo dây vớ len, quà chương «Gia tinh đón đông».'],
   ['ev_fish_tank', 'Bể cá sáu loài', [2,2], 'Bể kính khung gỗ nuôi đủ sáu loài cá hiếm, quà hoàn thành Sổ cá.'],
+  ['ev_gnome_statue', 'Tượng ma lùm', [1,1], 'Tượng đá một chú ma lùm chống nạnh, quà hoàn thành Sổ ma lùm.'],
   // S7 chapter 3 «Dạ Vũ Noel»: the winning house's tree (server garden-xmas-chapters settleTree).
   ['ev_champion_tree', 'Cây thông nhà vô địch', [2,2], 'Cây thông Noel của nhà thắng Dạ Vũ Noel, lấp lánh những ngôi sao vàng.'],
 ];
