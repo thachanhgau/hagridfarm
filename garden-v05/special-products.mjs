@@ -1,4 +1,4 @@
-import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=26.30';
+import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=26.31';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -220,6 +220,8 @@ const EVENT_ROWS = [
   ['ev_pumpkin_cup_gold', 'Cúp vàng bí rợ', [1,1], 'Cúp vàng khắc hình trái bí rợ, hạng nhất Bảng cân bí một tuần.'],
   ['ev_pumpkin_cup_silver', 'Cúp bạc bí rợ', [1,1], 'Cúp bạc khắc hình trái bí rợ, hạng nhì Bảng cân bí một tuần.'],
   ['ev_pumpkin_cup_bronze', 'Cúp đồng bí rợ', [1,1], 'Cúp đồng khắc hình trái bí rợ, hạng ba Bảng cân bí một tuần.'],
+  // «Kệ kỷ vật» (mở rộng 2 D): given once at level 50 (server garden-shelf-core grantShelf), shows six things the garden has.
+  ['ev_keepsake_shelf', 'Kệ kỷ vật', [2,1], 'Kệ gỗ sáu ngăn bác Hagrid đóng, bày những kỷ vật khu vườn đã có, quà cấp 50.'],
   // S7 chapter 3 «Dạ Vũ Noel»: the winning house's tree (server garden-xmas-chapters settleTree).
   ['ev_champion_tree', 'Cây thông nhà vô địch', [2,2], 'Cây thông Noel của nhà thắng Dạ Vũ Noel, lấp lánh những ngôi sao vàng.'],
 ];

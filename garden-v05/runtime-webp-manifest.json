@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "50d6e9ee40dc",
+  "revision": "fbd28bf16985",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -7922,6 +7922,36 @@
       "sha256": "afa16b3c566a41f23d10b4654e010ef073c7ef1592454bc8c52f72251bd9e55c"
     },
     {
+      "source": "decor-assets/native/ev_keepsake_shelf_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_keepsake_shelf_atlas.webp",
+      "width": 256,
+      "height": 96,
+      "sourceBytes": 25559,
+      "bytes": 18798,
+      "sourceSha256": "d028a718216799b93380c23d461cdc54de6f625d20cf7d3d3b393ffad9b3471e",
+      "sha256": "5764a42fbffe5cb16a4b35257c7beea11d31c9043a7246c8d6712cf5b181bcaa"
+    },
+    {
+      "source": "decor-assets/native/ev_keepsake_shelf_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_keepsake_shelf_right.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 13091,
+      "bytes": 9590,
+      "sourceSha256": "b6b4af20cf52479507aa38618fc868bb6dc84999340fd04ef8e44cf6085ab51c",
+      "sha256": "d8a0a77e9145c1a4e8a076d6c5f1b55a99510443b7f155b3303088ad88801328"
+    },
+    {
+      "source": "decor-assets/native/ev_keepsake_shelf.png",
+      "file": "runtime-webp/decor-assets/native/ev_keepsake_shelf.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 13116,
+      "bytes": 9554,
+      "sourceSha256": "61ff4fabaf8b9b5058ae779ee55ca09a90f9038d03e93677d90f4f449e3ebfaa",
+      "sha256": "d983278d674d1744bc3195d33cefdcf94223351f9f5b16593a4177d6f32b06ac"
+    },
+    {
       "source": "decor-assets/native/ev_kitchen_corner_atlas.png",
       "file": "runtime-webp/decor-assets/native/ev_kitchen_corner_atlas.webp",
       "width": 384,
@@ -15052,6 +15082,16 @@
       "sha256": "9c0b12befbe75103b3ccabf2c417675049cacd14ab9da6331f802cd73ebe837a"
     },
     {
+      "source": "decor-assets/native/shelf-frame-bi-ro.png",
+      "file": "runtime-webp/decor-assets/native/shelf-frame-bi-ro.webp",
+      "width": 28,
+      "height": 28,
+      "sourceBytes": 1324,
+      "bytes": 980,
+      "sourceSha256": "1867e8818f97b9b2043b187847b84f78d7c2792d81ef595780161fa46b619dca",
+      "sha256": "1af58715711fffaf45ab29b8c5cc15b362ec5de6df71f310680073176bc5b021"
+    },
+    {
       "source": "decor-assets/native/sp_aragog_hollow_f0.png",
       "file": "runtime-webp/decor-assets/native/sp_aragog_hollow_f0.webp",
       "width": 128,
@@ -21879,6 +21919,11 @@
       "sha256": "036f7f5b2054349e7550d44a6ff04007ff560bf6eb3a12ce034acbe7cb6b2f84"
     },
     {
+      "file": "decor-assets/hd/037945a38b28ce07eaad79d4.webp",
+      "bytes": 2338,
+      "sha256": "037945a38b28ce07eaad79d4217a2bfa249b4cdcc5776a0999a0830627c23d42"
+    },
+    {
       "file": "decor-assets/hd/0397ca4df30067f2d26ce0f9.webp",
       "bytes": 8396,
       "sha256": "0397ca4df30067f2d26ce0f9000cf46f339f5d998c8a1a878babc31b84e498fa"
@@ -23407,6 +23452,11 @@
       "file": "decor-assets/hd/2ec5622bb17f2951fe1866b6.webp",
       "bytes": 5852,
       "sha256": "2ec5622bb17f2951fe1866b6fe7780fcc64459124018d6332a35b0a7ca1f5748"
+    },
+    {
+      "file": "decor-assets/hd/2ef22cdae99bf35c0e25fa29.webp",
+      "bytes": 11900,
+      "sha256": "2ef22cdae99bf35c0e25fa290c0279babd3fbf3698754534cce1f5a91e423ee8"
     },
     {
       "file": "decor-assets/hd/2f8a2200005af3378623bb00.webp",
@@ -25757,6 +25807,11 @@
       "file": "decor-assets/hd/74583908c599aa17501288eb.webp",
       "bytes": 1512,
       "sha256": "74583908c599aa17501288eb2b33906c1e837827d2af70981c6a9b7f5ab08757"
+    },
+    {
+      "file": "decor-assets/hd/74598288ab1840e4b2193e24-atlas.webp",
+      "bytes": 22388,
+      "sha256": "74598288ab1840e4b2193e2402054831588a61683faa33b8678a40a437406bff"
     },
     {
       "file": "decor-assets/hd/7473fee59ecede2b344d7333.webp",
@@ -30364,6 +30419,11 @@
       "sha256": "ec63d21e9c120e1102e16d12352b437d1298b9340863343c0864c3b316e15a5c"
     },
     {
+      "file": "decor-assets/hd/ec709172ed94807336ee76d0.webp",
+      "bytes": 11870,
+      "sha256": "ec709172ed94807336ee76d0a7a148bcc2e99853221999e419934369f9d37c4d"
+    },
+    {
       "file": "decor-assets/hd/ecc8ae4fbb06fa12df2943ab.webp",
       "bytes": 3952,
       "sha256": "ecc8ae4fbb06fa12df2943ab32889f5c1a323f8e9a8321b92d70908d58cc82b9"
@@ -31370,11 +31430,11 @@
     }
   ],
   "totals": {
-    "converted": 2174,
-    "existingWebp": 1921,
-    "originalBytes": 30390322,
-    "webpBytes": 25919550,
-    "savedBytes": 4470772,
+    "converted": 2178,
+    "existingWebp": 1925,
+    "originalBytes": 30491908,
+    "webpBytes": 26006968,
+    "savedBytes": 4484940,
     "savedPercent": 14.71
   }
 }

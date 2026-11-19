@@ -1,0 +1,37 @@
+{
+  "pipeline": "Built-in image_gen with two role-specific references → three built-in revisions → original RGBA PNG copied without pixel processing",
+  "records": [
+    {
+      "id": "keepsake-shelf",
+      "master": "masters-items/keepsake-shelf/keepsake-shelf.png",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. One production game sprite of a single object on a genuinely transparent background\n(alpha 0), no text, no grid, no glow, no background wash, no floor, no cast shadow beyond a thin contact shadow.\nInput image 1 is a STYLE REFERENCE ONLY: match the Kneazle atlas soft painted pixel art, warm upper-left light,\nthin selective dark subject-colour edges, never pure black or white outlines.\nInput image 2 is a CAMERA REFERENCE ONLY: the same slight isometric 2:1 camera and the same orientation as that\nbookcase (front face toward the lower left, long side rising to the right), but this object is LOWER and WIDER.\nSubject: Hagrid's rustic «keepsake shelf» for his garden: a low, wide, sturdy wooden display shelf hand-made from\nrough oak planks with visible grain, iron nail heads and small iron corner brackets, a slightly crooked plank top\nwith a tiny carved pumpkin and a sprig of ivy on the top-left corner. The front face has EXACTLY SIX EMPTY open\ncubbies: 3 columns by 2 rows, all the same size, each cubby open, empty, dark warm-brown inside with a little shelf\nlip, clearly separated by thick plank dividers. The cubbies MUST be EMPTY (no objects inside), because the game\nplaces items in them. Short stubby legs. Overall the object is about 1.5 times as wide as it is tall.\nThe whole object fits inside the image with generous transparent margins (at least 10% on every side), centered.\nSoft richly painted pixel-art detail, not smooth vector, no thick outline.",
+      "reference": [
+        "garden-v05/decor-assets/hd/fb4913ae6d9cbe79a66546e9-atlas.webp",
+        "garden-v05/decor-assets/native/flow-hw_monster_bookcase.png"
+      ],
+      "revisionPrompts": [
+        "Correct this image to meet the original brief. Remove ALL background wash, haze, glow, vignette and floor outside the shelf silhouette: every outside pixel must be genuinely transparent alpha=0, with no painted checkerboard. Use a SQUARE 1024×1024 canvas, the entire object centered with at least 10% transparent margin on every side. Preserve exactly SIX EMPTY cubbies (3 columns by 2 rows), same size, thick plank dividers and warm dark-brown empty interiors. Preserve the front facing lower left, long shelf axis rising to the right, rough oak, short stubby legs, iron hardware, soft painted pixel-art texture, warm upper-left lighting and subject-colour edges. Keep the shelf low and wide, about 1.5 times as wide as tall. The tiny pumpkin on the top-left must be CARVED with a tiny carved face, accompanied by a small sprig of ivy. No other objects. No cats, text, floor or cast shadow beyond a thin contact shadow.",
+        "Keep this exact shelf design, six EMPTY cubbies in exactly 3 columns × 2 rows, camera orientation, carved pumpkin, ivy, wood, hardware and painted pixel art. Fix ONLY transparent canvas/framing. Output 1024×1024 square PNG with real alpha. Scale the entire shelf uniformly to fit within the central 76% of canvas width, centered both horizontally and vertically. At least 12% entirely clear transparent margins all sides. Make every pixel outside the precise object silhouette exactly alpha 0, removing all faint stray-alpha specks in margins, red edge artifacts, haze, wash, glow and floor. Shelf material interiors fully opaque except antialiased silhouette edges. No new objects, no filled cubbies, no text.",
+        "Background extraction ONLY for this single shelf sprite. Return a true transparent PNG cutout. All background and outer margins must be completely transparent alpha=0, including nearly invisible alpha=1 noise. Preserve the exact six empty cubbies, the shelf silhouette, camera, wood colours, pumpkin and ivy unchanged. No haze, no glow, no floor, no shadows or new elements. Keep square canvas and at least 10% clear margins. The interior of the solid wooden shelf must be fully opaque."
+      ],
+      "sha256": "f13762265f53602032dba0bf3084a107cbdc886d54a443f4f256b7e417c67c7f",
+      "verification": {
+        "visual": "Exactly six empty open cubbies, 3 columns by 2 rows; carved pumpkin and ivy on upper-left; no objects inside cubbies.",
+        "mode": "RGBA",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "fullyTransparentPixels": 1097041,
+        "totalPixels": 1572516,
+        "outerTenPercentMaximumAlpha": 1,
+        "limitation": "Faint alpha=1 stray pixels remain in margins after three built-in revisions; outer margins are not uniformly alpha=0."
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "pipeline": "Built-in image_gen with two role-specific references → three built-in revisions → original RGBA PNG copied without pixel processing",
+  "frames": [
+    {
+      "file": "decor-assets/native/ev_keepsake_shelf.png",
+      "width": 128,
+      "height": 96,
+      "pivotX": 64,
+      "pivotY": 88,
+      "bounds": {
+        "x": 18,
+        "y": 33,
+        "w": 92,
+        "h": 55
+      },
+      "sha256": "61ff4fabaf8b9b5058ae779ee55ca09a90f9038d03e93677d90f4f449e3ebfaa",
+      "hd": "decor-assets/hd/2ef22cdae99bf35c0e25fa29.webp",
+      "hdSha256": "2ef22cdae99bf35c0e25fa290c0279babd3fbf3698754534cce1f5a91e423ee8"
+    },
+    {
+      "file": "decor-assets/native/ev_keepsake_shelf_right.png",
+      "width": 128,
+      "height": 96,
+      "pivotX": 64,
+      "pivotY": 88,
+      "bounds": {
+        "x": 18,
+        "y": 33,
+        "w": 92,
+        "h": 55
+      },
+      "sha256": "b6b4af20cf52479507aa38618fc868bb6dc84999340fd04ef8e44cf6085ab51c",
+      "hd": "decor-assets/hd/ec709172ed94807336ee76d0.webp",
+      "hdSha256": "ec709172ed94807336ee76d0a7a148bcc2e99853221999e419934369f9d37c4d"
+    },
+    {
+      "file": "decor-assets/native/shelf-frame-bi-ro.png",
+      "width": 28,
+      "height": 28,
+      "pivotX": 14,
+      "pivotY": 27,
+      "bounds": {
+        "x": 5,
+        "y": 1,
+        "w": 18,
+        "h": 26
+      },
+      "sha256": "1867e8818f97b9b2043b187847b84f78d7c2792d81ef595780161fa46b619dca",
+      "hd": "decor-assets/hd/037945a38b28ce07eaad79d4.webp",
+      "hdSha256": "037945a38b28ce07eaad79d4217a2bfa249b4cdcc5776a0999a0830627c23d42"
+    }
+  ]
+}

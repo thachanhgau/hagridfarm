@@ -29255,6 +29255,114 @@
       "framesIdentical": true,
       "artRevision": "authored-pumpkin-20261119",
       "master": "masters-items/pumpkin/cups-sheet.png"
+    },
+    {
+      "id": "ev_keepsake_shelf",
+      "file": "decor-assets/native/ev_keepsake_shelf.png",
+      "width": 128,
+      "height": 96,
+      "pivotX": 64,
+      "pivotY": 88,
+      "bounds": {
+        "x": 18,
+        "y": 33,
+        "w": 92,
+        "h": 55
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Kệ kỷ vật",
+      "group": "Kệ kỷ vật",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_keepsake_shelf_right.png",
+      "rightBounds": {
+        "x": 18,
+        "y": 33,
+        "w": 92,
+        "h": 55
+      },
+      "footprintTiles": [
+        2,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_keepsake_shelf_atlas.png",
+        "decor-assets/native/ev_keepsake_shelf_atlas.png",
+        "decor-assets/native/ev_keepsake_shelf_atlas.png",
+        "decor-assets/native/ev_keepsake_shelf_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_keepsake_shelf_atlas.png",
+        "decor-assets/native/ev_keepsake_shelf_atlas.png",
+        "decor-assets/native/ev_keepsake_shelf_atlas.png",
+        "decor-assets/native/ev_keepsake_shelf_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 96
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 96
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 96
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-keepsake-shelf-20261120",
+      "master": "masters-items/keepsake-shelf/keepsake-shelf.png"
     }
   ]
 }
