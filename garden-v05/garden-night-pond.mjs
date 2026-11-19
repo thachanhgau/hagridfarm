@@ -116,12 +116,12 @@ function tonightTab(view, now) {
 function guideTab(view) {
  const level = view?.unlockLevel || 130, per = view?.perNight || GIFTS_PER_NIGHT;
  return [rows(['Việc', 'Cách làm và kết quả'], [
-  ['Khi nào có', `Vườn đã đào hồ (từ cấp ${level}) có khách ghé từ 7 giờ tối tới 5 giờ sáng giờ Việt Nam. Giờ ghé giống nhau ở mọi vườn, mỗi lượt ở lại ${STAY_MIN} phút.`],
-  ['Mực khổng lồ', 'Mỗi đêm ghé hai lượt, một lượt trước nửa đêm và một lượt sau nửa đêm, vươn vòi khỏi mặt hồ. Chạm vào vòi mực để nhận 1 Cá nhỏ.'],
-  ['Người cá', 'Mỗi đêm ngồi bờ hồ hát một lượt; đêm trăng tròn ghé hai lượt. Chạm vào người cá để nhận 2 nước tưới thường.'],
-  ['Giới hạn quà', `Mỗi tài khoản nhận tối đa ${per} món quà mỗi đêm, mỗi lượt ghé tặng một lần. Đêm mới bắt đầu lúc 7 giờ tối.`],
-  ['Đi thăm vườn', 'Sang vườn bạn bè vẫn thấy khách hồ đêm của vườn đó, nhưng chỉ chủ vườn được nhận quà.'],
-  ['Không nuôi', 'Mực khổng lồ và người cá chỉ ghé thăm: không nuôi, không bán, không có kỷ vật, không cho điểm kinh nghiệm.'],
+  ['Khi nào có', `Vườn đã đào hồ (từ cấp ${level}): khách ghé từ 7 giờ tối tới 5 giờ sáng giờ Việt Nam, mỗi lượt ở lại ${STAY_MIN} phút, cùng giờ ở mọi vườn.`],
+  ['Mực khổng lồ', 'Hai lượt mỗi đêm, một trước và một sau nửa đêm. Chạm vòi mực: 1 Cá nhỏ.'],
+  ['Người cá', 'Một lượt mỗi đêm, đêm trăng tròn hai lượt. Chạm người cá: 2 nước tưới thường.'],
+  ['Giới hạn quà', `Tối đa ${per} món quà mỗi đêm cho mỗi tài khoản, mỗi lượt ghé tặng một lần.`],
+  ['Đi thăm vườn', 'Vườn bạn bè vẫn thấy khách, nhưng chỉ chủ vườn nhận quà.'],
+  ['Chỉ ghé thăm', 'Không nuôi, không bán, không có kỷ vật, không cho điểm kinh nghiệm.'],
  ])];
 }
 
