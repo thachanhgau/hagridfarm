@@ -835,6 +835,8 @@
 #gameShell :is(#panel,.owl-letter) .soil-guide-seg>button{flex:1 1 0;min-width:0;min-height:44px;margin:0;padding:0 6px;border:0;border-radius:4px;background:transparent;box-shadow:none;color:#d6d8bf;font-size:13px;font-weight:700;white-space:nowrap}
 #gameShell :is(#panel,.owl-letter) .soil-guide-seg>button[aria-selected=true]{background:#2E5446;color:#F5D69A}
 #gameShell .soil-guide-row.is-mine{background:#3A6152}
+#gameShell .gnome-guide .soil-guide-row{grid-template-columns:minmax(80px,22%) minmax(0,1fr);gap:8px;padding:6px 8px}
+#gameShell .gnome-guide .soil-guide-row>span:first-child{color:#F5D69A;font-weight:700}#gameShell .gnome-guide .soil-guide-row>span+span::before{content:none} /* Dọn ma lùm: short labels, long answers */
 #gameShell .soil-guide-row>.is-tier{color:#F5D69A;font-weight:700}
 @media(max-width:640px){#gameShell .soil-guide-table.is-wide .soil-guide-row{grid-template-columns:1fr;gap:2px}#gameShell .soil-guide-table.is-wide .soil-guide-row.is-head{display:none}#gameShell .soil-guide-table.is-wide .soil-guide-row>span:first-child{color:#F5D69A;font-weight:700}#gameShell .soil-guide-table.is-wide .soil-guide-row>span+span::before{content:attr(data-label) ": ";color:#C9D3C4}}
 @media(max-width:420px){#gameShell .soil-guide-row{grid-template-columns:1fr;gap:2px}#gameShell .soil-guide-row.is-head{display:none}#gameShell .soil-guide-row>span:first-child{color:#F5D69A;font-weight:700}#gameShell .soil-guide-row>span+span::before{content:attr(data-label) ": ";color:#C9D3C4}}

@@ -128,13 +128,12 @@ function guideTab(view) {
  const level = view?.unlockLevel || 15, perDay = view?.perDay || TOSS_PER_DAY;
  return [
   rows(['Việc', 'Cách làm và kết quả'], [
-   ['Khi nào có ma lùm', `Từ cấp ${level}, mỗi ngày có ${perDay} con ma lùm chui lên ruộng, rải từ 6 giờ sáng tới 10 giờ tối theo giờ Việt Nam. Con nào chưa ném vẫn ở lại tới hết ngày.`],
-   ['Cách ném', 'Chạm và giữ con ma lùm, kéo tay quay vòng tròn quanh chỗ nó đứng, rồi thả tay. Quay đủ một vòng thì nó bay qua hàng rào; quay chưa đủ thì nó rơi lại chỗ cũ.'],
-   ['Quãng ném', 'Quay càng nhiều vòng và càng nhanh trước khi thả thì ném càng xa. Kỷ lục chỉ lưu trên trình duyệt này, không có bảng xếp hạng và không ảnh hưởng phần thưởng.'],
-   ['Chuỗi ném', 'Ném con tiếp theo trong vòng 20 giây thì chuỗi ném tăng thêm một.'],
-   ['Phần thưởng', `Mỗi con ma lùm ném đi được 1 nước tưới thường, tối đa ${perDay} nước mỗi ngày.`],
-   ['Sổ ma lùm', 'Mỗi lần ném có cơ hội gặp một ma lùm hiếm chưa có trong sổ (ma lùm vàng hiếm nhất). Sổ chỉ ghi lại để sưu tầm. Đủ sáu loài thì nhận một lần món trang trí Tượng ma lùm.'],
-   ['Ma lùm phá ruộng', 'Từ cấp 130, ma lùm trong việc của bác Hagrid ném bằng cùng cách quay tay. Ma lùm dọn chơi ở trên không bao giờ cắn cây và chó đuôi nĩa không ăn chúng.'],
+   ['Khi nào có', `Từ cấp ${level}, mỗi ngày ${perDay} con chui lên ruộng từ 6 giờ sáng tới 10 giờ tối giờ Việt Nam, ở lại tới hết ngày.`],
+   ['Cách ném', 'Giữ con ma lùm, kéo tay quay quanh chỗ nó đứng rồi thả. Đủ một vòng thì nó bay qua hàng rào; chưa đủ thì rơi lại chỗ cũ.'],
+   ['Quãng ném', 'Quay nhiều vòng, nhanh thì ném xa hơn; ném con kế tiếp trong 20 giây thì chuỗi tăng một. Kỷ lục chỉ lưu ở trình duyệt này, không xếp hạng.'],
+   ['Phần thưởng', `Mỗi con được 1 nước tưới thường, tối đa ${perDay} nước mỗi ngày.`],
+   ['Sổ ma lùm', 'Mỗi lần ném có thể gặp một ma lùm hiếm chưa có (vàng hiếm nhất). Sổ chỉ để sưu tầm; đủ sáu loài nhận một lần Tượng ma lùm.'],
+   ['Ma lùm phá ruộng', 'Từ cấp 130, ma lùm trong việc của bác Hagrid cũng ném như vậy. Ma lùm dọn chơi không cắn cây, chó đuôi nĩa không ăn.'],
   ]),
  ];
 }
@@ -148,7 +147,7 @@ export function openGnomeBook(view, tab = 'book') {
   for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
  };
  for (const [id, text] of [['book', 'Sổ ma lùm'], ['guide', 'Hướng dẫn']]) seg.append(el('button', {type: 'button', role: 'tab', 'data-tab': id, text, onclick: () => show(id)}));
- const dialog = el('dialog', {class: 'owl-letter soil-guide gnome-guide', 'aria-labelledby': 'gnomeGuideTitle'}, [
+ const dialog = el('dialog', {class: 'owl-letter soil-guide gnome-guide is-wide', 'aria-labelledby': 'gnomeGuideTitle'}, [
   el('div', {class: 'popover-heading'}, [el('h2', {id: 'gnomeGuideTitle', text: 'Dọn ma lùm'}), iconButton('close', 'Đóng', () => dialog.close(), {class: 'gp-close'})]),
   seg, content,
  ]);
