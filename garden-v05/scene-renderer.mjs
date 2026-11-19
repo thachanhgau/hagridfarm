@@ -2157,9 +2157,10 @@ export async function createGarden(canvas, options = {}) {
     // duty gnome's front spot stays free); a held or flying gnome is a sprite above everything.
     const openPlots = gnomes ? map.plots.map((_, index) => index).filter((index) => index < builtPlotCount && plotIsVisible(state, index, logicalNow)) : [];
     for (const spot of openPlots.length ? gnomes.spots : []) {
-      const plotIndex = openPlots[spot.seed % openPlots.length], plot = map.plots[plotIndex];
-      const [cx, cy] = iso(...resolvedPlotPosition(plot)), [fx, fy] = plotCorners(plot, map)[spot.seed % 2 ? 1 : 3];
-      const x = Math.round(cx + (fx - cx) * 0.5), y = Math.round(cy + (fy - cy) * 0.5) + 2, tick = animationClock && clock ? animationClock : 0;
+      const {cell, ring} = gnomes.kit.gnomeCell(spot, openPlots.length * 2), reach = Math.max(0.2, 0.5 - ring * 0.2);
+      const plotIndex = openPlots[cell >> 1], plot = map.plots[plotIndex];
+      const [cx, cy] = iso(...resolvedPlotPosition(plot)), [fx, fy] = plotCorners(plot, map)[cell & 1 ? 1 : 3];
+      const x = Math.round(cx + (fx - cx) * reach), y = Math.round(cy + (fy - cy) * reach) + 2, tick = animationClock && clock ? animationClock : 0;
       const file = gnomes.kit.gnomeFile(spot.id, Math.floor((tick + spot.seed % 400) / 300) % 2 ? 'wriggle-2' : 'wriggle-1');
       gnomeHits.push({key: spot.key, slot: spot.slot, plot: plotIndex, xy: [x, y]});
       objects.push({kind: 'gnome', id: spot.key, xy: [x, y], draw: () => {

@@ -2,7 +2,7 @@
 // HPVN garden-gnome.test.js), the swing needs a turn, metres/combo/best stay in this browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSwing,gnomeReceiptText,gnomeSpots,gnomeViewStale,readBest,scoreThrow,throwText,tossSchedule,GNOMES,RARE_GNOMES,SWING} from './garden-gnome.mjs';
+import {createSwing,gnomeCell,gnomeReceiptText,gnomeSpots,gnomeViewStale,readBest,scoreThrow,throwText,tossSchedule,GNOMES,RARE_GNOMES,SWING} from './garden-gnome.mjs';
 
 const vnClock = at => new Date(at + 7 * 3600000).toISOString().slice(11, 16);
 test('schedule parity with the server: uid m1 on 2026-11-20', () => {
@@ -54,4 +54,13 @@ test('combo and personal best live in localStorage only, and survive a throwing 
  assert.equal(scoreThrow(9, 0, {}, broken).record, true);
  assert.equal(throwText({metres: 27, combo: 2, record: true}), 'Ném xa 27 m · combo ×2 · kỷ lục mới');
  assert.equal(gnomeReceiptText({slot: 1, water: 1, thrown: 2, rare: 'gnome_gold', gift: 'ev_gnome_statue'}), ' · +1 nước tưới · Sổ ma lùm ghi thêm Ma lùm vàng · đủ sáu loài, nhận Tượng ma lùm');
+});
+
+test('toss gnomes never share a spot, and throwing one does not move the others', () => {
+ const spots = [1, 2, 3, 4, 5].map(slot => ({slot, base: 7}));
+ for (const cells of [2, 4, 6, 10]) {
+  const at = spots.map(s => JSON.stringify(gnomeCell(s, cells)));
+  assert.equal(new Set(at).size, spots.length, `cells ${cells}`);
+  assert.deepEqual(gnomeCell(spots[3], cells), gnomeCell({slot: 4, base: 7}, cells));
+ }
 });

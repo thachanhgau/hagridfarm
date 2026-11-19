@@ -45,7 +45,13 @@ export function gnomeSpots(view, now, skip = new Set()) {
  const day = vnDay(now);
  if (gnomeViewStale(view, now)) return []; // yesterday's gnomes the server would refuse
  return (view?.slots || []).filter(s => !s.thrown && s.at <= now && !skip.has(s.slot))
-  .map(s => ({key: `toss:${s.slot}`, slot: s.slot, id: s.rare || 'gnome_common', seed: fnv(`gnome-plot:${day}:${s.slot}`)}));
+  .map(s => ({key: `toss:${s.slot}`, slot: s.slot, id: s.rare || 'gnome_common', seed: fnv(`gnome-plot:${day}:${s.slot}`), base: fnv(`gnome-plot:${day}`)}));
+}
+
+/** Where a toss gnome stands among `cells` spots (two side corners per open plot): {cell, ring}. Depends only on the
+ * day and slot, so throwing one never moves the others; distinct slots never share a (cell, ring). */
+export function gnomeCell(spot, cells) {
+ return {cell: (spot.base + spot.slot) % cells, ring: Math.floor(spot.slot / cells)};
 }
 
 // The swing: angle swept around the gnome's spot while held. One turn (with a little slack) throws it.
