@@ -1,0 +1,197 @@
+{
+  "pipeline": "ImageGen master → own-colour Lanczos HD WebP (no palette snap or quantise) → decoded HD Lanczos native with binary alpha >=128",
+  "frames": [
+    {
+      "file": "environment/pumpkin/patch.png",
+      "width": 160,
+      "height": 120,
+      "pivotX": 80,
+      "pivotY": 100,
+      "bounds": {
+        "x": 20,
+        "y": 62,
+        "w": 120,
+        "h": 56
+      },
+      "sha256": "baffb56437646ceb9fbb8091780144684c3b36465792b9c4e1677a4a92eae7ec",
+      "hd": "decor-assets/hd/61d537c06a01758558011be8.webp",
+      "hdSha256": "61d537c06a01758558011be8dd5118029fa07976483ace2ef8523278e1649f80"
+    },
+    {
+      "file": "environment/pumpkin/stage-1.png",
+      "width": 160,
+      "height": 120,
+      "pivotX": 80,
+      "pivotY": 100,
+      "bounds": {
+        "x": 20,
+        "y": 51,
+        "w": 120,
+        "h": 67
+      },
+      "sha256": "4e923267c855ddb74497136c186c2b5acde671e00c4d9c174c2dfb3c43488829",
+      "hd": "decor-assets/hd/2e6311a8de210c3c15954280.webp",
+      "hdSha256": "2e6311a8de210c3c15954280322efcbb1b7aa70a434c17fc5542586a321cab13"
+    },
+    {
+      "file": "environment/pumpkin/stage-2.png",
+      "width": 160,
+      "height": 120,
+      "pivotX": 80,
+      "pivotY": 100,
+      "bounds": {
+        "x": 20,
+        "y": 46,
+        "w": 120,
+        "h": 72
+      },
+      "sha256": "f08acecb616e7e1dea1f68d3cda790c7a760c1dcb9819395c0578521c64b6156",
+      "hd": "decor-assets/hd/1486d5aacbafc0fd11c59452.webp",
+      "hdSha256": "1486d5aacbafc0fd11c59452d549d254011661b31a885fe2b3d0cefb6892f62e"
+    },
+    {
+      "file": "environment/pumpkin/stage-3.png",
+      "width": 160,
+      "height": 120,
+      "pivotX": 80,
+      "pivotY": 100,
+      "bounds": {
+        "x": 20,
+        "y": 34,
+        "w": 120,
+        "h": 84
+      },
+      "sha256": "5d8c47ea65d4c5ce1c494973e01ae2b8f83261ace8d01e452fcb5cd4888b0e48",
+      "hd": "decor-assets/hd/d75dd0bf655428660c971aca.webp",
+      "hdSha256": "d75dd0bf655428660c971aca8ddf22d684a90199177214b1a6d714abdf151719"
+    },
+    {
+      "file": "environment/pumpkin/stage-4.png",
+      "width": 160,
+      "height": 120,
+      "pivotX": 80,
+      "pivotY": 100,
+      "bounds": {
+        "x": 20,
+        "y": 25,
+        "w": 120,
+        "h": 93
+      },
+      "sha256": "fc4e26d9542690dd1a0480a9f3c720d1c2ee2568ca51cb646385011bbe54f905",
+      "hd": "decor-assets/hd/29c8ce8fce84e87b40742e05.webp",
+      "hdSha256": "29c8ce8fce84e87b40742e053f1fa34c28d0efb061df0102d44a60d41eaf9a27"
+    },
+    {
+      "file": "environment/pumpkin/cracked.png",
+      "width": 160,
+      "height": 120,
+      "pivotX": 80,
+      "pivotY": 100,
+      "bounds": {
+        "x": 20,
+        "y": 36,
+        "w": 120,
+        "h": 82
+      },
+      "sha256": "f966d39a060bd643dd07239c20f7b1609ae76191ac8e460814650f5ed2f0811b",
+      "hd": "decor-assets/hd/c0a8754e90f4f1a039bcc0d2.webp",
+      "hdSha256": "c0a8754e90f4f1a039bcc0d254db3a8a0ab7c6fdbc95e5977c89b842e4065ec8"
+    },
+    {
+      "file": "decor-assets/native/ev_pumpkin_cup_gold.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "sha256": "50c4701ee1b6a9ef840c3b7c660f511ab7489f56dfd5db3e4b18bbdfbec631c9",
+      "hd": "decor-assets/hd/23bbc547c316c9211e458aab.webp",
+      "hdSha256": "23bbc547c316c9211e458aabe1a2f6d98d89308c26b373c313895817b814ba6f"
+    },
+    {
+      "file": "decor-assets/native/ev_pumpkin_cup_gold_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "sha256": "0fdb75bd210c8079ad7a3a435b40764884e5d721939282a9a4763552d3bf44ed",
+      "hd": "decor-assets/hd/87750ad03660d14230a0f511.webp",
+      "hdSha256": "87750ad03660d14230a0f5116d40fda3438eaf6d8cf6317d0a110eedf638cbbf"
+    },
+    {
+      "file": "decor-assets/native/ev_pumpkin_cup_silver.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "sha256": "b4ad34f648da1068363cc75254189e0bef887f8de5dbc7f31c0d8ab7b3e9b367",
+      "hd": "decor-assets/hd/38811da24cf1afe5d2c7a22e.webp",
+      "hdSha256": "38811da24cf1afe5d2c7a22eebb2c9d13641f5d6179cefa3a017036d1c0a3abf"
+    },
+    {
+      "file": "decor-assets/native/ev_pumpkin_cup_silver_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "sha256": "860846368090b3e8e79196ca0bdb6a7d138e21143d045582d244326ad199b6d1",
+      "hd": "decor-assets/hd/fdf48613cd0093b5091c91df.webp",
+      "hdSha256": "fdf48613cd0093b5091c91dfe5851e4d29abd881a5104d5c5df2a6a2d8cce9ec"
+    },
+    {
+      "file": "decor-assets/native/ev_pumpkin_cup_bronze.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "sha256": "6148c96874219cef60fbc8cbb3aac8738785fd1179180fc4140f91250bad7c1f",
+      "hd": "decor-assets/hd/31e6103e3a97673cf73b7df8.webp",
+      "hdSha256": "31e6103e3a97673cf73b7df8b60c531c6aba7a362dcbb5c50dc7216ca87e9feb"
+    },
+    {
+      "file": "decor-assets/native/ev_pumpkin_cup_bronze_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "sha256": "6b7bc756c1f31d26d39f01585f0ab5bd2d85f89732bfa770df74cd00eb1b7f96",
+      "hd": "decor-assets/hd/f90991d992a80199f996504b.webp",
+      "hdSha256": "f90991d992a80199f996504b03ccd992c5c68b3dec4b38869cf5b9b6b35b6315"
+    }
+  ]
+}

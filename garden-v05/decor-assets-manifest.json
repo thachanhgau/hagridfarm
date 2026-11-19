@@ -28931,6 +28931,330 @@
       "framesIdentical": true,
       "artRevision": "authored-gnome-20261119",
       "master": "masters-items/gnomes/ev_gnome_statue.png"
+    },
+    {
+      "id": "ev_pumpkin_cup_gold",
+      "file": "decor-assets/native/ev_pumpkin_cup_gold.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Cúp vàng bí rợ",
+      "group": "Bí rợ bự chảng",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_pumpkin_cup_gold_right.png",
+      "rightBounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_pumpkin_cup_gold_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_gold_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_gold_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_gold_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_pumpkin_cup_gold_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_gold_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_gold_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_gold_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-pumpkin-20261119",
+      "master": "masters-items/pumpkin/cups-sheet.png"
+    },
+    {
+      "id": "ev_pumpkin_cup_silver",
+      "file": "decor-assets/native/ev_pumpkin_cup_silver.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Cúp bạc bí rợ",
+      "group": "Bí rợ bự chảng",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_pumpkin_cup_silver_right.png",
+      "rightBounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_pumpkin_cup_silver_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_silver_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_silver_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_silver_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_pumpkin_cup_silver_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_silver_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_silver_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_silver_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-pumpkin-20261119",
+      "master": "masters-items/pumpkin/cups-sheet.png"
+    },
+    {
+      "id": "ev_pumpkin_cup_bronze",
+      "file": "decor-assets/native/ev_pumpkin_cup_bronze.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Cúp đồng bí rợ",
+      "group": "Bí rợ bự chảng",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_pumpkin_cup_bronze_right.png",
+      "rightBounds": {
+        "x": 7,
+        "y": 25,
+        "w": 50,
+        "h": 55
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_pumpkin_cup_bronze_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_bronze_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_bronze_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_bronze_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_pumpkin_cup_bronze_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_bronze_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_bronze_atlas.png",
+        "decor-assets/native/ev_pumpkin_cup_bronze_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-pumpkin-20261119",
+      "master": "masters-items/pumpkin/cups-sheet.png"
     }
   ]
 }

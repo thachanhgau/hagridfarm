@@ -216,6 +216,10 @@ const EVENT_ROWS = [
   ['ev_elf_tent', 'Lều gia tinh', [2,2], 'Cái lều gia tinh khâu từ áo gối cũ, treo dây vớ len, quà chương «Gia tinh đón đông».'],
   ['ev_fish_tank', 'Bể cá sáu loài', [2,2], 'Bể kính khung gỗ nuôi đủ sáu loài cá hiếm, quà hoàn thành Sổ cá.'],
   ['ev_gnome_statue', 'Tượng ma lùm', [1,1], 'Tượng đá một chú ma lùm chống nạnh, quà hoàn thành Sổ ma lùm.'],
+  // «Bí rợ bự chảng» (mở rộng 2 B): ranks 1–3 of a week's Bảng cân bí (garden-pumpkin-core prizeFor).
+  ['ev_pumpkin_cup_gold', 'Cúp vàng bí rợ', [1,1], 'Cúp vàng khắc hình trái bí rợ, hạng nhất Bảng cân bí một tuần.'],
+  ['ev_pumpkin_cup_silver', 'Cúp bạc bí rợ', [1,1], 'Cúp bạc khắc hình trái bí rợ, hạng nhì Bảng cân bí một tuần.'],
+  ['ev_pumpkin_cup_bronze', 'Cúp đồng bí rợ', [1,1], 'Cúp đồng khắc hình trái bí rợ, hạng ba Bảng cân bí một tuần.'],
   // S7 chapter 3 «Dạ Vũ Noel»: the winning house's tree (server garden-xmas-chapters settleTree).
   ['ev_champion_tree', 'Cây thông nhà vô địch', [2,2], 'Cây thông Noel của nhà thắng Dạ Vũ Noel, lấp lánh những ngôi sao vàng.'],
 ];
