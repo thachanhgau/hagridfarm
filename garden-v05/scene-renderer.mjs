@@ -1321,7 +1321,7 @@ export async function createGarden(canvas, options = {}) {
       const file = night.kit.nightFile(frame);
       nightHits.push({id: visitor.id, kind: visitor.kind, xy: [vx, vy]});
       return {kind: 'fx', id: `night:${visitor.id}`, xy: [vx, y + 1], draw: () => {
-        if (imageFor(file)) drawAsset({...night.kit.NIGHT_FRAME, file}, vx, vy);
+        if (imageFor(file)) drawAsset({...night.kit.NIGHT_FRAME, file, noSnowCap: true}, vx, vy); // in the water: no snow cap
         else night.kit.drawVisitor(context, visitor.kind, vx, vy, tick);
       }};
     });

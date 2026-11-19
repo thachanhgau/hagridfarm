@@ -495,7 +495,7 @@ function nightTap(cell){const v=currentNight();if(!v||!nightKit)return;audio.pla
  if(activeTourSnapshot){message(`${name} đang ghé hồ của ${activeTourSnapshot.tour.ownerName}. Chỉ chủ vườn được nhận quà.`,null,guide);return;}
  if(!nightKit.giftsLeft(v,Date.now()+serverOffset)){message(`${name} đang ghé hồ. Đêm nay đã nhận đủ ${v.perNight} món quà.`,null,guide);return;}
  nightHidden.add(cell.id);draw();
- serverClaim({action:'nightPond',visit:cell.id},null).then(r=>{nightHidden.delete(cell.id);draw();if(r.ok)message(nightKit.nightReceiptText(r.receipt?.nightPond),null,{label:'Đêm nay',run:()=>openNightPond()});});}
+ serverClaim({action:'nightPond',visit:cell.id},null).then(r=>{nightHidden.delete(cell.id);draw();if(r.reason==='BUSY')message('Đang chờ thao tác trước xong, chạm lại sau giây lát.');if(r.ok)message(nightKit.nightReceiptText(r.receipt?.nightPond),null,{label:'Đêm nay',run:()=>openNightPond()});});}
 // After VN midnight yesterday's toss gnomes hide at once (gnomeSpots); re-read the garden once for today's schedule.
 var gnomeReadDay=null;
 function gnomeRollover(){const v=currentGnome(),now=Date.now()+serverOffset,day=new Date(now+7*3600000).toISOString().slice(0,10);

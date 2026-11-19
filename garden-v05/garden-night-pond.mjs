@@ -8,7 +8,19 @@ import {iconButton} from './pixel-icons.mjs?v=26.30';
 const MINUTE = 60_000, HOUR = 60 * MINUTE, DAY = 24 * HOUR, VN_OFFSET = 7 * HOUR;
 const FIRST_HOUR = 19, NIGHT_HOURS = 10;
 export const STAY_MIN = 90, GIFTS_PER_NIGHT = 2;
-const SYNODIC_DAYS = 29.530588853, NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
+const SYNODIC_DAYS = 29.530588861;
+// Full moon (Meeus, Astronomical Algorithms ch. 49, main terms: within a few minutes of the real one). The full-moon
+// night is the one whose midnight (VN) is within half a day of it, so exactly one night of each lunar month.
+const rad = deg => (deg * Math.PI) / 180;
+function fullMoonAt(k) { // k = lunation from 06/01/2000 + 0.5
+  const T = k / 1236.85, E = 1 - 0.002516 * T;
+  const M = rad(2.5534 + 29.1053567 * k), Mp = rad(201.5643 + 385.81693528 * k), F = rad(160.7108 + 390.67050284 * k);
+  const jde = 2451550.09766 + SYNODIC_DAYS * k + 0.00015437 * T * T
+    - 0.40614 * Math.sin(Mp) + 0.17302 * E * Math.sin(M) + 0.01614 * Math.sin(2 * Mp) + 0.01043 * Math.sin(2 * F)
+    + 0.00734 * E * Math.sin(Mp - M) - 0.00515 * E * Math.sin(Mp + M) + 0.00209 * E * E * Math.sin(2 * M)
+    - 0.00111 * Math.sin(Mp - 2 * F) - 0.00057 * Math.sin(Mp + 2 * F) + 0.00056 * E * Math.sin(2 * Mp + M);
+  return (jde - 2440587.5) * DAY;
+}
 export const VISITORS = Object.freeze({
  squid: Object.freeze({name: 'Mực khổng lồ', gift: '1 Cá nhỏ'}),
  merperson: Object.freeze({name: 'Người cá', gift: '2 nước tưới'}),
@@ -29,10 +41,11 @@ export function nightKeyAt(now) {
  return null;
 }
 const nightStart = key => Date.parse(`${key}T00:00:00Z`) - VN_OFFSET + FIRST_HOUR * HOUR;
+/** Same as the server: the night whose VN midnight is within half a day of the full moon. */
 export function fullMoon(key) {
- const age = ((((nightStart(key) + (24 - FIRST_HOUR) * HOUR - NEW_MOON) / DAY) % SYNODIC_DAYS) + SYNODIC_DAYS) % SYNODIC_DAYS;
- const fromFull = age - SYNODIC_DAYS / 2;
- return fromFull >= -0.5 && fromFull < 0.5;
+ const midnight = nightStart(key) + (24 - FIRST_HOUR) * HOUR;
+ const k = Math.round((midnight / DAY + 2440587.5 - 2451550.09766) / SYNODIC_DAYS - 0.5) + 0.5;
+ return [k - 1, k, k + 1].some(n => { const d = fullMoonAt(n) - midnight; return d >= -DAY / 2 && d < DAY / 2; });
 }
 /** Same as the server: [{id, kind, at, until}] in time order. */
 export function nightSchedule(key) {

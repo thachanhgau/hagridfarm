@@ -8,7 +8,7 @@ const vnClock = at => new Date(at + 7 * 3600000).toISOString().slice(11, 16);
 test('schedule parity with the server: 20/11/2026 and the full moon of 24/11/2026', () => {
  assert.deepEqual(nightSchedule('2026-11-20').map(v => `${v.id} ${vnClock(v.at)}`), ['merperson:0 20:17', 'squid:0 21:57', 'squid:1 00:12']);
  assert.deepEqual(nightSchedule('2026-11-24').map(v => `${v.id} ${vnClock(v.at)}`), ['merperson:0 19:50', 'squid:0 21:52', 'merperson:1 00:04', 'squid:1 00:07']);
- assert.deepEqual([fullMoon('2026-11-24'), fullMoon('2026-11-20'), fullMoon('2026-12-24')], [true, false, true]);
+ assert.deepEqual([fullMoon('2026-11-24'), fullMoon('2026-11-20'), fullMoon('2026-12-23'), fullMoon('2026-12-24'), fullMoon('2026-02-01')], [true, false, true, false, true]);
  assert.deepEqual([nightKeyAt(Date.UTC(2026, 10, 20, 12)), nightKeyAt(Date.UTC(2026, 10, 20, 21, 59)), nightKeyAt(Date.UTC(2026, 10, 20, 22)), nightKeyAt(Date.UTC(2026, 10, 20, 11, 59))], ['2026-11-20', '2026-11-20', null, null]);
  for (const v of nightSchedule('2026-11-20')) assert.equal(v.until - v.at, STAY_MIN * 60000);
 });
