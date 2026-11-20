@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHagridWork} from './garden-work-ui.mjs?v=26.31';
-import {petFavourite} from './pet-controls.mjs?v=26.31';
-import {CROP} from './balance-data.mjs?v=26.31';
+import {createHagridWork} from './garden-work-ui.mjs?v=26.32';
+import {petFavourite} from './pet-controls.mjs?v=26.32';
+import {CROP} from './balance-data.mjs?v=26.32';
 
 // Level-160 challenges (docs/level-160-challenges.md §2A–B): the Đơn khó tile and the milestone row
 // in «Việc của bác Hagrid», from snapshot.orders as the server sends it (garden-challenge-core challengeView).
@@ -122,5 +122,26 @@ test('the món thích badge: crop icon with «Món thích: <tên>», lit once ea
   assert.match(fed.attrs['aria-label'],/đã ăn hôm nay/);
   assert.equal(petFavourite(E,null,{mood:85}),null);
   assert.equal(petFavourite(E,null,null),null);
+ } finally {globalThis.document=previous;}
+});
+
+test('«Giao» shows it is working from the tap until the server answers; pond feeds have a name', async () => {
+ let answer;
+ const host=new Node('div'),previous=globalThis.document;
+ globalThis.document={getElementById:()=>host,createElement:tag=>new Node(tag),createTextNode:text=>({textContent:text}),body:host};
+ const snap=snapshot(40,{orders:[{id:'o1',items:{knotgrass:2,grindylow_feed:1},xp:10,boost:1,cup:10}]});
+ snap.garden.progression.inventory.grindylow_feed=1;
+ try {
+  const work=createHagridWork({getSnapshot:()=>snap,deliver:()=>new Promise(r=>{answer=r;}),challenge:async()=>({ok:true}),setFrame:async()=>({ok:true}),items:null,notify:()=>{}});
+  work.open();
+  const body=host.children[0].children[2];
+  assert.match(body.textContent,/Khẩu phần Thủy quái/);
+  const button=all(body,n=>n.attrs?.['data-deliver-order']==='o1')[0];
+  const done=button.listeners.click();
+  assert.equal(button.disabled,true);
+  assert.equal(button.attrs['aria-busy'],'true');
+  answer({ok:false});await done;
+  assert.equal(button.disabled,false);
+  assert.equal(button.attrs['aria-busy'],'false');
  } finally {globalThis.document=previous;}
 });

@@ -1,7 +1,7 @@
 // HUD and action icons: 16×16 pixel grids in the approved palette (docs/art-bible.md),
 // drawn as crisp SVG <img> at integer scales only (1× = 16 px, 2× = 32 px).
 // Crops and creatures keep their own game sprites (ui-utils icon()).
-import {cropVisualKind, el, num, visualItemIcon} from './ui-utils.mjs?v=26.31';
+import {cropVisualKind, el, num, visualItemIcon} from './ui-utils.mjs?v=26.32';
 
 const INK = Object.freeze({
  k: '#231F2E', p: '#4A3042', b: '#735044', w: '#A57554',
@@ -1322,7 +1322,8 @@ export const tanSucMark = n => [pixelIcon('tansuc', 1), el('b', {text: String(n)
 
 /** Square 44 px icon button; `label` is the accessible name and tooltip, `text` an optional visible word. */
 export function iconButton(icon, label, fn, {text = '', ...attrs} = {}) {
- const b = el('button', {type: 'button', onclick: fn, 'aria-label': label, title: label, ...attrs, class: 'icon-btn' + (text ? ' has-text' : '') + (attrs.class ? ' ' + attrs.class : '')});
+ // A server call answers in a second or two: the button shows it is working from the tap until then.
+ const b = el('button', {type: 'button', onclick: fn && (e => {const p = fn(e); if (p?.finally) {b.disabled = true; b.setAttribute('aria-busy', 'true'); p.finally(() => {b.disabled = false; b.setAttribute('aria-busy', 'false');});} return p;}), 'aria-label': label, title: label, ...attrs, class: 'icon-btn' + (text ? ' has-text' : '') + (attrs.class ? ' ' + attrs.class : '')});
  b.append(pixelIcon(icon, 2));
  if (text) b.append(el('span', {text}));
  return b;

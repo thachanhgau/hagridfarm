@@ -1,6 +1,6 @@
-import {el,button} from './ui-utils.mjs?v=26.31';
-import {V24_ART,navIcon} from './v24-visuals.mjs?v=26.31';
-import {pixelIcon} from './pixel-icons.mjs?v=26.31';
+import {el,button} from './ui-utils.mjs?v=26.32';
+import {V24_ART,navIcon} from './v24-visuals.mjs?v=26.32';
+import {pixelIcon} from './pixel-icons.mjs?v=26.32';
 
 // Four destinations; the garden illustration stays decorative so every target is explicit.
 export function renderGardenMenu(ctx,actions){
