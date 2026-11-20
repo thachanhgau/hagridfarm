@@ -379,9 +379,11 @@ const visitFloo=async()=>{if(!visitCollapsed){visitCollapsed=true;syncTourBanner
 // like the dock: any other button on the card closes docked Floo
 tourBanner.addEventListener('click',e=>{if(flooDocked&&e.target.closest?.('button:not(.visit-floo)'))wallet.host('floo-close');},true);
 // The tour banner and the toast share one spot; while visiting the toast drops below the banner (not below the phone's bottom card).
-// A modal dialog sits in the top layer above #gameShell: the toast moves into the open one, back when it closes.
-function toastHost(){const t=$('toast'),host=[...document.querySelectorAll('dialog[open]')].filter(d=>d.matches(':modal')).pop()||$('gameShell');if(t&&host&&t.parentNode!==host)host.append(t);}
-document.addEventListener('close',()=>setTimeout(toastHost),true);
+// A modal dialog sits in the top layer above #gameShell: the toast re-enters the top layer as a popover, so it
+// lands above every open dialog. No popover (iOS 16): it moves into the last open modal, back when that closes.
+function toastHost(){const t=$('toast');if(!t)return;if(t.showPopover){t.popover||='manual';if(t.matches(':popover-open'))t.hidePopover();t.showPopover();return;}
+ const host=[...document.querySelectorAll('dialog[open]')].filter(d=>d.matches(':modal')).pop()||$('gameShell');if(host&&t.parentNode!==host)host.append(t);}
+document.addEventListener('close',()=>{if(!HTMLElement.prototype.showPopover)setTimeout(toastHost);},true);
 function placeToast(){const b=[$('tourBanner'),$('fireNotice')].find(x=>x&&!x.hidden),r=b?b.getBoundingClientRect():null;$('toast').style.top=r&&r.height&&r.top<innerHeight/2?Math.round(r.bottom+8)+'px':'';}
 // «Đốt vườn» (owner 01/11/2026): the fire of the garden on screen (a visited one, else the player's own) while it burns.
 function currentFire(){const f=activeTourSnapshot?activeTourSnapshot.visit?.fire:wallet?.snapshot?.fire;return f&&f.until>Date.now()?f:null;}

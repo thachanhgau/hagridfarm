@@ -60,4 +60,4 @@
  background-repeat:repeat;
  image-rendering:pixelated;
 }
-.icon-btn[aria-busy=true]{opacity:.8;cursor:progress;animation:icon-btn-busy .7s ease-in-out infinite alternate}@keyframes icon-btn-busy{to{filter:brightness(1.25)}}dialog .toast{position:fixed;z-index:20}
+.icon-btn[aria-busy=true]{opacity:.8;cursor:progress;animation:icon-btn-busy .7s ease-in-out infinite alternate}@keyframes icon-btn-busy{to{filter:brightness(1.25)}}dialog .toast{position:fixed;z-index:20}.toast[popover]{right:auto;bottom:auto;margin:0;border:0;overflow:visible}
