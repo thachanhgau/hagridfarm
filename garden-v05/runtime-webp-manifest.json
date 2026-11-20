@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "fbd28bf16985",
+  "revision": "28bc3d238fe9",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -20956,10 +20956,10 @@
       "file": "runtime-webp/environment/pumpkin/patch.webp",
       "width": 160,
       "height": 120,
-      "sourceBytes": 12659,
-      "bytes": 9686,
-      "sourceSha256": "baffb56437646ceb9fbb8091780144684c3b36465792b9c4e1677a4a92eae7ec",
-      "sha256": "4ea2f69ae8dfd6f2b09b9f84a0b548c9f356180b192a454885d8b1a1b071f59a"
+      "sourceBytes": 11899,
+      "bytes": 9090,
+      "sourceSha256": "2b8888556be8b2dc33beaf6ffc1e85d7d20b372dcdad29df77b26796f0762334",
+      "sha256": "087076a927ddb92e7fefc1cdfdf4d08101b3856c9f0c3c857193f87beac2ed85"
     },
     {
       "source": "environment/pumpkin/stage-1.png",
@@ -23249,6 +23249,11 @@
       "sha256": "28bcd8dddb69e10aea3b2f6e877cb777434d55412b01647e2158e5acf7183b82"
     },
     {
+      "file": "decor-assets/hd/28d02fddbfb727483da6ed6d.webp",
+      "bytes": 10396,
+      "sha256": "28d02fddbfb727483da6ed6d0a6f46ce2c865f645c216978d578bf17b46a0c7a"
+    },
+    {
       "file": "decor-assets/hd/28d10b59108a9ed982c1e197.webp",
       "bytes": 3752,
       "sha256": "28d10b59108a9ed982c1e1976384fabe77ef78ed886c99b1e2d288e23b88191a"
@@ -25272,11 +25277,6 @@
       "file": "decor-assets/hd/61c8eb7fa2ea2746da6a0c27-atlas.webp",
       "bytes": 10032,
       "sha256": "61c8eb7fa2ea2746da6a0c27866f1df5c4c3ea0cfd32321753176e401b6a295b"
-    },
-    {
-      "file": "decor-assets/hd/61d537c06a01758558011be8.webp",
-      "bytes": 13564,
-      "sha256": "61d537c06a01758558011be8dd5118029fa07976483ace2ef8523278e1649f80"
     },
     {
       "file": "decor-assets/hd/61e4f8a3aa0011b3bbe6ec5a-atlas.webp",
@@ -31432,9 +31432,9 @@
   "totals": {
     "converted": 2178,
     "existingWebp": 1925,
-    "originalBytes": 30491908,
-    "webpBytes": 26006968,
-    "savedBytes": 4484940,
+    "originalBytes": 30487980,
+    "webpBytes": 26003204,
+    "savedBytes": 4484776,
     "savedPercent": 14.71
   }
 }

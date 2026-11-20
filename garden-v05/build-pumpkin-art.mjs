@@ -30,11 +30,24 @@ async function cropSubject(input){
  const b=bounds(data,info.width,info.height,128);
  return sharp(input).extract({left:b.x,top:b.y,width:b.w,height:b.h}).png().toBuffer();
 }
-async function exportFrame(file,subject,w,h,maxW,maxH,pivotY,bottom=pivotY){
+// Owner 20/11/2026: the unsown mound's clods poked out of its bed in torn pixel steps. Clip the HD frame to a clean
+// 2:1 diamond over the soil it already covers (1 px soft edge, dark rim), so the binary native cut is an even iso staircase.
+async function clipDiamond(png){
+ const {data,info}=await sharp(png).ensureAlpha().raw().toBuffer({resolveWithObject:true}),b=bounds(data,info.width,info.height,128);
+ const cx=b.x+b.w/2,cy=b.y+b.h/2,rx=b.w/2+3,ry=rx/2;
+ for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++){
+  const d=Math.abs(x+0.5-cx)/rx+Math.abs(y+0.5-cy)/ry,inside=(1-d)*ry,cover=Math.max(0,Math.min(1,inside+0.5)),i=(y*info.width+x)*4+3;
+  data[i]=Math.round(data[i]*cover);
+  if(inside<2.5)for(let c=i-3;c<i;c++)data[c]=Math.round(data[c]*0.55); // dark soil rim, one native pixel
+ }
+ return sharp(data,{raw:{width:info.width,height:info.height,channels:4}}).png().toBuffer();
+}
+async function exportFrame(file,subject,w,h,maxW,maxH,pivotY,bottom=pivotY,post=null){
  const sprite=await sharp(subject).resize(maxW*2,maxH*2,{fit:'inside',kernel:'lanczos3'}).png().toBuffer();
  const m=await sharp(sprite).metadata();
- const painted=await sharp({create:{width:w*2,height:h*2,channels:4,background:'#00000000'}})
+ let painted=await sharp({create:{width:w*2,height:h*2,channels:4,background:'#00000000'}})
   .composite([{input:sprite,left:Math.floor((w*2-m.width)/2),top:bottom*2-m.height}]).png().toBuffer();
+ if(post)painted=await post(painted);
  const hdBytes=await sharp(painted).webp({quality:90,alphaQuality:100,effort:6}).toBuffer();
  const hdFile=`decor-assets/hd/${hash(hdBytes).slice(0,24)}.webp`;
  await write(hdFile,hdBytes);
@@ -58,7 +71,7 @@ async function sheetCells(record,cols,rows){
 const patches=await sheetCells(source.records[0],3,2);
 // The 56px-deep soil cannot be centred at y=100 inside a 120px frame.
 // Preserve the requested frame/pivot and full soil geometry with its lower tip at 118.
-for(const [i,subject]of patches.entries())await exportFrame(`environment/pumpkin/${names[i]}.png`,subject,160,120,120,108,100,118);
+for(const [i,subject]of patches.entries())await exportFrame(`environment/pumpkin/${names[i]}.png`,subject,160,120,120,108,100,118,names[i]==='patch'?clipDiamond:null);
 const manifest=JSON.parse(await read('decor-assets-manifest.json'));
 const cups=await sheetCells(source.records[1],3,1);
 for(const [i,subject]of cups.entries()){

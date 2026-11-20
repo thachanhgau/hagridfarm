@@ -57,12 +57,24 @@ test('the sowing day is never a missed dot (the server does not count it)', () =
  assert.deepEqual(tray.dots.slice(0, 4).map(d => d.state), ['empty', 'empty', 'miss', 'today']);
 });
 
-test('the pumpkin patch overlaps no wizard scenery and no default decoration home', async () => {
- const {PUMPKIN_PATCH: P} = await import('./garden-pumpkin.mjs');
- const {DECORATION_LAYOUT} = await import('./default-decor.mjs');
- const {WIZARD_LAYOUT} = await import('./wizard-scenery.mjs');
- const rects = [...Object.entries(DECORATION_LAYOUT).map(([id, d]) => [id, d.col, d.row, d.width, d.height]),
-  ...Object.values(WIZARD_LAYOUT).map(w => [w.id, w.col - 0.5, w.row - 0.5, 1, 1]), ['hut', -1.5, 2.5, 3, 3]];
- const x = P.col - 0.5, y = P.row - 0.5; // cells are centred on whole numbers
- assert.deepEqual(rects.filter(([, rx, ry, w, h]) => x < rx + w && x + P.cols > rx && y < ry + h && y + P.rows > ry).map(r => r[0]), []);
+// Owner 20/11/2026: the V26.31 patch (row 9) sat on Nền 5. The home must pass the 2×2 decoration ground rules
+// (decorSpotProblem) with every plot slot and pen built, and a blocked home moves to the nearest free 2×2.
+test('the pumpkin patch home is free ground in a fully built garden, and moves off anything standing on it', async () => {
+ const fs = await import('node:fs');
+ globalThis.FARM_SCENE = structuredClone(JSON.parse(fs.readFileSync(new URL('./scene-data.json', import.meta.url))));
+ globalThis.FARM_MOTION = JSON.parse(fs.readFileSync(new URL('./motion-data.json', import.meta.url)));
+ const {PUMPKIN_PATCH: P, pumpkinPatchFor} = await import('./garden-pumpkin.mjs');
+ const {decorSpotProblem} = await import('./decor-placement-ui.mjs');
+ const {GARDEN_STAGES} = await import('./garden-growth.mjs');
+ const map = FARM_SCENE, stage = GARDEN_STAGES.at(-1);
+ const state = {plots: map.plots.map(() => ({})), built: [...map.plots.map((_, i) => `plot_${i + 1}`), ...map.pens.map(pen => pen.id)], decorations: []};
+ const problem = (decorations, layout) => (c, r) => decorSpotProblem(c, r, {map, stage, state: {...state, layout}, decorations, itemId: 'pumpkin_patch', footprint: [2, 2]});
+ assert.equal(problem({})(P.col + 1, P.row + 1), '');
+ assert.deepEqual(pumpkinPatchFor(problem({})), P);
+ // A cauldron on the home cells: the patch moves to the nearest free 2×2, clear of it.
+ const decorations = {owned: ['decor_cauldron'], placements: ['decor_cauldron'], positions: {decor_cauldron: [P.col + 1, P.row + 1]}};
+ const moved = pumpkinPatchFor(problem(decorations));
+ assert.notDeepEqual(moved, P);
+ assert.equal(problem(decorations)(moved.col + 1, moved.row + 1), '');
+ assert.ok(Math.abs(moved.col - P.col) + Math.abs(moved.row - P.row) <= 4, JSON.stringify(moved));
 });

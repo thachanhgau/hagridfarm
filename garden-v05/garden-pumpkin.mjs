@@ -1,13 +1,23 @@
 // Mở rộng 2 phần B «Bí rợ bự chảng» (HPVN docs/garden/expansion-2-plan.md §3, server functions/games/garden-pumpkin-core.js).
 // The server owns the week, every kilogram, the cracks, the board and the prizes; the game draws snapshot.pumpkin and
 // sends {action:'pumpkin', care, item?, target?}. «Đuổi ma lùm» is Part A's throw on the gnome sitting on the patch.
-import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.32';
-import {iconButton} from './pixel-icons.mjs?v=26.32';
+import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.33';
+import {iconButton} from './pixel-icons.mjs?v=26.33';
 
 const DAY = 86_400_000;
-// Hut yard, on the grass between the two paths south-east of the owl post (col 1 row 8): clear of the owl, Hagrid,
-// Thửa 1 and every default decoration home (the first spot, col 0 row 7, stood under the owl post).
-export const PUMPKIN_PATCH = Object.freeze({col: 3, row: 9, cols: 2, rows: 2});
+// Hut yard, on the grass south-east of the owl post (col 1 row 8), just north of Nền 5: clear of the owl, Hagrid, every
+// plot and pen slot and every default decoration home. Cells are centred on whole numbers (cells 3–4 × 8–9). The V26.31
+// home (row 9) sat one row on Nền 5, so every garden with Thửa 5 had the mound on its crops (owner 20/11/2026).
+export const PUMPKIN_PATCH = Object.freeze({col: 3, row: 8, cols: 2, rows: 2});
+/** This garden's patch: the home, else the nearest 2×2 (rings out to 8 tiles) whose ground is free.
+ * `problemAt(footCol, footRow)` is decorSpotProblem for a 2×2 item ('' = free); its foot is one cell south-east. */
+export function pumpkinPatchFor(problemAt) {
+ const P = PUMPKIN_PATCH;
+ for (let ring = 0; ring <= 8; ring++) for (let dr = -ring; dr <= ring; dr++) for (let dc = -ring; dc <= ring; dc++) {
+  if (Math.max(Math.abs(dc), Math.abs(dr)) === ring && !problemAt(P.col + dc + 1, P.row + dr + 1)) return {...P, col: P.col + dc, row: P.row + dr};
+ }
+ return P;
+}
 export const CARE_LABEL = Object.freeze({water: 'Tưới', cover: 'Che sương', gnome: 'Đuổi ma lùm', feed: 'Bón'});
 export const DAY_NAMES = Object.freeze(['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
 const CUP_LABEL = ['Cúp vàng', 'Cúp bạc', 'Cúp đồng'];
