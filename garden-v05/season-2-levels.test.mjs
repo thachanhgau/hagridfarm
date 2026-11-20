@@ -3,9 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import * as E from './progression-engine.mjs?v=26.34';
-import {nextGoal} from './next-goal.mjs?v=26.34';
-import {levelName} from './ui-utils.mjs?v=26.34';
+import * as E from './progression-engine.mjs?v=26.35';
+import {nextGoal} from './next-goal.mjs?v=26.35';
+import {levelName} from './ui-utils.mjs?v=26.35';
 
 const NOW = 1_800_000_000_000;
 

@@ -1,8 +1,8 @@
 // Mở rộng 2 phần B «Bí rợ bự chảng» (HPVN docs/garden/expansion-2-plan.md §3, server functions/games/garden-pumpkin-core.js).
 // The server owns the week, every kilogram, the cracks, the board and the prizes; the game draws snapshot.pumpkin and
 // sends {action:'pumpkin', care, item?, target?}. «Đuổi ma lùm» is Part A's throw on the gnome sitting on the patch.
-import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.34';
-import {iconButton} from './pixel-icons.mjs?v=26.34';
+import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.35';
+import {iconButton} from './pixel-icons.mjs?v=26.35';
 
 const DAY = 86_400_000;
 // Hut yard, on the grass south-east of the owl post (col 1 row 8), just north of Nền 5: clear of the owl, Hagrid, every
@@ -118,13 +118,17 @@ function feedTab(tray, ctx) {
    [el('strong', {text: itemDisplayName(id, id)}), el('small', {text: `Còn ${n}`})])))];
 }
 
-function boardTab(board, which, acp) {
+/** cheer(row, button): this week's board before the weigh-in, every row but your own, once a day per row (server). */
+function boardTab(board, which, acp, cheerRow) {
+ const cheer = which === 'this' && !board?.weighed ? cheerRow : null;
  if (!board) return [el('small', {class: 'pond-label', text: 'Đang mở Bảng cân bí…'})];
  if (board.error) return [el('small', {class: 'pond-label', text: board.error})];
  const head = el('p', {class: 'pumpkin-board-head', text: `${which === 'last' ? 'Tuần trước' : 'Tuần này'} · ${board.total || 0} trái bí${board.weighed ? ' · đã cân' : ' · chưa cân'}${board.rows?.length ? '' : ' · chưa ai có bí trên bảng.'}`});
  const cell = r => el('li', {class: 'pumpkin-row' + (r.rank <= 3 ? ` is-podium is-rank-${r.rank}` : '') + (r.uid === board.me?.uid ? ' is-me' : '')}, [
   el('b', {class: 'pumpkin-rank', text: String(r.rank)}), el('span', {class: 'pumpkin-name', text: r.name || 'Phù thủy'}),
   el('span', {class: 'pumpkin-row-kg', text: kgText(r.kg) + (r.cracked ? ' · nứt' : '')}), el('small', {text: `${r.cheers || 0} cổ vũ`}),
+  ...(cheer && r.uid !== board.me?.uid ? [r.cheered ? el('small', {class: 'pumpkin-cheered', text: 'Đã cổ vũ'})
+   : el('button', {type: 'button', class: 'pumpkin-cheer', text: 'Cổ vũ', onclick: e => cheer(r, e.currentTarget)})] : []),
   ...(acp ? [el('button', {type: 'button', class: 'pumpkin-hide', text: 'Ẩn', onclick: () => acp.hide(board.week, r.uid)})] : []),
  ]);
  const list = board.rows?.length ? [el('ol', {class: 'pumpkin-board'}, board.rows.map(cell))] : [];
@@ -151,12 +155,12 @@ function guideTab(view) {
   ['Bỏ ngày', 'Bỏ trọn một ngày không chăm thì bí sụt một phần mười cân. Bỏ hai ngày liền thì bí nứt và cân đứng yên tới hết tuần.'],
   ['Cân bí', '20 giờ Chủ nhật cân bí, cân đóng băng. Bảng cân bí chung toàn diễn đàn; bằng cân thì ai đạt cân đó sớm hơn đứng trên. Cần cấp vườn 30 và tài khoản đủ tuổi.'],
   ['Phần thưởng', 'Lần vào vườn sau khi cân: ai có bí nhận số trái bí ngô bằng cân chia 50 (tối đa 8). Hạng nhất, nhì, ba nhận thêm cúp vàng, bạc, đồng của tuần và khung Floo «Bí rợ bự chảng» (một lần).'],
-  ['Cổ vũ', 'Bạn bè ghé vườn bấm «Cổ vũ», mỗi người một lần mỗi ngày. Bảng chỉ hiện số lượt cổ vũ, không cộng cân.'],
+  ['Cổ vũ', 'Bấm «Cổ vũ» khi ghé vườn bạn hoặc ngay trên Bảng cân bí tuần này, mỗi trái bí một lần mỗi ngày. Cổ vũ chỉ đếm lượt, không cộng cân.'],
  ])];
 }
 
 /** One frame, one segmented row: «Chăm bí» | «Bảng cân bí» | «Hướng dẫn».
- * opts: {view, dayKey, inventory, claim(command) → Promise<{ok}>, board(data) → Promise, admin (HPH: «Ẩn» per board row, «Đã ẩn» list with «Hiện lại»), gnome(), onDone()} */
+ * opts: {view, dayKey, inventory, claim(command) → Promise<{ok}>, board(data) → Promise, cheer(uid) → Promise<{ok, receipt}>, admin (HPH: «Ẩn» per board row, «Đã ẩn» list with «Hiện lại»), gnome(), onDone()} */
 export function openPumpkin(opts, tab = 'care') {
  const content = el('div', {class: 'soil-guide-body pumpkin-body'});
  const seg = el('div', {class: 'creature-seg soil-guide-seg', role: 'tablist', 'aria-label': 'Bí rợ bự chảng'});
@@ -176,6 +180,11 @@ export function openPumpkin(opts, tab = 'care') {
  const acpSet = (week, uid, hidden) => opts.board({mode: 'hide', week, uid, hidden}).then(() => { delete boards[which]; show('board'); },
   e => { boards[which] = {error: e?.message || (hidden ? 'Không ẩn được dòng.' : 'Không hiện lại được dòng.')}; show('board'); });
  const acp = opts.admin ? {hide: (week, uid) => acpSet(week, uid, true), show: (week, uid) => acpSet(week, uid, false)} : null;
+ // «Cổ vũ» from the board: the same garden action as a visit's (pumpkin cheer {target}); the row updates in place.
+ const cheerRow = (r, button) => {
+  button.disabled = true;
+  opts.cheer(r.uid).then(res => { if (res?.ok) { r.cheered = true; r.cheers = res.receipt?.pumpkin?.cheers ?? (r.cheers || 0) + 1; } if (current === 'board') show('board'); });
+ };
  const show = id => {
   current = id;
   const tray = pumpkinTray(opts.view, opts.dayKey, opts.inventory?.() ?? {});
@@ -183,7 +192,7 @@ export function openPumpkin(opts, tab = 'care') {
    loadBoard(which);
    const weeks = el('div', {class: 'creature-seg pumpkin-weeks', role: 'tablist'}, [['this', 'Tuần này'], ['last', 'Tuần trước']].map(([w, text]) =>
     el('button', {type: 'button', role: 'tab', 'aria-selected': String(w === which), text, onclick: () => { which = w; show('board'); }})));
-   content.replaceChildren(weeks, ...boardTab(boards[which], which, acp));
+   content.replaceChildren(weeks, ...boardTab(boards[which], which, acp, opts.cheer && cheerRow));
   } else content.replaceChildren(...(id === 'guide' ? guideTab(opts.view) : !tray ? [] : feeding ? feedTab(tray, ctx) : careTab(tray, ctx)));
   for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
  };

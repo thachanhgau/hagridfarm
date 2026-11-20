@@ -868,15 +868,16 @@
 #gameShell .pumpkin-weeks{margin:0 0 8px}
 #gameShell .pumpkin-board{display:grid;gap:6px;margin:6px 0 0;padding:0;list-style:none}
 #gameShell .pumpkin-board.is-mine{margin-top:10px}
-#gameShell .pumpkin-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:#2E5446;color:#E8F0ED}
+#gameShell .pumpkin-row{display:grid;grid-template-columns:28px minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:#2E5446;color:#E8F0ED}
 #gameShell .pumpkin-row.is-me{background:#3A6152}
 #gameShell .pumpkin-row small{color:#C9D6D0}
-#gameShell .pumpkin-row:has(.pumpkin-hide){grid-template-columns:28px minmax(0,1fr) auto auto auto}
 #gameShell .pumpkin-hide{min-height:32px;padding:0 10px;border:0;border-radius:6px;background:#7A3B32;color:#FFF;font:inherit;font-size:12px}
 #gameShell .pumpkin-board-head{margin:8px 0 0;font-size:13px;color:#E8F0ED}
 #gameShell .pumpkin-row.is-hidden{background:#25352F;color:#C9D6D0}
-#gameShell .pumpkin-row.is-hidden:has(.pumpkin-hide),#gameShell .pumpkin-row.is-hidden:has(small){grid-template-columns:28px minmax(0,1fr) auto auto}
 #gameShell .pumpkin-hide.is-show{background:#3F6A45}
+#gameShell .pumpkin-cheer{min-height:32px;padding:0 10px;border:0;border-radius:6px;background:#9A4F22;color:#FFF;font:inherit;font-size:12px;font-weight:700}
+#gameShell .pumpkin-cheer:disabled{opacity:.6}
+#gameShell .pumpkin-row .pumpkin-cheered{color:#F5D69A}
 #gameShell .pumpkin-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #gameShell .pumpkin-rank{color:#F5D69A;text-align:center}
 #gameShell .pumpkin-row.is-rank-1{box-shadow:0 0 10px rgba(245,214,154,.55)}
