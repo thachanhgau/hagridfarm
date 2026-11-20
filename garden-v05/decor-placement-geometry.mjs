@@ -1,6 +1,6 @@
-import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=26.35';
-import {KEEPSAKE_ART} from './complete-object-art.mjs?v=26.35';
-import {inEdgeStrip,inPondLand,stageContains} from './garden-growth.mjs?v=26.35';
+import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=26.36';
+import {KEEPSAKE_ART} from './complete-object-art.mjs?v=26.36';
+import {inEdgeStrip,inPondLand,stageContains} from './garden-growth.mjs?v=26.36';
 
 // The scene opens one half-tile beyond the old server adapter. Keep this small
 // contract in one client module so placement, rendering and tests do not each

@@ -3,12 +3,12 @@
 // something the garden already has — the Sổ cá tank, the Tượng ma lùm, a pumpkin cup, the «Bí rợ bự chảng» Floo
 // frame, a species' «Ấn kỷ vật» tier. The game only draws them and sends {action:'shelf', slots}. Visiting shows the
 // host's shelf (visit.shelf, no choices), read only.
-import {el,closeOnBackdrop} from './ui-utils.mjs?v=26.35';
-import {iconButton} from './pixel-icons.mjs?v=26.35';
-import {DB} from './balance-data.mjs?v=26.35';
-import {EVENT_PRODUCTS} from './special-products.mjs?v=26.35';
-import {KEEPSAKE_ART} from './complete-object-art.mjs?v=26.35';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.35';
+import {el,closeOnBackdrop} from './ui-utils.mjs?v=26.36';
+import {iconButton} from './pixel-icons.mjs?v=26.36';
+import {DB} from './balance-data.mjs?v=26.36';
+import {EVENT_PRODUCTS} from './special-products.mjs?v=26.36';
+import {KEEPSAKE_ART} from './complete-object-art.mjs?v=26.36';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.36';
 
 export const SHELF_ID = 'ev_keepsake_shelf', SLOTS = 6;
 export const FRAME_ICON = {file: 'decor-assets/native/shelf-frame-bi-ro.png', width: 28, height: 28, pivotX: 14, pivotY: 26, bounds: {x: 1, y: 1, w: 26, h: 26}};
