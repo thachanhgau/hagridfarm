@@ -1,8 +1,8 @@
 // Mở rộng 2 phần B «Bí rợ bự chảng» (HPVN docs/garden/expansion-2-plan.md §3, server functions/games/garden-pumpkin-core.js).
 // The server owns the week, every kilogram, the cracks, the board and the prizes; the game draws snapshot.pumpkin and
 // sends {action:'pumpkin', care, item?, target?}. «Đuổi ma lùm» is Part A's throw on the gnome sitting on the patch.
-import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.33';
-import {iconButton} from './pixel-icons.mjs?v=26.33';
+import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.34';
+import {iconButton} from './pixel-icons.mjs?v=26.34';
 
 const DAY = 86_400_000;
 // Hut yard, on the grass south-east of the owl post (col 1 row 8), just north of Nền 5: clear of the owl, Hagrid, every
@@ -118,19 +118,26 @@ function feedTab(tray, ctx) {
    [el('strong', {text: itemDisplayName(id, id)}), el('small', {text: `Còn ${n}`})])))];
 }
 
-function boardTab(board, which, hide) {
+function boardTab(board, which, acp) {
  if (!board) return [el('small', {class: 'pond-label', text: 'Đang mở Bảng cân bí…'})];
  if (board.error) return [el('small', {class: 'pond-label', text: board.error})];
- const head = el('small', {class: 'pond-label', text: `${which === 'last' ? 'Tuần trước' : 'Tuần này'} · ${board.total || 0} trái bí${board.weighed ? ' · đã cân' : ' · chưa cân'}`});
- if (!board.rows?.length) return [head, el('small', {class: 'pond-label', text: 'Chưa ai có bí trên bảng.'})];
+ const head = el('p', {class: 'pumpkin-board-head', text: `${which === 'last' ? 'Tuần trước' : 'Tuần này'} · ${board.total || 0} trái bí${board.weighed ? ' · đã cân' : ' · chưa cân'}${board.rows?.length ? '' : ' · chưa ai có bí trên bảng.'}`});
  const cell = r => el('li', {class: 'pumpkin-row' + (r.rank <= 3 ? ` is-podium is-rank-${r.rank}` : '') + (r.uid === board.me?.uid ? ' is-me' : '')}, [
   el('b', {class: 'pumpkin-rank', text: String(r.rank)}), el('span', {class: 'pumpkin-name', text: r.name || 'Phù thủy'}),
   el('span', {class: 'pumpkin-row-kg', text: kgText(r.kg) + (r.cracked ? ' · nứt' : '')}), el('small', {text: `${r.cheers || 0} cổ vũ`}),
-  ...(hide ? [el('button', {type: 'button', class: 'pumpkin-hide', text: 'Ẩn', onclick: () => hide(board.week, r.uid)})] : []),
+  ...(acp ? [el('button', {type: 'button', class: 'pumpkin-hide', text: 'Ẩn', onclick: () => acp.hide(board.week, r.uid)})] : []),
  ]);
- const list = el('ol', {class: 'pumpkin-board'}, board.rows.map(cell));
- const mine = board.me && !board.rows.some(r => r.uid === board.me.uid) ? [el('ol', {class: 'pumpkin-board is-mine'}, [cell(board.me)])] : [];
- return [head, list, ...mine];
+ const list = board.rows?.length ? [el('ol', {class: 'pumpkin-board'}, board.rows.map(cell))] : [];
+ const mine = board.me && !board.rows?.some(r => r.uid === board.me.uid) ? [el('ol', {class: 'pumpkin-board is-mine'}, [cell(board.me)])] : [];
+ // ACP: the week's hidden rows (server `withHidden`, HPH only). A row hidden before the weigh-in cannot come back after it.
+ const hiddenRow = r => el('li', {class: 'pumpkin-row is-hidden'}, [
+  el('b', {class: 'pumpkin-rank', text: '–'}), el('span', {class: 'pumpkin-name', text: r.name || 'Phù thủy'}),
+  el('span', {class: 'pumpkin-row-kg', text: kgText(r.kg) + (r.cracked ? ' · nứt' : '')}),
+  r.canShow ? el('button', {type: 'button', class: 'pumpkin-hide is-show', text: 'Hiện lại', onclick: () => acp.show(board.week, r.uid)})
+   : el('small', {text: 'Đã cân, giữ ẩn'}),
+ ]);
+ const hidden = acp && board.hidden?.length ? [el('p', {class: 'pumpkin-board-head', text: `Đã ẩn · ${board.hidden.length} dòng`}), el('ol', {class: 'pumpkin-board is-hidden'}, board.hidden.map(hiddenRow))] : [];
+ return [head, ...list, ...mine, ...hidden];
 }
 
 function guideTab(view) {
@@ -149,7 +156,7 @@ function guideTab(view) {
 }
 
 /** One frame, one segmented row: «Chăm bí» | «Bảng cân bí» | «Hướng dẫn».
- * opts: {view, dayKey, inventory, claim(command) → Promise<{ok}>, board(data) → Promise, admin (HPH: «Ẩn» per board row), gnome(), onDone()} */
+ * opts: {view, dayKey, inventory, claim(command) → Promise<{ok}>, board(data) → Promise, admin (HPH: «Ẩn» per board row, «Đã ẩn» list with «Hiện lại»), gnome(), onDone()} */
 export function openPumpkin(opts, tab = 'care') {
  const content = el('div', {class: 'soil-guide-body pumpkin-body'});
  const seg = el('div', {class: 'creature-seg soil-guide-seg', role: 'tablist', 'aria-label': 'Bí rợ bự chảng'});
@@ -163,10 +170,12 @@ export function openPumpkin(opts, tab = 'care') {
  const loadBoard = w => {
   if (boards[w]) return;
   boards[w] = null;
-  opts.board({week: w}).then(b => { boards[w] = b; }, e => { boards[w] = {error: e?.message || 'Không mở được Bảng cân bí.'}; }).finally(() => current === 'board' && show('board'));
+  opts.board({week: w, ...(opts.admin ? {withHidden: true} : {})}).then(b => { boards[w] = b; }, e => { boards[w] = {error: e?.message || 'Không mở được Bảng cân bí.'}; }).finally(() => current === 'board' && show('board'));
  };
- // ACP: the server checks shout_admins and audits; the row leaves the board on reload.
- const hide = opts.admin ? (week, uid) => opts.board({mode: 'hide', week, uid}).then(() => { delete boards[which]; show('board'); }, e => { boards[which] = {error: e?.message || 'Không ẩn được dòng.'}; show('board'); }) : null;
+ // ACP: the server checks shout_admins and audits; the board reloads, the row moves to «Đã ẩn» or back.
+ const acpSet = (week, uid, hidden) => opts.board({mode: 'hide', week, uid, hidden}).then(() => { delete boards[which]; show('board'); },
+  e => { boards[which] = {error: e?.message || (hidden ? 'Không ẩn được dòng.' : 'Không hiện lại được dòng.')}; show('board'); });
+ const acp = opts.admin ? {hide: (week, uid) => acpSet(week, uid, true), show: (week, uid) => acpSet(week, uid, false)} : null;
  const show = id => {
   current = id;
   const tray = pumpkinTray(opts.view, opts.dayKey, opts.inventory?.() ?? {});
@@ -174,7 +183,7 @@ export function openPumpkin(opts, tab = 'care') {
    loadBoard(which);
    const weeks = el('div', {class: 'creature-seg pumpkin-weeks', role: 'tablist'}, [['this', 'Tuần này'], ['last', 'Tuần trước']].map(([w, text]) =>
     el('button', {type: 'button', role: 'tab', 'aria-selected': String(w === which), text, onclick: () => { which = w; show('board'); }})));
-   content.replaceChildren(weeks, ...boardTab(boards[which], which, hide));
+   content.replaceChildren(weeks, ...boardTab(boards[which], which, acp));
   } else content.replaceChildren(...(id === 'guide' ? guideTab(opts.view) : !tray ? [] : feeding ? feedTab(tray, ctx) : careTab(tray, ctx)));
   for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
  };
