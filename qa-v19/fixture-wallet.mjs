@@ -688,7 +688,7 @@ export function createFixtureServer({level=100,scenario="empty",simulate=false,d
   const qty=Math.max(1,Number(c.quantity)||1),cost=packTotal(entry,qty);
   if(c.expectedTotal!==cost)fail("price-changed","Giá đã thay đổi.");
   if(wallet.spendable<cost)fail("insufficient-balance","Chưa đủ Galleons trong ví thử nghiệm.",{required:cost});
-  if(!entry.overflowMultiplier&&(entry.dailyRemaining??entry.dailyLimit)<qty)fail("daily-cap","Đã hết hạn mức mua trong ngày.");
+  if(!entry.overflowMultiplier&&entry.kind!=="decoration"&&(entry.dailyRemaining??entry.dailyLimit)<qty)fail("daily-cap","Đã hết hạn mức mua trong ngày.");
   wallet.spendable-=cost;wallet.balance=Math.max(0,wallet.balance-cost);entry.dailyRemaining=Math.max(0,(entry.dailyRemaining??entry.dailyLimit)-qty);
   const s=garden.supplies,inv=garden.progression.inventory;
   if(entry.kind==="seed"){const id=entry.cropId||entry.id.replace(/^seed_/,"");s.seeds[id]=(s.seeds[id]||0)+entry.quantity*qty;}
@@ -697,7 +697,11 @@ export function createFixtureServer({level=100,scenario="empty",simulate=false,d
   else if(entry.supply){if((s[entry.supply]||0)+qty>entry.stockCap)fail("stock-cap",`Kho chỉ chứa tối đa ${entry.stockCap} ${entry.label}.`);s[entry.supply]=(s[entry.supply]||0)+entry.quantity*qty;}
   else if(entry.kind==="nest"){garden.premium.nests.push(entry.pen);entry.owned=true;}
   else if(entry.kind==="food"){const id=entry.inventoryId||entry.id;inv[id]=(inv[id]||0)+entry.quantity*qty;}
-  else if(entry.kind==="decoration"&&!garden.decorations.owned.includes(entry.id))garden.decorations.owned.push(entry.id);
+  else if(entry.kind==="decoration"){ // server applyPurchase: the piece, then its copy `~2` (owner 21/11/2026)
+   const id=[entry.id,entry.id+"~2"].find(x=>!garden.decorations.owned.includes(x));
+   if(!id)fail("already-owned","Món trang trí này đã mua đủ 2 lần.");
+   garden.decorations.owned.push(id);
+  }
   const receipt={itemId:entry.id,quantity:qty,total:cost,requestId:c.requestId};
   ops.set(c.requestId,{receipt});
   return response(receipt);
