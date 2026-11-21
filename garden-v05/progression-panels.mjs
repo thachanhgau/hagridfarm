@@ -1,20 +1,20 @@
-import {previewable} from "./art-preview.mjs?v=26.42";
-import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=26.42';
-import {edgeStepText} from './garden-orchard-ui.mjs?v=26.42';
-import {renderGardenMenu} from './garden-menu-ui.mjs?v=26.42';
-import {renderGardenSettings} from './garden-settings-ui.mjs?v=26.42';
-import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=26.42";
-import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=26.42";
-import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=26.42";
-import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=26.42";
-import {renderTourSection} from "./garden-tour.mjs?v=26.42";
-import {renderAchievementsSection} from "./garden-achievements.mjs?v=26.42";
-import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection,CREATURE_AFFINITY_LEVELS,AFFINITY_PETS_PER_DAY} from "./garden-events.mjs?v=26.42";
-import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=26.42";
-import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=26.42";
-import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=26.42";
-import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=26.42";
-import {runtimeImageUrl} from "./runtime-image-url.mjs?v=26.42";
+import {previewable} from "./art-preview.mjs?v=26.43";
+import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=26.43';
+import {edgeStepText} from './garden-orchard-ui.mjs?v=26.43';
+import {renderGardenMenu} from './garden-menu-ui.mjs?v=26.43';
+import {renderGardenSettings} from './garden-settings-ui.mjs?v=26.43';
+import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=26.43";
+import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=26.43";
+import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=26.43";
+import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=26.43";
+import {renderTourSection} from "./garden-tour.mjs?v=26.43";
+import {renderAchievementsSection} from "./garden-achievements.mjs?v=26.43";
+import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection,CREATURE_AFFINITY_LEVELS,AFFINITY_PETS_PER_DAY} from "./garden-events.mjs?v=26.43";
+import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=26.43";
+import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=26.43";
+import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=26.43";
+import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=26.43";
+import {runtimeImageUrl} from "./runtime-image-url.mjs?v=26.43";
 export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
@@ -694,18 +694,35 @@ export function createPanels(ctx){
    }
   },
 
-  // «Sổ tay bác Hagrid» (garden-guide.mjs): every lesson to level 20, done ones ticked.
+  // «Sổ tay bác Hagrid» (garden-guide.mjs): every lesson, done ones ticked. Owner 21/11/2026: lessons now run to Bìa Rừng,
+  // so one segmented row splits them by level (the tab holding the current lesson, else the player's level, opens first)
+  // and each lesson is its own flat cell; a tab's number counts its open lessons.
   guide(){
    const g=ctx.getGuide?.();if(!g)return;
-   const list=el("ol",{class:"guide-list"});
-   for(const lesson of g.lessons){
-    const done=g.done.has(lesson.id),locked=lesson.level>g.level,state=done?"done":locked?"locked":lesson.id===g.current?"current":"open";
-    list.append(el("li",{class:"guide-item is-"+state},[
-     el("span",{class:"guide-mark","aria-hidden":"true"},[pixelIcon(done?"check":locked?"lock":"more",1)]),
-     el("div",{},[el("strong",{text:"Cấp "+lesson.level+" · "+lesson.title}),el("small",{text:locked?"Mở ở cấp "+lesson.level:lesson.line})]),
-    ]));
-   }
-   body.append(list);
+   const tabs=[[1,20],[21,100],[101,200],[201,Infinity]];
+   const of=([a,b])=>g.lessons.filter(l=>l.level>=a&&l.level<=b);
+   const stateOf=l=>g.done.has(l.id)?"done":l.level>g.level?"locked":l.id===g.current?"current":"open";
+   let pick=tabs.findIndex(t=>of(t).some(l=>l.id===g.current));
+   if(pick<0)pick=Math.max(0,tabs.findLastIndex(([a])=>a<=g.level));
+   const seg=el("div",{class:"creature-seg guide-seg",role:"tablist","aria-label":"Chặng cấp"}),list=el("ol",{class:"guide-list"});
+   const draw=()=>{
+    seg.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-selected",String(i===pick)));
+    list.replaceChildren(...of(tabs[pick]).map(lesson=>{
+     const state=stateOf(lesson),locked=state==="locked";
+     return el("li",{class:"guide-item is-"+state},[
+      el("span",{class:"guide-mark","aria-hidden":"true"},[pixelIcon(state==="done"?"check":locked?"lock":"more",1)]),
+      el("div",{},[el("strong",{text:"Cấp "+lesson.level+" · "+lesson.title}),el("small",{text:locked?"Mở ở cấp "+lesson.level:lesson.line})]),
+     ]);
+    }));
+   };
+   tabs.forEach(([a,b],i)=>{
+    const label=b===Infinity?a+"+":a+"–"+b,open=of([a,b]).filter(l=>["open","current"].includes(stateOf(l))).length;
+    const tab=button(label,()=>{pick=i;draw();},{role:"tab","aria-label":"Cấp "+label});
+    if(open)tab.append(el("b",{text:String(open)}));
+    seg.append(tab);
+   });
+   draw();
+   body.append(seg,list);
   },
   menu(){
    body.append(renderGardenMenu(ctx,{

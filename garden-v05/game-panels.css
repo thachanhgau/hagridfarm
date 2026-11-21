@@ -447,8 +447,11 @@
 #gameShell #panel .plot-row button{min-width:0;padding-inline:6px}
 #gameShell #panel .plot-row button:disabled{background:#24483F;box-shadow:inset 0 2px #3F6A45,0 3px #231F2E;color:#A6B1AE}
 @media(max-width:480px){#gameShell #panel .plot-list{grid-template-columns:1fr}#gameShell #panel .plot-row{grid-template-columns:40px minmax(0,1fr) 78px 78px;gap:8px}}
-#gameShell #panel .guide-list{gap:8px}
-#gameShell #panel .guide-item{padding:0;border-radius:0;background:transparent;outline:0}
+/* «Sổ tay» (owner 21/11/2026): one segmented row by level, each lesson its own flat cell (no border). */
+#gameShell #panel .guide-seg{margin:0 0 8px}
+#gameShell #panel .guide-list{gap:8px;margin:0}
+#gameShell #panel .guide-item{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border-radius:6px;background:#2E5446;outline:0}
+#gameShell #panel .guide-item.is-current{background:#3A6152}
 #gameShell #panel .guide-item.is-current strong{color:#FFC36B}
 #gameShell #hagridWork .work-order{padding:4px 0}
 /* 25.0 S2 «Gia tinh trông vườn» (garden-elves-ui.mjs): two wage rows, today's meter, the job lines. */

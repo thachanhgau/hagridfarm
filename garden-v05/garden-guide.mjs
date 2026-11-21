@@ -1,5 +1,8 @@
 // «Sổ tay bác Hagrid» (owner decision 18/10/2026): after the first-three-minutes tutorial,
-// one short lesson at a time walks a new player through every action up to level 20.
+// one short lesson at a time walks a player through every action, from level 1 to Bìa Rừng
+// (owner 21/11/2026 «làm lại sổ tay theo những update mới»: lessons past level 20 added).
+// A lesson's card shows only within CARD_WINDOW levels of it, so a long-standing garden is not
+// walked back through old lessons; the «Sổ tay» panel lists every lesson.
 // A lesson opens at its level, shows only when it can be acted on, lights the button to
 // press (first visible selector wins) and finishes from the real game fact or event, so a
 // player who already did it is never asked. «Đã hiểu» always finishes it too.
@@ -40,20 +43,70 @@ export const GUIDE = Object.freeze([
     ['#claimAnimalButton', '#creatureTool'], f => f.ev.has('claimAnimals'), f => f.mealReady),
   L('pet', 10, 'Vuốt ve', 'Vuốt ve mỗi ngày cho sinh vật thân với con hơn; con đang ăn thì bữa xong sớm hơn.',
     ['#petButton', '#creatureOptionsButton', '#creatureTool'], f => f.ev.has('pet'), f => f.creatures > 0),
+  L('tricks', 10, 'Chăm bé', 'Bấm Chăm bé để chơi, chải lông và dạy trò; bé vui từ 80 trở lên thì cho thêm sản phẩm.',
+    ['#moodButton', '#creatureTool'], f => f.ev.has('tendCreature'), f => f.connected && f.creatures > 0),
+  L('visit', 10, 'Thăm vườn', 'Mở Khu vườn, chọn Thăm vườn: mỗi ngày «Chăm giúp» bạn bè 3 lần, cây của bạn chín sớm 15 phút.',
+    ['#menuButton'], f => f.ev.has('panel:tour'), f => f.connected),
   L('plot4', 12, 'Thửa thứ tư', 'Đủ bí ngô với yến mạch là mở được thửa thứ tư!',
     ['#buildTool'], f => f.built('plot_4') || f.building('plot_4')),
   L('fruit', 13, 'Khẩu phần trái cây', 'Bàn thức ăn có món mới: Khẩu phần trái cây.',
     ['#craftTool'], f => f.has('puff_fruit') || f.ev.has('craft:puff_fruit')),
   L('cake', 14, 'Bánh Bí ngô', 'Bánh Bí ngô để dành cho quái lùng nhùng đó con.',
     ['#craftTool'], f => f.has('puff_cake') || f.ev.has('craft:puff_cake')),
+  L('gnome', 15, 'Ma lùm', 'Mỗi ngày 5 con ma lùm ló ra trong vườn; bấm vào ném nó qua rào, mỗi con được 1 Nước.',
+    [], f => f.ev.has('gnome'), f => f.gnomeUp),
+  L('orders', 15, 'Đơn hàng', 'Khu vườn › Việc bác Hagrid có 3 đơn mỗi ngày; giao đủ hàng được XP và 1 Nước phép.',
+    ['#menuButton'], f => f.ev.has('deliverOrder'), f => f.connected),
   L('dittany', 16, 'Bạch tiễn', 'Bạch tiễn mở rồi, gieo thử một hàng đi con!',
     ['#seedTray [data-id="dittany"]', '#sowTool'], f => f.planted('dittany')),
   L('insects', 17, 'Hộp côn trùng', 'Hộp côn trùng nuôi mồi cho Que Xạo; chờ xong thì nhận.',
     ['#craftTool'], f => f.has('insects') || f.ev.has('craft:insects')),
   L('bowtruckle', 18, 'Đón Que Xạo', 'Que Xạo tới rồi! Nhớ làm sẵn khẩu phần cành lá.',
     ['#adoptButton', '#creatureTool'], f => f.hasCreature('bowtruckle')),
+  L('cup', 20, 'Cúp Nhà', 'Gặt cây, xong việc cú giao và giao đơn đều cộng điểm Cúp Nhà cho Nhà của con mỗi tuần.',
+    ['#menuButton'], f => f.ev.has('panel:work'), f => f.connected),
   L('level20', 20, 'Cấp 20', 'Cây, bữa ăn và chế biến vẫn nhanh gấp đôi, mãi mãi; Nước phép và Chăm cây còn rút thêm.',
     [], () => false),
+  L('skills', 20, 'Tài năng sinh vật', 'Sinh vật lớn và gắn kết cấp 3 thì có tài năng giúp vườn; dùng ở Chăm bé.',
+    ['#moodButton', '#creatureTool'], f => f.ev.has('skill'), f => f.skillReady),
+  L('market', 25, 'Quầy chợ', 'Cửa hàng › Quầy chợ mua nông sản con gặt, tối đa 2.500 Galleon mỗi ngày.',
+    ['#shopButton'], f => f.sold, f => f.connected),
+  L('pumpkin', 30, 'Bí rợ bự chảng', 'Mỗi tuần một hạt bí ở luống cạnh chòi; ngày nào cũng chăm, 20 giờ Chủ nhật cân bí lấy giải.',
+    [], f => f.ev.has('pumpkin') || f.pumpkin, f => f.connected),
+  L('shelf', 50, 'Kệ kỷ vật', 'Bác tặng Kệ kỷ vật: bày bể cá, tượng ma lùm, cúp bí và Ấn kỷ vật cho khách xem.',
+    ['#sceneryButton'], f => f.ev.has('shelf'), f => f.connected),
+  L('keepsake', 50, 'Ấn kỷ vật', 'Đủ 5, 15 rồi 40 kỷ vật của một loài thì Ấn kỷ vật lên bậc, tài năng loài đó mạnh hơn.',
+    ['#levelButton'], () => false, f => f.connected),
+  L('tan-suc', 101, 'Bậc Tận Sức', 'Qua cấp 100 là bậc Tận Sức, cấp mới hiện dần trong Lộ trình tới cấp 10.000.',
+    ['#levelButton'], f => f.ev.has('panel:roadmap')),
+  L('duty', 130, 'Trách nhiệm', 'Cây chín quá 1 ngày sẽ héo, quá 2 ngày chết khô; vắng vườn 1 ngày là ma lùm vào ăn.',
+    ['#dutyChip'], f => f.ev.has('duty'), f => f.connected),
+  L('leave', 130, 'Nhờ bác trông vườn', 'Đi xa thì nhắn bác Hagrid trông vườn, mỗi tháng tối đa 7 ngày.',
+    ['#dutyChip'], () => false, f => f.connected),
+  L('pond', 130, 'Ao cá', 'Xây Ao cá ở Xây dựng, thả cá giống ở Hồ nuôi; cá lớn thì «Kéo lưới».',
+    ['#pondTool', '#buildTool'], f => f.built('pond_1') || f.ev.has('pond'), f => f.connected),
+  L('night-pond', 130, 'Khách đêm', 'Từ 19 giờ tới 5 giờ sáng, Mực khổng lồ và Người cá ghé ao; bấm vào để nhận quà.',
+    [], f => f.ev.has('nightPond'), f => f.connected && f.built('pond_1')),
+  L('homes', 130, 'Dời chuồng', 'Xây dựng › Bố trí cho đổi chỗ đứng của từng sinh vật và cất hết đồ trang trí một lần.',
+    ['#buildTool'], f => f.ev.has('setCreatureHomes') || f.ev.has('storeAllDecorations'), f => f.connected),
+  L('rotation', 160, 'Luân canh', 'Một thửa gặt liền 3 vụ cùng họ cây thì đất mệt, thu ít dần; trồng họ khác là đất khỏe lại.',
+    ['#plotsButton'], () => false, f => f.connected),
+  L('fertilize', 160, 'Bón phân', 'Thửa đang mệt có nút «Bón phân trăng»: tốn 1 Phân bón trăng của Bê trăng, mỗi thửa một lần mỗi ngày.',
+    ['#plotsButton'], f => f.ev.has('fertilize'), f => f.connected),
+  L('hard-order', 160, 'Đơn khó', 'Việc bác Hagrid có thêm Đơn khó mỗi ngày: chọn 1 tới 3 sao, giao trong 48 giờ lấy dấu thử thách.',
+    ['#menuButton'], f => f.ev.has('challenge'), f => f.connected),
+  L('favourite', 160, 'Khẩu vị', 'Mỗi ngày mỗi loài thích một loại cây; làm khẩu phần bằng cây đó thì bé vui hơn.',
+    ['#craftTool'], () => false, f => f.connected && f.creatures > 0),
+  L('weather', 200, 'Tuần thời tiết', 'Mỗi tháng một tuần sương giá, mưa hoặc nắng hạn, báo trước; trồng cây hợp trời thì thu gấp đôi.',
+    [], () => false, f => f.connected),
+  L('store-building', 200, 'Cất thửa, chuồng', 'Thửa trống, chuồng thừa và nhà kính cất được ở Bố trí để lấy đất trang trí.',
+    ['#buildTool'], f => f.ev.has('storeBuilding'), f => f.connected),
+  L('milestone', 200, 'Thử thách mốc', 'Cấp 200, 250 tới 450 có thử thách trong Việc bác Hagrid; thắng được huy hiệu và sao trên khung Floo.',
+    ['#menuButton'], f => f.ev.has('challenge'), f => f.connected),
+  L('edge', 260, 'Bìa Rừng', 'Bác nhờ ba việc ở Bìa Rừng: phát lối mòn, rào bãi chăn, ươm vườn cây.',
+    ['#orchardTool', '#buildTool'], f => f.built('edge_1'), f => f.connected),
+  L('orchard', 260, 'Vườn cây', 'Mua cây non ở Cửa hàng, trồng vào hố; 72 giờ ra quả, «Hái quả» lấy hết một lần.',
+    ['#orchardTool'], f => f.ev.has('orchard'), f => f.connected && f.built('edge_3')),
 ]);
 
 /** Facts a lesson reads. `ev` holds this session's events: actions, 'craft:<recipe>', 'panel:<name>', 'mode:<mode>'. */
@@ -79,19 +132,23 @@ export function guideFacts({E, state, now, snapshot = null, connected = false, e
     built: id => (state.built || []).includes(id),
     building: id => (state.construction || []).some(job => job.id === id),
     hasCreature: id => creatures.some(c => c.species === id),
+    sold: (snapshot?.market?.earned ?? 0) > 0,
+    gnomeUp: Boolean(snapshot?.gnome?.slots?.some(g => !g.thrown && g.at <= now)),
+    pumpkin: Boolean(snapshot?.pumpkin?.pumpkin),
+    skillReady: Boolean(snapshot?.skills?.creatures?.some(c => c.rank > 0)),
   };
 }
 
-export const GUIDE_LAST_LEVEL = 20;
+/** A lesson's card shows from its level until CARD_WINDOW levels later (level 1 → 20, as before 21/11/2026). */
+export const CARD_WINDOW = 20;
+const inWindow = (lesson, level) => lesson.level <= level && level < lesson.level + CARD_WINDOW;
 
-/** Lessons up to `level` whose fact is already true: finish them without showing. */
+/** Lessons in the card window whose fact is already true: finish them without showing. */
 export function guideAutoDone(level, facts, done) {
-  if (level > GUIDE_LAST_LEVEL) return [];
-  return GUIDE.filter(lesson => lesson.level <= level && !done.has(lesson.id) && lesson.done(facts)).map(lesson => lesson.id);
+  return GUIDE.filter(lesson => inWindow(lesson, level) && !done.has(lesson.id) && lesson.done(facts)).map(lesson => lesson.id);
 }
 
-/** The lesson to show now: lowest level first, open, not done, and actionable. Past level 20 the notebook rests. */
+/** The lesson to show now: lowest level first, in the card window, not done, and actionable. */
 export function nextLesson(level, facts, done) {
-  if (level > GUIDE_LAST_LEVEL) return null;
-  return GUIDE.find(lesson => lesson.level <= level && !done.has(lesson.id) && !lesson.done(facts) && (!lesson.when || lesson.when(facts))) || null;
+  return GUIDE.find(lesson => inWindow(lesson, level) && !done.has(lesson.id) && !lesson.done(facts) && (!lesson.when || lesson.when(facts))) || null;
 }

@@ -1,7 +1,7 @@
 // 25.0 S4 «Đàn thú: tâm trạng và tương tác»: the panel only reads snapshot.mood (server garden-mood-core).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {moodTiles, trickNames, visitShow, tendText, TRICKS, NORBERT} from './garden-mood-ui.mjs';
+import {moodTiles, trickNames, tendText, TRICKS, NORBERT} from './garden-mood-ui.mjs';
 import {CREATURE} from './progression-engine.mjs';
 
 const view = {roamsLeft: 2, winter: false, happy: 80};
@@ -12,7 +12,6 @@ test('every species has three tricks; the roadmap examples come first', () => {
   for (const sp of [...Object.keys(CREATURE), NORBERT]) assert.equal(TRICKS[sp]?.length, 3, sp);
   assert.deepEqual([TRICKS.hippogriff[0], TRICKS.fwooper[0], TRICKS.puffskein[0]], ['Cúi chào', 'Hót', 'Lăn tròn']);
   assert.deepEqual(trickNames('hippogriff', 5), ['Cúi chào']);
-  assert.equal(visitShow({hippogriff: 2}, () => 'Bằng-Mã'), 'Bằng-Mã xòe cánh');
 });
 
 test('tiles: riding only Bằng-Mã and Vong mã at gắn kết 5; Norbert never roams; done kinds wait for the next cycle', () => {

@@ -1,6 +1,6 @@
-import {GARDEN_STAGES,stageWorldBounds} from './garden-growth.mjs?v=26.42';
-import {createGarden} from './scene-renderer.mjs?v=26.42';
-import * as E from './progression-engine.mjs?v=26.42';
+import {GARDEN_STAGES,stageWorldBounds} from './garden-growth.mjs?v=26.43';
+import {createGarden} from './scene-renderer.mjs?v=26.43';
+import * as E from './progression-engine.mjs?v=26.43';
 const $=id=>document.getElementById(id),canvas=$('stageCanvas'),viewport=$('stageViewport'),scene=window.FARM_SCENE;
 let renderer,state,index=0;
 for(const [i,stage] of GARDEN_STAGES.entries()){

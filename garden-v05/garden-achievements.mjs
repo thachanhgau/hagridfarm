@@ -1,6 +1,6 @@
-import {getGardenStorage} from './garden-storage.mjs?v=26.42';
-import {el, button, itemArtVisual} from './ui-utils.mjs?v=26.42';
-import {pixelIcon, rewardChips, lockBadge, iconButton} from './pixel-icons.mjs?v=26.42';
+import {getGardenStorage} from './garden-storage.mjs?v=26.43';
+import {el, button, itemArtVisual} from './ui-utils.mjs?v=26.43';
+import {pixelIcon, rewardChips, lockBadge, iconButton} from './pixel-icons.mjs?v=26.43';
 
 export const ACHIEVEMENTS_STORAGE_KEY = 'hpvn-garden-v22-achievements';
 
