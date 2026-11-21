@@ -69,7 +69,7 @@ test('tiles carry the ♥ count; the list has four tabs in one row', () => {
 test('the mailbox groups letters under Hôm nay, Hôm qua, then the date (Vietnam time)', () => {
   const now = Date.UTC(2026, 10, 21, 5); // 12:00 on 21/11 in Vietnam
   assert.equal(dayLabel(now - 3_600_000, now), 'Hôm nay');
-  assert.equal(dayLabel(Date.UTC(2026, 10, 20, 16, 30), now), 'Hôm nay', '23:30 UTC on the 20th is already the 21st in Vietnam');
+  assert.equal(dayLabel(Date.UTC(2026, 10, 20, 17, 30), now), 'Hôm nay', '17:30 UTC on the 20th is already 00:30 on the 21st in Vietnam');
   assert.equal(dayLabel(now - 86_400_000, now), 'Hôm qua');
   assert.equal(dayLabel(now - 3 * 86_400_000, now), '18/11');
 });
