@@ -1,5 +1,5 @@
-import {el,button} from './ui-utils.mjs?v=26.41';
-import {V24_ART} from './v24-visuals.mjs?v=26.41';
+import {el,button} from './ui-utils.mjs?v=26.42';
+import {V24_ART} from './v24-visuals.mjs?v=26.42';
 
 const SVG_ATTR='fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter"';
 const svg=body=>`<svg viewBox="0 0 24 24" ${SVG_ATTR} aria-hidden="true">${body}</svg>`;
@@ -56,7 +56,7 @@ export function renderGardenSettings(ctx={},options={}){
    {key:'props',label:'Cảnh vật',value:state.props,action:()=>ctx.toggleProps?.()},
    {key:'grid',label:'Lưới',value:state.grid,action:()=>ctx.toggleGrid?.()},
    {key:'gardenName',label:'Tên vườn',value:state.gardenName,action:()=>ctx.toggleGardenName?.(),title:'Biển «Trang trại của Hagrid» ở lối vào'},
-   {key:'plotNames',label:'Tên thửa',value:state.plotNames,action:()=>ctx.togglePlotNames?.(),title:'Biển tên trên từng thửa đất'},
+   {key:'plotNames',label:'Tên thửa, chuồng',value:state.plotNames,action:()=>ctx.togglePlotNames?.(),title:'Biển tên trên từng thửa đất và chuồng'},
    {key:'zoom',label:'Tự zoom',value:state.zoom,action:()=>ctx.toggleAutoZoom?.(),title:'Chọn thú hoặc món đã đặt thì máy quay bay tới'},
   ];
   const grid=el('div',{class:'settings-grid','aria-label':'Thiết lập hiển thị'});

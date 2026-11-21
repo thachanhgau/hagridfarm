@@ -1,5 +1,5 @@
-import {iso} from './garden-grid.mjs?v=26.41';
-import {POND_LAND,stageBoundary} from './garden-growth.mjs?v=26.41';
+import {iso} from './garden-grid.mjs?v=26.42';
+import {POND_LAND,stageBoundary} from './garden-growth.mjs?v=26.42';
 
 // Scenic ground only: logical land, fences, placement and collision keep their authored grid.
 export function pondMeadowOutline(stage) {
