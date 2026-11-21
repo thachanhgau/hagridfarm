@@ -36,7 +36,7 @@ export function decorLabelFor(itemOrId) {
 }
 
 const copyNumber = id => Number(/~(\d+)$/.exec(id)?.[1]);
-/** Contest only: `assets` (Map by id) also answers for copies, the base piece labelled « · bản n». Changes and returns it. */
+/** `assets` (Map by id) also answers for copies (a second purchase, contest pieces), the base piece labelled « · bản n». Changes and returns it. */
 export function withDecorCopies(assets) {
   if (assets.copies) return assets;
   const get = assets.get.bind(assets), has = assets.has.bind(assets), made = new Map();
