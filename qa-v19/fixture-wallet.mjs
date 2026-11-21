@@ -207,7 +207,7 @@ export function createFixtureServer({level=100,scenario="empty",simulate=false,d
    // Server garden-retention-core views (QA approximation: fixed board, orders drawn per day from the unlocked crops).
    ...retentionViews(d),...(missions?missionViews():{}),flooFrames:{frames:frameViews(),worn:wornFrame},saleAdmin:true,
    serverNow:now(),profile:{username:"Xem thử · không lưu"},fire:fire&&fire.until>now()?fire:null,helpers:helperRows,
-   ...soilViews(),...(duty&&garden.progression.level>=130?{duty:dutyQaView()}:{}),pond:pondView(),edge:edgeView(),orchard:orchardView(),
+   ...soilViews(),...(duty&&garden.progression.level>=130?{duty:dutyQaView()}:{}),...(globalThis.location?.search?.includes("gnomes=1")?gnomeQaViews():{}),pond:pondView(),edge:edgeView(),orchard:orchardView(),
    ...(receipt?{receipt}:{}),
   });
  }
@@ -420,6 +420,11 @@ export function createFixtureServer({level=100,scenario="empty",simulate=false,d
    soil:p.level>=160?p.plots.map((_,i)=>i===0?{tired:0.75,seeds:Object.fromEntries(THAO.filter(id=>E.CROP[id].level<=p.level).map(id=>[id,0.75]))}:{tired:1,seeds:{}}):null,
    weather:weather&&p.level>=200?{type:weather.replace("-soon",""),start:weatherStart,end:weatherStart+7*86400000,announced:weatherStart-2*86400000}:null,
   };
+ }
+ // ?gnomes=1 (QA): a duty ma lùm on every plot and five toss gnomes up now, to check how they stand on the beds.
+ function gnomeQaViews(){
+  const d=dutyQaView();d.gnomes=garden.progression.plots.map((_,plot)=>({plot}));
+  return {duty:d,gnome:{slots:[0,1,2,3,4].map(slot=>({slot,at:now()-60000,thrown:false,rare:null}))}};
  }
  // ?duty=1: a calm duty view (server dutyView) so the duty chip shows next to the weather chip; the owl note already seen.
  function dutyQaView(){

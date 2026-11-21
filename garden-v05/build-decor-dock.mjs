@@ -1,8 +1,8 @@
-import {$,el,button,visualItemIcon} from './ui-utils.mjs?v=26.38';
-import {pixelIcon,setAction} from './pixel-icons.mjs?v=26.38';
-import {decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=26.38';
-import {defaultDecorChoices,isDefaultDecorHidden} from './default-decor.mjs?v=26.38';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.38';
+import {$,el,button,visualItemIcon} from './ui-utils.mjs?v=26.39';
+import {pixelIcon,setAction} from './pixel-icons.mjs?v=26.39';
+import {decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=26.39';
+import {defaultDecorChoices,isDefaultDecorHidden} from './default-decor.mjs?v=26.39';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.39';
 
 export function ownedDecorChoices(decorations,assets) {
  return [...new Set(decorations?.owned||[])].filter(id=>assets.has(id)).map(id=>({
