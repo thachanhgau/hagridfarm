@@ -11,3 +11,8 @@ test('legacy visual saves keep movement and scenery enabled with grid off',()=>{
  assert.equal(p.motionEnabled,true);assert.equal(p.propsVisible,true);assert.equal(p.grid,false);
  const normalized=saveVisualPrefs({grid:'false',motionEnabled:null,propsVisible:0},s);assert.equal(normalized.grid,false);assert.equal(normalized.motionEnabled,true);assert.equal(normalized.propsVisible,true);
 });
+test('garden and plot names stay on unless turned off, and survive a reload (owner 21/11/2026)',()=>{
+ const s=storage();let p=loadVisualPrefs(s);assert.equal(p.gardenName,true);assert.equal(p.plotNames,true);
+ saveVisualPrefs({gardenName:false,plotNames:false},s);p=loadVisualPrefs(s);assert.equal(p.gardenName,false);assert.equal(p.plotNames,false);
+ assert.equal(saveVisualPrefs({},s).plotNames,true);
+});
