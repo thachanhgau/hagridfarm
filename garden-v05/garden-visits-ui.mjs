@@ -3,10 +3,10 @@
 // tour mode (read only) and «Chăm giúp» takes 15 minutes off its growing crops, 3 gardens a day.
 // Owner 01/11/2026: one grid of bare rows, gardens that can be helped first, «Thăm liên tục» walks
 // them one after another from the banner (‹ ›), the host is told who helped, and a burning garden shows it.
-import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.45';
-import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.45';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.45';
-import {pixelIcon} from './pixel-icons.mjs?v=26.45';
+import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.46';
+import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.46';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.46';
+import {pixelIcon} from './pixel-icons.mjs?v=26.46';
 
 export const VISIT_ART = Object.freeze({hearth: 'environment/visit/floo-hearth.png', ring: 'environment/visit/portal-ring.png'});
 
@@ -96,7 +96,7 @@ export function portalTile(v, onVisit, {state: forcedState, text: forcedText} = 
 export const VISIT_TABS = Object.freeze([['recent', 'Gần đây'], ['friends', 'Bạn vườn'], ['visitors', 'Ai ghé tôi'], ['liked', 'Nhiều tim']]);
 const EMPTY = {recent: 'Chưa có vườn nào khác.', friends: 'Chưa có bạn vườn.', visitors: 'Chưa ai ghé vườn con.', liked: 'Chưa vườn nào được thả tim.', search: 'Không thấy thành viên này.'};
 
-const KIND_ICON = {help: 'care', note: 'quill', like: 'heart', 'fire-out': 'water', visit: 'floo'};
+const KIND_ICON = {help: 'care', note: 'quill', like: 'heart', 'fire-out': 'water', visit: 'floo', gift: 'chest'};
 /** The owl mail block inside the Floo hero: count, the latest senders, the newest note; tap opens «Hòm thư cú». */
 function mailBlock(unread, recent, openMail) {
   const note = recent.find(m => m.kind === 'note' && m.text);
@@ -185,9 +185,10 @@ export function timeAgo(at, now = Date.now()) {
   return `${Math.floor(m / 1440)} ngày trước`;
 }
 
-/** What one letter says after the sender's name. */
-export function mailLine(m) {
+/** What one letter says after the sender's name; `label(item)` names a gift (garden-gift-ui giftLabel). */
+export function mailLine(m, label = id => id) {
   switch (m.kind) {
+    case 'gift': return `tặng ${m.qty} ${label(m.item)}`;
     case 'help': return 'chăm giúp vườn · cây chín sớm 15 phút';
     case 'note': return `nhắn: «${m.text || ''}»`;
     case 'like': return 'thả tim vườn con';
@@ -226,7 +227,7 @@ function sheet(id, title, onClose) {
 
 /** «Hòm thư cú»: every letter as its own cell, newest first; «Ghé lại» flies there, notes can be deleted.
  * `call(data)` is the visit callable; opening it marks the mail read. */
-export function openMailbox({call, onVisit = null, onRead = null, now = () => Date.now()}) {
+export function openMailbox({call, onVisit = null, onRead = null, now = () => Date.now(), giftLabel = id => id, onGift = null, onClaimed = null}) {
   const {dialog, body, status} = sheet('visitMailTitle', 'Hòm thư cú');
   body.replaceChildren(el('p', {class: 'meta', text: 'Đang mở hòm thư…'}));
   let fresh = null; // letters not opened before this visit to the mailbox: the first `unreadBefore`
@@ -243,9 +244,14 @@ export function openMailbox({call, onVisit = null, onRead = null, now = () => Da
       mailAvatar(m),
       el('span', {class: 'visit-mail-copy'}, [
         el('span', {class: 'visit-mail-head'}, [el('strong', {text: m.name || 'Thành viên'}), fresh.has(m.seq) ? el('b', {class: 'visit-mail-new', text: 'mới'}) : null, el('small', {text: timeAgo(m.at, now())})]),
-        m.kind === 'note' ? el('q', {class: 'visit-bubble', text: m.text || ''}) : el('span', {text: mailLine(m)}),
+        m.kind === 'note' ? el('q', {class: 'visit-bubble', text: m.text || ''}) : el('span', {text: mailLine(m, giftLabel)}),
+        m.kind === 'gift' && m.text ? el('q', {class: 'visit-bubble', text: m.text}) : null,
       ]),
-      el('span', {class: 'visit-mail-actions'}, [
+      el('span', {class: 'visit-mail-actions'}, m.kind === 'gift' ? [
+        m.claimed ? el('b', {class: 'visit-mail-got', text: 'Đã nhận'}) : button('Nhận', () => claim(m), {class: 'primary', 'data-mail-claim': m.seq}),
+        m.claimed && onGift ? button('Tặng lại', () => { dialog.close(); onGift(m.uid, m.name); }, {'data-mail-gift': m.uid}) : null,
+        m.claimed ? button('Xoá', () => remove(m.seq), {class: 'visit-mail-delete', 'data-mail-delete': m.seq}) : null,
+      ] : [
         onVisit ? button('Ghé lại', () => { dialog.close(); onVisit(m.uid); }, {'data-mail-visit': m.uid}) : null,
         m.kind === 'note' ? button('Xoá', () => remove(m.seq), {class: 'visit-mail-delete', 'data-mail-delete': m.seq}) : null,
       ]),
@@ -255,11 +261,16 @@ export function openMailbox({call, onVisit = null, onRead = null, now = () => Da
         el('span', {}, [pixelIcon('envelope', 1), el('b', {text: String(mail.length)}), ' thư']),
         el('span', {}, [pixelIcon('heart', 1), el('b', {text: String(res?.likes || 0)}), ' tim']),
         el('span', {}, [pixelIcon('quill', 1), el('b', {text: String(mail.filter(m => m.kind === 'note').length)}), ' lời nhắn']),
+        el('span', {}, [pixelIcon('chest', 1), el('b', {text: String(mail.filter(m => m.kind === 'gift' && !m.claimed).length)}), ' quà chờ nhận']),
       ]),
       ...(mail.length ? groups.map(g => el('section', {class: 'visit-mail-day'}, [el('h3', {text: g.label}), el('ul', {class: 'visit-mail-list'}, g.rows.map(cell))]))
         : [el('p', {class: 'meta', text: 'Hòm thư đang trống.'})]),
     );
   };
+  async function claim(m) {
+    try { const res = await call({claimGift: m.seq}); render(res); status.textContent = `Đã nhận ${res.gift.qty} ${giftLabel(res.gift.item)} vào Kho.`; onClaimed?.(res); }
+    catch (e) { status.textContent = e.message; }
+  }
   async function remove(seq) {
     try { render(await call({deleteMail: seq})); status.textContent = 'Đã xoá lời nhắn.'; } catch (e) { status.textContent = e.message; }
   }
@@ -339,7 +350,7 @@ function chip(icon, text, onclick, attrs = {}) {
  *  2 · ‹ the run as small coins ›
  *  3 · Chăm giúp, the fire buttons, Về vườn.
  * Phones dock it at the bottom; collapsed it keeps row 1 with the next step. */
-export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp, onMove, onJump, onHome, onLike, onGuestbook, fireButtons = [], collapsed = false, onToggle, onFloo, now = Date.now()}) {
+export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp, onMove, onJump, onHome, onLike, onGuestbook, onGift = null, fireButtons = [], collapsed = false, onToggle, onFloo, now = Date.now()}) {
   const at = queue.findIndex(v => v.uid === tour.uid);
   const fire = visit.fire && visit.fire.until > now ? visit.fire : null;
   const many = queue.length > 1;
@@ -364,6 +375,7 @@ export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp
     ]) : null,
     el('div', {class: 'tour-banner-actions'}, [
       button(visit.helped ? 'Đã giúp' : 'Chăm giúp', onHelp, {class: 'visit-help' + (canHelp ? ' primary' : ''), disabled: !canHelp, 'data-banner-help-visit': tour.uid}),
+      onGift ? button('Tặng đồ', onGift, {class: 'visit-gift', 'data-banner-gift': tour.uid}) : null,
       ...fireButtons,
       button('Về vườn', onHome, {class: 'visit-home-btn', 'data-banner-stop-tour': 'true'}),
     ]),

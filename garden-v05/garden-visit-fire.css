@@ -304,3 +304,16 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 }
 @media(prefers-reduced-motion:reduce){.visit-mail.has-unread .visit-mail-owl .px-icon{animation:none}}
 @media(min-width:961px){.tour-banner.is-member .visit-icon{display:none!important}}
+/* «Tặng đồ» (owner 21/11/2026): item cells like the mail cells (flat fill, gap), the picked one ringed gold. */
+.gift-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:min(46vh,340px);margin:0;padding:2px;list-style:none;overflow:auto;scrollbar-width:thin;scrollbar-color:#b0995a transparent}
+.gift-cell{display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:12px;background:#2E5446;color:#E8F0ED;cursor:pointer;text-align:center}
+.gift-cell strong{color:#F5D69A;font-size:12.5px;line-height:1.25;overflow-wrap:anywhere}.gift-cell small{color:#b0bd67;font-size:12px;font-weight:700}
+.gift-cell[aria-selected="true"]{background:#35604d;box-shadow:0 0 0 2px #f5d69a}
+.gift-cell:focus-visible{outline:2px solid #b0bd67;outline-offset:1px}
+.gift-qty{display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;gap:6px;align-items:center}
+.gift-qty-input{min-height:44px;width:100%;padding:0 10px;border:1px solid #667d62;border-radius:8px;background:#081b15;color:#E8F0ED;font:inherit;font-size:16px;text-align:center}
+.gift-step{min-height:44px!important;padding:0 10px!important}
+.visit-mail-got{color:#b0bd67;font-size:12px;white-space:nowrap}
+.visit-mail-kind.is-gift{box-shadow:0 0 0 1.5px #f5d69a}
+.visit-mail-cell.is-gift{background:#3A5A40}
+@media(max-width:420px){.gift-grid{grid-template-columns:repeat(3,1fr)}}
