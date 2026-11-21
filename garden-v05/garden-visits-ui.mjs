@@ -3,10 +3,10 @@
 // tour mode (read only) and «Chăm giúp» takes 15 minutes off its growing crops, 3 gardens a day.
 // Owner 01/11/2026: one grid of bare rows, gardens that can be helped first, «Thăm liên tục» walks
 // them one after another from the banner (‹ ›), the host is told who helped, and a burning garden shows it.
-import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.44';
-import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.44';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.44';
-import {pixelIcon} from './pixel-icons.mjs?v=26.44';
+import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.45';
+import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.45';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.45';
+import {pixelIcon} from './pixel-icons.mjs?v=26.45';
 
 export const VISIT_ART = Object.freeze({hearth: 'environment/visit/floo-hearth.png', ring: 'environment/visit/portal-ring.png'});
 
@@ -76,15 +76,17 @@ export function tileStatus(v) {
 }
 const STATUS = tileStatus;
 
-/** One garden as a Floo portal: the member's avatar in a vine ring, level on the ring, tap to fly there. */
+/** One garden as a Floo portal in its own cell: avatar in a vine ring, level on the ring, ♥ chip on the corner,
+ * status as a chip; tap to fly there. */
 export function portalTile(v, onVisit, {state: forcedState, text: forcedText} = {}) {
-  const [state, text] = forcedState !== undefined ? [forcedState, forcedText] : STATUS(v);
-  return el('button', {type: 'button', class: `visit-tile ${state}`, role: 'listitem', onclick: onVisit, 'data-visit': v.uid, 'aria-label': `${v.username || 'Thành viên'}, cấp ${v.level}, ${text}`}, [
+  const [state, text] = forcedState !== undefined ? [forcedState, forcedText] : STATUS0(v);
+  return el('button', {type: 'button', class: `visit-tile ${state}`, role: 'listitem', onclick: onVisit, 'data-visit': v.uid, 'aria-label': `${v.username || 'Thành viên'}, cấp ${v.level}, ${text}${v.likes ? `, ${v.likes} tim` : ''}`}, [
     el('span', {class: 'visit-portal'}, [
       avatar(v.initialOf || v.username, v.avatarUrl),
       el('img', {class: 'visit-ring', src: VISIT_ART.ring, alt: '', onerror: e => e.target.remove()}),
       v.fire ? el('span', {class: 'visit-flame', 'aria-hidden': 'true'}) : null,
       el('span', {class: 'visit-level', text: String(v.level)}),
+      v.likes > 0 ? el('span', {class: 'visit-heart', 'aria-hidden': 'true'}, [pixelIcon('heart', 1), el('b', {text: String(v.likes)})]) : null,
     ]),
     el('strong', {class: 'visit-tile-name', text: v.username || 'Thành viên'}),
     el('small', {class: 'visit-status', text}),
@@ -94,29 +96,36 @@ export function portalTile(v, onVisit, {state: forcedState, text: forcedText} = 
 export const VISIT_TABS = Object.freeze([['recent', 'Gần đây'], ['friends', 'Bạn vườn'], ['visitors', 'Ai ghé tôi'], ['liked', 'Nhiều tim']]);
 const EMPTY = {recent: 'Chưa có vườn nào khác.', friends: 'Chưa có bạn vườn.', visitors: 'Chưa ai ghé vườn con.', liked: 'Chưa vườn nào được thả tim.', search: 'Không thấy thành viên này.'};
 
-/** «Hòm thư cú» row: opens the mailbox, the badge counts letters not opened yet. Shown at every level. */
-function mailRow(unread, openMail) {
-  return el('button', {type: 'button', class: 'visit-mail-row', 'data-open-mail': 'true', onclick: openMail, 'aria-label': unread ? `Hòm thư cú, ${unread} thư mới` : 'Hòm thư cú'}, [
-    pixelIcon('envelope'),
-    el('strong', {text: 'Hòm thư cú'}),
-    el('small', {text: unread ? `${unread} thư mới` : 'Ai ghé, ai chăm, lời nhắn'}),
-    unread ? el('b', {class: 'visit-mail-badge', text: String(unread)}) : null,
+const KIND_ICON = {help: 'care', note: 'quill', like: 'heart', 'fire-out': 'water', visit: 'floo'};
+/** The owl mail block inside the Floo hero: count, the latest senders, the newest note; tap opens «Hòm thư cú». */
+function mailBlock(unread, recent, openMail) {
+  const note = recent.find(m => m.kind === 'note' && m.text);
+  const people = [...new Map(recent.map(m => [m.name, m])).values()].slice(0, 3);
+  return el('button', {type: 'button', class: 'visit-mail' + (unread ? ' has-unread' : ''), 'data-open-mail': 'true', onclick: openMail, 'aria-label': unread ? `Hòm thư cú, ${unread} thư mới` : 'Hòm thư cú'}, [
+    el('span', {class: 'visit-mail-owl'}, [pixelIcon('owl', 3), unread ? el('b', {class: 'visit-mail-badge', text: String(unread)}) : null]),
+    el('span', {class: 'visit-mail-copy'}, [
+      el('strong', {text: 'Hòm thư cú'}),
+      el('small', {text: unread ? `${unread} thư mới` : recent.length ? 'Không có thư mới' : 'Chưa có thư'}),
+      note ? el('q', {class: 'visit-mail-quote', text: `${note.name}: ${note.text}`}) : null,
+    ]),
+    people.length ? el('span', {class: 'visit-stack', 'aria-hidden': 'true'}, people.map(m => avatar(m.name, m.avatarUrl))) : null,
   ]);
 }
 
 /** Panel section: «Hòm thư cú», then (from the visit level) the Floo hearth (helps left, gardens waiting, «Bay Floo»),
  * today's helpers, one segmented row Gần đây · Bạn vườn · Ai ghé tôi · Nhiều tim, a name search and the portal grid.
  * `load(data)` calls the visit callable with {tab} or {q}. */
-export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpers = [], mailUnread = 0, openMail = null}) {
+export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpers = [], mailUnread = 0, mailRecent = [], openMail = null}) {
   const root = el('section', {class: 'member-visits'});
   root.style.setProperty('--hearth', art(VISIT_ART.hearth));
   root.style.setProperty('--flame', art(FIRE_SHEETS.small.file));
-  if (openMail) root.append(mailRow(mailUnread, openMail));
+  const mail = openMail ? mailBlock(mailUnread, mailRecent, openMail) : null;
   if (level < visitLevel) {
-    root.append(el('div', {class: 'visit-hero is-locked'}, [el('div', {class: 'visit-hero-copy'}, [el('b', {text: `Cấp ${visitLevel}`}), el('span', {text: 'mở Thăm vườn'})])]));
+    root.append(el('div', {class: 'visit-hero is-locked'}, [mail, el('div', {class: 'visit-hero-copy'}, [el('b', {text: `Cấp ${visitLevel}`}), el('span', {text: 'mở Thăm vườn'})])]));
     return root;
   }
-  const hero = el('div', {class: 'visit-hero'}, [el('div', {class: 'visit-hero-copy'}, [el('b', {text: '…'}), el('span', {text: 'lượt chăm giúp'})])]);
+  const side = el('div', {class: 'visit-hero-side'}, [el('div', {class: 'visit-hero-copy'}, [el('b', {text: '…'}), el('span', {text: 'lượt chăm giúp'})])]);
+  const hero = el('div', {class: 'visit-hero'}, [mail, side]);
   root.append(hero);
   if (helpers.length) {
     const names = [...new Map(helpers.map(h => [h.name, h])).values()];
@@ -139,7 +148,7 @@ export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpe
       if (mine !== ticket) return; // a newer tab or search answered first
       const rows = visitOrder(res?.visits || []), waiting = rows.filter(canHelp), left = res.helpsLeft ?? 0;
       const go = waiting.length && left > 0;
-      hero.replaceChildren(
+      side.replaceChildren(
         el('div', {class: 'visit-hero-copy'}, [el('b', {text: String(left)}), el('span', {text: 'lượt chăm giúp'}), el('small', {text: `${waiting.length} vườn đang chờ`})]),
         button(go ? 'Bay Floo' : left > 0 ? 'Chưa vườn nào cần' : 'Hết lượt hôm nay', () => onVisit(waiting[0].uid, rows), {class: 'primary visit-hero-go', disabled: !go, 'data-visit-run': 'true'}),
       );
@@ -162,7 +171,7 @@ export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpe
       else if (!q) pick(tab);
     }, 350);
   });
-  root.append(seg, search, grid);
+  root.append(el('div', {class: 'visit-filter'}, [seg, search]), grid);
   pick('recent');
   return root;
 }
@@ -187,6 +196,20 @@ export function mailLine(m) {
   }
 }
 
+/** «Hôm nay», «Hôm qua» or the date (Vietnam time) a letter came. */
+export function dayLabel(at, now = Date.now()) {
+  const key = t => new Date(t + 7 * 3_600_000).toISOString().slice(0, 10);
+  if (key(at) === key(now)) return 'Hôm nay';
+  if (key(at) === key(now - 86_400_000)) return 'Hôm qua';
+  const [, m, d] = key(at).split('-');
+  return `${Number(d)}/${Number(m)}`;
+}
+
+/** Avatar with the letter's kind as a small pixel badge on its corner. */
+function mailAvatar(m) {
+  return el('span', {class: 'visit-mail-face'}, [avatar(m.name, m.avatarUrl), KIND_ICON[m.kind] ? el('span', {class: 'visit-mail-kind is-' + m.kind}, [pixelIcon(KIND_ICON[m.kind], 1)]) : null]);
+}
+
 function sheet(id, title, onClose) {
   const body = el('div', {class: 'visit-sheet-body'});
   const status = el('p', {class: 'visit-sheet-status', role: 'status', 'aria-live': 'polite'});
@@ -206,18 +229,35 @@ function sheet(id, title, onClose) {
 export function openMailbox({call, onVisit = null, onRead = null, now = () => Date.now()}) {
   const {dialog, body, status} = sheet('visitMailTitle', 'Hòm thư cú');
   body.replaceChildren(el('p', {class: 'meta', text: 'Đang mở hòm thư…'}));
+  let fresh = null; // letters not opened before this visit to the mailbox: the first `unreadBefore`
   const render = res => {
     const mail = res?.mail || [];
+    if (fresh === null) fresh = new Set(mail.slice(0, res?.unreadBefore || 0).map(m => m.seq));
+    const groups = [];
+    for (const m of mail) {
+      const label = dayLabel(m.at, now());
+      if (groups.at(-1)?.label !== label) groups.push({label, rows: []});
+      groups.at(-1).rows.push(m);
+    }
+    const cell = m => el('li', {class: 'visit-mail-cell is-' + m.kind + (fresh.has(m.seq) ? ' is-new' : ''), 'data-mail': m.seq}, [
+      mailAvatar(m),
+      el('span', {class: 'visit-mail-copy'}, [
+        el('span', {class: 'visit-mail-head'}, [el('strong', {text: m.name || 'Thành viên'}), fresh.has(m.seq) ? el('b', {class: 'visit-mail-new', text: 'mới'}) : null, el('small', {text: timeAgo(m.at, now())})]),
+        m.kind === 'note' ? el('q', {class: 'visit-bubble', text: m.text || ''}) : el('span', {text: mailLine(m)}),
+      ]),
+      el('span', {class: 'visit-mail-actions'}, [
+        onVisit ? button('Ghé lại', () => { dialog.close(); onVisit(m.uid); }, {'data-mail-visit': m.uid}) : null,
+        m.kind === 'note' ? button('Xoá', () => remove(m.seq), {class: 'visit-mail-delete', 'data-mail-delete': m.seq}) : null,
+      ]),
+    ]);
     body.replaceChildren(
-      el('small', {class: 'visit-mail-count', text: `${mail.length} thư · ♥ ${res?.likes || 0} tim`}),
-      mail.length ? el('ul', {class: 'visit-mail-list'}, mail.map(m => el('li', {class: 'visit-mail-cell' + (m.kind === 'note' ? ' is-note' : ''), 'data-mail': m.seq}, [
-        avatar(m.name, m.avatarUrl),
-        el('span', {class: 'visit-mail-copy'}, [el('strong', {text: m.name || 'Thành viên'}), el('span', {text: mailLine(m)}), el('small', {text: timeAgo(m.at, now())})]),
-        el('span', {class: 'visit-mail-actions'}, [
-          onVisit ? button('Ghé lại', () => { dialog.close(); onVisit(m.uid); }, {'data-mail-visit': m.uid}) : null,
-          m.kind === 'note' ? button('Xoá', () => remove(m.seq), {'data-mail-delete': m.seq}) : null,
-        ]),
-      ]))) : el('p', {class: 'meta', text: 'Hòm thư đang trống.'}),
+      el('div', {class: 'visit-mail-summary'}, [
+        el('span', {}, [pixelIcon('envelope', 1), el('b', {text: String(mail.length)}), ' thư']),
+        el('span', {}, [pixelIcon('heart', 1), el('b', {text: String(res?.likes || 0)}), ' tim']),
+        el('span', {}, [pixelIcon('quill', 1), el('b', {text: String(mail.filter(m => m.kind === 'note').length)}), ' lời nhắn']),
+      ]),
+      ...(mail.length ? groups.map(g => el('section', {class: 'visit-mail-day'}, [el('h3', {text: g.label}), el('ul', {class: 'visit-mail-list'}, g.rows.map(cell))]))
+        : [el('p', {class: 'meta', text: 'Hòm thư đang trống.'})]),
     );
   };
   async function remove(seq) {
@@ -245,8 +285,11 @@ export function openGuestbook({visit, send, now = () => Date.now(), max = 120}) 
     box.addEventListener('input', () => { count.textContent = `${[...box.value].length}/${max}`; });
     body.replaceChildren(
       notes.length ? el('ul', {class: 'visit-mail-list'}, notes.map(n => el('li', {class: 'visit-mail-cell is-note'}, [
-        avatar(n.name, n.avatarUrl),
-        el('span', {class: 'visit-mail-copy'}, [el('strong', {text: n.name || 'Thành viên'}), el('span', {text: n.text}), el('small', {text: timeAgo(n.at, now())})]),
+        mailAvatar({...n, kind: 'note'}),
+        el('span', {class: 'visit-mail-copy'}, [
+          el('span', {class: 'visit-mail-head'}, [el('strong', {text: n.name || 'Thành viên'}), el('small', {text: timeAgo(n.at, now())})]),
+          el('q', {class: 'visit-bubble', text: n.text}),
+        ]),
       ]))) : el('p', {class: 'meta', text: 'Chưa ai để lại lời nhắn.'}),
       el('div', {class: 'visit-note-form'}, [box, el('div', {class: 'visit-note-row'}, [count, go])]),
     );
@@ -284,35 +327,45 @@ export function quickVisitStep({visit, helpsLeft = 0, many = false}) {
   return many ? 'next' : 'home';
 }
 
-/** The banner while visiting a member: who, where in the run, the avatar strip, and ‹ Chăm giúp › Về vườn.
- * Phones (≤960px, owner 01/11/2026) dock it at the bottom under the thumb; collapsed it keeps one row there
- * (who, the next step, Floo, ⌃). `onFloo` when the shell docks Floo into the game (no bubble over the card). */
+/** A pill with a pixel icon and a short count (♥, Sổ lưu bút). */
+function chip(icon, text, onclick, attrs = {}) {
+  const b = button('', onclick, {...attrs, class: 'visit-chip ' + (attrs.class || '')});
+  b.append(pixelIcon(icon), el('span', {text}));
+  return b;
+}
+
+/** The visit card (owner 21/11/2026 «làm lại giao diện này»): three rows on every width.
+ *  1 · who (avatar, level badge, name, helps left, run position) and ♥ · Sổ lưu bút (+ Floo, ⌄ on phones)
+ *  2 · ‹ the run as small coins ›
+ *  3 · Chăm giúp, the fire buttons, Về vườn.
+ * Phones dock it at the bottom; collapsed it keeps row 1 with the next step. */
 export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp, onMove, onJump, onHome, onLike, onGuestbook, fireButtons = [], collapsed = false, onToggle, onFloo, now = Date.now()}) {
   const at = queue.findIndex(v => v.uid === tour.uid);
   const fire = visit.fire && visit.fire.until > now ? visit.fire : null;
-  const sub = [`Cấp ${tour.level}`, `còn ${helpsLeft} lượt`, at >= 0 && queue.length > 1 ? `${at + 1}/${queue.length}` : null, fire ? `🔥 cháy ${fireTimeLeft(fire.until, now)}` : null].filter(Boolean).join(' · ');
   const many = queue.length > 1;
+  const sub = [`còn ${helpsLeft} lượt chăm`, at >= 0 && many ? `vườn ${at + 1}/${queue.length}` : null, fire ? `🔥 cháy ${fireTimeLeft(fire.until, now)}` : null].filter(Boolean).join(' · ');
   const quick = {help: ['Chăm giúp', onHelp], next: ['Vườn tiếp ›', () => onMove(1)], home: ['Về vườn', onHome]}[quickVisitStep({visit, helpsLeft, many})];
+  const canHelp = !(visit.helped || helpsLeft < 1 || visit.hostHelpsLeft < 1);
+  const notes = visit.guestbook?.length || 0;
   return [
-    avatar(tour.initialOf || tour.ownerName, visit.avatarUrl),
+    el('span', {class: 'visit-who'}, [avatar(tour.initialOf || tour.ownerName, visit.avatarUrl), el('b', {class: 'visit-who-level', text: String(tour.level)})]),
     el('div', {class: 'tour-banner-copy'}, [el('strong', {text: tour.ownerName}), el('small', {class: 'visit-sub', text: sub})]),
     el('div', {class: 'visit-tools'}, [
       button(quick[0], quick[1], {class: 'primary visit-quick', 'data-banner-quick-visit': 'true'}),
+      onLike ? chip(visit.liked ? 'heart' : 'heart_empty', String(visit.likes || 0), onLike, {class: 'visit-like' + (visit.liked ? ' is-liked' : ''), disabled: Boolean(visit.liked), 'aria-pressed': String(Boolean(visit.liked)), 'aria-label': visit.liked ? `Đã thả tim · ${visit.likes || 0} tim` : `Thả tim vườn · ${visit.likes || 0} tim`, 'data-banner-like': tour.uid}) : null,
+      onGuestbook ? chip('quill', notes ? `Sổ lưu bút · ${notes}` : 'Sổ lưu bút', onGuestbook, {class: 'visit-guestbook' + (visit.noted ? ' is-noted' : ''), 'aria-label': `Sổ lưu bút, ${notes} lời nhắn`, 'data-banner-guestbook': tour.uid}) : null,
       onFloo ? iconButton('floo', 'Mạng Floo', onFloo, {class: 'visit-icon visit-floo'}) : null,
       onToggle ? iconButton('chevron', collapsed ? 'Mở khung thăm vườn' : 'Thu gọn khung thăm vườn', onToggle, {class: 'visit-icon visit-toggle', 'aria-expanded': String(!collapsed)}) : null,
     ]),
-    many && onJump ? visitStrip(queue, tour.uid, onJump) : null,
-    // ♥ and «Sổ lưu bút» share the fire row (one row under the strip; owner 21/11/2026).
-    (social => social.length ? el('div', {class: 'visit-fire-row'}, social) : null)([
-      onLike ? button(`♥ ${visit.likes || 0}`, onLike, {class: 'visit-like' + (visit.liked ? ' is-liked' : ''), disabled: Boolean(visit.liked), 'aria-pressed': String(Boolean(visit.liked)), 'aria-label': visit.liked ? `Đã thả tim · ${visit.likes || 0} tim` : `Thả tim vườn · ${visit.likes || 0} tim`, 'data-banner-like': tour.uid}) : null,
-      onGuestbook ? button(`Sổ lưu bút${visit.guestbook?.length ? ` (${visit.guestbook.length})` : ''}`, onGuestbook, {class: 'visit-guestbook', 'data-banner-guestbook': tour.uid}) : null,
-      ...fireButtons,
-    ].filter(Boolean)),
+    many && onJump ? el('div', {class: 'visit-run'}, [
+      button('‹', () => onMove(-1), {class: 'visit-step', 'aria-label': 'Vườn trước', 'data-banner-prev-visit': 'true'}),
+      visitStrip(queue, tour.uid, onJump),
+      button('›', () => onMove(1), {class: 'visit-step' + (canHelp ? '' : ' primary'), 'aria-label': 'Vườn tiếp', 'data-banner-next-visit': 'true'}),
+    ]) : null,
     el('div', {class: 'tour-banner-actions'}, [
-      many ? button('‹', () => onMove(-1), {class: 'visit-step', 'aria-label': 'Vườn trước', 'data-banner-prev-visit': 'true'}) : null,
-      button(visit.helped ? 'Đã giúp' : 'Chăm giúp', onHelp, {class: visit.helped ? '' : 'primary', disabled: visit.helped || helpsLeft < 1 || visit.hostHelpsLeft < 1, 'data-banner-help-visit': tour.uid}),
-      many ? button('Vườn tiếp ›', () => onMove(1), {class: visit.helped || helpsLeft < 1 ? 'primary' : '', 'data-banner-next-visit': 'true'}) : null,
-      button('Về vườn', onHome, {'data-banner-stop-tour': 'true'}),
+      button(visit.helped ? 'Đã giúp' : 'Chăm giúp', onHelp, {class: 'visit-help' + (canHelp ? ' primary' : ''), disabled: !canHelp, 'data-banner-help-visit': tour.uid}),
+      ...fireButtons,
+      button('Về vườn', onHome, {class: 'visit-home-btn', 'data-banner-stop-tour': 'true'}),
     ]),
   ].filter(Boolean); // replaceChildren prints a null as «null» (the «nullnull» line under the host's name)
 }

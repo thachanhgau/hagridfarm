@@ -1,4 +1,4 @@
-import {nativePixelScale} from './garden-grid.mjs?v=26.44';
+import {nativePixelScale} from './garden-grid.mjs?v=26.45';
 const DEFAULT_TILE_WIDTH = 64;
 const DEFAULT_TILE_HEIGHT = 32;
 

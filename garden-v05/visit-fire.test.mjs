@@ -1,7 +1,7 @@
 // Owner 01/11/2026: «Thăm liên tục» order, ‹ › walking, «ai đã chăm giúp» toast, fire time left.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {visitOrder, nextVisit, newHelpers, helperNames, avatarSrc, quickVisitStep, mailLine, timeAgo, tileStatus, VISIT_TABS} from './garden-visits-ui.mjs';
+import {visitOrder, nextVisit, newHelpers, helperNames, avatarSrc, quickVisitStep, mailLine, timeAgo, tileStatus, VISIT_TABS, dayLabel} from './garden-visits-ui.mjs';
 import {fireTimeLeft} from './garden-fire.mjs';
 
 test('helpable gardens come first, most growing first; ‹ › skip to the next helpable one', () => {
@@ -64,4 +64,12 @@ test('tiles carry the ♥ count; the list has four tabs in one row', () => {
   assert.deepEqual(tileStatus({growing: 2, likes: 3}), ['can-help', '2 cây đang lớn · ♥ 3']);
   assert.deepEqual(tileStatus({growing: 0}), ['', 'Chưa có cây']);
   assert.deepEqual(VISIT_TABS.map(([id]) => id), ['recent', 'friends', 'visitors', 'liked']);
+});
+
+test('the mailbox groups letters under Hôm nay, Hôm qua, then the date (Vietnam time)', () => {
+  const now = Date.UTC(2026, 10, 21, 5); // 12:00 on 21/11 in Vietnam
+  assert.equal(dayLabel(now - 3_600_000, now), 'Hôm nay');
+  assert.equal(dayLabel(Date.UTC(2026, 10, 20, 16, 30), now), 'Hôm nay', '23:30 UTC on the 20th is already the 21st in Vietnam');
+  assert.equal(dayLabel(now - 86_400_000, now), 'Hôm qua');
+  assert.equal(dayLabel(now - 3 * 86_400_000, now), '18/11');
 });

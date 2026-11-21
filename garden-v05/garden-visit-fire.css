@@ -206,3 +206,100 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .visit-note-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.visit-note-row button{flex:none;width:auto!important;min-width:104px}.visit-note-count{color:#a6b1ae;font-size:12px}
 .tour-banner.is-member .visit-like.is-liked{color:#ff9b8a}
 @media(max-width:560px){.visit-mail-cell{grid-template-columns:36px minmax(0,1fr)}.visit-mail-cell .visit-avatar{width:36px;height:36px}.visit-mail-actions{grid-column:2;flex-direction:row}}
+/* ── Visit card V26.45 (owner 21/11/2026 «làm lại giao diện này»): three rows on every width, no empty middle.
+   1 who · ♥ · Sổ lưu bút   2 ‹ coins ›   3 Chăm giúp · fire · Về vườn. Overrides the older banner rules above. */
+.tour-banner.is-member{grid-template-columns:auto minmax(0,1fr) auto!important;gap:10px 12px!important;align-items:center;padding:12px 14px!important;
+ width:min(540px,calc(100vw - 16px))!important;border-radius:18px!important;border:1px solid rgba(226,196,120,.55)!important;
+ background:radial-gradient(120% 140% at 0% 0%,rgba(176,189,103,.22),transparent 55%),linear-gradient(180deg,rgba(38,68,52,.96),rgba(17,34,26,.97))!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,244,204,.18)!important}
+.tour-banner.is-member.is-fire{background:radial-gradient(120% 140% at 0% 0%,rgba(237,138,69,.3),transparent 55%),linear-gradient(180deg,rgba(84,38,34,.95),rgba(35,22,26,.97))!important;border-color:#ed8a45!important}
+.tour-banner.is-member .visit-who{position:relative;grid-column:1;grid-row:1;width:48px;height:48px}
+.tour-banner.is-member .visit-who .visit-avatar{width:48px;height:48px;font-size:19px;box-shadow:0 0 0 2px #203b2f,0 0 0 4px #e2c478,0 0 16px rgba(226,196,120,.35)}
+.visit-who-level{position:absolute;right:-6px;bottom:-5px;min-width:22px;height:18px;padding:0 5px;border-radius:9px;background:#f5d69a;color:#231f2e;font:800 10.5px/18px system-ui;text-align:center;box-shadow:0 0 0 2px #17291f}
+.tour-banner.is-member .tour-banner-copy{grid-column:2;grid-row:1}
+.tour-banner.is-member .tour-banner-copy strong{font-size:16px!important;color:#f5d69a}
+.tour-banner.is-member .tour-banner-copy small.visit-sub{font-size:12px!important;color:#b0bd67}
+.tour-banner.is-member .visit-tools{display:flex!important;grid-column:3;grid-row:1;align-items:center;gap:6px}
+.tour-banner.is-member .visit-quick{display:none!important}
+.tour-banner.is-member.is-collapsed .visit-quick{display:block!important}
+.visit-chip{display:inline-flex!important;align-items:center;gap:5px;height:34px;min-height:34px!important;padding:0 11px 0 8px!important;border-radius:17px!important;
+ background:rgba(255,244,204,.08)!important;border:1px solid rgba(226,196,120,.4)!important;box-shadow:none!important;color:#f5e6c4!important;font-size:12.5px!important;font-weight:700;white-space:nowrap}
+.visit-chip .px-icon{width:18px;height:18px;image-rendering:pixelated}
+.visit-chip:not(:disabled):hover{background:rgba(255,244,204,.16)!important}
+.visit-like.is-liked{background:rgba(196,81,58,.28)!important;border-color:#e07a68!important;color:#ffc2b6!important;opacity:1!important}
+.visit-guestbook.is-noted{border-color:#b0bd67!important}
+.tour-banner.is-member .visit-run{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:6px;padding:4px;border-radius:14px;background:rgba(0,0,0,.22)}
+.tour-banner.is-member .visit-run .visit-strip{grid-column:auto!important;grid-row:auto!important;padding:2px!important;margin:0!important;justify-content:safe center}
+.tour-banner.is-member .visit-run .visit-step{width:34px;height:34px;min-height:34px!important;padding:0!important;border-radius:50%!important;font-size:18px!important}
+.tour-banner.is-member .visit-dot{width:38px!important;height:38px!important;min-height:38px!important}
+.tour-banner.is-member .visit-dot .visit-avatar{width:30px!important;height:30px!important;font-size:12px}
+.tour-banner.is-member .tour-banner-actions{grid-column:1/-1!important;grid-row:auto!important;display:flex!important;gap:8px}
+.tour-banner.is-member .tour-banner-actions button{height:40px;min-height:40px!important;padding:0 14px!important;border-radius:12px!important;font-size:13.5px!important;white-space:nowrap}
+.tour-banner.is-member .tour-banner-actions .visit-help{flex:1 1 auto}
+.tour-banner.is-member .tour-banner-actions .visit-home-btn{flex:none}
+@media(max-width:960px){
+ .tour-banner.is-member{gap:8px 10px!important;padding:10px 10px 10px 12px!important}
+ .tour-banner.is-member .visit-who,.tour-banner.is-member .visit-who .visit-avatar{width:42px;height:42px}
+ .tour-banner.is-member .tour-banner-copy strong{font-size:14.5px!important}
+ .tour-banner.is-member .tour-banner-actions button{height:38px;min-height:38px!important;font-size:13px!important}
+ .tour-banner.is-collapsed .visit-chip{display:none!important}
+}
+@media(max-width:420px){.visit-chip span{max-width:56px;overflow:hidden;text-overflow:ellipsis}.visit-guestbook span{display:none}.visit-guestbook{padding:0 8px!important}}
+/* ── Thăm vườn panel V26.45: the owl mail sits in the Floo hero's dark middle; tabs + search one row; gardens as cells. */
+.visit-hero{display:grid!important;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;align-items:center;gap:14px}
+.visit-hero>.visit-mail{grid-column:2}.visit-hero>.visit-hero-side,.visit-hero>.visit-hero-copy{grid-column:3;display:flex;align-items:center;gap:14px}
+.visit-hero.is-locked{filter:none}.visit-hero.is-locked .visit-hero-copy{opacity:.7}
+.visit-mail{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;min-height:76px;padding:10px 14px!important;
+ border-radius:14px!important;border:1px solid rgba(226,196,120,.35)!important;background:linear-gradient(135deg,rgba(245,214,154,.14),rgba(245,214,154,.04))!important;box-shadow:none!important;color:#e8f0ed;text-align:left}
+.visit-mail:hover{background:linear-gradient(135deg,rgba(245,214,154,.22),rgba(245,214,154,.08))!important}
+.visit-mail.has-unread{border-color:#f5d69a!important;box-shadow:0 0 18px rgba(245,214,154,.25)!important}
+.visit-mail-owl{position:relative;display:grid;place-items:center;width:52px;height:52px}
+.visit-mail-owl .px-icon{width:48px;height:48px;image-rendering:pixelated}
+.visit-mail.has-unread .visit-mail-owl .px-icon{animation:owl-bob 1.4s ease-in-out infinite alternate}
+@keyframes owl-bob{to{transform:translateY(-3px) rotate(-4deg)}}
+.visit-mail-owl .visit-mail-badge{position:absolute;right:-6px;top:-4px}
+.visit-mail-copy{display:grid;gap:2px;min-width:0}
+.visit-mail>.visit-mail-copy strong{color:#f5d69a;font-size:15px}.visit-mail>.visit-mail-copy small{color:#b0bd67;font-size:12px}
+.visit-mail-quote{display:block;color:#e8dcc0;font-size:12.5px;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visit-mail-quote::before{content:"«"}.visit-mail-quote::after{content:"»"}
+.visit-mail .visit-stack{display:flex}.visit-mail .visit-stack .visit-avatar{width:30px;height:30px;font-size:12px;margin-left:-8px;box-shadow:0 0 0 2px #231f2e}
+.visit-filter{display:flex;gap:8px;align-items:stretch}
+.visit-filter .visit-seg{flex:1 1 auto}
+.visit-filter .visit-search{flex:0 0 220px;width:220px}
+.visit-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;justify-content:stretch!important;gap:8px!important}
+.visit-grid .visit-tile{padding:12px 6px 10px!important;border-radius:12px!important;background:#2E5446!important;gap:6px}
+.visit-grid .visit-tile:hover{background:#355f4f!important}
+.visit-grid .visit-tile.can-help{background:linear-gradient(180deg,#355f4c,#2E5446)!important}
+.visit-grid .visit-tile .visit-tile-name{min-height:0}
+.visit-tile .visit-status{padding:2px 8px;border-radius:10px;background:rgba(0,0,0,.25);font-weight:700}
+.visit-tile.can-help .visit-status{background:rgba(176,189,103,.22)}.visit-tile.is-fire .visit-status{background:rgba(237,138,69,.25)}
+.visit-heart{position:absolute;right:-2px;top:2px;display:flex;align-items:center;gap:2px;padding:1px 5px 1px 3px;border-radius:9px;background:#5a2430;color:#ffc2b6;font:800 10.5px/14px system-ui;box-shadow:0 0 0 1.5px #c4513a}
+.visit-heart .px-icon{width:12px;height:12px}
+/* «Hòm thư cú» sheet: day groups, kind badges, new letters lit, notes as parchment bubbles. */
+.visit-mail-summary{display:flex;gap:8px;flex-wrap:wrap}
+.visit-mail-summary>span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:12px;background:#2E5446;color:#e8f0ed;font-size:12.5px}
+.visit-mail-summary b{color:#f5d69a}.visit-mail-summary .px-icon{width:16px;height:16px}
+.visit-mail-day{display:grid;gap:6px}
+.visit-mail-day h3{margin:6px 0 0;color:#f5d69a;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.visit-mail-face{position:relative;width:40px;height:40px}
+.visit-mail-kind{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#17291f;box-shadow:0 0 0 1.5px #c9ab67}
+.visit-mail-kind .px-icon{width:14px;height:14px}
+.visit-mail-kind.is-like{box-shadow:0 0 0 1.5px #e07a68}.visit-mail-kind.is-help{box-shadow:0 0 0 1.5px #b0bd67}.visit-mail-kind.is-fire-out{box-shadow:0 0 0 1.5px #70a8b6}
+.visit-mail-cell.is-new{box-shadow:inset 3px 0 0 #f5d69a;background:#35604d}
+.visit-mail-cell.is-note{background:#2E5446}
+.visit-mail-cell.is-note.is-new{background:#35604d}
+.visit-mail-head{display:flex;align-items:baseline;gap:6px;min-width:0}
+.visit-mail-head small{margin-left:auto;white-space:nowrap}
+.visit-mail-new{padding:0 6px;border-radius:8px;background:#f5d69a;color:#231f2e;font-size:10.5px;line-height:16px}
+.visit-bubble{position:relative;display:block;margin-top:4px;padding:8px 10px;border-radius:4px 12px 12px 12px;background:#f3e6c4;color:#3b2a1c;font-size:13.5px;line-height:1.4;quotes:none}
+.visit-bubble::before{content:"";position:absolute;left:-6px;top:0;border:6px solid transparent;border-top-color:#f3e6c4;border-right-color:#f3e6c4}
+.visit-mail-delete{background:transparent!important;border:1px solid rgba(224,122,104,.6)!important;color:#ffc2b6!important;box-shadow:none!important}
+@media(max-width:560px){
+ .visit-hero{grid-template-columns:1fr auto!important}
+ .visit-hero>.visit-mail{grid-column:1/-1;grid-row:1}
+ .visit-hero>.visit-hero-side,.visit-hero>.visit-hero-copy{grid-column:1/-1;justify-content:space-between}
+ .visit-mail .visit-stack{display:none}
+ .visit-filter{flex-direction:column}.visit-filter .visit-search{flex:none;width:100%}
+ .visit-grid{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){.visit-mail.has-unread .visit-mail-owl .px-icon{animation:none}}
