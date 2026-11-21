@@ -1,7 +1,7 @@
 // Owner 01/11/2026: «Thăm liên tục» order, ‹ › walking, «ai đã chăm giúp» toast, fire time left.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {visitOrder, nextVisit, newHelpers, helperNames, avatarSrc, quickVisitStep} from './garden-visits-ui.mjs';
+import {visitOrder, nextVisit, newHelpers, helperNames, avatarSrc, quickVisitStep, mailLine, timeAgo, tileStatus, VISIT_TABS} from './garden-visits-ui.mjs';
 import {fireTimeLeft} from './garden-fire.mjs';
 
 test('helpable gardens come first, most growing first; ‹ › skip to the next helpable one', () => {
@@ -41,4 +41,27 @@ test('the collapsed visit card offers help first, then the next garden, then hom
   assert.equal(quickVisitStep({visit: {helped: true}, helpsLeft: 2, many: true}), 'next');
   assert.equal(quickVisitStep({visit: {helped: false, hostHelpsLeft: 0}, helpsLeft: 2, many: false}), 'home');
   assert.equal(quickVisitStep({visit: {helped: false}, helpsLeft: 0, many: true}), 'next');
+});
+
+// «Hòm thư cú», ♥ and tabs (owner 21/11/2026).
+test('each letter reads as what the sender did', () => {
+  assert.equal(mailLine({kind: 'help'}), 'chăm giúp vườn · cây chín sớm 15 phút');
+  assert.equal(mailLine({kind: 'note', text: 'Vườn đẹp quá'}), 'nhắn: «Vườn đẹp quá»');
+  assert.equal(mailLine({kind: 'like'}), 'thả tim vườn con');
+  assert.equal(mailLine({kind: 'fire-out', price: 240}), 'dập lửa giúp · 240 G');
+  assert.equal(mailLine({kind: 'visit'}), 'ghé xem vườn');
+});
+
+test('letters show how long ago they came', () => {
+  const now = 10 * 86_400_000;
+  assert.equal(timeAgo(now - 20_000, now), 'vừa xong');
+  assert.equal(timeAgo(now - 5 * 60_000, now), '5 phút trước');
+  assert.equal(timeAgo(now - 3 * 3_600_000, now), '3 giờ trước');
+  assert.equal(timeAgo(now - 2 * 86_400_000, now), '2 ngày trước');
+});
+
+test('tiles carry the ♥ count; the list has four tabs in one row', () => {
+  assert.deepEqual(tileStatus({growing: 2, likes: 3}), ['can-help', '2 cây đang lớn · ♥ 3']);
+  assert.deepEqual(tileStatus({growing: 0}), ['', 'Chưa có cây']);
+  assert.deepEqual(VISIT_TABS.map(([id]) => id), ['recent', 'friends', 'visitors', 'liked']);
 });

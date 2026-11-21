@@ -3,10 +3,10 @@
 // tour mode (read only) and «Chăm giúp» takes 15 minutes off its growing crops, 3 gardens a day.
 // Owner 01/11/2026: one grid of bare rows, gardens that can be helped first, «Thăm liên tục» walks
 // them one after another from the banner (‹ ›), the host is told who helped, and a burning garden shows it.
-import {el, button} from './ui-utils.mjs?v=26.43';
-import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.43';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.43';
-import {pixelIcon} from './pixel-icons.mjs?v=26.43';
+import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.44';
+import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.44';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.44';
+import {pixelIcon} from './pixel-icons.mjs?v=26.44';
 
 export const VISIT_ART = Object.freeze({hearth: 'environment/visit/floo-hearth.png', ring: 'environment/visit/portal-ring.png'});
 
@@ -68,7 +68,13 @@ function avatar(name, url) {
 }
 
 const art = file => `url("${runtimeImageUrl(file)}")`;
-const STATUS = v => v.fire ? ['is-fire', 'Đang cháy'] : v.helped ? ['is-helped', 'Đã giúp'] : v.growing > 0 ? ['can-help', `${v.growing} cây đang lớn`] : ['', 'Chưa có cây'];
+const STATUS0 = v => v.fire ? ['is-fire', 'Đang cháy'] : v.helped ? ['is-helped', 'Đã giúp'] : v.growing > 0 ? ['can-help', `${v.growing} cây đang lớn`] : ['', 'Chưa có cây'];
+/** A tile's state and status line; the ♥ count rides along when the garden has any (owner 21/11/2026). */
+export function tileStatus(v) {
+  const [state, text] = STATUS0(v);
+  return [state, v.likes > 0 ? `${text} · ♥ ${v.likes}` : text];
+}
+const STATUS = tileStatus;
 
 /** One garden as a Floo portal: the member's avatar in a vine ring, level on the ring, tap to fly there. */
 export function portalTile(v, onVisit, {state: forcedState, text: forcedText} = {}) {
@@ -85,12 +91,27 @@ export function portalTile(v, onVisit, {state: forcedState, text: forcedText} = 
   ]);
 }
 
-/** Panel section: locked below the visit level, else the Floo hearth (helps left, gardens waiting, «Bay Floo»),
- * today's helpers as an avatar stack, and every garden as a portal tile. */
-export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpers = []}) {
+export const VISIT_TABS = Object.freeze([['recent', 'Gần đây'], ['friends', 'Bạn vườn'], ['visitors', 'Ai ghé tôi'], ['liked', 'Nhiều tim']]);
+const EMPTY = {recent: 'Chưa có vườn nào khác.', friends: 'Chưa có bạn vườn.', visitors: 'Chưa ai ghé vườn con.', liked: 'Chưa vườn nào được thả tim.', search: 'Không thấy thành viên này.'};
+
+/** «Hòm thư cú» row: opens the mailbox, the badge counts letters not opened yet. Shown at every level. */
+function mailRow(unread, openMail) {
+  return el('button', {type: 'button', class: 'visit-mail-row', 'data-open-mail': 'true', onclick: openMail, 'aria-label': unread ? `Hòm thư cú, ${unread} thư mới` : 'Hòm thư cú'}, [
+    pixelIcon('envelope'),
+    el('strong', {text: 'Hòm thư cú'}),
+    el('small', {text: unread ? `${unread} thư mới` : 'Ai ghé, ai chăm, lời nhắn'}),
+    unread ? el('b', {class: 'visit-mail-badge', text: String(unread)}) : null,
+  ]);
+}
+
+/** Panel section: «Hòm thư cú», then (from the visit level) the Floo hearth (helps left, gardens waiting, «Bay Floo»),
+ * today's helpers, one segmented row Gần đây · Bạn vườn · Ai ghé tôi · Nhiều tim, a name search and the portal grid.
+ * `load(data)` calls the visit callable with {tab} or {q}. */
+export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpers = [], mailUnread = 0, openMail = null}) {
   const root = el('section', {class: 'member-visits'});
   root.style.setProperty('--hearth', art(VISIT_ART.hearth));
   root.style.setProperty('--flame', art(FIRE_SHEETS.small.file));
+  if (openMail) root.append(mailRow(mailUnread, openMail));
   if (level < visitLevel) {
     root.append(el('div', {class: 'visit-hero is-locked'}, [el('div', {class: 'visit-hero-copy'}, [el('b', {text: `Cấp ${visitLevel}`}), el('span', {text: 'mở Thăm vườn'})])]));
     return root;
@@ -105,19 +126,132 @@ export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpe
       el('b', {class: 'visit-bonus', text: `+${helpers.length * 15} phút`}),
     ]));
   }
-  const grid = el('div', {class: 'visit-grid', role: 'list', 'aria-busy': 'true'}, Array.from({length: 6}, () => el('span', {class: 'visit-tile is-ghost', 'aria-hidden': 'true'}, [el('span', {class: 'visit-portal'})])));
-  root.append(grid);
-  load().then(res => {
-    const rows = visitOrder(res?.visits || []), waiting = rows.filter(canHelp), left = res.helpsLeft ?? 0;
-    const go = waiting.length && left > 0;
-    hero.replaceChildren(
-      el('div', {class: 'visit-hero-copy'}, [el('b', {text: String(left)}), el('span', {text: 'lượt chăm giúp'}), el('small', {text: `${waiting.length} vườn đang chờ`})]),
-      button(go ? 'Bay Floo' : left > 0 ? 'Chưa vườn nào cần' : 'Hết lượt hôm nay', () => onVisit(waiting[0].uid, rows), {class: 'primary visit-hero-go', disabled: !go, 'data-visit-run': 'true'}),
-    );
-    grid.removeAttribute('aria-busy');
-    grid.replaceChildren(...(rows.length ? rows.map(v => portalTile(v, () => onVisit(v.uid, rows))) : [el('p', {class: 'meta', text: 'Chưa có vườn nào khác.'})]));
-  }).catch(e => grid.replaceChildren(el('p', {class: 'meta', text: e.message || 'Chưa tải được danh sách vườn.'})));
+  let tab = 'recent', timer = 0, ticket = 0;
+  const seg = el('div', {class: 'creature-seg visit-seg', role: 'tablist', 'aria-label': 'Danh sách vườn'});
+  const search = el('input', {type: 'search', class: 'visit-search', placeholder: 'Tìm tên thành viên', 'aria-label': 'Tìm vườn theo tên thành viên', maxlength: '40', autocomplete: 'off', enterkeyhint: 'search'});
+  const grid = el('div', {class: 'visit-grid', role: 'list'});
+  const ghosts = () => Array.from({length: 6}, () => el('span', {class: 'visit-tile is-ghost', 'aria-hidden': 'true'}, [el('span', {class: 'visit-portal'})]));
+  const show = data => {
+    const mine = ++ticket;
+    grid.setAttribute('aria-busy', 'true');
+    grid.replaceChildren(...ghosts());
+    load(data).then(res => {
+      if (mine !== ticket) return; // a newer tab or search answered first
+      const rows = visitOrder(res?.visits || []), waiting = rows.filter(canHelp), left = res.helpsLeft ?? 0;
+      const go = waiting.length && left > 0;
+      hero.replaceChildren(
+        el('div', {class: 'visit-hero-copy'}, [el('b', {text: String(left)}), el('span', {text: 'lượt chăm giúp'}), el('small', {text: `${waiting.length} vườn đang chờ`})]),
+        button(go ? 'Bay Floo' : left > 0 ? 'Chưa vườn nào cần' : 'Hết lượt hôm nay', () => onVisit(waiting[0].uid, rows), {class: 'primary visit-hero-go', disabled: !go, 'data-visit-run': 'true'}),
+      );
+      grid.removeAttribute('aria-busy');
+      const shown = data.tab === 'liked' ? [...rows].sort((a, b) => (b.likes || 0) - (a.likes || 0)) : rows;
+      grid.replaceChildren(...(shown.length ? shown.map(v => portalTile(v, () => onVisit(v.uid, shown))) : [el('p', {class: 'meta', text: EMPTY[data.q ? 'search' : data.tab]})]));
+    }).catch(e => { if (mine === ticket) { grid.removeAttribute('aria-busy'); grid.replaceChildren(el('p', {class: 'meta', text: e.message || 'Chưa tải được danh sách vườn.'})); } });
+  };
+  const pick = id => {
+    tab = id; search.value = '';
+    for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
+    show({tab});
+  };
+  for (const [id, text] of VISIT_TABS) seg.append(el('button', {type: 'button', role: 'tab', 'data-tab': id, text, onclick: () => pick(id)}));
+  search.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = search.value.trim();
+    timer = setTimeout(() => {
+      if (q.length >= 2) { for (const b of seg.children) b.setAttribute('aria-selected', 'false'); show({q}); }
+      else if (!q) pick(tab);
+    }, 350);
+  });
+  root.append(seg, search, grid);
+  pick('recent');
   return root;
+}
+
+/** Minutes, hours or days since `at`. */
+export function timeAgo(at, now = Date.now()) {
+  const m = Math.max(0, Math.floor((now - at) / 60_000));
+  if (m < 1) return 'vừa xong';
+  if (m < 60) return `${m} phút trước`;
+  if (m < 1440) return `${Math.floor(m / 60)} giờ trước`;
+  return `${Math.floor(m / 1440)} ngày trước`;
+}
+
+/** What one letter says after the sender's name. */
+export function mailLine(m) {
+  switch (m.kind) {
+    case 'help': return 'chăm giúp vườn · cây chín sớm 15 phút';
+    case 'note': return `nhắn: «${m.text || ''}»`;
+    case 'like': return 'thả tim vườn con';
+    case 'fire-out': return m.price ? `dập lửa giúp · ${m.price} G` : 'dập lửa giúp';
+    default: return 'ghé xem vườn';
+  }
+}
+
+function sheet(id, title, onClose) {
+  const body = el('div', {class: 'visit-sheet-body'});
+  const status = el('p', {class: 'visit-sheet-status', role: 'status', 'aria-live': 'polite'});
+  const dialog = el('dialog', {class: 'owl-letter soil-guide visit-sheet', 'aria-labelledby': id}, [
+    el('div', {class: 'popover-heading'}, [el('h2', {id, text: title}), iconButton('close', 'Đóng', () => dialog.close(), {class: 'gp-close'})]),
+    body, status,
+  ]);
+  (document.getElementById('gameShell') || document.body).append(dialog);
+  closeOnBackdrop(dialog);
+  dialog.addEventListener('close', () => { dialog.remove(); onClose?.(); });
+  dialog.showModal();
+  return {dialog, body, status};
+}
+
+/** «Hòm thư cú»: every letter as its own cell, newest first; «Ghé lại» flies there, notes can be deleted.
+ * `call(data)` is the visit callable; opening it marks the mail read. */
+export function openMailbox({call, onVisit = null, onRead = null, now = () => Date.now()}) {
+  const {dialog, body, status} = sheet('visitMailTitle', 'Hòm thư cú');
+  body.replaceChildren(el('p', {class: 'meta', text: 'Đang mở hòm thư…'}));
+  const render = res => {
+    const mail = res?.mail || [];
+    body.replaceChildren(
+      el('small', {class: 'visit-mail-count', text: `${mail.length} thư · ♥ ${res?.likes || 0} tim`}),
+      mail.length ? el('ul', {class: 'visit-mail-list'}, mail.map(m => el('li', {class: 'visit-mail-cell' + (m.kind === 'note' ? ' is-note' : ''), 'data-mail': m.seq}, [
+        avatar(m.name, m.avatarUrl),
+        el('span', {class: 'visit-mail-copy'}, [el('strong', {text: m.name || 'Thành viên'}), el('span', {text: mailLine(m)}), el('small', {text: timeAgo(m.at, now())})]),
+        el('span', {class: 'visit-mail-actions'}, [
+          onVisit ? button('Ghé lại', () => { dialog.close(); onVisit(m.uid); }, {'data-mail-visit': m.uid}) : null,
+          m.kind === 'note' ? button('Xoá', () => remove(m.seq), {'data-mail-delete': m.seq}) : null,
+        ]),
+      ]))) : el('p', {class: 'meta', text: 'Hòm thư đang trống.'}),
+    );
+  };
+  async function remove(seq) {
+    try { render(await call({deleteMail: seq})); status.textContent = 'Đã xoá lời nhắn.'; } catch (e) { status.textContent = e.message; }
+  }
+  call({mail: true}).then(res => { render(res); onRead?.(res); }).catch(e => { body.replaceChildren(); status.textContent = e.message || 'Chưa mở được hòm thư.'; });
+  return dialog;
+}
+
+/** «Sổ lưu bút» of the garden being visited: the newest notes, then one box to leave today's note.
+ * `send(text)` resolves to the new visit (or throws the server's refusal). */
+export function openGuestbook({visit, send, now = () => Date.now(), max = 120}) {
+  const name = visit.username || 'Thành viên';
+  const {body, status} = sheet('visitGuestTitle', `Sổ lưu bút · ${name}`);
+  const render = v => {
+    const notes = v.guestbook || [];
+    const box = el('textarea', {class: 'visit-note-input', maxlength: String(max), rows: '2', placeholder: v.noted ? 'Hôm nay con đã nhắn rồi' : 'Để lại lời nhắn', 'aria-label': 'Lời nhắn', disabled: v.noted});
+    const count = el('small', {class: 'visit-note-count', text: `0/${max}`});
+    const go = button('Gửi', async () => {
+      const text = box.value.trim();
+      if (!text) { status.textContent = 'Lời nhắn đang trống.'; return; }
+      go.disabled = true;
+      try { const next = await send(text); status.textContent = 'Đã để lại lời nhắn.'; render(next); } catch (e) { status.textContent = e.message; go.disabled = false; }
+    }, {class: 'primary', disabled: v.noted, 'data-send-note': 'true'});
+    box.addEventListener('input', () => { count.textContent = `${[...box.value].length}/${max}`; });
+    body.replaceChildren(
+      notes.length ? el('ul', {class: 'visit-mail-list'}, notes.map(n => el('li', {class: 'visit-mail-cell is-note'}, [
+        avatar(n.name, n.avatarUrl),
+        el('span', {class: 'visit-mail-copy'}, [el('strong', {text: n.name || 'Thành viên'}), el('span', {text: n.text}), el('small', {text: timeAgo(n.at, now())})]),
+      ]))) : el('p', {class: 'meta', text: 'Chưa ai để lại lời nhắn.'}),
+      el('div', {class: 'visit-note-form'}, [box, el('div', {class: 'visit-note-row'}, [count, go])]),
+    );
+  };
+  render(visit);
 }
 
 export function helperNames(helpers) {
@@ -153,7 +287,7 @@ export function quickVisitStep({visit, helpsLeft = 0, many = false}) {
 /** The banner while visiting a member: who, where in the run, the avatar strip, and ‹ Chăm giúp › Về vườn.
  * Phones (≤960px, owner 01/11/2026) dock it at the bottom under the thumb; collapsed it keeps one row there
  * (who, the next step, Floo, ⌃). `onFloo` when the shell docks Floo into the game (no bubble over the card). */
-export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp, onMove, onJump, onHome, fireButtons = [], collapsed = false, onToggle, onFloo, now = Date.now()}) {
+export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp, onMove, onJump, onHome, onLike, onGuestbook, fireButtons = [], collapsed = false, onToggle, onFloo, now = Date.now()}) {
   const at = queue.findIndex(v => v.uid === tour.uid);
   const fire = visit.fire && visit.fire.until > now ? visit.fire : null;
   const sub = [`Cấp ${tour.level}`, `còn ${helpsLeft} lượt`, at >= 0 && queue.length > 1 ? `${at + 1}/${queue.length}` : null, fire ? `🔥 cháy ${fireTimeLeft(fire.until, now)}` : null].filter(Boolean).join(' · ');
@@ -168,7 +302,12 @@ export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp
       onToggle ? iconButton('chevron', collapsed ? 'Mở khung thăm vườn' : 'Thu gọn khung thăm vườn', onToggle, {class: 'visit-icon visit-toggle', 'aria-expanded': String(!collapsed)}) : null,
     ]),
     many && onJump ? visitStrip(queue, tour.uid, onJump) : null,
-    fireButtons.length ? el('div', {class: 'visit-fire-row'}, fireButtons) : null,
+    // ♥ and «Sổ lưu bút» share the fire row (one row under the strip; owner 21/11/2026).
+    (social => social.length ? el('div', {class: 'visit-fire-row'}, social) : null)([
+      onLike ? button(`♥ ${visit.likes || 0}`, onLike, {class: 'visit-like' + (visit.liked ? ' is-liked' : ''), disabled: Boolean(visit.liked), 'aria-pressed': String(Boolean(visit.liked)), 'aria-label': visit.liked ? `Đã thả tim · ${visit.likes || 0} tim` : `Thả tim vườn · ${visit.likes || 0} tim`, 'data-banner-like': tour.uid}) : null,
+      onGuestbook ? button(`Sổ lưu bút${visit.guestbook?.length ? ` (${visit.guestbook.length})` : ''}`, onGuestbook, {class: 'visit-guestbook', 'data-banner-guestbook': tour.uid}) : null,
+      ...fireButtons,
+    ].filter(Boolean)),
     el('div', {class: 'tour-banner-actions'}, [
       many ? button('‹', () => onMove(-1), {class: 'visit-step', 'aria-label': 'Vườn trước', 'data-banner-prev-visit': 'true'}) : null,
       button(visit.helped ? 'Đã giúp' : 'Chăm giúp', onHelp, {class: visit.helped ? '' : 'primary', disabled: visit.helped || helpsLeft < 1 || visit.hostHelpsLeft < 1, 'data-banner-help-visit': tour.uid}),
