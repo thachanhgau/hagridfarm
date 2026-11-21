@@ -7,6 +7,7 @@ import {SPRITE_PALETTE} from './palette.mjs';
 import {FESTIVAL_PRODUCTS} from './special-products.mjs';
 const require=createRequire(import.meta.url),sharp=require('/Users/thachanh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
 const read=file=>fs.readFile(new URL(file,import.meta.url));
+const LIVE=JSON.parse(await fs.readFile(new URL('./decor-assets-manifest.json',import.meta.url))).items;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 test('40 house Noël identities have distinct authored masters and native two-view palette sprites',async()=>{
  const {items}=JSON.parse(await read('./house-noel-assets/manifest.json'));
@@ -18,6 +19,8 @@ test('40 house Noël identities have distinct authored masters and native two-vi
  for(const item of items){
   assert.equal(sha(await read('./'+item.master)),item.masterSha256,item.id);
   const sprite=item.runtime,sale=FESTIVAL_PRODUCTS.find(other=>other.id===item.id);
+  // Big subjects were re-exported larger from the same master (build-big-decor.mjs); the live record carries the sale footprint.
+  const live=LIVE.find(i=>i.id===item.id);if(live.artRevision.endsWith('-big-20261121')){assert.deepEqual(live.footprintTiles,[...sale.footprint]);continue;}
   assert.deepEqual(sprite.footprintTiles,sale.footprint);
   assert.equal(sprite.house,sale.house);assert.equal(sale.house,item.house);
   assert.equal(sprite.width,(sale.footprint[0]+sale.footprint[1])*32);

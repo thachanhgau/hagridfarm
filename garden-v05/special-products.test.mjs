@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {SPECIAL_PRODUCTS, SPECIAL_PRICES_APPROVED} from './special-products.mjs';
+import {SPECIAL_PRODUCTS, SPECIAL_PRICES_APPROVED, FESTIVAL_PRODUCTS} from './special-products.mjs';
 import {STORE_CATALOG, storePrice, unlockedCatalog} from './garden-store-catalog.mjs';
 
 const runtime = JSON.parse(fs.readFileSync(new URL('./decor-assets-manifest.json', import.meta.url)));
@@ -143,4 +143,12 @@ test('Noel festival store: all 90 nx_/nh_ pieces at festival price (base × 4), 
   assert.equal(storeLock(noel[0], 1, '2027-06-01'), 'Mở bán 01/12');
   const prices = noel.map(item => item.price);
   assert.deepEqual([Math.min(...prices), Math.max(...prices)], [7200, 30400]);
+});
+
+test('every festival decoration is drawn on the footprint it is sold with (big subjects 21/11/2026)', () => {
+  for (const sale of FESTIVAL_PRODUCTS) {
+    const entry = runtime.items.find(item => item.id === sale.id);
+    assert.deepEqual(entry.footprintTiles, [...sale.footprint], sale.id);
+    if (entry.artRevision?.endsWith('-big-20261121')) assert.ok(entry.bounds.w <= entry.width - 4 && entry.bounds.y >= 1, sale.id);
+  }
 });

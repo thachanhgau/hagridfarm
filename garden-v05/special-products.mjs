@@ -1,4 +1,4 @@
-import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=26.39';
+import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=26.40';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -123,7 +123,7 @@ const FESTIVAL_ROWS = [
   ["nx_snowwizard_hat", "Người tuyết đội nón phù thủy", 2400, [1, 1], "Người tuyết đội nón phù thủy dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_snow_owl_sculpture", "Tượng cú tuyết mùa đông", 2200, [1, 1], "Tượng cú tuyết mùa đông dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_snow_dragon_sculpture", "Rồng tuyết giữ quà", 4000, [2, 1], "Rồng tuyết giữ quà dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
-  ["nx_snow_hogwarts_castle", "Lâu đài tuyết phép thuật", 7200, [3, 2], "Lâu đài tuyết phép thuật dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
+  ["nx_snow_hogwarts_castle", "Lâu đài tuyết phép thuật", 7200, [4, 3], "Lâu đài tuyết phép thuật dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_ice_wand_star", "Ngôi sao băng đũa phép", 2200, [1, 1], "Ngôi sao băng đũa phép dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_mistletoe_gate", "Cổng tầm gửi Giáng sinh", 5600, [3, 1], "Cổng tầm gửi Giáng sinh dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_holly_broom_fence", "Hàng rào chổi lá nhựa ruồi", 4400, [3, 1], "Hàng rào chổi lá nhựa ruồi dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
@@ -137,7 +137,7 @@ const FESTIVAL_ROWS = [
   ["nx_dobby_sock_tree", "Cây vớ tặng gia tinh", 4000, [2, 1], "Cây vớ tặng gia tinh dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_mince_pie_cart", "Xe bánh Giáng sinh", 4000, [2, 1], "Xe bánh Giáng sinh dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_plum_pudding_stand", "Bánh pudding lửa phép", 2400, [1, 1], "Bánh pudding lửa phép dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
-  ["nx_chocolate_frog_tree", "Tháp quà Kẹo Ếch", 2600, [1, 1], "Tháp quà Kẹo Ếch dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
+  ["nx_chocolate_frog_tree", "Tháp quà Kẹo Ếch", 2600, [2, 2], "Tháp quà Kẹo Ếch dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_peppermint_cauldron", "Vạc cacao bạc hà", 2600, [1, 1], "Vạc cacao bạc hà dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_butterbeer_barrel_seat", "Ghế thùng bia bơ mùa đông", 2200, [1, 1], "Ghế thùng bia bơ mùa đông dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_gingerbread_hagrids_hut", "Nhà bánh gừng của Hagrid", 4200, [2, 1], "Nhà bánh gừng của Hagrid dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
@@ -160,7 +160,7 @@ const FESTIVAL_ROWS = [
   ["nh_gryffindor_sword_holly_gate", "Cổng kiếm lá nhựa ruồi", 5200, [3, 1], "Cổng kiếm lá nhựa ruồi trong bộ Noel nhà Gryffindor.", "xmas", "gryffindor"],
   ["nh_gryffindor_commonroom_hearth", "Lò sưởi sư tử đêm Noel", 6200, [2, 2], "Lò sưởi sư tử đêm Noel trong bộ Noel nhà Gryffindor.", "xmas", "gryffindor"],
   ["nh_gryffindor_quidditch_crate", "Rương Quidditch đỏ thắm", 3800, [2, 1], "Rương Quidditch đỏ thắm trong bộ Noel nhà Gryffindor.", "xmas", "gryffindor"],
-  ["nh_gryffindor_courage_watchtower", "Tháp canh Lòng Dũng Cảm", 6800, [2, 2], "Tháp canh Lòng Dũng Cảm trong bộ Noel nhà Gryffindor.", "xmas", "gryffindor"],
+  ["nh_gryffindor_courage_watchtower", "Tháp canh Lòng Dũng Cảm", 6800, [3, 3], "Tháp canh Lòng Dũng Cảm trong bộ Noel nhà Gryffindor.", "xmas", "gryffindor"],
   ["nh_gryffindor_rocking_lion", "Sư tử gỗ ngựa bập bênh", 4200, [2, 1], "Sư tử gỗ ngựa bập bênh trong bộ Noel nhà Gryffindor.", "xmas", "gryffindor"],
   ["nh_gryffindor_scarlet_feast_table", "Bàn tiệc đỏ vàng Gryffindor", 4400, [2, 1], "Bàn tiệc đỏ vàng Gryffindor trong bộ Noel nhà Gryffindor.", "xmas", "gryffindor"],
   ["nh_gryffindor_flame_bell_stand", "Giá chuông ngọn lửa vàng", 2800, [1, 1], "Giá chuông ngọn lửa vàng trong bộ Noel nhà Gryffindor.", "xmas", "gryffindor"],
@@ -187,7 +187,7 @@ const FESTIVAL_ROWS = [
   ["nh_hufflepuff_chestnut_stall", "Quầy hạt dẻ mật ong", 4400, [2, 1], "Quầy hạt dẻ mật ong trong bộ Noel nhà Hufflepuff.", "xmas", "hufflepuff"],
   ["nh_hufflepuff_badger_picnic", "Góc picnic lửng ngày tuyết", 5000, [2, 2], "Góc picnic lửng ngày tuyết trong bộ Noel nhà Hufflepuff.", "xmas", "hufflepuff"],
   ["nh_ravenclaw_bronze_astrolabe", "Tinh bàn đồng Ravenclaw", 3200, [1, 1], "Tinh bàn đồng Ravenclaw trong bộ Noel nhà Ravenclaw.", "xmas", "ravenclaw"],
-  ["nh_ravenclaw_winter_observatory", "Đài quan sát lam đồng", 7200, [2, 2], "Đài quan sát lam đồng trong bộ Noel nhà Ravenclaw.", "xmas", "ravenclaw"],
+  ["nh_ravenclaw_winter_observatory", "Đài quan sát lam đồng", 7200, [3, 3], "Đài quan sát lam đồng trong bộ Noel nhà Ravenclaw.", "xmas", "ravenclaw"],
   ["nh_ravenclaw_eagle_snow_perch", "Đại bàng đồng giữ sách", 4000, [2, 1], "Đại bàng đồng giữ sách trong bộ Noel nhà Ravenclaw.", "xmas", "ravenclaw"],
   ["nh_ravenclaw_star_book_lectern", "Giá sách bản đồ sao", 4400, [2, 1], "Giá sách bản đồ sao trong bộ Noel nhà Ravenclaw.", "xmas", "ravenclaw"],
   ["nh_ravenclaw_constellation_arch", "Vòm sao lam đồng", 5800, [3, 1], "Vòm sao lam đồng trong bộ Noel nhà Ravenclaw.", "xmas", "ravenclaw"],

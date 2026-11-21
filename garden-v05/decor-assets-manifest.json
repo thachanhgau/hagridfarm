@@ -10280,21 +10280,21 @@
       "label": "Lâu đài tuyết phép thuật",
       "storeItem": true,
       "rotatable": true,
-      "width": 160,
-      "height": 256,
-      "pivotX": 80,
-      "pivotY": 240,
+      "width": 224,
+      "height": 304,
+      "pivotX": 112,
+      "pivotY": 288,
       "file": "decor-assets/native/nx_snow_hogwarts_castle.png",
       "rightFile": "decor-assets/native/nx_snow_hogwarts_castle_right.png",
       "footprintTiles": [
-        3,
-        2
+        4,
+        3
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "coordinate-v3",
+      "artRevision": "coordinate-v3-big-20261121",
       "frames": [
         "decor-assets/native/nx_snow_hogwarts_castle_atlas.png",
         "decor-assets/native/nx_snow_hogwarts_castle_atlas.png",
@@ -10311,52 +10311,52 @@
         {
           "x": 0,
           "y": 0,
-          "w": 160,
-          "h": 256
+          "w": 224,
+          "h": 304
         },
         {
-          "x": 160,
+          "x": 224,
           "y": 0,
-          "w": 160,
-          "h": 256
+          "w": 224,
+          "h": 304
         },
         {
           "x": 0,
           "y": 0,
-          "w": 160,
-          "h": 256
+          "w": 224,
+          "h": 304
         },
         {
-          "x": 160,
+          "x": 224,
           "y": 0,
-          "w": 160,
-          "h": 256
+          "w": 224,
+          "h": 304
         }
       ],
       "rightAtlasRects": [
         {
           "x": 0,
-          "y": 256,
-          "w": 160,
-          "h": 256
+          "y": 304,
+          "w": 224,
+          "h": 304
         },
         {
-          "x": 160,
-          "y": 256,
-          "w": 160,
-          "h": 256
+          "x": 224,
+          "y": 304,
+          "w": 224,
+          "h": 304
         },
         {
           "x": 0,
-          "y": 256,
-          "w": 160,
-          "h": 256
+          "y": 304,
+          "w": 224,
+          "h": 304
         },
         {
-          "x": 160,
-          "y": 256,
-          "w": 160,
-          "h": 256
+          "x": 224,
+          "y": 304,
+          "w": 224,
+          "h": 304
         }
       ],
       "durations": [
@@ -10366,16 +10366,16 @@
         260
       ],
       "bounds": {
-        "x": 4,
-        "y": 43,
-        "w": 152,
-        "h": 197
+        "x": 6,
+        "y": 12,
+        "w": 213,
+        "h": 276
       },
       "rightBounds": {
-        "x": 5,
-        "y": 40,
-        "w": 151,
-        "h": 200
+        "x": 6,
+        "y": 8,
+        "w": 212,
+        "h": 280
       },
       "framesIdentical": false
     },
@@ -11778,21 +11778,21 @@
       "label": "Tháp quà Kẹo Ếch",
       "storeItem": true,
       "rotatable": true,
-      "width": 64,
-      "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "width": 128,
+      "height": 176,
+      "pivotX": 64,
+      "pivotY": 160,
       "file": "decor-assets/native/nx_chocolate_frog_tree.png",
       "rightFile": "decor-assets/native/nx_chocolate_frog_tree_right.png",
       "footprintTiles": [
-        1,
-        1
+        2,
+        2
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "coordinate-v3",
+      "artRevision": "coordinate-v3-big-20261121",
       "frames": [
         "decor-assets/native/nx_chocolate_frog_tree_atlas.png",
         "decor-assets/native/nx_chocolate_frog_tree_atlas.png",
@@ -11809,52 +11809,52 @@
         {
           "x": 0,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 176
         },
         {
-          "x": 64,
+          "x": 128,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 176
         },
         {
           "x": 0,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 176
         },
         {
-          "x": 64,
+          "x": 128,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 176
         }
       ],
       "rightAtlasRects": [
         {
           "x": 0,
-          "y": 160,
-          "w": 64,
-          "h": 160
+          "y": 176,
+          "w": 128,
+          "h": 176
         },
         {
-          "x": 64,
-          "y": 160,
-          "w": 64,
-          "h": 160
+          "x": 128,
+          "y": 176,
+          "w": 128,
+          "h": 176
         },
         {
           "x": 0,
-          "y": 160,
-          "w": 64,
-          "h": 160
+          "y": 176,
+          "w": 128,
+          "h": 176
         },
         {
-          "x": 64,
-          "y": 160,
-          "w": 64,
-          "h": 160
+          "x": 128,
+          "y": 176,
+          "w": 128,
+          "h": 176
         }
       ],
       "durations": [
@@ -11864,16 +11864,16 @@
         260
       ],
       "bounds": {
-        "x": 4,
-        "y": 71,
-        "w": 56,
-        "h": 73
+        "x": 8,
+        "y": 14,
+        "w": 112,
+        "h": 146
       },
       "rightBounds": {
-        "x": 4,
-        "y": 71,
-        "w": 56,
-        "h": 73
+        "x": 8,
+        "y": 14,
+        "w": 112,
+        "h": 146
       },
       "framesIdentical": false
     },
@@ -14137,21 +14137,21 @@
       "label": "Tháp canh Lòng Dũng Cảm",
       "storeItem": true,
       "rotatable": true,
-      "width": 128,
-      "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "width": 192,
+      "height": 272,
+      "pivotX": 96,
+      "pivotY": 256,
       "file": "decor-assets/native/nh_gryffindor_courage_watchtower.png",
       "rightFile": "decor-assets/native/nh_gryffindor_courage_watchtower_right.png",
       "footprintTiles": [
-        2,
-        2
+        3,
+        3
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "coordinate-v3",
+      "artRevision": "coordinate-v3-big-20261121",
       "frames": [
         "decor-assets/native/nh_gryffindor_courage_watchtower_atlas.png",
         "decor-assets/native/nh_gryffindor_courage_watchtower_atlas.png",
@@ -14168,52 +14168,52 @@
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 272
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 272
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 272
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 272
         }
       ],
       "rightAtlasRects": [
         {
           "x": 0,
-          "y": 256,
-          "w": 128,
-          "h": 256
+          "y": 272,
+          "w": 192,
+          "h": 272
         },
         {
-          "x": 128,
-          "y": 256,
-          "w": 128,
-          "h": 256
+          "x": 192,
+          "y": 272,
+          "w": 192,
+          "h": 272
         },
         {
           "x": 0,
-          "y": 256,
-          "w": 128,
-          "h": 256
+          "y": 272,
+          "w": 192,
+          "h": 272
         },
         {
-          "x": 128,
-          "y": 256,
-          "w": 128,
-          "h": 256
+          "x": 192,
+          "y": 272,
+          "w": 192,
+          "h": 272
         }
       ],
       "durations": [
@@ -14223,16 +14223,16 @@
         260
       ],
       "bounds": {
-        "x": 5,
-        "y": 81,
-        "w": 119,
-        "h": 159
+        "x": 7,
+        "y": 17,
+        "w": 179,
+        "h": 239
       },
       "rightBounds": {
-        "x": 4,
-        "y": 81,
-        "w": 120,
-        "h": 159
+        "x": 6,
+        "y": 17,
+        "w": 180,
+        "h": 239
       },
       "framesIdentical": false
     },
@@ -17053,21 +17053,21 @@
       "label": "Đài quan sát lam đồng",
       "storeItem": true,
       "rotatable": true,
-      "width": 128,
+      "width": 192,
       "height": 256,
-      "pivotX": 64,
+      "pivotX": 96,
       "pivotY": 240,
       "file": "decor-assets/native/nh_ravenclaw_winter_observatory.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_winter_observatory_right.png",
       "footprintTiles": [
-        2,
-        2
+        3,
+        3
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "coordinate-v3",
+      "artRevision": "coordinate-v3-big-20261121",
       "frames": [
         "decor-assets/native/nh_ravenclaw_winter_observatory_atlas.png",
         "decor-assets/native/nh_ravenclaw_winter_observatory_atlas.png",
@@ -17084,25 +17084,25 @@
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         }
       ],
@@ -17110,25 +17110,25 @@
         {
           "x": 0,
           "y": 256,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 256,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 256,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 256,
-          "w": 128,
+          "w": 192,
           "h": 256
         }
       ],
@@ -17139,16 +17139,16 @@
         260
       ],
       "bounds": {
-        "x": 5,
-        "y": 98,
-        "w": 119,
-        "h": 142
+        "x": 7,
+        "y": 26,
+        "w": 179,
+        "h": 214
       },
       "rightBounds": {
-        "x": 4,
-        "y": 98,
-        "w": 120,
-        "h": 142
+        "x": 6,
+        "y": 27,
+        "w": 180,
+        "h": 213
       },
       "framesIdentical": false
     },
@@ -21234,21 +21234,21 @@
       "label": "Tháp Hogwarts mái nhọn phủ tuyết",
       "storeItem": true,
       "rotatable": true,
-      "width": 64,
-      "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "width": 128,
+      "height": 272,
+      "pivotX": 64,
+      "pivotY": 256,
       "file": "decor-assets/native/nw_hogwarts_turret.png",
       "rightFile": "decor-assets/native/nw_hogwarts_turret_right.png",
       "footprintTiles": [
-        1,
-        1
+        2,
+        2
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_hogwarts_turret_atlas.png",
         "decor-assets/native/nw_hogwarts_turret_atlas.png",
@@ -21265,52 +21265,52 @@
         {
           "x": 0,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 272
         },
         {
           "x": 0,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 272
         },
         {
           "x": 0,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 272
         },
         {
           "x": 0,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 272
         }
       ],
       "rightAtlasRects": [
         {
-          "x": 64,
+          "x": 128,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 272
         },
         {
-          "x": 64,
+          "x": 128,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 272
         },
         {
-          "x": 64,
+          "x": 128,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 272
         },
         {
-          "x": 64,
+          "x": 128,
           "y": 0,
-          "w": 64,
-          "h": 160
+          "w": 128,
+          "h": 272
         }
       ],
       "durations": [
@@ -21320,16 +21320,16 @@
         1000
       ],
       "bounds": {
-        "x": 4,
-        "y": 27,
-        "w": 56,
-        "h": 117
+        "x": 8,
+        "y": 21,
+        "w": 112,
+        "h": 235
       },
       "rightBounds": {
-        "x": 6,
-        "y": 29,
-        "w": 53,
-        "h": 115
+        "x": 11,
+        "y": 24,
+        "w": 107,
+        "h": 232
       },
       "framesIdentical": true
     },
@@ -22211,7 +22211,7 @@
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_hogwarts_gate_atlas.png",
         "decor-assets/native/nw_hogwarts_gate_atlas.png",
@@ -22283,16 +22283,16 @@
         1000
       ],
       "bounds": {
-        "x": 22,
-        "y": 147,
-        "w": 84,
-        "h": 93
+        "x": 6,
+        "y": 110,
+        "w": 117,
+        "h": 130
       },
       "rightBounds": {
-        "x": 24,
-        "y": 145,
-        "w": 80,
-        "h": 95
+        "x": 8,
+        "y": 107,
+        "w": 112,
+        "h": 133
       },
       "framesIdentical": true
     },
@@ -22304,21 +22304,21 @@
       "label": "Thông Noel quấn dây xoắn",
       "storeItem": true,
       "rotatable": true,
-      "width": 128,
-      "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "width": 192,
+      "height": 288,
+      "pivotX": 96,
+      "pivotY": 272,
       "file": "decor-assets/native/nw_fir_spiral.png",
       "rightFile": "decor-assets/native/nw_fir_spiral_right.png",
       "footprintTiles": [
-        2,
-        2
+        3,
+        3
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_fir_spiral_atlas.png",
         "decor-assets/native/nw_fir_spiral_atlas.png",
@@ -22335,52 +22335,52 @@
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 288
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 288
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 288
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 288
         }
       ],
       "rightAtlasRects": [
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 288
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 288
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 288
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 288
         }
       ],
       "durations": [
@@ -22390,16 +22390,16 @@
         1000
       ],
       "bounds": {
-        "x": 4,
-        "y": 70,
-        "w": 120,
-        "h": 170
+        "x": 6,
+        "y": 17,
+        "w": 180,
+        "h": 255
       },
       "rightBounds": {
-        "x": 13,
-        "y": 73,
-        "w": 102,
-        "h": 167
+        "x": 19,
+        "y": 21,
+        "w": 155,
+        "h": 251
       },
       "framesIdentical": true
     },
@@ -22411,21 +22411,21 @@
       "label": "Thông nghiêng treo chuông",
       "storeItem": true,
       "rotatable": true,
-      "width": 128,
+      "width": 192,
       "height": 256,
-      "pivotX": 64,
+      "pivotX": 96,
       "pivotY": 240,
       "file": "decor-assets/native/nw_fir_bells.png",
       "rightFile": "decor-assets/native/nw_fir_bells_right.png",
       "footprintTiles": [
-        2,
-        2
+        3,
+        3
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_fir_bells_atlas.png",
         "decor-assets/native/nw_fir_bells_atlas.png",
@@ -22442,51 +22442,51 @@
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         }
       ],
       "rightAtlasRects": [
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         }
       ],
@@ -22497,16 +22497,16 @@
         1000
       ],
       "bounds": {
-        "x": 4,
-        "y": 96,
-        "w": 120,
-        "h": 144
+        "x": 6,
+        "y": 24,
+        "w": 180,
+        "h": 216
       },
       "rightBounds": {
-        "x": 13,
-        "y": 97,
-        "w": 102,
-        "h": 143
+        "x": 20,
+        "y": 24,
+        "w": 153,
+        "h": 216
       },
       "framesIdentical": true
     },
@@ -22518,21 +22518,21 @@
       "label": "Thông ôm tổ cú",
       "storeItem": true,
       "rotatable": true,
-      "width": 128,
+      "width": 192,
       "height": 256,
-      "pivotX": 64,
+      "pivotX": 96,
       "pivotY": 240,
       "file": "decor-assets/native/nw_fir_nest.png",
       "rightFile": "decor-assets/native/nw_fir_nest_right.png",
       "footprintTiles": [
-        2,
-        2
+        3,
+        3
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_fir_nest_atlas.png",
         "decor-assets/native/nw_fir_nest_atlas.png",
@@ -22549,51 +22549,51 @@
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         }
       ],
       "rightAtlasRects": [
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         }
       ],
@@ -22604,16 +22604,16 @@
         1000
       ],
       "bounds": {
-        "x": 4,
-        "y": 107,
-        "w": 120,
-        "h": 133
+        "x": 6,
+        "y": 41,
+        "w": 180,
+        "h": 199
       },
       "rightBounds": {
-        "x": 11,
-        "y": 111,
-        "w": 107,
-        "h": 129
+        "x": 16,
+        "y": 46,
+        "w": 160,
+        "h": 194
       },
       "framesIdentical": true
     },
@@ -22625,21 +22625,21 @@
       "label": "Thông tán tầng gắn sao",
       "storeItem": true,
       "rotatable": true,
-      "width": 128,
-      "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "width": 192,
+      "height": 304,
+      "pivotX": 96,
+      "pivotY": 288,
       "file": "decor-assets/native/nw_fir_stars.png",
       "rightFile": "decor-assets/native/nw_fir_stars_right.png",
       "footprintTiles": [
-        2,
-        2
+        3,
+        3
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_fir_stars_atlas.png",
         "decor-assets/native/nw_fir_stars_atlas.png",
@@ -22656,52 +22656,52 @@
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 304
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 304
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 304
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 304
         }
       ],
       "rightAtlasRects": [
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 304
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 304
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 304
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
-          "h": 256
+          "w": 192,
+          "h": 304
         }
       ],
       "durations": [
@@ -22711,16 +22711,16 @@
         1000
       ],
       "bounds": {
-        "x": 4,
-        "y": 56,
-        "w": 120,
-        "h": 184
+        "x": 6,
+        "y": 11,
+        "w": 180,
+        "h": 277
       },
       "rightBounds": {
-        "x": 7,
-        "y": 56,
-        "w": 114,
-        "h": 184
+        "x": 11,
+        "y": 11,
+        "w": 171,
+        "h": 277
       },
       "framesIdentical": true
     },
@@ -24993,7 +24993,7 @@
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261121-3x",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_igloo_polar_atlas.png",
         "decor-assets/native/nw_igloo_polar_atlas.png",
@@ -25193,21 +25193,21 @@
       "label": "Liễu mùa đông cành rủ",
       "storeItem": true,
       "rotatable": true,
-      "width": 128,
+      "width": 192,
       "height": 256,
-      "pivotX": 64,
+      "pivotX": 96,
       "pivotY": 240,
       "file": "decor-assets/native/nw_winter_willow.png",
       "rightFile": "decor-assets/native/nw_winter_willow_right.png",
       "footprintTiles": [
-        2,
-        2
+        3,
+        3
       ],
       "angles": [
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_winter_willow_atlas.png",
         "decor-assets/native/nw_winter_willow_atlas.png",
@@ -25224,51 +25224,51 @@
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
           "x": 0,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         }
       ],
       "rightAtlasRects": [
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         },
         {
-          "x": 128,
+          "x": 192,
           "y": 0,
-          "w": 128,
+          "w": 192,
           "h": 256
         }
       ],
@@ -25279,16 +25279,16 @@
         1000
       ],
       "bounds": {
-        "x": 4,
-        "y": 127,
-        "w": 120,
-        "h": 113
+        "x": 6,
+        "y": 70,
+        "w": 180,
+        "h": 170
       },
       "rightBounds": {
-        "x": 5,
-        "y": 127,
-        "w": 118,
-        "h": 113
+        "x": 8,
+        "y": 70,
+        "w": 176,
+        "h": 170
       },
       "framesIdentical": true
     },
@@ -27668,7 +27668,7 @@
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_holly_arch_atlas.png",
         "decor-assets/native/nw_holly_arch_atlas.png",
@@ -27740,16 +27740,16 @@
         1000
       ],
       "bounds": {
-        "x": 25,
-        "y": 167,
-        "w": 78,
-        "h": 73
+        "x": 9,
+        "y": 137,
+        "w": 110,
+        "h": 103
       },
       "rightBounds": {
-        "x": 26,
-        "y": 167,
-        "w": 77,
-        "h": 73
+        "x": 10,
+        "y": 137,
+        "w": 108,
+        "h": 103
       },
       "framesIdentical": true
     },
@@ -27775,7 +27775,7 @@
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_candy_arch_atlas.png",
         "decor-assets/native/nw_candy_arch_atlas.png",
@@ -27847,16 +27847,16 @@
         1000
       ],
       "bounds": {
-        "x": 16,
-        "y": 140,
-        "w": 96,
-        "h": 100
+        "x": 4,
+        "y": 114,
+        "w": 120,
+        "h": 126
       },
       "rightBounds": {
-        "x": 16,
-        "y": 140,
-        "w": 96,
-        "h": 100
+        "x": 4,
+        "y": 114,
+        "w": 120,
+        "h": 126
       },
       "framesIdentical": true
     },
@@ -28631,7 +28631,7 @@
         "default",
         "right"
       ],
-      "artRevision": "authored-winter-20261117-native2",
+      "artRevision": "authored-winter-big-20261121",
       "frames": [
         "decor-assets/native/nw_gnome_gateway_atlas.png",
         "decor-assets/native/nw_gnome_gateway_atlas.png",
@@ -28703,16 +28703,16 @@
         1000
       ],
       "bounds": {
-        "x": 16,
-        "y": 147,
-        "w": 96,
-        "h": 93
+        "x": 4,
+        "y": 124,
+        "w": 120,
+        "h": 116
       },
       "rightBounds": {
-        "x": 19,
-        "y": 145,
-        "w": 90,
-        "h": 95
+        "x": 8,
+        "y": 121,
+        "w": 113,
+        "h": 119
       },
       "framesIdentical": true
     },
