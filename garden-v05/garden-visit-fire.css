@@ -266,7 +266,7 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .visit-filter{display:flex;gap:8px;align-items:stretch}
 .visit-filter .visit-seg{flex:1 1 auto}
 .visit-filter .visit-search{flex:0 0 220px;width:220px}
-.visit-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;justify-content:stretch!important;gap:8px!important}
+.visit-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important;justify-content:stretch!important;gap:8px!important}
 .visit-grid .visit-tile{padding:12px 6px 10px!important;border-radius:12px!important;background:#2E5446!important;gap:6px}
 .visit-grid .visit-tile:hover{background:#355f4f!important}
 .visit-grid .visit-tile.can-help{background:linear-gradient(180deg,#355f4c,#2E5446)!important}
@@ -303,3 +303,4 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
  .visit-grid{grid-template-columns:repeat(2,1fr)!important}
 }
 @media(prefers-reduced-motion:reduce){.visit-mail.has-unread .visit-mail-owl .px-icon{animation:none}}
+@media(min-width:961px){.tour-banner.is-member .visit-icon{display:none!important}}
