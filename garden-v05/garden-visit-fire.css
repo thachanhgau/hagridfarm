@@ -203,6 +203,6 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .visit-note-form{display:grid;gap:6px;margin-top:4px}
 .visit-note-input{width:100%;min-height:64px;padding:8px 10px;border:1px solid #667d62;border-radius:8px;background:#081b15;color:#E8F0ED;font:inherit;font-size:14px;resize:none}
 .visit-note-input:disabled{opacity:.6}
-.visit-note-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.visit-note-count{color:#a6b1ae;font-size:12px}
+.visit-note-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.visit-note-row button{flex:none;width:auto!important;min-width:104px}.visit-note-count{color:#a6b1ae;font-size:12px}
 .tour-banner.is-member .visit-like.is-liked{color:#ff9b8a}
 @media(max-width:560px){.visit-mail-cell{grid-template-columns:36px minmax(0,1fr)}.visit-mail-cell .visit-avatar{width:36px;height:36px}.visit-mail-actions{grid-column:2;flex-direction:row}}
