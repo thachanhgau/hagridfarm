@@ -1,4 +1,4 @@
-import {packTotal} from './ui-utils.mjs?v=26.45';
+import {packTotal} from './ui-utils.mjs?v=26.46';
 const PROJECT='demo-hpvnn-garden', UID='garden-demo-member';
 // ?functionsPort=5002: a second Functions emulator beside the shared Firestore/Auth one (one per worktree).
 const PORT=/^\d{4,5}$/.test(new URLSearchParams(globalThis.location?.search||'').get('functionsPort')||'')?new URLSearchParams(globalThis.location.search).get('functionsPort'):'5001';
@@ -43,6 +43,9 @@ export function createGardenClient(transport){
   fireOut:data=>queue(()=>transport('extinguishHagridGarden',{...data,requestId:requestId()})),
   // Quầy chợ bác Hagrid (sellHagridGardenCrops): {cropId: n} and the total the player saw; items null = the one-time xả kho.
   sell:(items,expectedTotal)=>queue(()=>mutate('sellHagridGardenCrops',items?{items,expectedTotal}:{clearance:true,expectedTotal})),
+  // Thương hội (hagridTrade): the board or my offers is its own answer; post/accept/cancel reply with the new snapshot.
+  tradeList:data=>queue(()=>transport('hagridTrade',{mode:'list',...data})),
+  trade:(mode,fields)=>queue(()=>mutate('hagridTrade',{mode,...fields})),
   buy:(itemId,packages)=>queue(()=>{const item=snapshot.catalog.find(i=>i.id===itemId);if(!item)throw Error('Vật tư chưa mở.');return mutate('buyHagridGardenSupplies',{itemId,quantity:packages,catalogVersion:snapshot.catalogVersion,expectedTotal:packTotal(item,packages)});}),
  };
 }

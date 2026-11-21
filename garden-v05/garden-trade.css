@@ -1,0 +1,40 @@
+/* «Thương hội» (garden-trade-ui.mjs): one sheet, one segmented row, offers as separate cells (owner 14–15/11/2026). */
+.trade-head{display:flex;gap:8px;align-items:stretch}
+.trade-seg{display:flex;flex:1 1 auto;min-width:0;gap:4px;padding:2px;border:1px solid #667d62;border-radius:8px;background:#081b15}
+.trade-seg>button{flex:1 1 0;min-width:0;min-height:44px!important;margin:0;padding:0 6px!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;color:#d6d8bf;font-size:13px!important;font-weight:700;white-space:nowrap}
+.trade-seg>button:hover{background:#24483F!important;color:#F5D69A}
+.trade-seg>button[aria-selected=true]{background:#FFC36B!important;color:#231F2E}
+.trade-new{display:inline-flex!important;align-items:center;gap:6px;flex:none;width:auto!important;min-height:48px;padding:0 14px!important;white-space:nowrap}
+.trade-list,.trade-chosen{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.trade-cell{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#2E5446;color:#E8F0ED}
+.trade-cell.is-done,.trade-cell.is-cancelled{background:#24443A;opacity:.85}
+.trade-art{display:flex;align-items:center;gap:2px}
+.trade-art>b{color:#F5D69A;font-size:12px;padding:0 2px}
+.trade-copy{display:grid;gap:2px;min-width:0;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.trade-copy strong{color:#F5D69A;font-size:14px}
+.trade-price{display:inline-flex;align-items:center;gap:4px;color:#E8F0ED;font-weight:700}
+.trade-copy small{color:#a6b1ae;font-size:11.5px}
+.trade-act{min-width:88px;min-height:40px!important;padding:4px 14px!important;font-size:13px!important;white-space:nowrap}
+.trade-state{color:#b0bd67;font-size:12px;font-weight:700;white-space:nowrap}
+.trade-empty{padding:14px 12px;border-radius:12px;background:#24443A;color:#a6b1ae;font-size:13px;list-style:none}
+.trade-more{justify-self:center;width:auto!important;min-height:40px;padding:0 18px!important}
+.trade-guide-cell{list-style:none;padding:4px;border-radius:12px;background:#2E5446}
+.trade-guide{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:13px;line-height:1.4;color:#E8F0ED}
+.trade-guide th{width:30%;padding:8px 10px;border-radius:8px 0 0 8px;background:#24483F;color:#F5D69A;text-align:left;vertical-align:top;font-weight:800}
+.trade-guide td{padding:8px 10px;border-radius:0 8px 8px 0;background:#3A6152}
+.trade-h{margin:6px 0 0;color:#F5D69A;font-size:13.5px}
+.trade-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;max-height:190px;overflow:auto;padding:6px;border-radius:12px;background:#24443A;scrollbar-width:thin;scrollbar-color:#b0935a transparent}
+.trade-tile{display:grid;place-items:center;min-height:56px!important;padding:2px!important;border:2px solid transparent!important;border-radius:10px!important;background:#2E5446!important;box-shadow:none!important}
+.trade-tile.is-picked{border-color:#FFC36B!important;background:#3A6152!important}
+.trade-chosen-cell{display:grid;grid-template-columns:32px minmax(0,1fr) 72px 40px;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:#2E5446;color:#E8F0ED;font-size:13px}
+.trade-qty,.trade-select,.trade-price-input{min-height:44px;padding:0 8px;border:1px solid #667d62;border-radius:8px;background:#081b15;color:#F5D69A;font:inherit;font-size:15px}
+.trade-qty{width:100%;text-align:center}
+.trade-want-row{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:6px}
+.trade-add{width:auto!important;min-height:44px;padding:0 14px!important}
+.trade-sale-row{display:grid;gap:4px}
+.trade-net{color:#b0bd67;font-size:12px}
+.trade-remove{min-width:40px;min-height:40px}
+.trade-submit{margin-top:6px;min-height:48px}
+@media(max-width:560px){.trade-head{flex-wrap:wrap}.trade-seg{flex-basis:100%}.trade-new{flex:1 1 auto;justify-content:center}
+ .trade-cell{grid-template-columns:minmax(0,1fr) auto}.trade-art{grid-column:1/-1}}
+@media(pointer:coarse){.trade-pick{scrollbar-width:none}.trade-pick::-webkit-scrollbar{display:none}}
