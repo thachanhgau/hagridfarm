@@ -2,7 +2,7 @@
 // members post offers from Kho — đổi đồ (items for items) or bán (items for Galleons). The server holds the
 // goods while an offer is open, checks every count and moves both sides in one transaction; this only draws.
 // One sheet: segmented row Chợ · Của tôi · Hướng dẫn, offer cells, «Treo món» opens the create sheet.
-import {el,button,num,closeOnBackdrop,visualItemIcon} from './ui-utils.mjs?v=26.46';
+import {el,button,num,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=26.46';
 import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.46';
 import {CROP,CREATURE} from './balance-data.mjs?v=26.46';
 
@@ -21,7 +21,7 @@ export function khoEntries(garden,{all=false}={}){
 export function tradeLabel(id,labels={}){
  if(id.startsWith('seed_'))return 'Hạt '+(CROP[id.slice(5)]?.label||id.slice(5));
  if(id.startsWith('keepsake_'))return 'Ấn kỷ vật '+(CREATURE[id.slice(9)]?.label||id.slice(9));
- return labels[id]||CROP[id]?.label||id;
+ return labels[id]||itemDisplayName(id,CROP[id]?.label||id);
 }
 const kindOf=id=>id.startsWith('seed_')?'seed':id.startsWith('produce_')?'produce':id.startsWith('keepsake_')?'keepsake':CROP[id]?'harvest':'';
 const groupOf=id=>({seed:'Hạt giống',produce:'Sản vật',keepsake:'Ấn kỷ vật',harvest:'Nông sản'}[kindOf(id)]||'Chế biến và khác');
@@ -183,7 +183,10 @@ export function openTradeCreate({snapshot,items,labels={},maxPrice=100000,fee=0.
   return el('li',{class:'trade-chosen-cell'},[visualItemIcon(items,id,{size:32,kind:kindOf(id)}),el('span',{text:tradeLabel(id,labels)+(label?` · ${label}`:'')}),qty,iconButton('close','Bỏ '+tradeLabel(id,labels),()=>{map.delete(id);draw();},{class:'trade-remove'})]);
  }
  function draw(){
-  pick.replaceChildren(...(owned.length?owned.map(([id,n])=>button('',()=>{if(give.has(id)){give.delete(id);}else if(give.size<MAX_KINDS&&!want.has(id)){give.set(id,1);}draw();},{class:'trade-tile'+(give.has(id)?' is-picked':''),'aria-pressed':String(give.has(id)),'aria-label':`${tradeLabel(id,labels)}, có ${num(n)}`,title:tradeLabel(id,labels)},[visualItemIcon(items,id,{size:36,kind:kindOf(id),badge:'×'+num(n)})])):[el('p',{class:'trade-empty',text:'Kho đang trống.'})]));
+  pick.replaceChildren(...(owned.length?owned.map(([id,n])=>{
+   const tile=button('',()=>{if(give.has(id))give.delete(id);else if(give.size<MAX_KINDS&&!want.has(id))give.set(id,1);draw();},{class:'trade-tile'+(give.has(id)?' is-picked':''),'aria-pressed':String(give.has(id)),'aria-label':`${tradeLabel(id,labels)}, có ${num(n)}`,title:tradeLabel(id,labels)});
+   tile.append(visualItemIcon(items,id,{size:36,kind:kindOf(id),badge:'×'+num(n)}));return tile;
+  }):[el('p',{class:'trade-empty',text:'Kho đang trống.'})]));
   giveList.replaceChildren(...[...give.keys()].map(id=>chosenRow(give,id,have[id],`có ${num(have[id])}`)));
   wantList.replaceChildren(...[...want.keys()].map(id=>chosenRow(want,id,9999,'')));
   wantRow.hidden=wantList.hidden=kind!=='barter';saleRow.hidden=kind!=='sale';wantHead.textContent=kind==='sale'?'Giá bán':'Muốn nhận';
