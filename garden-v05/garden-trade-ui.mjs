@@ -165,7 +165,7 @@ export function openTradeCreate({snapshot,items,labels={},maxPrice=100000,fee=0.
  const wantSelect=el('select',{class:'trade-select','aria-label':'Món muốn nhận'});
  const groups=new Map();
  for(const [id] of khoEntries(garden,{all:true})){const g=groupOf(id);if(!groups.has(g))groups.set(g,el('optgroup',{label:g}));groups.get(g).append(el('option',{value:id,text:tradeLabel(id,labels)}));}
- wantSelect.append(el('option',{value:'',text:'Chọn món muốn nhận'}),...groups.values());
+ wantSelect.append(el('option',{value:'',text:'Chọn món'}),...groups.values());
  const wantQty=el('input',{type:'number',inputmode:'numeric',min:'1',max:'9999',value:'1',class:'trade-qty','aria-label':'Số lượng muốn nhận'});
  const wantAdd=button('Thêm',()=>{const id=wantSelect.value,n=parseInt(wantQty.value,10);if(!id||!(n>0))return;if(give.has(id)){status.textContent='Một món không thể vừa đưa vừa nhận.';return;}if(!want.has(id)&&want.size>=MAX_KINDS)return;want.set(id,Math.min(9999,n));wantSelect.value='';wantQty.value='1';draw();},{class:'trade-add'});
  const priceInput=el('input',{type:'number',inputmode:'numeric',min:'1',max:String(maxPrice),placeholder:'Giá cả gói (Galleons)',class:'trade-price-input','aria-label':'Giá bán'});
