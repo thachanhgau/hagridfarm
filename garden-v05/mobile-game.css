@@ -61,3 +61,5 @@
  image-rendering:pixelated;
 }
 .icon-btn[aria-busy=true]{opacity:.8;cursor:progress;animation:icon-btn-busy .7s ease-in-out infinite alternate}@keyframes icon-btn-busy{to{filter:brightness(1.25)}}dialog .toast{position:fixed;z-index:20}.toast[popover]{right:auto;bottom:auto;margin:0;border:0;overflow:visible}
+/* Owner 21/11/2026: no text selection or long-press callout anywhere but typing fields. */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

@@ -1,10 +1,10 @@
-import { ITEM_ART } from "./item-art.mjs?v=26.36";
-import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=26.36";
-import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=26.36";
-import {saleTotal} from "./premium-products.mjs?v=26.36";
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.36';
-import {hdSrcset} from './render-resolution.mjs?v=26.36';
-import {HD_ART} from './hd-art.mjs?v=26.36';
+import { ITEM_ART } from "./item-art.mjs?v=26.37";
+import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=26.37";
+import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=26.37";
+import {saleTotal} from "./premium-products.mjs?v=26.37";
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.37';
+import {hdSrcset} from './render-resolution.mjs?v=26.37';
+import {HD_ART} from './hd-art.mjs?v=26.37';
 const SUPPLY_ART_KEYS = Object.freeze({
  water: "supply_water",
  boost: "supply_boost",
@@ -242,9 +242,10 @@ export function earnedDecorIcon(decorId, { size = 48, facing = "default" } = {})
 // Owner 18/11/2026 «hình rất nhỏ»: the ink fills ~86 % of the slot (the HD srcset keeps it sharp), never past 1.5×.
 const decorScale=(b,size)=>Math.min(1.5,size*0.86/b.w,size*0.86/b.h);
 // The slot centres the whole canvas; a tall canvas (Noel pieces: 128×256, ink at the bottom) would show its empty top,
-// so shift the image until its ink sits in the middle.
+// so shift the image until its ink sits in the middle. Nearest-neighbour only when enlarging pixel art: a shrunk thumbnail or
+// the painted winter pieces resample smoothly (owner 21/11/2026: Noel pieces looked «mờ và nhỏ»).
 const decorThumbStyle=(asset,right,size)=>{const b=(right?asset.rightBounds:asset.bounds)||asset.bounds||{x:0,y:0,w:asset.width,h:asset.height},k=decorScale(b,size);
- return `width:${asset.width*k}px;height:${asset.height*k}px;transform:translate(${(asset.width/2-b.x-b.w/2)*k}px,${(asset.height/2-b.y-b.h/2)*k}px);max-width:none;image-rendering:pixelated`;};
+ return `width:${asset.width*k}px;height:${asset.height*k}px;transform:translate(${(asset.width/2-b.x-b.w/2)*k}px,${(asset.height/2-b.y-b.h/2)*k}px);max-width:none;image-rendering:${k<1||asset.artRevision?.startsWith('authored-winter')?'auto':'pixelated'}`;};
 export function visualItemIcon(items, id, { size = 52, kind = "", decorAssets = null, badge = "", facing = "default" } = {}) {
  const rawId = String(id || "");
  const isSeed = kind === "seed" || rawId.startsWith("seed_");

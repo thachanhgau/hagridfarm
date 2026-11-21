@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "28bc3d238fe9",
+  "revision": "a9fcd9536a8d",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -12184,32 +12184,32 @@
     {
       "source": "decor-assets/native/nw_igloo_polar_atlas.png",
       "file": "runtime-webp/decor-assets/native/nw_igloo_polar_atlas.webp",
-      "width": 128,
-      "height": 160,
-      "sourceBytes": 12929,
-      "bytes": 9200,
-      "sourceSha256": "8c51e8d46766609dc356ec8b7d48bf242ddc810c13285725e622ecc641af527f",
-      "sha256": "3fac8fa2f56d602c639350cb0a4cba4b524e7669df1cfecf7e67db7046465d61"
+      "width": 384,
+      "height": 256,
+      "sourceBytes": 111206,
+      "bytes": 65800,
+      "sourceSha256": "ec72422a53469be864050bb7e82a0acf36db2241e60e9c8e0ae4cff120588b6e",
+      "sha256": "ebde3cb12a1238c8850ee4ae4f939b521d7d9ffc20cf4153aab9b50a8ef70704"
     },
     {
       "source": "decor-assets/native/nw_igloo_polar_right.png",
       "file": "runtime-webp/decor-assets/native/nw_igloo_polar_right.webp",
-      "width": 64,
-      "height": 160,
-      "sourceBytes": 6569,
-      "bytes": 4728,
-      "sourceSha256": "5e231940e7be623958dabfed47e33c6fee28f8e1adb99d31dfb052582efdd390",
-      "sha256": "fac49f9b1532b651c40b7a1c575c383272caf0ccb3641d07010e7366b6b3af80"
+      "width": 192,
+      "height": 256,
+      "sourceBytes": 56085,
+      "bytes": 32990,
+      "sourceSha256": "09aa948bbcdb3fcf4727257826e77cac3519af16cffb9d7aa7ee7cd9373742cd",
+      "sha256": "5e972c9cf7a9f67f358e1bb85db771345f3e71833fe3352aa142f673830f2304"
     },
     {
       "source": "decor-assets/native/nw_igloo_polar.png",
       "file": "runtime-webp/decor-assets/native/nw_igloo_polar.webp",
-      "width": 64,
-      "height": 160,
-      "sourceBytes": 6582,
-      "bytes": 4738,
-      "sourceSha256": "8487d827ab14c7ae4955567baae95d8d99d699643abe05ada592f907a67e1b98",
-      "sha256": "88f69a6b23813e4792b9643671316e48e361af10b7606137933ba8540045b752"
+      "width": 192,
+      "height": 256,
+      "sourceBytes": 55959,
+      "bytes": 33328,
+      "sourceSha256": "66040cc722d3ee8712cb2ec0d14be5348854a61542344b98a1b614fd5e73f023",
+      "sha256": "d554da342fffeba242e207c8f05d8781fa9a34dea2758a3546b7f0d6f522a374"
     },
     {
       "source": "decor-assets/native/nw_mistletoe_bow_atlas.png",
@@ -22429,6 +22429,11 @@
       "sha256": "10982e5790511c89a5569748bd80f70f9171924ce0c5cb11d62c492e98204da7"
     },
     {
+      "file": "decor-assets/hd/1117b3bb01d19cef8a323b39-atlas.webp",
+      "bytes": 248252,
+      "sha256": "1117b3bb01d19cef8a323b3954ce0a2698e8d80c70d7f4fccb3e6cbb159d3d02"
+    },
+    {
       "file": "decor-assets/hd/11209a6efe5e85f3437cdc7a.webp",
       "bytes": 2038,
       "sha256": "11209a6efe5e85f3437cdc7ab63c08f3132339b82d2d875b567ab2c1cc5d2f65"
@@ -23482,11 +23487,6 @@
       "file": "decor-assets/hd/2fdb9e2734cfd8da71592e60.webp",
       "bytes": 1828,
       "sha256": "2fdb9e2734cfd8da71592e60a4b5bee0361d1a117bfe1b3a1ffb16cabe35907b"
-    },
-    {
-      "file": "decor-assets/hd/3032e002ac0a4f5ca9f5ecb6.webp",
-      "bytes": 6014,
-      "sha256": "3032e002ac0a4f5ca9f5ecb69b37c47a00c055ead414928c2c5320c503a3a723"
     },
     {
       "file": "decor-assets/hd/3039b05bdddfd7b7ab395a09.webp",
@@ -25204,11 +25204,6 @@
       "sha256": "5f6d125004b3a2dc3b7956af2cbd64a738b27243b34e6180912ef331a532cafb"
     },
     {
-      "file": "decor-assets/hd/5fc09cf524fcbf1071f87f71.webp",
-      "bytes": 5916,
-      "sha256": "5fc09cf524fcbf1071f87f7120c4c9eaaa6ab676a50ff6c13dfcfcc7e0b42603"
-    },
-    {
       "file": "decor-assets/hd/6014a609ce2718489810c73e.webp",
       "bytes": 32366,
       "sha256": "6014a609ce2718489810c73e002d4284d6542326d887fde57776d7401c50400f"
@@ -26884,6 +26879,11 @@
       "sha256": "8f17a2c9562501c10bb937370369e7473f6f124e93829ecb8028756eb0b9acd8"
     },
     {
+      "file": "decor-assets/hd/8f6d7eb12d906ec26c88705b.webp",
+      "bytes": 125050,
+      "sha256": "8f6d7eb12d906ec26c88705b4af2ab9257f6d19d9aa3d7d4bb574b69ae25793e"
+    },
+    {
       "file": "decor-assets/hd/8f7b4cb94d4bf4a7dabeacbf.webp",
       "bytes": 1570,
       "sha256": "8f7b4cb94d4bf4a7dabeacbfd6bce4e624cb4ffbc43aede2c1ad67dad0f03a96"
@@ -28477,11 +28477,6 @@
       "file": "decor-assets/hd/baf7172aa3c9ff572661c091-atlas.webp",
       "bytes": 5634,
       "sha256": "baf7172aa3c9ff572661c091d31fc9cafe29196d18c8321fe8c13565f2e96aeb"
-    },
-    {
-      "file": "decor-assets/hd/bb406a6dee40bc91e2a4116a-atlas.webp",
-      "bytes": 11584,
-      "sha256": "bb406a6dee40bc91e2a4116afd1305b1c935e65fefc134f65607499bd870db42"
     },
     {
       "file": "decor-assets/hd/bb53afe2b5da1c0bbc29ded7.webp",
@@ -30754,6 +30749,11 @@
       "sha256": "f6d3d3b5edff62737c8bf434c681c2994ea8d4245a23fde78640b3567c534f35"
     },
     {
+      "file": "decor-assets/hd/f73efd914fc1dc028e153cb5.webp",
+      "bytes": 124056,
+      "sha256": "f73efd914fc1dc028e153cb546bbad9085d32ebd17c45585a1973a4e47dfa763"
+    },
+    {
       "file": "decor-assets/hd/f777d3dbeb0bda6b12878c68.webp",
       "bytes": 4728,
       "sha256": "f777d3dbeb0bda6b12878c682687b9370168162b0e9db205a1958896bc58eaa3"
@@ -31432,9 +31432,9 @@
   "totals": {
     "converted": 2178,
     "existingWebp": 1925,
-    "originalBytes": 30487980,
-    "webpBytes": 26003204,
-    "savedBytes": 4484776,
-    "savedPercent": 14.71
+    "originalBytes": 31158994,
+    "webpBytes": 26590500,
+    "savedBytes": 4568494,
+    "savedPercent": 14.66
   }
 }

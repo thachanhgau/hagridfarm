@@ -124,8 +124,9 @@ const groups = [
 ];
 const large=new Set(['arch','sleigh','hammock','bench','fountain','animal','tree','log','harp','corner']);
 export const SOFT_WINTER_PRODUCTS=Object.freeze(groups.flatMap(([group,rows])=>rows.map(([key,label,model,motif])=>{
- const footprint=large.has(model)?(model==='arch'?[3,1]:[2,2]):[1,1];
- const price=footprint[0]===1?2400:footprint[1]===1?5600:4800;
+ const size=large.has(model)?(model==='arch'?[3,1]:[2,2]):[1,1],price=size[0]===1?2400:size[1]===1?5600:4800;
+ // Owner 21/11/2026: the igloo drawn three times larger on 3×3 ground, price unchanged.
+ const footprint=model==='igloo'?[3,3]:size;
  return Object.freeze({id:'nw_'+key,label,model,motif,group,footprint,price,
  lore:`${label} trong bộ ${/^Hogwarts/.test(group)?group:group[0].toLocaleLowerCase('vi')+group.slice(1)}.`,season:'xmas'});
 })));

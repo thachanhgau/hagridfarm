@@ -1,6 +1,6 @@
-import {el,button,closeOnBackdrop} from './ui-utils.mjs?v=26.36';
-import {pixelIcon,iconUrl} from './pixel-icons.mjs?v=26.36';
-import {HAGRID_LETTER} from './garden-tutorial.mjs?v=26.36';
+import {el,button,closeOnBackdrop} from './ui-utils.mjs?v=26.37';
+import {pixelIcon,iconUrl} from './pixel-icons.mjs?v=26.37';
+import {HAGRID_LETTER} from './garden-tutorial.mjs?v=26.37';
 
 // Hagrid's welcome letter (docs/core-design.md section 6). 'welcome' arrives sealed: tap the
 // envelope, read, press Bắt đầu. 'keepsake' (Hồ sơ) opens straight on the parchment.
