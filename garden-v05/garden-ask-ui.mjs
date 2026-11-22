@@ -40,7 +40,7 @@ export function askGuide(rules = {}) {
   ['Giúp bạn vườn', 'Bấm «Giúp» rồi chọn số lượng. Cú mang món từ Kho của con sang hòm thư của bạn ấy, như khi Tặng đồ; bạn ấy bấm «Nhận» để cất vào Kho.'],
   ['Thư cảm ơn', 'Mỗi lần giúp, con nhận một lá thư cảm ơn trong Hòm thư cú.'],
   ['Điểm Cúp Nhà', `Lần giúp đầu tiên trong ngày cho mỗi bạn vườn được ${r.cup} điểm Cúp Nhà cho nhà của con, tối đa ${r.counted} bạn mỗi ngày, tức ${r.cup * r.counted} điểm. Lần giúp phải gửi ít nhất ${r.min} món, hoặc gửi đủ phần còn thiếu.`],
-  ['Tim vàng', 'Mỗi lần giúp được tính điểm còn thêm một tim vàng. Tim vàng hiện trên thẻ vườn của con để bạn vườn cùng thấy, không đổi được thành quà.'],
+  ['Tim vàng', 'Mỗi lần giúp được tính như ở dòng trên còn cho thêm một tim vàng, kể cả khi con chưa chọn nhà. Tim vàng hiện trên thẻ vườn của con để bạn vườn cùng thấy, không đổi được thành quà.'],
   ['Không được tính', 'Giúp lại đúng người vừa tặng quà cho con trong ngày thì món vẫn được gửi nhưng không có điểm và không có tim vàng.'],
   ['Khi nào đóng', 'Việc nhờ đóng khi đã nhận đủ số món, hoặc lúc nửa đêm theo giờ Việt Nam. Việc đã ghim vẫn tính vào số lượt của ngày, kể cả khi đã xong.'],
  ]);

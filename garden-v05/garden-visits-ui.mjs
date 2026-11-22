@@ -94,6 +94,7 @@ export function portalTile(v, onVisit, {state: forcedState, text: forcedText} = 
   ]);
 }
 
+let lastTab = 'recent'; // the panel re-renders after a wallet write (a «Giúp»); it reopens on the tab the member was on
 export const VISIT_TABS = Object.freeze([['recent', 'Gần đây'], ['friends', 'Bạn vườn'], ['visitors', 'Ai ghé tôi'], ['liked', 'Nhiều tim']]);
 const EMPTY = {recent: 'Chưa có vườn nào khác.', friends: 'Chưa có bạn vườn.', visitors: 'Chưa ai ghé vườn con.', liked: 'Chưa vườn nào được thả tim.', search: 'Không thấy thành viên này.'};
 
@@ -166,7 +167,7 @@ export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpe
     }).catch(e => { if (mine === ticket) { grid.removeAttribute('aria-busy'); grid.replaceChildren(el('p', {class: 'meta', text: e.message || 'Chưa tải được danh sách vườn.'})); } });
   };
   const pick = id => {
-    tab = id; search.value = '';
+    tab = id; lastTab = id; search.value = '';
     for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
     show({tab});
   };
@@ -180,7 +181,7 @@ export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpe
     }, 350);
   });
   root.append(el('div', {class: 'visit-filter'}, [seg, search]), grid);
-  pick('recent');
+  pick(lastTab === 'asks' && !asks ? 'recent' : lastTab);
   return root;
 }
 
@@ -269,6 +270,7 @@ export function openMailbox({call, onVisit = null, onRead = null, now = () => Da
       el('div', {class: 'visit-mail-summary'}, [
         el('span', {}, [pixelIcon('envelope', 1), el('b', {text: String(mail.length)}), ' thư']),
         el('span', {}, [pixelIcon('heart', 1), el('b', {text: String(res?.likes || 0)}), ' tim']),
+        res?.goldHearts > 0 ? el('span', {}, [pixelIcon('heart_gold', 1), el('b', {text: String(res.goldHearts)}), ' tim vàng']) : null,
         el('span', {}, [pixelIcon('quill', 1), el('b', {text: String(mail.filter(m => m.kind === 'note').length)}), ' lời nhắn']),
         el('span', {}, [pixelIcon('chest', 1), el('b', {text: String(mail.filter(m => m.kind === 'gift' && !m.claimed).length)}), ' quà chờ nhận']),
       ]),

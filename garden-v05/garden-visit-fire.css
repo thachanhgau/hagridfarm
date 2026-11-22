@@ -327,7 +327,7 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .today-bar>i{display:block;height:100%;background:#B0BD67}
 .today-cell.is-done{opacity:.55}
 /* ── «Cú nhờ việc» V26.50: the «Nhờ giúp» tab (my requests, then gardens asking), the visit card line, the gold heart. */
-.visit-grid.is-asks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.visit-grid.is-asks{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
 .ask-block{display:grid;gap:8px;min-width:0}
 .ask-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ask-head strong{color:#f5d69a;font-size:14px}.ask-head small{flex:1 1 auto;color:#b0bd67;font-size:12px}
@@ -349,3 +349,7 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .visit-ask-text{color:#f5e6c4;font-size:13px;font-weight:700;overflow-wrap:anywhere}
 .tour-banner.is-member .visit-ask .visit-ask-help{height:34px;min-height:34px!important;padding:0 14px!important;border-radius:10px!important;font-size:13px!important}
 .tour-banner.is-collapsed .visit-asks{display:none}
+/* Five tabs on a phone: the row stays one segmented row inside the panel (labels may take two short lines). */
+.member-visits>*{min-width:0}
+@media(max-width:420px){.visit-filter .visit-seg button{padding:0 2px!important;font-size:11.5px!important;line-height:1.15;white-space:normal;overflow-wrap:anywhere}}
+@media(max-width:420px){.tour-banner .visit-tools .visit-gold{display:none}}
