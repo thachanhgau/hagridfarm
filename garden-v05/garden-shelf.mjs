@@ -3,12 +3,13 @@
 // something the garden already has — the Sổ cá tank, the Tượng ma lùm, a pumpkin cup, the «Bí rợ bự chảng» Floo
 // frame, a species' «Ấn kỷ vật» tier. The game only draws them and sends {action:'shelf', slots}. Visiting shows the
 // host's shelf (visit.shelf, no choices), read only.
-import {el,closeOnBackdrop} from './ui-utils.mjs?v=26.48';
-import {iconButton} from './pixel-icons.mjs?v=26.48';
-import {DB} from './balance-data.mjs?v=26.48';
-import {EVENT_PRODUCTS} from './special-products.mjs?v=26.48';
-import {KEEPSAKE_ART} from './complete-object-art.mjs?v=26.48';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.48';
+import {el,closeOnBackdrop} from './ui-utils.mjs?v=26.49';
+import {iconButton} from './pixel-icons.mjs?v=26.49';
+import {DB} from './balance-data.mjs?v=26.49';
+import {EVENT_PRODUCTS} from './special-products.mjs?v=26.49';
+import {KEEPSAKE_ART} from './complete-object-art.mjs?v=26.49';
+import {STORY_ART} from './story-keepsake-art.mjs?v=26.49';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.49';
 
 export const SHELF_ID = 'ev_keepsake_shelf', SLOTS = 6;
 export const FRAME_ICON = {file: 'decor-assets/native/shelf-frame-bi-ro.png', width: 28, height: 28, pivotX: 14, pivotY: 26, bounds: {x: 1, y: 1, w: 26, h: 26}};
@@ -28,6 +29,7 @@ const TIER_NAMES = ['', 'bậc 1', 'bậc 2', 'bậc 3'];
 export function slotLabel(slot) {
  if (!slot) return 'Ô trống';
  if (slot.kind === 'frame') return 'Khung Floo «Bí rợ bự chảng»';
+ if (slot.kind === 'story') return slot.label || slot.id;
  if (slot.kind === 'seal') return `Ấn kỷ vật ${animal(slot.species)?.label || slot.species} ${TIER_NAMES[slot.tier] || ''}`.trim();
  return decorRow(slot.id)?.label || slot.id;
 }
@@ -37,6 +39,7 @@ export function slotArt(slot, decorAsset = () => null) {
  if (!slot) return null;
  if (slot.kind === 'frame') return FRAME_ICON;
  if (slot.kind === 'seal') return KEEPSAKE_ART[slot.species] || null;
+ if (slot.kind === 'story') return STORY_ART[slot.chapter] || null;
  return decorAsset(slot.id);
 }
 
@@ -69,7 +72,7 @@ export function drawShelfFallback(context, x, y, facing = 'default') {
  context.restore();
 }
 
-const TOKEN = {decor: '#B49A66', frame: '#ED8A45', seal: '#70A8B6'};
+const TOKEN = {decor: '#B49A66', frame: '#ED8A45', seal: '#70A8B6', story: '#C75B4B'};
 export function drawSlotFallback(context, place) {
  context.save();
  context.fillStyle = TOKEN[place.slot.kind] || '#B49A66';
@@ -136,7 +139,7 @@ function guideTab(view) {
  return [rows(['Việc', 'Cách làm và kết quả'], [
   ['Nhận kệ', `Khi khu vườn đạt cấp ${view?.unlockLevel || 50}, Bác Hagrid tặng một Kệ kỷ vật (một lần, không bán). Kệ nằm trong mục Trang trí, đặt và xoay như đồ trang trí thường.`],
   ['Bày đồ', 'Chạm vào kệ đã đặt trong vườn, chọn một ô rồi chọn món muốn bày. Kệ có sáu ô, mỗi món chỉ bày một ô.'],
-  ['Đồ bày được', 'Chỉ những thứ khu vườn đã có: Bể cá sáu loài, Tượng ma lùm, các Cúp bí rợ, khung Floo «Bí rợ bự chảng», và Ấn kỷ vật của từng loài sinh vật đã lên bậc (kể cả Thủy quái).'],
+  ['Đồ bày được', 'Chỉ những thứ khu vườn đã có: Bể cá sáu loài, Tượng ma lùm, các Cúp bí rợ, khung Floo «Bí rợ bự chảng», Ấn kỷ vật của từng loài sinh vật đã lên bậc (kể cả Thủy quái), và kỷ vật của mỗi chương Truyện vườn bác Hagrid đã xong.'],
   ['Ấn kỷ vật', 'Ô bày Ấn kỷ vật luôn hiện bậc cao nhất loài đó đang có; khi Ấn lên bậc, kệ tự đổi theo.'],
   ['Không đổi gì khác', 'Bày lên kệ không tốn, không tạo thêm đồ, không cho điểm kinh nghiệm. Đồ trang trí đang đặt ngoài vườn vẫn ở nguyên chỗ.'],
   ['Đi thăm vườn', 'Bạn bè sang thăm thấy kệ và những món đang bày, nhưng không đổi được.'],

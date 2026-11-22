@@ -1,5 +1,5 @@
-import {$,el,button} from './ui-utils.mjs?v=26.48';
-import {pixelIcon} from './pixel-icons.mjs?v=26.48';
+import {$,el,button} from './ui-utils.mjs?v=26.49';
+import {pixelIcon} from './pixel-icons.mjs?v=26.49';
 const avatarIcons=['profile','seed','scenery','festival','pen','build'];
 const avatars=['✿','☘','☾','✦','♧','♜'];
 export function setupProfile(notify,onClose){

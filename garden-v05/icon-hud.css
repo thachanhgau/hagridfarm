@@ -157,6 +157,7 @@
 .hagrid-parchment p{margin:0 0 7px;font:14px/1.45 Georgia,'Times New Roman',serif}
 .hagrid-parchment .hagrid-letter-greeting{font-size:16px;font-weight:700;color:#4A3042}
 .hagrid-parchment .hagrid-letter-ps{font-size:13px;font-style:italic;color:#735044}
+.hagrid-letter-keepsake{display:grid;justify-items:center;gap:4px;margin:4px 0 0}.hagrid-letter-keepsake img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated}.hagrid-letter-keepsake figcaption{font-weight:700;color:#735044;text-align:center}
 .hagrid-letter-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
 .hagrid-letter-signature{font:italic 700 24px/1 Georgia,serif;color:#4A3042;transform:rotate(-4deg)}
 .hagrid-letter .hagrid-letter-start{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 auto;min-width:148px;min-height:48px;margin:0;padding:0 18px;border:2px solid #231F2E;border-radius:2px;background:#3F6A45;color:#F5D69A;box-shadow:inset 0 2px #71934B,inset 0 -3px #24483F,0 3px #231F2E;font:800 16px/1 system-ui,sans-serif}

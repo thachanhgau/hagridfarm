@@ -1,12 +1,13 @@
-import {el,button,closeOnBackdrop} from './ui-utils.mjs?v=26.48';
-import {pixelIcon,iconUrl} from './pixel-icons.mjs?v=26.48';
-import {HAGRID_LETTER} from './garden-tutorial.mjs?v=26.48';
+import {el,button,closeOnBackdrop} from './ui-utils.mjs?v=26.49';
+import {pixelIcon,iconUrl} from './pixel-icons.mjs?v=26.49';
+import {HAGRID_LETTER} from './garden-tutorial.mjs?v=26.49';
 
 // Hagrid's welcome letter (docs/core-design.md section 6). 'welcome' arrives sealed: tap the
 // envelope, read, press Bắt đầu. 'keepsake' (Hồ sơ) opens straight on the parchment.
 // Esc or a tap outside counts as the button, so the tutorial can never be left half-open.
 // 'gift' (festival secret present, event gift) arrives sealed with its own `letter`, signed by its sender, and closes
-// with Cất thư; an empty greeting or postscript is left out.
+// with Cất thư; an empty greeting or postscript is left out. `letter.keepsake` {src, label}: a story chapter's closing
+// scene shows the keepsake Hagrid leaves, under the text.
 export function showHagridLetter({greeting,mode='welcome',onDone,letter=HAGRID_LETTER}){
  const keepsake=mode==='keepsake',welcome=mode==='welcome',from=mode==='gift'?letter.signature:'bác Hagrid';
  const dialog=el('dialog',{class:'hagrid-letter','aria-label':'Thư của '+from,'data-stage':keepsake?'open':'sealed'});
@@ -18,6 +19,7 @@ export function showHagridLetter({greeting,mode='welcome',onDone,letter=HAGRID_L
   greeting?el('p',{class:'hagrid-letter-greeting',text:greeting}):null,
   ...letter.paragraphs.map(text=>el('p',{text})),
   letter.postscript?el('p',{class:'hagrid-letter-ps',text:letter.postscript}):null,
+  letter.keepsake?el('figure',{class:'hagrid-letter-keepsake'},[letter.keepsake.src?el('img',{src:letter.keepsake.src,alt:'',width:96,height:96,draggable:'false'}):null,el('figcaption',{text:letter.keepsake.label})]):null,
   el('div',{class:'hagrid-letter-foot'},[el('span',{class:'hagrid-letter-signature',text:letter.signature}),done]),
  ]);
  dialog.append(envelope,parchment);

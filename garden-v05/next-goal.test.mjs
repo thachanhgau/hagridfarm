@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from './progression-engine.mjs';
-import {nextGoal, todayRows, cupGoal} from './next-goal.mjs';
+import {nextGoal, todayRows, cupGoal, storyGoal} from './next-goal.mjs';
 
 const NOW = 1_800_000_000_000;
 
@@ -130,4 +130,28 @@ test('Cúp Nhà gap needs a house, the board and the unlock level', () => {
 
 test('without a snapshot (local play) the compass is the growth goal', () => {
   assert.equal(nextGoal(E, E.newGame(NOW)).tier, 'grow');
+});
+
+test('a story chapter points at its first undone step, routed by the step key, then at «Nhiệm vụ» to claim', () => {
+  const step = (key, done, extra = {}) => ({key, done, current: done ? 3 : 1, target: 3, label: 'Việc ' + key, ...extra});
+  const chapter = (steps, extra = {}) => ({missions: {current: {id: 's01', title: 'Fang đi lạc', letter: 'Con thân mến! … — Hagrid', open: true, claimable: false, steps, ...extra}}});
+  const route = (key, extra) => storyGoal(E, null, chapter([step(key, false, extra)]))?.route;
+  const routes = {gnome: 'gnome', pumpkin_care: 'pumpkin', order: 'orders', hard: 'orders', won: 'orders', stock: 'pond', fish: 'pond', night: 'pond',
+    plant_gillyweed: 'pond', plant_mint: 'plant', fruit: 'orchard', gift: 'visits', help: 'visits', trade: 'trade', built: 'build',
+    creature: 'creature', bond: 'creature', craft: 'craft', craft_puff_feed: 'craft', harvest: 'plant', deliver: 'plant', level: 'plant'};
+  for (const [key, want] of Object.entries(routes)) assert.equal(route(key), want, key);
+  const goal = storyGoal(E, null, chapter([step('gnome', true), step('bond', false, {id: 'mooncalf'}), step('gift', false)]));
+  assert.equal(goal.tier, 'story');
+  assert.equal(goal.label, 'Việc bond');
+  assert.equal(goal.creature, 'mooncalf');
+  assert.deepEqual(goal.count, {n: 1, m: 3});
+  assert.equal(goal.target.kind, 'task');
+  const ready = storyGoal(E, null, chapter([step('gnome', true)], {claimable: true}));
+  assert.equal(ready.route, 'missions');
+  assert.equal(storyGoal(E, null, chapter([step('gnome', false)], {open: false})), null);
+  assert.equal(storyGoal(E, null, {missions: {current: {id: 'm40', open: true, steps: [step('gnome', false)]}}}), null); // not a story chapter
+  // The story rung sits after rewards and before today's dailies.
+  const snap = {...chapter([step('trade', false)]), orders: {orders: [{delivered: false, items: {}}]}};
+  assert.equal(nextGoal(E, E.testProfile(30, NOW), snap, NOW).route, 'trade');
+  assert.equal(nextGoal(E, E.testProfile(30, NOW), {...snap, mailUnread: 2}, NOW).route, 'mail');
 });

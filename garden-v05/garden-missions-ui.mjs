@@ -1,9 +1,34 @@
 // «Nhiệm vụ bác Hagrid» (owner decision 19/10/2026): the server's mission chain
 // (snapshot.missions, action claimMission). One mission at a time; from level 20
 // a chapter of three steps. Only with a wallet: the server checks every step.
-import {$,el,closeOnBackdrop} from './ui-utils.mjs?v=26.48';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.48';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=26.48';
+import {$,el,closeOnBackdrop} from './ui-utils.mjs?v=26.49';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.49';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=26.49';
+import {STORY_ART} from './story-keepsake-art.mjs?v=26.49';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.49';
+
+// «Truyện vườn bác Hagrid» (section 2, 22/11/2026): a story chapter carries Hagrid's letter (the server text opens with
+// «Con thân mến!» and ends «— Hagrid»; the parchment draws both itself) and, once claimed, a closing scene with the keepsake.
+const letterBody=text=>String(text||'').replace(/^\s*Con thân mến!\s*/,'').replace(/\s*—\s*Hagrid\s*$/,'');
+export const storyLetter=m=>({greeting:'Con thân mến!',mode:'gift',letter:{paragraphs:[letterBody(m.letter)],signature:'Hagrid'}});
+const keepsakeSrc=id=>{const art=STORY_ART[id];return art?art.hd||runtimeImageUrl(art.file):null;};
+export const storyScene=(id,reward)=>({greeting:'',mode:'gift',letter:{paragraphs:[reward.scene],signature:'Hagrid',keepsake:{src:keepsakeSrc(id),label:reward.keepsake}}});
+const LETTER_SEEN='hagrid-story-letter';
+const guideRows=(head,list)=>el('div',{class:'soil-guide-table',role:'table',style:`--cols:${head.length}`},[
+ el('div',{class:'soil-guide-row is-head',role:'row'},head.map(text=>el('span',{role:'columnheader',text}))),
+ ...list.map(cells=>el('div',{class:'soil-guide-row',role:'row'},cells.map((text,i)=>el('span',{role:'cell','data-label':head[i],text})))),
+]);
+// «Hướng dẫn» (player-guide rule 18/11/2026: full words, no abbreviations); numbers from garden-mission-core / garden-trade-core.
+const storyGuide=()=>guideRows(['Việc','Cách làm và kết quả'],[
+ ['Thư của bác Hagrid','Từ cấp 30, mỗi chương Truyện vườn mở bằng một lá thư của bác Hagrid. Thư tự mở một lần khi chương bắt đầu; bấm nút «Thư» để đọc lại bất cứ lúc nào.'],
+ ['Ba việc của chương','Mỗi chương có ba việc làm trong khu vườn. Mục tiêu gần ở đầu màn hình chỉ việc chưa xong và đưa con tới đúng chỗ để làm.'],
+ ['Tặng quà','Mỗi bạn vườn chỉ được tính một lần trong ngày, và tối đa ba bạn mỗi ngày. Ngày tính theo giờ Việt Nam.'],
+ ['Chăm giúp','Chỉ được tính khi vườn của bạn đã đạt cấp 30 và đã gặt vụ nông sản đầu tiên.'],
+ ['Đổi đồ ở Thương hội','Được tính khi có người nhận món con treo, tối đa một lần mỗi ngày theo giờ Việt Nam.'],
+ ['Quà của chương','Đủ ba việc thì bấm «Nhận quà»: 6 Nước phép, từ 3 tới 5 Nước suối thần theo cấp của chương, và 9 hạt giống. Quà không có Galleon và không có điểm kinh nghiệm.'],
+ ['Kỷ vật','Xong chương, bác Hagrid để lại một kỷ vật. Kỷ vật bày được lên Kệ kỷ vật; không tặng được và không đổi được ở Thương hội.'],
+ ['Chương đã qua','Chương nằm ở cấp mà khu vườn đã vượt qua trước khi có Truyện vườn thì được tính là đã qua, nhưng không có kỷ vật.'],
+]);
 
 const meter=(done,target)=>el('div',{class:'gp-meter',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(target),'aria-valuenow':String(done)},[el('span',{style:`width:${Math.min(100,Math.round(done/target*100))}%`})]);
 
@@ -55,15 +80,21 @@ function rewardChips(r,itemIcon){
 export function createMissions({getSnapshot,claim,claimBacklog,claimEvent,notify,itemIcon}){
  const button=$('missionButton');
  const body=el('div',{class:'mission-body'});
+ // A story chapter adds «Hướng dẫn» beside the mission card: one segmented row, shown only then.
+ let tab='mission';
+ const seg=el('div',{class:'soil-guide-seg',role:'tablist','aria-label':'Nhiệm vụ',hidden:true},[['mission','Nhiệm vụ'],['guide','Hướng dẫn']].map(([id,text])=>el('button',{type:'button',role:'tab','data-tab':id,text,onclick:()=>{tab=id;render();}})));
  const dialog=el('dialog',{id:'missionLetter',class:'owl-letter mission-letter','aria-labelledby':'missionTitle'},[
   el('div',{class:'popover-heading'},[el('h2',{id:'missionTitle',text:'Nhiệm vụ'}),iconButton('close','Đóng',()=>dialog.close(),{class:'gp-close'})]),
-  body,
+  seg,body,
  ]);
  ($('gameShell')||document.body).append(dialog);
  closeOnBackdrop(dialog);
 
  function render(){
-  const ev=getSnapshot()?.dayEvent;
+  const ev=getSnapshot()?.dayEvent,story=Boolean(getSnapshot()?.missions?.current?.letter);
+  seg.hidden=!story;if(!story)tab='mission';
+  for(const b of seg.children)b.setAttribute('aria-selected',String(b.dataset.tab===tab));
+  if(tab==='guide'){body.replaceChildren(storyGuide());return;}
   renderChain();
   if(ev)body.prepend(eventSection(ev,claimEvent,notify,render,getSnapshot()?.serverNow??Date.now()));
  }
@@ -74,7 +105,10 @@ export function createMissions({getSnapshot,claim,claimBacklog,claimEvent,notify
   // Owner 19/11/2026 «làm lại UI», then «stunning hơn»: the current mission is a quest card (diamond medal, big title, chunky
   // meter, gift chips with the real sprites, chain progress); «Sắp tới» is a path of level medals joined by a line, one
   // cell per stop, all on one 56px column. «Nhận» only when there is a gift; no locked button.
-  const action=m.claimable?iconButton('chest',`Nhận quà: ${m.reward.label}`,async()=>{const res=await claim(m.id);if(res?.ok){notify(`🎁 Xong nhiệm vụ «${m.title}»: ${res.reward.label}!`);render();}},{text:'Nhận quà',class:'primary mission-claim','data-claim-mission':m.id}):null;
+  const action=m.claimable?iconButton('chest',`Nhận quà: ${m.reward.label}`,async()=>{const res=await claim(m.id);if(!res?.ok)return;
+   if(res.reward.scene){notify(`Xong chương «${m.title}»: ${res.reward.label}`);render();showHagridLetter(storyScene(m.id,res.reward));return;}
+   notify(`🎁 Xong nhiệm vụ «${m.title}»: ${res.reward.label}!`);render();},{text:'Nhận quà',class:'primary mission-claim','data-claim-mission':m.id}):null;
+  const letter=m.letter?iconButton('letter',`Đọc thư chương «${m.title}»`,()=>showHagridLetter(storyLetter(m)),{text:'Thư',class:'mission-letter-button'}):null;
   const progress=st=>el('div',{class:'mission-meter'+(st.done?' is-done':'')},[meter(st.current,st.target),el('b',{text:`${st.current}/${st.target}`})]);
   const chain=Math.round(view.claimedCount/Math.max(1,view.totalCount)*100);
   body.replaceChildren(
@@ -84,6 +118,7 @@ export function createMissions({getSnapshot,claim,claimBacklog,claimEvent,notify
      el('small',{class:'mission-kicker',text:`${m.chapter?'Chương':'Nhiệm vụ'} · ${m.open?'Cấp '+m.level:'Mở ở cấp '+m.level}`}),
      el('strong',{class:'mission-title',text:m.title}),
     ]),
+    letter,
     el('div',{class:'mission-steps'},m.steps.flatMap(st=>[m.chapter?el('small',{class:'mission-step'+(st.done?' is-done':''),text:st.label}):null,progress(st)])),
     el('div',{class:'mission-gift-row'},[el('small',{class:'mission-kicker',text:'Quà'}),rewardChips(m.reward,itemIcon)]),
     action,
@@ -106,10 +141,12 @@ export function createMissions({getSnapshot,claim,claimBacklog,claimEvent,notify
   // Once per session the event letter opens by itself for every player while the event is unfinished,
   // as soon as no other dialog is open and the first-day tutorial is over (checked every 3 s).
   if(ev&&ev.endsAt>=(getSnapshot()?.serverNow??Date.now())&&!ev.finale.claimed&&eventToldAt!==ev.id){eventToldAt=ev.id;showEventSoon();}
+  // A story chapter's letter opens by itself once, the first time the chapter is open (remembered per device).
+  if(m?.letter&&m.open&&letterToldAt!==m.id&&readSeen()!==m.id){letterToldAt=m.id;showLetterSoon(m.id);}
   button.title=m?.claimable?'Nhiệm vụ · Có quà':'Nhiệm vụ';
   if(dialog.open)render();
  }
- button.onclick=()=>{render();dialog.showModal();};
+ button.onclick=open;
  function showEventSoon(){
   setTimeout(()=>{
    const tutorial=document.body.dataset.tutorial;
@@ -117,6 +154,18 @@ export function createMissions({getSnapshot,claim,claimBacklog,claimEvent,notify
    if(getSnapshot()?.dayEvent?.endsAt>=(getSnapshot()?.serverNow??Date.now())&&!dialog.open){render();dialog.showModal();}
   },3000);
  }
+ let letterToldAt='';
+ function readSeen(){try{return localStorage.getItem(LETTER_SEEN);}catch{return null;}}
+ function showLetterSoon(id){
+  setTimeout(()=>{
+   const tutorial=document.body.dataset.tutorial,m=getSnapshot()?.missions?.current;
+   if(m?.id!==id||!m.letter)return;
+   if(document.querySelector('dialog[open]')||(tutorial&&tutorial!=='done'))return showLetterSoon(id);
+   try{localStorage.setItem(LETTER_SEEN,id);}catch{}
+   showHagridLetter(storyLetter(m));
+  },3000);
+ }
+ function open(){tab='mission';render();if(!dialog.open)dialog.showModal();}
  // Owner 19/10/2026: a garden that joined the chain above level 1 gets every passed mission's gift once, by owl.
  // `reopen` null only asks whether there is one (mail badge).
  function letterGift(reopen){
@@ -132,5 +181,5 @@ export function createMissions({getSnapshot,claim,claimBacklog,claimEvent,notify
    iconButton('chest',`Nhận quà bù: ${b.reward.label}`,async()=>{const res=await claimBacklog();if(res?.ok){notify(`🦉 Đã nhận quà bù nhiệm vụ: ${res.reward.label}!`);reopen();}},{text:'Nhận',class:'primary','data-claim-backlog':'true'}),
   ]);
  }
- return {sync,letterGift};
+ return {sync,letterGift,open};
 }

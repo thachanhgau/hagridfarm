@@ -81,6 +81,8 @@ export const GUIDE = Object.freeze([
     ['#menuButton'], f => f.ev.has('gift'), f => f.connected),
   L('trade', 30, 'Thương hội', 'Khu vườn › Thương hội: treo món đổi món hoặc bán lấy Galleon; Thương hội giữ hộ món tới khi có người nhận.',
     ['#menuButton'], f => f.ev.has('panel:trade'), f => f.connected),
+  L('story', 30, 'Truyện vườn', 'Từ cấp 30 bác Hagrid gửi thư từng chương: làm đủ ba việc, nhận quà và một kỷ vật bày lên Kệ kỷ vật.',
+    ['#missionButton'], f => f.ev.has('claimMission'), f => f.connected),
   L('shelf', 50, 'Kệ kỷ vật', 'Bác tặng Kệ kỷ vật: bày bể cá, tượng ma lùm, cúp bí và Ấn kỷ vật cho khách xem.',
     ['#sceneryButton'], f => f.ev.has('shelf'), f => f.connected),
   L('keepsake', 50, 'Ấn kỷ vật', 'Đủ 5, 15 rồi 40 kỷ vật của một loài thì Ấn kỷ vật lên bậc, tài năng loài đó mạnh hơn.',

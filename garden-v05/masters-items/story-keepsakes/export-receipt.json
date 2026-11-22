@@ -1,0 +1,416 @@
+{
+  "masters": [
+    {
+      "file": "masters-items/story-keepsakes/story-keepsakes-a.png",
+      "sha256": "991e45f93347b81826816e52ff7d989561860a23810542c604edbb5e1d1f1a1c"
+    },
+    {
+      "file": "masters-items/story-keepsakes/story-keepsakes-b.png",
+      "sha256": "667ebddd3ee10ce3ba3c6e19704903271a3218982a77cd7c9ac93ec3cf253ee7"
+    },
+    {
+      "file": "masters-items/story-keepsakes/story-keepsakes-c.png",
+      "sha256": "9d5fff80b5db860dfdd46b6dd35f593ffa83c1ed53f3c8d67bd48f56d8293995"
+    },
+    {
+      "file": "masters-items/story-keepsakes/story-keepsakes-d.png",
+      "sha256": "eb3cd8d6f05a46456123a0080b0d7b568ec7a963f21b1dd32c869c203fdfcefd"
+    },
+    {
+      "file": "masters-items/story-keepsakes/story-keepsakes-e.png",
+      "sha256": "6d224b184475b2cd3e8f9404a96ae583f667c127d776f7d064e16cf1ad6ce5cf"
+    }
+  ],
+  "frames": {
+    "s01": {
+      "file": "decor-assets/native/story-keepsakes/s01.png",
+      "hd": "decor-assets/hd/6b3ae8370d673bf96533cdb1.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 10,
+        "w": 48,
+        "h": 42
+      },
+      "sha256": "7dbfbcf7dae728c5f7abe2b114266392d286721c0f4aab129f3874dc3b539675"
+    },
+    "s02": {
+      "file": "decor-assets/native/story-keepsakes/s02.png",
+      "hd": "decor-assets/hd/401d4fd06159c3c4fb4179b3.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 11,
+        "w": 48,
+        "h": 41
+      },
+      "sha256": "ac84a7e7359041bf1ac3039027fcbbb42a9b2190d884c3173d65745a26f340e6"
+    },
+    "s03": {
+      "file": "decor-assets/native/story-keepsakes/s03.png",
+      "hd": "decor-assets/hd/5e326f2eb1b0614e99316179.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 6,
+        "w": 48,
+        "h": 46
+      },
+      "sha256": "9af75f75f22b56234329f8a67c7531b1d4ecec0bfd1ceea5739d137990d2d75a"
+    },
+    "s04": {
+      "file": "decor-assets/native/story-keepsakes/s04.png",
+      "hd": "decor-assets/hd/31b66e66698f9d4c42c28822.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 4,
+        "w": 47,
+        "h": 48
+      },
+      "sha256": "95514cfbf67f18b510470f2cfd04f4d45bb42271632a13b60483db112467d6e9"
+    },
+    "s05": {
+      "file": "decor-assets/native/story-keepsakes/s05.png",
+      "hd": "decor-assets/hd/0432de26d83d7388185f05d4.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 10,
+        "w": 48,
+        "h": 42
+      },
+      "sha256": "7af7bb1c15692a3bdeadc6f0498bbb459f8f24538d12dd21e3f9911f5456fce9"
+    },
+    "s06": {
+      "file": "decor-assets/native/story-keepsakes/s06.png",
+      "hd": "decor-assets/hd/8ee25e215ea964b575c48542.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 5,
+        "y": 7,
+        "w": 46,
+        "h": 45
+      },
+      "sha256": "ba77e70f5c2918ae59177e6644c5d59e9f661587b86c7f143d094e0b3c6efd6a"
+    },
+    "s07": {
+      "file": "decor-assets/native/story-keepsakes/s07.png",
+      "hd": "decor-assets/hd/e3cd263c72656a2349df050c.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 19,
+        "w": 48,
+        "h": 33
+      },
+      "sha256": "43c85f8a84eaa7a6377853e119840595fda2746fdd2fda2c63a94ca6f94c28cf"
+    },
+    "s08": {
+      "file": "decor-assets/native/story-keepsakes/s08.png",
+      "hd": "decor-assets/hd/94e4a7519c4b6294d0704d63.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 14,
+        "y": 4,
+        "w": 27,
+        "h": 46
+      },
+      "sha256": "6e4c8f421d30385d70f3d3e289a29a5f50151e6b414540e312e4328ccf4f3055"
+    },
+    "s09": {
+      "file": "decor-assets/native/story-keepsakes/s09.png",
+      "hd": "decor-assets/hd/0a60fb154fb8866902909f17.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 5,
+        "w": 48,
+        "h": 47
+      },
+      "sha256": "e45df7e6bab63e45814962b2fe27dfab2dee3b4165e842441ebe8cb61651731d"
+    },
+    "s10": {
+      "file": "decor-assets/native/story-keepsakes/s10.png",
+      "hd": "decor-assets/hd/b2962d84e5d0f860436ac94a.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 10,
+        "y": 4,
+        "w": 36,
+        "h": 48
+      },
+      "sha256": "4c49586a86ffc54d1514df069722f9639e52542284788d7ed6e63443ff14c124"
+    },
+    "s11": {
+      "file": "decor-assets/native/story-keepsakes/s11.png",
+      "hd": "decor-assets/hd/f7069456cf949b6fbcfbe68e.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 7,
+        "y": 4,
+        "w": 44,
+        "h": 47
+      },
+      "sha256": "91a019357c22b176b65a5a6fc9304991b0223d3776f874b3d01e58c79051f89d"
+    },
+    "s12": {
+      "file": "decor-assets/native/story-keepsakes/s12.png",
+      "hd": "decor-assets/hd/66948f94359195c5e73fbf32.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 17,
+        "w": 48,
+        "h": 30
+      },
+      "sha256": "31cd1fcd504dc1a5d6333bb7725cd2f91114ed034bf82ad20232d92efb14b583"
+    },
+    "s13": {
+      "file": "decor-assets/native/story-keepsakes/s13.png",
+      "hd": "decor-assets/hd/4ec9053183511bd52f00ad80.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 5,
+        "y": 4,
+        "w": 46,
+        "h": 48
+      },
+      "sha256": "4eec410169688943009606c8db4570d4c650b1e6b276961628f0195c789c238a"
+    },
+    "s14": {
+      "file": "decor-assets/native/story-keepsakes/s14.png",
+      "hd": "decor-assets/hd/4f5951bd2fbef95fbfdf79d8.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 9,
+        "w": 48,
+        "h": 43
+      },
+      "sha256": "e0d2726e1b2059e36be9a739e395a769d69b7f87092452b28a82717d92e2b90f"
+    },
+    "s15": {
+      "file": "decor-assets/native/story-keepsakes/s15.png",
+      "hd": "decor-assets/hd/acbfbd1787c73060a3d58538.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 7,
+        "w": 48,
+        "h": 45
+      },
+      "sha256": "b5c301d20de4059965154d1d5ec9f2313ce6b671c7f53f1e702708b39ef7039d"
+    },
+    "s16": {
+      "file": "decor-assets/native/story-keepsakes/s16.png",
+      "hd": "decor-assets/hd/c69ce1cb42dc1e2b4599aab4.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 7,
+        "w": 48,
+        "h": 45
+      },
+      "sha256": "609fd0ca01b792fda20216083edfc4eb5b23bf6f09f0e35be63dcb44f0b81d09"
+    },
+    "s17": {
+      "file": "decor-assets/native/story-keepsakes/s17.png",
+      "hd": "decor-assets/hd/e2aeedfa969a14e354f384e9.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 7,
+        "y": 4,
+        "w": 42,
+        "h": 48
+      },
+      "sha256": "201275655c72d3360e6cbb6f86635c5a57abe38b36295ead32b17080dddfb01e"
+    },
+    "s18": {
+      "file": "decor-assets/native/story-keepsakes/s18.png",
+      "hd": "decor-assets/hd/c3c345b60c990a5c1fbc0393.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 8,
+        "w": 48,
+        "h": 44
+      },
+      "sha256": "601e903aad99cb40a5ae8287d2c1ddd6145c279ef5848a01c3414bc15602131e"
+    },
+    "s19": {
+      "file": "decor-assets/native/story-keepsakes/s19.png",
+      "hd": "decor-assets/hd/43f4fdbeeb3a60a7d4fd7f01.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 9,
+        "y": 4,
+        "w": 38,
+        "h": 48
+      },
+      "sha256": "63a9b1c19ec977fb5806457bf60273dac3b33c23efac77d3d09933fbc8f60698"
+    },
+    "s20": {
+      "file": "decor-assets/native/story-keepsakes/s20.png",
+      "hd": "decor-assets/hd/def2818fb80e0910fe6d7aaf.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 13,
+        "y": 4,
+        "w": 30,
+        "h": 48
+      },
+      "sha256": "11070f75e13454f4e8a0935c6301aac1adab0fdfea1b03a879391be697865ab3"
+    },
+    "s21": {
+      "file": "decor-assets/native/story-keepsakes/s21.png",
+      "hd": "decor-assets/hd/3eb0d27dd0fb78ac50e87716.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 12,
+        "y": 4,
+        "w": 32,
+        "h": 48
+      },
+      "sha256": "ccd687363c75f43687c7420385b681bdb0125dd0fb9a7961bb3a41d9cfc73d7f"
+    },
+    "s22": {
+      "file": "decor-assets/native/story-keepsakes/s22.png",
+      "hd": "decor-assets/hd/da09f74d4724210e704c5391.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 6,
+        "y": 5,
+        "w": 44,
+        "h": 47
+      },
+      "sha256": "4e7957ba9f5d30f8cc0513a3e1387bc7e46b0c294e05fbef02591c79ec74542d"
+    },
+    "s23": {
+      "file": "decor-assets/native/story-keepsakes/s23.png",
+      "hd": "decor-assets/hd/caed01d085c81ef34e833cc2.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 18,
+        "w": 48,
+        "h": 34
+      },
+      "sha256": "0becf9773368bf3532c5a742cb5f11a751d5c441f2b2527b8545b8dc5b8ee04d"
+    },
+    "s24": {
+      "file": "decor-assets/native/story-keepsakes/s24.png",
+      "hd": "decor-assets/hd/e2bedef60d422304b7c45206.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 12,
+        "w": 48,
+        "h": 40
+      },
+      "sha256": "e443fd9d3d5727c924390d37703d8be3053018c4d470b72cd3bc4315d51ead4a"
+    },
+    "s25": {
+      "file": "decor-assets/native/story-keepsakes/s25.png",
+      "hd": "decor-assets/hd/5135819fa0d81a93f560fc4d.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 9,
+        "w": 48,
+        "h": 43
+      },
+      "sha256": "2b4347f4acee6155a7d7ac290a05280f0b83a61d0d8fbcadf7eb81f050fe1c9b"
+    },
+    "s26": {
+      "file": "decor-assets/native/story-keepsakes/s26.png",
+      "hd": "decor-assets/hd/d18cde1960f0cae3f7f14fd8.webp",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 52,
+      "bounds": {
+        "x": 4,
+        "y": 7,
+        "w": 48,
+        "h": 45
+      },
+      "sha256": "23cd3c246ca146d7bdf8230f7c076b5af2b66dda09f3a68e17864ee537d26c0a"
+    }
+  }
+}

@@ -38,3 +38,16 @@ test('places: one per shown slot, scaled into the cubby, mirrored on the right v
  assert.ok(left.every(p => p.scale > 0 && p.scale <= 1));
  assert.deepEqual(slotPlaces(null, 0, 0), []);
 });
+
+test('a story keepsake shows its own name and its chapter art', async () => {
+  const {STORY_ART} = await import('./story-keepsake-art.mjs');
+  const slot = {id: 'story:s01', kind: 'story', chapter: 's01', label: 'Vòng cổ của Fang'};
+  assert.equal(slotLabel(slot), 'Vòng cổ của Fang');
+  assert.deepEqual(slotArt(slot), STORY_ART.s01);
+});
+
+test('every story chapter s01–s26 has its keepsake art', async () => {
+  const {STORY_ART} = await import('./story-keepsake-art.mjs');
+  assert.deepEqual(Object.keys(STORY_ART), Array.from({length: 26}, (_, i) => 's' + String(i + 1).padStart(2, '0')));
+  for (const art of Object.values(STORY_ART)) assert.match(art.file, /^decor-assets\/native\/story-keepsakes\/s\d\d\.png$/);
+});

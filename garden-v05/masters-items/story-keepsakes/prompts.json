@@ -1,0 +1,1050 @@
+{
+  "tool": "image_gen",
+  "brief": "docs/codex-briefs/story-keepsakes-01.md",
+  "prompts": {
+    "a": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet a. Cell contents in row-major order:\n1. A thick worn brown leather dog collar curled in a ring, brass buckle and little round brass tag.\n2. A shaggy furry green-brown Monster Book lying closed, strapped shut with a brown leather belt and buckle. No face, eyes or text.\n3. A small ring-shaped wreath of silvery moonlit grass and tiny pale flowers, with a little crescent moon charm hanging from it.\n4. A carved orange jack-o'-lantern with a lopsided crooked grin, warm candle light inside eyes and mouth.\n5. A tiny round silver cat bell on a short red ribbon tied in a bow.\n6. One fluffy pale grey-blue Diricawl feather, tip fading into a few tiny sparkles, half vanished.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.",
+    "b": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet b. Cell contents in row-major order:\n1. A chipped plain ceramic plate with three lumpy hard rock cakes and a sprig of mint on top.\n2. A whole young sapling pulled out with bare roots and a clump of soil hanging on, a few green leaves.\n3. One large stiff hippogriff flight feather, storm-grey with a lighter rim.\n4. A small clay pot holding a grey-green cactus-like Mimbulus mimbletonia plant covered in round boils.\n5. A small tuft of coarse jet-dark thestral tail hair tied with a twine knot, dark slate never pure black.\n6. One long silver-white unicorn hair loosely coiled, faint pearly sheen confined to the strand.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.",
+    "c": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet c. Cell contents in row-major order:\n1. A rough hand-carved wooden flute/recorder with finger holes.\n2. A broken half of a big black-green Norwegian Ridgeback dragon egg shell, jagged rim, speckled.\n3. A short bamboo fishing rod with a little reel of line wound around it and a cork float, lying diagonally.\n4. A small empty glass tank with a wooden rim and a bit of green water weed inside. Transparent open glass, no animal.\n5. A short wooden branch whose tip burns with a bright everlasting orange-gold Gubraithian flame.\n6. A soggy crumpled paper bag of tea bags, a few blank tea-bag tags and strings hanging out. No text.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.\nGlass tank in bottom-left must use ONLY desaturated blue-grey/cream highlights and wooden rim; holes through tank remain EXACT #FF00FF without purple/magenta-tinted glass.",
+    "d": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet d. Cell contents in row-major order:\n1. One glossy red-orange fire salamander scale, shield-shaped, ember edge confined to scale.\n2. An old iron forest lantern with a ring handle, warm light inside its glass.\n3. One centaur arrow pointing down at an angle as if stuck point-down, wooden shaft and grey fletching; no ground or base.\n4. A huge chunky copper kettle with a dented lid, a wisp of steam.\n5. A small smooth flat grey-green river stone carved with a simple wavy fish-and-trident pictogram, no letters.\n6. A short fir branch hung with a tiny red apple, a pear and a plum.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.\nTop-left cell: exactly ONE single smooth shield-shaped red-orange salamander SCALE, one small curved plate. No overlapping scales, no cluster of scales, no pinecone, no fish skin section.",
+    "e": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet e. Cell contents in row-major order:\n1. A thick brown leather-bound photo album, slightly open, a few photo corners sticking out; no visible faces or text.\n2. One big old iron key with an ornate round bow and a short loop of twine.\n3. EMPTY cell, only solid pure magenta #FF00FF.\n4. EMPTY cell, only solid pure magenta #FF00FF.\n5. EMPTY cell, only solid pure magenta #FF00FF.\n6. EMPTY cell, only solid pure magenta #FF00FF.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.\nTop-left album is SLIGHTLY OPEN with a narrow visible gap between cover and pages; no closed buckle fastening it shut. Top-middle key has an ORNATE ROUND BOW with circular outer silhouette, plus a short twine loop. All other FOUR cells entirely empty magenta."
+  },
+  "transparent_background": false,
+  "status": "Five selected masters delivered; strict flat-magenta acceptance failed; sheet d margin exceptions remain.",
+  "attempts": {
+    "a": [
+      {
+        "candidate": 1,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet a. Cell contents in row-major order:\n1. A thick worn brown leather dog collar curled in a ring, brass buckle and little round brass tag.\n2. A shaggy furry green-brown Monster Book lying closed, strapped shut with a brown leather belt and buckle. No face, eyes or text.\n3. A small ring-shaped wreath of silvery moonlit grass and tiny pale flowers, with a little crescent moon charm hanging from it.\n4. A carved orange jack-o'-lantern with a lopsided crooked grin, warm candle light inside eyes and mouth.\n5. A tiny round silver cat bell on a short red ribbon tied in a bow.\n6. One fluffy pale grey-blue Diricawl feather, tip fading into a few tiny sparkles, half vanished.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-4956ed6e-cd54-4dbc-b6c5-68e220d0a1cd.png",
+        "selected": false,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-4956ed6e-cd54-4dbc-b6c5-68e220d0a1cd.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "ee57ec195341c962cb407156b2eedfc73b5b1f4731555bd8a7bfac7b8a481da0",
+          "corner_rgb": [
+            [
+              245,
+              13,
+              243
+            ],
+            [
+              247,
+              15,
+              243
+            ],
+            [
+              239,
+              31,
+              238
+            ],
+            [
+              244,
+              27,
+              241
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 67366,
+              "bounds_in_cell": [
+                79,
+                123,
+                432,
+                430
+              ],
+              "min_margin": 79
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 87971,
+              "bounds_in_cell": [
+                45,
+                111,
+                468,
+                420
+              ],
+              "min_margin": 44
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 42922,
+              "bounds_in_cell": [
+                74,
+                68,
+                438,
+                442
+              ],
+              "min_margin": 68
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 95582,
+              "bounds_in_cell": [
+                86,
+                67,
+                445,
+                433
+              ],
+              "min_margin": 67
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 48196,
+              "bounds_in_cell": [
+                92,
+                107,
+                402,
+                405
+              ],
+              "min_margin": 92
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 47986,
+              "bounds_in_cell": [
+                94,
+                95,
+                431,
+                424
+              ],
+              "min_margin": 81
+            }
+          ]
+        }
+      },
+      {
+        "candidate": 2,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet a. Cell contents in row-major order:\n1. A thick worn brown leather dog collar curled in a ring, brass buckle and little round brass tag.\n2. A shaggy furry green-brown Monster Book lying closed, strapped shut with a brown leather belt and buckle. No face, eyes or text.\n3. A small ring-shaped wreath of silvery moonlit grass and tiny pale flowers, with a little crescent moon charm hanging from it.\n4. A carved orange jack-o'-lantern with a lopsided crooked grin, warm candle light inside eyes and mouth.\n5. A tiny round silver cat bell on a short red ribbon tied in a bow.\n6. One fluffy pale grey-blue Diricawl feather, tip fading into a few tiny sparkles, half vanished.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-04effa7e-d239-4963-a0b6-89ec08a39be4.png",
+        "selected": true,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-04effa7e-d239-4963-a0b6-89ec08a39be4.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "991e45f93347b81826816e52ff7d989561860a23810542c604edbb5e1d1f1a1c",
+          "corner_rgb": [
+            [
+              243,
+              11,
+              241
+            ],
+            [
+              246,
+              18,
+              241
+            ],
+            [
+              239,
+              35,
+              238
+            ],
+            [
+              242,
+              31,
+              240
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 67955,
+              "bounds_in_cell": [
+                84,
+                114,
+                438,
+                424
+              ],
+              "min_margin": 74
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 92843,
+              "bounds_in_cell": [
+                51,
+                83,
+                460,
+                434
+              ],
+              "min_margin": 51
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 47154,
+              "bounds_in_cell": [
+                64,
+                77,
+                435,
+                436
+              ],
+              "min_margin": 64
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 91416,
+              "bounds_in_cell": [
+                76,
+                68,
+                438,
+                433
+              ],
+              "min_margin": 68
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 44082,
+              "bounds_in_cell": [
+                99,
+                109,
+                396,
+                372
+              ],
+              "min_margin": 99
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 48367,
+              "bounds_in_cell": [
+                74,
+                69,
+                428,
+                421
+              ],
+              "min_margin": 69
+            }
+          ]
+        },
+        "destination": "garden-v05/masters-items/story-keepsakes/story-keepsakes-a.png"
+      }
+    ],
+    "b": [
+      {
+        "candidate": 1,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet b. Cell contents in row-major order:\n1. A chipped plain ceramic plate with three lumpy hard rock cakes and a sprig of mint on top.\n2. A whole young sapling pulled out with bare roots and a clump of soil hanging on, a few green leaves.\n3. One large stiff hippogriff flight feather, storm-grey with a lighter rim.\n4. A small clay pot holding a grey-green cactus-like Mimbulus mimbletonia plant covered in round boils.\n5. A small tuft of coarse jet-dark thestral tail hair tied with a twine knot, dark slate never pure black.\n6. One long silver-white unicorn hair loosely coiled, faint pearly sheen confined to the strand.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-91774d94-74e0-431a-a1b2-dd3f584d4601.png",
+        "selected": false,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-91774d94-74e0-431a-a1b2-dd3f584d4601.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "d6f0a16227485134b2b9508f1e447cbcffd55fcd20bc0c13a1f844914c67764d",
+          "corner_rgb": [
+            [
+              242,
+              12,
+              243
+            ],
+            [
+              247,
+              17,
+              242
+            ],
+            [
+              238,
+              35,
+              238
+            ],
+            [
+              242,
+              31,
+              241
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 78630,
+              "bounds_in_cell": [
+                66,
+                117,
+                457,
+                402
+              ],
+              "min_margin": 55
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 29815,
+              "bounds_in_cell": [
+                152,
+                66,
+                367,
+                461
+              ],
+              "min_margin": 51
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 56092,
+              "bounds_in_cell": [
+                74,
+                72,
+                432,
+                443
+              ],
+              "min_margin": 69
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 68017,
+              "bounds_in_cell": [
+                116,
+                62,
+                400,
+                446
+              ],
+              "min_margin": 62
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 36816,
+              "bounds_in_cell": [
+                92,
+                83,
+                413,
+                440
+              ],
+              "min_margin": 72
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 23886,
+              "bounds_in_cell": [
+                64,
+                105,
+                438,
+                408
+              ],
+              "min_margin": 64
+            }
+          ]
+        }
+      },
+      {
+        "candidate": 2,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet b. Cell contents in row-major order:\n1. A chipped plain ceramic plate with three lumpy hard rock cakes and a sprig of mint on top.\n2. A whole young sapling pulled out with bare roots and a clump of soil hanging on, a few green leaves.\n3. One large stiff hippogriff flight feather, storm-grey with a lighter rim.\n4. A small clay pot holding a grey-green cactus-like Mimbulus mimbletonia plant covered in round boils.\n5. A small tuft of coarse jet-dark thestral tail hair tied with a twine knot, dark slate never pure black.\n6. One long silver-white unicorn hair loosely coiled, faint pearly sheen confined to the strand.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-71736675-0957-473c-85ba-5316fb12d22a.png",
+        "selected": true,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-71736675-0957-473c-85ba-5316fb12d22a.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "667ebddd3ee10ce3ba3c6e19704903271a3218982a77cd7c9ac93ec3cf253ee7",
+          "corner_rgb": [
+            [
+              241,
+              11,
+              241
+            ],
+            [
+              247,
+              17,
+              243
+            ],
+            [
+              237,
+              34,
+              236
+            ],
+            [
+              244,
+              31,
+              241
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 65858,
+              "bounds_in_cell": [
+                80,
+                128,
+                450,
+                388
+              ],
+              "min_margin": 62
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 30237,
+              "bounds_in_cell": [
+                136,
+                68,
+                362,
+                459
+              ],
+              "min_margin": 53
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 52226,
+              "bounds_in_cell": [
+                82,
+                93,
+                434,
+                438
+              ],
+              "min_margin": 74
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 66795,
+              "bounds_in_cell": [
+                125,
+                69,
+                397,
+                427
+              ],
+              "min_margin": 69
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 36169,
+              "bounds_in_cell": [
+                79,
+                85,
+                424,
+                430
+              ],
+              "min_margin": 79
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 18613,
+              "bounds_in_cell": [
+                67,
+                126,
+                428,
+                394
+              ],
+              "min_margin": 67
+            }
+          ]
+        },
+        "destination": "garden-v05/masters-items/story-keepsakes/story-keepsakes-b.png"
+      }
+    ],
+    "c": [
+      {
+        "candidate": 1,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet c. Cell contents in row-major order:\n1. A rough hand-carved wooden flute/recorder with finger holes.\n2. A broken half of a big black-green Norwegian Ridgeback dragon egg shell, jagged rim, speckled.\n3. A short bamboo fishing rod with a little reel of line wound around it and a cork float, lying diagonally.\n4. A small empty glass tank with a wooden rim and a bit of green water weed inside. Transparent open glass, no animal.\n5. A short wooden branch whose tip burns with a bright everlasting orange-gold Gubraithian flame.\n6. A soggy crumpled paper bag of tea bags, a few blank tea-bag tags and strings hanging out. No text.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-a2bd46cb-5f8e-4820-bb5c-18d5e75217d5.png",
+        "selected": false,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-a2bd46cb-5f8e-4820-bb5c-18d5e75217d5.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "bbcf8d8c5b02025de7be7a012aaee8d4a9a070766281dde08ed4a7fa0cc69b3b",
+          "corner_rgb": [
+            [
+              242,
+              13,
+              243
+            ],
+            [
+              247,
+              18,
+              243
+            ],
+            [
+              237,
+              35,
+              237
+            ],
+            [
+              241,
+              29,
+              241
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 30655,
+              "bounds_in_cell": [
+                98,
+                91,
+                449,
+                436
+              ],
+              "min_margin": 63
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 76882,
+              "bounds_in_cell": [
+                62,
+                114,
+                443,
+                428
+              ],
+              "min_margin": 62
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 33263,
+              "bounds_in_cell": [
+                38,
+                99,
+                451,
+                404
+              ],
+              "min_margin": 38
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 88902,
+              "bounds_in_cell": [
+                82,
+                85,
+                454,
+                443
+              ],
+              "min_margin": 58
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 36882,
+              "bounds_in_cell": [
+                98,
+                43,
+                382,
+                452
+              ],
+              "min_margin": 43
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 101155,
+              "bounds_in_cell": [
+                53,
+                65,
+                412,
+                442
+              ],
+              "min_margin": 53
+            }
+          ]
+        }
+      },
+      {
+        "candidate": 2,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet c. Cell contents in row-major order:\n1. A rough hand-carved wooden flute/recorder with finger holes.\n2. A broken half of a big black-green Norwegian Ridgeback dragon egg shell, jagged rim, speckled.\n3. A short bamboo fishing rod with a little reel of line wound around it and a cork float, lying diagonally.\n4. A small empty glass tank with a wooden rim and a bit of green water weed inside. Transparent open glass, no animal.\n5. A short wooden branch whose tip burns with a bright everlasting orange-gold Gubraithian flame.\n6. A soggy crumpled paper bag of tea bags, a few blank tea-bag tags and strings hanging out. No text.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.\nGlass tank in bottom-left must use ONLY desaturated blue-grey/cream highlights and wooden rim; holes through tank remain EXACT #FF00FF without purple/magenta-tinted glass.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-3910843f-5216-4de1-96c1-029a930b04fb.png",
+        "selected": true,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-3910843f-5216-4de1-96c1-029a930b04fb.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "9d5fff80b5db860dfdd46b6dd35f593ffa83c1ed53f3c8d67bd48f56d8293995",
+          "corner_rgb": [
+            [
+              244,
+              11,
+              242
+            ],
+            [
+              246,
+              18,
+              243
+            ],
+            [
+              239,
+              35,
+              239
+            ],
+            [
+              243,
+              29,
+              241
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 27008,
+              "bounds_in_cell": [
+                105,
+                93,
+                430,
+                430
+              ],
+              "min_margin": 82
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 71915,
+              "bounds_in_cell": [
+                81,
+                112,
+                428,
+                421
+              ],
+              "min_margin": 81
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 30214,
+              "bounds_in_cell": [
+                73,
+                94,
+                421,
+                421
+              ],
+              "min_margin": 73
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 62336,
+              "bounds_in_cell": [
+                95,
+                92,
+                445,
+                423
+              ],
+              "min_margin": 67
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 31935,
+              "bounds_in_cell": [
+                87,
+                66,
+                412,
+                429
+              ],
+              "min_margin": 66
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 81294,
+              "bounds_in_cell": [
+                58,
+                82,
+                435,
+                429
+              ],
+              "min_margin": 58
+            }
+          ]
+        },
+        "destination": "garden-v05/masters-items/story-keepsakes/story-keepsakes-c.png"
+      }
+    ],
+    "d": [
+      {
+        "candidate": 1,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet d. Cell contents in row-major order:\n1. One glossy red-orange fire salamander scale, shield-shaped, ember edge confined to scale.\n2. An old iron forest lantern with a ring handle, warm light inside its glass.\n3. One centaur arrow pointing down at an angle as if stuck point-down, wooden shaft and grey fletching; no ground or base.\n4. A huge chunky copper kettle with a dented lid, a wisp of steam.\n5. A small smooth flat grey-green river stone carved with a simple wavy fish-and-trident pictogram, no letters.\n6. A short fir branch hung with a tiny red apple, a pear and a plum.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-476b6c82-01ef-4078-8509-db675094ab75.png",
+        "selected": false,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-476b6c82-01ef-4078-8509-db675094ab75.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "1045d9d34ecdb8f8c12ce81c1f96549e5b97408fff872d30d1ea03c30ff79c1e",
+          "corner_rgb": [
+            [
+              241,
+              11,
+              241
+            ],
+            [
+              247,
+              16,
+              244
+            ],
+            [
+              239,
+              36,
+              239
+            ],
+            [
+              242,
+              29,
+              240
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 53911,
+              "bounds_in_cell": [
+                148,
+                89,
+                392,
+                414
+              ],
+              "min_margin": 89
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 69895,
+              "bounds_in_cell": [
+                123,
+                52,
+                380,
+                459
+              ],
+              "min_margin": 52
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 22172,
+              "bounds_in_cell": [
+                93,
+                52,
+                367,
+                452
+              ],
+              "min_margin": 52
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 102800,
+              "bounds_in_cell": [
+                72,
+                56,
+                453,
+                459
+              ],
+              "min_margin": 53
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 68003,
+              "bounds_in_cell": [
+                59,
+                132,
+                414,
+                376
+              ],
+              "min_margin": 59
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 70591,
+              "bounds_in_cell": [
+                35,
+                94,
+                447,
+                402
+              ],
+              "min_margin": 35
+            }
+          ]
+        }
+      },
+      {
+        "candidate": 2,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet d. Cell contents in row-major order:\n1. One glossy red-orange fire salamander scale, shield-shaped, ember edge confined to scale.\n2. An old iron forest lantern with a ring handle, warm light inside its glass.\n3. One centaur arrow pointing down at an angle as if stuck point-down, wooden shaft and grey fletching; no ground or base.\n4. A huge chunky copper kettle with a dented lid, a wisp of steam.\n5. A small smooth flat grey-green river stone carved with a simple wavy fish-and-trident pictogram, no letters.\n6. A short fir branch hung with a tiny red apple, a pear and a plum.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.\nTop-left cell: exactly ONE single smooth shield-shaped red-orange salamander SCALE, one small curved plate. No overlapping scales, no cluster of scales, no pinecone, no fish skin section.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-d84f13b1-ca8b-4a8d-811f-26e5fbb6e8f5.png",
+        "selected": true,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-d84f13b1-ca8b-4a8d-811f-26e5fbb6e8f5.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "eb3cd8d6f05a46456123a0080b0d7b568ec7a963f21b1dd32c869c203fdfcefd",
+          "corner_rgb": [
+            [
+              242,
+              14,
+              243
+            ],
+            [
+              246,
+              20,
+              243
+            ],
+            [
+              239,
+              36,
+              237
+            ],
+            [
+              241,
+              31,
+              240
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 56169,
+              "bounds_in_cell": [
+                137,
+                113,
+                391,
+                424
+              ],
+              "min_margin": 88
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 71182,
+              "bounds_in_cell": [
+                121,
+                51,
+                387,
+                464
+              ],
+              "min_margin": 48
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 23873,
+              "bounds_in_cell": [
+                76,
+                55,
+                355,
+                464
+              ],
+              "min_margin": 48
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 100031,
+              "bounds_in_cell": [
+                73,
+                42,
+                455,
+                448
+              ],
+              "min_margin": 42
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 72255,
+              "bounds_in_cell": [
+                69,
+                137,
+                427,
+                390
+              ],
+              "min_margin": 69
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 74727,
+              "bounds_in_cell": [
+                40,
+                86,
+                444,
+                424
+              ],
+              "min_margin": 40
+            }
+          ]
+        },
+        "destination": "garden-v05/masters-items/story-keepsakes/story-keepsakes-d.png"
+      }
+    ],
+    "e": [
+      {
+        "candidate": 1,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet e. Cell contents in row-major order:\n1. A thick brown leather-bound photo album, slightly open, a few photo corners sticking out; no visible faces or text.\n2. One big old iron key with an ornate round bow and a short loop of twine.\n3. EMPTY cell, only solid pure magenta #FF00FF.\n4. EMPTY cell, only solid pure magenta #FF00FF.\n5. EMPTY cell, only solid pure magenta #FF00FF.\n6. EMPTY cell, only solid pure magenta #FF00FF.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-736de770-318f-46c7-92ce-b4763c2c59d3.png",
+        "selected": false,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-736de770-318f-46c7-92ce-b4763c2c59d3.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "1f5a67651f757810f02fae59a894ecd379cf0abf38da2c5e1e9c343accc9991c",
+          "corner_rgb": [
+            [
+              242,
+              13,
+              243
+            ],
+            [
+              247,
+              14,
+              244
+            ],
+            [
+              239,
+              35,
+              238
+            ],
+            [
+              243,
+              26,
+              241
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 92866,
+              "bounds_in_cell": [
+                68,
+                97,
+                450,
+                452
+              ],
+              "min_margin": 60
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 41842,
+              "bounds_in_cell": [
+                61,
+                106,
+                447,
+                431
+              ],
+              "min_margin": 61
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 0,
+              "bounds_in_cell": null,
+              "min_margin": null
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 0,
+              "bounds_in_cell": null,
+              "min_margin": null
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 0,
+              "bounds_in_cell": null,
+              "min_margin": null
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 0,
+              "bounds_in_cell": null,
+              "min_margin": null
+            }
+          ]
+        }
+      },
+      {
+        "candidate": 2,
+        "prompt": "Use case: stylized-concept. Asset type: Hagrid garden story keepsake master sprite sheet. Create exactly 1536 x 1024 PNG with one perfectly flat opaque solid pure magenta #FF00FF background, edge-to-edge and between every cell. Invisible 3-column x 2-row grid, each cell 512x512. Centers at (256,256),(768,256),(1280,256),(256,768),(768,768),(1280,768). One isolated object per occupied cell, ordered row-major. Each object's longest dimension about 358 pixels (70% cell), all ink and effects at least 48 pixels from cell edges. No grid lines, labels, text, numbers, people, character faces, complete creatures, floor, pedestal, tabletop, cast shadows, haze, vignette, background glow, or checkerboard pixels. Objects stand or lie on nothing. Bold simple readable silhouettes for 56x56 card and 18x12 shelf display. Soft richly painted PIXEL ART, chunky pixel clusters, selective thin dark subject-colour edges near #231F2E; no pure black or pure white. Garden camera: azimuth 45 degrees, elevation 30 degrees, 2:1 dimetric (not true isometric). Warm upper-left lighting; shaded planes use same hue ramp. Palette: wood/leather #231F2E #4A3042 #735044 #A57554; stone/metal/cream #41465C #687486 #A6B1AE #D6D8BF; leaves #24483F #3F6A45 #71934B #B0BD67; warm #8B4A3F #C97952 #E7AE73 #F5D69A; fire/pumpkin #874056 #C75B4B #ED8A45 #FFC36B; magic/water #3E3B70 #6961A6 #70A8B6 #B7DEE0. Use 2-3 ramps per object. Luminosity belongs inside flame/glass/cutouts only, no external glow.\nSheet e. Cell contents in row-major order:\n1. A thick brown leather-bound photo album, slightly open, a few photo corners sticking out; no visible faces or text.\n2. One big old iron key with an ornate round bow and a short loop of twine.\n3. EMPTY cell, only solid pure magenta #FF00FF.\n4. EMPTY cell, only solid pure magenta #FF00FF.\n5. EMPTY cell, only solid pure magenta #FF00FF.\n6. EMPTY cell, only solid pure magenta #FF00FF.\nCRITICAL chroma-key production requirement: every background pixel is exactly RGB(255,0,255), including all margins, cell gaps, and holes through objects. No shadows on background, no dark background, no light spill, no gradients, no halos, no transparency. Do not use magenta or hot pink inside any object. Flame/candle brightness and pearly sheen stay strictly inside object silhouettes. Keep crisp cutout edges. Output precisely 1536x1024. No visible grid lines. The provided statue is style reference only, never draw its creature or pedestal.\nSECOND AND FINAL CANDIDATE. Correct the background: absolutely uniform digitally flat chroma-key RGB 255,0,255 (#FF00FF). NO painted texture, NO noise or dithering on background. Large perfectly uniform untouched magenta fields throughout. Apply pixel-art texture ONLY to objects, never background. Strict empty margin at least 48 px on ALL FOUR sides of EACH 512px cell; object maximum bounding box 400x400 and preferred 358x358, centered. Preserve original specified subjects and order.\nTop-left album is SLIGHTLY OPEN with a narrow visible gap between cover and pages; no closed buckle fastening it shut. Top-middle key has an ORNATE ROUND BOW with circular outer silhouette, plus a short twine loop. All other FOUR cells entirely empty magenta.",
+        "source": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-cd569062-e9ea-43ef-9bce-2e48e300dba1.png",
+        "selected": true,
+        "verification": {
+          "path": "/Users/thachanh/.codex/generated_images/01a202fb-f4b1-7ce1-9dbc-5ce8119e49e3/exec-cd569062-e9ea-43ef-9bce-2e48e300dba1.png",
+          "size": [
+            1536,
+            1024
+          ],
+          "sha256": "6d224b184475b2cd3e8f9404a96ae583f667c127d776f7d064e16cf1ad6ce5cf",
+          "corner_rgb": [
+            [
+              243,
+              17,
+              241
+            ],
+            [
+              248,
+              20,
+              244
+            ],
+            [
+              240,
+              34,
+              238
+            ],
+            [
+              244,
+              31,
+              241
+            ]
+          ],
+          "bounds_method": "approximate only; background mask R>210,G<65,B>210",
+          "border_non_magenta": 534528,
+          "cells": [
+            {
+              "cell": 1,
+              "non_magenta_pixels": 88048,
+              "bounds_in_cell": [
+                71,
+                107,
+                453,
+                453
+              ],
+              "min_margin": 59
+            },
+            {
+              "cell": 2,
+              "non_magenta_pixels": 41298,
+              "bounds_in_cell": [
+                80,
+                99,
+                445,
+                441
+              ],
+              "min_margin": 67
+            },
+            {
+              "cell": 3,
+              "non_magenta_pixels": 0,
+              "bounds_in_cell": null,
+              "min_margin": null
+            },
+            {
+              "cell": 4,
+              "non_magenta_pixels": 0,
+              "bounds_in_cell": null,
+              "min_margin": null
+            },
+            {
+              "cell": 5,
+              "non_magenta_pixels": 0,
+              "bounds_in_cell": null,
+              "min_margin": null
+            },
+            {
+              "cell": 6,
+              "non_magenta_pixels": 0,
+              "bounds_in_cell": null,
+              "min_margin": null
+            }
+          ]
+        },
+        "destination": "garden-v05/masters-items/story-keepsakes/story-keepsakes-e.png"
+      }
+    ]
+  }
+}

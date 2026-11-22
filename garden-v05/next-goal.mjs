@@ -53,8 +53,33 @@ function rewardGoal(snap) {
  return null;
 }
 
-// 3 · The next step of Hagrid's garden story. Hook only: section 2 «Truyện vườn bác Hagrid» returns its step here.
-export function storyGoal() { return null; }
+// 3 · «Truyện vườn bác Hagrid» (section 2): the first undone step of the open story chapter, routed to the place that
+// moves it (the step `key` from missionsView); a chapter with every step done sends the member to «Nhiệm vụ» to claim it.
+const BED_CROPS = ['silverkelp', 'gillyweed', 'fluxweed']; // garden-pond-core BED_CROPS (snapshot.pond.bedCrops when there is a pond)
+function storyRoute(step, snap) {
+ const k = step.key || '';
+ if (k === 'gnome') return ['gnome', 'hand_feed'];
+ if (k.startsWith('pumpkin_')) return ['pumpkin', 'care'];
+ if (['order', 'hard', 'won'].includes(k)) return ['orders', 'work'];
+ const beds = snap.pond?.bedCrops || BED_CROPS;
+ if (['stock', 'fish', 'night'].includes(k) || (k.startsWith('plant_') && beds.includes(k.slice(6)))) return ['pond', 'rod'];
+ if (k === 'fruit') return ['orchard', 'orchard'];
+ if (k === 'gift' || k === 'help') return ['visits', 'guest_hagrid'];
+ if (k === 'trade') return ['trade', 'coin'];
+ if (k === 'built') return ['build', 'build'];
+ if (k === 'creature' || k === 'bond') return ['creature', 'paw'];
+ if (k.startsWith('craft')) return ['craft', 'craft'];
+ return ['plant', 'sow'];
+}
+export function storyGoal(E, state, snap) {
+ const m = snap?.missions?.current;
+ if (!m?.letter || !m.open) return null;
+ if (m.claimable) return task('story', 'Nhận quà · ' + m.title, 'missions', 'book');
+ const step = m.steps.find((s) => !s.done);
+ if (!step) return null;
+ const [route, icon] = storyRoute(step, snap);
+ return task('story', step.label, route, icon, {count: {n: Math.min(step.current, step.target), m: step.target}, ...(route === 'creature' ? {creature: step.id} : {})});
+}
 
 const enough = (inv, items) => Object.entries(items).every(([id, n]) => (inv[id] || 0) >= n);
 
