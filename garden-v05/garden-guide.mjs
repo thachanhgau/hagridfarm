@@ -29,6 +29,9 @@ export const GUIDE = Object.freeze([
     ['#buildTool'], f => f.ev.has('mode:build')),
   L('boost', 6, 'Nước phép', 'Chọn hàng đang lớn, bấm Nước phép trên khay: cả hàng lớn nhanh hơn.',
     ['#dockBoost', '#boostButton', '#contextOptions', '#seedOptionsButton'], f => f.ev.has('boost'), f => f.growing && f.boost > 0),
+  // Section 4: the stamp card, from any level (same frame as Công trình chung).
+  L('stamps', 6, 'Thẻ tem cú', 'Ngày nào làm việc trong vườn cũng được một tem; đủ 5 tem trong tuần là mở rương tuần, không cần liên tục.',
+    ['#nextGoal'], f => f.ev.has('works') || f.stampsClaimed, f => f.connected),
   L('pattern', 7, 'Gieo lại theo mẫu', 'Gặt xong, «Gieo lại» trồng lại đúng mẫu cũ của thửa.',
     ['#replantButton', '#contextOptions', '#seedOptionsButton'], f => f.ev.has('replant')),
   L('craft', 9, 'Bàn thức ăn', 'Đem bí ngô làm Khẩu phần Bí ngô ở Bàn thức ăn.',
@@ -75,6 +78,9 @@ export const GUIDE = Object.freeze([
     ['#moodButton', '#creatureTool'], f => f.ev.has('skill'), f => f.skillReady),
   L('market', 25, 'Quầy chợ', 'Cửa hàng › Quầy chợ mua nông sản con gặt, tối đa 2.500 Galleon mỗi ngày.',
     ['#shopButton'], f => f.sold, f => f.connected),
+  // Section 4 (22/11/2026): the weekly shared project (the stamp card's lesson sits at level 6).
+  L('works', 30, 'Công trình chung', 'Mỗi tuần bác Hagrid giao cả diễn đàn một công trình; góp sản vật từ Kho cho ba mốc chung, đủ phần của mình thì nhận món trang trí giữ mãi.',
+    ['#nextGoal'], f => f.ev.has('works'), f => f.connected && f.works),
   L('pumpkin', 30, 'Bí rợ bự chảng', 'Mỗi tuần một hạt bí ở luống cạnh chòi; ngày nào cũng chăm, 20 giờ Chủ nhật cân bí lấy giải.',
     [], f => f.ev.has('pumpkin') || f.pumpkin, f => f.connected),
   L('gift', 30, 'Tặng đồ', 'Ghé vườn bạn rồi bấm Tặng đồ: món rời Kho ngay, bạn nhận ở Hòm thư cú.',
@@ -148,6 +154,7 @@ export function guideFacts({E, state, now, snapshot = null, connected = false, e
     gnomeUp: Boolean(snapshot?.gnome?.slots?.some(g => !g.thrown && g.at <= now)),
     pumpkin: Boolean(snapshot?.pumpkin?.pumpkin),
     skillReady: Boolean(snapshot?.skills?.creatures?.some(c => c.rank > 0)),
+    stampsClaimed: Boolean(snapshot?.stamps?.claimed || snapshot?.stamps?.lastWeek?.claimed), works: Boolean(snapshot?.works), // Section 4
   };
 }
 

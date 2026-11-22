@@ -1,0 +1,322 @@
+{
+  "masters": [
+    {
+      "file": "masters-items/works/works-hut.png",
+      "sha256": "ccdb77bfbcbdd968d54f200c2e0de0a4d0b07f94b94b0b9b9e4e19da1d62e627"
+    },
+    {
+      "file": "masters-items/works/works-buckbeak.png",
+      "sha256": "3c868ddc812f11d14e20ff1ba7b479b2bfafd67fe91e99c2932b9ea5f63754f7"
+    },
+    {
+      "file": "masters-items/works/works-owl.png",
+      "sha256": "c1dfdd62be5e08f6856e675981a769827687fd2611e7d4373b2bad880b63cf91"
+    },
+    {
+      "file": "masters-items/works/works-fence.png",
+      "sha256": "1d2804abb0b4ca06bf2a7bb8741a8828255cf282aa30c0d4d28ba877982aa686"
+    }
+  ],
+  "frames": [
+    {
+      "file": "environment/works/hut-1.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 25,
+        "y": 6,
+        "w": 110,
+        "h": 136
+      },
+      "sha256": "1835b1abb3db9edb294b6e9b52397097be7f8de3a9f7235ae19eb45e1ab47210",
+      "hd": "decor-assets/hd/ac0e9faef5d806adec07c706.webp"
+    },
+    {
+      "file": "environment/works/hut-2.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 16,
+        "y": 36,
+        "w": 128,
+        "h": 106
+      },
+      "sha256": "68bef0d5648816e10d1b079aa5046c8de46716be8984c2ab90a96d04cf553265",
+      "hd": "decor-assets/hd/7daba3e5290c7133d29152bf.webp"
+    },
+    {
+      "file": "environment/works/hut-3.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 24,
+        "y": 6,
+        "w": 112,
+        "h": 136
+      },
+      "sha256": "49eb0c06b03e5c4365eaafdcc1a450364c50065c73f50086e6f99575e5a7a165",
+      "hd": "decor-assets/hd/7a518aa068ae3248efc05c6c.webp"
+    },
+    {
+      "file": "decor-assets/native/ev_works_hut.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 36,
+        "w": 50,
+        "h": 58
+      },
+      "sha256": "47fc3b52de566fc53f17070ebebba37db960c10ce2975f7135d7cfd74ac0e517",
+      "hd": "decor-assets/hd/0ae50baf8e20972ccabbb095.webp"
+    },
+    {
+      "file": "decor-assets/native/ev_works_hut_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 36,
+        "w": 50,
+        "h": 58
+      },
+      "sha256": "2e39e23fa3aaf5853db31c4dff5ea06ecaf5c70d7ed3c0eb2c7fa797bdc3a68d",
+      "hd": "decor-assets/hd/4f2e36f04ff7c4888cd4a36e.webp"
+    },
+    {
+      "file": "environment/works/buckbeak-1.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 16,
+        "y": 33,
+        "w": 128,
+        "h": 109
+      },
+      "sha256": "6f30b6c0da3ce8a2f3bb5f98e49dc8087ba4e0aaf6699dd956c66d1778784e3b",
+      "hd": "decor-assets/hd/8c1a72ec3a63d865ea4abf42.webp"
+    },
+    {
+      "file": "environment/works/buckbeak-2.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 25,
+        "y": 6,
+        "w": 110,
+        "h": 136
+      },
+      "sha256": "2dcedeb2e4595c57e60ebc28c207aacaaa3fdb47bb5513157013ab07d73c0c37",
+      "hd": "decor-assets/hd/d842045b7be3c4fd0fb72e87.webp"
+    },
+    {
+      "file": "environment/works/buckbeak-3.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 16,
+        "y": 50,
+        "w": 128,
+        "h": 92
+      },
+      "sha256": "89c47ff0ee4b744a724af37d25d82658a521bfa0d841d163b9c3c72b65b9f4ec",
+      "hd": "decor-assets/hd/7646be92bfbaacc519fae386.webp"
+    },
+    {
+      "file": "decor-assets/native/ev_works_buckbeak.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 32,
+        "w": 50,
+        "h": 62
+      },
+      "sha256": "b55e296fb9e56518fe03a0148628583ba3afb1f64cc85182c8712354767144f5",
+      "hd": "decor-assets/hd/ff25c3392804522aaeef5971.webp"
+    },
+    {
+      "file": "decor-assets/native/ev_works_buckbeak_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 32,
+        "w": 50,
+        "h": 62
+      },
+      "sha256": "47c90c2f5a77057072d7853ce65c472191bd34b69aac28caa732f625043fd4c1",
+      "hd": "decor-assets/hd/4449f38b9c65d4e8cc6642a3.webp"
+    },
+    {
+      "file": "environment/works/owl-1.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 32,
+        "y": 6,
+        "w": 95,
+        "h": 136
+      },
+      "sha256": "baedde7344b43e55691e3e8f106b7833f8b4bcd1f7dc68d7d7c997706c12d3c4",
+      "hd": "decor-assets/hd/485872b22a8e3dfdc332635a.webp"
+    },
+    {
+      "file": "environment/works/owl-2.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 16,
+        "y": 16,
+        "w": 128,
+        "h": 126
+      },
+      "sha256": "4ea8d5e92ef3a31db11f6cc24fe0d3225d7d53bc1f96637cd252478a3ff7992b",
+      "hd": "decor-assets/hd/fc8dd4fa7a569882b770ab31.webp"
+    },
+    {
+      "file": "environment/works/owl-3.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 37,
+        "y": 6,
+        "w": 86,
+        "h": 136
+      },
+      "sha256": "e2281e1301a0a9a16580d692e2bfe5a405575fe54b263b98c20cfd5c3fb898d6",
+      "hd": "decor-assets/hd/d18f3c0ea59028c10a9047e1.webp"
+    },
+    {
+      "file": "decor-assets/native/ev_works_owl.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 22,
+        "w": 47,
+        "h": 72
+      },
+      "sha256": "33bf3d6365302dbd29e5528cdb4f1fda74cca01141a855e40fec6e4fad367936",
+      "hd": "decor-assets/hd/0d434f4d0fe72392a21ac82f.webp"
+    },
+    {
+      "file": "decor-assets/native/ev_works_owl_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 8,
+        "y": 22,
+        "w": 47,
+        "h": 72
+      },
+      "sha256": "c8c7c38080ef14dd10190341e65b6d36c91cef7511511b7d0bb83a42f5469ebc",
+      "hd": "decor-assets/hd/87d844f3beedb870f69bb89f.webp"
+    },
+    {
+      "file": "environment/works/fence-1.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 16,
+        "y": 54,
+        "w": 128,
+        "h": 88
+      },
+      "sha256": "feb09124a0452e7a307807d5047446cf8b67258b694725cc2108dcc02bfea65f",
+      "hd": "decor-assets/hd/a84a77488c1f2ce180cd95dc.webp"
+    },
+    {
+      "file": "environment/works/fence-2.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 16,
+        "y": 27,
+        "w": 128,
+        "h": 115
+      },
+      "sha256": "a26ff72474f8fdd04989252b8e85087d127223a802bc706781c2d20f9d556c9a",
+      "hd": "decor-assets/hd/42bc0eb6281299e2cb2b6d79.webp"
+    },
+    {
+      "file": "environment/works/fence-3.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 16,
+        "y": 17,
+        "w": 128,
+        "h": 125
+      },
+      "sha256": "a652f1b8a499f30daa98ad0650c1ef926776c4988c0e10993504f594bbd9e11a",
+      "hd": "decor-assets/hd/f3cb2afd3fe2b323e53cd569.webp"
+    },
+    {
+      "file": "decor-assets/native/ev_works_lantern.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 10,
+        "y": 22,
+        "w": 44,
+        "h": 72
+      },
+      "sha256": "aef1ff8c27d99ca16dc4dbec7347a74a0461fcc29287dc3be13cac25bbd75464",
+      "hd": "decor-assets/hd/da570db98e2e03356d7eb767.webp"
+    },
+    {
+      "file": "decor-assets/native/ev_works_lantern_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 10,
+        "y": 22,
+        "w": 44,
+        "h": 72
+      },
+      "sha256": "661c928511753b9aeb40dbc49634960754b4458c6833223af0d771353158b3f5",
+      "hd": "decor-assets/hd/402c8f6ff60b988a90fa750b.webp"
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 // The server owns the gifts and what is taken (snapshot.nightPond, two a night); the game draws the same schedule from
 // the VN clock and sends {action:'nightPond', visit}. nightSchedule mirrors the server for the parity test
 // (garden-night-pond.test.mjs). Visiting another garden shows its visitors (visit.nightPond, host: true), never a gift.
-import {el,closeOnBackdrop} from './ui-utils.mjs?v=26.50';
-import {iconButton} from './pixel-icons.mjs?v=26.50';
+import {el,closeOnBackdrop} from './ui-utils.mjs?v=26.51';
+import {iconButton} from './pixel-icons.mjs?v=26.51';
 
 const MINUTE = 60_000, HOUR = 60 * MINUTE, DAY = 24 * HOUR, VN_OFFSET = 7 * HOUR;
 const FIRST_HOUR = 19, NIGHT_HOURS = 10;

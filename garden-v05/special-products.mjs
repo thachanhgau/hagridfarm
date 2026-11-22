@@ -1,4 +1,4 @@
-import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=26.50';
+import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=26.51';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -224,6 +224,11 @@ const EVENT_ROWS = [
   ['ev_keepsake_shelf', 'Kệ kỷ vật', [2,1], 'Kệ gỗ sáu ngăn bác Hagrid đóng, bày những kỷ vật khu vườn đã có, quà cấp 50.'],
   // S7 chapter 3 «Dạ Vũ Noel»: the winning house's tree (server garden-xmas-chapters settleTree).
   ['ev_champion_tree', 'Cây thông nhà vô địch', [2,2], 'Cây thông Noel của nhà thắng Dạ Vũ Noel, lấp lánh những ngôi sao vàng.'],
+  // «Công trình chung» (Section 4): the week's project piece for a member who meets their own goal; bound (no gift, no trade).
+  ['ev_works_hut', 'Mô hình chòi bác Hagrid', [1,1], 'Cái chòi gỗ nhỏ bằng hai bàn tay, quà góp đủ phần cho công trình «Dựng lại chòi sau bão».'],
+  ['ev_works_buckbeak', 'Tượng Buckbeak nhỏ', [1,1], 'Tượng gỗ Buckbeak xếp cánh cúi chào, quà góp đủ phần cho công trình «Tiệc mừng Buckbeak».'],
+  ['ev_works_owl', 'Chuồng cú nhỏ', [1,1], 'Chuồng cú gỗ trên cột, có ổ rơm, quà góp đủ phần cho công trình «Chuồng cú cho Hedwig».'],
+  ['ev_works_lantern', 'Đèn lồng bác Hagrid', [1,1], 'Đèn lồng sắt treo trên cọc rào, quà góp đủ phần cho công trình «Sửa hàng rào bìa rừng».'],
 ];
 export const EVENT_PRODUCTS = Object.freeze(EVENT_ROWS.map(([id, label, footprint, lore]) => Object.freeze({
   id, kind: 'decoration', collection: EVENT_COLLECTION, decorationId: id, icon: id, label, level: 1, price: 1, quantity: 1, dailyLimit: 1, // catalog shape only: `reward` refuses every purchase

@@ -29363,6 +29363,438 @@
       "framesIdentical": true,
       "artRevision": "authored-keepsake-shelf-20261120",
       "master": "masters-items/keepsake-shelf/keepsake-shelf.png"
+    },
+    {
+      "id": "ev_works_hut",
+      "file": "decor-assets/native/ev_works_hut.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 36,
+        "w": 50,
+        "h": 58
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Mô hình chòi bác Hagrid",
+      "group": "Công trình chung",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_works_hut_right.png",
+      "rightBounds": {
+        "x": 7,
+        "y": 36,
+        "w": 50,
+        "h": 58
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_works_hut_atlas.png",
+        "decor-assets/native/ev_works_hut_atlas.png",
+        "decor-assets/native/ev_works_hut_atlas.png",
+        "decor-assets/native/ev_works_hut_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_works_hut_atlas.png",
+        "decor-assets/native/ev_works_hut_atlas.png",
+        "decor-assets/native/ev_works_hut_atlas.png",
+        "decor-assets/native/ev_works_hut_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-works-20261122",
+      "master": "masters-items/works/works-hut.png"
+    },
+    {
+      "id": "ev_works_buckbeak",
+      "file": "decor-assets/native/ev_works_buckbeak.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 32,
+        "w": 50,
+        "h": 62
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Tượng Buckbeak nhỏ",
+      "group": "Công trình chung",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_works_buckbeak_right.png",
+      "rightBounds": {
+        "x": 7,
+        "y": 32,
+        "w": 50,
+        "h": 62
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_works_buckbeak_atlas.png",
+        "decor-assets/native/ev_works_buckbeak_atlas.png",
+        "decor-assets/native/ev_works_buckbeak_atlas.png",
+        "decor-assets/native/ev_works_buckbeak_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_works_buckbeak_atlas.png",
+        "decor-assets/native/ev_works_buckbeak_atlas.png",
+        "decor-assets/native/ev_works_buckbeak_atlas.png",
+        "decor-assets/native/ev_works_buckbeak_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-works-20261122",
+      "master": "masters-items/works/works-buckbeak.png"
+    },
+    {
+      "id": "ev_works_owl",
+      "file": "decor-assets/native/ev_works_owl.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 22,
+        "w": 47,
+        "h": 72
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Chuồng cú nhỏ",
+      "group": "Công trình chung",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_works_owl_right.png",
+      "rightBounds": {
+        "x": 8,
+        "y": 22,
+        "w": 47,
+        "h": 72
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_works_owl_atlas.png",
+        "decor-assets/native/ev_works_owl_atlas.png",
+        "decor-assets/native/ev_works_owl_atlas.png",
+        "decor-assets/native/ev_works_owl_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_works_owl_atlas.png",
+        "decor-assets/native/ev_works_owl_atlas.png",
+        "decor-assets/native/ev_works_owl_atlas.png",
+        "decor-assets/native/ev_works_owl_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-works-20261122",
+      "master": "masters-items/works/works-owl.png"
+    },
+    {
+      "id": "ev_works_lantern",
+      "file": "decor-assets/native/ev_works_lantern.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 10,
+        "y": 22,
+        "w": 44,
+        "h": 72
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Đèn lồng bác Hagrid",
+      "group": "Công trình chung",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_works_lantern_right.png",
+      "rightBounds": {
+        "x": 10,
+        "y": 22,
+        "w": 44,
+        "h": 72
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_works_lantern_atlas.png",
+        "decor-assets/native/ev_works_lantern_atlas.png",
+        "decor-assets/native/ev_works_lantern_atlas.png",
+        "decor-assets/native/ev_works_lantern_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_works_lantern_atlas.png",
+        "decor-assets/native/ev_works_lantern_atlas.png",
+        "decor-assets/native/ev_works_lantern_atlas.png",
+        "decor-assets/native/ev_works_lantern_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-works-20261122",
+      "master": "masters-items/works/works-fence.png"
     }
   ]
 }

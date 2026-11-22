@@ -1,46 +1,46 @@
-import {creatureRest,drawSleepSigns,CREATURE_SLEEP_FILES} from './creature-sleep.mjs?v=26.50';
-import {drawDecorIllumination,drawCreatureEmber} from './decor-lights.mjs?v=26.50';
-import {clipToScenicStage as clipToStage,pondMeadowOutline,pondMeadowMap,pondMeadowTrees} from './pond-meadow.mjs?v=26.50';
-import {HD_ART} from './hd-art.mjs?v=26.50';
-import {createResolution,tagArt,ART_SOURCE,clientToWorld} from './render-resolution.mjs?v=26.50';
-export {clientToWorld} from './render-resolution.mjs?v=26.50';
-import {WOODLAND_FILES,pondWoodlandObjects} from './pond-woodland.mjs?v=26.50';
-import {drawPlacementGrid} from './placement-grid.mjs?v=26.50';
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK} from './default-decor.mjs?v=26.50';
-import {gardenObjectMetrics,decorFootprint} from './garden-object-metrics.mjs?v=26.50';
-import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=26.50';
-export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=26.50';
-import {creatureView,creatureViewFrames} from './creature-view.mjs?v=26.50';
-import {COMPLETE_SCENERY,KEEPSAKE_ART,completeObjectFiles} from './complete-object-art.mjs?v=26.50';
-import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=26.50';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.50';
-import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=26.50';
-import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=26.50';
-import {drawGardenPathDetails} from './garden-path-details.mjs?v=26.50';
-import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=26.50';
-import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=26.50';
-import {groundStore} from './ground-store.mjs?v=26.50';
-import {FESTIVAL_FILES,festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=26.50';
-import {drawV24Ground} from './garden-v24-scenery.mjs?v=26.50';
-import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=26.50';
-import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=26.50';
-import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=26.50';
-import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=26.50';
-import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=26.50';
-import {elfObjects,elfFiles,elfWorkFiles,norbertFiles,norbertObject,CHEER_MS} from './garden-elves.mjs?v=26.50';
-import {backdropTints,drawAtmosphereOverlay,hagridSpeechFor,drawHagridSpeechBubble,drawCreatureBubble} from './garden-atmosphere.mjs?v=26.50';
-import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=26.50';
-import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=26.50';
-import {drawNaturalMeadow} from './meadow-ground.mjs?v=26.50';
-import {insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=26.50';
-import {EDGE_LAYOUT,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=26.50';
-import {earnedDecorArt,earnedDecorFiles,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=26.50';
-import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=26.50';
-import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=26.50';
-import {EDGE_SCENERY} from './edge-art.mjs?v=26.50';
-import {SUBMERGED_CREATURE_FILES,submergedCreatureFrame} from './pond-creature-art.mjs?v=26.50';
-import {POND_SCENERY, pondScenery, pondTier, tierScale, tierFootprint} from './garden-pond-ui.mjs?v=26.50';
-import {drawIcon} from './pixel-icons.mjs?v=26.50';
+import {creatureRest,drawSleepSigns,CREATURE_SLEEP_FILES} from './creature-sleep.mjs?v=26.51';
+import {drawDecorIllumination,drawCreatureEmber} from './decor-lights.mjs?v=26.51';
+import {clipToScenicStage as clipToStage,pondMeadowOutline,pondMeadowMap,pondMeadowTrees} from './pond-meadow.mjs?v=26.51';
+import {HD_ART} from './hd-art.mjs?v=26.51';
+import {createResolution,tagArt,ART_SOURCE,clientToWorld} from './render-resolution.mjs?v=26.51';
+export {clientToWorld} from './render-resolution.mjs?v=26.51';
+import {WOODLAND_FILES,pondWoodlandObjects} from './pond-woodland.mjs?v=26.51';
+import {drawPlacementGrid} from './placement-grid.mjs?v=26.51';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK} from './default-decor.mjs?v=26.51';
+import {gardenObjectMetrics,decorFootprint} from './garden-object-metrics.mjs?v=26.51';
+import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=26.51';
+export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=26.51';
+import {creatureView,creatureViewFrames} from './creature-view.mjs?v=26.51';
+import {COMPLETE_SCENERY,KEEPSAKE_ART,completeObjectFiles} from './complete-object-art.mjs?v=26.51';
+import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=26.51';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.51';
+import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=26.51';
+import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=26.51';
+import {drawGardenPathDetails} from './garden-path-details.mjs?v=26.51';
+import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=26.51';
+import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=26.51';
+import {groundStore} from './ground-store.mjs?v=26.51';
+import {FESTIVAL_FILES,festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=26.51';
+import {drawV24Ground} from './garden-v24-scenery.mjs?v=26.51';
+import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=26.51';
+import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=26.51';
+import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=26.51';
+import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=26.51';
+import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=26.51';
+import {elfObjects,elfFiles,elfWorkFiles,norbertFiles,norbertObject,CHEER_MS} from './garden-elves.mjs?v=26.51';
+import {backdropTints,drawAtmosphereOverlay,hagridSpeechFor,drawHagridSpeechBubble,drawCreatureBubble} from './garden-atmosphere.mjs?v=26.51';
+import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=26.51';
+import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=26.51';
+import {drawNaturalMeadow} from './meadow-ground.mjs?v=26.51';
+import {insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=26.51';
+import {EDGE_LAYOUT,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=26.51';
+import {earnedDecorArt,earnedDecorFiles,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=26.51';
+import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=26.51';
+import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=26.51';
+import {EDGE_SCENERY} from './edge-art.mjs?v=26.51';
+import {SUBMERGED_CREATURE_FILES,submergedCreatureFrame} from './pond-creature-art.mjs?v=26.51';
+import {POND_SCENERY, pondScenery, pondTier, tierScale, tierFootprint} from './garden-pond-ui.mjs?v=26.51';
+import {drawIcon} from './pixel-icons.mjs?v=26.51';
 import {
   animationFrameAt,
   idleFrameAt,
@@ -53,12 +53,12 @@ import {
   harvestPop,
   selectAnimation,
   stableHash,
-} from './scene-animation.mjs?v=26.50';
+} from './scene-animation.mjs?v=26.51';
 import {
   FOREST_ASSETS,
   FOREST_ASSET_FILES,
   createForestSurround,
-} from './forest-surround.mjs?v=26.50';
+} from './forest-surround.mjs?v=26.51';
 
 const root = typeof window === 'undefined' ? globalThis : window;
 const map = root.FARM_SCENE;
@@ -302,7 +302,7 @@ function penAliases(pen) {
   return [String(pen.id)];
 }
 
-export {DECORATION_LAYOUT, DECORATION_IDS, decorationPlacements} from './default-decor.mjs?v=26.50';
+export {DECORATION_LAYOUT, DECORATION_IDS, decorationPlacements} from './default-decor.mjs?v=26.51';
 
 /** Keepsakes are displayed as small labelled tokens in the final south plaza. */
 export function keepsakePlacements(scene = map) {
@@ -1871,7 +1871,7 @@ export async function createGarden(canvas, options = {}) {
   }
 
   let lastOrder = [];
-  let shelfNow = null, gnomeHits = [], nightHits = [], lastPumpkin = null, interactiveDecor = [], interactiveEarnedDecor = [], interactiveKeepsakes = [], interactivePond = [], interactiveOrchard = [], interactiveActors = [], sceneryVisible=true, reactionUntil=0;
+  let shelfNow = null, gnomeHits = [], nightHits = [], lastPumpkin = null, lastWorks = null, interactiveDecor = [], interactiveEarnedDecor = [], interactiveKeepsakes = [], interactivePond = [], interactiveOrchard = [], interactiveActors = [], sceneryVisible=true, reactionUntil=0;
   let lastBuiltPlotCount = 0;
   // Owner 18/11/2026 (level 200): plots and pens put away (decorations.storedBuildings) are not drawn at all, so
   // their ground shows and takes decorations; their creatures stand in the open pens.
@@ -1966,6 +1966,9 @@ export async function createGarden(canvas, options = {}) {
     for (const file of gnomes?.kit.GNOME_FILES ?? []) deferredFiles.add(file);
     if (gnomes) deferredFiles.add(gnomes.kit.DUTY_FLY_FILE);
     for (const file of options.pumpkin?.kit.PUMPKIN_FILES ?? []) deferredFiles.add(file); // art loads late; code draws meanwhile
+    // Section 4 «Công trình chung»: {kit: garden-works, files: the week's finished parts, place → their 2×2 spots by the hut}.
+    const works = lastWorks = options.works?.files?.length ? {...options.works, spots: options.works.place?.(map, currentStage, state, options.decorations) ?? []} : null;
+    for (const file of works?.files ?? []) deferredFiles.add(file);
     for (const file of options.nightPond?.kit.NIGHT_FILES ?? []) deferredFiles.add(file); // mở rộng 2 C, same
     shelfNow = options.shelf || null; // mở rộng 2 D: {kit: garden-shelf, view: snapshot.shelf or the host's}
     for (const file of shelfNow?.kit.SHELF_FILES ?? []) deferredFiles.add(file);
@@ -2238,6 +2241,11 @@ export async function createGarden(canvas, options = {}) {
         }});
       }
     }
+    // Section 4: each finished part of the week's project on its own 2×2 beside the hut (nothing drawn until its art loads).
+    works?.spots.forEach((P, i) => {
+      const file = works.files[i], [x, y] = iso(P.col + (P.cols - 1) / 2, P.row + (P.rows - 1) / 2).map(Math.round);
+      if (file) objects.push({kind: 'works', id: 'works:' + i, xy: [x, y], cellA: [P.col, P.row], cellB: [P.col + 1, P.row + 1], draw: () => { if (imageFor(file)) drawAsset({...works.kit.WORKS_FRAME, file}, x, y); }});
+    });
     // Decorations sort by their footprint and characters, crops and creatures by their feet (depthSort).
     for (const object of objects) object.ground ??= groundOf(object);
     // «Ruộng nước» paddies are flat ground: drawn before anything stands, so a neighbouring tray never covers a crop's base.
@@ -2399,6 +2407,7 @@ export async function createGarden(canvas, options = {}) {
     // Cells are centred on whole numbers: the patch ground runs from col − 0.5 to col + cols − 0.5.
     const patch = lastPumpkin?.patch;
     if (patch && tapCol >= patch.col - 0.5 && tapCol < patch.col + patch.cols - 0.5 && tapRow >= patch.row - 0.5 && tapRow < patch.row + patch.rows - 0.5) return {kind: 'pumpkin'};
+    if (lastWorks?.spots.some(P => tapCol >= P.col - 0.5 && tapCol < P.col + P.cols - 0.5 && tapRow >= P.row - 0.5 && tapRow < P.row + P.rows - 0.5)) return {kind: 'works'};
     for (const {xy, asset: a} of interactiveOrchard) {
       const left = xy[0] - a.pivotX, top = xy[1] - a.pivotY;
       if (world.x >= left && world.x <= left + a.width && world.y >= top && world.y <= top + a.height) return {kind: 'orchard'};

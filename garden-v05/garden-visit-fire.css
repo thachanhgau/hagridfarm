@@ -326,7 +326,7 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .today-bar{grid-area:bar;display:block;height:6px;border-radius:3px;background:#1B332B;overflow:hidden}
 .today-bar>i{display:block;height:100%;background:#B0BD67}
 .today-cell.is-done{opacity:.55}
-/* ── «Cú nhờ việc» V26.50: the «Nhờ giúp» tab (my requests, then gardens asking), the visit card line, the gold heart. */
+/* ── «Cú nhờ việc» V26.51: the «Nhờ giúp» tab (my requests, then gardens asking), the visit card line, the gold heart. */
 .visit-grid.is-asks{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
 .ask-block{display:grid;gap:8px;min-width:0}
 .ask-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}

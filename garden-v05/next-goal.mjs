@@ -49,6 +49,7 @@ function urgentGoal(E, snap, now) {
 function rewardGoal(snap) {
  if (snap.daily?.chest?.ready) return task('reward', 'Mở Rương Cú Vàng', 'owl', 'chest');
  if (snap.daily?.bonusChest?.ready) return task('reward', 'Mở Rương Bác Hagrid', 'owl', 'chest');
+ if (snap.stamps?.ready || snap.stamps?.lastWeek?.ready) return task('reward', 'Mở rương thẻ tem', 'stamps', 'chest'); // Section 4
  if (snap.mailUnread > 0) return task('reward', 'Hòm thư cú · ' + snap.mailUnread + ' thư', 'mail', 'envelope');
  return null;
 }
@@ -119,6 +120,15 @@ export function todayRows(snap, now = Date.now()) {
   const n = hard.open || hard.offer ? 0 : 1;
   rows.push({id: 'hard', label: 'Đơn khó', n, m: 1, done: n === 1, route: 'orders', icon: 'star', ready: hard.open ? enough(inv, hard.open.items) : Boolean(hard.offer)});
  }
+ // Section 4: this week's own goal in «Công trình chung» (ready when Kho holds an item the open tier still lacks), then the
+ // stamp card (card only: any garden action stamps the day, so it never drives the chip).
+ const w = snap.works;
+ if (w?.mine) {
+  const open = w.tier < w.tiers.length ? w.tiers[w.tier].items.filter((i) => i.got < i.need) : w.tiers.flatMap((t) => t.items);
+  rows.push({id: 'works', label: 'Công trình chung', n: Math.min(w.mine.given, w.mine.goal), m: w.mine.goal, done: w.mine.decor, route: 'works', icon: 'work', ready: open.some((i) => (inv[i.item] || 0) > 0)});
+ }
+ const st = snap.stamps;
+ if (st) rows.push({id: 'stamps', label: 'Thẻ tem cú', n: Math.min(st.count, st.need), m: st.need, done: st.claimed || st.count >= st.need, route: 'stamps', icon: 'chest', due: false});
  return rows;
 }
 
