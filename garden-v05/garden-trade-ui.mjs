@@ -2,9 +2,9 @@
 // members post offers from Kho — đổi đồ (items for items) or bán (items for Galleons). The server holds the
 // goods while an offer is open, checks every count and moves both sides in one transaction; this only draws.
 // One sheet: segmented row Chợ · Của tôi · Hướng dẫn, offer cells, «Treo món» opens the create sheet.
-import {el,button,num,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=26.52';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.52';
-import {CROP,CREATURE} from './balance-data.mjs?v=26.52';
+import {el,button,num,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=26.53';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.53';
+import {CROP,CREATURE} from './balance-data.mjs?v=26.53';
 
 const TABS=[['board','Chợ'],['mine','Của tôi'],['guide','Hướng dẫn']];
 const MAX_KINDS=6;
@@ -100,12 +100,15 @@ export function tradeGuide({maxOpen=20,maxPrice=100000,fee=0.2}={}){
  const pct=Math.round(fee*100)+'%';
  const rows=[
   ['Điều kiện','Từ cấp 30 và đã gặt ít nhất một vụ nông sản. Người treo món và người nhận món đều cần đủ điều kiện này.'],
+  ['Món treo được','Nông sản, sản vật, hạt giống và kỷ vật sinh vật đang có trong Kho. Mỗi loại tối đa 9.999.'],
+  ['Món không treo được','Kỷ vật Truyện vườn, đồ trang trí của Công trình chung và trang Sổ khách quý gắn với khu vườn của bạn: không treo ở Thương hội và không tặng được.'],
   ['Treo món','Chọn từ một đến sáu loại món trong Kho. Món rời Kho ngay và được Thương hội giữ hộ cho tới khi có người nhận hoặc bạn gỡ xuống.'],
   ['Đổi đồ','Bạn ghi rõ các món muốn nhận. Người đổi đưa đủ các món đó và nhận các món bạn treo. Đổi đồ không mất phí.'],
   ['Bán lấy Galleons',`Giá từ 1 đến ${num(maxPrice)} Galleons cho cả gói. Người mua trả đủ giá; người bán nhận giá trừ phí ${pct}.`],
   ['Phí',`Phí ${pct} giá bán, giống phí Chuyển khoản của Gringotts, để Thương hội không thành đường chuyển tiền miễn phí.`],
   ['Mua bằng Galleons','Không mua được khi đang có khoản vay chưa tất toán, nợ xấu hoặc nợ Gringotts.'],
   ['Gỡ món','Món chưa có người nhận thì gỡ được bất cứ lúc nào; món về lại Kho đủ số lượng.'],
+  ['Thời hạn','Món treo không hết hạn: món ở trên Chợ tới khi có người nhận hoặc bạn gỡ xuống.'],
   ['Giới hạn',`Mỗi người treo tối đa ${maxOpen} món cùng lúc. Không giới hạn số lần mua, bán hay đổi mỗi ngày.`],
   ['An toàn','Mỗi món chỉ một người nhận được. Hai người bấm cùng lúc thì người sau được báo món đã có người nhận và không mất gì.'],
  ];

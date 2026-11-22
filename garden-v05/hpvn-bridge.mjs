@@ -1,16 +1,16 @@
-import {getGardenStorage} from './garden-storage.mjs?v=26.52';
-import {levelLabel} from './progression-engine.mjs?v=26.52';
-import { normalizeDecorFacing } from './decor-runtime.mjs?v=26.52';
+import {getGardenStorage} from './garden-storage.mjs?v=26.53';
+import {levelLabel} from './progression-engine.mjs?v=26.53';
+import { normalizeDecorFacing } from './decor-runtime.mjs?v=26.53';
 import {
   normalizeAtmosphereMode,
   atmosphereConfig,
   normalizeWeatherMode,
   weatherConfig,
-} from './garden-atmosphere.mjs?v=26.52';
+} from './garden-atmosphere.mjs?v=26.53';
 import {
   normalizeEventMode,
   eventConfig,
-} from './garden-events.mjs?v=26.52';
+} from './garden-events.mjs?v=26.53';
 
 export const VISUAL_PREFS_STORAGE_KEY = 'hpvn-garden-v20-visual-prefs';
 export const LEGACY_DECOR_STORAGE_KEY = 'hpvn-garden-v18-decor-layout';

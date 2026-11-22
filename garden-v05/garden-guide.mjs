@@ -79,7 +79,7 @@ export const GUIDE = Object.freeze([
     [], () => false),
   L('skills', 20, 'Tài năng sinh vật', 'Sinh vật lớn và gắn kết cấp 3 thì có tài năng giúp vườn; dùng ở Chăm bé.',
     ['#moodButton', '#creatureTool'], f => f.ev.has('skill'), f => f.skillReady),
-  L('market', 25, 'Quầy chợ', 'Cửa hàng › Quầy chợ mua nông sản con gặt, tối đa 2.500 Galleon mỗi ngày.',
+  L('market', 25, 'Quầy chợ', 'Cửa hàng › Quầy chợ mua nông sản con gặt, tối đa 2.500 Galleons mỗi ngày.',
     ['#shopButton'], f => f.sold, f => f.connected),
   // Section 4 (22/11/2026): the weekly shared project (the stamp card's lesson sits at level 6).
   L('works', 30, 'Công trình chung', 'Mỗi tuần bác Hagrid giao cả diễn đàn một công trình; góp sản vật từ Kho cho ba mốc chung, đủ phần của mình thì nhận món trang trí giữ mãi.',
@@ -90,7 +90,7 @@ export const GUIDE = Object.freeze([
     ['#menuButton'], f => f.ev.has('gift'), f => f.connected),
   L('ask', 30, 'Cú nhờ việc', 'Thăm vườn › Nhờ giúp: mỗi ngày ghim tối đa 2 việc nhờ; giúp bạn vườn được thư cảm ơn, điểm Cúp Nhà và tim vàng.',
     ['#menuButton'], f => f.ev.has('ask'), f => f.connected),
-  L('trade', 30, 'Thương hội', 'Khu vườn › Thương hội: treo món đổi món hoặc bán lấy Galleon; Thương hội giữ hộ món tới khi có người nhận.',
+  L('trade', 30, 'Thương hội', 'Khu vườn › Thương hội: treo món đổi món hoặc bán lấy Galleons; Thương hội giữ hộ món tới khi có người nhận.',
     ['#menuButton'], f => f.ev.has('panel:trade'), f => f.connected),
   L('story', 30, 'Truyện vườn', 'Từ cấp 30 bác Hagrid gửi thư từng chương: làm đủ ba việc, nhận quà và một kỷ vật bày lên Kệ kỷ vật.',
     ['#missionButton'], f => f.ev.has('claimMission'), f => f.connected),

@@ -1,8 +1,8 @@
 // Mở rộng 2 phần B «Bí rợ bự chảng» (HPVN docs/garden/expansion-2-plan.md §3, server functions/games/garden-pumpkin-core.js).
 // The server owns the week, every kilogram, the cracks, the board and the prizes; the game draws snapshot.pumpkin and
 // sends {action:'pumpkin', care, item?, target?}. «Đuổi ma lùm» is Part A's throw on the gnome sitting on the patch.
-import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.52';
-import {iconButton} from './pixel-icons.mjs?v=26.52';
+import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.53';
+import {iconButton} from './pixel-icons.mjs?v=26.53';
 
 const DAY = 86_400_000;
 // Hut yard, on the grass south-east of the owl post (col 1 row 8), just north of Nền 5: clear of the owl, Hagrid, every

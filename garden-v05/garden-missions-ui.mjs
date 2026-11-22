@@ -1,11 +1,11 @@
 // «Nhiệm vụ bác Hagrid» (owner decision 19/10/2026): the server's mission chain
 // (snapshot.missions, action claimMission). One mission at a time; from level 20
 // a chapter of three steps. Only with a wallet: the server checks every step.
-import {$,el,closeOnBackdrop} from './ui-utils.mjs?v=26.52';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.52';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=26.52';
-import {STORY_ART} from './story-keepsake-art.mjs?v=26.52';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.52';
+import {$,el,closeOnBackdrop} from './ui-utils.mjs?v=26.53';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.53';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=26.53';
+import {STORY_ART} from './story-keepsake-art.mjs?v=26.53';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.53';
 
 // «Truyện vườn bác Hagrid» (section 2, 22/11/2026): a story chapter carries Hagrid's letter (the server text opens with
 // «Con thân mến!» and ends «— Hagrid»; the parchment draws both itself) and, once claimed, a closing scene with the keepsake.
@@ -25,9 +25,9 @@ const storyGuide=()=>guideRows(['Việc','Cách làm và kết quả'],[
  ['Tặng quà','Mỗi bạn vườn chỉ được tính một lần trong ngày, và tối đa ba bạn mỗi ngày. Ngày tính theo giờ Việt Nam.'],
  ['Chăm giúp','Chỉ được tính khi vườn của bạn đã đạt cấp 30 và đã gặt vụ nông sản đầu tiên.'],
  ['Đổi đồ ở Thương hội','Được tính khi có người nhận món con treo, tối đa một lần mỗi ngày theo giờ Việt Nam.'],
- ['Quà của chương','Đủ ba việc thì bấm «Nhận quà»: 6 Nước phép, từ 3 tới 5 Nước suối thần theo cấp của chương, và 9 hạt giống. Quà không có Galleon và không có điểm kinh nghiệm.'],
+ ['Quà của chương','Đủ ba việc thì bấm «Nhận quà»: 6 Nước phép, từ 3 tới 5 Nước suối thần theo cấp của chương, và 9 hạt giống. Quà không có Galleons và không có điểm kinh nghiệm.'],
  ['Kỷ vật','Xong chương, bác Hagrid để lại một kỷ vật. Kỷ vật bày được lên Kệ kỷ vật; không tặng được và không đổi được ở Thương hội.'],
- ['Chương đã qua','Chương nằm ở cấp mà khu vườn đã vượt qua trước khi có Truyện vườn thì được tính là đã qua, nhưng không có kỷ vật.'],
+ ['Khu vườn cấp cao','Khu vườn đã vượt cấp của các chương vẫn chơi đủ mọi chương, bắt đầu từ chương đầu tiên và lần lượt từng chương. Mỗi chương nhận quà và kỷ vật một lần.'],
 ]);
 
 const meter=(done,target)=>el('div',{class:'gp-meter',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(target),'aria-valuenow':String(done)},[el('span',{style:`width:${Math.min(100,Math.round(done/target*100))}%`})]);
