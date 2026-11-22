@@ -13,6 +13,7 @@ import {createPondDock,createCastGame,POND_LEVEL,POND_TIERS,pondReceiptText,px a
 import {decorOnGround,decorSpotProblem,groundRect,showDecorationPlacement,showVisualLayoutModal,defaultDecorItem,defaultDecorHome,decorFootprint} from './decor-placement-ui.mjs?v=26.52';
 import {decorLabelFor,decorPlaceFields,decorSpot,decorUndoFields,decorFootprintRect,withDecorCopies} from './decor-runtime.mjs?v=26.52';
 import {setupWizardUI} from './wizard-ui.mjs?v=26.52';
+import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=26.52';
 import {showStore} from './garden-store-ui.mjs?v=26.52';
 import {setupProfile} from './profile-ui.mjs?v=26.52';
 import * as E from './progression-engine.mjs?v=26.52';
@@ -543,9 +544,13 @@ var worksKit=null,worksKitLoading=false; // var: draw() may run before this line
 function loadWorksKit(){if(!worksKit&&!worksKitLoading){worksKitLoading=true;import('./garden-works.mjs?v=26.52').then(m=>{worksKit=m;draw();}).catch(()=>{worksKitLoading=false;});}return worksKit;}
 const currentWorks=()=>connected&&walletReady?wallet.snapshot?.works||null:null,currentStamps=()=>connected&&walletReady?wallet.snapshot?.stamps||null:null;
 let worksSpotKey='',worksSpotAt=[];
+// A part is about 120 × 110 native px on screen: reject a spot whose drawn box overlaps Hagrid, Fang or the owl post, so it
+// never stands cramped right behind or in front of them (owner review 22/11). X = (c − r)·32, Y = (c + r)·16.
+const WORKS_SCENERY=Object.values(WIZARD_LAYOUT).filter(w=>w.id!=='greenhouse').map(w=>{const x=(w.col-w.row)*32,y=(w.col+w.row)*16,b=w.bounds;return [x+b.left,y+b.top,x+b.right,y+b.bottom];});
+const worksByScenery=(col,row)=>{const x=(col-row)*32,y=(col+row+1)*16;return WORKS_SCENERY.some(([l,t,r,btm])=>x-64<r&&l<x+64&&y-104<btm&&t<y+20);};
 function worksRender(){const v=currentWorks();if(!v?.tier||!loadWorksKit())return null;
  return {kit:worksKit,files:worksKit.worksFiles(v.project.id,v.tier),place:(map,stage,st,decorations)=>{const pk=pumpkinPatchAt?[pumpkinPatchAt]:[],key=JSON.stringify([v.tier,stage?.id,st.plots?.length,decorations?.placements,decorations?.positions,pk]);
-  if(key!==worksSpotKey){worksSpotKey=key;worksSpotAt=worksKit.worksSpots(Math.min(3,v.tier),(c,r)=>decorSpotProblem(c,r,{map,stage,state:st,decorations,itemId:'works_part',footprint:[2,2]}),pk);}return worksSpotAt;}};}
+  if(key!==worksSpotKey){worksSpotKey=key;worksSpotAt=worksKit.worksSpots(Math.min(3,v.tier),(c,r)=>worksByScenery(c-1,r-1)?'busy':decorSpotProblem(c,r,{map,stage,state:st,decorations,itemId:'works_part',footprint:[2,2]}),pk);}return worksSpotAt;}};}
 let worksBox=null;
 function openWorksBox(tab){if(!loadWorksKit()||(!currentWorks()&&!currentStamps()))return;audio.play('care');
  worksBox=worksKit.openWorks({view:currentWorks,stamps:currentStamps,items,inventory:()=>state.inventory||{},now:()=>Date.now()+serverOffset,letter:()=>{const v=currentWorks();if(v)showHagridLetter(worksKit.worksLetter(v));},

@@ -1,322 +1,469 @@
 {
+  "method": "front base edges of the measured ground blocks, lowest opaque pixel per column, 4 px corner caps excluded: angle = residual to the exact ±0.5 line ≤ 1 native px; position = offset from the lock edge ≤ 2 native px",
   "masters": [
     {
       "file": "masters-items/works/works-hut.png",
-      "sha256": "ccdb77bfbcbdd968d54f200c2e0de0a4d0b07f94b94b0b9b9e4e19da1d62e627"
+      "sha256": "a217bf48f94c65765e0b4c0531a50a18c8dfc755165d838a200911ca99a7e904"
     },
     {
       "file": "masters-items/works/works-buckbeak.png",
-      "sha256": "3c868ddc812f11d14e20ff1ba7b479b2bfafd67fe91e99c2932b9ea5f63754f7"
+      "sha256": "93abe846880551d9a006d01d0eb062c77d9b692d8a30c6a3e5c5b6188be366fd"
     },
     {
       "file": "masters-items/works/works-owl.png",
-      "sha256": "c1dfdd62be5e08f6856e675981a769827687fd2611e7d4373b2bad880b63cf91"
+      "sha256": "559b9b2ee7e3e41ab7351d786aaf2604709efa04284c79511b39263bce4f4bd4"
     },
     {
       "file": "masters-items/works/works-fence.png",
-      "sha256": "1d2804abb0b4ca06bf2a7bb8741a8828255cf282aa30c0d4d28ba877982aa686"
+      "sha256": "307e81b9f45f6b02fe13878a781ccfac5149455f964c13812166a1531cc4c561"
     }
   ],
   "frames": [
     {
+      "label": "Giàn giáo gỗ",
+      "tone": {
+        "scale": 0.7975213464464269,
+        "shift": -0.08179078169288384
+      },
       "file": "environment/works/hut-1.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 25,
-        "y": 6,
-        "w": 110,
-        "h": 136
+        "x": 37,
+        "y": 19,
+        "w": 86,
+        "h": 115
       },
-      "sha256": "1835b1abb3db9edb294b6e9b52397097be7f8de3a9f7235ae19eb45e1ab47210",
-      "hd": "decor-assets/hd/ac0e9faef5d806adec07c706.webp"
+      "sha256": "d8a1e8c52186282cd38f80c4020cb629efd7f4edf2744adf872ccf788c00b301",
+      "hd": "decor-assets/hd/f537833e9f92a9950d6b2938.webp",
+      "edges": []
     },
     {
+      "label": "Chồng ván lợp mái",
+      "tone": {
+        "scale": 0.7975213464464269,
+        "shift": -0.08179078169288384
+      },
       "file": "environment/works/hut-2.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 16,
-        "y": 36,
-        "w": 128,
-        "h": 106
+        "x": 36,
+        "y": 59,
+        "w": 89,
+        "h": 73
       },
-      "sha256": "68bef0d5648816e10d1b079aa5046c8de46716be8984c2ab90a96d04cf553265",
-      "hd": "decor-assets/hd/7daba3e5290c7133d29152bf.webp"
+      "sha256": "a50f6104943d2eca230abbdd84c1e0a901cde0eef5506b826a1b06a214f05aca",
+      "hd": "decor-assets/hd/1a3f6064256d192eb693015d.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.5,
+          "offset": 0.15,
+          "columns": 37,
+          "passed": true
+        }
+      ]
     },
     {
+      "label": "Lò nướng ngoài trời",
+      "tone": {
+        "scale": 0.7975213464464269,
+        "shift": -0.08179078169288384
+      },
       "file": "environment/works/hut-3.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 24,
-        "y": 6,
-        "w": 112,
-        "h": 136
+        "x": 40,
+        "y": 16,
+        "w": 80,
+        "h": 114
       },
-      "sha256": "49eb0c06b03e5c4365eaafdcc1a450364c50065c73f50086e6f99575e5a7a165",
-      "hd": "decor-assets/hd/7a518aa068ae3248efc05c6c.webp"
+      "sha256": "ed9bb598ddc7585c6a1a7adda7ddc005f4feb0df860e0e74ef272020be83e181",
+      "hd": "decor-assets/hd/a7ec5460af8c8fe842a031e3.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.5,
+          "offset": -1.45,
+          "columns": 31,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.5,
+          "offset": -1.45,
+          "columns": 31,
+          "passed": true
+        }
+      ]
     },
     {
+      "label": "Mô hình chòi bác Hagrid",
+      "tone": {
+        "scale": 0.7975213464464269,
+        "shift": -0.08179078169288384
+      },
       "file": "decor-assets/native/ev_works_hut.png",
       "width": 64,
       "height": 96,
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 7,
-        "y": 36,
-        "w": 50,
-        "h": 58
+        "x": 10,
+        "y": 25,
+        "w": 44,
+        "h": 59
       },
-      "sha256": "47fc3b52de566fc53f17070ebebba37db960c10ce2975f7135d7cfd74ac0e517",
-      "hd": "decor-assets/hd/0ae50baf8e20972ccabbb095.webp"
+      "sha256": "663d99d3ea1aaec4a0435a60d7bcb5d873de3e0123aba2577816f13568cff449",
+      "hd": "decor-assets/hd/0b19271c073fa1fadcb0f236.webp",
+      "edges": []
     },
     {
+      "label": "Mô hình chòi bác Hagrid (right)",
       "file": "decor-assets/native/ev_works_hut_right.png",
       "width": 64,
       "height": 96,
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 7,
-        "y": 36,
-        "w": 50,
-        "h": 58
+        "x": 10,
+        "y": 25,
+        "w": 44,
+        "h": 59
       },
-      "sha256": "2e39e23fa3aaf5853db31c4dff5ea06ecaf5c70d7ed3c0eb2c7fa797bdc3a68d",
-      "hd": "decor-assets/hd/4f2e36f04ff7c4888cd4a36e.webp"
+      "sha256": "493a1eb75cc7d62af10f2578f2e61eab301513a6d1973ca49737bcd5cafba6e4",
+      "hd": "decor-assets/hd/2b4ed6b7818e308cc98813a7.webp"
     },
     {
+      "label": "Bàn tiệc dài",
+      "tone": {
+        "scale": 0.6314022428243444,
+        "shift": -0.08495694819141847
+      },
       "file": "environment/works/buckbeak-1.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 16,
-        "y": 33,
-        "w": 128,
-        "h": 109
+        "x": 42,
+        "y": 59,
+        "w": 76,
+        "h": 68
       },
-      "sha256": "6f30b6c0da3ce8a2f3bb5f98e49dc8087ba4e0aaf6699dd956c66d1778784e3b",
-      "hd": "decor-assets/hd/8c1a72ec3a63d865ea4abf42.webp"
+      "sha256": "1e48e66d88fba99684221a4618857b18386515c9bf4f6e2940a79ad9ceadde01",
+      "hd": "decor-assets/hd/9700e9bf6c6fce179d1c8978.webp",
+      "edges": [
+        {
+          "side": "R",
+          "maxPixelError": 0.5,
+          "offset": -0.87,
+          "columns": 11,
+          "passed": true
+        }
+      ]
     },
     {
+      "label": "Cổng hoa",
+      "tone": {
+        "scale": 0.6314022428243444,
+        "shift": -0.08495694819141847
+      },
       "file": "environment/works/buckbeak-2.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 25,
-        "y": 6,
-        "w": 110,
-        "h": 136
+        "x": 43,
+        "y": 7,
+        "w": 70,
+        "h": 118
       },
-      "sha256": "2dcedeb2e4595c57e60ebc28c207aacaaa3fdb47bb5513157013ab07d73c0c37",
-      "hd": "decor-assets/hd/d842045b7be3c4fd0fb72e87.webp"
+      "sha256": "f53c8d1d826644e798179bb6cc4e2fb9d7b077af193da655a783f6a3396822b2",
+      "hd": "decor-assets/hd/1a1a166e99ba2e53ed53549e.webp",
+      "edges": []
     },
     {
+      "label": "Bánh bí ngô khổng lồ",
+      "tone": {
+        "scale": 0.6314022428243444,
+        "shift": -0.08495694819141847
+      },
       "file": "environment/works/buckbeak-3.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 16,
-        "y": 50,
-        "w": 128,
-        "h": 92
+        "x": 38,
+        "y": 70,
+        "w": 81,
+        "h": 58
       },
-      "sha256": "89c47ff0ee4b744a724af37d25d82658a521bfa0d841d163b9c3c72b65b9f4ec",
-      "hd": "decor-assets/hd/7646be92bfbaacc519fae386.webp"
+      "sha256": "9b2f0108fc5a435ebf874a55a5e6f7abb2e7ed568de2a95ff5e11cab2116949d",
+      "hd": "decor-assets/hd/39cc82c470414d587529fad9.webp",
+      "edges": []
     },
     {
+      "label": "Tượng Buckbeak nhỏ",
+      "tone": {
+        "scale": 0.6314022428243444,
+        "shift": -0.08495694819141847
+      },
       "file": "decor-assets/native/ev_works_buckbeak.png",
       "width": 64,
       "height": 96,
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 7,
-        "y": 32,
-        "w": 50,
-        "h": 62
+        "x": 18,
+        "y": 20,
+        "w": 29,
+        "h": 65
       },
-      "sha256": "b55e296fb9e56518fe03a0148628583ba3afb1f64cc85182c8712354767144f5",
-      "hd": "decor-assets/hd/ff25c3392804522aaeef5971.webp"
+      "sha256": "ef62a60e8613ee9479e9c86c4fa61b962cd25b87b9aa78fedd6e6d02bed28191",
+      "hd": "decor-assets/hd/8b466b7f9d156cf38db02d03.webp",
+      "edges": []
     },
     {
+      "label": "Tượng Buckbeak nhỏ (right)",
       "file": "decor-assets/native/ev_works_buckbeak_right.png",
       "width": 64,
       "height": 96,
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 7,
-        "y": 32,
-        "w": 50,
-        "h": 62
+        "x": 17,
+        "y": 20,
+        "w": 29,
+        "h": 65
       },
-      "sha256": "47c90c2f5a77057072d7853ce65c472191bd34b69aac28caa732f625043fd4c1",
-      "hd": "decor-assets/hd/4449f38b9c65d4e8cc6642a3.webp"
+      "sha256": "0df07fd95b427fb6b519ae2159b0844e99e135762677cd89cec09deb8b5c19d3",
+      "hd": "decor-assets/hd/6689ef9517a6088f67825023.webp"
     },
     {
+      "label": "Cột gỗ cho cú đậu",
+      "tone": {
+        "scale": 0.6879227742584988,
+        "shift": -0.04022219125702847
+      },
       "file": "environment/works/owl-1.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 32,
-        "y": 6,
-        "w": 95,
-        "h": 136
+        "x": 41,
+        "y": 20,
+        "w": 78,
+        "h": 95
       },
-      "sha256": "baedde7344b43e55691e3e8f106b7833f8b4bcd1f7dc68d7d7c997706c12d3c4",
-      "hd": "decor-assets/hd/485872b22a8e3dfdc332635a.webp"
+      "sha256": "ccc07ab63288ce6f43425e13790c68fc2333f681bb9ee80bb7e3d6e366118cb7",
+      "hd": "decor-assets/hd/5dbd179f39aef67b94678e77.webp",
+      "edges": []
     },
     {
+      "label": "Ổ rơm",
+      "tone": {
+        "scale": 0.6879227742584988,
+        "shift": -0.04022219125702847
+      },
       "file": "environment/works/owl-2.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 16,
-        "y": 16,
-        "w": 128,
-        "h": 126
+        "x": 42,
+        "y": 44,
+        "w": 76,
+        "h": 87
       },
-      "sha256": "4ea8d5e92ef3a31db11f6cc24fe0d3225d7d53bc1f96637cd252478a3ff7992b",
-      "hd": "decor-assets/hd/fc8dd4fa7a569882b770ab31.webp"
+      "sha256": "b91c0f656de31c20339c4d2da14a43119522181a58a6f15343cd6691b080f556",
+      "hd": "decor-assets/hd/e1262005f3f9e17a48a2f16c.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.75,
+          "offset": 0.4,
+          "columns": 28,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.75,
+          "offset": -0.1,
+          "columns": 28,
+          "passed": true
+        }
+      ]
     },
     {
+      "label": "Mái chuồng cú",
+      "tone": {
+        "scale": 0.6879227742584988,
+        "shift": -0.04022219125702847
+      },
       "file": "environment/works/owl-3.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 37,
-        "y": 6,
-        "w": 86,
-        "h": 136
+        "x": 47,
+        "y": 0,
+        "w": 66,
+        "h": 115
       },
-      "sha256": "e2281e1301a0a9a16580d692e2bfe5a405575fe54b263b98c20cfd5c3fb898d6",
-      "hd": "decor-assets/hd/d18f3c0ea59028c10a9047e1.webp"
+      "sha256": "49b097bcca7eed4136628514c51d5f6b81ba7917740c71fcb215280d173b367a",
+      "hd": "decor-assets/hd/c2072149cf688396f330b382.webp",
+      "edges": []
     },
     {
+      "label": "Chuồng cú nhỏ",
+      "tone": {
+        "scale": 0.6879227742584988,
+        "shift": -0.04022219125702847
+      },
       "file": "decor-assets/native/ev_works_owl.png",
       "width": 64,
       "height": 96,
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 9,
-        "y": 22,
-        "w": 47,
-        "h": 72
+        "x": 14,
+        "y": 4,
+        "w": 36,
+        "h": 78
       },
-      "sha256": "33bf3d6365302dbd29e5528cdb4f1fda74cca01141a855e40fec6e4fad367936",
-      "hd": "decor-assets/hd/0d434f4d0fe72392a21ac82f.webp"
+      "sha256": "c3b484b438a4db1e97a0423acc2104d6a8a7cd4fdf20373c14d2625e620e0328",
+      "hd": "decor-assets/hd/64e73862b54caf9ee977c890.webp",
+      "edges": []
     },
     {
+      "label": "Chuồng cú nhỏ (right)",
       "file": "decor-assets/native/ev_works_owl_right.png",
       "width": 64,
       "height": 96,
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 8,
-        "y": 22,
-        "w": 47,
-        "h": 72
+        "x": 14,
+        "y": 4,
+        "w": 36,
+        "h": 78
       },
-      "sha256": "c8c7c38080ef14dd10190341e65b6d36c91cef7511511b7d0bb83a42f5469ebc",
-      "hd": "decor-assets/hd/87d844f3beedb870f69bb89f.webp"
+      "sha256": "066d62a87adb5b333ce33d09478f3b4d79fc9b96c3d9326e29976f319a8fbd5c",
+      "hd": "decor-assets/hd/4cd49d811ad764063012a7b0.webp"
     },
     {
+      "label": "Đống cọc rào",
+      "tone": {
+        "scale": 0.6137560086239562,
+        "shift": -0.052977684860744334
+      },
       "file": "environment/works/fence-1.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 16,
-        "y": 54,
-        "w": 128,
-        "h": 88
+        "x": 47,
+        "y": 63,
+        "w": 68,
+        "h": 69
       },
-      "sha256": "feb09124a0452e7a307807d5047446cf8b67258b694725cc2108dcc02bfea65f",
-      "hd": "decor-assets/hd/a84a77488c1f2ce180cd95dc.webp"
+      "sha256": "a3d0823314633e5dcea82dc461ccd6fd3f4fefdb24d49a279e3d059d59158398",
+      "hd": "decor-assets/hd/9e6c71bdc9032c8c56dbefbd.webp",
+      "edges": []
     },
     {
+      "label": "Cổng gỗ mới",
+      "tone": {
+        "scale": 0.6137560086239562,
+        "shift": -0.052977684860744334
+      },
       "file": "environment/works/fence-2.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 16,
-        "y": 27,
-        "w": 128,
-        "h": 115
+        "x": 47,
+        "y": 21,
+        "w": 66,
+        "h": 107
       },
-      "sha256": "a26ff72474f8fdd04989252b8e85087d127223a802bc706781c2d20f9d556c9a",
-      "hd": "decor-assets/hd/42bc0eb6281299e2cb2b6d79.webp"
+      "sha256": "611b36781599161e9e2f50cbd568a5c99b5c423c45a3a9b29da38a7d1e13fabd",
+      "hd": "decor-assets/hd/3194762c62621634d14ab154.webp",
+      "edges": []
     },
     {
+      "label": "Đèn lồng treo rào",
+      "tone": {
+        "scale": 0.6137560086239562,
+        "shift": -0.052977684860744334
+      },
       "file": "environment/works/fence-3.png",
       "width": 160,
       "height": 144,
       "pivotX": 80,
       "pivotY": 112,
       "bounds": {
-        "x": 16,
+        "x": 49,
         "y": 17,
-        "w": 128,
-        "h": 125
+        "w": 62,
+        "h": 110
       },
-      "sha256": "a652f1b8a499f30daa98ad0650c1ef926776c4988c0e10993504f594bbd9e11a",
-      "hd": "decor-assets/hd/f3cb2afd3fe2b323e53cd569.webp"
+      "sha256": "6edd2918fb3837c038175363a6928b2f2afc22b1fcfaa2b1e7262838bb54545f",
+      "hd": "decor-assets/hd/590136d5e99c26bea828f14e.webp",
+      "edges": []
     },
     {
+      "label": "Đèn lồng bác Hagrid",
+      "tone": {
+        "scale": 0.6137560086239562,
+        "shift": -0.052977684860744334
+      },
       "file": "decor-assets/native/ev_works_lantern.png",
       "width": 64,
       "height": 96,
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 10,
-        "y": 22,
-        "w": 44,
-        "h": 72
+        "x": 20,
+        "y": 13,
+        "w": 27,
+        "h": 69
       },
-      "sha256": "aef1ff8c27d99ca16dc4dbec7347a74a0461fcc29287dc3be13cac25bbd75464",
-      "hd": "decor-assets/hd/da570db98e2e03356d7eb767.webp"
+      "sha256": "d66821325ddb9ac27036c762a644eadaaedf295636d1d1bd14a1679673e50ae5",
+      "hd": "decor-assets/hd/3bef039f0ff7fe56031e93b2.webp",
+      "edges": []
     },
     {
+      "label": "Đèn lồng bác Hagrid (right)",
       "file": "decor-assets/native/ev_works_lantern_right.png",
       "width": 64,
       "height": 96,
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 10,
-        "y": 22,
-        "w": 44,
-        "h": 72
+        "x": 17,
+        "y": 13,
+        "w": 27,
+        "h": 69
       },
-      "sha256": "661c928511753b9aeb40dbc49634960754b4458c6833223af0d771353158b3f5",
-      "hd": "decor-assets/hd/402c8f6ff60b988a90fa750b.webp"
+      "sha256": "75d522b9404c5c1db663cec5cf94b8293dcae988b48878f6316753e709e0cb8d",
+      "hd": "decor-assets/hd/b33faf1c7561154d913168ba.webp"
     }
   ]
 }
