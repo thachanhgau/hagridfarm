@@ -131,7 +131,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
    ...(view.tanSuc?[el('p',{class:'sheet-label',text:`Hạng Tận Sức · con ${num(view.tanSuc.points)} điểm`}),lastTanSuc?board(lastTanSuc,'tan-suc'):null]:[]),
    view.lastResult?el('p',{class:'meta',text:view.lastResult.won?`🎖 Tuần ${view.lastResult.weekKey.slice(8)}/${view.lastResult.weekKey.slice(5,7)} con góp ${num(view.lastResult.points)} điểm cho Nhà vô địch: đã mở khung Cúp Nhà.`:`Tuần ${view.lastResult.weekKey.slice(8)}/${view.lastResult.weekKey.slice(5,7)}: Nhà con hạng ${view.lastResult.rank}, con góp ${num(view.lastResult.points)} điểm.`}):null,
    view.rewardMin==null?null:el('p',{class:'meta',text:`Khung Cúp Nhà · Nhà vô địch · từ ${num(view.rewardMin)} điểm`}),
-   ...frames(snap,'cup'),
+   ...frames(snap,['cup','pumpkin','guest','xmas']), // one «Khung Floo» grid for the tab
   ].filter(Boolean);
  }
 
@@ -141,7 +141,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
    const b=el('button',{type:'button',class:'gp-tab','aria-pressed':String(tab===id),onclick:()=>{tab=id;render();}});b.append(pixelIcon(glyph,2),el('span',{text:name}));return b;
   }));
   if(!snap?.orders){body.replaceChildren(el('p',{class:'meta',text:'Việc của bác Hagrid cần kết nối tài khoản.'}));return;}
-  body.replaceChildren(...(tab==='orders'?[...orders(snap),...hard(snap),...milestone(snap),...frames(snap,['challenge','level'])]:tab==='mastery'?mastery(snap):[...cup(snap),...frames(snap,['xmas','pumpkin','guest'])])); // 25.0 S5: level frames under the orders; S7: Giáng sinh frames under the cup
+  body.replaceChildren(...(tab==='orders'?[...orders(snap),...hard(snap),...milestone(snap),...frames(snap,['challenge','level'])]:tab==='mastery'?mastery(snap):cup(snap))); // 25.0 S5: level frames under the orders; S7: Giáng sinh frames under the cup
  }
  return {
   open(t){if(t==='orders'||t==='mastery'||t==='cup')tab=t;render();dialog.showModal();},
