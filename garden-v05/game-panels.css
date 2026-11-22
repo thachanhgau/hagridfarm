@@ -1032,3 +1032,15 @@
 #gameShell :is(#panel,.owl-letter) :is(.guest-set,.guest-page) :is(strong,b,span){color:#3b2a1c}#gameShell :is(#panel,.owl-letter) .guest-page b{color:#8B4A3F}#gameShell :is(#panel,.owl-letter) .guest-set small{color:#8B4A3F}
 #gameShell .guest-back>:first-child{transform:scaleX(-1)}
 .owl-letter.frame-notice .frame-notice-later,.owl-letter.frame-notice .frame-notice-later:hover{display:block;width:100%;margin-top:10px;font-size:13px;background:#f7ecd0;color:#493524;border:1px solid #b89a63;border-radius:2px;box-shadow:0 2px #9a7e50}
+/* «Khung Floo mới» letter: the frame as it looks on a Mạng Floo message (client/app/styles/05-floo/20-store-appearance.css). */
+.frame-notice .frame-notice-bubble{position:relative;margin:18px 6px 4px;padding:14px 14px 10px;border:1px solid var(--sf-edge);border-radius:12px;background:var(--sf-paper);box-shadow:var(--sf-shadow);color:#f7e6b8;font-size:14px;line-height:1.4}
+.frame-notice .frame-notice-bubble strong{display:block;color:#f5d69a;font-size:13px}
+.frame-notice .frame-notice-bubble::before{content:'';position:absolute;top:-16px;left:12px;width:28px;height:28px;background:var(--gf-badge) center/contain no-repeat;image-rendering:pixelated}
+.frame-notice-bubble[data-frame="hagrid-bi-ro"]{--sf-edge:#ed8a45;--sf-paper:repeating-linear-gradient(90deg,#3f6a45 0 6px,#71934b 6px 9px) top/100% 3px no-repeat,radial-gradient(120% 90% at 20% 0,#5a3418,#2b1a0c 70%);--sf-shadow:0 0 0 1.5px #1a1410,0 0 0 3.5px #ed8a45,0 0 0 5px #f5d69a,0 0 14px rgba(237,138,69,.35);--gf-badge:url('/images/floo-items/hagrid-level/badge-bi-ro.webp')}
+.frame-notice-bubble[data-frame^="hagrid-khach-"]{--sf-edge:var(--gk-ring);--sf-paper:linear-gradient(180deg,#f5d69a 0 0) top/100% 2px no-repeat,linear-gradient(180deg,var(--gk-ring) 0 0) top 2px left 0/100% 1px no-repeat,radial-gradient(120% 90% at 20% 0,#5a2328,#2a1013 70%);--sf-shadow:0 0 0 1.5px #1a1410,0 0 0 3.5px var(--gk-ring),0 0 0 5px #1a1410,0 0 12px rgba(245,214,154,.22)}
+.frame-notice-bubble[data-frame="hagrid-khach-1"]{--gk-ring:#d6d8bf;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-1.webp')}
+.frame-notice-bubble[data-frame="hagrid-khach-2"]{--gk-ring:#a57554;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-2.webp')}
+.frame-notice-bubble[data-frame="hagrid-khach-3"]{--gk-ring:#a6b1ae;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-3.webp')}
+.frame-notice-bubble[data-frame="hagrid-khach-4"]{--gk-ring:#c75b4b;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-4.webp')}
+.frame-notice-bubble[data-frame="hagrid-khach-5"]{--gk-ring:#70a8b6;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-5.webp')}
+.frame-notice-bubble[data-frame="hagrid-khach-6"]{--gk-ring:#ffc36b;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-6.webp')}

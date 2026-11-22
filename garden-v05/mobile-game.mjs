@@ -595,7 +595,7 @@ function frameNotice(){const v=wallet?.snapshot?.flooFrames;if(!connected||!wall
  const won=v.frames.filter(f=>f.unlocked&&['pumpkin','guest'].includes(f.kind));if(!won.length||won.some(f=>f.key===v.worn))return;
  if(!tutorialChecked||(tutorial&&tutorial!=='done')||document.querySelector('dialog[open]')){clearTimeout(frameNotice.timer);frameNotice.timer=setTimeout(frameNotice,4000);return;}
  gardenStorage.setItem(FRAME_NOTICE_KEY,'1');const f=won[0],d=el('dialog',{class:'owl-letter frame-notice','aria-label':'Khung Floo mới'}),close=()=>{d.close();d.remove();};
- d.append(el('h2',{text:'Khung Floo mới'}),el('p',{text:`Con đã có ${f.label}. Đeo lên để cả Mạng Floo cùng thấy.`}),
+ d.append(el('h2',{text:'Khung Floo mới'}),el('div',{class:'frame-notice-bubble','data-frame':f.key,'aria-hidden':'true'},[el('strong',{text:letterName()||'Con'}),el('span',{text:'Chào cả nhà Mạng Floo!'})]),el('p',{text:`Con đã có ${f.label}. Đeo lên để cả Mạng Floo cùng thấy.`}),
   button('Đeo ngay',()=>{close();flooFrame.wear(f.key,true);},{class:'primary'}),button('Để sau',close,{class:'frame-notice-later'}));
  d.addEventListener('cancel',e=>{e.preventDefault();close();});closeOnBackdrop(d,close);document.body.append(d);d.showModal();}
 function openPumpkinBox(tab){if(!pumpkinKit||!currentPumpkin())return;audio.play('care');
