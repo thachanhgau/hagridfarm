@@ -79,7 +79,7 @@ function projectTab(view, ctx) {
  if (!view) return [el('small', {class: 'pond-label', text: 'Đang mở công trình…'})];
  const mine = view.mine;
  return [
-  el('div', {class: 'works-head'}, [el('strong', {text: view.project.title}), el('small', {text: `Còn ${daysLeft(view.endsAt, ctx.now())} ngày`}),
+  el('div', {class: 'works-head'}, [el('small', {text: `Còn ${daysLeft(view.endsAt, ctx.now())} ngày`}),
    iconButton('letter', 'Đọc thư bác Hagrid', ctx.letter, {text: 'Thư', class: 'works-letter'})]),
   el('ul', {class: 'works-list'}, [
    el('li', {class: 'works-cell works-mine' + (mine.decor ? ' is-done' : '')}, [

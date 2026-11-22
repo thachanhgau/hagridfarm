@@ -970,11 +970,11 @@
 /* Section 4 «Công trình chung» + «Thẻ tem cú» (garden-works.mjs): one frame, cells with a gap, no borders on cells. */
 #gameShell .works-head{display:flex;align-items:center;gap:8px;margin:0 0 8px}
 #gameShell .works-head strong{color:#F5D69A;font-size:16px}#gameShell .works-head small{flex:1 1 auto;color:#C9D6D0;font-size:12px}
-#gameShell .works-letter{min-height:32px;padding:0 10px}
+#gameShell .works-letter{min-height:32px;padding:0 10px}#gameShell :is(#panel,.owl-letter).works-guide .soil-guide-seg>button{padding:0 2px}
 #gameShell .works-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 #gameShell .works-cell{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:#2E5446;color:#E8F0ED}
 #gameShell .works-cell.is-locked{opacity:.6}#gameShell .works-cell.is-done .today-bar>i{background:#7FB65A}
-#gameShell .works-mine{background:#3A6152}
+#gameShell .works-mine{background:#3A6152}#gameShell .works-cell>.today-bar{grid-area:auto}
 #gameShell .works-cell-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 #gameShell .works-cell-head strong{color:#F5D69A;font-size:14px}#gameShell .works-cell-head small{color:#C9D6D0;font-size:12px;text-align:right}
 #gameShell .works-item{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;align-items:center;gap:4px 8px;min-height:36px}

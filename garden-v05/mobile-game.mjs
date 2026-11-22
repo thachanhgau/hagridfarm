@@ -552,7 +552,7 @@ function openWorksBox(tab){if(!loadWorksKit()||(!currentWorks()&&!currentStamps(
   send:c=>serverClaim({action:'works',...c},'care').then(r=>{if(r.ok){message(worksKit.worksReceiptText(r.receipt?.works));if(r.receipt?.works?.reward?.decor)audio.play('levelUp');draw();}return r;})},tab);}
 // Monday's letter: once a week per browser, after the garden shows.
 const WORKS_LETTER_KEY='hagrid-works-letter';
-function syncWorksLetter(){const v=currentWorks();if(!v||!loaded||activeTourSnapshot||gardenStorage.getItem(WORKS_LETTER_KEY)===v.week)return;if(!loadWorksKit())return void setTimeout(syncWorksLetter,800);
+function syncWorksLetter(){const v=currentWorks();if(!v||!loaded||activeTourSnapshot||currentStamps()?.count>0||gardenStorage.getItem(WORKS_LETTER_KEY)===v.week)return;/* the first action of the week stamps it; after that the letter stays in the frame («Thư»): storage inside HPVN lasts one visit */if(!loadWorksKit())return void setTimeout(syncWorksLetter,800);
  gardenStorage.setItem(WORKS_LETTER_KEY,v.week);setTimeout(()=>{if(!document.querySelector('dialog[open]'))showHagridLetter(worksKit.worksLetter(v));},2400);}
 const pumpkinGnomeHint=()=>message('Giữ con ma lùm ngồi trên bí, kéo tay quay một vòng rồi thả để đuổi nó.');
 function openPumpkinBox(tab){if(!pumpkinKit||!currentPumpkin())return;audio.play('care');

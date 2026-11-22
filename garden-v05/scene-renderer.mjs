@@ -2159,8 +2159,9 @@ export async function createGarden(canvas, options = {}) {
       }
     }
 
-    // The built pond and its beds count as taken ground for festival props (a cauldron stood on the beds, phase 2).
-    if(propsVisible)objects.push(...festivalObjects({eventMode,stage:currentStage,map,iso,decorAssets,occupied:[...storeDecorationObjects,...earnedDecorationObjects,...objects.filter((o)=>o.kind==='pond'||o.kind==='pond-bed'||o.kind==='pond-paddy')]}));
+    // The built pond and its beds count as taken ground for festival props (a cauldron stood on the beds, phase 2), and so do
+    // the week's Công trình chung parts (a Hội Ma table stood on the fence stakes, 22/11).
+    if(propsVisible)objects.push(...festivalObjects({eventMode,stage:currentStage,map,iso,decorAssets,occupied:[...storeDecorationObjects,...earnedDecorationObjects,...objects.filter((o)=>o.kind==='pond'||o.kind==='pond-bed'||o.kind==='pond-paddy'),...(works?.spots.slice(0,works.files.length).map((P)=>({xy:iso(P.col+(P.cols-1)/2,P.row+(P.rows-1)/2)}))??[])]}));
     // Each plot has a little wooden sign planted at its west corner (owner 05/11/2026), sorted with the sprites: whatever
     // stands in front of it covers it. Built plots say how they are doing: ripe count, or the time to the first ripe crop.
     // Settings «Tên thửa» (21/11/2026) hides these signs; the HUD still names the selected plot.
