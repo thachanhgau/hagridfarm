@@ -326,3 +326,26 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .today-bar{grid-area:bar;display:block;height:6px;border-radius:3px;background:#1B332B;overflow:hidden}
 .today-bar>i{display:block;height:100%;background:#B0BD67}
 .today-cell.is-done{opacity:.55}
+/* ── «Cú nhờ việc» V26.50: the «Nhờ giúp» tab (my requests, then gardens asking), the visit card line, the gold heart. */
+.visit-grid.is-asks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ask-block{display:grid;gap:8px;min-width:0}
+.ask-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ask-head strong{color:#f5d69a;font-size:14px}.ask-head small{flex:1 1 auto;color:#b0bd67;font-size:12px}
+.ask-head button{height:34px;min-height:34px!important;padding:0 12px!important;border-radius:10px!important;font-size:13px!important}
+.ask-cell .item-icon,.ask-cell canvas,.ask-cell img{width:36px;height:36px}
+.ask-cell.is-done{opacity:.6}
+.ask-line{color:#e8f0ed;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.ask-count{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.ask-count small{color:#b0bd67;font-size:12px;font-weight:700}
+.ask-meter{height:6px}
+.ask-have{color:#b0bd67;font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:560px){.ask-cell .visit-mail-actions{grid-column:2}}
+.visit-gold{position:absolute;left:-2px;top:2px;display:flex;align-items:center;gap:2px;padding:1px 5px 1px 3px;border-radius:9px;background:#4a3a12;color:#ffe3a3;font:800 10.5px/14px system-ui;box-shadow:0 0 0 1.5px #d9a441}
+.visit-gold .px-icon{width:12px;height:12px;image-rendering:pixelated}
+.tour-banner .visit-tools .visit-gold{position:static;height:34px;padding:0 10px 0 7px;border-radius:17px;font-size:12.5px}
+.tour-banner .visit-tools .visit-gold .px-icon{width:18px;height:18px}
+.tour-banner.is-member .visit-asks{grid-column:1/-1;display:grid;gap:6px}
+.visit-ask{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:12px;background:rgba(245,214,154,.1);border:1px solid rgba(226,196,120,.35)}
+.visit-ask-text{color:#f5e6c4;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.tour-banner.is-member .visit-ask .visit-ask-help{height:34px;min-height:34px!important;padding:0 14px!important;border-radius:10px!important;font-size:13px!important}
+.tour-banner.is-collapsed .visit-asks{display:none}

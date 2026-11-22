@@ -1,7 +1,7 @@
 // HUD and action icons: 16×16 pixel grids in the approved palette (docs/art-bible.md),
 // drawn as crisp SVG <img> at integer scales only (1× = 16 px, 2× = 32 px).
 // Crops and creatures keep their own game sprites (ui-utils icon()).
-import {cropVisualKind, el, num, visualItemIcon} from './ui-utils.mjs?v=26.49';
+import {cropVisualKind, el, num, visualItemIcon} from './ui-utils.mjs?v=26.50';
 
 const INK = Object.freeze({
  k: '#231F2E', p: '#4A3042', b: '#735044', w: '#A57554',
@@ -628,6 +628,25 @@ export const ICONS = Object.freeze({
   '....kKKKKKPk....',
   '.....kKKKPk.....',
   '......kKPk......',
+  '.......kk.......',
+  '................',
+  '................',
+ ],
+ // «Tim vàng» (Cú nhờ việc, 22/11/2026): the heart in gold, a helper's show-off count.
+ heart_gold: [
+  '................',
+  '................',
+  '................',
+  '..kkkk....kkkk..',
+  '.kYWYYk..kYYYYk.',
+  '.kWYYYYkkYYYYOk.',
+  '.kYYYYYYYYYYYOk.',
+  '.kYYYYYYYYYYYOk.',
+  '..kYYYYYYYYYOk..',
+  '...kYYYYYYYOk...',
+  '....kYYYYYOk....',
+  '.....kYYYOk.....',
+  '......kYOk......',
   '.......kk.......',
   '................',
   '................',

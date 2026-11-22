@@ -3,10 +3,10 @@
 // tour mode (read only) and «Chăm giúp» takes 15 minutes off its growing crops, 3 gardens a day.
 // Owner 01/11/2026: one grid of bare rows, gardens that can be helped first, «Thăm liên tục» walks
 // them one after another from the banner (‹ ›), the host is told who helped, and a burning garden shows it.
-import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.49';
-import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.49';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.49';
-import {pixelIcon} from './pixel-icons.mjs?v=26.49';
+import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.50';
+import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.50';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.50';
+import {pixelIcon} from './pixel-icons.mjs?v=26.50';
 
 export const VISIT_ART = Object.freeze({hearth: 'environment/visit/floo-hearth.png', ring: 'environment/visit/portal-ring.png'});
 
@@ -87,6 +87,7 @@ export function portalTile(v, onVisit, {state: forcedState, text: forcedText} = 
       v.fire ? el('span', {class: 'visit-flame', 'aria-hidden': 'true'}) : null,
       el('span', {class: 'visit-level', text: String(v.level)}),
       v.likes > 0 ? el('span', {class: 'visit-heart', 'aria-hidden': 'true'}, [pixelIcon('heart', 1), el('b', {text: String(v.likes)})]) : null,
+      goldHeartChip(v.goldHearts),
     ]),
     el('strong', {class: 'visit-tile-name', text: v.username || 'Thành viên'}),
     el('small', {class: 'visit-status', text}),
@@ -96,7 +97,12 @@ export function portalTile(v, onVisit, {state: forcedState, text: forcedText} = 
 export const VISIT_TABS = Object.freeze([['recent', 'Gần đây'], ['friends', 'Bạn vườn'], ['visitors', 'Ai ghé tôi'], ['liked', 'Nhiều tim']]);
 const EMPTY = {recent: 'Chưa có vườn nào khác.', friends: 'Chưa có bạn vườn.', visitors: 'Chưa ai ghé vườn con.', liked: 'Chưa vườn nào được thả tim.', search: 'Không thấy thành viên này.'};
 
-const KIND_ICON = {help: 'care', note: 'quill', like: 'heart', 'fire-out': 'water', visit: 'floo', gift: 'chest'};
+const KIND_ICON = {help: 'care', note: 'quill', like: 'heart', 'fire-out': 'water', visit: 'floo', gift: 'chest', thanks: 'heart_gold'};
+
+/** «Tim vàng» (Cú nhờ việc, 22/11/2026): a helper's count on the garden card, show-off only. Null at 0. */
+export function goldHeartChip(n) {
+  return n > 0 ? el('span', {class: 'visit-gold', role: 'img', 'aria-label': `${n} tim vàng`, title: `${n} tim vàng`}, [pixelIcon('heart_gold', 1), el('b', {text: String(n)})]) : null;
+}
 /** The owl mail block inside the Floo hero: count, the latest senders, the newest note; tap opens «Hòm thư cú». */
 function mailBlock(unread, recent, openMail) {
   const note = recent.find(m => m.kind === 'note' && m.text);
@@ -115,7 +121,7 @@ function mailBlock(unread, recent, openMail) {
 /** Panel section: «Hòm thư cú», then (from the visit level) the Floo hearth (helps left, gardens waiting, «Bay Floo»),
  * today's helpers, one segmented row Gần đây · Bạn vườn · Ai ghé tôi · Nhiều tim, a name search and the portal grid.
  * `load(data)` calls the visit callable with {tab} or {q}. */
-export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpers = [], mailUnread = 0, mailRecent = [], openMail = null}) {
+export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpers = [], mailUnread = 0, mailRecent = [], openMail = null, asks = null}) {
   const root = el('section', {class: 'member-visits'});
   root.style.setProperty('--hearth', art(VISIT_ART.hearth));
   root.style.setProperty('--flame', art(FIRE_SHEETS.small.file));
@@ -153,6 +159,8 @@ export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpe
         button(go ? 'Bay Floo' : left > 0 ? 'Chưa vườn nào cần' : 'Hết lượt hôm nay', () => onVisit(waiting[0].uid, rows), {class: 'primary visit-hero-go', disabled: !go, 'data-visit-run': 'true'}),
       );
       grid.removeAttribute('aria-busy');
+      grid.classList.toggle('is-asks', data.tab === 'asks');
+      if (data.tab === 'asks' && asks) { grid.replaceChildren(...asks(res, () => show(data))); return; } // «Nhờ giúp» (garden-ask-ui)
       const shown = data.tab === 'liked' ? [...rows].sort((a, b) => (b.likes || 0) - (a.likes || 0)) : rows;
       grid.replaceChildren(...(shown.length ? shown.map(v => portalTile(v, () => onVisit(v.uid, shown))) : [el('p', {class: 'meta', text: EMPTY[data.q ? 'search' : data.tab]})]));
     }).catch(e => { if (mine === ticket) { grid.removeAttribute('aria-busy'); grid.replaceChildren(el('p', {class: 'meta', text: e.message || 'Chưa tải được danh sách vườn.'})); } });
@@ -162,7 +170,7 @@ export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpe
     for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
     show({tab});
   };
-  for (const [id, text] of VISIT_TABS) seg.append(el('button', {type: 'button', role: 'tab', 'data-tab': id, text, onclick: () => pick(id)}));
+  for (const [id, text] of asks ? [...VISIT_TABS, ['asks', 'Nhờ giúp']] : VISIT_TABS) seg.append(el('button', {type: 'button', role: 'tab', 'data-tab': id, text, onclick: () => pick(id)}));
   search.addEventListener('input', () => {
     clearTimeout(timer);
     const q = search.value.trim();
@@ -188,7 +196,8 @@ export function timeAgo(at, now = Date.now()) {
 /** What one letter says after the sender's name; `label(item)` names a gift (garden-gift-ui giftLabel). */
 export function mailLine(m, label = id => id) {
   switch (m.kind) {
-    case 'gift': return `tặng ${m.qty} ${label(m.item)}`;
+    case 'gift': return m.ask ? `gửi ${m.qty} ${label(m.item)} giúp việc con nhờ` : `tặng ${m.qty} ${label(m.item)}`;
+    case 'thanks': return `cảm ơn con đã gửi ${m.qty} ${label(m.item)}` + (m.cup > 0 ? ` · +${m.cup} điểm Cúp Nhà` : '') + (m.heart ? ' · một tim vàng' : '');
     case 'help': return 'chăm giúp vườn · cây chín sớm 15 phút';
     case 'note': return `nhắn: «${m.text || ''}»`;
     case 'like': return 'thả tim vườn con';
@@ -350,7 +359,7 @@ function chip(icon, text, onclick, attrs = {}) {
  *  2 · ‹ the run as small coins ›
  *  3 · Chăm giúp, the fire buttons, Về vườn.
  * Phones dock it at the bottom; collapsed it keeps row 1 with the next step. */
-export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp, onMove, onJump, onHome, onLike, onGuestbook, onGift = null, fireButtons = [], collapsed = false, onToggle, onFloo, now = Date.now()}) {
+export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp, onMove, onJump, onHome, onLike, onGuestbook, onGift = null, onAsk = null, askText = a => `Cần ${a.qty} ${a.item}`, fireButtons = [], collapsed = false, onToggle, onFloo, now = Date.now()}) {
   const at = queue.findIndex(v => v.uid === tour.uid);
   const fire = visit.fire && visit.fire.until > now ? visit.fire : null;
   const many = queue.length > 1;
@@ -365,6 +374,7 @@ export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp
       button(quick[0], quick[1], {class: 'primary visit-quick', 'data-banner-quick-visit': 'true'}),
       onLike ? chip(visit.liked ? 'heart' : 'heart_empty', String(visit.likes || 0), onLike, {class: 'visit-like' + (visit.liked ? ' is-liked' : ''), disabled: Boolean(visit.liked), 'aria-pressed': String(Boolean(visit.liked)), 'aria-label': visit.liked ? `Đã thả tim · ${visit.likes || 0} tim` : `Thả tim vườn · ${visit.likes || 0} tim`, 'data-banner-like': tour.uid}) : null,
       onGuestbook ? chip('quill', notes ? `Sổ lưu bút · ${notes}` : 'Sổ lưu bút', onGuestbook, {class: 'visit-guestbook' + (visit.noted ? ' is-noted' : ''), 'aria-label': `Sổ lưu bút, ${notes} lời nhắn`, 'data-banner-guestbook': tour.uid}) : null,
+      goldHeartChip(visit.goldHearts),
       onFloo ? iconButton('floo', 'Mạng Floo', onFloo, {class: 'visit-icon visit-floo'}) : null,
       onToggle ? iconButton('chevron', collapsed ? 'Mở khung thăm vườn' : 'Thu gọn khung thăm vườn', onToggle, {class: 'visit-icon visit-toggle', 'aria-expanded': String(!collapsed)}) : null,
     ]),
@@ -373,6 +383,11 @@ export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp
       visitStrip(queue, tour.uid, onJump),
       button('›', () => onMove(1), {class: 'visit-step' + (canHelp ? '' : ' primary'), 'aria-label': 'Vườn tiếp', 'data-banner-next-visit': 'true'}),
     ]) : null,
+    // «Cú nhờ việc»: the host's open requests of today, one line each with «Giúp».
+    onAsk && visit.asks?.length ? el('div', {class: 'visit-asks'}, visit.asks.map(a => el('span', {class: 'visit-ask', 'data-banner-ask': a.id}, [
+      el('span', {class: 'visit-ask-text', text: `${askText(a)} · ${a.got}/${a.qty}`}),
+      button('Giúp', () => onAsk(a), {class: 'primary visit-ask-help', 'data-banner-ask-help': a.id}),
+    ]))) : null,
     el('div', {class: 'tour-banner-actions'}, [
       button(visit.helped ? 'Đã giúp' : 'Chăm giúp', onHelp, {class: 'visit-help' + (canHelp ? ' primary' : ''), disabled: !canHelp, 'data-banner-help-visit': tour.uid}),
       onGift ? button('Tặng đồ', onGift, {class: 'visit-gift', 'data-banner-gift': tour.uid}) : null,

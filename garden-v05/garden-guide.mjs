@@ -79,6 +79,8 @@ export const GUIDE = Object.freeze([
     [], f => f.ev.has('pumpkin') || f.pumpkin, f => f.connected),
   L('gift', 30, 'Tặng đồ', 'Ghé vườn bạn rồi bấm Tặng đồ: món rời Kho ngay, bạn nhận ở Hòm thư cú.',
     ['#menuButton'], f => f.ev.has('gift'), f => f.connected),
+  L('ask', 30, 'Cú nhờ việc', 'Thăm vườn › Nhờ giúp: mỗi ngày ghim tối đa 2 việc nhờ; giúp bạn vườn được thư cảm ơn, điểm Cúp Nhà và tim vàng.',
+    ['#menuButton'], f => f.ev.has('ask'), f => f.connected),
   L('trade', 30, 'Thương hội', 'Khu vườn › Thương hội: treo món đổi món hoặc bán lấy Galleon; Thương hội giữ hộ món tới khi có người nhận.',
     ['#menuButton'], f => f.ev.has('panel:trade'), f => f.connected),
   L('story', 30, 'Truyện vườn', 'Từ cấp 30 bác Hagrid gửi thư từng chương: làm đủ ba việc, nhận quà và một kỷ vật bày lên Kệ kỷ vật.',
