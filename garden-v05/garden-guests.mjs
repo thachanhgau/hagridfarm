@@ -106,8 +106,8 @@ function bookTab(view, ctx) {
   const s = SETS[ctx.open], i0 = ctx.open * PAGES_PER_SET;
   const key = `hagrid-khach-${ctx.open + 1}`, fr = ctx.frame(key);
   const wear = fr?.unlocked ? iconButton(fr.worn ? 'close' : 'check', `${fr.worn ? 'Tháo' : 'Đeo'} ${fr.label} trên Mạng Floo`, () => ctx.wear(key, !fr.worn),
-   {text: fr.worn ? 'Tháo khung' : 'Đeo khung', class: fr.worn ? 'guest-frame' : 'primary guest-frame'}) : null;
-  return [el('div', {class: 'guest-book-head'}, [iconButton('arrow', 'Về Sổ khách', () => ctx.pick(null), {text: 'Sổ khách', class: 'guest-back'}), el('strong', {text: s.title}), wear]),
+   {text: fr.worn ? 'Tháo khung Floo' : 'Đeo khung Floo', class: fr.worn ? 'guest-frame' : 'primary guest-frame'}) : null;
+  return [el('div', {class: 'guest-book-head'}, [iconButton('arrow', 'Về Sổ khách', () => ctx.pick(null), {text: 'Sổ khách', class: 'guest-back'}), el('strong', {text: s.title})]), wear,
    el('ul', {class: 'guest-pages'}, s.pages.map((text, n) => el('li', {class: 'guest-page' + (pages.has(i0 + n) ? '' : ' is-empty')}, [
     el('b', {text: `Trang ${i0 + n + 1}`}), el('span', {text: pages.has(i0 + n) ? text : 'Chưa gặp'})])))];
  }
