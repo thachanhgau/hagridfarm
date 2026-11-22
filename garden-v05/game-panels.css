@@ -876,7 +876,7 @@
 #gameShell :is(.pumpkin-action,.pumpkin-feed) small{color:#C9D6D0}
 #gameShell .pumpkin-action:disabled{opacity:.55;cursor:default}
 #gameShell :is(.pumpkin-claim,.pumpkin-plant){display:block;width:100%;margin:0 0 10px}
-#gameShell .owl-letter .icon-btn.has-text.pumpkin-frame{display:flex;justify-content:center;width:100%;margin:0 0 10px}
+#gameShell :is(#panel,.store-popover,.owl-letter) .icon-btn.has-text.pumpkin-frame{display:flex;justify-content:center;width:100%;margin:0 0 10px}
 #gameShell .pumpkin-weeks{margin:0 0 8px}
 #gameShell .pumpkin-board{display:grid;gap:6px;margin:6px 0 0;padding:0;list-style:none}
 #gameShell .pumpkin-board.is-mine{margin-top:10px}
@@ -1014,7 +1014,7 @@
 #gameShell .guest-page-chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:8px;background:#f3e6c4;color:#3b2a1c;font-size:13px;font-weight:700}
 #gameShell .guest-page-chip.is-frame{background:#F5D69A}
 #gameShell .guest-book-button,#gameShell .guest-bow,#gameShell .guest-back{min-height:36px;padding:0 12px}
-#gameShell .owl-letter .icon-btn.has-text.guest-frame{display:flex;justify-content:center;width:100%;margin:0 0 8px}
+#gameShell :is(#panel,.store-popover,.owl-letter) .icon-btn.has-text.guest-frame{display:flex;justify-content:center;width:100%;margin:0 0 8px}
 #gameShell .guest-today,#gameShell .guest-book-count,#gameShell .guest-book-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
 #gameShell .guest-today strong,#gameShell .guest-book-count strong,#gameShell .guest-book-head strong{color:#F5D69A;font-size:14px}
 #gameShell .guest-today small,#gameShell .guest-book-count small{color:#C9D6D0;font-size:12px;text-align:right}
