@@ -588,9 +588,19 @@ const pumpkinGnomeHint=()=>message('Giữ con ma lùm ngồi trên bí, kéo tay
 // Khung Floo where it is won (Bí rợ box, Sổ khách quý): the same setHagridFlooFrame as the list in «Việc của bác Hagrid».
 const flooFrame={state:key=>{const v=wallet?.snapshot?.flooFrames,f=v?.frames?.find(x=>x.key===key);return f?{unlocked:!!f.unlocked,worn:v.worn===key,label:f.label}:null;},
  wear:async(key,on)=>{try{const r=await wallet.frame(on?key:null);if(r?.ok)message(on?'Đã đeo khung trên Mạng Floo.':'Đã tháo khung Floo.');return r;}catch(e){showRefusal(e);return {ok:false};}}};
+// A won Khung Floo (Bí rợ, Sổ khách quý) while none of them is worn: a letter with «Đeo ngay», once per visit, after the
+// tutorial and the release letter, never over another dialog (owner 22/11: easy to see, one tap to wear).
+const FRAME_NOTICE_KEY='hpvn-garden-frame-notice';
+function frameNotice(){const v=wallet?.snapshot?.flooFrames;if(!connected||!walletReady||activeTourSnapshot||!v||gardenStorage.getItem(FRAME_NOTICE_KEY))return;
+ const won=v.frames.filter(f=>f.unlocked&&['pumpkin','guest'].includes(f.kind));if(!won.length||won.some(f=>f.key===v.worn))return;
+ if(!tutorialChecked||(tutorial&&tutorial!=='done')||document.querySelector('dialog[open]')){clearTimeout(frameNotice.timer);frameNotice.timer=setTimeout(frameNotice,4000);return;}
+ gardenStorage.setItem(FRAME_NOTICE_KEY,'1');const f=won[0],d=el('dialog',{class:'owl-letter frame-notice','aria-label':'Khung Floo mới'}),close=()=>{d.close();d.remove();};
+ d.append(el('h2',{text:'Khung Floo mới'}),el('p',{text:`Con đã có ${f.label}. Đeo lên để cả Mạng Floo cùng thấy.`}),
+  button('Đeo ngay',()=>{close();flooFrame.wear(f.key,true);},{class:'primary'}),button('Để sau',close,{class:'frame-notice-later'}));
+ d.addEventListener('cancel',e=>{e.preventDefault();close();});closeOnBackdrop(d,close);document.body.append(d);d.showModal();}
 function openPumpkinBox(tab){if(!pumpkinKit||!currentPumpkin())return;audio.play('care');
  pumpkinKit.openPumpkin({frame:flooFrame,view:currentPumpkin(),getView:currentPumpkin,dayKey:new Date(Date.now()+serverOffset+7*3600000).toISOString().slice(0,10),inventory:()=>state.inventory,
-  claim:c=>serverClaim(c,'care').then(r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));draw();return r;}),board:d=>wallet.pumpkinBoard(d),cheer:target=>serverClaim({action:'pumpkin',care:'cheer',target},'care').then(r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));return r;}),admin:!!wallet?.snapshot?.saleAdmin,gnome:pumpkinGnomeHint},tab);}
+  claim:c=>serverClaim(c,'care').then(async r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));if(r.ok&&c.care==='claim')await wallet.frame('hagrid-bi-ro').catch(()=>null);/* the weekly frame goes on as it is won */draw();return r;}),board:d=>wallet.pumpkinBoard(d),cheer:target=>serverClaim({action:'pumpkin',care:'cheer',target},'care').then(r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));return r;}),admin:!!wallet?.snapshot?.saleAdmin,gnome:pumpkinGnomeHint},tab);}
 function pumpkinVisitTap(){const p=activeTourSnapshot?.visit?.pumpkin,t=activeTourSnapshot?.tour;if(!p||!pumpkinKit||!t)return;
  const cheer=()=>serverClaim({action:'pumpkin',care:'cheer',target:t.uid},'care').then(r=>{if(!r.ok)return;p.cheered=true;p.cheers=r.receipt?.pumpkin?.cheers??p.cheers+1;message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));});
  message(`Bí của ${t.ownerName} nặng ${pumpkinKit.kgText(p.kg)}${p.cracked?' · đã nứt':''} · ${p.cheers||0} lượt cổ vũ${p.cheered?' · hôm nay bạn đã cổ vũ':''}.`,null,p.cheered?null:{label:'Cổ vũ',run:cheer});}
@@ -646,7 +656,7 @@ let helpersSeenAt=Number(gardenStorage.getItem(HELPERS_SEEN_KEY))||0;
 // «Hòm thư cú»: one toast a page load while letters wait (getHagridGarden `mailUnread`).
 let mailTold=false;
 function syncMail(text){const n=wallet?.snapshot?.mailUnread||0;if(mailTold||!n)return;mailTold=true;setTimeout(()=>message(`✉ ${n} thư mới trong Hòm thư cú`),text?9000:4800);}
-function syncHelpers(text){if(!loaded)return;syncMail(text);syncWorksLetter();releaseLetter();const o=wallet?.snapshot?.fireOut,uid=wallet?.snapshot?.uid;if(o&&o.at>helpersSeenAt&&o.uid!==uid){helpersSeenAt=o.at;gardenStorage.setItem(HELPERS_SEEN_KEY,String(o.at));setTimeout(()=>message(`💧 ${o.name} đã bỏ ${o.price} G dập lửa vườn con`),text?5200:900);return;}const n=newHelpers(wallet?.snapshot?.helpers,helpersSeenAt);if(!n)return;helpersSeenAt=n.seenAt;gardenStorage.setItem(HELPERS_SEEN_KEY,String(n.seenAt));setTimeout(()=>{audio.play("owl");message(n.text);},text?5200:900);}
+function syncHelpers(text){if(!loaded)return;syncMail(text);syncWorksLetter();releaseLetter();frameNotice();const o=wallet?.snapshot?.fireOut,uid=wallet?.snapshot?.uid;if(o&&o.at>helpersSeenAt&&o.uid!==uid){helpersSeenAt=o.at;gardenStorage.setItem(HELPERS_SEEN_KEY,String(o.at));setTimeout(()=>message(`💧 ${o.name} đã bỏ ${o.price} G dập lửa vườn con`),text?5200:900);return;}const n=newHelpers(wallet?.snapshot?.helpers,helpersSeenAt);if(!n)return;helpersSeenAt=n.seenAt;gardenStorage.setItem(HELPERS_SEEN_KEY,String(n.seenAt));setTimeout(()=>{audio.play("owl");message(n.text);},text?5200:900);}
 function syncTourBanner(){
  // While touring the dock would act on the player's own garden, so it steps aside.
  document.body.classList.toggle('touring',Boolean(activeTourSnapshot));syncFireNotice();
