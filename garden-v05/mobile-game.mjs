@@ -27,7 +27,7 @@ import {atmosphereConfig,nextAtmosphereMode,weatherConfig,nextWeatherMode} from 
 import {createGardenAudio,comboStep} from './garden-audio.mjs?v=26.53';
 import {createJuice,rewardDeltas} from './garden-juice.mjs?v=26.53';
 import {createPlaytestLog,deviceContext} from './garden-playtest.mjs?v=26.53';
-import {TUTORIAL_LINES,TUTORIAL_GUEST,TUTORIAL_PLOT,REPLAY_STEPS,REPLAY_STEP_MS,tutorialEligible,tutorialStart,letterGreeting,SEASON_LETTER,loadTutorial,saveTutorial,advanceTutorial} from './garden-tutorial.mjs?v=26.53';
+import {TUTORIAL_LINES,TUTORIAL_GUEST,TUTORIAL_PLOT,REPLAY_STEPS,REPLAY_STEP_MS,tutorialEligible,tutorialStart,letterGreeting,SEASON_LETTER,RELEASE_ID,RELEASE_LETTER,loadTutorial,saveTutorial,advanceTutorial} from './garden-tutorial.mjs?v=26.53';
 import {showHagridLetter} from './hagrid-letter-ui.mjs?v=26.53';
 import {loadVisualPrefs,saveVisualPrefs,createHpvnBridge,VISUAL_PREFS_STORAGE_KEY} from './hpvn-bridge.mjs?v=26.53';
 import {HONOR_GARDENS,buildHonorGardenSnapshot,loadTourProgress,helpHonorGarden} from './garden-tour.mjs?v=26.53';
@@ -474,6 +474,13 @@ const runs=skillsKit.passiveRuns({skills:lastSkills},snap);lastSkills=snap.skill
  if(runs.length)setTimeout(()=>message('✨ '+runs.map(r=>r[1]).join(' ')),1400);
  seasonLetter();
 }
+// The release letter: once per account (server «Sổ tay» list keeps RELEASE_ID), from level 5, after the tutorial, in my own
+// garden, never on top of another dialog. A brand-new garden skips it: it starts on this version anyway.
+function releaseLetter(){
+ if(!connected||!walletReady||activeTourSnapshot||(state?.level||1)<5||guideDoneSet().has(RELEASE_ID))return;
+ if(!tutorialChecked||(tutorial&&tutorial!=='done')||document.querySelector('dialog[open]')){clearTimeout(releaseLetter.timer);releaseLetter.timer=setTimeout(releaseLetter,4000);return;}
+ markGuide(RELEASE_ID);showHagridLetter({greeting:'Con thân mến!',mode:'gift',letter:RELEASE_LETTER});
+}
 // Once a creature can have a skill, after the tutorial (setupTutorial waits for the art, so check again later).
 function seasonLetter(){
  if(!skillsKit||!wallet?.snapshot?.skills?.creatures.length||gardenStorage.getItem(SEASON_LETTER_KEY))return;
@@ -636,7 +643,7 @@ let helpersSeenAt=Number(gardenStorage.getItem(HELPERS_SEEN_KEY))||0;
 // «Hòm thư cú»: one toast a page load while letters wait (getHagridGarden `mailUnread`).
 let mailTold=false;
 function syncMail(text){const n=wallet?.snapshot?.mailUnread||0;if(mailTold||!n)return;mailTold=true;setTimeout(()=>message(`✉ ${n} thư mới trong Hòm thư cú`),text?9000:4800);}
-function syncHelpers(text){if(!loaded)return;syncMail(text);syncWorksLetter();const o=wallet?.snapshot?.fireOut,uid=wallet?.snapshot?.uid;if(o&&o.at>helpersSeenAt&&o.uid!==uid){helpersSeenAt=o.at;gardenStorage.setItem(HELPERS_SEEN_KEY,String(o.at));setTimeout(()=>message(`💧 ${o.name} đã bỏ ${o.price} G dập lửa vườn con`),text?5200:900);return;}const n=newHelpers(wallet?.snapshot?.helpers,helpersSeenAt);if(!n)return;helpersSeenAt=n.seenAt;gardenStorage.setItem(HELPERS_SEEN_KEY,String(n.seenAt));setTimeout(()=>{audio.play("owl");message(n.text);},text?5200:900);}
+function syncHelpers(text){if(!loaded)return;syncMail(text);syncWorksLetter();releaseLetter();const o=wallet?.snapshot?.fireOut,uid=wallet?.snapshot?.uid;if(o&&o.at>helpersSeenAt&&o.uid!==uid){helpersSeenAt=o.at;gardenStorage.setItem(HELPERS_SEEN_KEY,String(o.at));setTimeout(()=>message(`💧 ${o.name} đã bỏ ${o.price} G dập lửa vườn con`),text?5200:900);return;}const n=newHelpers(wallet?.snapshot?.helpers,helpersSeenAt);if(!n)return;helpersSeenAt=n.seenAt;gardenStorage.setItem(HELPERS_SEEN_KEY,String(n.seenAt));setTimeout(()=>{audio.play("owl");message(n.text);},text?5200:900);}
 function syncTourBanner(){
  // While touring the dock would act on the player's own garden, so it steps aside.
  document.body.classList.toggle('touring',Boolean(activeTourSnapshot));syncFireNotice();
