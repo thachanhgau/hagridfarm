@@ -2,8 +2,8 @@
 // The server owns the week, the totals, every goal, the board and the chest; the game draws snapshot.works (on a read
 // and after a gift) and snapshot.stamps, and sends {action:'works', op:'give', item, qty} or {op:'chest'}.
 // One frame, one segmented row: «Công trình» | «Ghi công» | «Thẻ tem» | «Hướng dẫn».
-import {el, closeOnBackdrop, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=26.51';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=26.51';
+import {el, closeOnBackdrop, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=26.52';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=26.52';
 
 const DAY = 86_400_000;
 export const DAY_NAMES = Object.freeze(['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);

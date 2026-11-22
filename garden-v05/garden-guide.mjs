@@ -52,6 +52,9 @@ export const GUIDE = Object.freeze([
     ['#menuButton'], f => f.ev.has('panel:tour'), f => f.connected),
   L('mailbox', 10, 'Hòm thư cú', 'Khu vườn › Thăm vườn › Hòm thư cú giữ thư, lời nhắn và quà bạn bè gửi; quà phải bấm Nhận mới vào Kho.',
     ['#menuButton'], f => f.ev.has('panel:mail'), f => f.connected),
+  // Section 5 (22/11/2026): the day's visitor and «Sổ khách quý», from the visit level.
+  L('guests', 10, 'Khách quý ghé vườn', 'Mỗi ngày một người bạn của bác Hagrid ghé vườn con hai tiếng; chạm vào khách để ghi một trang Sổ khách quý, đủ bốn trang một bộ thì được khung Floo.',
+    ['#nextGoal'], f => f.ev.has('guest'), f => f.connected && f.guests),
   L('plot4', 12, 'Thửa thứ tư', 'Đủ bí ngô với yến mạch là mở được thửa thứ tư!',
     ['#buildTool'], f => f.built('plot_4') || f.building('plot_4')),
   L('fruit', 13, 'Khẩu phần trái cây', 'Bàn thức ăn có món mới: Khẩu phần trái cây.',
@@ -154,7 +157,7 @@ export function guideFacts({E, state, now, snapshot = null, connected = false, e
     gnomeUp: Boolean(snapshot?.gnome?.slots?.some(g => !g.thrown && g.at <= now)),
     pumpkin: Boolean(snapshot?.pumpkin?.pumpkin),
     skillReady: Boolean(snapshot?.skills?.creatures?.some(c => c.rank > 0)),
-    stampsClaimed: Boolean(snapshot?.stamps?.claimed || snapshot?.stamps?.lastWeek?.claimed), works: Boolean(snapshot?.works), // Section 4
+    stampsClaimed: Boolean(snapshot?.stamps?.claimed || snapshot?.stamps?.lastWeek?.claimed), works: Boolean(snapshot?.works), guests: Boolean(snapshot?.guests), // Section 5; Section 4
   };
 }
 

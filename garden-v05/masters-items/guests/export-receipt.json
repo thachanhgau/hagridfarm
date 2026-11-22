@@ -1,0 +1,150 @@
+{
+  "masters": [
+    {
+      "file": "masters-items/guests/guests-a.png",
+      "sha256": "cd71bc830fd54837c119bbc49264d7b8b32e7fbfcc48e9a87adaeffd934ab809"
+    },
+    {
+      "file": "masters-items/guests/guests-b.png",
+      "sha256": "8fa0a90e60a64677b1d76dafbf73adb7fa04d67469fb421dc934d8ee5928800c"
+    }
+  ],
+  "frames": [
+    {
+      "id": "hedwig",
+      "file": "environment/guests/hedwig.png",
+      "width": 56,
+      "height": 56,
+      "pivotX": 28,
+      "pivotY": 54,
+      "bounds": {
+        "x": 12,
+        "y": 10,
+        "w": 31,
+        "h": 44
+      },
+      "sha256": "2df7203bd1ea2f67158b49f3761a69baa9addf0b2defd839694470c335fd368e",
+      "hd": "decor-assets/hd/821fc31fab8f235552d04937.webp",
+      "scale": 0.4835164835164835
+    },
+    {
+      "id": "fang",
+      "file": "environment/guests/fang.png",
+      "width": 64,
+      "height": 56,
+      "pivotX": 32,
+      "pivotY": 54,
+      "bounds": {
+        "x": 5,
+        "y": 15,
+        "w": 54,
+        "h": 39
+      },
+      "sha256": "5cf484da91a50d66b1c6fc38a27788d4f51b78cf1c1c9911af014d491adac9f1",
+      "hd": "decor-assets/hd/72755442fe5c2dc02b88464d.webp",
+      "scale": 0.43548387096774194
+    },
+    {
+      "id": "buckbeak",
+      "file": "environment/guests/buckbeak.png",
+      "width": 96,
+      "height": 88,
+      "pivotX": 48,
+      "pivotY": 86,
+      "bounds": {
+        "x": 12,
+        "y": 10,
+        "w": 72,
+        "h": 76
+      },
+      "sha256": "04032bc1d910136e4fff6b84af2cae3a87f4df389a652c32dbd3c5ad2522c399",
+      "hd": "decor-assets/hd/9f882bff052b07a77ae9652d.webp",
+      "scale": 0.5671641791044776
+    },
+    {
+      "id": "buckbeak-bow",
+      "file": "environment/guests/buckbeak-bow.png",
+      "width": 96,
+      "height": 88,
+      "pivotX": 48,
+      "pivotY": 86,
+      "bounds": {
+        "x": 4,
+        "y": 33,
+        "w": 88,
+        "h": 53
+      },
+      "sha256": "a903101c7f354d82d160bbfdd9ecc1aac637d8a40244c21abb05ff7dded92dcd",
+      "hd": "decor-assets/hd/9d7816bc3cdaab212fd67bd8.webp",
+      "scale": 0.5671641791044776
+    },
+    {
+      "id": "neville",
+      "file": "environment/guests/neville.png",
+      "width": 48,
+      "height": 80,
+      "pivotX": 24,
+      "pivotY": 78,
+      "bounds": {
+        "x": 4,
+        "y": 13,
+        "w": 40,
+        "h": 65
+      },
+      "sha256": "8ebdbb41436d6b6d04a33d12a38547c161b40f2d90a24acda56b65762d2f2d5e",
+      "hd": "decor-assets/hd/1f533b67b453a15e37629333.webp",
+      "scale": 0.5633802816901409
+    },
+    {
+      "id": "luna",
+      "file": "environment/guests/luna.png",
+      "width": 48,
+      "height": 80,
+      "pivotX": 24,
+      "pivotY": 78,
+      "bounds": {
+        "x": 4,
+        "y": 14,
+        "w": 39,
+        "h": 64
+      },
+      "sha256": "2287258de0990475f780928504785c82ddb39010f8b64383909f71e4ef0bfc6a",
+      "hd": "decor-assets/hd/0ae9d7c838b097a6379b9a08.webp",
+      "scale": 0.547945205479452
+    },
+    {
+      "id": "gate",
+      "file": "environment/guests/gate.png",
+      "width": 64,
+      "height": 64,
+      "pivotX": 32,
+      "pivotY": 62,
+      "bounds": {
+        "x": 4,
+        "y": 16,
+        "w": 56,
+        "h": 46
+      },
+      "sha256": "012886520c6662480d7078624f397fcb2c88963ee9378825c246c0598416c278",
+      "hd": "decor-assets/hd/f48dfb1d85edef67c8997228.webp",
+      "scale": 0.4117647058823529
+    },
+    {
+      "id": "book",
+      "file": "environment/guests/book.png",
+      "width": 64,
+      "height": 64,
+      "pivotX": 32,
+      "pivotY": 62,
+      "bounds": {
+        "x": 3,
+        "y": 28,
+        "w": 58,
+        "h": 34
+      },
+      "sha256": "dcb2bc543843561d5a2d7df99d9d647e1a21ac394efd451365fa8a2acad70ccd",
+      "hd": "decor-assets/hd/8eea940da4995065f1caa11f.webp",
+      "scale": 0.3483483483483483
+    }
+  ]
+}

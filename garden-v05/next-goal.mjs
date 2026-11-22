@@ -92,6 +92,9 @@ export function todayRows(snap, now = Date.now()) {
  if (!snap) return [];
  const rows = [], inv = snap.garden?.progression?.inventory || {};
  const quests = snap.daily?.quests || [];
+ // Section 5: today's «Khách quý» leads while it is in the garden (two hours); before and after it only sits on the card.
+ const gv = snap.guests?.today;
+ if (gv) rows.push({id: 'guests', label: 'Khách quý', n: gv.met ? 1 : 0, m: 1, done: gv.met, route: 'guests', icon: 'book', due: now >= gv.from && now < gv.until});
  if (quests.length) {
   const n = quests.filter((q) => q.progress >= q.target).length;
   rows.push({id: 'owl', label: 'Thư cú', n, m: quests.length, done: n >= quests.length, route: 'owl', icon: 'letter'});
