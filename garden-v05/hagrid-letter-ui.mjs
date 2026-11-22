@@ -25,11 +25,11 @@ export function showHagridLetter({greeting,mode='welcome',onDone,letter=HAGRID_L
  dialog.append(envelope,parchment);
  envelope.hidden=keepsake;
  let closed=false;
- function open(){dialog.dataset.stage='open';envelope.hidden=true;parchment.hidden=false;done.focus();}
+ function open(){dialog.dataset.stage='open';envelope.hidden=true;parchment.hidden=false;done.focus({preventScroll:true});parchment.scrollTop=0;} // a long letter starts at its greeting
  function close(){if(closed)return;closed=true;dialog.close();dialog.remove();onDone?.();}
  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
  closeOnBackdrop(dialog,()=>{if(dialog.dataset.stage==='open')close();});
  document.body.append(dialog);dialog.showModal();
- (keepsake?done:envelope).focus();
+ (keepsake?done:envelope).focus({preventScroll:true});
  return {dialog,open,close};
 }
