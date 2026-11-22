@@ -105,14 +105,14 @@ export function goldHeartChip(n) {
   return n > 0 ? el('span', {class: 'visit-gold', role: 'img', 'aria-label': `${n} tim vàng`, title: `${n} tim vàng`}, [pixelIcon('heart_gold', 1), el('b', {text: String(n)})]) : null;
 }
 /** The owl mail block inside the Floo hero: count, the latest senders, the newest note; tap opens «Hòm thư cú». */
-function mailBlock(unread, recent, openMail) {
+function mailBlock(unread, recent, openMail, gifts = 0) {
   const note = recent.find(m => m.kind === 'note' && m.text);
   const people = [...new Map(recent.map(m => [m.name, m])).values()].slice(0, 3);
-  return el('button', {type: 'button', class: 'visit-mail' + (unread ? ' has-unread' : ''), 'data-open-mail': 'true', onclick: openMail, 'aria-label': unread ? `Hòm thư cú, ${unread} thư mới` : 'Hòm thư cú'}, [
-    el('span', {class: 'visit-mail-owl'}, [pixelIcon('owl', 3), unread ? el('b', {class: 'visit-mail-badge', text: String(unread)}) : null]),
+  return el('button', {type: 'button', class: 'visit-mail' + (unread || gifts ? ' has-unread' : ''), 'data-open-mail': 'true', onclick: openMail, 'aria-label': ['Hòm thư cú', unread && `${unread} thư mới`, gifts && `${gifts} quà chờ nhận`].filter(Boolean).join(', ')}, [
+    el('span', {class: 'visit-mail-owl'}, [pixelIcon('owl', 3), unread || gifts ? el('b', {class: 'visit-mail-badge', text: String(unread || gifts)}) : null]),
     el('span', {class: 'visit-mail-copy'}, [
       el('strong', {text: 'Hòm thư cú'}),
-      el('small', {text: unread ? `${unread} thư mới` : recent.length ? 'Không có thư mới' : 'Chưa có thư'}),
+      el('small', {text: [unread && `${unread} thư mới`, gifts && `${gifts} quà chờ nhận`].filter(Boolean).join(' · ') || (recent.length ? 'Không có thư mới' : 'Chưa có thư')}),
       note ? el('q', {class: 'visit-mail-quote', text: `${note.name}: ${note.text}`}) : null,
     ]),
     people.length ? el('span', {class: 'visit-stack', 'aria-hidden': 'true'}, people.map(m => avatar(m.name, m.avatarUrl))) : null,
@@ -122,11 +122,11 @@ function mailBlock(unread, recent, openMail) {
 /** Panel section: «Hòm thư cú», then (from the visit level) the Floo hearth (helps left, gardens waiting, «Bay Floo»),
  * today's helpers, one segmented row Gần đây · Bạn vườn · Ai ghé tôi · Nhiều tim, a name search and the portal grid.
  * `load(data)` calls the visit callable with {tab} or {q}. */
-export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpers = [], mailUnread = 0, mailRecent = [], openMail = null, asks = null}) {
+export function renderMemberVisits({level, visitLevel = 10, load, onVisit, helpers = [], mailUnread = 0, mailRecent = [], giftsWaiting = 0, openMail = null, asks = null}) {
   const root = el('section', {class: 'member-visits'});
   root.style.setProperty('--hearth', art(VISIT_ART.hearth));
   root.style.setProperty('--flame', art(FIRE_SHEETS.small.file));
-  const mail = openMail ? mailBlock(mailUnread, mailRecent, openMail) : null;
+  const mail = openMail ? mailBlock(mailUnread, mailRecent, openMail, giftsWaiting) : null;
   if (level < visitLevel) {
     root.append(el('div', {class: 'visit-hero is-locked'}, [mail, el('div', {class: 'visit-hero-copy'}, [el('b', {text: `Cấp ${visitLevel}`}), el('span', {text: 'mở Thăm vườn'})])]));
     return root;

@@ -2419,7 +2419,13 @@ export async function createGarden(canvas, options = {}) {
     // Cells are centred on whole numbers: the patch ground runs from col − 0.5 to col + cols − 0.5.
     const patch = lastPumpkin?.patch;
     if (patch && tapCol >= patch.col - 0.5 && tapCol < patch.col + patch.cols - 0.5 && tapRow >= patch.row - 0.5 && tapRow < patch.row + patch.rows - 0.5) return {kind: 'pumpkin'};
-    if (lastWorks?.spots.some(P => tapCol >= P.col - 0.5 && tapCol < P.col + P.cols - 0.5 && tapRow >= P.row - 0.5 && tapRow < P.row + P.rows - 0.5)) return {kind: 'works'};
+    // A part is a tall sprite (the lantern gate rises ~1.5 cells): its ground cells or the body drawn above them open the frame.
+    // ponytail: a fixed body box (±44 px, 104 px up) instead of per-pixel alpha; tighten per part if a neighbour's tap is stolen.
+    if (lastWorks?.spots.some(P => {
+      if (tapCol >= P.col - 0.5 && tapCol < P.col + P.cols - 0.5 && tapRow >= P.row - 0.5 && tapRow < P.row + P.rows - 0.5) return true;
+      const [x, y] = iso(P.col + (P.cols - 1) / 2, P.row + (P.rows - 1) / 2);
+      return Math.abs(world.x - x) <= 44 && world.y >= y - 104 && world.y <= y + 8;
+    })) return {kind: 'works'};
     for (const {xy, asset: a} of interactiveOrchard) {
       const left = xy[0] - a.pivotX, top = xy[1] - a.pivotY;
       if (world.x >= left && world.x <= left + a.width && world.y >= top && world.y <= top + a.height) return {kind: 'orchard'};

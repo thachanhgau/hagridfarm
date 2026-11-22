@@ -50,6 +50,7 @@ function rewardGoal(snap) {
  if (snap.daily?.chest?.ready) return task('reward', 'Mở Rương Cú Vàng', 'owl', 'chest');
  if (snap.daily?.bonusChest?.ready) return task('reward', 'Mở Rương Bác Hagrid', 'owl', 'chest');
  if (snap.stamps?.ready || snap.stamps?.lastWeek?.ready) return task('reward', 'Mở rương thẻ tem', 'stamps', 'chest'); // Section 4
+ if (snap.giftsWaiting > 0) return task('reward', 'Quà chờ nhận · ' + snap.giftsWaiting, 'mail', 'envelope'); // escrow waits after the letter is read
  if (snap.mailUnread > 0) return task('reward', 'Hòm thư cú · ' + snap.mailUnread + ' thư', 'mail', 'envelope');
  return null;
 }

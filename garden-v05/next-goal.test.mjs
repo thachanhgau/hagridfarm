@@ -154,4 +154,7 @@ test('a story chapter points at its first undone step, routed by the step key, t
   const snap = {...chapter([step('trade', false)]), orders: {orders: [{delivered: false, items: {}}]}};
   assert.equal(nextGoal(E, E.testProfile(30, NOW), snap, NOW).route, 'trade');
   assert.equal(nextGoal(E, E.testProfile(30, NOW), {...snap, mailUnread: 2}, NOW).route, 'mail');
+  // A gift not yet claimed keeps pointing at the mailbox after the letters were read (V26.53).
+  const gift = nextGoal(E, E.testProfile(30, NOW), {...snap, mailUnread: 0, giftsWaiting: 1}, NOW);
+  assert.deepEqual([gift.route, gift.label], ['mail', 'Quà chờ nhận · 1']);
 });
