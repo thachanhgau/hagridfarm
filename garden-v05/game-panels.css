@@ -875,7 +875,8 @@
 #gameShell :is(.pumpkin-action,.pumpkin-feed){display:grid;gap:2px;padding:8px 10px;border:0;border-radius:6px;background:#2E5446;color:#E8F0ED;text-align:left;font:inherit;cursor:pointer}
 #gameShell :is(.pumpkin-action,.pumpkin-feed) small{color:#C9D6D0}
 #gameShell .pumpkin-action:disabled{opacity:.55;cursor:default}
-#gameShell :is(.pumpkin-claim,.pumpkin-plant,.pumpkin-frame){display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 10px}
+#gameShell :is(.pumpkin-claim,.pumpkin-plant){display:block;width:100%;margin:0 0 10px}
+#gameShell .owl-letter .icon-btn.has-text.pumpkin-frame{display:flex;justify-content:center;width:100%;margin:0 0 10px}
 #gameShell .pumpkin-weeks{margin:0 0 8px}
 #gameShell .pumpkin-board{display:grid;gap:6px;margin:6px 0 0;padding:0;list-style:none}
 #gameShell .pumpkin-board.is-mine{margin-top:10px}
