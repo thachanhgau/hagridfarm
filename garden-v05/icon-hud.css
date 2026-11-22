@@ -47,6 +47,9 @@
 #gameShell .goal-count{position:relative;margin:0 2px 0 -12px;align-self:flex-end;min-width:18px;height:16px;padding:0 3px;border:1px solid #231F2E;background:#F5D69A;color:#231F2E;font:800 11px/14px system-ui,sans-serif;text-align:center}
 #gameShell .goal-label{min-width:0;padding-left:2px;color:#F5D69A;font:700 12px/1.15 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gameShell .next-goal.goal-ready{border-color:#FFC36B;box-shadow:inset 0 2px #71934B,0 0 10px #FFC36B66}
+#gameShell .next-goal.goal-urgent{border-color:#E0705A;box-shadow:inset 0 2px #71934B,0 0 10px #E0705A66}
+#gameShell .goal-count.goal-tally{margin:0 2px;align-self:center}
+#gameShell .hud .next-goal{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 
 #gameShell .hud .hud-actions{position:absolute;right:0;top:0;display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:4px;margin:0;pointer-events:none}
 #gameShell .hud .hud-actions>*{pointer-events:auto}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from './progression-engine.mjs';
-import {nextGoal} from './next-goal.mjs';
+import {nextGoal, todayRows, cupGoal} from './next-goal.mjs';
 
 const NOW = 1_800_000_000_000;
 
@@ -45,4 +45,86 @@ test('past 90% of a level the chip shows the XP still needed, even with a buildi
   const goal = nextGoal(E, state);
   assert.deepEqual(goal.need, {id: 'xp', n: row.xpToNext - Math.ceil(row.xpToNext * 0.95), route: 'plant'});
   assert.ok(goal.label.startsWith('Cấp 13'));
+});
+
+// «La bàn bác Hagrid» (section 1, 22/11/2026): urgent → rewards → story → today → week → growth.
+const quest = (progress, target = 1) => ({progress, target});
+function snapshot(over = {}) {
+  return {
+    garden: {progression: {level: 40, inventory: {pumpkin: 5}}},
+    duty: {on: true, leave: null, fled: [], sick: [], wilted: [], gnomes: [], dead: [], clocks: {}},
+    daily: {quests: [quest(1), quest(0), quest(0)], chest: {ready: false}, bonusChest: {ready: false}},
+    mailUnread: 0,
+    orders: {orders: [{delivered: true, items: {}}, {delivered: false, items: {pumpkin: 9}}, {delivered: false, items: {pumpkin: 2}}]},
+    pumpkin: {weighed: false, cares: ['water', 'cover', 'gnome', 'feed'], pumpkin: {today: ['water'], cracked: false}},
+    gnome: {slots: [{slot: 0, at: NOW - 1, thrown: true}, {slot: 1, at: NOW + 3600000, thrown: false}]},
+    houseCup: {house: 'gryffindor', unlockLevel: 20, board: [{house: 'ravenclaw', label: 'Ravenclaw', points: 900}, {house: 'gryffindor', label: 'Gryffindor', points: 700}]},
+    ...over,
+  };
+}
+const goalOf = (snap) => nextGoal(E, E.testProfile(40, NOW), snap, NOW);
+
+test('compass: each rung beats every rung below it', () => {
+  const snap = snapshot({fire: {until: NOW + 60000}, mailUnread: 2});
+  snap.duty.sick = [{species: 'puffskein'}];
+  snap.daily.chest.ready = true;
+  assert.equal(goalOf(snap).route, 'fire');
+  delete snap.fire;
+  assert.deepEqual([goalOf(snap).tier, goalOf(snap).route], ['urgent', 'duty']);
+  snap.duty.sick = [];
+  assert.equal(goalOf(snap).label, 'Mở Rương Cú Vàng');
+  snap.daily.chest.ready = false;
+  assert.equal(goalOf(snap).label, 'Hòm thư cú · 2 thư');
+  snap.mailUnread = 0;
+  assert.deepEqual([goalOf(snap).tier, goalOf(snap).route, goalOf(snap).count], ['today', 'owl', {n: 1, m: 3}]);
+  snap.daily.quests = [quest(1), quest(1), quest(1)];
+  assert.equal(goalOf(snap).route, 'orders'); // the 2-pumpkin order can be delivered
+  snap.orders.orders.forEach((o) => { o.delivered = true; });
+  assert.equal(goalOf(snap).label, 'Chăm Bí rợ');
+  snap.pumpkin.pumpkin.today = ['water', 'cover', 'gnome', 'feed'];
+  assert.equal(goalOf(snap).tier, 'week', 'the next Ma lùm is not up yet');
+  assert.equal(goalOf(snap).label, 'Cúp Nhà · kém Ravenclaw 200 điểm');
+  snap.houseCup.board.reverse();
+  assert.equal(goalOf(snap).tier, 'grow');
+});
+
+test('compass: duty on leave raises nothing; a wilt clock under 2 hours does', () => {
+  const snap = snapshot();
+  snap.duty.clocks.wilt = NOW + 3600000;
+  assert.equal(goalOf(snap).label, 'Gặt trước khi héo');
+  snap.duty.clocks.wilt = NOW + 3 * 3600000;
+  assert.notEqual(goalOf(snap).tier, 'urgent');
+  snap.duty.leave = {from: NOW, until: NOW + 1};
+  snap.duty.fled = [{species: 'puffskein'}];
+  assert.notEqual(goalOf(snap).tier, 'urgent');
+});
+
+test('compass: an order the Kho cannot fill waits behind the other dailies', () => {
+  const snap = snapshot();
+  snap.daily.quests = [quest(1), quest(1), quest(1)];
+  snap.orders.orders = [{delivered: false, items: {pumpkin: 99}}];
+  assert.equal(goalOf(snap).route, 'pumpkin');
+  snap.pumpkin.weighed = true;
+  assert.equal(goalOf(snap).route, 'orders', 'with nothing else today it still points at the order');
+});
+
+test('«Hôm nay» rows: n/m per daily, done flags, nothing before unlock', () => {
+  const rows = todayRows(snapshot({pond: {tier: 1, cast: {today: true}}, orders: {orders: [], hard: {open: null, offer: null}}}), NOW);
+  assert.deepEqual(rows.map((r) => [r.id, r.n, r.m, r.done]), [
+    ['owl', 1, 3, false], ['pumpkin', 1, 4, false], ['gnome', 1, 2, false], ['pond', 1, 1, true], ['hard', 1, 1, true],
+  ]);
+  assert.deepEqual(todayRows(null), []);
+  assert.deepEqual(todayRows({garden: {progression: {level: 3}}}), []);
+});
+
+test('Cúp Nhà gap needs a house, the board and the unlock level', () => {
+  assert.equal(cupGoal(snapshot({houseCup: {house: null}})), null);
+  const low = snapshot();
+  low.garden.progression.level = 10;
+  assert.equal(cupGoal(low), null);
+  assert.equal(cupGoal(snapshot(), []), null);
+});
+
+test('without a snapshot (local play) the compass is the growth goal', () => {
+  assert.equal(nextGoal(E, E.newGame(NOW)).tier, 'grow');
 });

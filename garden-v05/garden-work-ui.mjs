@@ -1,9 +1,9 @@
 // Level-500 roadmap P5 (§11): «Việc của bác Hagrid» — Đơn hàng (snapshot.orders, action deliverOrder),
 // Thông thạo cây (snapshot.mastery) and Cúp Nhà (snapshot.houseCup). Only with a wallet: the server
 // draws the orders, counts the mastery and the cup; this panel shows them.
-import {$,el,num,cropVisualKind,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=26.47';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.47';
-import {CROP,CREATURE} from './balance-data.mjs?v=26.47';
+import {$,el,num,cropVisualKind,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=26.48';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.48';
+import {CROP,CREATURE} from './balance-data.mjs?v=26.48';
 
 const HOUSE_COLORS = Object.freeze({gryffindor:'#C75B4B',hufflepuff:'#FFC36B',ravenclaw:'#3E3B70',slytherin:'#3F6A45'}); // palette.mjs only
 const CRAFTED = Object.freeze({insects:'Côn trùng',fish:'Cá nhỏ',goldfish:'Cá vàng',elf_hat:'Nón len gia tinh',elf_sock:'Vớ len gia tinh'}); // = mobile-game labels
@@ -143,7 +143,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
   body.replaceChildren(...(tab==='orders'?[...orders(snap),...hard(snap),...milestone(snap),...frames(snap,['challenge','level'])]:tab==='mastery'?mastery(snap):[...cup(snap),...frames(snap,'xmas')])); // 25.0 S5: level frames under the orders; S7: Giáng sinh frames under the cup
  }
  return {
-  open(){render();dialog.showModal();},
+  open(t){if(t==='orders'||t==='mastery'||t==='cup')tab=t;render();dialog.showModal();},
   sync(){const snap=getSnapshot();if(snap?.houseCup?.board)lastBoard=snap.houseCup.board;if(snap?.houseCup?.tanSuc?.board)lastTanSuc=snap.houseCup.tanSuc.board;if(snap?.houseCup?.lastWeek)lastWeek=snap.houseCup.lastWeek;if(dialog.open)render();},
   hasWork(){const snap=getSnapshot(),inv=snap?.garden?.progression?.inventory||{};const can=o=>Object.entries(o.items).every(([id,n])=>(inv[id]||0)>=n);return Boolean(snap?.orders?.orders?.some(o=>!o.delivered&&can(o))||(snap?.orders?.hard?.open&&can(snap.orders.hard.open))||snap?.orders?.milestone?.state==='ready');},
  };

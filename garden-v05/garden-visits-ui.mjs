@@ -3,10 +3,10 @@
 // tour mode (read only) and «Chăm giúp» takes 15 minutes off its growing crops, 3 gardens a day.
 // Owner 01/11/2026: one grid of bare rows, gardens that can be helped first, «Thăm liên tục» walks
 // them one after another from the banner (‹ ›), the host is told who helped, and a burning garden shows it.
-import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.47';
-import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.47';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.47';
-import {pixelIcon} from './pixel-icons.mjs?v=26.47';
+import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.48';
+import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.48';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.48';
+import {pixelIcon} from './pixel-icons.mjs?v=26.48';
 
 export const VISIT_ART = Object.freeze({hearth: 'environment/visit/floo-hearth.png', ring: 'environment/visit/portal-ring.png'});
 
@@ -211,7 +211,7 @@ function mailAvatar(m) {
   return el('span', {class: 'visit-mail-face'}, [avatar(m.name, m.avatarUrl), KIND_ICON[m.kind] ? el('span', {class: 'visit-mail-kind is-' + m.kind}, [pixelIcon(KIND_ICON[m.kind], 1)]) : null]);
 }
 
-function sheet(id, title, onClose) {
+export function sheet(id, title, onClose) {
   const body = el('div', {class: 'visit-sheet-body'});
   const status = el('p', {class: 'visit-sheet-status', role: 'status', 'aria-live': 'polite'});
   const dialog = el('dialog', {class: 'owl-letter soil-guide visit-sheet', 'aria-labelledby': id}, [

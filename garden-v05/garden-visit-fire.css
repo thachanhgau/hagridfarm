@@ -317,3 +317,12 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .visit-mail-kind.is-gift{box-shadow:0 0 0 1.5px #f5d69a}
 .visit-mail-cell.is-gift{background:#3A5A40}
 @media(max-width:420px){.gift-grid{grid-template-columns:repeat(3,1fr)}}
+/* «Hôm nay» (La bàn bác Hagrid): one cell per daily, n/m and a bar; done rows faded. */
+.today-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.today-cell{display:grid;grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:'icon name count' 'icon bar bar';align-items:center;gap:4px 10px;width:100%;min-height:52px;padding:10px 12px!important;border:0!important;border-radius:12px!important;background:#2E5446!important;box-shadow:none!important;color:#E8F0ED;text-align:left;cursor:pointer}
+.today-cell>.px-icon{grid-area:icon;margin:0}
+.today-cell strong{grid-area:name;color:#F5D69A;font-size:14px}
+.today-cell b{grid-area:count;color:#E8F0ED;font-size:13px;font-variant-numeric:tabular-nums}
+.today-bar{grid-area:bar;display:block;height:6px;border-radius:3px;background:#1B332B;overflow:hidden}
+.today-bar>i{display:block;height:100%;background:#B0BD67}
+.today-cell.is-done{opacity:.55}
