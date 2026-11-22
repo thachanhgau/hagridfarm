@@ -1044,3 +1044,6 @@
 .frame-notice-bubble[data-frame="hagrid-khach-4"]{--gk-ring:#c75b4b;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-4.webp')}
 .frame-notice-bubble[data-frame="hagrid-khach-5"]{--gk-ring:#70a8b6;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-5.webp')}
 .frame-notice-bubble[data-frame="hagrid-khach-6"]{--gk-ring:#ffc36b;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-6.webp')}
+.frame-notice .frame-notice-bubble[data-frame="hagrid-bi-ro"]{margin-top:24px;padding-top:18px}
+.frame-notice .frame-notice-bubble[data-frame="hagrid-bi-ro"]::before,.frame-notice .frame-notice-bubble[data-frame="hagrid-bi-ro"]::after{content:'';position:absolute;top:-22px;width:36px;height:36px;background:var(--gf-badge) center/contain no-repeat;image-rendering:pixelated}
+.frame-notice .frame-notice-bubble[data-frame="hagrid-bi-ro"]::after{right:12px;transform:scaleX(-1)}
