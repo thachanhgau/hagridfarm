@@ -2,9 +2,9 @@
 // members post offers from Kho — đổi đồ (items for items) or bán (items for Galleons). The server holds the
 // goods while an offer is open, checks every count and moves both sides in one transaction; this only draws.
 // One sheet: segmented row Chợ · Của tôi · Hướng dẫn, offer cells, «Treo món» opens the create sheet.
-import {el,button,num,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=26.53';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.53';
-import {CROP,CREATURE} from './balance-data.mjs?v=26.53';
+import {el,button,num,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=26.54';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.54';
+import {CROP,CREATURE} from './balance-data.mjs?v=26.54';
 
 const TABS=[['board','Chợ'],['mine','Của tôi'],['guide','Hướng dẫn']];
 const MAX_KINDS=6;

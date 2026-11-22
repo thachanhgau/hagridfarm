@@ -3,9 +3,9 @@
 // records the pages and owns every limit. The game draws the visitor near the hut, shows a small scene on a tap and sends
 // {action:'guest'} (own garden) or visitHagridGarden {hostUid, guest:true} (a friend's garden).
 // «Sổ khách quý»: one frame, one segmented row «Sổ khách» | «Hướng dẫn»; each set is a cream cell.
-import {el, closeOnBackdrop, num} from './ui-utils.mjs?v=26.53';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=26.53';
-import {GUEST_ART} from './guest-art.mjs?v=26.53';
+import {el, closeOnBackdrop, num} from './ui-utils.mjs?v=26.54';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=26.54';
+import {GUEST_ART} from './guest-art.mjs?v=26.54';
 
 export const PAGES_PER_SET = 4;
 export const FRIEND_SET = 5;
@@ -95,7 +95,7 @@ function guideTab() {
   ['Buckbeak', 'Buckbeak chờ con cúi chào trước. Bấm «Cúi chào», nó cúi chào lại, rồi trang mới được ghi.'],
   ['Vườn bạn bè', 'Gặp khách đang ghé vườn một người bạn cũng ghi được trang, nhưng mỗi ngày chỉ một trang dù con ghé bao nhiêu vườn. Bốn trang đầu vào bộ «Khách ở vườn bạn», sau đó vào bộ của chính vị khách đó.'],
   ['Sổ khách quý', `Sổ có ${PAGE_COUNT} trang, chia sáu bộ, mỗi bộ bốn trang: một bộ cho mỗi vị khách và một bộ cho khách gặp ở vườn bạn.`],
-  ['Khung Floo', 'Đủ bốn trang của một bộ thì nhận khung Floo của bộ đó, đeo được trong mục khung của khu vườn.'],
+  ['Khung Floo', 'Đủ bốn trang của một bộ thì nhận khung Floo của bộ đó. Chạm vào bộ đó rồi bấm «Đeo khung» để đeo trên Mạng Floo.'],
   ['Phần thưởng', 'Trang và khung chỉ để trưng bày: không đổi ra Galleons, kinh nghiệm hay đồ vật, không tặng được và không bán được ở Thương hội.'],
  ])];
 }
@@ -104,7 +104,10 @@ function bookTab(view, ctx) {
  const pages = new Set(view?.pages || []);
  if (ctx.open !== null) {
   const s = SETS[ctx.open], i0 = ctx.open * PAGES_PER_SET;
-  return [el('div', {class: 'guest-book-head'}, [iconButton('arrow', 'Về Sổ khách', () => ctx.pick(null), {text: 'Sổ khách', class: 'guest-back'}), el('strong', {text: s.title})]),
+  const key = `hagrid-khach-${ctx.open + 1}`, fr = ctx.frame(key);
+  const wear = fr?.unlocked ? iconButton(fr.worn ? 'close' : 'check', `${fr.worn ? 'Tháo' : 'Đeo'} ${fr.label} trên Mạng Floo`, () => ctx.wear(key, !fr.worn),
+   {text: fr.worn ? 'Tháo khung' : 'Đeo khung', class: fr.worn ? 'guest-frame' : 'primary guest-frame'}) : null;
+  return [el('div', {class: 'guest-book-head'}, [iconButton('arrow', 'Về Sổ khách', () => ctx.pick(null), {text: 'Sổ khách', class: 'guest-back'}), el('strong', {text: s.title}), wear]),
    el('ul', {class: 'guest-pages'}, s.pages.map((text, n) => el('li', {class: 'guest-page' + (pages.has(i0 + n) ? '' : ' is-empty')}, [
     el('b', {text: `Trang ${i0 + n + 1}`}), el('span', {text: pages.has(i0 + n) ? text : 'Chưa gặp'})])))];
  }
@@ -118,18 +121,20 @@ function bookTab(view, ctx) {
    return el('li', {}, [el('button', {type: 'button', class: 'guest-set' + (have >= PAGES_PER_SET ? ' is-full' : have ? '' : ' is-empty'), onclick: () => ctx.pick(i), 'aria-label': `${s.title} ${have}/${PAGES_PER_SET}`}, [
     art(s.art, 0.75), el('strong', {text: s.title}), el('b', {text: `${have}/${PAGES_PER_SET}`}),
     el('span', {class: 'guest-dots'}, s.pages.map((_, n) => el('i', {class: pages.has(i * PAGES_PER_SET + n) ? 'is-on' : ''}))),
-    have >= PAGES_PER_SET ? el('small', {text: 'Khung Floo'}) : el('span'),
+    have >= PAGES_PER_SET ? el('small', {text: ctx.frame(`hagrid-khach-${i + 1}`)?.worn ? 'Đang đeo khung' : 'Khung Floo'}) : el('span'),
    ])]);
   })),
  ];
 }
 
-/** «Sổ khách quý». opts: {view() → snapshot.guests, now() → server millis}. */
+/** «Sổ khách quý». opts: {view() → snapshot.guests, now() → server millis, frame?: {state(key), wear(key, on)}}. */
 export function openGuestBook(opts, tab = 'book') {
  const content = el('div', {class: 'soil-guide-body guest-book-body'});
  const seg = el('div', {class: 'creature-seg soil-guide-seg', role: 'tablist', 'aria-label': 'Sổ khách quý'});
  let current = tab, open = null;
- const ctx = {now: opts.now, get open() { return open; }, pick: i => { open = i; show(current); }};
+ const ctx = {now: opts.now, get open() { return open; }, pick: i => { open = i; show(current); },
+  // A full set's Khung Floo, worn from its page (opts.frame {state(key), wear(key, on)}).
+  frame: key => opts.frame?.state(key) ?? null, wear: (key, on) => opts.frame.wear(key, on).then(() => show(current))};
  const show = id => {
   current = id;
   content.replaceChildren(...(id === 'guide' ? guideTab() : bookTab(opts.view(), ctx)));

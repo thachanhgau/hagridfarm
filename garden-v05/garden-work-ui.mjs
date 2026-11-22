@@ -1,9 +1,9 @@
 // Level-500 roadmap P5 (§11): «Việc của bác Hagrid» — Đơn hàng (snapshot.orders, action deliverOrder),
 // Thông thạo cây (snapshot.mastery) and Cúp Nhà (snapshot.houseCup). Only with a wallet: the server
 // draws the orders, counts the mastery and the cup; this panel shows them.
-import {$,el,num,cropVisualKind,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=26.53';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.53';
-import {CROP,CREATURE} from './balance-data.mjs?v=26.53';
+import {$,el,num,cropVisualKind,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=26.54';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=26.54';
+import {CROP,CREATURE} from './balance-data.mjs?v=26.54';
 
 const HOUSE_COLORS = Object.freeze({gryffindor:'#C75B4B',hufflepuff:'#FFC36B',ravenclaw:'#3E3B70',slytherin:'#3F6A45'}); // palette.mjs only
 const CRAFTED = Object.freeze({insects:'Côn trùng',fish:'Cá nhỏ',goldfish:'Cá vàng',elf_hat:'Nón len gia tinh',elf_sock:'Vớ len gia tinh'}); // = mobile-game labels
@@ -82,7 +82,8 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
  // Khung Floo earned here (owner 23/10/2026): worn on Mạng Floo through the Hẻm Xéo frame slot.
  function frames(snap,kind){
   const view=snap.flooFrames;if(!view)return [];
-  const list=view.frames.filter(f=>[].concat(kind).includes(f.kind));if(kind==='xmas'&&!list.length)return []; // Giáng sinh frames only once earned or begun
+  // Giáng sinh frames only once earned or begun; Bí rợ and Sổ khách quý frames only once earned (their own boxes show the way there).
+  const list=view.frames.filter(f=>[].concat(kind).includes(f.kind)&&(!['pumpkin','guest'].includes(f.kind)||f.unlocked));if(!list.length)return [];
   return [el('p',{class:'sheet-label',text:'Khung Floo'}),
    el('div',{class:'work-frames'},list.map(f=>{
     const worn=view.worn===f.key;
@@ -140,7 +141,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
    const b=el('button',{type:'button',class:'gp-tab','aria-pressed':String(tab===id),onclick:()=>{tab=id;render();}});b.append(pixelIcon(glyph,2),el('span',{text:name}));return b;
   }));
   if(!snap?.orders){body.replaceChildren(el('p',{class:'meta',text:'Việc của bác Hagrid cần kết nối tài khoản.'}));return;}
-  body.replaceChildren(...(tab==='orders'?[...orders(snap),...hard(snap),...milestone(snap),...frames(snap,['challenge','level'])]:tab==='mastery'?mastery(snap):[...cup(snap),...frames(snap,'xmas')])); // 25.0 S5: level frames under the orders; S7: Giáng sinh frames under the cup
+  body.replaceChildren(...(tab==='orders'?[...orders(snap),...hard(snap),...milestone(snap),...frames(snap,['challenge','level'])]:tab==='mastery'?mastery(snap):[...cup(snap),...frames(snap,['xmas','pumpkin','guest'])])); // 25.0 S5: level frames under the orders; S7: Giáng sinh frames under the cup
  }
  return {
   open(t){if(t==='orders'||t==='mastery'||t==='cup')tab=t;render();dialog.showModal();},

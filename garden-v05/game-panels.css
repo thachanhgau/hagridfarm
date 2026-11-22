@@ -382,6 +382,14 @@
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-cup-slytherin"]{border-color:#A6B1AE;background:#17301F}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-cup-tan-suc"]{border-color:#E2B866;background:#2C2214;box-shadow:0 0 0 2px #1A1410,0 0 0 4px #E2B866}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-tan-suc"]{border-color:#ED8A45;border-top-color:#71934B;background:#3A2618}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-bi-ro"]{border-color:#ED8A45;border-top-color:#71934B;background:#2B1A0C}
+#gameShell #hagridWork .work-frame-swatch[data-frame^="hagrid-khach-"]{background:#2A1D16}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-khach-1"]{border-color:#D6D8BF}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-khach-2"]{border-color:#A57554}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-khach-3"]{border-color:#A6B1AE}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-khach-4"]{border-color:#C75B4B}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-khach-5"]{border-color:#70A8B6}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-khach-6"]{border-color:#FFC36B}
 #gameShell #hagridWork .work-frame-swatch[data-frame^="hagrid-tan-suc-"]{border-color:var(--ts);background:radial-gradient(circle at 0 0,color-mix(in srgb,var(--ts) 30%,transparent),transparent 70%),#1A1524}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-tan-suc-1000"]{--ts:#C98A52}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-tan-suc-2000"]{--ts:#C9D1D6}
@@ -867,7 +875,7 @@
 #gameShell :is(.pumpkin-action,.pumpkin-feed){display:grid;gap:2px;padding:8px 10px;border:0;border-radius:6px;background:#2E5446;color:#E8F0ED;text-align:left;font:inherit;cursor:pointer}
 #gameShell :is(.pumpkin-action,.pumpkin-feed) small{color:#C9D6D0}
 #gameShell .pumpkin-action:disabled{opacity:.55;cursor:default}
-#gameShell :is(.pumpkin-claim,.pumpkin-plant){display:block;width:100%;margin:0 0 10px}
+#gameShell :is(.pumpkin-claim,.pumpkin-plant,.pumpkin-frame){display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 10px}
 #gameShell .pumpkin-weeks{margin:0 0 8px}
 #gameShell .pumpkin-board{display:grid;gap:6px;margin:6px 0 0;padding:0;list-style:none}
 #gameShell .pumpkin-board.is-mine{margin-top:10px}
@@ -1004,7 +1012,7 @@
 #gameShell .guest-scene-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 #gameShell .guest-page-chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:8px;background:#f3e6c4;color:#3b2a1c;font-size:13px;font-weight:700}
 #gameShell .guest-page-chip.is-frame{background:#F5D69A}
-#gameShell .guest-book-button,#gameShell .guest-bow,#gameShell .guest-back{min-height:36px;padding:0 12px}
+#gameShell .guest-book-button,#gameShell .guest-bow,#gameShell .guest-back,#gameShell .guest-frame{min-height:36px;padding:0 12px}
 #gameShell .guest-today,#gameShell .guest-book-count,#gameShell .guest-book-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
 #gameShell .guest-today strong,#gameShell .guest-book-count strong,#gameShell .guest-book-head strong{color:#F5D69A;font-size:14px}
 #gameShell .guest-today small,#gameShell .guest-book-count small{color:#C9D6D0;font-size:12px;text-align:right}

@@ -1,8 +1,8 @@
 // Mở rộng 2 phần B «Bí rợ bự chảng» (HPVN docs/garden/expansion-2-plan.md §3, server functions/games/garden-pumpkin-core.js).
 // The server owns the week, every kilogram, the cracks, the board and the prizes; the game draws snapshot.pumpkin and
 // sends {action:'pumpkin', care, item?, target?}. «Đuổi ma lùm» is Part A's throw on the gnome sitting on the patch.
-import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.53';
-import {iconButton} from './pixel-icons.mjs?v=26.53';
+import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.54';
+import {iconButton} from './pixel-icons.mjs?v=26.54';
 
 const DAY = 86_400_000;
 // Hut yard, on the grass south-east of the owl post (col 1 row 8), just north of Nền 5: clear of the owl, Hagrid, every
@@ -104,6 +104,9 @@ function careTab(tray, ctx) {
    el('span', {class: `pumpkin-dot is-${d.state}`, title: `${d.name} · ${d.n} việc`}, [el('i'), el('small', {text: d.name})]))),
  ])];
  if (tray.claim) out.push(el('button', {type: 'button', class: 'primary pumpkin-claim', text: 'Nhận thưởng tuần đã cân', onclick: () => ctx.send({care: 'claim'})}));
+ const fr = ctx.frame('hagrid-bi-ro');
+ if (fr?.unlocked) out.push(iconButton(fr.worn ? 'close' : 'check', `${fr.worn ? 'Tháo' : 'Đeo'} ${fr.label} trên Mạng Floo`, () => ctx.wear('hagrid-bi-ro', !fr.worn),
+  {text: fr.worn ? 'Tháo khung Floo' : 'Đeo khung Floo', class: fr.worn ? 'pumpkin-frame' : 'primary pumpkin-frame'}));
  if (tray.status === 'plant') out.push(el('button', {type: 'button', class: 'primary pumpkin-plant', text: 'Gieo hạt bí', onclick: () => ctx.send({care: 'plant'})}));
  if (tray.kg !== null) out.push(el('div', {class: 'pumpkin-actions'}, tray.actions.map(a => el('button', {
   type: 'button', class: 'pumpkin-action' + (a.done ? ' is-done' : ''), disabled: !a.ready,
@@ -154,7 +157,8 @@ function guideTab(view) {
   ['Bón', 'Mỗi ngày một lần, tốn 1 sản phẩm thu từ thú (không nhận đồ mua ở tiệm), bí nặng thêm 10 tới 16 kg.'],
   ['Bỏ ngày', 'Bỏ trọn một ngày không chăm thì bí sụt một phần mười cân. Bỏ hai ngày liền thì bí nứt và cân đứng yên tới hết tuần.'],
   ['Cân bí', '20 giờ Chủ nhật cân bí, cân đóng băng. Bảng cân bí chung toàn diễn đàn; bằng cân thì ai đạt cân đó sớm hơn đứng trên. Cần cấp vườn 30 và tài khoản đủ tuổi.'],
-  ['Phần thưởng', 'Lần vào vườn sau khi cân: ai có bí nhận số trái bí ngô bằng cân chia 50 (tối đa 8). Hạng nhất, nhì, ba nhận thêm cúp vàng, bạc, đồng của tuần và khung Floo «Bí rợ bự chảng» (một lần).'],
+  ['Phần thưởng', 'Sau giờ cân, mở hộp bí và bấm «Nhận thưởng tuần đã cân»: ai có bí nhận số trái bí ngô bằng cân chia 50 (tối đa 8). Hạng nhất, nhì, ba nhận thêm cúp vàng, bạc, đồng của tuần và khung Floo «Bí rợ bự chảng» (một lần). Nút thưởng còn tới giờ cân tuần sau.'],
+  ['Khung Floo', 'Đã có khung thì bấm «Đeo khung Floo» ngay trong hộp bí để đeo trên Mạng Floo; bấm lại để tháo.'],
   ['Cổ vũ', 'Bấm «Cổ vũ» khi ghé vườn bạn hoặc ngay trên Bảng cân bí tuần này, mỗi trái bí một lần mỗi ngày. Cổ vũ chỉ đếm lượt, không cộng cân.'],
  ])];
 }
@@ -170,6 +174,9 @@ export function openPumpkin(opts, tab = 'care') {
   send: command => opts.claim({action: 'pumpkin', ...command}).then(r => { feeding = false; if (r?.ok) { opts.onDone?.(r); opts.view = opts.getView?.() ?? opts.view; } show(current); }),
   pickFeed: () => { feeding = true; show('care'); },
   gnome: () => { dialog.close(); opts.gnome?.(); },
+  // Khung Floo «Bí rợ bự chảng», worn right where it is won (opts.frame {state(key), wear(key, on)}).
+  frame: key => opts.frame?.state(key) ?? null,
+  wear: (key, on) => opts.frame.wear(key, on).then(() => show(current)),
  };
  const loadBoard = w => {
   if (boards[w]) return;
