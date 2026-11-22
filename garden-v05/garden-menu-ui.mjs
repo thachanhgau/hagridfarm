@@ -1,6 +1,6 @@
-import {el,button} from './ui-utils.mjs?v=26.46';
-import {V24_ART,navIcon} from './v24-visuals.mjs?v=26.46';
-import {pixelIcon} from './pixel-icons.mjs?v=26.46';
+import {el,button} from './ui-utils.mjs?v=26.47';
+import {V24_ART,navIcon} from './v24-visuals.mjs?v=26.47';
+import {pixelIcon} from './pixel-icons.mjs?v=26.47';
 
 // Four destinations; the garden illustration stays decorative so every target is explicit.
 export function renderGardenMenu(ctx,actions){
@@ -12,10 +12,10 @@ export function renderGardenMenu(ctx,actions){
  ]);
  root.append(art);
  for(const [id,label,glyph] of [
-  ['guide','Sổ tay','guide'],['tour','Thăm vườn','tour'],['profile','Hồ sơ','profile'],
+  ['guide','Sổ tay','guide'],['tour','Thăm vườn','tour'],['trade','Thương hội','trade'],['profile','Hồ sơ','profile'],
   ['events','Lễ hội','events'],['work','Việc bác Hagrid','work'],['acp','ACP','acp'],['settings','Cài đặt','settings'],
  ]){
-  if(!actions[id])continue; // «Việc bác Hagrid» only with a wallet; «ACP» only for HPH
+  if(!actions[id])continue; // «Việc bác Hagrid» and «Thương hội» only with a wallet; «ACP» only for HPH
   const medal=el('span',{class:'garden-menu-medal','aria-hidden':'true'});
   medal.append(navIcon(glyph));
   const b=button('',actions[id],{class:'garden-menu-node','data-menu':id,

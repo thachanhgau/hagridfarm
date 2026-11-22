@@ -1,20 +1,20 @@
-import {previewable} from "./art-preview.mjs?v=26.46";
-import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=26.46';
-import {edgeStepText} from './garden-orchard-ui.mjs?v=26.46';
-import {renderGardenMenu} from './garden-menu-ui.mjs?v=26.46';
-import {renderGardenSettings} from './garden-settings-ui.mjs?v=26.46';
-import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=26.46";
-import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=26.46";
-import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=26.46";
-import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=26.46";
-import {renderTourSection} from "./garden-tour.mjs?v=26.46";
-import {renderAchievementsSection} from "./garden-achievements.mjs?v=26.46";
-import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection,CREATURE_AFFINITY_LEVELS,AFFINITY_PETS_PER_DAY} from "./garden-events.mjs?v=26.46";
-import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=26.46";
-import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=26.46";
-import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=26.46";
-import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=26.46";
-import {runtimeImageUrl} from "./runtime-image-url.mjs?v=26.46";
+import {previewable} from "./art-preview.mjs?v=26.47";
+import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=26.47';
+import {edgeStepText} from './garden-orchard-ui.mjs?v=26.47';
+import {renderGardenMenu} from './garden-menu-ui.mjs?v=26.47';
+import {renderGardenSettings} from './garden-settings-ui.mjs?v=26.47';
+import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=26.47";
+import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=26.47";
+import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=26.47";
+import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=26.47";
+import {renderTourSection} from "./garden-tour.mjs?v=26.47";
+import {renderAchievementsSection} from "./garden-achievements.mjs?v=26.47";
+import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection,CREATURE_AFFINITY_LEVELS,AFFINITY_PETS_PER_DAY} from "./garden-events.mjs?v=26.47";
+import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=26.47";
+import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=26.47";
+import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=26.47";
+import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=26.47";
+import {runtimeImageUrl} from "./runtime-image-url.mjs?v=26.47";
 export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
@@ -726,7 +726,7 @@ export function createPanels(ctx){
   },
   menu(){
    body.append(renderGardenMenu(ctx,{
-    guide:()=>show("guide"),tour:()=>show("tour"),profile:()=>show("profile"),
+    guide:()=>show("guide"),tour:()=>show("tour"),trade:ctx.openTrade||null,profile:()=>show("profile"),
     events:()=>show("events"),settings:()=>show("settings"),work:ctx.openHagridWork||null,acp:ctx.canSaleAcp?.()?ctx.openSaleAcp:null,
    }));
   }
