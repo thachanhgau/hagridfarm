@@ -1031,4 +1031,4 @@
 #gameShell .guest-page b{color:#8B4A3F;font-size:12px}#gameShell .guest-page.is-empty{opacity:.6}
 #gameShell :is(#panel,.owl-letter) :is(.guest-set,.guest-page) :is(strong,b,span){color:#3b2a1c}#gameShell :is(#panel,.owl-letter) .guest-page b{color:#8B4A3F}#gameShell :is(#panel,.owl-letter) .guest-set small{color:#8B4A3F}
 #gameShell .guest-back>:first-child{transform:scaleX(-1)}
-.frame-notice .frame-notice-later{display:block;width:100%;margin-top:10px;font-size:13px}
+.owl-letter.frame-notice .frame-notice-later,.owl-letter.frame-notice .frame-notice-later:hover{display:block;width:100%;margin-top:10px;font-size:13px;background:#f7ecd0;color:#493524;border:1px solid #b89a63;border-radius:2px;box-shadow:0 2px #9a7e50}
