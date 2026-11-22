@@ -77,7 +77,7 @@ export function todayRows(snap, now = Date.now()) {
  }
  const pk = snap.pumpkin;
  if (pk && !pk.weighed) {
-  const n = pk.pumpkin ? pk.pumpkin.today.length : 0, m = pk.cares?.length || 4;
+  const n = pk.pumpkin ? pk.pumpkin.today.length : 0, m = pk.pumpkin ? pk.cares?.length || 4 : 1; // not sown this week: one step
   rows.push({id: 'pumpkin', label: pk.pumpkin ? 'Chăm Bí rợ' : 'Trồng Bí rợ', n, m, done: Boolean(pk.pumpkin?.cracked) || n >= m, route: 'pumpkin', icon: 'care'});
  }
  const g = snap.gnome;

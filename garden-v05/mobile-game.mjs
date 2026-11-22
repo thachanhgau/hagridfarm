@@ -885,10 +885,10 @@ function followRoute(route,id){
 }
 // Long-press (or right-click) on the chip: the «Hôm nay» card; the click that ends a long-press is swallowed.
 function bindGoalPress(chip){
- let timer=0,held=false;const open=()=>{guideEvent('today');held=openToday({snapshot:goalSnapshot(),now:Date.now()+serverOffset,follow:r=>followRoute(r)});};
- chip.addEventListener('pointerdown',()=>{held=false;clearTimeout(timer);timer=setTimeout(open,500);});
+ let timer=0,held=false;const open=()=>{guideEvent('today');return openToday({snapshot:goalSnapshot(),now:Date.now()+serverOffset,follow:r=>followRoute(r)});};
+ chip.addEventListener('pointerdown',()=>{held=false;clearTimeout(timer);timer=setTimeout(()=>{held=open();},500);});
  for(const ev of ['pointerup','pointerleave','pointercancel'])chip.addEventListener(ev,()=>clearTimeout(timer));
- chip.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(timer);if(!held)open();});
+ chip.addEventListener('contextmenu',e=>{e.preventDefault();if(!held&&!document.querySelector('dialog.today-sheet[open]'))open();});
  chip.addEventListener('click',e=>{if(held){held=false;e.stopImmediatePropagation();e.preventDefault();return;}followGoal();});
 }
 function tickTimers(){const now=logical();document.querySelectorAll('[data-until]').forEach(e=>{const remaining=Number(e.dataset.until)-now;e.textContent=remaining<=0?'Sẵn sàng nhận':(e.dataset.prefix||'')+duration(remaining);e.classList.toggle('ready-text',remaining<=0);});document.querySelectorAll('[data-ready-button]').forEach(e=>e.disabled=Number(e.dataset.readyButton)>now);}

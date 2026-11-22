@@ -113,6 +113,9 @@ test('«Hôm nay» rows: n/m per daily, done flags, nothing before unlock', () =
   assert.deepEqual(rows.map((r) => [r.id, r.n, r.m, r.done]), [
     ['owl', 1, 3, false], ['pumpkin', 1, 4, false], ['gnome', 1, 2, false], ['pond', 1, 1, true], ['hard', 1, 1, true],
   ]);
+  const unsown = snapshot();
+  unsown.pumpkin.pumpkin = null;
+  assert.deepEqual(todayRows(unsown, NOW).find((r) => r.id === 'pumpkin'), {id: 'pumpkin', label: 'Trồng Bí rợ', n: 0, m: 1, done: false, route: 'pumpkin', icon: 'care'});
   assert.deepEqual(todayRows(null), []);
   assert.deepEqual(todayRows({garden: {progression: {level: 3}}}), []);
 });
