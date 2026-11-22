@@ -1,0 +1,553 @@
+Reading additional input from stdin...
+OpenAI Codex v0.169.1
+--------
+workdir: /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2035f-4753-75e1-9672-de309039baa1
+--------
+user
+Read docs/codex-briefs/works-02.md and do exactly what it says. Use your image generation tool with the stencil docs/codex-briefs/works-02-lock-<project>.png as the FIRST reference image for each sheet, and the style references it lists after it.
+codex
+I’ll read the brief, then generate each sheet with its project stencil first and the listed style references after it.
+exec
+/bin/zsh -lc 'cat docs/codex-briefs/works-02.md' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 0ms:
+# Codex brief — «Công trình chung» redraw on coordinate locks (22/11/2026)
+
+You are Codex in the Hagrid Farm repo. You only draw masters with your image tool; Claude Code keys, cuts, measures and
+shrinks them (`garden-v05/build-works-art.mjs`). Do not edit any code, manifest or other file.
+
+## Why a redraw
+
+The first pass (`garden-v05/masters-items/works/works-*.png`, works-01) failed two owner rules:
+1. **Camera.** Gates, fences, owl houses, perches and the flower arch were drawn as flat front elevations facing the
+   screen. Several objects had no straight base on the ground grid.
+2. **Colour.** It was about twice as saturated and brighter than the garden. Measured OKLab chroma median is ~0.11 vs
+   ~0.045 for the hut, fences, sign and kitchen corner.
+
+Keep the same subjects. Use the old sheets only for *what* each object is.
+
+## Geometry (mandatory, exact)
+
+For each project, the FIRST reference is an exact geometry stencil:
+`docs/codex-briefs/works-02-lock-<hut|buckbeak|owl|fence>.png`.
+It is 1024 × 1024 on flat magenta, with a 2 × 2 grid of 512 cells.
+
+- **Output.** Same size, same cell order, same positions. Every object stands exactly where its stencil stands. Never
+  move, resize, rotate or re-centre a stencil.
+- **Camera.** The garden camera is 2:1 dimetric: azimuth 45°, elevation 30°. It is NOT true isometric 35.26°.
+  - Screen X = (column − row); screen Y = (column + row) / 2 − height.
+  - Every horizontal edge runs on slope **+0.500 or −0.500** exactly. Verticals stay vertical.
+  - No vanishing point, no front-facing elevation, no flattening of a side.
+- **Solid grey blocks** (top light, left mid, right dark) are hard geometry. Re-skin each block as the named material and
+  keep its outline and every vertex. The low slab under each object is its **plinth**: keep its two front edges as clean,
+  straight, uninterrupted lines. No grass, snow, rope, leaves or props may cross those two edges. Do not add a ground
+  tile, shadow or floor beyond the plinth.
+- **Dashed tan blocks** are a volume budget for organic or rounded parts (dome, nest, thatch, pie, figure, lantern,
+  roof). Stay inside them. You may round them.
+- Small loose details (rope coil, mallet, ladder, strawberries, jugs, lanterns hanging from a rail) may sit on the plinth
+  or hang from a solid block. They never go outside the cell's canvas, which is the area above the plinth up to the top
+  of the tallest block.
+
+## Style and colour
+
+- Match `garden-v05/environment/layers/hut.png`, `garden-v05/environment/layers/fenceNE.png`,
+  `garden-v05/environment/layers/hagrid-farm-sign.png` and `garden-v05/decor-assets/native/ev_kitchen_corner.png`:
+  - soft, richly painted pixel art
+  - warm light from the upper left
+  - thin selective dark edges in the subject's own darker colour, never pure black or white
+- **Muted, earthy, low saturation**, the same as those references:
+  - weathered grey-brown wood (#735044, #A57554, #4A3042)
+  - grey-blue stone (#687486, #A6B1AE, #41465C)
+  - dull moss (#3F6A45, #71934B)
+  - straw (#B49A66, #E7AE73)
+- Bright warm colour only where the subject glows: fire in the oven mouth, light inside lanterns. Strawberries and
+  pumpkin are dusty and muted, not neon. No hot orange wood, no candy colours.
+- Background: one flat solid pure magenta `#FF00FF`, edge to edge. Nothing magenta or hot pink inside objects.
+- No text, letters or numbers. No people. No live animals; carved wood figures are fine.
+
+## Cells
+
+Order in each sheet: top-left, top-right, bottom-left, bottom-right. Plinth material is given for each cell.
+
+**hut** — rebuilding Hagrid's hut after a storm
+1. Scaffold: four square posts, two plank platforms on the stencil boxes, a ladder leaning on the front, a rope coil.
+   Plinth: rough plank pallet.
+2. Roof shingle stacks on two logs (the two long low blocks), with a bundle of thatch tied with twine in the dashed
+   block. Plinth: plank pallet.
+3. Outdoor oven: a square stone base block; a rounded clay dome inside the dashed block, its arched mouth with a small
+   fire on the left (front-left) face; a square stone chimney on the back block. Plinth: flagstones.
+4. Decor: a tiny model of Hagrid's round stone hut with a thatched cone roof in the dashed block. Plinth: plank base.
+
+**buckbeak** — a party for Buckbeak the hippogriff
+1. Long trestle table on the stencil: top board and two trestle legs, a linen runner along the table's long axis,
+   bowls of strawberries, jugs and plates. Plinth: flagstones.
+2. Garden arch: two square posts and a top beam, all exactly on the stencil, wound with white daisies and clover
+   garlands. Plinth: flagstones.
+3. Giant pumpkin pie on a wooden board, inside the dashed block, with cream swirls and a ring of lettuce leaves.
+   Plinth: plank board.
+4. Decor: a carved wooden hippogriff (eagle head and wings, horse body) bowing, inside the dashed block. Plinth: round
+   wooden base drawn inside the square slab.
+
+**owl** — an owl house for Hedwig
+1. Two perch posts on the stencil, each with its cross-bar along the stencil direction; a few stones around each foot,
+   kept inside the plinth. Plinth: flagstones.
+2. Big woven straw nest basket in the dashed block, on a low square wooden stand (the solid block), with oat stalks and
+   dry pods. Plinth: plank pallet.
+3. Little wooden owl house on a post: a box body (solid block) with a round door hole and a perch stick on the left
+   face, and a slanted shingle roof in the dashed block, its ridge along the long axis. Plinth: flagstones.
+4. Decor: a tiny owl box on a short post, a straw tuft at its door, the roof in the dashed block. Plinth: wooden base.
+
+**fence** — mending the fence at the forest edge
+1. A pile of sharpened fence stakes lying along one axis in the large dashed block; a mallet and a rope coil in the
+   small dashed block. Plinth: plank pallet.
+2. A new closed wooden farm gate (the thin slab) between two thick posts, with iron hinges and a latch. Plinth:
+   flagstones.
+3. A short stretch of new fence: two posts and two rails on the stencil, three iron lanterns with warm light hanging from
+   the top rail. Plinth: flagstones.
+4. Decor: one old iron lantern (dashed block) hanging from the arm of a hooked wooden post, warm light inside. Plinth:
+   wooden base.
+
+## Delivery
+
+Save four PNGs, each 1024 × 1024:
+`garden-v05/masters-items/works/works-<hut|buckbeak|owl|fence>.png`. Overwrite the old ones.
+
+Before you finish, compare each output with its stencil: the plinth front corners and every solid post or rail must
+coincide within a few pixels. If one drifts, generate that sheet again with the stencil.
+
+Then write one short line per sheet to your last message (file, what is in each cell) and stop.
+
+exec
+/bin/zsh -lc 'cat /Users/thachanh/.codex/skills/.system/imagegen/SKILL.md' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+codex
+I’m using the imagegen skill for these four sheets. I’ll keep changes limited to the requested PNGs and compare each result with its stencil before saving it.
+exec
+/bin/zsh -lc 'sips -g pixelWidth -g pixelHeight /Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-ec1172b5-5810-4d4c-8001-baeda3d92e53.png' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 0ms:
+/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-ec1172b5-5810-4d4c-8001-baeda3d92e53.png
+  pixelWidth: 1254
+  pixelHeight: 1254
+
+codex
+The hut sheet is generated. The tool returned a 1254 × 1254 image despite the 1024 × 1024 request; I’ll normalize the saved size and check the stencil coordinates at delivery resolution.
+codex
+The first three sheets are generated. The Buckbeak carving extends beyond its stencil volume, and the owl nest has a stone stand where the brief calls for wood. I’ll regenerate those sheets with those corrections.
+codex
+The regenerated Buckbeak carving fits the narrow volume more closely. I’m correcting the owl and fence sheets next, then checking all four at 1024 × 1024.
+codex
+All four sheets are generated with the stencil first and the four style references after it. I’m saving 1024 × 1024 copies and checking plinth corners and rigid posts and rails against the locks.
+exec
+/bin/zsh -lc "sips -z 1024 1024 '/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-ec1172b5-5810-4d4c-8001-baeda3d92e53.png' --out 'garden-v05/masters-items/works/works-hut.png'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 33ms:
+/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-ec1172b5-5810-4d4c-8001-baeda3d92e53.png
+  /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community/garden-v05/masters-items/works/works-hut.png
+
+exec
+/bin/zsh -lc "sips -z 1024 1024 '/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-ece4280f-9f3c-4262-9ece-36ffead56049.png' --out 'garden-v05/masters-items/works/works-buckbeak.png'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 8ms:
+/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-ece4280f-9f3c-4262-9ece-36ffead56049.png
+  /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community/garden-v05/masters-items/works/works-buckbeak.png
+
+exec
+/bin/zsh -lc "sips -z 1024 1024 '/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-5847a713-0208-414d-977f-6ce8862db361.png' --out 'garden-v05/masters-items/works/works-owl.png'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 25ms:
+/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-5847a713-0208-414d-977f-6ce8862db361.png
+  /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community/garden-v05/masters-items/works/works-owl.png
+
+exec
+/bin/zsh -lc "sips -z 1024 1024 '/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-413d8735-38df-414d-98fe-e45263e64dc4.png' --out 'garden-v05/masters-items/works/works-fence.png'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 14ms:
+/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-413d8735-38df-414d-98fe-e45263e64dc4.png
+  /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community/garden-v05/masters-items/works/works-fence.png
+
+exec
+/bin/zsh -lc 'git status --short' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 0ms:
+ M garden-v05/build-works-art.mjs
+ M garden-v05/masters-items/works/works-buckbeak.png
+ M garden-v05/masters-items/works/works-fence.png
+ M garden-v05/masters-items/works/works-hut.png
+ M garden-v05/masters-items/works/works-owl.png
+?? docs/codex-briefs/works-02-last.log
+?? docs/codex-briefs/works-02-last.md
+?? docs/codex-briefs/works-02-lock-buckbeak.png
+?? docs/codex-briefs/works-02-lock-fence.png
+?? docs/codex-briefs/works-02-lock-hut.png
+?? docs/codex-briefs/works-02-lock-owl.png
+?? docs/codex-briefs/works-02.md
+?? garden-v05/build-works-locks.mjs
+?? garden-v05/works-locks.mjs
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from PIL import Image
+from collections import Counter
+for n in ['hut','buckbeak','owl','fence']:
+ p='garden-v05/masters-items/works/works-'+n+'.png'
+ im=Image.open(p).convert('RGB')
+ c=Counter(im.getdata())
+ print(n,im.size,'corners',[im.getpixel(v) for v in [(0,0),(1023,0),(0,1023),(1023,1023)]],'most common',c.most_common(3))
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'PIL'
+
+codex
+The saved sheets are 1024 × 1024, and their main plinth corners appear close to the locks. The hut sheet still looks too warm and saturated, so I’m regenerating it with a greyer palette before finishing.
+exec
+/bin/zsh -lc "sips -z 1024 1024 '/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-a165716c-08b2-4859-9fec-45d37b110272.png' --out 'garden-v05/masters-items/works/works-hut.png'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 17ms:
+/Users/thachanh/.codex/generated_images/01a2035f-4753-75e1-9672-de309039baa1/exec-a165716c-08b2-4859-9fec-45d37b110272.png
+  /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community/garden-v05/masters-items/works/works-hut.png
+
+exec
+/bin/zsh -lc 'sips -g pixelWidth -g pixelHeight garden-v05/masters-items/works/works-hut.png garden-v05/masters-items/works/works-buckbeak.png garden-v05/masters-items/works/works-owl.png garden-v05/masters-items/works/works-fence.png' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community
+ succeeded in 0ms:
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community/garden-v05/masters-items/works/works-hut.png
+  pixelWidth: 1024
+  pixelHeight: 1024
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community/garden-v05/masters-items/works/works-buckbeak.png
+  pixelWidth: 1024
+  pixelHeight: 1024
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community/garden-v05/masters-items/works/works-owl.png
+  pixelWidth: 1024
+  pixelHeight: 1024
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-community/garden-v05/masters-items/works/works-fence.png
+  pixelWidth: 1024
+  pixelHeight: 1024
+
+codex
+- `garden-v05/masters-items/works/works-hut.png` — scaffold, shingles/thatch, oven, miniature hut.
+- `garden-v05/masters-items/works/works-buckbeak.png` — feast table, flower arch, pumpkin pie, wooden hippogriff.
+- `garden-v05/masters-items/works/works-owl.png` — perches, nest, owl house, miniature owl box.
+- `garden-v05/masters-items/works/works-fence.png` — stakes/tools, closed gate, lantern fence, hanging lantern.
+tokens used
+55,446
+- `garden-v05/masters-items/works/works-hut.png` — scaffold, shingles/thatch, oven, miniature hut.
+- `garden-v05/masters-items/works/works-buckbeak.png` — feast table, flower arch, pumpkin pie, wooden hippogriff.
+- `garden-v05/masters-items/works/works-owl.png` — perches, nest, owl house, miniature owl box.
+- `garden-v05/masters-items/works/works-fence.png` — stakes/tools, closed gate, lantern fence, hanging lantern.

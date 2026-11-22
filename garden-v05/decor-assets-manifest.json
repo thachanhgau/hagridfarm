@@ -29372,10 +29372,10 @@
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 7,
-        "y": 36,
-        "w": 50,
-        "h": 58
+        "x": 10,
+        "y": 25,
+        "w": 44,
+        "h": 59
       },
       "kind": "decor",
       "collection": "event",
@@ -29385,10 +29385,10 @@
       "rotatable": true,
       "rightFile": "decor-assets/native/ev_works_hut_right.png",
       "rightBounds": {
-        "x": 7,
-        "y": 36,
-        "w": 50,
-        "h": 58
+        "x": 10,
+        "y": 25,
+        "w": 44,
+        "h": 59
       },
       "footprintTiles": [
         1,
@@ -29469,7 +29469,7 @@
         1000
       ],
       "framesIdentical": true,
-      "artRevision": "authored-works-20261122",
+      "artRevision": "authored-works-20261122-locked",
       "master": "masters-items/works/works-hut.png"
     },
     {
@@ -29480,10 +29480,10 @@
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 7,
-        "y": 32,
-        "w": 50,
-        "h": 62
+        "x": 18,
+        "y": 20,
+        "w": 29,
+        "h": 65
       },
       "kind": "decor",
       "collection": "event",
@@ -29493,10 +29493,10 @@
       "rotatable": true,
       "rightFile": "decor-assets/native/ev_works_buckbeak_right.png",
       "rightBounds": {
-        "x": 7,
-        "y": 32,
-        "w": 50,
-        "h": 62
+        "x": 17,
+        "y": 20,
+        "w": 29,
+        "h": 65
       },
       "footprintTiles": [
         1,
@@ -29577,7 +29577,7 @@
         1000
       ],
       "framesIdentical": true,
-      "artRevision": "authored-works-20261122",
+      "artRevision": "authored-works-20261122-locked",
       "master": "masters-items/works/works-buckbeak.png"
     },
     {
@@ -29588,10 +29588,10 @@
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 9,
-        "y": 22,
-        "w": 47,
-        "h": 72
+        "x": 14,
+        "y": 4,
+        "w": 36,
+        "h": 78
       },
       "kind": "decor",
       "collection": "event",
@@ -29601,10 +29601,10 @@
       "rotatable": true,
       "rightFile": "decor-assets/native/ev_works_owl_right.png",
       "rightBounds": {
-        "x": 8,
-        "y": 22,
-        "w": 47,
-        "h": 72
+        "x": 14,
+        "y": 4,
+        "w": 36,
+        "h": 78
       },
       "footprintTiles": [
         1,
@@ -29685,7 +29685,7 @@
         1000
       ],
       "framesIdentical": true,
-      "artRevision": "authored-works-20261122",
+      "artRevision": "authored-works-20261122-locked",
       "master": "masters-items/works/works-owl.png"
     },
     {
@@ -29696,10 +29696,10 @@
       "pivotX": 32,
       "pivotY": 80,
       "bounds": {
-        "x": 10,
-        "y": 22,
-        "w": 44,
-        "h": 72
+        "x": 20,
+        "y": 13,
+        "w": 27,
+        "h": 69
       },
       "kind": "decor",
       "collection": "event",
@@ -29709,10 +29709,10 @@
       "rotatable": true,
       "rightFile": "decor-assets/native/ev_works_lantern_right.png",
       "rightBounds": {
-        "x": 10,
-        "y": 22,
-        "w": 44,
-        "h": 72
+        "x": 17,
+        "y": 13,
+        "w": 27,
+        "h": 69
       },
       "footprintTiles": [
         1,
@@ -29793,7 +29793,7 @@
         1000
       ],
       "framesIdentical": true,
-      "artRevision": "authored-works-20261122",
+      "artRevision": "authored-works-20261122-locked",
       "master": "masters-items/works/works-fence.png"
     }
   ]

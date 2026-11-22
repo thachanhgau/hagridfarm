@@ -1,0 +1,75 @@
+// «Công trình chung» coordinate locks (docs/grid-fit-guideline.md §4.1, 22/11/2026). Each master cell is 512 × 512 on a
+// 1024 × 1024 sheet. A cell holds the native canvas at a fixed scale K, with the footprint centre on the canvas pivot,
+// so the importer cuts a fixed rectangle and divides by K. It never crops to the ink or fits it inside a box.
+// Projection: column (32,16), row (-32,16), height (0,-1) native px (garden-grid ISO_TILE). Boxes are in tiles from the
+// footprint centre (c, r) and native px of height (h).
+// No plinth (owner 22/11: a hard square base under every piece looks stiff): objects stand on the grass, and their own
+// solid blocks carry the axes. `measure` marks ground blocks whose front base edges are long enough to measure on the
+// exported raster ('L' = the +r face edge, 'R' = the +c face edge; tolerance 1 native px). Posts, rails and gates are
+// too thin for that and are checked against the axis overlay instead.
+import {ISO_TILE} from './garden-grid.mjs';
+
+export const CELL = 512;
+export const PART = Object.freeze({k: 3, tiles: 2, w: 160, h: 144, pivotX: 80, pivotY: 112, centre: [256, 380]});
+export const DECOR = Object.freeze({k: 4, tiles: 1, w: 64, h: 96, pivotX: 32, pivotY: 80, centre: [256, 380]});
+const post = (c, r, half, h1, h0 = 0) => ({box: [c - half, c + half, r - half, r + half, h0, h1]});
+
+// [label, spec, boxes]; a box is [c0, c1, r0, r1, h0, h1]. «free» marks shapes the artist may round over the block.
+export const LOCKS = Object.freeze({
+ hut: [
+  ['Giàn giáo gỗ', PART, [...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => post(a * 0.6, b * 0.6, 0.06, 72)),
+   {box: [-0.66, 0.66, -0.66, 0.66, 32, 36]}, {box: [-0.66, 0.66, -0.66, 0.66, 66, 70]}]],
+  ['Chồng ván lợp mái', PART, [{box: [-0.7, 0.7, -0.55, -0.35, 0, 8]}, {box: [-0.7, 0.7, 0.35, 0.55, 0, 8], measure: 'L'},
+   {box: [-0.62, 0.15, -0.6, 0.6, 8, 28]}, {box: [0.22, 0.7, -0.5, 0.5, 8, 30], free: true}]],
+  ['Lò nướng ngoài trời', PART, [{box: [-0.6, 0.6, -0.6, 0.6, 0, 20], measure: 'LR'}, {box: [-0.5, 0.5, -0.5, 0.5, 20, 54], free: true},
+   {box: [-0.46, -0.24, -0.46, -0.24, 54, 76]}]],
+  ['Mô hình chòi bác Hagrid', DECOR, [{box: [-0.3, 0.3, -0.3, 0.3, 0, 22], free: true}, {box: [-0.34, 0.34, -0.34, 0.34, 22, 42], free: true}]],
+ ],
+ buckbeak: [
+  ['Bàn tiệc dài', PART, [{box: [-0.66, -0.56, -0.3, 0.3, 0, 24]}, {box: [0.56, 0.66, -0.3, 0.3, 0, 24], measure: 'R'}, {box: [-0.8, 0.8, -0.36, 0.36, 24, 28]}]],
+  ['Cổng hoa', PART, [post(0, -0.66, 0.1, 80), post(0, 0.66, 0.1, 80), {box: [-0.13, 0.13, -0.82, 0.82, 80, 88]}]],
+  ['Bánh bí ngô khổng lồ', PART, [{box: [-0.75, 0.75, -0.75, 0.75, 0, 4], free: true}, {box: [-0.6, 0.6, -0.6, 0.6, 4, 20], free: true}]],
+  ['Tượng Buckbeak nhỏ', DECOR, [{box: [-0.26, 0.26, -0.26, 0.26, 0, 6], free: true}, {box: [-0.22, 0.22, -0.14, 0.14, 6, 54], free: true}]],
+ ],
+ owl: [
+  ['Cột gỗ cho cú đậu', PART, [post(-0.4, 0.35, 0.07, 84), {box: [-0.8, -0.02, 0.29, 0.41, 78, 84]},
+   post(0.35, -0.4, 0.07, 60), {box: [0.29, 0.41, -0.8, -0.02, 54, 60]}]],
+  ['Ổ rơm', PART, [{box: [-0.55, 0.55, -0.55, 0.55, 0, 24], measure: 'LR'}, {box: [-0.62, 0.62, -0.62, 0.62, 24, 48], free: true}]],
+  ['Mái chuồng cú', PART, [post(0, 0, 0.08, 52), {box: [-0.42, 0.42, -0.36, 0.36, 52, 82]}, {box: [-0.48, 0.48, -0.44, 0.44, 82, 96], free: true}]],
+  ['Chuồng cú nhỏ', DECOR, [post(0, 0, 0.06, 38), {box: [-0.24, 0.24, -0.2, 0.2, 38, 58]}, {box: [-0.28, 0.28, -0.25, 0.25, 58, 66], free: true}]],
+ ],
+ fence: [
+  ['Đống cọc rào', PART, [{box: [-0.72, 0.5, -0.55, 0.25, 0, 26], free: true}, {box: [0.3, 0.7, 0.35, 0.7, 0, 9], free: true}]],
+  ['Cổng gỗ mới', PART, [post(0, -0.73, 0.13, 74), post(0, 0.73, 0.13, 74), {box: [-0.04, 0.04, -0.6, 0.6, 6, 58]}]],
+  ['Đèn lồng treo rào', PART, [post(-0.75, 0, 0.1, 80), post(0.75, 0, 0.1, 80),
+   {box: [-0.86, 0.86, -0.06, 0.06, 70, 78]}, {box: [-0.86, 0.86, -0.05, 0.05, 22, 28]}]],
+  ['Đèn lồng bác Hagrid', DECOR, [post(0, 0, 0.07, 64), {box: [-0.07, 0.36, -0.05, 0.05, 56, 61]}, {box: [0.2, 0.36, -0.08, 0.08, 32, 52], free: true}]],
+ ],
+});
+
+/** Master-pixel point of (c, r) tiles from the footprint centre and h native px up, in a cell at (left, top). */
+export function project(spec, [left, top], c, r, h) {
+ const {k, centre: [cx, cy]} = spec, hx = ISO_TILE.width / 2, hy = ISO_TILE.height / 2;
+ return [left + cx + (c - r) * hx * k, top + cy + (c + r) * hy * k - h * k];
+}
+/** The native canvas inside the cell, in master px: what the importer cuts. */
+export const canvasRect = spec => ({left: spec.centre[0] - spec.pivotX * spec.k, top: spec.centre[1] - spec.pivotY * spec.k, width: spec.w * spec.k, height: spec.h * spec.k});
+/** Native front base edges to measure: [{side, a, b}] with a left of b, from the boxes marked `measure`. */
+export function measuredEdges(spec, boxes) {
+ const p = (c, r) => [spec.pivotX + (c - r) * ISO_TILE.width / 2, spec.pivotY + (c + r) * ISO_TILE.height / 2], out = [];
+ for (const {box: [c0, c1, r0, r1], measure = ''} of boxes) {
+  if (measure.includes('L')) out.push({side: 'L', a: p(c0, r1), b: p(c1, r1)});
+  if (measure.includes('R')) out.push({side: 'R', a: p(c1, r1), b: p(c1, r0)});
+ }
+ return out;
+}
+
+// Visible faces of a box (viewer looks from +c/+r): top, the +r face (left, mid tone), the +c face (right, dark tone).
+export function boxFaces(spec, cell, [c0, c1, r0, r1, h0, h1]) {
+ const P = (c, r, h) => project(spec, cell, c, r, h);
+ return [
+  {tone: 'top', pts: [P(c0, r0, h1), P(c1, r0, h1), P(c1, r1, h1), P(c0, r1, h1)]},
+  {tone: 'left', pts: [P(c0, r1, h0), P(c1, r1, h0), P(c1, r1, h1), P(c0, r1, h1)]},
+  {tone: 'right', pts: [P(c1, r0, h0), P(c1, r1, h0), P(c1, r1, h1), P(c1, r0, h1)]},
+ ];
+}

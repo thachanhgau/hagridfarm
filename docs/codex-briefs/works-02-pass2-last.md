@@ -1,0 +1,4 @@
+- `garden-v05/masters-items/works/works-hut.png` — scaffold, shingles/thatch, oven, miniature hut.
+- `garden-v05/masters-items/works/works-buckbeak.png` — feast table, flower arch, pumpkin pie, wooden hippogriff.
+- `garden-v05/masters-items/works/works-owl.png` — perches, nest, owl house, miniature owl box.
+- `garden-v05/masters-items/works/works-fence.png` — stakes/tools, closed gate, lantern fence, hanging lantern.
