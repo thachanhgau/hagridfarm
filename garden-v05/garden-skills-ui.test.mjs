@@ -63,8 +63,8 @@ test('receipt and passive lines', () => {
   assert.match(skillText({species: 'bowtruckle', plotIndex: 0, crops: 1, cutMs: 9_000_000, left: 0}), /chín sớm tới 2 giờ 30 phút/);
   assert.match(skillText({species: 'fwooper', cheered: ['a', 'b'], gain: 12, lifted: ['a'], capped: [], left: 0}), /2 bé thêm 12 tâm trạng \(1 bé buồn thêm 24\)/);
   assert.match(skillText({species: 'dragon', plotIndex: 0, gnome: true, left: 1}), /ma lùm chạy mất/);
-  assert.match(skillText({species: 'merfolk', lots: 2, cells: 5, cleaned: true, items: {fish: 6, silver_kelp: 5}, fed: ['puffskein'], left: 0}), /hát: gặt 2 ô cá chép, 5 ô Ruộng nước, \+11 vào kho, nước hồ hết đục, 1 bé xong bữa · còn 0 lượt/);
-  assert.match(skillText({species: 'fairy', crops: 12, trees: 3, soil: 2, left: 1}), /bụi tiên: 12 cây chín ngay, 3 cây ăn quả chín, 2 thửa hết mệt · còn 1 lượt/);
+  assert.match(skillText({species: 'merfolk', lots: 2, cells: 5, cleaned: true, items: {fish: 6, silver_kelp: 5}, fed: ['puffskein'], left: 0}), /hát: vớt 2 ô cá chép, gặt 5 ô Ruộng nước, \+11 vào kho, hồ trong lại, 1 bé xong bữa · còn 0 lượt/);
+  assert.match(skillText({species: 'fairy', crops: 12, trees: 3, soil: 2, left: 1}), /bụi tiên: 12 cây chín ngay, 3 cây ăn quả chín, 2 thửa hồi sức · còn 1 lượt/);
   const day = creatures => ({skills: {dayKey: 'd', creatures}});
   const before = day([skill('crup', {passive: true, left: 3}), skill('kappa', {passive: true})]);
   assert.deepEqual(passiveRuns(before, day([skill('crup', {passive: true, left: 2}), skill('kappa', {passive: true})])).map(r => r[0]), ['crup']);

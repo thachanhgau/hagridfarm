@@ -30,13 +30,13 @@ const WHAT=Object.freeze({
  salamander:['Vườn cháy: bé giữ an toàn vài thửa. Tuần sương giá: cây 8 giờ trong các thửa đó không chậm lớn.'],
  kappa:['Tuần hạn hán: cây 3 giờ chỉ tốn 1 Nước mỗi ô.','Tuần hạn hán: gieo cây 3 giờ không tốn Nước.'],
  porlock:['Bằng-Mã, Vong mã, Kỳ lân không bao giờ dưới 50 tâm trạng.','Bằng-Mã, Vong mã, Kỳ lân không bao giờ dưới 60 tâm trạng.'],
- merfolk:['Mọi ô cá chép và mọi ô Ruộng nước chín ngay, vào kho luôn; nước hồ hết đục.','Mọi ô cá chép và mọi ô Ruộng nước chín ngay, vào kho luôn; nước hồ hết đục. Mọi bé trong vườn đang ăn xong bữa ngay.'],
- fairy:['Cả vườn chín ngay: mọi cây đang lớn ở mọi thửa (con tự gặt).','Cả vườn chín ngay: mọi cây đang lớn ở mọi thửa (con tự gặt), cây ăn quả ở Bìa Rừng cũng chín, đất mệt ở mọi thửa được hồi lại.'],
+ merfolk:['Cá chép trong hồ được vớt hết, mọi ô Ruộng nước được gặt, tất cả vào thẳng kho. Hồ đang đục cũng trong lại. Cá vàng không tính.','Cá chép trong hồ được vớt hết, mọi ô Ruộng nước được gặt, tất cả vào thẳng kho. Hồ đang đục cũng trong lại. Cá vàng không tính. Bé nào trong vườn đang ăn cũng ăn xong bữa ngay.'],
+ fairy:['Mọi cây đang lớn trong vườn chín ngay, con chỉ việc gặt.','Mọi cây đang lớn trong vườn chín ngay, con chỉ việc gặt. Cây ăn quả ở Bìa Rừng cũng chín, thửa nào đất mệt được hồi sức.'],
 });
 // The always-on half of Người cá and Nàng tiên (server `aura`, garden-skill-core herdFloor/lordMeals, lampRank).
 const AURA=Object.freeze({
- merfolk:['Thủy quái và Ma da luôn vui tối đa, không bao giờ ốm.','Thủy quái và Ma da luôn vui tối đa, không bao giờ ốm, ăn nhanh gấp đôi.'],
- fairy:['Từ 18:00 đến 06:00: bé trên cạn không mất vui, ma lùm không cắn cây.','Từ 18:00 đến 06:00: bé trên cạn không mất vui, ma lùm không cắn cây. 18:00 bé đang buồn được lên 70 tâm trạng.'],
+ merfolk:['Thủy quái và Ma da luôn vui hết mức nên không bao giờ ốm.','Thủy quái và Ma da luôn vui hết mức nên không bao giờ ốm. Hai bé ăn xong bữa nhanh gấp đôi.'],
+ fairy:['sáng từ 18:00 đến 06:00. Trong lúc đó bé trên cạn không giảm tâm trạng, ma lùm không cắn được cây.','sáng từ 18:00 đến 06:00. Trong lúc đó bé trên cạn không giảm tâm trạng, ma lùm không cắn được cây. Đúng 18:00, bé nào đang buồn được nâng lên 70 tâm trạng.'],
 });
 // Galleon items that cast the skill once more today (garden-premium-core SKILL_ITEMS): [store id, supply, label].
 const EXTRA=Object.freeze({merfolk:['singing_shell','shellSong','Vỏ sò hát'],fairy:['fairy_dew','fairyDew','Giọt sương tiên']});
@@ -134,9 +134,9 @@ export function skillText(r){
   unicorn:()=>r.cured?`${who} chữa khỏi ${label(r.target)}${r.gain?`, thêm ${r.gain} tâm trạng`:''}`:`${label(r.target)} thêm ${r.gain} tâm trạng`,
   dragon:()=>`${who} dọn ${plot}${r.gnome?': ma lùm chạy mất':`: thiêu ${r.cleared} ô cây khô`}`,
   knarl:()=>`${who} xới ${plot}: đất hết bạc màu`,
-  merfolk:()=>{const got=Object.values(r.items||{}).reduce((a,b)=>a+b,0),bits=[r.lots?`${r.lots} ô cá chép`:'',r.cells?`${r.cells} ô Ruộng nước`:''].filter(Boolean);
-   return `${who} hát${bits.length?': gặt '+bits.join(', '):''}${got?`, +${got} vào kho`:''}${r.cleaned?', nước hồ hết đục':''}${r.fed?.length?`, ${r.fed.length} bé xong bữa`:''}`;},
-  fairy:()=>`${who} rắc bụi tiên: ${r.crops} cây chín ngay${r.trees?`, ${r.trees} cây ăn quả chín`:''}${r.soil?`, ${r.soil} thửa hết mệt`:''}`,
+  merfolk:()=>{const got=Object.values(r.items||{}).reduce((a,b)=>a+b,0),bits=[r.lots?`vớt ${r.lots} ô cá chép`:'',r.cells?`gặt ${r.cells} ô Ruộng nước`:''].filter(Boolean);
+   return `${who} hát${bits.length?': '+bits.join(', '):''}${got?`, +${got} vào kho`:''}${r.cleaned?', hồ trong lại':''}${r.fed?.length?`, ${r.fed.length} bé xong bữa`:''}`;},
+  fairy:()=>`${who} rắc bụi tiên: ${r.crops} cây chín ngay${r.trees?`, ${r.trees} cây ăn quả chín`:''}${r.soil?`, ${r.soil} thửa hồi sức`:''}`,
  }[r.species==='mooncalf'?'bowtruckle':r.species];
  return text?text()+` · còn ${r.left} lượt hôm nay.`:'';
 }

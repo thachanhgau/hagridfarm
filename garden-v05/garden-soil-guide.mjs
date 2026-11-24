@@ -63,10 +63,10 @@ function merTab() {
   el('p', {text: 'Hai sinh vật huyền thoại có kỹ năng mạnh nhất vườn. Mời về ở mục Sinh vật; cả hai không chiếm chuồng.'}),
   rows(['Sinh vật', 'Mở ở cấp', 'Chỗ ở', 'Bữa ăn', 'Sản vật'], pair.map(x => [x.label, `Cấp ${x.level}`, home[x.id], meal(x), x.produce])),
   rows(['Kỹ năng', 'Bậc 1', 'Bậc 2'], [
-   ['Khúc hát dưới hồ (Người cá, bấm để dùng)', 'Mọi ô cá chép và mọi ô Ruộng nước được gặt ngay vào kho; nước hồ hết đục', 'Thêm: mọi sinh vật trong vườn đang ăn thì xong bữa ngay'],
-   ['Vua của hồ (Người cá, luôn bật)', 'Thủy quái và Ma da luôn vui tối đa, không bao giờ ốm', 'Thêm: Thủy quái và Ma da ăn nhanh gấp đôi'],
-   ['Bụi tiên (Nàng tiên, bấm để dùng)', 'Mọi cây đang lớn ở mọi thửa chín ngay; con tự gặt', 'Thêm: cây ăn quả ở Bìa Rừng chín ngay, đất mệt ở mọi thửa được hồi lại'],
-   ['Đèn tiên (Nàng tiên, luôn bật từ 18 giờ đến 6 giờ sáng, giờ Việt Nam)', 'Sinh vật trên cạn không mất vui ban đêm; ma lùm không cắn thửa nào', 'Thêm: sinh vật đang buồn được lên 70 điểm tâm trạng lúc 18 giờ'],
+   ['Khúc hát dưới hồ (Người cá, bấm để dùng)', 'Cá chép trong hồ được vớt hết, mọi ô Ruộng nước được gặt, tất cả vào thẳng kho; hồ đang đục cũng trong lại. Cá vàng không tính', 'Thêm: sinh vật nào trong vườn đang ăn cũng ăn xong bữa ngay'],
+   ['Vua của hồ (Người cá, luôn bật)', 'Thủy quái và Ma da luôn vui hết mức nên không bao giờ ốm', 'Thêm: Thủy quái và Ma da ăn xong bữa nhanh gấp đôi'],
+   ['Bụi tiên (Nàng tiên, bấm để dùng)', 'Mọi cây đang lớn trong vườn chín ngay, con chỉ việc gặt', 'Thêm: cây ăn quả ở Bìa Rừng cũng chín, thửa nào đất mệt được hồi sức'],
+   ['Đèn tiên (Nàng tiên, luôn bật từ 18 giờ đến 6 giờ sáng, giờ Việt Nam)', 'Sinh vật trên cạn không giảm tâm trạng ban đêm, ma lùm không cắn được cây', 'Thêm: đúng 18 giờ, sinh vật đang buồn được nâng lên 70 tâm trạng'],
   ]),
   rows(['Bậc kỹ năng', 'Điều kiện', 'Lượt mỗi ngày'], [
    ['Bậc 1', 'Sinh vật trưởng thành và gắn bó cấp 3', '1 lượt'],
