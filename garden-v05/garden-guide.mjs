@@ -124,6 +124,11 @@ export const GUIDE = Object.freeze([
     ['#buildTool'], f => f.ev.has('storeBuilding'), f => f.connected),
   L('milestone', 200, 'Thử thách mốc', 'Cấp 200, 250 tới 450 có thử thách trong Việc bác Hagrid; thắng được huy hiệu và sao trên khung Floo.',
     ['#menuButton'], f => f.ev.has('challenge'), f => f.connected),
+  // Người cá 200 / Nàng tiên 250 (docs/garden/merfolk-fairy-plan.md, owner 24/11/2026).
+  L('merfolk', 200, 'Người cá', 'Xây Hồ rong rồi mời người cá về hồ. Bé lớn và gắn bó cấp 3 thì hát «Khúc hát dưới hồ»: cả hồ gặt ngay; Thủy quái, Ma da luôn vui.',
+    ['#adoptButton', '#creatureTool', '#buildTool'], f => f.hasCreature('merfolk'), f => f.connected),
+  L('fairy', 250, 'Nàng tiên', 'Mời nàng tiên về hàng cây ven rừng. Bé lớn và gắn bó cấp 3 thì rắc «Bụi tiên»: cả vườn chín ngay; hết lượt thì dùng Giọt sương tiên.',
+    ['#adoptButton', '#creatureTool'], f => f.hasCreature('fairy'), f => f.connected),
   L('edge', 260, 'Bìa Rừng', 'Bác nhờ ba việc ở Bìa Rừng: phát lối mòn, rào bãi chăn, ươm vườn cây.',
     ['#orchardTool', '#buildTool'], f => f.built('edge_1'), f => f.connected),
   L('orchard', 260, 'Vườn cây', 'Mua cây non ở Cửa hàng, trồng vào hố; 72 giờ ra quả, «Hái quả» lấy hết một lần.',

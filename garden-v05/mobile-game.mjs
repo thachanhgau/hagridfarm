@@ -1000,7 +1000,7 @@ async function openElfCare(){
 let moodCare=null;
 async function openMoodCare(sp=species){
  if(!connected||!walletReady)return;
- moodCare??=(await import('./garden-mood-ui.mjs?v=26.55')).createMoodCare({getSnapshot:()=>wallet.snapshot,tend:(s,kind)=>serverClaim({action:'tendCreature',species:s,kind}),useSkill:(s,target)=>serverClaim({action:'skill',species:s,...(target===undefined?{}:{target})}),items,notify:message,
+ moodCare??=(await import('./garden-mood-ui.mjs?v=26.55')).createMoodCare({getSnapshot:()=>wallet.snapshot,tend:(s,kind)=>serverClaim({action:'tendCreature',species:s,kind}),useSkill:(s,target)=>serverClaim({action:'skill',species:s,...(target===undefined?{}:{target})}),usePremium:id=>serverClaim({action:'usePremium',itemId:id}),openStore:id=>openStore('all',document.activeElement,id),openGuide:tab=>openSoilGuide(tab,keepsakeView()),items,notify:message,
   onSkill:r=>{renderer?.animate(r.species==='merfolk'?'sing':'care',{species:r.species});skillMarksAt=0;petControls?.refresh();},
   labelOf:s=>E.CREATURE[s]?.label||'Norbert',bondOf:s=>wallet.snapshot?.bonding?.creatures?.find(c=>c.species===s)?.level||1,
   onTended:r=>{if(r.species!=='norbert')renderer?.animate(r.kind==='ride'?'ride':'care',{species:r.species});petControls?.refresh();}});

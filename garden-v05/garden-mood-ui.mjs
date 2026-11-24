@@ -57,7 +57,7 @@ export function tendText(tend,labelOf){
  return `${name} ${verb} · tâm trạng ${tend.mood}.`;
 }
 
-export function createMoodCare({getSnapshot,tend,useSkill,items,notify,labelOf,bondOf,onTended,onSkill}){
+export function createMoodCare({getSnapshot,tend,useSkill,usePremium,openStore,openGuide,items,notify,labelOf,bondOf,onTended,onSkill}){
  // One frame: header (portrait · name over skill · rank · close), then blocks Tâm trạng · Kỹ năng · Chăm sóc · Trò · Màu hiếm.
  const body=el('div',{class:'mood-care-body'});
  // ‹ › walk through every creature in the tray's order without closing (owner 17/11/2026).
@@ -104,7 +104,10 @@ export function createMoodCare({getSnapshot,tend,useSkill,items,notify,labelOf,b
     // Level 160+: without today's món thích the server stops mood at happy − 1 (garden-mood-core capped), skills included.
     entry.favourite&&!entry.favMeal&&entry.mood>=view.happy-1?el('p',{class:'mood-note is-warn',text:`Dừng ở ${entry.mood}: ăn món có ${CROP[entry.favourite]?.label||entry.favourite} để lên tiếp`}):null),
    // Season 2: this creature's skill block (garden-skills-card); its gold action sends action `skill`.
-   norbert?null:skillCard({species,snap,now,use:async(sp,target)=>{const res=await useSkill(sp,target);const r=res?.ok&&res.receipt?.skill;if(r){notify(skillText(r));onSkill?.(r);render();}}}),
+   norbert?null:skillCard({species,snap,now,use:async(sp,target)=>{const res=await useSkill(sp,target);const r=res?.ok&&res.receipt?.skill;if(r){notify(skillText(r));onSkill?.(r);render();}},
+    // Giọt sương tiên / Vỏ sò hát: one more cast (server usePremium); buying closes this panel for the store popup.
+    useItem:usePremium&&(async id=>{const res=await usePremium(id);if(res?.ok){notify(id==='fairy_dew'?'Giọt sương tiên: cả vườn chín ngay.':'Vỏ sò hát: người cá hát thêm một lần.');onSkill?.({species});render();}}),
+    buyItem:openStore&&(id=>{dialog.close();openStore(id);}),guide:openGuide&&(()=>openGuide('mer'))}),
    section('Chăm sóc','',el('div',{class:'mood-acts'},moodTiles({species,entry,view,bondLevel:bondOf(species),goldfish:snap?.garden?.progression?.inventory?.goldfish??0,now}).map(t=>{
     const b=el('button',{type:'button',class:'mood-act','data-kind':t.kind,disabled:!t.enabled,'aria-label':t.label+(t.state?' · '+t.state:'')},
      [pixelIcon(t.art,2),el('span',{},[el('b',{text:t.label}),t.state?el('small',{text:t.state}):null])]);

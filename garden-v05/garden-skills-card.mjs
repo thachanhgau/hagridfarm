@@ -4,6 +4,8 @@ import {el,button} from './ui-utils.mjs?v=26.55';
 import {pixelIcon} from './pixel-icons.mjs?v=26.55';
 import * as E from './progression-engine.mjs?v=26.55';
 import {skillOf,isReady,skillTargets,kneazleMarks} from './garden-skills-ui.mjs?v=26.55';
+import {MER_FAIRY_SKILLS} from './mer-fairy-art.mjs?v=26.55';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.55';
 
 // Atlas order = Codex brief docs/codex-briefs/skills-s2.md (balance order): 6 × 3 cells of 64 px.
 export const SKILL_ORDER=Object.freeze(['puffskein','bowtruckle','niffler','mooncalf','kneazle','diricawl','fwooper','hippogriff','thestral','unicorn','three-headed-dog','dragon','grindylow','crup','knarl','salamander','kappa','porlock']);
@@ -28,7 +30,17 @@ const WHAT=Object.freeze({
  salamander:['Vườn cháy: bé giữ an toàn vài thửa. Tuần sương giá: cây 8 giờ trong các thửa đó không chậm lớn.'],
  kappa:['Tuần hạn hán: cây 3 giờ chỉ tốn 1 Nước mỗi ô.','Tuần hạn hán: gieo cây 3 giờ không tốn Nước.'],
  porlock:['Bằng-Mã, Vong mã, Kỳ lân không bao giờ dưới 50 tâm trạng.','Bằng-Mã, Vong mã, Kỳ lân không bao giờ dưới 60 tâm trạng.'],
+ merfolk:['Mọi ô cá chép và mọi ô Ruộng nước chín ngay, vào kho luôn; nước hồ hết đục.','Mọi ô cá chép và mọi ô Ruộng nước chín ngay, vào kho luôn; nước hồ hết đục. Mọi bé trong vườn đang ăn xong bữa ngay.'],
+ fairy:['Cả vườn chín ngay: mọi cây đang lớn ở mọi thửa (con tự gặt).','Cả vườn chín ngay: mọi cây đang lớn ở mọi thửa (con tự gặt), cây ăn quả ở Bìa Rừng cũng chín, đất mệt ở mọi thửa được hồi lại.'],
 });
+// The always-on half of Người cá and Nàng tiên (server `aura`, garden-skill-core herdFloor/lordMeals, lampRank).
+const AURA=Object.freeze({
+ merfolk:['Thủy quái và Ma da luôn vui tối đa, không bao giờ ốm.','Thủy quái và Ma da luôn vui tối đa, không bao giờ ốm, ăn nhanh gấp đôi.'],
+ fairy:['Từ 18:00 đến 06:00: bé trên cạn không mất vui, ma lùm không cắn cây.','Từ 18:00 đến 06:00: bé trên cạn không mất vui, ma lùm không cắn cây. 18:00 bé đang buồn được lên 70 tâm trạng.'],
+});
+// Galleon items that cast the skill once more today (garden-premium-core SKILL_ITEMS): [store id, supply, label].
+const EXTRA=Object.freeze({merfolk:['singing_shell','shellSong','Vỏ sò hát'],fairy:['fairy_dew','fairyDew','Giọt sương tiên']});
+const OWN_ICON=Object.freeze({merfolk:'merfolk_song',fairy:'fairy_dust'});
 // A passive skill's daily allowance, by what it counts (cap 0 = always on).
 const UNIT=Object.freeze({diricawl:'thửa',thestral:'bé','three-headed-dog':'ma lùm',grindylow:'cá con',crup:'ma lùm'});
 export const WHY=Object.freeze({'skills-off':'Kỹ năng đang tạm tắt','fled':'Bé đang lạc trong Rừng Cấm, dụ về mới giúp được','locked':'Mở khi bé trưởng thành và gắn bó cấp 3','sick':'Bé đang ốm, khỏi bệnh mới giúp được','roaming':'Bé đang đi rông, về mới giúp được','sad':'Bé đang buồn, tâm trạng từ 50 mới giúp được'});
@@ -55,17 +67,27 @@ const picked={}; // species → the target last chosen, kept across re-renders
 
 /** The «Kỹ năng» block inside «Chăm bé»: uses left, what it gives, what blocks or comes next, then one row with the
  *  target stepper (‹ Thửa 18 ›, any number of targets) and the gold action. `use(species,target)` sends action `skill`. */
-export function skillCard({species,snap,use,now=Date.now()}){
+export function skillCard({species,snap,use,useItem,buyItem,guide,now=Date.now()}){
  const s=skillOf(snap,species);if(!s)return null;
  const what=WHAT[species]||[''],r=Math.min(s.rank,3),unit=UNIT[species];
  const count=!r?'':s.passive?(!s.cap?'Luôn bật':species==='salamander'?`Giữ ${s.cap} thửa`:`Còn ${s.left}/${s.cap} ${unit||''} hôm nay`.replace('  ',' ')):`Còn ${s.left}/${s.cap} lượt hôm nay`;
  const kids=[el('p',{class:'mood-text',text:(r>=2&&what[1])||what[0]})];
  // Wilting, ma lùm, Rừng Cấm and fire start at garden level 130 (garden-duty-core DUTY_LEVEL): before it these do nothing.
  if(r&&DUTY_ONLY.includes(species)&&(snap?.garden?.progression?.level??0)<130)kids.push(note('Có tác dụng từ vườn cấp 130','is-warn'));
+ if(r&&s.aura&&AURA[species])kids.push(note(`${s.aura}: ${AURA[species][r>=2?1:0]}`));
  if(s.blocked&&s.blocked!=='locked')kids.push(note(WHY[s.blocked]||s.blocked,'is-warn'));
  else{const next=s.blocked?NEXT[0]:NEXT[r];if(next)kids.push(note(next,s.blocked?'is-warn':''));}
  const todo=species==='kneazle'?todoLines(snap,now):[];
  if(todo.length)kids.push(note(todo.join(' · ')));
+ const extra=EXTRA[species];
+ // Out of today's charges: one more cast from a Giọt sương tiên / Vỏ sò hát in the barn, or buy one (plan §4.5).
+ if(r&&!s.blocked&&s.left<1&&extra&&useItem){
+  const [id,supply,name]=extra,stock=snap?.garden?.supplies?.[supply]||0,usage=snap?.daily?.premiumUses?.[supply],used=usage?.used||0;
+  const b=(text,fn)=>{const x=button('',fn,{class:'mood-cta'+(fn?' primary':''),disabled:!fn});x.append(skillIcon(species),el('span',{text}));return x;};
+  if(usage&&used>=usage.cap)kids.push(b(`Hôm nay đã dùng đủ ${usage.cap} ${name}`));
+  else if(stock>0)kids.push(b(`Dùng ${name} · còn ${stock}`,()=>useItem(id)));
+  else if(buyItem)kids.push(b(`Mua ${name}`,()=>buyItem(id)));
+ }
  if(isReady(s)){
   const targets=skillTargets(species,snap,now),night=vnHour(now)>=18||vnHour(now)<6;
   const go=(text,fn)=>{const b=button('',fn,{class:'mood-cta'+(fn?' primary':''),disabled:!fn});b.append(skillIcon(species),el('span',{text}));return b;};
@@ -88,9 +110,12 @@ export function skillCard({species,snap,use,now=Date.now()}){
    }
   }
  }
+ if(extra&&guide)kids.push(button('Hướng dẫn',guide,{class:'mood-cta'}));
  return section('Kỹ năng',count,kids);
 }
 export function skillIcon(species){
+ const own=MER_FAIRY_SKILLS[OWN_ICON[species]];
+ if(own)return el('img',{class:'skill-icon',src:runtimeImageUrl(own.file),alt:'',width:'32',height:'32','aria-hidden':'true',style:'background:none'});
  const i=SKILL_ORDER.indexOf(species);
  return el('span',{class:'skill-icon',style:`background-position:${-(i%6)*32}px ${-Math.floor(i/6)*32}px`,'aria-hidden':'true'});
 }
@@ -109,6 +134,9 @@ export function skillText(r){
   unicorn:()=>r.cured?`${who} chữa khỏi ${label(r.target)}${r.gain?`, thêm ${r.gain} tâm trạng`:''}`:`${label(r.target)} thêm ${r.gain} tâm trạng`,
   dragon:()=>`${who} dọn ${plot}${r.gnome?': ma lùm chạy mất':`: thiêu ${r.cleared} ô cây khô`}`,
   knarl:()=>`${who} xới ${plot}: đất hết bạc màu`,
+  merfolk:()=>{const got=Object.values(r.items||{}).reduce((a,b)=>a+b,0),bits=[r.lots?`${r.lots} ô cá chép`:'',r.cells?`${r.cells} ô Ruộng nước`:''].filter(Boolean);
+   return `${who} hát${bits.length?': gặt '+bits.join(', '):''}${got?`, +${got} vào kho`:''}${r.cleaned?', nước hồ hết đục':''}${r.fed?.length?`, ${r.fed.length} bé xong bữa`:''}`;},
+  fairy:()=>`${who} rắc bụi tiên: ${r.crops} cây chín ngay${r.trees?`, ${r.trees} cây ăn quả chín`:''}${r.soil?`, ${r.soil} thửa hết mệt`:''}`,
  }[r.species==='mooncalf'?'bowtruckle':r.species];
  return text?text()+` · còn ${r.left} lượt hôm nay.`:'';
 }
