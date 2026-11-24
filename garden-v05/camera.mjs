@@ -7,8 +7,9 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   const vr=viewport.getBoundingClientRect();
   const r=getRenderer(),b=r?.fitBounds?.(false)??r?.growthBounds?.()??{left:0,top:0,right:map.width,bottom:map.height};
   const visible=selector=>[...document.querySelectorAll(selector)].filter(e=>!e.hidden&&e.getClientRects().length).map(e=>e.getBoundingClientRect());
-  const top=Math.max(48,...visible(".hud button").map(r=>r.bottom-vr.top));
-  const docks=visible("#playDock, #selectionHint").filter(r=>r.top-vr.top>top);
+  // The visit card covers the map like the HUD on wide screens (top) and like a dock on phones (bottom).
+  const top=Math.max(48,...visible(".hud button").map(r=>r.bottom-vr.top),...visible("#tourBanner").filter(r=>r.top-vr.top<vr.height/2).map(r=>r.bottom-vr.top));
+  const docks=visible("#playDock, #selectionHint, #tourBanner").filter(r=>r.top-vr.top>top);
   const bottom=Math.max(top+60,Math.min(vr.height-8,...docks.map(r=>r.top-vr.top)));
   const left=0,right=vr.width;
   const bounds={left:b.left,right:b.right,top:b.top,bottom:b.bottom};
