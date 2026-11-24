@@ -80,7 +80,7 @@ function merTab() {
 
 /** `tab`: 'seal' | 'use' | 'soil' | 'mer'; `view`: snapshot.keepsakes (null offline: only «Đất mệt»). */
 export function openSoilGuide(tab = 'soil', view = null) {
- const tabs = [['seal', 'Ấn kỷ vật'], ['use', 'Dùng ngay'], ['soil', 'Đất mệt'], ['mer', 'Người cá, Nàng tiên']].filter(([id]) => view || id === 'soil');
+ const tabs = [['seal', 'Ấn kỷ vật'], ['use', 'Dùng ngay'], ['soil', 'Đất mệt'], ['mer', 'Cá và tiên']].filter(([id]) => view || id === 'soil');
  if (!tabs.some(([id]) => id === tab)) tab = 'soil';
  const content = el('div', {class: 'soil-guide-body'});
  const seg = el('div', {class: 'creature-seg soil-guide-seg', role: 'tablist', 'aria-label': 'Hướng dẫn'});
