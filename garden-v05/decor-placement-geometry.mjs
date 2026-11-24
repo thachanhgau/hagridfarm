@@ -1,5 +1,8 @@
 import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=26.55';
 import {KEEPSAKE_ART} from './complete-object-art.mjs?v=26.55';
+import {MER_FAIRY_KEEPSAKES} from './mer-fairy-art.mjs?v=26.55';
+// Người cá / Nàng tiên statues join KEEPSAKE_ART (complete-object-art is generated; flow-item-ui does the same, idempotent).
+Object.assign(KEEPSAKE_ART, MER_FAIRY_KEEPSAKES);
 import {inEdgeStrip,inPondLand,stageContains} from './garden-growth.mjs?v=26.55';
 
 // The scene opens one half-tile beyond the old server adapter. Keep this small
@@ -38,9 +41,9 @@ export const KEEPSAKE_DISPLAY_LAYOUT = Object.freeze([
   // Phase 3: Ma da and Ngựa lùn stand between the plaza and the south path's reserved aisle.
   {species: 'kappa', col: 14.5, row: 24, width: 1, height: 1},
   {species: 'porlock', col: 14.5, row: 26, width: 1, height: 1},
-  // Người cá, Nàng tiên (merfolk-fairy plan): the plaza's east end, past Thủy quái and Chó Crup.
-  {species: 'merfolk', col: 21.5, row: 24, width: 1, height: 1},
-  {species: 'fairy', col: 21.5, row: 26, width: 1, height: 1},
+  // Người cá, Nàng tiên (merfolk-fairy plan): the plaza's west end, past Nhím quậy and Kỳ nhông lửa.
+  {species: 'merfolk', col: 0.5, row: 24, width: 1, height: 1},
+  {species: 'fairy', col: 0.5, row: 26, width: 1, height: 1},
 ].map(Object.freeze));
 
 // Before chapter 6 opened the south field, the twelve keepsakes used one stepped

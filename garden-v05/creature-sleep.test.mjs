@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import {CREATURE} from './progression-engine.mjs';
 import {creatureRest,drawSleepSigns} from './creature-sleep.mjs';
 import {CREATURE_SLEEP_ART} from './creature-sleep-art.mjs';
-test('all 18 creatures have visible sleeping poses for all four growth ages',()=>{
- assert.deepEqual(Object.keys(CREATURE_SLEEP_ART).sort(),Object.keys(CREATURE).sort());
- for(const species of Object.keys(CREATURE))for(let stage=0;stage<4;stage++){
+// Người cá swims and Nàng tiên glows at night (mer-fairy-scene): no sleeping pose.
+const SLEEPERS=Object.keys(CREATURE).filter(sp=>sp!=='merfolk'&&sp!=='fairy');
+test('all 18 sleeping creatures have visible sleeping poses for all four growth ages',()=>{
+ assert.deepEqual(Object.keys(CREATURE_SLEEP_ART).sort(),SLEEPERS.sort());
+ for(const species of SLEEPERS)for(let stage=0;stage<4;stage++){
   const a=creatureRest({species,stage,night:true});assert.ok(a.asset.file.includes('creature-sleep/'));assert.equal(a.sleeping,true);assert.equal(a.motion,null);assert.equal(a.authoredFacing,false);
   assert.equal(a.asset.bounds.y+a.asset.bounds.h,a.asset.pivotY);
  }

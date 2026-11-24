@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PREMIUM_PRODUCTS,bundlePercent,saleTotal,saleLeft} from './premium-products.mjs?v=26.55';
 import {STORE_CATALOG,CATALOG_VERSION,storePrice} from './garden-store-catalog.mjs?v=26.55';
-import {ITEM_ART} from './item-art.mjs?v=26.55';
+import {itemArtSpec} from './flow-item-ui.mjs?v=26.55';
 import {itemArtKey} from './ui-utils.mjs?v=26.55';
 
 // Level-500 roadmap P4 (§10): what the store shows must equal what the server charges (garden-premium-core saleTotal).
 test('the premium catalog is in the store mirror with the 25.0 catalog version', () => {
- assert.equal(CATALOG_VERSION, 'garden-2026-11-17-soft-winter-100');
+ assert.equal(CATALOG_VERSION, 'garden-2026-11-24-merfolk-fairy');
  for (const item of PREMIUM_PRODUCTS) assert.deepEqual(STORE_CATALOG.find(x => x.id === item.id), storePrice(item), item.id);
  const spring = STORE_CATALOG.find(item => item.id === 'spring_water');
  assert.deepEqual([spring.stockCap, spring.usesPerDay, spring.bundles], [60, 10, true]);
@@ -33,7 +33,7 @@ test('every premium item resolves to its canonical native art identity', () => {
  for (const item of PREMIUM_PRODUCTS) {
   const key = item.kind === 'nest' ? 'premium_warm_nest' : `premium_${item.id}`;
   assert.equal(itemArtKey(item.id, {kind: item.kind}), key, item.id);
-  assert.ok(ITEM_ART[key]?.file, `Missing native art for ${key}`);
+  assert.ok(itemArtSpec(key)?.file, `Missing native art for ${key}`); // Giọt sương tiên, Vỏ sò hát: mer-fairy-art
  }
 });
 

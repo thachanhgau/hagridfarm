@@ -24,6 +24,7 @@ import {
   rectIntersects,
 } from './decor-placement-geometry.mjs';
 import {KEEPSAKE_ART} from './complete-object-art.mjs';
+import {MER_FAIRY_KEEPSAKES} from './mer-fairy-art.mjs'; // the module's own copy is merged under its ?v= URL
 
 const overlap = (left, right) => Math.max(0, Math.min(left.right, right.right) - Math.max(left.left, right.left))
   * Math.max(0, Math.min(left.bottom, right.bottom) - Math.max(left.top, right.top));
@@ -211,7 +212,7 @@ test('geometry reads saves without moving existing placed decorations', () => {
 
 test('all twelve keepsakes retain authored silhouette metadata', () => {
   for (const placement of KEEPSAKE_DISPLAY_LAYOUT) {
-    const art = KEEPSAKE_ART[placement.species];
+    const art = KEEPSAKE_ART[placement.species] ?? MER_FAIRY_KEEPSAKES[placement.species];
     assert.ok(art?.authored, placement.species);
     assert.ok(art.bounds.w > 0 && art.bounds.h > 0, placement.species);
     const rect = keepsakeSpriteRect(placement, (...at) => iso(...at, scene), {bottom: 33.5});

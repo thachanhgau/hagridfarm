@@ -10,7 +10,7 @@ import {CROP} from './progression-engine.mjs?v=26.55';
 
 export const NORBERT='norbert';
 // Play toys (roadmap §4: Đào mỏ – đồ lấp lánh, Kneazle – cuộn len, Chó ba đầu – thổi sáo cho ngủ, HP1).
-const TOYS=Object.freeze({puffskein:'Bóng bông',bowtruckle:'Que gỗ',niffler:'Đồ lấp lánh',mooncalf:'Đèn trăng',kneazle:'Cuộn len',diricawl:'Hạt dẻ',fwooper:'Chuông nhỏ',hippogriff:'Vòng gỗ',thestral:'Dây thừng',unicorn:'Vòng hoa','three-headed-dog':'Thổi sáo',dragon:'Khúc củi',grindylow:'Vỏ ốc',crup:'Ném gậy',knarl:'Quả thông',salamander:'Que củi',kappa:'Quả dưa chuột',porlock:'Bó cỏ khô',[NORBERT]:'Cuộn len đỏ'}); // grindylow: garden expansion §2.1
+const TOYS=Object.freeze({puffskein:'Bóng bông',bowtruckle:'Que gỗ',niffler:'Đồ lấp lánh',mooncalf:'Đèn trăng',kneazle:'Cuộn len',diricawl:'Hạt dẻ',fwooper:'Chuông nhỏ',hippogriff:'Vòng gỗ',thestral:'Dây thừng',unicorn:'Vòng hoa','three-headed-dog':'Thổi sáo',dragon:'Khúc củi',grindylow:'Vỏ ốc',crup:'Ném gậy',knarl:'Quả thông',salamander:'Que củi',kappa:'Quả dưa chuột',porlock:'Bó cỏ khô',merfolk:'Vỏ sò',fairy:'Bông cúc',[NORBERT]:'Cuộn len đỏ'}); // grindylow: garden expansion §2.1
 // Three tricks a species, three lessons each, one lesson a day (server LESSONS_PER_TRICK).
 export const TRICKS=Object.freeze({
  puffskein:['Lăn tròn','Thè lưỡi','Kêu rừ rừ'],bowtruckle:['Chỉ đường','Đứng im như cành','Vẫy lá'],niffler:['Đánh hơi vàng','Lộn túi','Giấu cúc áo'],
@@ -20,6 +20,7 @@ export const TRICKS=Object.freeze({
  grindylow:['Vẫy ngón dài','Lặn sâu','Thổi bong bóng'],
  crup:['Vẫy đuôi nĩa','Nhặt gậy','Đi theo bác Hagrid'],knarl:['Cuộn tròn','Xù gai','Lục lá khô'],salamander:['Bò trên củi','Phun tia lửa','Nằm trong than'], // phase 2
  kappa:['Cúi chào đổ nước','Bơi ngửa','Bắt cá bằng tay'],porlock:['Đứng hai chân','Gõ móng','Canh cổng bãi chăn'], // phase 3
+ merfolk:['Chải tóc vàng','Hát dưới trăng','Vẫy đuôi chào'],fairy:['Rắc bụi sáng','Bay vòng bông cúc','Đậu trên ngón tay'], // Người cá, Nàng tiên
  [NORBERT]:['Phì khói','Lăn tròn','Vồ cuộn len'],
 });
 const LESSONS=3;

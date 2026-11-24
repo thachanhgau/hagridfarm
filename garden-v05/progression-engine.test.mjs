@@ -85,8 +85,8 @@ function emptyCreatureProfile(level = 10) {
 
 test('approved balance exposes all crops, creatures, levels, recipes, and Vietnamese labels', () => {
   assert.equal(DB.crops.length, 32); // level-500 roadmap P3: eight bậc Tận Sức crops
-  assert.equal(DB.animals.length, 18); // phase 3: Ma da, Ngựa lùn; // garden expansion §2.1: Thủy quái; phase 2: Chó đuôi nĩa, Nhím quậy, Kỳ nhông lửa
-  assert.equal(DB.recipes.length, 41); // the two kit recipes were removed on 18/10/2026; 25.0 S2 added the two knits; + two Thủy quái meals; + two meals each phase 2; + four phase 3 meals
+  assert.equal(DB.animals.length, 20); // + Người cá, Nàng tiên; phase 3: Ma da, Ngựa lùn; // garden expansion §2.1: Thủy quái; phase 2: Chó đuôi nĩa, Nhím quậy, Kỳ nhông lửa
+  assert.equal(DB.recipes.length, 43); // + Quà của hồ, Mật hoa; the two kit recipes were removed on 18/10/2026; 25.0 S2 added the two knits; + two Thủy quái meals; + two meals each phase 2; + four phase 3 meals
   assert.equal(DB.levels.length, 500);
   assert.equal(CROP.daisy.label, 'Cúc trắng');
   assert.equal(CROP.dittany.label, 'Bạch tiễn');

@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import {createRequire} from 'node:module';
 import {COMPLETE_SCENERY,HABITAT_ART,KEEPSAKE_ART,completeObjectFiles} from './complete-object-art.mjs';
 import {CREATURE} from './progression-engine.mjs';
+import {MER_FAIRY_KEEPSAKES} from './mer-fairy-art.mjs';
 import {SPRITE_PALETTE} from './palette.mjs';
 const require=createRequire(import.meta.url),sharp=require(process.env.SHARP_MODULE||'/Users/thachanh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
 const read=file=>fs.readFile(new URL(file,import.meta.url));
@@ -14,7 +15,8 @@ const replacements=JSON.parse(await read('isometric-hd-manifest.json')).items;
 test('authored scenery, habitat props and species statuettes cover the whole backlog',()=>{
  assert.deepEqual(COMPLETE_SCENERY.map(i=>i.id).sort(),['fang','gardener_friend','herbology_greenhouse','owl_post']);
  // Art may lead the species data (pond grindylow, plan §6): every species needs both, extra art is allowed.
- for(const species of Object.keys(CREATURE))assert(HABITAT_ART[species]&&KEEPSAKE_ART[species],species);
+ // Người cá / Nàng tiên: no pen prop (the rock, the trees); their statues come from mer-fairy-art (decor-placement-geometry merges them).
+ for(const species of Object.keys(CREATURE))assert(MER_FAIRY_KEEPSAKES[species]?.authored||HABITAT_ART[species]&&KEEPSAKE_ART[species],species);
  assert.deepEqual(Object.keys(KEEPSAKE_ART).sort(),Object.keys(HABITAT_ART).sort());
  assert.equal(completeObjectFiles().length,52);assert.equal(new Set(completeObjectFiles()).size,52);
  assert(COMPLETE_SCENERY.every(i=>i.frames.length===4));
