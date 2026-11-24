@@ -33,24 +33,21 @@ export const SEASON_LETTER=Object.freeze({
 // Release note (owner rule 22/11/2026: every release, a letter from bác Hagrid, approved by the owner before it ships).
 // Shown once per account: its id goes into the server's «Sổ tay» done list (guideDone), where a newer release id replaces it.
 // A {title, text} paragraph opens with its title on its own line. Small releases: one paragraph «cập nhật và sửa lỗi».
-export const RELEASE_ID='release-26-53';
+export const RELEASE_ID='release-26-55';
+// 26.55 Người cá + Nàng tiên (docs/garden/merfolk-fairy-plan.md Phần 4), owner approved 24/11/2026.
 export const RELEASE_LETTER=Object.freeze({
  paragraphs:Object.freeze([
-  'Mấy tuần nay bác bận tối mắt, vì khu vườn của con vừa có thêm cả đống thứ mới. Bác viết hết ra đây cho con khỏi bỡ ngỡ nghen.',
-  {title:'La bàn của bác',text:'Cái nút tròn ở góc trên bên trái giờ là la bàn. Nó luôn chỉ việc cần làm nhất lúc này: cây sắp héo, quà đang chờ nhận, chương truyện đang dở, việc trong ngày. Con chạm vào là nó dẫn con tới đúng chỗ. Con nhấn giữ thì mở thẻ «Hôm nay», xem hết việc trong ngày, việc nào xong rồi thì mờ đi.'},
-  {title:'Truyện vườn bác Hagrid',text:'Từ cấp 30, bác gửi con từng chương truyện, cả thảy 26 chương, đi tới tận cấp 500. Mỗi chương mở bằng một lá thư của bác và có ba việc làm trong vườn. Làm xong thì con nhận 6 Nước phép, từ 3 tới 5 Nước suối thần và 9 hạt giống, rồi một nhân vật ghé vườn và để lại kỷ vật bày lên Kệ kỷ vật. Vườn nào đã lên cấp cao rồi cũng chơi đủ từ chương đầu tiên, lần lượt từng chương.'},
-  {title:'Thăm vườn và Hòm thư cú',text:'Bảng Thăm vườn được làm lại cho gọn. Ngay đầu bảng là Hòm thư cú của con. Ai ghé vườn, chăm giúp, dập lửa giúp, thả tim, để lại lời nhắn hay gửi quà, cú đều mang thư về. Thư được xếp theo từng ngày, và mỗi ngày có một tin báo trên Mạng Floo.'},
-  'Khi ghé vườn bạn, mỗi ngày con được để lại một lời nhắn, tối đa 120 ký tự, và thả một trái tim. Lời nhắn mới nhất hiện trong Sổ lưu bút của khu vườn đó cho khách sau cùng đọc.',
-  'Con tìm được vườn bạn theo tên. Các thẻ Gần đây, Bạn vườn, Ai ghé tôi, Nhiều tim và Nhờ giúp giúp con biết ai hay qua lại và ai đang cần giúp.',
-  {title:'Tặng đồ',text:'Từ cấp 30, khi con đã gặt vụ nông sản đầu tiên, con tặng bạn được món có trong Kho hoặc hạt giống. Quà nằm trong Hòm thư cú tới khi bạn bấm «Nhận», không bao giờ mất.'},
-  {title:'Thương hội',text:'Con treo món lên Chợ để đổi lấy món khác, hoặc bán lấy Galleons. Đổi đồ thì không mất phí. Bán thì Thương hội giữ phí 20 phần trăm giá bán. Mỗi người treo cùng lúc tối đa 20 món, món treo không hết hạn và gỡ xuống lúc nào cũng được. Kỷ vật Truyện vườn, đồ của Công trình chung và trang Sổ khách quý thì gắn với vườn của con, không treo được và không tặng được.'},
-  {title:'Cú nhờ việc',text:'Mỗi ngày con nhờ được hai việc, ví dụ «Cần 10 Dâu tây cho Đơn hàng». Bạn vườn thấy việc của con trong thẻ «Nhờ giúp» và gửi đồ qua. Người giúp được bác viết thư cảm ơn, được tim vàng, và nếu giúp từ 5 món trở lên thì được 10 điểm Cúp Nhà, tối đa 30 điểm mỗi ngày.'},
-  {title:'Công trình chung',text:'Mỗi tuần bác rủ cả xóm làm chung một công trình, như sửa hàng rào bìa rừng hay dựng lại chòi sau bão. Ai cũng góp nông sản và sản vật trong Kho. Đủ mỗi mốc là một phần công trình hiện ra cạnh chòi trong vườn của mọi người, chạm vào là mở bảng công trình. Con góp đủ phần của con thì nhận một món trang trí giữ mãi. Bảng «Ghi công» ghi tên những người góp nhiều nhất.'},
-  {title:'Thẻ tem cú',text:'Ngày nào con chăm vườn thì được đóng một con tem. Đủ 5 trong 7 ngày của tuần, không cần liền nhau, con mở được rương tuần: 60 Nước, 3 Nước phép, và từ cấp 30 có thêm 1 Nước suối thần.'},
-  {title:'Khách quý ghé vườn',text:'Từ cấp 10, mỗi ngày có một vị khách ghé vườn con chừng hai tiếng, vào khoảng từ 6 giờ sáng tới 9 giờ tối: Hedwig, Fang, Buckbeak, Neville hoặc Luna. Con chạm vào khách để xem một cảnh nhỏ và ghi một trang vào Sổ khách quý. Gặp khách ở vườn bạn thì mỗi ngày được ghi thêm một trang. Sổ có 24 trang, đủ mỗi bộ 4 trang là con có một khung Floo mới.'},
-  {title:'Sổ tay',text:'Sổ tay có thêm bài cho mọi thứ mới ở trên, mở dần theo cấp của con. Mấy câu báo khi biểu diễn cũng được bác viết lại cho ngắn gọn.'},
-  'Bác sửa thêm vài lỗi nhỏ cho vườn chạy êm hơn. Có gì chưa rõ thì con mở Sổ tay hay bấm «Hướng dẫn» trong từng bảng nghen.',
+  'Hồi giờ bác cứ thắc mắc sao hồ với bìa rừng nhà con rộng vậy mà vắng khách. Giờ thì có hai vị khách quý chịu về ở hẳn với con rồi đó.',
+  {title:'Người cá',text:'Từ cấp 200, con xây Hồ rong (bậc hồ thứ hai) xong là mời được người cá về hồ, ở chung với Thủy quái và Ma da. Bé hay ngồi trên mỏm đá bờ hồ. Bé ăn «Quà của hồ» nấu từ 6 Cá nhỏ và 3 Tảo bạc, và để lại Ngọc trai hồ.'},
+  {title:'Nàng tiên',text:'Từ cấp 250, con mời được nàng tiên về hàng cây ven rừng phía bắc vườn. Nàng không cần chuồng. Nàng ăn «Mật hoa» nấu từ 3 Cúc trắng và 3 Dâu tây, và để lại Bụi tiên. Vườn con có «Ươm vườn cây» thì nàng bay qua mấy gốc cây ăn quả chơi.'},
+  {title:'Tài của hai bé',text:'Bé lớn rồi và thân với con tới gắn bó cấp 3 là có tài, mỗi ngày nhờ được một lượt. Người cá hát một khúc là cá chép dưới hồ lên lưới hết, Ruộng nước gặt xong, bỏ thẳng vô kho cho con. Nàng tiên rắc một nắm bụi tiên là cây đang lớn khắp vườn chín hết, con chỉ việc ra gặt.'},
+  'Hai bé còn có tài lúc nào cũng có. Có người cá ở đó thì Thủy quái với Ma da lúc nào cũng vui, chẳng bao giờ ốm. Đêm nào nàng tiên cũng thắp đèn từ 6 giờ chiều tới 6 giờ sáng: mấy bé trên cạn giữ nguyên tâm trạng, ma lùm không dám mò vô cắn cây.',
+  'Thân tới gắn bó cấp 5 và dạy đủ ba trò thì mỗi ngày nhờ được hai lượt, mà tài cũng lớn hơn. Người cá hát xong thì bé nào trong vườn đang ăn dở cũng ăn xong luôn. Nàng tiên rắc bụi thì cây ăn quả ở Bìa Rừng chín theo, thửa nào đất mệt cũng khỏe lại.',
+  {title:'Vỏ sò hát và Giọt sương tiên',text:'Hết lượt trong ngày mà con còn muốn nhờ thì mua ở cửa hàng. Vỏ sò hát giá 2.500 Galleon, cho người cá hát thêm một lần. Giọt sương tiên giá 4.500 Galleon, cho nàng tiên rắc thêm một lần. Mỗi món dùng tối đa 2 lần mỗi ngày, trong kho giữ tối đa 10 món. Nút dùng hay mua nằm ngay trong thẻ kỹ năng ở «Chăm bé».'},
+  'Bé nào đang buồn, đang ốm hay đi lạc thì không giúp được. Mà có bị từ chối thì món với Galleon của con vẫn còn nguyên, khỏi lo. Ngọc trai hồ với Bụi tiên thì không tặng hay treo lên Thương hội được đâu.',
+  {title:'Sổ tay',text:'Sổ tay có thêm bài Người cá và Nàng tiên. Con bấm «Hướng dẫn» trong thẻ kỹ năng, mở tab «Cá và tiên» là thấy đủ bảng nghen.'},
  ]),
+ postscript:'Tái bút: Người cá hát dưới nước thì hay, mà ngoi lên khỏi mặt nước là nghe rợn tóc gáy. Con cứ để bé hát dưới hồ nghen.',
  signature:'Hagrid',
 });
 const PLACEHOLDER_NAMES = new Set(['', 'Người làm vườn', 'Thành viên thử nghiệm', 'Xem thử · không lưu']);
