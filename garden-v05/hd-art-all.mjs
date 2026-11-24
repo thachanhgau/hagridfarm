@@ -4,6 +4,9 @@ import * as M from './mer-fairy-art.mjs?v=26.55';
 const hd={};
 for(const set of [M.MER_FAIRY_CREATURES,M.MER_FAIRY_SUBMERGED])for(const a of Object.values(set))for(const side of ['right','left'])
  a.frames[side].forEach((f,i)=>{const h=a.hd?.[side]?.[i];if(h)hd[f.file]={file:h.file,density:2,width:f.width,height:f.height};});
+// Native atlas → the 2× atlas build-mer-fairy-hd-atlas lays out the same way (the scene draws atlas frames).
+for(const [species,a] of Object.entries(M.MER_FAIRY_CREATURES))for(const side of ['right','left']){const f=a.atlases[side].frames,w=Math.max(...f.map(r=>r.atlasRect.x+r.atlasRect.w)),h=Math.max(...f.map(r=>r.atlasRect.y+r.atlasRect.h));
+ hd[a.atlases[side].file]={file:`decor-assets/hd-mer-fairy/${species}/${side}-atlas.png`,density:2,width:w,height:h};}
 for(const set of [M.MER_FAIRY_SCENERY,M.MER_FAIRY_ITEMS,M.MER_FAIRY_SKILLS,M.MER_FAIRY_KEEPSAKES])for(const a of Object.values(set))
  if(a.hd)hd[a.file]={file:a.hd,density:2,width:a.width,height:a.height};
 export const HD_ART=Object.freeze({...BASE,...hd});

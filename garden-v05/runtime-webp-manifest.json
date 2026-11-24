@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "6bf6221deee7",
+  "revision": "256c2eefaea6",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -7572,6 +7572,16 @@
       "sha256": "ca260d752433da661aded0648754bab845454729960135a21f15376da2ce273c"
     },
     {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-atlas.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-atlas.webp",
+      "width": 768,
+      "height": 1152,
+      "sourceBytes": 95890,
+      "bytes": 60468,
+      "sourceSha256": "ea30a2f3e4809031799ff944da7d8fe6ddba507b144a0017df3cbe7a6100522b",
+      "sha256": "59f13e4ae97320ea0d3d52321b12339f40934e83423c8d8183a4b2ce97a9f579"
+    },
+    {
       "source": "decor-assets/hd-mer-fairy/fairy/left-care-01.png",
       "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-care-01.webp",
       "width": 192,
@@ -7810,6 +7820,16 @@
       "bytes": 3070,
       "sourceSha256": "1a41e2a13a490e09a48262538f3b53d0f4276017dfe87518260de17b691d5a8a",
       "sha256": "d5d0ac6f005f729cab3c82128fdb6f63f5c1b839c77c6a1356c2789a258c2383"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-atlas.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-atlas.webp",
+      "width": 768,
+      "height": 1152,
+      "sourceBytes": 95749,
+      "bytes": 60694,
+      "sourceSha256": "d5696070d7e255214b9e849074a1ad44db0032d0177ad04430be32e3ef295baa",
+      "sha256": "df745d75a29131eef93e47392f395fa071b3c2d42ac266d95d04fedf3cb0dba2"
     },
     {
       "source": "decor-assets/hd-mer-fairy/fairy/right-care-01.png",
@@ -8052,6 +8072,16 @@
       "sha256": "a172dd7e1a2688ed11772c1620d7d26071d26fbe258bd9ff5eba7dd0bed6640d"
     },
     {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-atlas.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-atlas.webp",
+      "width": 1024,
+      "height": 1280,
+      "sourceBytes": 164569,
+      "bytes": 102206,
+      "sourceSha256": "6c914323a290a31bb925dbf73127bfb6f6df9d9e72bc4ec74dda2d6e53f89c94",
+      "sha256": "711992caa19fc73c86575e1a233859a7550027a61672439b038275948bd2a304"
+    },
+    {
       "source": "decor-assets/hd-mer-fairy/merfolk/left-care-01.png",
       "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-care-01.webp",
       "width": 256,
@@ -8250,6 +8280,16 @@
       "bytes": 2476,
       "sourceSha256": "ecb30a76f56de1d1413c85fa2f938186ca5037216bbe244d6e040616d07096ff",
       "sha256": "5d3da5dc096a0bead76bd578617bf384771ef3d12962d14fda3b7193f3cdf3d2"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-atlas.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-atlas.webp",
+      "width": 1024,
+      "height": 1280,
+      "sourceBytes": 164366,
+      "bytes": 102138,
+      "sourceSha256": "f69325d9b4bca81a81f590580ce8c1711370af3f2136b77da90a90eb0aa929ac",
+      "sha256": "cd91621f8c434681410a8aa01132ba8f35fb334459b8622d02b597ea11f01d46"
     },
     {
       "source": "decor-assets/hd-mer-fairy/merfolk/right-care-01.png",
@@ -33920,11 +33960,11 @@
     }
   ],
   "totals": {
-    "converted": 2398,
+    "converted": 2402,
     "existingWebp": 1983,
-    "originalBytes": 37667099,
-    "webpBytes": 32260348,
-    "savedBytes": 5406751,
-    "savedPercent": 14.35
+    "originalBytes": 38187673,
+    "webpBytes": 32585854,
+    "savedBytes": 5601819,
+    "savedPercent": 14.67
   }
 }

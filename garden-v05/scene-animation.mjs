@@ -8,6 +8,7 @@ const EVENT_DURATIONS = Object.freeze({
   harvest: 760,
   water: 900,
   care: 1960,
+  sing: 12000, // Người cá «Khúc hát dưới hồ»: she leaves her rock and swims while the song lasts
   ride: 3600, // 25.0 S4 «Cưỡi bay»: Bằng-Mã or Vong mã flies a loop over the garden
 });
 
@@ -22,6 +23,7 @@ const KIND_ALIASES = Object.freeze({
   water: 'water',
   care: 'care',
   ride: 'ride',
+  sing: 'sing',
 });
 
 const BREEZE_STEPS = Object.freeze([

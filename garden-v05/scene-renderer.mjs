@@ -39,6 +39,8 @@ import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDi
 import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=26.55';
 import {EDGE_SCENERY} from './edge-art.mjs?v=26.55';
 import {SUBMERGED_CREATURE_FILES,submergedCreatureFrame} from './pond-creature-art.mjs?v=26.55';
+import {MER_FAIRY_SCENERY} from './mer-fairy-art.mjs?v=26.55';
+import {MER_FAIRY_SCENE_FILES,MERFOLK_ROCK_SPOT,KELP_SPOT,ROCK_SEAT_LIFT,merfolkInWater,merfolkSwim,fairyRoute,fairyAt} from './mer-fairy-scene.mjs?v=26.55';
 import {POND_SCENERY, pondScenery, pondTier, tierScale, tierFootprint} from './garden-pond-ui.mjs?v=26.55';
 import {drawIcon} from './pixel-icons.mjs?v=26.55';
 import {
@@ -712,7 +714,7 @@ export async function createGarden(canvas, options = {}) {
   // Festival art (heroes, 'festival' store pieces) is not awaited before the first frame: it loads the first
   // time it is drawn, i.e. while its season is open or once a member has placed the piece (25.0 budget).
   // Same for event pieces (statues, Lều gia tinh, Góc bếp: drawn only once placed) and Dobby's work poses.
-  const deferredFiles = new Set(CREATURE_SLEEP_FILES.concat(Object.keys(POND_SCENERY).map(pondScenery).filter(Boolean).map((spec) => spec.file).concat([...WOODLAND_FILES, ...SUBMERGED_CREATURE_FILES, ...Object.values(EDGE_SCENERY).map((spec) => spec.file), ...Object.values(BUBBLE_FILES), ...FESTIVAL_FILES, ...elfWorkFiles(), ...norbertFiles(), ...[...decorAssets.values()].filter((a) => a.collection === 'festival' || a.collection === 'event').flatMap(decorFiles)])));
+  const deferredFiles = new Set(CREATURE_SLEEP_FILES.concat(Object.keys(POND_SCENERY).map(pondScenery).filter(Boolean).map((spec) => spec.file).concat([...WOODLAND_FILES, ...SUBMERGED_CREATURE_FILES, ...MER_FAIRY_SCENE_FILES, ...Object.values(EDGE_SCENERY).map((spec) => spec.file), ...Object.values(BUBBLE_FILES), ...FESTIVAL_FILES, ...elfWorkFiles(), ...norbertFiles(), ...[...decorAssets.values()].filter((a) => a.collection === 'festival' || a.collection === 'event').flatMap(decorFiles)])));
   const assetFiles = [...new Set([
     ...collectFiles(),
     ...completeObjectFiles(),
@@ -1343,6 +1345,56 @@ export async function createGarden(canvas, options = {}) {
     });
   }
 
+  // Người cá + Nàng tiên (mer-fairy-scene). Her moss rock on the pond's front-right bank: seated on it by day (her
+  // feet at the rock's seat), in the water at night and while singing. The fairy hovers along the north tree line and
+  // over the orchard trees once «Ươm vườn cây» stands; at night her own clip and a few lights. Both tap open her card.
+  function merFairyObjects(state, pondAt, tier, orchard, logicalNow, clock, facings) {
+    const creatures = asArray(state?.creatures), out = [];
+    const mer = creatures.find((e) => e?.species === 'merfolk'), fairy = creatures.find((e) => e?.species === 'fairy');
+    if (mer && pondAt && items.get('merfolk')) {
+      const k = tierScale(tier), [x, y] = iso(...pondAt), cy = y - 32 * footLift(orientedFootprint(tierFootprint(tier), 'right')), rx = 50 * k, ry = 18 * k;
+      const rock = MER_FAIRY_SCENERY['merfolk-rock'], rxy = [Math.round(x + MERFOLK_ROCK_SPOT[0] * rx), Math.round(cy + MERFOLK_ROCK_SPOT[1] * ry)];
+      // The pond's own art covers its bank, so both sort just after the pond (its pivot y) and draw up at the bank (hop).
+      out.push({kind: 'asset', type: 'prop', id: 'merfolk-rock', species: 'merfolk-rock', asset: {file: rock.file, width: rock.width, height: rock.height, pivotX: rock.pivotX, pivotY: rock.pivotY, bounds: rock.bounds, noSnowCap: true}, xy: [rxy[0], y + 1], hop: rxy[1] - y - 1});
+      const singing = activeAnimations.some((e) => e.species === 'merfolk' && e.kind === 'sing');
+      if (merfolkInWater({night: nightRest, singing})) {
+        const swim = merfolkSwim(clock), stage = clamp(Math.round(Number(growthFor(mer, logicalNow).stage)), 0, 3);
+        const asset = submergedCreatureFrame('merfolk', stage, clock, swim.facing);
+        if (asset) {
+          merSwimNow = {asset, xy: [Math.round(x + swim.u * rx), Math.round(cy + swim.v * ry)]};
+          out.push({kind: 'fx', id: 'merfolk-swim', type: 'creature', species: 'merfolk', item: {kind: 'creature'}, asset, xy: merSwimNow.xy, authoredFacing: true, draw: () => {}});
+        }
+      } else {
+        const actor = actorObject(mer, 0, 0, logicalNow, clock, {creatureIndex: creatures.indexOf(mer), facing: facings.merfolk});
+        actor.xy = [rxy[0], y + 1.5]; // just after the rock, so she draws over it
+        actor.hop = rxy[1] - y - 1.5 - ROCK_SEAT_LIFT;
+        out.push(actor);
+      }
+    }
+    if (fairy && items.get('fairy')) {
+      const at = fairyAt(fairyRoute({pond: Boolean(pondAt), orchard}), clock);
+      const actor = actorObject(fairy, at.col, at.row, logicalNow, clock, {creatureIndex: creatures.indexOf(fairy), facing: at.facing});
+      if (nightRest && actor.item?.clips?.night && !activeAnimations.some((e) => e.species === 'fairy')) {
+        const f = animationFrameAt(actor.item, 'night', clock, {loop: true, reducedMotion: clock === 0}), asset = f && frameAt(actor.item, f.frame, true);
+        if (asset) actor.asset = asset;
+      }
+      actor.hop = -Math.round(at.alt + (clock ? Math.sin(clock / 480) * 3 : 0));
+      out.push(actor);
+      if (nightRest) out.push({kind: 'fx', id: 'fairy-lights', xy: [actor.xy[0], actor.xy[1] + 0.1], draw: () => drawFairyLights(context, actor.xy[0], actor.xy[1] + actor.hop, clock)});
+    }
+    return out;
+  }
+  // A few twinkling lights round the fairy at night (2 px squares, added light).
+  function drawFairyLights(ctx, x, y, clock) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 6; i++) {
+      const a = clock / 900 + i * 1.047, r = 15 + 4 * Math.sin(clock / 700 + i), on = (Math.sin(clock / 300 + i * 2) + 1) / 2;
+      ctx.globalAlpha = 0.35 + 0.55 * on; ctx.fillStyle = i % 2 ? '#F5D69A' : '#B7DEE0';
+      ctx.fillRect(Math.round(x + Math.cos(a) * r) - 1, Math.round(y - 22 + Math.sin(a) * r * 0.6) - 1, 2, 2);
+    }
+    ctx.restore();
+  }
+
   // Phase 3 «Bìa Rừng»: ground art at iso(rect centre) − groundCentre (null while the deferred file loads: next frame draws it).
   function drawEdgeGround(ctx, builtIds) {
     const parts = [...(builtIds.has('edge_2') ? [['pasture', EDGE_LAYOUT.pasture]] : []), ...(builtIds.has('edge_3') ? [['orchard', EDGE_LAYOUT.orchard]] : [])];
@@ -1377,7 +1429,14 @@ export async function createGarden(canvas, options = {}) {
     }
     // Fish-lot status lives in the pond dock; coarse rectangle stand-ins obscured the pond artwork.
     // Dedicated submerged poses sit on the waterline; the collection keeps the full-body art.
-    creatures.slice(0, 2).forEach((entry, i) => {
+    // Người cá (mer-fairy-scene): her kelp garden under the water while she lives here, and her swim at night or while
+    // singing (merSwimNow, set with her tap target in merFairyObjects); the two water slots stay Thủy quái's and Ma da's.
+    if (creatures.some((entry) => entry.species === 'merfolk')) {
+      const kelp = MER_FAIRY_SCENERY['kelp-garden'];
+      drawAsset({file: kelp.file, width: kelp.width, height: kelp.height, pivotX: kelp.pivotX, pivotY: kelp.pivotY, noSnowCap: true}, Math.round(cx + KELP_SPOT[0] * rx), Math.round(cy + KELP_SPOT[1] * ry + kelp.pivotY - kelp.groundCentre.y));
+      if (merSwimNow) drawAsset({...merSwimNow.asset, noSnowCap: true}, merSwimNow.xy[0], merSwimNow.xy[1]);
+    }
+    creatures.filter((entry) => entry.species !== 'merfolk').slice(0, 2).forEach((entry, i) => {
       const sx = cx + (i ? 0.35 : -0.35) * rx, sy = cy + (i ? -2 : 3) * c;
       const age=growthFor(entry,logicalNow).stage,rest=creatureRest({species:entry.species,stage:age,night:nightRest,event:activeAnimations.find(e=>e.species===entry.species)}),sleep=rest&&imageFor(rest.asset.file)?rest.asset:null;
       const sprite = sleep||submergedCreatureFrame(entry.species,age,nightRest?0:clock,facings[entry.species]);
@@ -1872,7 +1931,7 @@ export async function createGarden(canvas, options = {}) {
   }
 
   let lastOrder = [];
-  let shelfNow = null, gnomeHits = [], nightHits = [], lastPumpkin = null, lastWorks = null, lastGuest = null, interactiveDecor = [], interactiveEarnedDecor = [], interactiveKeepsakes = [], interactivePond = [], interactiveOrchard = [], interactiveActors = [], sceneryVisible=true, reactionUntil=0;
+  let merSwimNow = null, shelfNow = null, gnomeHits = [], nightHits = [], lastPumpkin = null, lastWorks = null, lastGuest = null, interactiveDecor = [], interactiveEarnedDecor = [], interactiveKeepsakes = [], interactivePond = [], interactiveOrchard = [], interactiveActors = [], sceneryVisible=true, reactionUntil=0;
   let lastBuiltPlotCount = 0;
   // Owner 18/11/2026 (level 200): plots and pens put away (decorations.storedBuildings) are not drawn at all, so
   // their ground shows and takes decorations; their creatures stand in the open pens.
@@ -1976,7 +2035,7 @@ export async function createGarden(canvas, options = {}) {
     for (const file of options.nightPond?.kit.NIGHT_FILES ?? []) deferredFiles.add(file); // mở rộng 2 C, same
     shelfNow = options.shelf || null; // mở rộng 2 D: {kit: garden-shelf, view: snapshot.shelf or the host's}
     for (const file of shelfNow?.kit.SHELF_FILES ?? []) deferredFiles.add(file);
-    nightHits = [];
+    nightHits = []; merSwimNow = null;
     storedBuildings = new Set(asArray(options.decorations?.storedBuildings));
     const builtPlotCount = Math.min(map.plots.length, asArray(state.plots).length);
     lastBuiltPlotCount = builtPlotCount;
@@ -2065,6 +2124,7 @@ export async function createGarden(canvas, options = {}) {
       const nook = pondTierNow ? pondScenery('pond-nook') : null; // «Góc nghỉ» between the paddies and the pond
       if (nook) objects.push({kind: 'asset', type: 'prop', id: 'pond-nook', species: 'pond-nook', asset: {file: nook.file, width: nook.width, height: nook.height, pivotX: nook.pivotX, pivotY: nook.pivotY, noSnowCap: true}, xy: iso(...POND_NOOK.at)});
       if (pondTierNow && pondProp) objects.push(...pondObjects(pondProp, winterFile(pondProp.file), pondHome(map, POND_TIER_IDS.slice(0, pondTierNow)), pondTierNow, options.pond, asArray(state.creatures).filter((e) => POND_SPECIES.has(e?.species)), clock, logicalNow, creatureFacings));
+      objects.push(...merFairyObjects(state, pondTierNow && pondProp ? pondHome(map, POND_TIER_IDS.slice(0, pondTierNow)) : null, pondTierNow, hasEdge && builtIds.has('edge_3'), logicalNow, clock, creatureFacings));
       if (pondTierNow && pondProp && options.nightPond?.visitors.length) objects.push(...nightVisitorObjects(options.nightPond, pondHome(map, POND_TIER_IDS.slice(0, pondTierNow)), pondTierNow, animationClock));
     }
 
@@ -2268,7 +2328,7 @@ export async function createGarden(canvas, options = {}) {
     interactiveKeepsakes=objects.filter(o=>o.kind==='keepsake');
     interactivePond=objects.filter(o=>o.kind==='pond'||o.kind==='pond-paddy');
     interactiveOrchard=objects.filter(o=>o.type==='prop'&&String(o.id).startsWith('orchard-'));
-    interactiveActors=objects.filter(o=>o.item?.kind==='creature').map(o=>({species:o.species,xy:o.xy,asset:o.asset,facing:o.facing,authoredFacing:o.authoredFacing,affinityLevel:o.affinityLevel,guest:o.guest===true}));
+    interactiveActors=objects.filter(o=>o.item?.kind==='creature').map(o=>({species:o.species,xy:[o.xy[0]+(o.drift||0),o.xy[1]+(o.hop||0)],asset:o.asset,facing:o.facing,authoredFacing:o.authoredFacing,affinityLevel:o.affinityLevel,guest:o.guest===true}));
     lastOrder = objects.map((object) => ({id: object.id ?? object.species, x: object.xy?.[0] ?? 0, y: object.xy?.[1] ?? 0, type: object.type, species: object.species}));
     // A decoration drawn over a creature standing behind it fades, so the creature stays visible (owner 17/11/2026:
     // «tượng che mất con vong mã»): sprite boxes from pivot + bounds, faded when it covers over 15 % of the creature.
