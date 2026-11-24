@@ -57,24 +57,24 @@ function useTab(view) {
 function merTab() {
  const pair = ['merfolk', 'fairy'].map(id => DB.animals.find(x => x.id === id)).filter(Boolean);
  const meal = x => {const r = DB.recipes.find(r => r.output === x.feed); return `${r.label}: ${Object.entries(r.inputs).map(([id, n]) => `${n} ${itemDisplayName(id)}`).join(' và ')} làm ra ${r.count} phần`;};
- const home = {merfolk: 'Chung hồ với Thủy quái và Ma da, ngồi trên mỏm đá bờ hồ; cần xây Hồ rong (bậc hồ thứ hai)', fairy: 'Hàng cây ven rừng phía bắc vườn; không cần chuồng. Có «Ươm vườn cây» thì bay sang các gốc cây ăn quả'};
+ const home = {merfolk: 'Ở chung hồ với Thủy quái và Ma da, hay ngồi trên mỏm đá bờ hồ. Con phải xây Hồ rong (bậc hồ thứ hai) trước đã', fairy: 'Ở hàng cây ven rừng phía bắc vườn, khỏi cần chuồng. Con có «Ươm vườn cây» thì nàng bay qua mấy gốc cây ăn quả chơi'};
  const items = ['singing_shell', 'fairy_dew'].map(id => STORE_CATALOG.find(i => i.id === id)).filter(Boolean);
  return [
-  el('p', {text: 'Hai sinh vật huyền thoại có kỹ năng mạnh nhất vườn. Mời về ở mục Sinh vật; cả hai không chiếm chuồng.'}),
+  el('p', {text: 'Hai bé này quý lắm đó con, tài giỏi nhất vườn luôn. Con mời về ở mục Sinh vật nghen, tụi nó không chiếm chỗ trong chuồng đâu.'}),
   rows(['Sinh vật', 'Mở ở cấp', 'Chỗ ở', 'Bữa ăn', 'Sản vật'], pair.map(x => [x.label, `Cấp ${x.level}`, home[x.id], meal(x), x.produce])),
   rows(['Kỹ năng', 'Bậc 1', 'Bậc 2'], [
-   ['Khúc hát dưới hồ (Người cá, bấm để dùng)', 'Cá chép trong hồ được vớt hết, mọi ô Ruộng nước được gặt, tất cả vào thẳng kho; hồ đang đục cũng trong lại. Cá vàng không tính', 'Thêm: sinh vật nào trong vườn đang ăn cũng ăn xong bữa ngay'],
-   ['Vua của hồ (Người cá, luôn bật)', 'Thủy quái và Ma da luôn vui hết mức nên không bao giờ ốm', 'Thêm: Thủy quái và Ma da ăn xong bữa nhanh gấp đôi'],
-   ['Bụi tiên (Nàng tiên, bấm để dùng)', 'Mọi cây đang lớn trong vườn chín ngay, con chỉ việc gặt', 'Thêm: cây ăn quả ở Bìa Rừng cũng chín, thửa nào đất mệt được hồi sức'],
-   ['Đèn tiên (Nàng tiên, luôn bật từ 18 giờ đến 6 giờ sáng, giờ Việt Nam)', 'Sinh vật trên cạn không giảm tâm trạng ban đêm, ma lùm không cắn được cây', 'Thêm: đúng 18 giờ, sinh vật đang buồn được nâng lên 70 tâm trạng'],
+   ['Khúc hát dưới hồ (Người cá, con bấm thì bé hát)', 'Cá chép dưới hồ lên lưới hết, Ruộng nước gặt xong, bỏ thẳng vô kho. Hồ có đục cũng trong lại liền. Riêng cá vàng thì vẫn phải chờ đủ giờ', 'Thêm nữa: bé nào trong vườn đang ăn dở cũng ăn xong luôn'],
+   ['Vua của hồ (Người cá, lúc nào cũng có)', 'Thủy quái với Ma da lúc nào cũng vui, chẳng bao giờ ốm', 'Thêm nữa: hai đứa nó ăn mau gấp đôi'],
+   ['Bụi tiên (Nàng tiên, con bấm thì nàng rắc)', 'Cây đang lớn khắp vườn chín hết, con chỉ việc ra gặt', 'Thêm nữa: cây ăn quả ở Bìa Rừng chín theo, thửa nào đất mệt cũng khỏe lại'],
+   ['Đèn tiên (Nàng tiên, đêm nào cũng thắp từ 18 giờ tới 6 giờ sáng, giờ Việt Nam)', 'Mấy bé trên cạn giữ nguyên tâm trạng cả đêm, ma lùm không dám mò vô cắn cây', 'Thêm nữa: đúng 18 giờ, bé nào đang buồn được nàng dỗ lên 70 tâm trạng'],
   ]),
   rows(['Bậc kỹ năng', 'Điều kiện', 'Lượt mỗi ngày'], [
-   ['Bậc 1', 'Sinh vật trưởng thành và gắn bó cấp 3', '1 lượt'],
-   ['Bậc 2', 'Gắn bó cấp 5 và thuộc đủ ba trò', '2 lượt'],
-   ['Bậc 3 · Tinh thông', 'Vườn đạt cấp 1.000', '3 lượt'],
+   ['Bậc 1', 'Bé lớn rồi và thân với con tới gắn bó cấp 3', '1 lượt'],
+   ['Bậc 2', 'Gắn bó cấp 5 và con dạy đủ ba trò', '2 lượt'],
+   ['Bậc 3 · Tinh thông', 'Vườn của con lên tới cấp 1.000', '3 lượt'],
   ]),
-  rows(['Món mua bằng Galleon', 'Tác dụng', 'Giá', 'Dùng mỗi ngày', 'Giữ trong kho tối đa'], items.map(i => [i.label, i.id === 'fairy_dew' ? 'Thêm một lượt Bụi tiên hôm nay' : 'Thêm một lượt Khúc hát dưới hồ hôm nay, theo bậc của người cá', `${num(i.price)} Galleon`, `${i.usesPerDay} lần`, `${i.stockCap} món`])),
-  el('p', {text: 'Hết lượt trong ngày thì thẻ kỹ năng trong «Chăm bé» hiện nút dùng hoặc mua thêm món. Sinh vật đang buồn (dưới 50 điểm tâm trạng), đang ốm hay đang lạc thì không dùng được kỹ năng lẫn món; khi bị từ chối, món và Galleon không bị trừ. Lượt tính lại lúc 0 giờ theo giờ Việt Nam. Ngọc trai hồ và Bụi tiên không gửi được qua Tặng đồ hay Thương hội. Gieo lại sau khi gặt vẫn cần mua hạt như thường.'}),
+  rows(['Món mua bằng Galleon', 'Tác dụng', 'Giá', 'Dùng mỗi ngày', 'Giữ trong kho tối đa'], items.map(i => [i.label, i.id === 'fairy_dew' ? 'Nàng tiên rắc Bụi tiên thêm một lần trong ngày' : 'Người cá hát thêm một lần trong ngày, hát đúng theo bậc của bé', `${num(i.price)} Galleon`, `${i.usesPerDay} lần`, `${i.stockCap} món`])),
+  el('p', {text: 'Hết lượt rồi thì con mở «Chăm bé», trong thẻ kỹ năng có nút dùng hay mua thêm món. Bé nào đang buồn (dưới 50 tâm trạng), đang ốm hay đi lạc thì không giúp được, món cũng không dùng được. Mà có bị từ chối thì món với Galleon của con vẫn còn nguyên, khỏi lo. Lượt tính lại lúc 0 giờ, giờ Việt Nam. Ngọc trai hồ với Bụi tiên thì không gửi qua Tặng đồ hay Thương hội được đâu. Gặt xong muốn gieo lại thì con vẫn mua hạt như thường nghen.'}),
  ];
 }
 
