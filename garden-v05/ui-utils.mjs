@@ -1,10 +1,10 @@
-import { ITEM_ART } from "./item-art.mjs?v=26.54";
-import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=26.54";
-import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=26.54";
-import {saleTotal} from "./premium-products.mjs?v=26.54";
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.54';
-import {hdSrcset} from './render-resolution.mjs?v=26.54';
-import {HD_ART} from './hd-art.mjs?v=26.54';
+import { ITEM_ART } from "./item-art.mjs?v=26.55";
+import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=26.55";
+import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=26.55";
+import {saleTotal} from "./premium-products.mjs?v=26.55";
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.55';
+import {hdSrcset} from './render-resolution.mjs?v=26.55';
+import {HD_ART} from './hd-art-all.mjs?v=26.55';
 const SUPPLY_ART_KEYS = Object.freeze({
  water: "supply_water",
  boost: "supply_boost",
@@ -16,6 +16,8 @@ const PREMIUM_ART_KEYS = Object.freeze({
  prime_meal: "premium_prime_meal",
  pen_feast: "premium_pen_feast",
  skele_gro: "premium_skele_gro",
+ fairy_dew: "premium_fairy_dew",
+ singing_shell: "premium_singing_shell",
  warm_nest: "premium_warm_nest",
 });
 const CANONICAL_ART_KEYS = Object.freeze({

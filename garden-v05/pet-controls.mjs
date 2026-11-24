@@ -1,5 +1,5 @@
-import {$,el,button,icon,duration,num,visualItemIcon} from './ui-utils.mjs?v=26.54';
-import {setAction,pixelIcon,ICONS} from './pixel-icons.mjs?v=26.54';
+import {$,el,button,icon,duration,num,visualItemIcon} from './ui-utils.mjs?v=26.55';
+import {setAction,pixelIcon,ICONS} from './pixel-icons.mjs?v=26.55';
 
 // A species whose sprite has not shipped yet (phase 2 before the creatures-art-2 merge) shows the paw icon.
 export const petIcon=(items,id,size)=>{const w=icon(items,id,3,size);if(w.classList?.contains('is-art-missing'))w.append(pixelIcon(ICONS.paw?'paw':'pen',Math.max(1,Math.floor(size/16))));return w;};
@@ -14,8 +14,10 @@ export function petControlState({E,state,species,now,ready=true}) {
  const adult=mealsDone>=config.mealsToAdult;
  const need=animal?config.mealPortions:species==='puffskein'?0:config.mealPortions*3;
  // Pond species (garden expansion §2.1) live in the pond's own spots, apart from the pens.
- const pond=Boolean(E.POND_SPECIES?.has(species)), housed=state.creatures.filter(a=>Boolean(E.POND_SPECIES?.has(a.species))===pond).length;
- const shortage=Math.max(0,need-have), capacity=pond?E.pondCapacity(state.built):E.housingCapacity(state);
+ // Nàng tiên (grove) lives in the trees: no spot to count. Người cá waits for Hồ rong (`needs`), then takes the pond's extra spot.
+ const pond=Boolean(E.POND_SPECIES?.has(species)), grove=Boolean(E.GROVE_SPECIES?.has(species)), housed=state.creatures.filter(a=>Boolean(E.POND_SPECIES?.has(a.species))===pond&&!E.GROVE_SPECIES?.has(a.species)).length;
+ const shortage=Math.max(0,need-have), capacity=grove?Infinity:pond?E.pondCapacity(state.built):E.housingCapacity(state);
+ const needs=!animal&&config.needs&&!(state.built||[]).includes(config.needs);
  let phase, hint, help=null, command=null;
  if(animal?.meal) {
   phase=animal.meal.readyAt<=now?'ready':'eating';
@@ -23,13 +25,15 @@ export function petControlState({E,state,species,now,ready=true}) {
   if(phase==='ready')command={action:'claimAnimals',species};
  } else if(!animal&&config.level>state.level) {
   phase='locked';hint=`Mở ở cấp ${config.level}.`;help='roadmap';
+ } else if(needs) {
+  phase='no-space';hint='Cần mở rộng hồ thành Hồ rong trước khi mời người cá về.';help='pond';
  } else if(!animal&&housed>=capacity) {
   phase='no-space';hint=pond?'Cần đào ao trước khi đón bé.':'Cần thêm chỗ nuôi. Xây chuồng trước khi đón bé.';help=pond?'pond':'build';
  } else if(shortage) {
   phase='no-food';hint=`Thiếu ${shortage} phần ăn${animal?' cho bữa này':' để đón bé'}.`;help='food';
  } else {
   phase=animal?'hungry':'adopt';
-  hint=animal?(adult?'Cho ăn để bắt đầu bữa mới và nhận quà.':'Bé đang đói. Cho ăn để tiếp tục lớn và nhận quà.'):species==='puffskein'?`Đón miễn phí · tặng ${E.DB.limits.starterFeed} phần ăn.`:`Đón về dùng ${need} phần ăn. Sau đó cho bé ăn bữa đầu.`;
+  hint=animal?(adult?'Cho ăn để bắt đầu bữa mới và nhận quà.':'Bé đang đói. Cho ăn để tiếp tục lớn và nhận quà.'):species==='merfolk'?`Mời về hồ dùng ${need} phần quà. Sau đó tặng quà bữa đầu.`:species==='puffskein'?`Đón miễn phí · tặng ${E.DB.limits.starterFeed} phần ăn.`:`Đón về dùng ${need} phần ăn. Sau đó cho bé ăn bữa đầu.`;
   command={action:animal?'feed':'adopt',species};
  }
  const remaining=animal?.meal?Math.max(0,animal.meal.readyAt-now):0;

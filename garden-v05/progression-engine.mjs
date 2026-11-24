@@ -13,7 +13,7 @@
  * award XP.
  */
 
-import { DB, CROP, CREATURE, RECIPE, EXPANSION, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow, levelForXp } from './balance-data.mjs?v=26.54';
+import { DB, CROP, CREATURE, RECIPE, EXPANSION, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow, levelForXp } from './balance-data.mjs?v=26.55';
 
 export { DB, CROP, CREATURE, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow };
 
@@ -43,6 +43,10 @@ const PEN_EXPANSIONS = Object.freeze(DB.expansions.filter((entry) => entry.kind 
 export const POND_EXPANSIONS = Object.freeze(DB.expansions.filter((entry) => entry.kind === 'pond'));
 export const POND_SPECIES = new Set(DB.animals.filter((entry) => entry.habitat === 'pond').map((entry) => entry.id));
 export const POND_CREATURE_SPOTS = 2;
+// Người cá / Nàng tiên (HPVN docs/garden/merfolk-fairy-plan.md §3): a species with `needs` waits for that expansion (Người cá: Hồ rong,
+// where it gets its own spot on the rock, so the pond holds 3); a grove species (Nàng tiên) lives in the trees, in no pen.
+export const GROVE_SPECIES = new Set(DB.animals.filter((entry) => entry.habitat === 'grove').map((entry) => entry.id));
+const POND_EXTRA_SPOTS = DB.animals.filter((entry) => entry.habitat === 'pond' && entry.needs).map((entry) => entry.needs);
 // Garden expansion phase 2 (plan §2.2): Nhím quậy eats only from the hand («Cho ăn tận tay», feed with hand: true),
 // never from feed-all or a gia tinh. Same rule as HPVN garden-model/garden-state.mjs.
 export const HAND_FEED_SPECIES = new Set(DB.animals.filter((entry) => entry.feeding === 'hand').map((entry) => entry.id));
@@ -240,9 +244,10 @@ function expansionCapacity(built) {
   return capacity;
 }
 
-/** Spots for pond species: POND_CREATURE_SPOTS once the first pond tier is built. */
+/** Spots for pond species: POND_CREATURE_SPOTS once the first pond tier is built, one more for each `needs` tier built (Người cá). */
 export function pondCapacity(built) {
-  return POND_EXPANSIONS.length && built.includes(POND_EXPANSIONS[0].id) ? POND_CREATURE_SPOTS : 0;
+  if (!POND_EXPANSIONS.length || !built.includes(POND_EXPANSIONS[0].id)) return 0;
+  return POND_CREATURE_SPOTS + POND_EXTRA_SPOTS.filter((id) => built.includes(id)).length;
 }
 
 /** Return the number of housed creatures allowed by the claimed pen builds. */
@@ -608,7 +613,8 @@ function normalizeState(raw) {
   const seenSpecies = new Set();
     const creatures = creaturesRaw.map((entry) => normalizeCreature(entry, seenIds, seenSpecies, level));
   const inPond = creatures.filter((entry) => POND_SPECIES.has(entry.species)).length;
-  if (creatures.length - inPond > expansionCapacity(built) || inPond > pondCapacity(built)) reject('HOUSING_FULL', 'creatures exceed built housing capacity');
+  const inGrove = creatures.filter((entry) => GROVE_SPECIES.has(entry.species)).length; // Nàng tiên: no pen
+  if (creatures.length - inPond - inGrove > expansionCapacity(built) || inPond > pondCapacity(built)) reject('HOUSING_FULL', 'creatures exceed built housing capacity');
   if (!isPlainObject(raw.keepsakes)) reject('INVALID_STATE', 'keepsakes must be an object');
   for (const id of Object.keys(raw.keepsakes)) if (!CREATURE_ID_SET.has(id)) reject('UNKNOWN_CREATURE', `unknown keepsake species: ${id}`);
   const keepsakes = emptyKeepsakes();
@@ -888,12 +894,14 @@ export function adopt(state, species, wallNow) {
   requireCreatureUnlocked(base, species);
   if (base.creatures.some((entry) => entry.species === species)) reject('ALREADY_ADOPTED', `${species} is already housed`);
   // Pond species live in the pond's own spots (garden expansion §2.1), apart from the pens.
+  // A grove species (Nàng tiên) lives in the trees: no pen, nothing to build.
+  const config = CREATURE[species];
+  if (config.needs && !base.built.includes(config.needs)) reject('HOUSING_FULL', `build ${config.needs} before adopting ${species}`);
   const inPond = POND_SPECIES.has(species);
-  const housed = base.creatures.filter((entry) => POND_SPECIES.has(entry.species) === inPond).length;
-  if (housed >= (inPond ? pondCapacity(base.built) : expansionCapacity(base.built))) {
+  const housed = base.creatures.filter((entry) => POND_SPECIES.has(entry.species) === inPond && !GROVE_SPECIES.has(entry.species)).length;
+  if (!GROVE_SPECIES.has(species) && housed >= (inPond ? pondCapacity(base.built) : expansionCapacity(base.built))) {
     reject('HOUSING_FULL', inPond ? 'build the pond before adopting a pond creature' : 'build a pen before adopting another creature');
   }
-  const config = CREATURE[species];
   const starterGrant = species === 'puffskein' ? DB.limits.starterFeed : 0;
   const adoptionPrep = species === 'puffskein' ? 0 : config.mealPortions * 3;
   if (base.inventory[config.feed] < adoptionPrep) reject('MISSING_RESOURCE', `not enough ${config.feed} for adoption preparation`);

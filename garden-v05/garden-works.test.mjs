@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WORKS_HOMES, worksFiles, worksReceiptText, worksSpots, mineLine} from './garden-works.mjs?v=26.54';
-import {nextGoal, todayRows} from './next-goal.mjs?v=26.54';
+import {WORKS_HOMES, worksFiles, worksReceiptText, worksSpots, mineLine} from './garden-works.mjs?v=26.55';
+import {nextGoal, todayRows} from './next-goal.mjs?v=26.55';
 
 // Section 4 «Công trình chung» + «Thẻ tem cú» (server functions/games/garden-works-core.js).
 const works = (tier = 0, mine = {given: 30, goal: 60, decor: false}) => ({week: '2026-11-23', tier, mine, project: {id: 'hut'},

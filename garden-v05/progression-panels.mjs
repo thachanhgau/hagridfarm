@@ -1,20 +1,20 @@
-import {previewable} from "./art-preview.mjs?v=26.54";
-import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=26.54';
-import {edgeStepText} from './garden-orchard-ui.mjs?v=26.54';
-import {renderGardenMenu} from './garden-menu-ui.mjs?v=26.54';
-import {renderGardenSettings} from './garden-settings-ui.mjs?v=26.54';
-import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=26.54";
-import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=26.54";
-import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=26.54";
-import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=26.54";
-import {renderTourSection} from "./garden-tour.mjs?v=26.54";
-import {renderAchievementsSection} from "./garden-achievements.mjs?v=26.54";
-import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection,CREATURE_AFFINITY_LEVELS,AFFINITY_PETS_PER_DAY} from "./garden-events.mjs?v=26.54";
-import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=26.54";
-import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=26.54";
-import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=26.54";
-import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=26.54";
-import {runtimeImageUrl} from "./runtime-image-url.mjs?v=26.54";
+import {previewable} from "./art-preview.mjs?v=26.55";
+import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=26.55';
+import {edgeStepText} from './garden-orchard-ui.mjs?v=26.55';
+import {renderGardenMenu} from './garden-menu-ui.mjs?v=26.55';
+import {renderGardenSettings} from './garden-settings-ui.mjs?v=26.55';
+import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=26.55";
+import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=26.55";
+import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=26.55";
+import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=26.55";
+import {renderTourSection} from "./garden-tour.mjs?v=26.55";
+import {renderAchievementsSection} from "./garden-achievements.mjs?v=26.55";
+import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection,CREATURE_AFFINITY_LEVELS,AFFINITY_PETS_PER_DAY} from "./garden-events.mjs?v=26.55";
+import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=26.55";
+import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=26.55";
+import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=26.55";
+import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=26.55";
+import {runtimeImageUrl} from "./runtime-image-url.mjs?v=26.55";
 export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
@@ -513,7 +513,7 @@ export function createPanels(ctx){
    body.append(toolbar(...barBtns));
    // Owner 18/11/2026 «cất bớt đất/chuồng để trang trí» (level 200, server storeBuilding): «Cất» / «Bày lại» on each cell;
    // a stored one also gets «Đặt đồ», straight to the Trang trí tray (owner: «lối tắt … để chọn cất hay đặt»).
-   const shelf=getSession().connected&&s.level>=STORE_BUILDING_LEVEL?new Map(storableBuildings(s,ctx.getDecorations?.(),E.POND_SPECIES).map(b=>[b.id,b])):null;
+   const shelf=getSession().connected&&s.level>=STORE_BUILDING_LEVEL?new Map(storableBuildings(s,ctx.getDecorations?.(),new Set([...E.POND_SPECIES,...E.GROVE_SPECIES])).map(b=>[b.id,b])):null;
    const storeActs=b=>b?[button(b.stored?"Bày lại":"Cất",()=>run(null,(b.stored?"Đã bày lại ":"Đã cất ")+b.name+".",{action:"storeBuilding",buildingId:b.id,stored:!b.stored}),{disabled:!b.stored&&!!b.why,title:b.why||(b.stored?"Bày lại trên nền cũ":"Cất đi, nền trống để trang trí"),"data-store-building":b.id}),
     ...(b.stored&&ctx.openDecorDock?[button("Đặt đồ",()=>ctx.openDecorDock(),{class:"primary","data-place-on":b.id})]:[])]:[];
    const note=b=>b?.stored?"Đã cất":b?.why||"";

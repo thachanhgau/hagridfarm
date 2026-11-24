@@ -1,9 +1,9 @@
 // Generated preview mirror of the local emulator catalog. Prices are provisional.
-import {EVENT_PRODUCTS,FESTIVAL_PRODUCTS,SPECIAL_PRODUCTS} from "./special-products.mjs?v=26.54";
-import {festivalStatus,vnDayKey} from "./garden-events.mjs?v=26.54";
-import {TAN_SUC_LEVEL} from "./balance-data.mjs?v=26.54";
-import {PREMIUM_PRODUCTS} from "./premium-products.mjs?v=26.54";
-export const CATALOG_VERSION="garden-2026-11-17-soft-winter-100";
+import {EVENT_PRODUCTS,FESTIVAL_PRODUCTS,SPECIAL_PRODUCTS} from "./special-products.mjs?v=26.55";
+import {festivalStatus,vnDayKey} from "./garden-events.mjs?v=26.55";
+import {TAN_SUC_LEVEL} from "./balance-data.mjs?v=26.55";
+import {PREMIUM_PRODUCTS} from "./premium-products.mjs?v=26.55";
+export const CATALOG_VERSION="garden-2026-11-24-merfolk-fairy";
 // Big update 25.0 §3 (owner 04/11/2026): prices below are the 24.x base; the store sells at base × min(8, 3 + level / 50),
 // festival goods × 4, rounded to 1 G under 100, 10 G under 1,000, else 100 G. Seeds and water up to level 24 keep their
 // price; event gifts are never sold. Same rule as HPVN functions/games/garden-wallet-catalog.js storePrice.
@@ -730,6 +730,32 @@ export const STORE_CATALOG=Object.freeze([
     "label": "Thức ăn Ngựa lùn",
     "level": 280,
     "price": 420,
+    "quantity": 2,
+    "dailyLimit": 2,
+    "description": "Một khẩu phần đủ một bữa. Vẫn có thể chế biến bằng sản vật."
+  },
+  {
+    "id": "merfolk_feed",
+    "kind": "food",
+    "icon": "merfolk",
+    "species": "merfolk",
+    "inventoryId": "merfolk_feed",
+    "label": "Thức ăn Người cá",
+    "level": 200,
+    "price": 300,
+    "quantity": 2,
+    "dailyLimit": 2,
+    "description": "Một khẩu phần đủ một bữa. Vẫn có thể chế biến bằng sản vật."
+  },
+  {
+    "id": "fairy_feed",
+    "kind": "food",
+    "icon": "fairy",
+    "species": "fairy",
+    "inventoryId": "fairy_feed",
+    "label": "Thức ăn Nàng tiên",
+    "level": 250,
+    "price": 375,
     "quantity": 2,
     "dailyLimit": 2,
     "description": "Một khẩu phần đủ một bữa. Vẫn có thể chế biến bằng sản vật."

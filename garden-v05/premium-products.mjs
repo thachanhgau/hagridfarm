@@ -7,6 +7,8 @@ const ROWS = [
  ["prime_meal","primeMeal","Bữa ăn thượng hạng",10,120,150,30,"Một sinh vật đang ăn xong bữa ngay. Dùng tối đa 30 phần mỗi ngày."],
  ["pen_feast","feast","Tiệc chuồng",26,900,30,3,"Mọi sinh vật đang ăn xong bữa ngay. Dùng tối đa 3 lần mỗi ngày."],
  ["skele_gro","skeleGro","Thuốc Mọc Xương",18,400,60,3,"Tính thêm 3 bữa vào đường trưởng thành của một sinh vật chưa lớn (không cho sản vật). Tối đa 3 chai mỗi sinh vật mỗi ngày."],
+ ["fairy_dew","fairyDew","Giọt sương tiên",250,563,10,2,"Thêm một lượt Bụi tiên hôm nay: cả vườn chín ngay. Cần nàng tiên đã có kỹ năng, đang vui và khỏe. Dùng tối đa 2 lần mỗi ngày."],
+ ["singing_shell","shellSong","Vỏ sò hát",200,357,10,2,"Thêm một lượt Khúc hát dưới hồ hôm nay, theo bậc của người cá. Cần người cá đã có kỹ năng, đang vui và khỏe. Dùng tối đa 2 lần mỗi ngày."],
 ];
 const NEST_LEVELS = [10,22,38,54,70,86];
 export const PREMIUM_PRODUCTS = Object.freeze([

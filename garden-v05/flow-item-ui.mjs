@@ -1,10 +1,13 @@
-import {CATALOG_ART} from './catalog-art.mjs?v=26.54';
-import { ITEM_ART } from "./item-art.mjs?v=26.54";
-import { FLOW_ITEM_ART } from "./flow-item-art.mjs?v=26.54";
-import { KEEPSAKE_ART } from "./complete-object-art.mjs?v=26.54";
-import { UI_AUDIT_ART } from "./ui-audit-art.mjs?v=26.54";
-import { POND_ART, POND_SCENERY } from "./pond-art.mjs?v=26.54";
-import { EDGE_ART } from "./edge-art.mjs?v=26.54";
+import {CATALOG_ART} from './catalog-art.mjs?v=26.55';
+import { ITEM_ART } from "./item-art.mjs?v=26.55";
+import { FLOW_ITEM_ART } from "./flow-item-art.mjs?v=26.55";
+import { KEEPSAKE_ART } from "./complete-object-art.mjs?v=26.55";
+import { UI_AUDIT_ART } from "./ui-audit-art.mjs?v=26.55";
+import { POND_ART, POND_SCENERY } from "./pond-art.mjs?v=26.55";
+import { EDGE_ART } from "./edge-art.mjs?v=26.55";
+import { MER_FAIRY_ITEMS, MER_FAIRY_KEEPSAKES } from "./mer-fairy-art.mjs?v=26.55";
+// Người cá / Nàng tiên statues join KEEPSAKE_ART (complete-object-art is generated; every reader looks up at run time).
+Object.assign(KEEPSAKE_ART, MER_FAIRY_KEEPSAKES);
 
 // A recipe can have a different illustration while still producing one of
 // these canonical inventory items. ITEM_ART supplies the shared recipe icon;
@@ -16,9 +19,9 @@ export const CANONICAL_OUTPUT_IDS = Object.freeze([
 ]);
 
 export function flowArtSpec(key) {
- const baseRecipe=/^recipe_(crup_feed|knarl_feed|salamander_feed|kappa_feed|porlock_feed)$/.exec(key);
+ const baseRecipe=/^recipe_(crup_feed|knarl_feed|salamander_feed|kappa_feed|porlock_feed|merfolk_feed|fairy_feed)$/.exec(key);
  const pond=/^pond_([123])$/.exec(key);
- const spec = CATALOG_ART[key] ?? (baseRecipe?(POND_ART[baseRecipe[1]]??EDGE_ART[baseRecipe[1]]):null) ?? (pond?POND_SCENERY['pond-'+pond[1]]:null) ?? FLOW_ITEM_ART?.[key] ?? POND_ART[key] ?? EDGE_ART[key]; // pond items (fry, goldfish, produce_grindylow) and phase-2 produce/feed (crup, knarl, salamander) resolve like flow art
+ const spec = CATALOG_ART[key] ?? (baseRecipe?(POND_ART[baseRecipe[1]]??EDGE_ART[baseRecipe[1]]??MER_FAIRY_ITEMS[baseRecipe[1]]):null) ?? (pond?POND_SCENERY['pond-'+pond[1]]:null) ?? FLOW_ITEM_ART?.[key] ?? POND_ART[key] ?? EDGE_ART[key] ?? MER_FAIRY_ITEMS[key]; // pond items (fry, goldfish, produce_grindylow) and phase-2 produce/feed (crup, knarl, salamander) resolve like flow art
  return spec?.file ? spec : null;
 }
 
