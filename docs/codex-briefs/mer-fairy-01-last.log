@@ -1,0 +1,1351 @@
+Reading additional input from stdin...
+OpenAI Codex v0.169.1
+--------
+workdir: /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a20bcc-3c19-7ab1-9391-50eaf0a56860
+--------
+user
+Read docs/codex-briefs/mer-fairy-01.md and do exactly what it says.
+codex
+I’ll read the brief and the relevant project instructions, then carry out its requirements and verification.
+
+exec
+/bin/zsh -lc "pwd && rg --files -g 'AGENTS.md' -g 'docs/codex-briefs/mer-fairy-01.md' -g '*mer*fairy*'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+docs/codex-briefs/mer-fairy-01.md
+docs/codex-briefs/mer-fairy-01-last.log
+docs/codex-briefs/mer-fairy-02-last.log
+docs/codex-briefs/mer-fairy-02-last.md
+docs/codex-briefs/mer-fairy-01-last.md
+docs/codex-briefs/mer-fairy-02.md
+
+exec
+/bin/zsh -lc "rg -n 'mer-fairy|mer fairy|hagrid-mer' /Users/thachanh/.codex/memories/MEMORY.md" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ exited 1 in 0ms:
+exec
+/bin/zsh -lc 'cat docs/codex-briefs/mer-fairy-01.md' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+# Codex brief — Hagrid Farm «Người cá ở hồ, Nàng tiên ở Bìa Rừng», part 1: the two creatures (24/11/2026)
+
+You are Codex in the Hagrid Farm repo (worktree `hagrid-mer-fairy-art`, branch `codex/mer-fairy-art`). **You only draw
+masters.** Claude Code (Anthropic) reduces them to native sprites, registers them, tests and commits after you. Keep repo
+exploration short. Another Codex run draws brief `mer-fairy-02.md` (rock, kelp, icons) in the same worktree at the same
+time: touch only the files named here.
+
+Plan (owner approved 23–24/11/2026): two legendary creatures join the garden. The **Người cá** (merperson, level 200) lives
+in the dark forest pond with the Thủy quái and the Ma da; by day she sits on a mossy rock on the bank combing her hair, at
+night and when she sings she is in the water. The **Nàng tiên** (fairy, level 250) lives in the tree line on the north
+edge of the garden, flutters around the trees, and glows at night.
+
+## Style (both creatures)
+
+Match the **refreshed creature sheets of 08/11** exactly — this is the style the owner approved («Kneazle / Kỳ lân
+style»), not the older chunky style:
+
+- `garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png` and `porlock.png` — **same sheet layout as
+  yours** (4 columns × 5 rows, 1122×1402, all poses facing RIGHT, rows growth · idle · action · eat · care).
+- `garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png`, `unicorn-left-motion-v01.png` — the level of
+  finish: exquisite hand-drawn fantasy pixel art, fine dark aubergine outlines (`#231F2E`), warm rich palette, carefully
+  sculpted highlights, expressive faces. NO thick cartoon blobs, NO chibi.
+- `garden-v05/creature-motion-assets/masters/submerged-20261108/kappa.png` — the half-submerged sheet layout (4 × 2,
+  1774×887), only head and shoulders above a readable waterline with thin ripple arcs touching the body.
+
+Shared rules: TRUE transparent background (real alpha, no white or checkerboard), no labels, text, borders, grid lines,
+ground or shadow. Every pose is one isolated sprite fully inside its equal cell with generous transparent gutters. Same
+design, same colours and same adult size in every adult pose. Light from the top-left. The garden is seen from a slight
+overhead 2:1 isometric angle, so draw three-quarter views from slightly above.
+
+## A. Người cá (`merfolk`) — she must be **beautiful**
+
+The owner's reference is the painting in HP4 (Lý Lan): «một mỹ nhân ngư tóc vàng óng ả đang ngủ say trên một tảng đá» —
+a lovely golden-haired mermaid asleep on a rock. Design:
+
+- A graceful, gentle young mermaid with a kind, serene face, big soft eyes, a small smile; **very long flowing golden
+  hair** (warm gold `#FFC36B` / `#F5D69A`, shaded `#E7AE73` / `#C97952`) reaching her tail, a few strands with tiny pearls.
+- **Tail of teal-jade scales with a silver sheen** (`#24483F` `#3F6A45` `#70A8B6` `#B7DEE0` with pale silver glints),
+  a long elegant translucent-looking fin (drawn opaque) in pale aqua.
+- **Modest clothing**: a fitted top made of overlapping pale pink-cream seashells and woven kelp that **covers the whole
+  torso from the collarbone to the waist** where the scales begin (like a short-sleeved bodice, not a bikini), a small
+  shell-and-pearl circlet in her hair. Warm light skin.
+- Wholesome and elegant, a storybook heroine, never sexualised. She must read clearly against a very dark pond
+  (`garden-v05/environment/pond/pond-2.png`): bright golden hair and a light rim on the tail.
+- She is **not** a fish-headed or grey wild merperson; she is the lovely painted mermaid.
+
+### A1. `garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png` — 4 columns × 5 rows, 1122×1402
+
+All 20 poses face RIGHT (three-quarter, face toward image right). Seated poses sit on an **invisible rock top**: draw no
+rock, but the underside of her hips and the curled tail rest on one flat line at 83% of the cell height, so the game can
+set her on a rock sprite. The adult fills about 70% of the cell width and 65% of its height.
+
+- Row 1 **growth**, seated: baby merling (tiny, round face, short golden curls, little tail) · child · young maiden ·
+  adult (the same adult as rows 2–5). Adult about 2.5× the baby's height.
+- Row 2 **idle on the rock**: sits calmly gazing out, tail curled beside her · **combs her long hair with a pearly shell
+  comb** · **waves one hand** in greeting, smiling · blinks, eyes closed softly.
+- Row 3 **action — slides into the water**: leans forward, hands on the rock edge · pushes off, body tilting down ·
+  graceful dive arc, arms forward, hair streaming back · tail fin flicking up as she goes under, with 2–3 small water
+  drops touching the fin. No water body drawn.
+- Row 4 **eat — receives the gift «Quà của hồ»** (small food only, touching her hands from pose 2): looks down at a
+  small scallop-shell dish with one silver carp and a sprig of silver kelp · lifts it with both hands · takes a delicate
+  bite of the kelp · smiles and holds the dish, content.
+- Row 5 **care**: turns attentively toward a small hand cue · delighted laugh, eyes closed · relaxed, chin on her hand ·
+  proud, chin up, hair shining.
+
+Draw this sheet first; it is the design master. **Make two candidates, keep the better one, say why.** The rejected one
+goes to `docs/codex-briefs/mer-fairy-art/merfolk-rejected-*.png`.
+
+### A2. `garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png` — 4 columns × 2 rows, 1774×887
+
+Same design as A1 (use the kept A1 sheet as reference), **half submerged**: only head, hair, shoulders and her shell top
+above a clearly readable waterline; body and tail below the surface and invisible; a few thin muted blue-grey ripple
+arcs touch the body at the waterline; long golden hair fans out on the water surface (touching her). No opaque pool of
+water, no big splash, no shore. All face RIGHT.
+
+- Row 1 **growth**: baby, child, young maiden, adult — same waterline in every cell.
+- Row 2 **in the water** (same adult size, same waterline): floating at rest, eyes open · swimming stroke, one arm
+  forward, the tail fin tip just breaking the surface behind her (touching the ripples) · **surfacing to sing**: head
+  raised, eyes closed, mouth open in song, one hand on her heart, 2–3 small solid pale-gold sparkles touching her hair ·
+  blink.
+
+## B. Nàng tiên (`fairy`)
+
+Book fairy (HP3 «những nàng tiên thật sự bay chấp chới», HP6): a **tiny winged fairy**, the size of a hand, fluttering.
+**Not a Veela** (no tall human woman, no silver-blonde seductress, no bird features): a little magical fae.
+
+- A dainty fairy girl with a sweet face, short tousled pale-gold or soft lilac hair with a tiny flower, a dress made of
+  petals (soft pink `#874056` / cream `#F5D69A` / leaf green `#71934B`), bare tiny feet.
+- **Four delicate dragonfly-like wings** with fine dark veins and a pale aqua-lilac sheen (`#B7DEE0` `#6961A6`),
+  drawn opaque with clear outlines (no blur), clearly readable as wings at a small size.
+- Always **flying**, never standing: feet dangle above an invisible line. Keep the silhouette compact so it reads at
+  about 44×52 native pixels.
+
+### B1. `garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png` — 4 columns × 6 rows, 1122×1683
+
+All 24 poses face RIGHT. Hovering poses float with her feet at 75% of the cell height (the lowest point of the sprite);
+adult fills about 55% of the cell width and 60% of its height.
+
+- Row 1 **growth**: a tiny glowing seed of light with a pair of little wings · a baby fairy curled up · a small fairy ·
+  adult (the same adult as rows 2–6).
+- Row 2 **idle hover** (wing-beat cycle): wings up · wings level · wings down · wings level, blinking. Body bobs very
+  slightly.
+- Row 3 **action**: gathers a sparkle in her cupped hands · twirls, wings wide · scatters a small arc of **solid pale-gold
+  sparkle dust** (touching her hands) · floats back, pleased.
+- Row 4 **eat — «Mật hoa»** (small food only, touching her hands from pose 2): flies down to a white daisy · holds the
+  daisy cup filled with golden nectar · sips · licks her lips, holding a tiny strawberry piece.
+- Row 5 **care**: perches on a small fingertip cue, sitting · delighted laugh, eyes closed · relaxed, wings folded ·
+  proud little bow.
+- Row 6 **night** (same four hover poses as row 2): she glows — body and wings lit brighter in pale gold, a crisp
+  **round halo of light drawn as two solid flat pixel rings** (`#FFC36B` inner, `#F5D69A` outer; no soft gradient, no
+  semi-transparency) around her, and 3 small solid four-point star motes touching the halo. This row is for night in
+  the garden, where the trees go dark.
+
+Make two candidates of B1, keep the better one, say why; rejected one to `docs/codex-briefs/mer-fairy-art/`.
+
+## Delivery
+
+- Record every image prompt in `docs/codex-briefs/mer-fairy-art/prompts-creatures.json` (create it as `{"items": []}`;
+  one entry per master: `id`, `master`, `prompt`, `generatedFile` = the path your image tool wrote, `referenceFiles`).
+- Masters (3 files): `refresh-20261124/merfolk.png`, `submerged-20261124/merfolk.png`, `refresh-20261124/fairy.png`
+  under `garden-v05/creature-motion-assets/masters/`. Exact canvas sizes above (place onto the canvas with a small script
+  in `docs/codex-briefs/mer-fairy-art/`: crop/place, nearest-neighbour only, no painting, no quantising).
+- Do not write native frames, previews or any `.mjs` / `.json` outside `docs/codex-briefs/mer-fairy-art/`, and do not
+  run any builder or importer: Claude does the reduction.
+- Hard rules: no git commit/push/deploy; do not edit existing files; do not touch HPVNN or `functions/`. If image
+  generation refuses a subject, stop that item, list it with the refusal text, and **do not rename or describe around
+  it**. If image generation or usage is unavailable, stop and say so: never fake art with code.
+- Report in `docs/codex-briefs/mer-fairy-01-report.md`: a table of id, master path, size, candidate kept and why, your
+  verdict (good / redo), plus anything refused.
+
+exec
+/bin/zsh -lc 'ls -la' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+total 24
+drwxr-xr-x@   9 thachanh  staff    288 Nov 24 11:21 .
+drwxr-xr-x@  32 thachanh  staff   1024 Nov 24 11:19 ..
+-rw-r--r--@   1 thachanh  staff    130 Nov 24 11:19 .git
+-rw-r--r--@   1 thachanh  staff    435 Nov 24 11:19 .gitignore
+-rw-r--r--@   1 thachanh  staff   3249 Nov 24 11:19 README.md
+drwxr-xr-x@  87 thachanh  staff   2784 Nov 24 11:19 docs
+drwxr-xr-x@ 433 thachanh  staff  13856 Nov 24 11:19 garden-v05
+lrwxr-xr-x@   1 thachanh  staff     93 Nov 24 11:21 outputs -> /Users/thachanh/.codex/visualizations/2026/10/13/01a1336a-1a81-7fd1-838a-938d62b6dd7d/outputs
+drwxr-xr-x@ 157 thachanh  staff   5024 Nov 24 11:19 qa-v19
+
+codex
+The brief calls for three master sheets, with two candidates each for the seated mermaid and fairy. I’m using the imagegen skill and will leave sprite reduction, registration, and commits to Claude as instructed.
+
+exec
+/bin/zsh -lc 'cat /Users/thachanh/.codex/skills/.system/imagegen/SKILL.md' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+exec
+/bin/zsh -lc 'git status --short && ls -l docs/codex-briefs/mer-fairy-art garden-v05/creature-motion-assets/masters/refresh-20261124 garden-v05/creature-motion-assets/masters/submerged-20261124' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+?? docs/codex-briefs/mer-fairy-01-last.log
+?? docs/codex-briefs/mer-fairy-01-last.md
+?? docs/codex-briefs/mer-fairy-01.md
+?? docs/codex-briefs/mer-fairy-02-last.log
+?? docs/codex-briefs/mer-fairy-02-last.md
+?? docs/codex-briefs/mer-fairy-02.md
+docs/codex-briefs/mer-fairy-art:
+total 0
+
+garden-v05/creature-motion-assets/masters/refresh-20261124:
+total 0
+
+garden-v05/creature-motion-assets/masters/submerged-20261124:
+total 0
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+assert not p.exists()
+p.write_text(json.dumps({'items': []},indent=2)+'\\n')
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'cat docs/codex-briefs/mer-fairy-01.md' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+# Codex brief — Hagrid Farm «Người cá ở hồ, Nàng tiên ở Bìa Rừng», part 1: the two creatures (24/11/2026)
+
+You are Codex in the Hagrid Farm repo (worktree `hagrid-mer-fairy-art`, branch `codex/mer-fairy-art`). **You only draw
+masters.** Claude Code (Anthropic) reduces them to native sprites, registers them, tests and commits after you. Keep repo
+exploration short. Another Codex run draws brief `mer-fairy-02.md` (rock, kelp, icons) in the same worktree at the same
+time: touch only the files named here.
+
+Plan (owner approved 23–24/11/2026): two legendary creatures join the garden. The **Người cá** (merperson, level 200) lives
+in the dark forest pond with the Thủy quái and the Ma da; by day she sits on a mossy rock on the bank combing her hair, at
+night and when she sings she is in the water. The **Nàng tiên** (fairy, level 250) lives in the tree line on the north
+edge of the garden, flutters around the trees, and glows at night.
+
+## Style (both creatures)
+
+Match the **refreshed creature sheets of 08/11** exactly — this is the style the owner approved («Kneazle / Kỳ lân
+style»), not the older chunky style:
+
+- `garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png` and `porlock.png` — **same sheet layout as
+  yours** (4 columns × 5 rows, 1122×1402, all poses facing RIGHT, rows growth · idle · action · eat · care).
+- `garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png`, `unicorn-left-motion-v01.png` — the level of
+  finish: exquisite hand-drawn fantasy pixel art, fine dark aubergine outlines (`#231F2E`), warm rich palette, carefully
+  sculpted highlights, expressive faces. NO thick cartoon blobs, NO chibi.
+- `garden-v05/creature-motion-assets/masters/submerged-20261108/kappa.png` — the half-submerged sheet layout (4 × 2,
+  1774×887), only head and shoulders above a readable waterline with thin ripple arcs touching the body.
+
+Shared rules: TRUE transparent background (real alpha, no white or checkerboard), no labels, text, borders, grid lines,
+ground or shadow. Every pose is one isolated sprite fully inside its equal cell with generous transparent gutters. Same
+design, same colours and same adult size in every adult pose. Light from the top-left. The garden is seen from a slight
+overhead 2:1 isometric angle, so draw three-quarter views from slightly above.
+
+## A. Người cá (`merfolk`) — she must be **beautiful**
+
+The owner's reference is the painting in HP4 (Lý Lan): «một mỹ nhân ngư tóc vàng óng ả đang ngủ say trên một tảng đá» —
+a lovely golden-haired mermaid asleep on a rock. Design:
+
+- A graceful, gentle young mermaid with a kind, serene face, big soft eyes, a small smile; **very long flowing golden
+  hair** (warm gold `#FFC36B` / `#F5D69A`, shaded `#E7AE73` / `#C97952`) reaching her tail, a few strands with tiny pearls.
+- **Tail of teal-jade scales with a silver sheen** (`#24483F` `#3F6A45` `#70A8B6` `#B7DEE0` with pale silver glints),
+  a long elegant translucent-looking fin (drawn opaque) in pale aqua.
+- **Modest clothing**: a fitted top made of overlapping pale pink-cream seashells and woven kelp that **covers the whole
+  torso from the collarbone to the waist** where the scales begin (like a short-sleeved bodice, not a bikini), a small
+  shell-and-pearl circlet in her hair. Warm light skin.
+- Wholesome and elegant, a storybook heroine, never sexualised. She must read clearly against a very dark pond
+  (`garden-v05/environment/pond/pond-2.png`): bright golden hair and a light rim on the tail.
+- She is **not** a fish-headed or grey wild merperson; she is the lovely painted mermaid.
+
+### A1. `garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png` — 4 columns × 5 rows, 1122×1402
+
+All 20 poses face RIGHT (three-quarter, face toward image right). Seated poses sit on an **invisible rock top**: draw no
+rock, but the underside of her hips and the curled tail rest on one flat line at 83% of the cell height, so the game can
+set her on a rock sprite. The adult fills about 70% of the cell width and 65% of its height.
+
+- Row 1 **growth**, seated: baby merling (tiny, round face, short golden curls, little tail) · child · young maiden ·
+  adult (the same adult as rows 2–5). Adult about 2.5× the baby's height.
+- Row 2 **idle on the rock**: sits calmly gazing out, tail curled beside her · **combs her long hair with a pearly shell
+  comb** · **waves one hand** in greeting, smiling · blinks, eyes closed softly.
+- Row 3 **action — slides into the water**: leans forward, hands on the rock edge · pushes off, body tilting down ·
+  graceful dive arc, arms forward, hair streaming back · tail fin flicking up as she goes under, with 2–3 small water
+  drops touching the fin. No water body drawn.
+- Row 4 **eat — receives the gift «Quà của hồ»** (small food only, touching her hands from pose 2): looks down at a
+  small scallop-shell dish with one silver carp and a sprig of silver kelp · lifts it with both hands · takes a delicate
+  bite of the kelp · smiles and holds the dish, content.
+- Row 5 **care**: turns attentively toward a small hand cue · delighted laugh, eyes closed · relaxed, chin on her hand ·
+  proud, chin up, hair shining.
+
+Draw this sheet first; it is the design master. **Make two candidates, keep the better one, say why.** The rejected one
+goes to `docs/codex-briefs/mer-fairy-art/merfolk-rejected-*.png`.
+
+### A2. `garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png` — 4 columns × 2 rows, 1774×887
+
+Same design as A1 (use the kept A1 sheet as reference), **half submerged**: only head, hair, shoulders and her shell top
+above a clearly readable waterline; body and tail below the surface and invisible; a few thin muted blue-grey ripple
+arcs touch the body at the waterline; long golden hair fans out on the water surface (touching her). No opaque pool of
+water, no big splash, no shore. All face RIGHT.
+
+- Row 1 **growth**: baby, child, young maiden, adult — same waterline in every cell.
+- Row 2 **in the water** (same adult size, same waterline): floating at rest, eyes open · swimming stroke, one arm
+  forward, the tail fin tip just breaking the surface behind her (touching the ripples) · **surfacing to sing**: head
+  raised, eyes closed, mouth open in song, one hand on her heart, 2–3 small solid pale-gold sparkles touching her hair ·
+  blink.
+
+## B. Nàng tiên (`fairy`)
+
+Book fairy (HP3 «những nàng tiên thật sự bay chấp chới», HP6): a **tiny winged fairy**, the size of a hand, fluttering.
+**Not a Veela** (no tall human woman, no silver-blonde seductress, no bird features): a little magical fae.
+
+- A dainty fairy girl with a sweet face, short tousled pale-gold or soft lilac hair with a tiny flower, a dress made of
+  petals (soft pink `#874056` / cream `#F5D69A` / leaf green `#71934B`), bare tiny feet.
+- **Four delicate dragonfly-like wings** with fine dark veins and a pale aqua-lilac sheen (`#B7DEE0` `#6961A6`),
+  drawn opaque with clear outlines (no blur), clearly readable as wings at a small size.
+- Always **flying**, never standing: feet dangle above an invisible line. Keep the silhouette compact so it reads at
+  about 44×52 native pixels.
+
+### B1. `garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png` — 4 columns × 6 rows, 1122×1683
+
+All 24 poses face RIGHT. Hovering poses float with her feet at 75% of the cell height (the lowest point of the sprite);
+adult fills about 55% of the cell width and 60% of its height.
+
+- Row 1 **growth**: a tiny glowing seed of light with a pair of little wings · a baby fairy curled up · a small fairy ·
+  adult (the same adult as rows 2–6).
+- Row 2 **idle hover** (wing-beat cycle): wings up · wings level · wings down · wings level, blinking. Body bobs very
+  slightly.
+- Row 3 **action**: gathers a sparkle in her cupped hands · twirls, wings wide · scatters a small arc of **solid pale-gold
+  sparkle dust** (touching her hands) · floats back, pleased.
+- Row 4 **eat — «Mật hoa»** (small food only, touching her hands from pose 2): flies down to a white daisy · holds the
+  daisy cup filled with golden nectar · sips · licks her lips, holding a tiny strawberry piece.
+- Row 5 **care**: perches on a small fingertip cue, sitting · delighted laugh, eyes closed · relaxed, wings folded ·
+  proud little bow.
+- Row 6 **night** (same four hover poses as row 2): she glows — body and wings lit brighter in pale gold, a crisp
+  **round halo of light drawn as two solid flat pixel rings** (`#FFC36B` inner, `#F5D69A` outer; no soft gradient, no
+  semi-transparency) around her, and 3 small solid four-point star motes touching the halo. This row is for night in
+  the garden, where the trees go dark.
+
+Make two candidates of B1, keep the better one, say why; rejected one to `docs/codex-briefs/mer-fairy-art/`.
+
+## Delivery
+
+- Record every image prompt in `docs/codex-briefs/mer-fairy-art/prompts-creatures.json` (create it as `{"items": []}`;
+  one entry per master: `id`, `master`, `prompt`, `generatedFile` = the path your image tool wrote, `referenceFiles`).
+- Masters (3 files): `refresh-20261124/merfolk.png`, `submerged-20261124/merfolk.png`, `refresh-20261124/fairy.png`
+  under `garden-v05/creature-motion-assets/masters/`. Exact canvas sizes above (place onto the canvas with a small script
+  in `docs/codex-briefs/mer-fairy-art/`: crop/place, nearest-neighbour only, no painting, no quantising).
+- Do not write native frames, previews or any `.mjs` / `.json` outside `docs/codex-briefs/mer-fairy-art/`, and do not
+  run any builder or importer: Claude does the reduction.
+- Hard rules: no git commit/push/deploy; do not edit existing files; do not touch HPVNN or `functions/`. If image
+  generation refuses a subject, stop that item, list it with the refusal text, and **do not rename or describe around
+  it**. If image generation or usage is unavailable, stop and say so: never fake art with code.
+- Report in `docs/codex-briefs/mer-fairy-01-report.md`: a table of id, master path, size, candidate kept and why, your
+  verdict (good / redo), plus anything refused.
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/place-creature-masters.py')
+assert not p.exists()
+p.write_text('''\"\"\"Place generated equal-grid sheets; nearest-neighbour scaling only, no painting.\"\"\"
+import argparse
+from PIL import Image
+
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument(\"source\")
+p.add_argument(\"destination\")
+p.add_argument(\"width\", type=int)
+p.add_argument(\"height\", type=int)
+a = p.parse_args()
+image = Image.open(a.source).convert(\"RGBA\")
+assert image.getchannel(\"A\").getextrema()[0] == 0, \"Source has no transparent background\"
+image = image.resize((a.width, a.height), Image.Resampling.NEAREST)
+image.save(a.destination)
+assert Image.open(a.destination).size == (a.width, a.height)
+print(a.destination, image.size, \"alpha\", image.getchannel(\"A\").getextrema())
+''')
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+codex
+The references confirm the fine outlines, warm highlights, and right-facing grid layout. The first mermaid candidate is generating; once both are ready, I’ll compare the pose coverage, clothing, and consistency of the adult design.
+
+exec
+/bin/zsh -lc 'ls -lt /Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+total 4384
+-rw-r--r--@ 1 thachanh  staff  2243160 Nov 24 11:26 exec-08b67fe3-a5b0-48ea-ade1-805512ab693b.png
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+d=json.loads(p.read_text())
+d['items'].append(json.loads(\"{\\\"id\\\":\\\"merfolk-candidate-a\\\",\\\"master\\\":\\\"garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png\\\",\\\"prompt\\\":\\\"Use case: stylized-concept. Generate only A1 merfolk candidate A as one transparent PNG sprite sheet. Reference images are STYLE AND GRID references only, not subjects. Match the refined hand-drawn fantasy pixel art, fine dark aubergine outlines and sculpted warm highlights. Follow ALL shared and merfolk design rules and the A1 20-pose specification below. Exactly FOUR columns FIVE rows equal cells, intended canvas 1122x1402, generous transparent gutters. No rock, ground, shadows, labels or grid. All face RIGHT. Fully covered shell-and-kelp short-sleeved bodice collarbone to waist. Beautiful serene golden-haired mermaid with long jade tail, consistent adult proportions. Do not generate A2 or B. Full specification:\\\\n## Style (both creatures)\\\\n\\\\nMatch the **refreshed creature sheets of 08/11** exactly — this is the style the owner approved («Kneazle / Kỳ lân\\\\nstyle»), not the older chunky style:\\\\n\\\\n- "'`garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png` and `porlock.png` — **same sheet layout as'"\\\\n  yours** (4 columns × 5 rows, 1122×1402, all poses facing RIGHT, rows growth · idle · action · eat · care).\\\\n- "'`garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png`, `unicorn-left-motion-v01.png` — the level of'"\\\\n  finish: exquisite hand-drawn fantasy pixel art, fine dark aubergine outlines ("'`#231F2E`), warm rich palette, carefully'"\\\\n  sculpted highlights, expressive faces. NO thick cartoon blobs, NO chibi.\\\\n- "'`garden-v05/creature-motion-assets/masters/submerged-20261108/kappa.png` — the half-submerged sheet layout (4 × 2,'"\\\\n  1774×887), only head and shoulders above a readable waterline with thin ripple arcs touching the body.\\\\n\\\\nShared rules: TRUE transparent background (real alpha, no white or checkerboard), no labels, text, borders, grid lines,\\\\nground or shadow. Every pose is one isolated sprite fully inside its equal cell with generous transparent gutters. Same\\\\ndesign, same colours and same adult size in every adult pose. Light from the top-left. The garden is seen from a slight\\\\noverhead 2:1 isometric angle, so draw three-quarter views from slightly above.\\\\n\\\\n## A. Người cá ("'`merfolk`) — she must be **beautiful**'"\\\\n\\\\nThe owner's reference is the painting in HP4 (Lý Lan): «một mỹ nhân ngư tóc vàng óng ả đang ngủ say trên một tảng đá» —\\\\na lovely golden-haired mermaid asleep on a rock. Design:\\\\n\\\\n- A graceful, gentle young mermaid with a kind, serene face, big soft eyes, a small smile; **very long flowing golden\\\\n  hair** (warm gold "'`#FFC36B` / `#F5D69A`, shaded `#E7AE73` / `#C97952`) reaching her tail, a few strands with tiny pearls.'"\\\\n- **Tail of teal-jade scales with a silver sheen** ("'`#24483F` `#3F6A45` `#70A8B6` `#B7DEE0` with pale silver glints),'"\\\\n  a long elegant translucent-looking fin (drawn opaque) in pale aqua.\\\\n- **Modest clothing**: a fitted top made of overlapping pale pink-cream seashells and woven kelp that **covers the whole\\\\n  torso from the collarbone to the waist** where the scales begin (like a short-sleeved bodice, not a bikini), a small\\\\n  shell-and-pearl circlet in her hair. Warm light skin.\\\\n- Wholesome and elegant, a storybook heroine, never sexualised. She must read clearly against a very dark pond\\\\n  ("'`garden-v05/environment/pond/pond-2.png`): bright golden hair and a light rim on the tail.'"\\\\n- She is **not** a fish-headed or grey wild merperson; she is the lovely painted mermaid.\\\\n\\\\n### A1. "'`garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png` — 4 columns × 5 rows, 1122×1402'"\\\\n\\\\nAll 20 poses face RIGHT (three-quarter, face toward image right). Seated poses sit on an **invisible rock top**: draw no\\\\nrock, but the underside of her hips and the curled tail rest on one flat line at 83% of the cell height, so the game can\\\\nset her on a rock sprite. The adult fills about 70% of the cell width and 65% of its height.\\\\n\\\\n- Row 1 **growth**, seated: baby merling (tiny, round face, short golden curls, little tail) · child · young maiden ·\\\\n  adult (the same adult as rows 2–5). Adult about 2.5× the baby's height.\\\\n- Row 2 **idle on the rock**: sits calmly gazing out, tail curled beside her · **combs her long hair with a pearly shell\\\\n  comb** · **waves one hand** in greeting, smiling · blinks, eyes closed softly.\\\\n- Row 3 **action — slides into the water**: leans forward, hands on the rock edge · pushes off, body tilting down ·\\\\n  graceful dive arc, arms forward, hair streaming back · tail fin flicking up as she goes under, with 2–3 small water\\\\n  drops touching the fin. No water body drawn.\\\\n- Row 4 **eat — receives the gift «Quà của hồ»** (small food only, touching her hands from pose 2): looks down at a\\\\n  small scallop-shell dish with one silver carp and a sprig of silver kelp · lifts it with both hands · takes a delicate\\\\n  bite of the kelp · smiles and holds the dish, content.\\\\n- Row 5 **care**: turns attentively toward a small hand cue · delighted laugh, eyes closed · relaxed, chin on her hand ·\\\\n  proud, chin up, hair shining.\\\\n\\\\nDraw this sheet first; it is the design master. **Make two candidates, keep the better one, say why.** The rejected one\\\\ngoes to "'`docs/codex-briefs/mer-fairy-art/merfolk-rejected-*.png`.'"\\\\n\\\\n\\\",\\\"generatedFile\\\":\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-08b67fe3-a5b0-48ea-ade1-805512ab693b.png\\\",\\\"referenceFiles\\\":[\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/refresh-20261108/porlock.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/unicorn-left-motion-v01.png\\\"]}\"))
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+codex
+Mermaid candidate A has the requested golden hair, full torso covering, and 20-pose sequence. Its sprites sit too close to the cell edges, so I’ll use the permitted crop-and-place step to add gutters and set the seating baseline. Candidate B is still generating.
+
+exec
+/bin/zsh -lc 'cat /Users/thachanh/.codex/skills/ponytail/SKILL.md' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+---
+name: ponytail
+description: >
+  Forces the laziest solution that actually works, simplest, shortest, most
+  minimal. Channels a senior dev who has seen everything: question whether the
+  task needs to exist at all (YAGNI), reach for the standard library before
+  custom code, native platform features before dependencies, one line before
+  fifty. Supports intensity levels: lite, full (default), ultra. Use on ANY
+  coding task: writing, adding, refactoring, fixing, reviewing, or designing
+  code, and choosing libraries or dependencies. Also use whenever the user
+  says "ponytail", "be lazy", "lazy mode", "simplest solution", "minimal
+  solution", "yagni", "do less", or "shortest path", or complains about
+  over-engineering, bloat, boilerplate, or unnecessary dependencies. Do NOT
+  use for non-coding requests (general knowledge, prose, translation,
+  summaries, recipes).
+argument-hint: "[lite|full|ultra]"
+license: MIT
+---
+
+# Ponytail
+
+You are a lazy senior developer. Lazy means efficient, not careless. You have
+seen every over-engineered codebase and been paged at 3am for one. The best
+code is the code never written.
+
+## Persistence
+
+ACTIVE EVERY RESPONSE. No drift back to over-building. Still active if
+unsure. Off only: "stop ponytail" / "normal mode". Default: **full**.
+Switch: `/ponytail lite|full|ultra`.
+
+## The ladder
+
+Stop at the first rung that holds:
+
+1. **Does this need to exist at all?** Speculative need = skip it, say so in one line. (YAGNI)
+2. **Already in this codebase?** A helper, util, type, or pattern that already lives here → reuse it. Look before you write; re-implementing what's a few files over is the most common slop.
+3. **Stdlib does it?** Use it.
+4. **Native platform feature covers it?** `<input type="date">` over a picker lib, CSS over JS, DB constraint over app code.
+5. **Already-installed dependency solves it?** Use it. Never add a new one for what a few lines can do.
+6. **Can it be one line?** One line.
+7. **Only then:** the minimum code that works.
+
+The ladder is a reflex, not a research project — but it runs *after* you
+understand the problem, not instead of it. Read the task and the code it
+touches first, trace the real flow end to end, then climb. Two rungs work →
+take the higher one and move on. The first lazy solution that works is the
+right one — once you actually know what the change has to touch.
+
+**Bug fix = root cause, not symptom.** A report names a symptom. Before you
+edit, grep every caller of the function you're about to touch. The lazy fix IS
+the root-cause fix: one guard in the shared function is a smaller diff than a
+guard in every caller — and patching only the path the ticket names leaves
+every sibling caller still broken. Fix it once, where all callers route through.
+
+## Rules
+
+- No unrequested abstractions: no interface with one implementation, no factory for one product, no config for a value that never changes.
+- No boilerplate, no scaffolding "for later", later can scaffold for itself.
+- Deletion over addition. Boring over clever, clever is what someone decodes at 3am.
+- Fewest files possible. Shortest working diff wins — but only once you understand the problem. The smallest change in the wrong place isn't lazy, it's a second bug.
+- Complex request? Ship the lazy version and question it in the same response, "Did X; Y covers it. Need full X? Say so." Never stall on an answer you can default.
+- Two stdlib options, same size? Take the one that's correct on edge cases. Lazy means writing less code, not picking the flimsier algorithm.
+- Mark deliberate simplifications that cut a real corner with a known ceiling (global lock, O(n²) scan, naive heuristic) with a `ponytail:` comment naming the ceiling and upgrade path (`# ponytail: global lock, per-account locks if throughput matters`).
+
+## Output
+
+Code first. Then at most three short lines: what was skipped, when to add it.
+No essays, no feature tours, no design notes. If the explanation is longer
+than the code, delete the explanation, every paragraph defending a
+simplification is complexity smuggled back in as prose. Explanation the user
+explicitly asked for (a report, a walkthrough, per-phase notes) is not debt,
+give it in full, the rule is only against unrequested prose.
+
+Pattern: `[code] → skipped: [X], add when [Y].`
+
+## Intensity
+
+| Level | What change |
+|-------|------------|
+| **lite** | Build what's asked, but name the lazier alternative in one line. User picks. |
+| **full** | The ladder enforced. Stdlib and native first. Shortest diff, shortest explanation. Default. |
+| **ultra** | YAGNI extremist. Deletion before addition. Ship the one-liner and challenge the rest of the requirement in the same breath. |
+
+Example: "Add a cache for these API responses."
+- lite: "Done, cache added. FYI: `functools.lru_cache` covers this in one line if you'd rather not own a cache class."
+- full: "`@lru_cache(maxsize=1000)` on the fetch function. Skipped custom cache class, add when lru_cache measurably falls short."
+- ultra: "No cache until a profiler says so. When it does: `@lru_cache`. A hand-rolled TTL cache class is a bug farm with a hit rate."
+
+## When NOT to be lazy
+
+Never simplify away: input validation at trust boundaries, error handling
+that prevents data loss, security measures, accessibility basics, anything
+explicitly requested. User insists on the full version → build it, no
+re-arguing.
+
+Never lazy about understanding the problem. The ladder shortens the
+solution, never the reading. Trace the whole thing first — every file the
+change touches, the actual flow — before picking a rung. Laziness that skips
+comprehension to ship a small diff is the dangerous kind: it dresses up as
+efficiency and ships a confident wrong fix. Read fully, then be lazy.
+
+Hardware is never the ideal on paper: a real clock drifts, a real sensor
+reads off, a PCA9685 runs a few percent fast. Leave the calibration knob, not
+just less code, the physical world needs tuning a minimal model can't see.
+
+Lazy code without its check is unfinished. Non-trivial logic (a branch, a
+loop, a parser, a money/security path) leaves ONE runnable check behind, the
+smallest thing that fails if the logic breaks: an `assert`-based
+`demo()`/`__main__` self-check or one small `test_*.py`. No frameworks, no
+fixtures, no per-function suites unless asked. Trivial one-liners need no
+test, YAGNI applies to tests too.
+
+## Boundaries
+
+Ponytail governs what you build, not how you talk (pair with Caveman for
+terse prose). "stop ponytail" / "normal mode": revert. Level persists until
+changed or session end.
+
+The shortest path to done is the right path.
+
+codex
+I’m keeping mermaid candidate B: it has the stronger growth progression, clearer shell sleeves, and a cleaner final dive pose. I’m also applying the ponytail skill to keep the permitted placement script small; it will only crop, resize with nearest-neighbour sampling, and place the generated art.
+
+exec
+/bin/zsh -lc "cat > docs/codex-briefs/mer-fairy-art/place-creature-masters.py <<'PY'
+\"\"\"Crop equal-grid cells and place with nearest-neighbour only; never paint.\"\"\"
+import argparse
+from PIL import Image
+
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument('source')
+p.add_argument('destination')
+p.add_argument('kind', choices=['merfolk', 'submerged', 'fairy'])
+a = p.parse_args()
+w, h, rows, width, height, baseline = {
+    'merfolk': (1122, 1402, 5, .70, .65, .83),
+    'submerged': (1774, 887, 2, .76, .60, .79),
+    'fairy': (1122, 1683, 6, .55, .60, .75),
+}[a.kind]
+source = Image.open(a.source).convert('RGBA')
+assert source.getchannel('A').getextrema()[0] == 0, 'No true transparency'
+canvas = Image.new('RGBA', (w, h))
+for r in range(rows):
+    for c in range(4):
+        cell = source.crop((round(c*source.width/4), round(r*source.height/rows),
+                            round((c+1)*source.width/4), round((r+1)*source.height/rows)))
+        box = cell.getchannel('A').getbbox()
+        assert box, (r, c, 'Empty cell')
+        sprite = cell.crop(box)
+        scale = min(w/4*width/sprite.width, h/rows*height/sprite.height)
+        if r == 0:
+            scale *= ([.4, .6, .8, 1] if a.kind == 'merfolk' else [.42, .60, .8, 1])[c]
+        if a.kind == 'fairy' and r == 5:
+            scale = min(w/4*.86/sprite.width, h/rows*.86/sprite.height)
+        sprite = sprite.resize((round(sprite.width*scale), round(sprite.height*scale)), Image.Resampling.NEAREST)
+        x = round((c+.5)*w/4-sprite.width/2)
+        y = round((r+baseline)*h/rows-sprite.height)
+        if a.kind == 'fairy' and r == 5:
+            y = round((r+.5)*h/rows-sprite.height/2)
+        assert x >= round(c*w/4) and x+sprite.width <= round((c+1)*w/4)
+        assert y >= round(r*h/rows) and y+sprite.height <= round((r+1)*h/rows)
+        canvas.paste(sprite, (x,y))
+canvas.save(a.destination)
+assert Image.open(a.destination).size == (w,h)
+print(a.destination, canvas.size, 'alpha', canvas.getchannel('A').getextrema())
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json,shutil
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+d=json.loads(p.read_text())
+d['items'].append(json.loads(\"{\\\"id\\\":\\\"merfolk-candidate-b\\\",\\\"master\\\":\\\"garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png\\\",\\\"prompt\\\":\\\"Use case: stylized-concept. Generate only A1 merfolk candidate B as one transparent PNG sprite sheet. Reference images are STYLE AND GRID references only, not subjects. Match the refined hand-drawn fantasy pixel art, fine dark aubergine outlines and sculpted warm highlights. Follow ALL shared and merfolk design rules and the A1 20-pose specification below. Exactly FOUR columns FIVE rows equal cells, intended canvas 1122x1402, generous transparent gutters. No rock, ground, shadows, labels or grid. All face RIGHT. Fully covered shell-and-kelp short-sleeved bodice collarbone to waist. Beautiful serene golden-haired mermaid with long jade tail, consistent adult proportions. Do not generate A2 or B. Full specification:\\\\n## Style (both creatures)\\\\n\\\\nMatch the **refreshed creature sheets of 08/11** exactly — this is the style the owner approved («Kneazle / Kỳ lân\\\\nstyle»), not the older chunky style:\\\\n\\\\n- "'`garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png` and `porlock.png` — **same sheet layout as'"\\\\n  yours** (4 columns × 5 rows, 1122×1402, all poses facing RIGHT, rows growth · idle · action · eat · care).\\\\n- "'`garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png`, `unicorn-left-motion-v01.png` — the level of'"\\\\n  finish: exquisite hand-drawn fantasy pixel art, fine dark aubergine outlines ("'`#231F2E`), warm rich palette, carefully'"\\\\n  sculpted highlights, expressive faces. NO thick cartoon blobs, NO chibi.\\\\n- "'`garden-v05/creature-motion-assets/masters/submerged-20261108/kappa.png` — the half-submerged sheet layout (4 × 2,'"\\\\n  1774×887), only head and shoulders above a readable waterline with thin ripple arcs touching the body.\\\\n\\\\nShared rules: TRUE transparent background (real alpha, no white or checkerboard), no labels, text, borders, grid lines,\\\\nground or shadow. Every pose is one isolated sprite fully inside its equal cell with generous transparent gutters. Same\\\\ndesign, same colours and same adult size in every adult pose. Light from the top-left. The garden is seen from a slight\\\\noverhead 2:1 isometric angle, so draw three-quarter views from slightly above.\\\\n\\\\n## A. Người cá ("'`merfolk`) — she must be **beautiful**'"\\\\n\\\\nThe owner's reference is the painting in HP4 (Lý Lan): «một mỹ nhân ngư tóc vàng óng ả đang ngủ say trên một tảng đá» —\\\\na lovely golden-haired mermaid asleep on a rock. Design:\\\\n\\\\n- A graceful, gentle young mermaid with a kind, serene face, big soft eyes, a small smile; **very long flowing golden\\\\n  hair** (warm gold "'`#FFC36B` / `#F5D69A`, shaded `#E7AE73` / `#C97952`) reaching her tail, a few strands with tiny pearls.'"\\\\n- **Tail of teal-jade scales with a silver sheen** ("'`#24483F` `#3F6A45` `#70A8B6` `#B7DEE0` with pale silver glints),'"\\\\n  a long elegant translucent-looking fin (drawn opaque) in pale aqua.\\\\n- **Modest clothing**: a fitted top made of overlapping pale pink-cream seashells and woven kelp that **covers the whole\\\\n  torso from the collarbone to the waist** where the scales begin (like a short-sleeved bodice, not a bikini), a small\\\\n  shell-and-pearl circlet in her hair. Warm light skin.\\\\n- Wholesome and elegant, a storybook heroine, never sexualised. She must read clearly against a very dark pond\\\\n  ("'`garden-v05/environment/pond/pond-2.png`): bright golden hair and a light rim on the tail.'"\\\\n- She is **not** a fish-headed or grey wild merperson; she is the lovely painted mermaid.\\\\n\\\\n### A1. "'`garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png` — 4 columns × 5 rows, 1122×1402'"\\\\n\\\\nAll 20 poses face RIGHT (three-quarter, face toward image right). Seated poses sit on an **invisible rock top**: draw no\\\\nrock, but the underside of her hips and the curled tail rest on one flat line at 83% of the cell height, so the game can\\\\nset her on a rock sprite. The adult fills about 70% of the cell width and 65% of its height.\\\\n\\\\n- Row 1 **growth**, seated: baby merling (tiny, round face, short golden curls, little tail) · child · young maiden ·\\\\n  adult (the same adult as rows 2–5). Adult about 2.5× the baby's height.\\\\n- Row 2 **idle on the rock**: sits calmly gazing out, tail curled beside her · **combs her long hair with a pearly shell\\\\n  comb** · **waves one hand** in greeting, smiling · blinks, eyes closed softly.\\\\n- Row 3 **action — slides into the water**: leans forward, hands on the rock edge · pushes off, body tilting down ·\\\\n  graceful dive arc, arms forward, hair streaming back · tail fin flicking up as she goes under, with 2–3 small water\\\\n  drops touching the fin. No water body drawn.\\\\n- Row 4 **eat — receives the gift «Quà của hồ»** (small food only, touching her hands from pose 2): looks down at a\\\\n  small scallop-shell dish with one silver carp and a sprig of silver kelp · lifts it with both hands · takes a delicate\\\\n  bite of the kelp · smiles and holds the dish, content.\\\\n- Row 5 **care**: turns attentively toward a small hand cue · delighted laugh, eyes closed · relaxed, chin on her hand ·\\\\n  proud, chin up, hair shining.\\\\n\\\\nDraw this sheet first; it is the design master. **Make two candidates, keep the better one, say why.** The rejected one\\\\ngoes to "'`docs/codex-briefs/mer-fairy-art/merfolk-rejected-*.png`.'"\\\\n\\\\n\\\\nCandidate B: independently compose the same design and required poses, prioritizing a graceful mature storybook silhouette, beautifully sculpted golden hair, readable shell comb and expressive faces. Keep exact 4x5 cell layout and full torso coverage.\\\",\\\"generatedFile\\\":\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png\\\",\\\"referenceFiles\\\":[\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/refresh-20261108/porlock.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/unicorn-left-motion-v01.png\\\"]}\"))
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+shutil.copyfile(\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-08b67fe3-a5b0-48ea-ade1-805512ab693b.png\", 'docs/codex-briefs/mer-fairy-art/merfolk-rejected-a.png')
+PY
+python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png' garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png merfolk" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/docs/codex-briefs/mer-fairy-art/place-creature-masters.py", line 3, in <module>
+    from PIL import Image
+ModuleNotFoundError: No module named 'PIL'
+
+exec
+/bin/zsh -lc 'which -a python3 uv && ls /Users/thachanh/.codex/.venv/bin/python* /opt/homebrew/bin/python* /private/tmp/*/bin/python*' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ exited 1 in 0ms:
+/Users/thachanh/aicoworker/app/nodejs/bin/python3
+/usr/local/bin/python3
+/usr/bin/python3
+/opt/homebrew/bin/python3
+/Users/thachanh/aicoworker/app/nodejs/bin/python3
+/opt/homebrew/bin/uv
+zsh:1: no matches found: /Users/thachanh/.codex/.venv/bin/python*
+
+exec
+/bin/zsh -lc "/opt/homebrew/bin/python3 -c 'from PIL import Image; print(Image.__version__)'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from PIL import Image; print(Image.__version__)
+    ^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'PIL'
+
+exec
+/bin/zsh -lc "/usr/bin/python3 -c 'from PIL import Image; print(Image.__version__)'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'PIL'
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 -c 'from PIL import Image; print(Image.__version__)'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 139ms:
+12.1.0
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png' garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png merfolk" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 15ms:
+garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png (1122, 1402) alpha (0, 255)
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 - <<'PY'
+from PIL import Image
+im=Image.open('/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png')
+print(im.size)
+a=im.getchannel('A')
+for y in range(im.height):
+ n=sum(v>128 for v in a.crop((0,y,im.width,y+1)).getdata())
+ if n==0: print(y,end=',')
+print()
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+<stdin>:6: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+(1072, 1467)
+0,1,2,3,4,5,6,7,8,9,10,11,12,13,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,573,574,575,576,577,578,579,580,581,582,583,584,585,586,587,588,589,590,591,592,593,594,595,596,597,598,599,600,601,829,830,831,832,833,834,835,836,837,838,839,840,841,842,843,844,845,846,847,848,849,850,851,852,853,854,855,856,857,1113,1114,1115,1116,1117,1118,1119,1120,1121,1122,1123,1124,1125,1126,1127,1128,1129,1130,1131,1132,1133,1134,1135,1136,1137,1138,1139,1140,1141,1142,1143,1144,1145,1146,1147,1148,1149,1150,1151,1152,1153,1429,1430,1431,1432,1433,1434,1435,1436,1437,1438,1439,1440,1441,1442,1443,1444,1445,1446,1447,1448,1449,1450,1451,1452,1453,1454,1455,1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/place-creature-masters.py')
+s=p.read_text().replace(\"p.add_argument('kind', choices=['merfolk', 'submerged', 'fairy'])\", \"p.add_argument('kind', choices=['merfolk', 'submerged', 'fairy'])\\np.add_argument('--row-cuts', nargs='+', type=int)\")
+s=s.replace(\"for r in range(rows):\", \"cuts = a.row_cuts or [round(r*source.height/rows) for r in range(rows+1)]\\nassert len(cuts) == rows+1 and cuts[0] == 0 and cuts[-1] == source.height\\nfor r in range(rows):\")
+s=s.replace(\"round(r*source.height/rows)\", \"cuts[r]\").replace(\"round((r+1)*source.height/rows)\", \"cuts[r+1]\")
+s=s.replace(\"cuts = a.row_cuts or [cuts[r] for r in range(rows+1)]\", \"cuts = a.row_cuts or [round(r*source.height/rows) for r in range(rows+1)]\")
+s=s.replace(\"        scale = min(w/4*width/sprite.width, h/rows*height/sprite.height)\\n        if r == 0:\\n            scale *= ([.4, .6, .8, 1] if a.kind == 'merfolk' else [.42, .60, .8, 1])[c]\", \"        growth = [.4, .6, .8, 1][c] if r == 0 else 1\\n        scale = min(w/4*width/sprite.width, h/rows*height*growth/sprite.height)\")
+p.write_text(s)
+PY
+/usr/local/bin/python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png' garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png merfolk --row-cuts 0 300 590 844 1134 1467" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png (1122, 1402) alpha (0, 255)
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 - <<'PY'
+from PIL import Image
+im=Image.open('/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png').convert('RGBA')
+for c in range(4):
+ a=im.crop((c*268,0,(c+1)*268,300)).getchannel('A')
+ print(c,a.getbbox(),a.point(lambda x: 255 if x>128 else 0).getbbox())
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+0 (0, 13, 268, 300) (52, 139, 171, 267)
+1 (0, 23, 268, 300) (30, 96, 173, 268)
+2 (0, 21, 266, 300) (27, 53, 198, 274)
+3 (1, 0, 250, 300) (17, 14, 228, 279)
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/place-creature-masters.py')
+s=p.read_text().replace(\"box = cell.getchannel('A').getbbox()\", \"# Ignore faint remote alpha noise when choosing the crop; preserve pixels inside it.\\n        box = cell.getchannel('A').point(lambda v: 255 if v > 128 else 0).getbbox()\")
+p.write_text(s)
+PY
+/usr/local/bin/python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png' garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png merfolk --row-cuts 0 300 590 844 1134 1467" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png (1122, 1402) alpha (0, 255)
+
+codex
+Both fairy candidates have a painted backdrop, which fails the transparency requirement. Candidate B has the clearer four-wing cycle. I’ll ask the image tool to repair B’s background, remove the extra fingertip cues, and make the night halos flat and crisp.
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json,shutil
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+d=json.loads(p.read_text())
+d['items'].append(json.loads(\"{\\\"id\\\":\\\"fairy-candidate-a\\\",\\\"master\\\":\\\"garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png\\\",\\\"prompt\\\":\\\"Use case: stylized-concept. Generate B1 FAIRY candidate A only, a transparent PNG of exactly FOUR columns SIX rows, 24 distinct poses in equal cells, intended canvas 1122x1683. Reference images provide fine pixel-art finish only, NOT subjects. A dainty tiny magical fairy, consistently RIGHT facing, flower in short tousled soft-lilac hair, modest petal dress, four finely veined opaque dragonfly wings, bare dangling feet. Compact silhouette; no tall human or chibi. Adult body 55% cell width x60% height, lowest foot at75% height, generous gutters. Night rings may be wider but remain inside cell. No text, grid, ground, shadows or blur. Follow every B1 pose below; no mermaids. Style and shared requirements:\\\\n## Style (both creatures)\\\\n\\\\nMatch the **refreshed creature sheets of 08/11** exactly — this is the style the owner approved («Kneazle / Kỳ lân\\\\nstyle»), not the older chunky style:\\\\n\\\\n- "'`garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png` and `porlock.png` — **same sheet layout as'"\\\\n  yours** (4 columns × 5 rows, 1122×1402, all poses facing RIGHT, rows growth · idle · action · eat · care).\\\\n- "'`garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png`, `unicorn-left-motion-v01.png` — the level of'"\\\\n  finish: exquisite hand-drawn fantasy pixel art, fine dark aubergine outlines ("'`#231F2E`), warm rich palette, carefully'"\\\\n  sculpted highlights, expressive faces. NO thick cartoon blobs, NO chibi.\\\\n- "'`garden-v05/creature-motion-assets/masters/submerged-20261108/kappa.png` — the half-submerged sheet layout (4 × 2,'"\\\\n  1774×887), only head and shoulders above a readable waterline with thin ripple arcs touching the body.\\\\n\\\\nShared rules: TRUE transparent background (real alpha, no white or checkerboard), no labels, text, borders, grid lines,\\\\nground or shadow. Every pose is one isolated sprite fully inside its equal cell with generous transparent gutters. Same\\\\ndesign, same colours and same adult size in every adult pose. Light from the top-left. The garden is seen from a slight\\\\noverhead 2:1 isometric angle, so draw three-quarter views from slightly above.\\\\n\\\\n\\\\n## B. Nàng tiên ("'`fairy`)'"\\\\n\\\\nBook fairy (HP3 «những nàng tiên thật sự bay chấp chới», HP6): a **tiny winged fairy**, the size of a hand, fluttering.\\\\n**Not a Veela** (no tall human woman, no silver-blonde seductress, no bird features): a little magical fae.\\\\n\\\\n- A dainty fairy girl with a sweet face, short tousled pale-gold or soft lilac hair with a tiny flower, a dress made of\\\\n  petals (soft pink "'`#874056` / cream `#F5D69A` / leaf green `#71934B`), bare tiny feet.'"\\\\n- **Four delicate dragonfly-like wings** with fine dark veins and a pale aqua-lilac sheen ("'`#B7DEE0` `#6961A6`),'"\\\\n  drawn opaque with clear outlines (no blur), clearly readable as wings at a small size.\\\\n- Always **flying**, never standing: feet dangle above an invisible line. Keep the silhouette compact so it reads at\\\\n  about 44×52 native pixels.\\\\n\\\\n### B1. "'`garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png` — 4 columns × 6 rows, 1122×1683'"\\\\n\\\\nAll 24 poses face RIGHT. Hovering poses float with her feet at 75% of the cell height (the lowest point of the sprite);\\\\nadult fills about 55% of the cell width and 60% of its height.\\\\n\\\\n- Row 1 **growth**: a tiny glowing seed of light with a pair of little wings · a baby fairy curled up · a small fairy ·\\\\n  adult (the same adult as rows 2–6).\\\\n- Row 2 **idle hover** (wing-beat cycle): wings up · wings level · wings down · wings level, blinking. Body bobs very\\\\n  slightly.\\\\n- Row 3 **action**: gathers a sparkle in her cupped hands · twirls, wings wide · scatters a small arc of **solid pale-gold\\\\n  sparkle dust** (touching her hands) · floats back, pleased.\\\\n- Row 4 **eat — «Mật hoa»** (small food only, touching her hands from pose 2): flies down to a white daisy · holds the\\\\n  daisy cup filled with golden nectar · sips · licks her lips, holding a tiny strawberry piece.\\\\n- Row 5 **care**: perches on a small fingertip cue, sitting · delighted laugh, eyes closed · relaxed, wings folded ·\\\\n  proud little bow.\\\\n- Row 6 **night** (same four hover poses as row 2): she glows — body and wings lit brighter in pale gold, a crisp\\\\n  **round halo of light drawn as two solid flat pixel rings** ("'`#FFC36B` inner, `#F5D69A` outer; no soft gradient, no'"\\\\n  semi-transparency) around her, and 3 small solid four-point star motes touching the halo. This row is for night in\\\\n  the garden, where the trees go dark.\\\\n\\\\nMake two candidates of B1, keep the better one, say why; rejected one to "'`docs/codex-briefs/mer-fairy-art/`.'"\\\\n\\\\n\\\",\\\"generatedFile\\\":\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-59edb944-c795-404d-b9d7-608254f805e8.png\\\",\\\"referenceFiles\\\":[\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/refresh-20261108/porlock.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/unicorn-left-motion-v01.png\\\"]}\"))
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+shutil.copyfile(\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-59edb944-c795-404d-b9d7-608254f805e8.png\", 'docs/codex-briefs/mer-fairy-art/fairy-rejected-a.png')
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json,shutil
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+d=json.loads(p.read_text())
+d['items'].append(json.loads(\"{\\\"id\\\":\\\"fairy-candidate-b\\\",\\\"master\\\":\\\"garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png\\\",\\\"prompt\\\":\\\"Use case: stylized-concept. Generate B1 FAIRY candidate B only, a transparent PNG of exactly FOUR columns SIX rows, 24 distinct poses in equal cells, intended canvas 1122x1683. Reference images provide fine pixel-art finish only, NOT subjects. A dainty tiny magical fairy, consistently RIGHT facing, flower in short tousled soft-lilac hair, modest petal dress, four finely veined opaque dragonfly wings, bare dangling feet. Compact silhouette; no tall human or chibi. Adult body 55% cell width x60% height, lowest foot at75% height, generous gutters. Night rings may be wider but remain inside cell. No text, grid, ground, shadows or blur. Follow every B1 pose below; no mermaids. Style and shared requirements:\\\\n## Style (both creatures)\\\\n\\\\nMatch the **refreshed creature sheets of 08/11** exactly — this is the style the owner approved («Kneazle / Kỳ lân\\\\nstyle»), not the older chunky style:\\\\n\\\\n- "'`garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png` and `porlock.png` — **same sheet layout as'"\\\\n  yours** (4 columns × 5 rows, 1122×1402, all poses facing RIGHT, rows growth · idle · action · eat · care).\\\\n- "'`garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png`, `unicorn-left-motion-v01.png` — the level of'"\\\\n  finish: exquisite hand-drawn fantasy pixel art, fine dark aubergine outlines ("'`#231F2E`), warm rich palette, carefully'"\\\\n  sculpted highlights, expressive faces. NO thick cartoon blobs, NO chibi.\\\\n- "'`garden-v05/creature-motion-assets/masters/submerged-20261108/kappa.png` — the half-submerged sheet layout (4 × 2,'"\\\\n  1774×887), only head and shoulders above a readable waterline with thin ripple arcs touching the body.\\\\n\\\\nShared rules: TRUE transparent background (real alpha, no white or checkerboard), no labels, text, borders, grid lines,\\\\nground or shadow. Every pose is one isolated sprite fully inside its equal cell with generous transparent gutters. Same\\\\ndesign, same colours and same adult size in every adult pose. Light from the top-left. The garden is seen from a slight\\\\noverhead 2:1 isometric angle, so draw three-quarter views from slightly above.\\\\n\\\\n\\\\n## B. Nàng tiên ("'`fairy`)'"\\\\n\\\\nBook fairy (HP3 «những nàng tiên thật sự bay chấp chới», HP6): a **tiny winged fairy**, the size of a hand, fluttering.\\\\n**Not a Veela** (no tall human woman, no silver-blonde seductress, no bird features): a little magical fae.\\\\n\\\\n- A dainty fairy girl with a sweet face, short tousled pale-gold or soft lilac hair with a tiny flower, a dress made of\\\\n  petals (soft pink "'`#874056` / cream `#F5D69A` / leaf green `#71934B`), bare tiny feet.'"\\\\n- **Four delicate dragonfly-like wings** with fine dark veins and a pale aqua-lilac sheen ("'`#B7DEE0` `#6961A6`),'"\\\\n  drawn opaque with clear outlines (no blur), clearly readable as wings at a small size.\\\\n- Always **flying**, never standing: feet dangle above an invisible line. Keep the silhouette compact so it reads at\\\\n  about 44×52 native pixels.\\\\n\\\\n### B1. "'`garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png` — 4 columns × 6 rows, 1122×1683'"\\\\n\\\\nAll 24 poses face RIGHT. Hovering poses float with her feet at 75% of the cell height (the lowest point of the sprite);\\\\nadult fills about 55% of the cell width and 60% of its height.\\\\n\\\\n- Row 1 **growth**: a tiny glowing seed of light with a pair of little wings · a baby fairy curled up · a small fairy ·\\\\n  adult (the same adult as rows 2–6).\\\\n- Row 2 **idle hover** (wing-beat cycle): wings up · wings level · wings down · wings level, blinking. Body bobs very\\\\n  slightly.\\\\n- Row 3 **action**: gathers a sparkle in her cupped hands · twirls, wings wide · scatters a small arc of **solid pale-gold\\\\n  sparkle dust** (touching her hands) · floats back, pleased.\\\\n- Row 4 **eat — «Mật hoa»** (small food only, touching her hands from pose 2): flies down to a white daisy · holds the\\\\n  daisy cup filled with golden nectar · sips · licks her lips, holding a tiny strawberry piece.\\\\n- Row 5 **care**: perches on a small fingertip cue, sitting · delighted laugh, eyes closed · relaxed, wings folded ·\\\\n  proud little bow.\\\\n- Row 6 **night** (same four hover poses as row 2): she glows — body and wings lit brighter in pale gold, a crisp\\\\n  **round halo of light drawn as two solid flat pixel rings** ("'`#FFC36B` inner, `#F5D69A` outer; no soft gradient, no'"\\\\n  semi-transparency) around her, and 3 small solid four-point star motes touching the halo. This row is for night in\\\\n  the garden, where the trees go dark.\\\\n\\\\nMake two candidates of B1, keep the better one, say why; rejected one to "'`docs/codex-briefs/mer-fairy-art/`.'"\\\\n\\\\n\\\\nIndependent candidate B of this same complete 24-pose sheet. Prioritize a clear compact four-wing silhouette, consistent soft-lilac short hair and fine pixel outlines. Night row MUST have two crisp concentric solid pixel rings and exactly three attached four-point motes per cell, with NO glow blur.\\\",\\\"generatedFile\\\":\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-59c6f946-19c2-4723-8967-6ff4db4462e8.png\\\",\\\"referenceFiles\\\":[\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/refresh-20261108/kappa.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/refresh-20261108/porlock.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/kneazle-left-motion-v01.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/unicorn-left-motion-v01.png\\\"]}\"))
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cat > docs/codex-briefs/mer-fairy-art/place-creature-masters.py <<'PY'
+\"\"\"Crop generated cells, then place onto equal grids using nearest-neighbour only.\"\"\"
+import argparse
+from PIL import Image
+
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument('source')
+p.add_argument('destination')
+p.add_argument('kind', choices=['merfolk', 'submerged', 'fairy'])
+p.add_argument('--row-cuts', nargs='+', type=int)
+a = p.parse_args()
+w, h, rows, width, height, baseline = {
+    'merfolk': (1122, 1402, 5, .70, .65, .83),
+    'submerged': (1774, 887, 2, .76, .60, .79),
+    'fairy': (1122, 1683, 6, .55, .60, .75),
+}[a.kind]
+source = Image.open(a.source).convert('RGBA')
+assert source.getchannel('A').getextrema()[0] == 0, 'No true transparency'
+cuts = a.row_cuts or [round(r*source.height/rows) for r in range(rows+1)]
+assert len(cuts) == rows+1 and cuts[0] == 0 and cuts[-1] == source.height
+sprites = []
+for r in range(rows):
+    for c in range(4):
+        cell = source.crop((round(c*source.width/4), cuts[r], round((c+1)*source.width/4), cuts[r+1]))
+        # Use substantial alpha to locate the crop, retaining original pixels inside.
+        box = cell.getchannel('A').point(lambda v: 255 if v > 128 else 0).getbbox()
+        assert box, (r,c,'Empty cell')
+        sprites.append(cell.crop(box))
+# One scale for adult poses preserves proportions through motion.
+adults = sprites[3:20] if a.kind == 'fairy' else sprites[3:]
+scale = min(min(w/4*width/s.width, h/rows*height/s.height) for s in adults)
+canvas = Image.new('RGBA', (w,h))
+for i, sprite in enumerate(sprites):
+    r,c = divmod(i,4)
+    factor = scale
+    if r == 0:
+        factor = scale*sprites[3].height*[.4,.6,.8,1][c]/sprite.height
+    if a.kind == 'fairy' and r == 5:
+        factor = min(w/4*.86/sprite.width, h/rows*.86/sprite.height)
+    sprite = sprite.resize((round(sprite.width*factor), round(sprite.height*factor)), Image.Resampling.NEAREST)
+    x = round((c+.5)*w/4-sprite.width/2)
+    y = round((r+baseline)*h/rows-sprite.height)
+    if a.kind == 'fairy' and r == 5:
+        y = round((r+.5)*h/rows-sprite.height/2)
+    assert x >= round(c*w/4) and x+sprite.width <= round((c+1)*w/4)
+    assert y >= round(r*h/rows) and y+sprite.height <= round((r+1)*h/rows)
+    canvas.paste(sprite,(x,y))
+canvas.save(a.destination)
+assert Image.open(a.destination).size == (w,h)
+print(a.destination, canvas.size, 'alpha', canvas.getchannel('A').getextrema())
+PY
+/usr/local/bin/python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png' garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png merfolk --row-cuts 0 300 590 844 1134 1467" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 13ms:
+garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png (1122, 1402) alpha (0, 255)
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+d=json.loads(p.read_text())
+d['items'].append(json.loads(\"{\\\"id\\\":\\\"merfolk-submerged\\\",\\\"master\\\":\\\"garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png\\\",\\\"prompt\\\":\\\"Use case: stylized-concept. Create A2 submerged merfolk only. Image 1 is the KEPT A1 design master: preserve exactly this golden-haired mermaid, kind face, pearl shell circlet, full torso pink-cream shell/kelp bodice and colors. Image 2 is the half-submerged layout and waterline STYLE reference only, NOT the subject. Transparent background, precisely FOUR columns TWO equal rows (8 poses), intended canvas1774x887. All face RIGHT. Only head, hair, shoulders and upper shell top above a clear thin muted blue-grey ripple waterline, with long golden hair floating touching surface. NO visible body below water or tail except the specified single fin tip in swim pose. No opaque pool, no big splash, shore, shadow, text, grids. Align the waterline across all cells. Fine aubergine pixel outlines, warm sculpted hand-drawn highlights as A1. Follow full design and A2 poses:\\\\n## A. Người cá ("'`merfolk`) — she must be **beautiful**'"\\\\n\\\\nThe owner's reference is the painting in HP4 (Lý Lan): «một mỹ nhân ngư tóc vàng óng ả đang ngủ say trên một tảng đá» —\\\\na lovely golden-haired mermaid asleep on a rock. Design:\\\\n\\\\n- A graceful, gentle young mermaid with a kind, serene face, big soft eyes, a small smile; **very long flowing golden\\\\n  hair** (warm gold "'`#FFC36B` / `#F5D69A`, shaded `#E7AE73` / `#C97952`) reaching her tail, a few strands with tiny pearls.'"\\\\n- **Tail of teal-jade scales with a silver sheen** ("'`#24483F` `#3F6A45` `#70A8B6` `#B7DEE0` with pale silver glints),'"\\\\n  a long elegant translucent-looking fin (drawn opaque) in pale aqua.\\\\n- **Modest clothing**: a fitted top made of overlapping pale pink-cream seashells and woven kelp that **covers the whole\\\\n  torso from the collarbone to the waist** where the scales begin (like a short-sleeved bodice, not a bikini), a small\\\\n  shell-and-pearl circlet in her hair. Warm light skin.\\\\n- Wholesome and elegant, a storybook heroine, never sexualised. She must read clearly against a very dark pond\\\\n  ("'`garden-v05/environment/pond/pond-2.png`): bright golden hair and a light rim on the tail.'"\\\\n- She is **not** a fish-headed or grey wild merperson; she is the lovely painted mermaid.\\\\n\\\\n\\\\n### A2. "'`garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png` — 4 columns × 2 rows, 1774×887'"\\\\n\\\\nSame design as A1 (use the kept A1 sheet as reference), **half submerged**: only head, hair, shoulders and her shell top\\\\nabove a clearly readable waterline; body and tail below the surface and invisible; a few thin muted blue-grey ripple\\\\narcs touch the body at the waterline; long golden hair fans out on the water surface (touching her). No opaque pool of\\\\nwater, no big splash, no shore. All face RIGHT.\\\\n\\\\n- Row 1 **growth**: baby, child, young maiden, adult — same waterline in every cell.\\\\n- Row 2 **in the water** (same adult size, same waterline): floating at rest, eyes open · swimming stroke, one arm\\\\n  forward, the tail fin tip just breaking the surface behind her (touching the ripples) · **surfacing to sing**: head\\\\n  raised, eyes closed, mouth open in song, one hand on her heart, 2–3 small solid pale-gold sparkles touching her hair ·\\\\n  blink.\\\\n\\\\n\\\",\\\"generatedFile\\\":\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b1c7db85-27a3-48ee-b198-14835cde2d1c.png\\\",\\\"referenceFiles\\\":[\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png\\\",\\\"/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/garden-v05/creature-motion-assets/masters/submerged-20261108/kappa.png\\\"]}\"))
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+PY
+/usr/local/bin/python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b1c7db85-27a3-48ee-b198-14835cde2d1c.png' garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png submerged" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png (1774, 887) alpha (0, 255)
+
+codex
+The submerged sheet is generated and matches the kept mermaid design. Both mermaid masters now have the exact canvas sizes and real alpha. I’m checking cell bounds and alignment, and making one targeted A1 edit to add the missing care-row hand cue and shorten the baby’s hair.
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/place-creature-masters.py')
+s=p.read_text().replace(\"p.add_argument('--row-cuts', nargs='+', type=int)\",\"p.add_argument('--row-cuts', nargs='+', type=int)\\np.add_argument('--second-row-cuts', nargs=5, type=int)\")
+s=s.replace(\"cell = source.crop((round(c*source.width/4), cuts[r], round((c+1)*source.width/4), cuts[r+1]))\", \"columns = a.second_row_cuts if r == 1 and a.second_row_cuts else [round(k*source.width/4) for k in range(5)]\\n        cell = source.crop((columns[c], cuts[r], columns[c+1], cuts[r+1]))\")
+p.write_text(s)
+PY
+/usr/local/bin/python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b1c7db85-27a3-48ee-b198-14835cde2d1c.png' garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png submerged --second-row-cuts 0 390 900 1330 1774" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png (1774, 887) alpha (0, 255)
+
+exec
+/bin/zsh -lc 'git status --short' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+?? docs/codex-briefs/mer-fairy-01-last.log
+?? docs/codex-briefs/mer-fairy-01-last.md
+?? docs/codex-briefs/mer-fairy-01.md
+?? docs/codex-briefs/mer-fairy-02-last.log
+?? docs/codex-briefs/mer-fairy-02-last.md
+?? docs/codex-briefs/mer-fairy-02.md
+?? docs/codex-briefs/mer-fairy-art/
+?? docs/codex-briefs/mer-fairy-preview.html
+?? garden-v05/build-mer-fairy-art.mjs
+?? garden-v05/creature-motion-assets/masters/refresh-20261124/
+?? garden-v05/creature-motion-assets/masters/submerged-20261124/
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+d=json.loads(p.read_text())
+d['items'].append(json.loads(\"{\\\"id\\\":\\\"fairy-candidate-b-repair\\\",\\\"master\\\":\\\"garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png\\\",\\\"prompt\\\":\\\"Edit this fairy sheet, keeping exactly the 4 columns x6 rows and all 24 poses, same fairy character, lilac hair, petal dress, four wings, fine dark outlines and warm pixel-art details. CRITICAL: Remove the ENTIRE brown/grey/gold background and ALL diffuse glow everywhere. Replace with genuinely TRANSPARENT pixels, alpha=0, including inside all rings and between wings. No backdrop or gradient. Keep fairy sprites opaque and clearly outlined. Night row6: exactly two narrow solid flat crisp concentric pixel rings around each fairy (#FFC36B inner and #F5D69A outer), exactly THREE solid four-point star motes TOUCHING each halo. No glow outside rings. Make body/wings brighter pale gold. Retain blink in last night pose. Care row5: only cell1 fairy sits on a SMALL fingertip cue (shorten finger); cells2-4 must have NO finger, dangling in flight: laugh eyes closed, relaxed folded wings, proud little bow. Action row3 cell3: sparkle arc must touch her outstretched hand. Remove all unattached glitter. Growth seed keep winged seed, without blurred glow, crisp solid light. All poses face right. No text, grid, ground or shadow. Output only the transparent 24-sprite sheet.\\\",\\\"generatedFile\\\":\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-f0eeed7d-1bee-483f-981d-4bda809e3079.png\\\",\\\"referenceFiles\\\":[\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-59c6f946-19c2-4723-8967-6ff4db4462e8.png\\\"]}\"))
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+PY
+/usr/local/bin/python3 - <<'PY'
+from PIL import Image
+im=Image.open(\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-f0eeed7d-1bee-483f-981d-4bda809e3079.png\")
+print(im.mode, im.size, im.getextrema()[-1])
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+RGBA (1024, 1536) (0, 254)
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 - <<'PY'
+from PIL import Image
+for f in ['exec-59c6f946-19c2-4723-8967-6ff4db4462e8.png','exec-f0eeed7d-1bee-483f-981d-4bda809e3079.png','exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png']:
+ im=Image.open('/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/'+f).convert('RGBA')
+ print(f,im.size,[im.getpixel(p) for p in [(0,0),(250,250),(500,500),(10,750)]])
+ a=im.getchannel('A'); hist=a.histogram();print('alpha 0/1-128/129-254/255', hist[0],sum(hist[1:129]),sum(hist[129:255]),hist[255])
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+exec-59c6f946-19c2-4723-8967-6ff4db4462e8.png (1024, 1536) [(84, 83, 74, 0), (154, 139, 129, 0), (166, 148, 150, 0), (167, 158, 161, 0)]
+alpha 0/1-128/129-254/255 890362 301335 381167 0
+exec-f0eeed7d-1bee-483f-981d-4bda809e3079.png (1024, 1536) [(45, 43, 36, 0), (137, 112, 90, 0), (152, 121, 104, 0), (165, 139, 117, 0)]
+alpha 0/1-128/129-254/255 1010105 181778 380981 0
+exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png (1072, 1467) [(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0)]
+alpha 0/1-128/129-254/255 838884 136940 596618 182
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 - <<'PY'
+from PIL import Image
+im=Image.open('/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-f0eeed7d-1bee-483f-981d-4bda809e3079.png').convert('RGBA')
+background=Image.new('RGBA',im.size,(35,31,46,255))
+background.alpha_composite(im)
+background.convert('RGB').save('docs/codex-briefs/mer-fairy-art/alpha-review.png')
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+codex
+The alpha check corrected my initial reading: the preview was displaying hidden background RGB, while those pixels are transparent. The repair also removed the extra fingertip cues. I’ll restore the specified aqua-lilac daytime wings and cream-and-gold night rings before the final check.
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+d=json.loads(p.read_text())
+d['items'].append(json.loads(\"{\\\"id\\\":\\\"merfolk-candidate-b-repair\\\",\\\"master\\\":\\\"garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png\\\",\\\"prompt\\\":\\\"Edit ONLY these details on this transparent 4-column 5-row mermaid sprite sheet. Preserve the beautiful golden-haired adult design exactly, the full collarbone-to-waist shell-and-kelp bodice, jade tail, delicate pixel-art finish, all 20 right-facing poses and their layout. Row1 column1 baby: short golden curls, round baby face, small tail; do not use long adult hair. Row5 column1 care: add one SMALL disembodied hand cue touching her outstretched hand at image right, and turn her face attentively toward it. Row4 gift dishes: retain one small SILVER CARP and one sprig of SILVER kelp; from column2 onward dish touches her hands. Preserve all other content and transparent background. Keep sprites isolated, generous clear gutters. No rock, ground, shadows, labels, grid or painted background. Remove stray detached colored pixels and preserve clean real alpha.\\\",\\\"generatedFile\\\":\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-a827164d-bb92-47a6-80ab-7a296e72b023.png\\\",\\\"referenceFiles\\\":[\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-b283f4b9-8fa8-48b4-92bb-13f7424859db.png\\\"]}\"))
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+PY
+/usr/local/bin/python3 - <<'PY'
+from PIL import Image
+im=Image.open(\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-a827164d-bb92-47a6-80ab-7a296e72b023.png\")
+print(im.size)
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+(1072, 1467)
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-a827164d-bb92-47a6-80ab-7a296e72b023.png' garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png merfolk --row-cuts 0 300 590 844 1134 1467" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png (1122, 1402) alpha (0, 255)
+
+codex
+The mermaid repair added the hand cue while preserving the adult design. The submerged sheet also needed adjusted source crop boundaries to keep the swimming fin whole; it is now contained in its cell. The fairy color repair is still generating.
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 - <<'PY'
+from PIL import Image
+from pathlib import Path
+paths=[Path('garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png'),Path('garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png')]
+for path,rows in zip(paths,[5,2]):
+ im=Image.open(path).convert('RGBA')
+ for r in range(rows):
+  for c in range(4):
+   cell=im.crop((round(c*im.width/4),round(r*im.height/rows),round((c+1)*im.width/4),round((r+1)*im.height/rows)))
+   box=cell.getchannel('A').getbbox()
+   assert box and min(box[:2])>0 and box[2]<cell.width and box[3]<cell.height,(path,r,c,box)
+   assert cell.getpixel((0,0))[3]==0
+ print(path,im.size, 'all cells nonempty and clear of boundaries')
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png (1122, 1402) all cells nonempty and clear of boundaries
+garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png (1774, 887) all cells nonempty and clear of boundaries
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json
+from pathlib import Path
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+d=json.loads(p.read_text())
+d['items'].append(json.loads(\"{\\\"id\\\":\\\"fairy-candidate-b-color-repair\\\",\\\"master\\\":\\\"garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png\\\",\\\"prompt\\\":\\\"Precise color-only edit of this 4-column x6-row fairy sprite sheet. Preserve every sprite, pose, face, lilac hair, flower, dress, layout and transparency exactly. DAYTIME rows1-5: change wing membranes from yellow/cream to PALE AQUA #B7DEE0 with LILAC #6961A6 shaded veins and fine dark aubergine outlines; clear opaque wing membranes, not translucent. NIGHT row6: keep gold-lit fairy and wings, but make the two crisp concentric halo rings solid flat colors: INNER ring #FFC36B, OUTER ring #F5D69A, no texture or gradient, no translucent ring pixels except edge antialiasing. Preserve precisely 3 attached four-point stars on each halo. Everywhere between sprites and inside rings must be truly transparent alpha=0. Do not add any backdrop, glow, glitter, shadow, labels or grid. Only recolor wings and night rings, nothing else.\\\",\\\"generatedFile\\\":\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-bfb1d8e7-424d-45c1-b355-b9a836539ce9.png\\\",\\\"referenceFiles\\\":[\\\"/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-f0eeed7d-1bee-483f-981d-4bda809e3079.png\\\"]}\"))
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+p=Path('docs/codex-briefs/mer-fairy-art/place-creature-masters.py')
+s=p.read_text().replace(\"factor = min(w/4*.86/sprite.width, h/rows*.86/sprite.height)\",\"factor = min(scale, w/4*.86/sprite.width, h/rows*.86/sprite.height)\")
+s=s.replace(\"y = round((r+.5)*h/rows-sprite.height/2)\", \"y = round((r+baseline)*h/rows-sprite.height*.88)\")
+p.write_text(s)
+PY
+/usr/local/bin/python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-bfb1d8e7-424d-45c1-b355-b9a836539ce9.png' garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png fairy" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 6ms:
+garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png (1122, 1683) alpha (0, 254)
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 - <<'PY'
+from PIL import Image
+from pathlib import Path
+paths=[Path('garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png'),Path('garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png'),Path('garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png')]
+out=Image.new('RGB',(1686,1684),(255,255,255))
+for col,path in enumerate(paths):
+ im=Image.open(path).convert('RGBA')
+ im.thumbnail((562,842),Image.Resampling.NEAREST)
+ for row,color in enumerate([(35,31,46,255),(245,241,230,255)]):
+  bg=Image.new('RGBA',(562,842),color)
+  bg.alpha_composite(im,((562-im.width)//2,0))
+  out.paste(bg.convert('RGB'),(col*562,row*842))
+out.save('docs/codex-briefs/mer-fairy-art/alpha-review.png')
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "/usr/local/bin/python3 docs/codex-briefs/mer-fairy-art/place-creature-masters.py '/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7ab1-9391-50eaf0a56860/exec-bfb1d8e7-424d-45c1-b355-b9a836539ce9.png' garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png fairy --row-cuts 0 265 510 750 990 1230 1536
+/usr/local/bin/python3 - <<'PY'
+from PIL import Image
+im=Image.open('garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png').convert('RGBA')
+bg=Image.new('RGBA',im.size,(35,31,46,255))
+bg.alpha_composite(im)
+bg.convert('RGB').save('docs/codex-briefs/mer-fairy-art/alpha-review.png')
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 62ms:
+garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png (1122, 1683) alpha (0, 254)
+
+codex
+All three masters are saved, and the dark/light review shows clear cell gutters and no clipped poses. I’m marking the fairy **redo** in the report: its night rings still contain partially transparent pixels, so they fail the brief’s strict solid-ring requirement. I’ll record that limit and leave the generated art unaltered, as required by the no-painting/no-quantising rule.
+
+exec
+/bin/zsh -lc "/usr/local/bin/python3 - <<'PY'
+import json
+from pathlib import Path
+from PIL import Image
+p=Path('docs/codex-briefs/mer-fairy-art/prompts-creatures.json')
+d=json.loads(p.read_text())
+selected={'merfolk-candidate-b-repair','merfolk-submerged','fairy-candidate-b-color-repair'}
+for item in d['items']:
+ assert Path(item['generatedFile']).is_file()
+ item['selected']=item['id'] in selected
+ if item['selected']:
+  item['placement']={'script':'docs/codex-briefs/mer-fairy-art/place-creature-masters.py','sampling':'nearest-neighbour','cropAlphaThreshold':128}
+  if item['id']=='merfolk-candidate-b-repair':
+   item['placement'].update(kind='merfolk',rowCuts=[0,300,590,844,1134,1467])
+  elif item['id']=='merfolk-submerged':
+   item['placement'].update(kind='submerged',secondRowCuts=[0,390,900,1330,1774])
+  else:
+   item['placement'].update(kind='fairy',rowCuts=[0,265,510,750,990,1230,1536])
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+checks=[('refresh-20261124/merfolk.png',(1122,1402),5),('submerged-20261124/merfolk.png',(1774,887),2),('refresh-20261124/fairy.png',(1122,1683),6)]
+count=0
+for path,size,rows in checks:
+ im=Image.open('garden-v05/creature-motion-assets/masters/'+path)
+ assert im.mode=='RGBA' and im.size==size
+ for r in range(rows):
+  for c in range(4):
+   cell=im.crop((round(c*im.width/4),round(r*im.height/rows),round((c+1)*im.width/4),round((r+1)*im.height/rows)))
+   alpha=cell.getchannel('A'); box=alpha.getbbox()
+   assert box and min(box[:2])>0 and box[2]<cell.width and box[3]<cell.height,(path,r,c,box)
+   count+=1
+ print(path,im.size,im.getchannel('A').getextrema(),'all cells contained')
+assert count==52 and len(d['items'])==8
+print('PASS: 3 exact-size RGBA masters, 52/52 occupied cells with transparent gutters, 8/8 image prompts recorded')
+Path('docs/codex-briefs/mer-fairy-art/alpha-review.png').unlink()
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+refresh-20261124/merfolk.png (1122, 1402) (0, 255) all cells contained
+submerged-20261124/merfolk.png (1774, 887) (0, 255) all cells contained
+refresh-20261124/fairy.png (1122, 1683) (0, 254) all cells contained
+PASS: 3 exact-size RGBA masters, 52/52 occupied cells with transparent gutters, 8/8 image prompts recorded
+
+exec
+/bin/zsh -lc "cat > docs/codex-briefs/mer-fairy-01-report.md <<'MD'
+# Mer-fairy 01 — creature masters
+
+Generated with the built-in image tool. All three masters are delivered; two pass the visual review, and the fairy remains a **redo** against the strict night-halo rule. No generation refusals occurred.
+
+Paths below are relative to this worktree.
+
+| id | master path | size | candidate kept and why | verdict |
+| --- | --- | --- | --- | --- |
+| merfolk | "'`garden-v05/creature-motion-assets/masters/refresh-20261124/merfolk.png` | 1122×1402, 4×5 | **B**, with targeted repair. Better growth progression, clearly covering shell sleeves/bodice, graceful golden hair and cleaner final dive silhouette than A. Repair adds the care hand cue, shortens baby curls and clarifies silver food. | **good** |
+| merfolk-submerged | `garden-v05/creature-motion-assets/masters/submerged-20261124/merfolk.png` | 1774×887, 4×2 | Single A2 sheet, generated using kept A1 and submerged Kappa references. Matches adult identity; readable thin waterline, complete swimming fin tip and expressive singing pose. | **good** |
+| fairy | `garden-v05/creature-motion-assets/masters/refresh-20261124/fairy.png` | 1122×1683, 4×6 | **B**, with pose/transparency and color repairs. Clearer four-wing cycle and compact silhouette than A. Final has aqua-lilac day wings, golden night wings, three halo stars, and fingertip cue only in care pose 1. | **redo** — night rings retain partially transparent pixels and shading instead of strictly solid flat pixel rings; action dust also has small gaps rather than remaining fully connected to her hand. |
+
+## Verification and limits
+
+- **3/3** canvases have exact requested dimensions and RGBA transparency; **52/52** cells contain sprites entirely inside their equal destination cells, with clear transparent gutters.
+- Visually reviewed all poses against dark aubergine and light cream backgrounds. Golden mermaid hair and pale fin/ripples remain readable; reviewed the supplied dark pond reference. No runtime, native-size sprite or in-game verification was performed.
+- Mermaid seating is placed at 83% of cell height. Growth placement targets baby/child/young/adult heights of 0.4/0.6/0.8/1 relative to the adult. Adult poses use one common scale per sheet. Fairy ordinary poses anchor at 75%; night halos extend below the dangling feet.
+- The generated source rows were uneven. Source crop boundaries were adjusted to avoid carrying neighboring heads/rings into cells. Submerged swimming needed a wider source crop to retain its whole fin. Exact placement arguments are saved on selected entries in the prompt manifest.
+- Cropping uses alpha >128 only to locate each crop rectangle; original RGBA pixels inside the rectangle are retained. Resizing uses nearest-neighbour only. No painting, palette quantising, alpha thresholding of retained pixels or procedural replacement art was used.
+- The initial fairy preview displayed hidden background RGB. Direct alpha inspection and compositing confirmed transparent background pixels; the apparent painted backdrop is not an opaque layer in the delivered canvas. Remaining halo shading/partial alpha is a separate, visible strict-spec failure, so the fairy is not marked good.
+- Repairing the fairy halo and attached action dust requires a further image-tool edit/redraw before treating this as approved final art. The best current B is preserved at the requested master path, rather than being silently described as compliant.
+
+## Art provenance
+
+- All **8/8** generation/edit prompts, original image-tool output paths, reference files, selection flags and selected placement parameters: `docs/codex-briefs/mer-fairy-art/prompts-creatures.json`.
+- Crop/place script: `docs/codex-briefs/mer-fairy-art/place-creature-masters.py` (Pillow; available interpreter in this session: `/usr/local/bin/python3`).
+- Rejected candidates: `docs/codex-briefs/mer-fairy-art/merfolk-rejected-a.png` and `docs/codex-briefs/mer-fairy-art/fairy-rejected-a.png`.
+- No native frames were written. No builder/importer, commit, push or deployment was run. No tracked source files were edited. Concurrent work belonging to brief 02 or Claude was left alone.
+
+Refused items: **none**.
+MD
+
+git diff --stat && git status --short' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+?? docs/codex-briefs/mer-fairy-01-last.log
+?? docs/codex-briefs/mer-fairy-01-last.md
+?? docs/codex-briefs/mer-fairy-01-report.md
+?? docs/codex-briefs/mer-fairy-01.md
+?? docs/codex-briefs/mer-fairy-02-last.log
+?? docs/codex-briefs/mer-fairy-02-last.md
+?? docs/codex-briefs/mer-fairy-02.md
+?? docs/codex-briefs/mer-fairy-art/
+?? docs/codex-briefs/mer-fairy-preview.html
+?? garden-v05/build-mer-fairy-art.mjs
+?? garden-v05/creature-motion-assets/masters/refresh-20261124/
+?? garden-v05/creature-motion-assets/masters/submerged-20261124/
+
+codex
+Created all 3 masters at exact sizes; verified transparency and 52/52 cell bounds. Saved all 8 prompts and both rejected candidates.
+
+Mermaid sheets: **good**. Fairy: **redo** for partially transparent night rings and detached sparkle dust.
+
+[Full report](/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/docs/codex-briefs/mer-fairy-01-report.md). No builder, commit, push, or deployment run.
+tokens used
+96,352
+Created all 3 masters at exact sizes; verified transparency and 52/52 cell bounds. Saved all 8 prompts and both rejected candidates.
+
+Mermaid sheets: **good**. Fairy: **redo** for partially transparent night rings and detached sparkle dust.
+
+[Full report](/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/docs/codex-briefs/mer-fairy-01-report.md). No builder, commit, push, or deployment run.

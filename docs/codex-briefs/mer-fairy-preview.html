@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Người cá + Nàng tiên — hình mới</title>
+<style>
+  :root { --ink: #231f2e; --paper: #f5ecd6; --gold: #c9a24a; --water: #1d2a2c; --night: #141826; }
+  * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+  body { margin: 0; background: #e9dfc6; color: var(--ink); font: 15px/1.4 Georgia, "Times New Roman", serif; }
+  header { padding: 16px 20px 4px; }
+  h1 { margin: 0; font-size: 22px; }
+  h2 { margin: 22px 20px 8px; font-size: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 0 20px; }
+  .cell { background: var(--paper); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 1px 2px #0002; }
+  .cell canvas { image-rendering: pixelated; border-radius: 6px; max-width: 100%; }
+  .cell b { font-size: 14px; }
+  .cell small { color: #6b5a4a; }
+  .wide { grid-column: span 2; }
+  @media (max-width: 480px) { .wide { grid-column: span 1; } .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+  .toggle { margin: 6px 20px 0; display: flex; gap: 0; width: max-content; border: 1px solid var(--gold); border-radius: 8px; overflow: hidden; }
+  .toggle button { border: 0; background: var(--paper); padding: 6px 14px; font: inherit; cursor: pointer; }
+  .toggle button.on { background: var(--gold); color: #fff; }
+</style>
+</head>
+<body>
+<header><h1>Người cá + Nàng tiên — hình mới chờ duyệt</h1></header>
+<div class="toggle"><button data-d="1" class="on">Thường</button><button data-d="2">HD</button></div>
+<h2>Người cá</h2><div class="grid" id="merfolk"></div>
+<h2>Người cá dưới nước</h2><div class="grid" id="submerged"></div>
+<h2>Nàng tiên</h2><div class="grid" id="fairy"></div>
+<h2>Mỏm đá, vườn rong</h2><div class="grid" id="scenery"></div>
+<h2>Biểu tượng</h2><div class="grid" id="items"></div>
+<h2>Kỹ năng</h2><div class="grid" id="skills"></div>
+<h2>Kỷ vật</h2><div class="grid" id="keepsakes"></div>
+<script type="module">
+const G = '../../garden-v05/';
+const art = await import(G + 'mer-fairy-art.mjs?t=' + Date.now());
+const CLIP = {growth: 'Lớn lên', idle: 'Ngồi trên đá', action: 'Trượt xuống nước', eat: 'Nhận quà', care: 'Được chăm', swim: 'Bơi, hát', night: 'Ban đêm'};
+const FAIRY_CLIP = {...CLIP, idle: 'Bay', action: 'Rắc bụi tiên', eat: 'Uống mật hoa'};
+const LABEL = {merfolk_feed: 'Quà của hồ', fairy_feed: 'Mật hoa', produce_merfolk: 'Ngọc trai hồ', produce_fairy: 'Bụi tiên',
+  premium_fairy_dew: 'Giọt sương tiên', premium_singing_shell: 'Vỏ sò hát', merfolk_song: 'Khúc hát dưới hồ', merfolk_lord: 'Vua của hồ',
+  fairy_dust: 'Bụi tiên', fairy_lantern: 'Đèn tiên', merfolk: 'Người cá', fairy: 'Nàng tiên', 'merfolk-rock': 'Mỏm đá của người cá', 'kelp-garden': 'Vườn rong'};
+const cache = new Map();
+const img = file => { if (!cache.has(file)) cache.set(file, new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = G + file; })); return cache.get(file); };
+let density = 1;
+const animations = [];
+function cell(parent, title, sub, wide) {
+  const c = document.createElement('div'); c.className = 'cell' + (wide ? ' wide' : '');
+  const cv = document.createElement('canvas'); c.append(cv);
+  const b = document.createElement('b'); b.textContent = title; c.append(b);
+  if (sub) { const s = document.createElement('small'); s.textContent = sub; c.append(s); }
+  parent.append(c); return cv.getContext('2d');
+}
+// One animated cell: frames drawn at `zoom` world pixels per native pixel; background colour; optional rock under the pivot.
+function anim(parent, title, sub, frames, hdFrames, {bg = '#7f9a6f', zoom = 3, rock = null, wide = false} = {}) {
+  const ctx = cell(parent, title, sub, wide);
+  animations.push({ctx, frames, hdFrames, bg, zoom, rock, i: 0});
+}
+// The seat on the rock: the highest opaque row at the rock's centre column (native px), measured once.
+async function seat(rock) {
+  const i = await img(rock.file), c = new OffscreenCanvas(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0);
+  const d = x.getImageData(0, 0, i.width, i.height).data, cx = Math.round(rock.pivotX);
+  for (let y = 0; y < i.height; y++) if (d[(y * i.width + cx) * 4 + 3]) return {x: cx, y: y + 3};
+  return {x: cx, y: rock.pivotY};
+}
+async function draw(a) {
+  const f = (density === 2 ? a.hdFrames : a.frames)[a.i % a.frames.length], k = a.zoom / density, base = a.frames[0];
+  const pad = 8, rockH = a.rock ? a.rock.height : 0, W = Math.max(base.width, a.rock?.width || 0) * a.zoom + pad * 2, H = (base.height + rockH * 0.6) * a.zoom + pad * 2;
+  const ctx = a.ctx; if (ctx.canvas.width !== W) { ctx.canvas.width = W; ctx.canvas.height = H; }
+  ctx.imageSmoothingEnabled = false; ctx.fillStyle = a.bg; ctx.fillRect(0, 0, W, H);
+  let px = W / 2, py = pad + base.pivotY * a.zoom;
+  if (a.rock) {
+    const r = a.rock, s = a.rockSeat, ri = await img(density === 2 ? r.hd : r.file);
+    const rx = W / 2 - s.x * a.zoom, ry = H - pad - r.height * a.zoom;
+    ctx.drawImage(ri, rx, ry, r.width * a.zoom, r.height * a.zoom);
+    px = W / 2; py = ry + s.y * a.zoom;
+  }
+  const i = await img(f.file);
+  ctx.drawImage(i, px - f.pivotX * k, py - f.pivotY * k, f.width * k, f.height * k);
+}
+function still(parent, title, sub, entry, {bg = '#f5ecd6', zoom = 3, wide = false} = {}) {
+  anim(parent, title, sub, [entry], [{...entry, file: entry.hd, width: entry.width * 2, height: entry.height * 2, pivotX: entry.pivotX * 2, pivotY: entry.pivotY * 2}], {bg, zoom, wide});
+}
+const byClip = (list, clip) => list.filter(f => f.clip === clip);
+const POND = '#1d2a2c', NIGHT = '#141826', GRASS = '#7f9a6f';
+const m = art.MER_FAIRY_CREATURES.merfolk, fy = art.MER_FAIRY_CREATURES.fairy, sub = art.MER_FAIRY_SUBMERGED.merfolk, rock = art.MER_FAIRY_SCENERY['merfolk-rock'];
+const rockSeat = await seat(rock);
+for (const dir of ['right', 'left']) {
+  anim(document.getElementById('merfolk'), 'Ngồi trên mỏm đá', dir === 'right' ? 'quay phải' : 'quay trái', byClip(m.frames[dir], 'idle'), byClip(m.hd[dir], 'idle'), {bg: POND, rock, wide: true});
+  animations.at(-1).rockSeat = rockSeat;
+}
+for (const clip of ['growth', 'idle', 'action', 'eat', 'care']) anim(document.getElementById('merfolk'), CLIP[clip], '4 khung', byClip(m.frames.right, clip), byClip(m.hd.right, clip), {bg: POND});
+for (const clip of ['growth', 'swim']) anim(document.getElementById('submerged'), CLIP[clip], '4 khung', byClip(sub.frames.right, clip), byClip(sub.hd.right, clip), {bg: POND});
+anim(document.getElementById('submerged'), 'Nổi lên hát', 'khung 3', [byClip(sub.frames.right, 'swim')[2]], [byClip(sub.hd.right, 'swim')[2]], {bg: POND});
+for (const clip of ['growth', 'idle', 'action', 'eat', 'care', 'night']) anim(document.getElementById('fairy'), FAIRY_CLIP[clip], '4 khung', byClip(fy.frames.right, clip), byClip(fy.hd.right, clip), {bg: clip === 'night' ? NIGHT : GRASS});
+for (const [id, s] of Object.entries(art.MER_FAIRY_SCENERY)) still(document.getElementById('scenery'), LABEL[id], `ô ${s.footprint.join('×')}`, s, {bg: id === 'kelp-garden' ? POND : GRASS, wide: true});
+for (const [id, s] of Object.entries(art.MER_FAIRY_ITEMS)) still(document.getElementById('items'), LABEL[id], id.startsWith('premium') ? 'món Galleon' : '', s, {zoom: 2});
+for (const [id, s] of Object.entries(art.MER_FAIRY_SKILLS)) still(document.getElementById('skills'), LABEL[id], '', s, {zoom: 2});
+for (const [id, s] of Object.entries(art.MER_FAIRY_KEEPSAKES)) still(document.getElementById('keepsakes'), LABEL[id], '', s);
+async function tick() { for (const a of animations) { await draw(a); a.i++; } }
+await tick(); setInterval(tick, 260);
+document.querySelectorAll('.toggle button').forEach(b => b.onclick = () => { density = +b.dataset.d; document.querySelectorAll('.toggle button').forEach(x => x.classList.toggle('on', x === b)); });
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "ee04ccc674ef",
+  "revision": "6bf6221deee7",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -4532,6 +4532,16 @@
       "sha256": "8706184601bd7c0f4dd81b050a618c6eaea8dc73e38e369f3fb5b431f347c873"
     },
     {
+      "source": "native-items/fairy_feed.png",
+      "file": "runtime-webp/native-items/fairy_feed.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 907,
+      "bytes": 568,
+      "sourceSha256": "3b381dba960846a363ead8f00fac1afff685979b51cd6d6293093ba031a2752a",
+      "sha256": "94fed91b9c3f07a00cc53a12bd205f1194d22a698b58dc143f5ec462b14c2b81"
+    },
+    {
       "source": "native-items/fry_carp.png",
       "file": "runtime-webp/native-items/fry_carp.webp",
       "width": 64,
@@ -4912,6 +4922,16 @@
       "sha256": "5e33ea934b91485bf3e2f4cd6359d723b8cd19c3989806b9709c80f4d27c5a83"
     },
     {
+      "source": "native-items/merfolk_feed.png",
+      "file": "runtime-webp/native-items/merfolk_feed.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 642,
+      "bytes": 448,
+      "sourceSha256": "0cdc0ddc703ff227ad46ab40404c0c1909228bfc06985bfc6026787dfd49fe29",
+      "sha256": "53147015854085c010984ec8317d2daed719d73052fed94f279e3dcabb5d7a4c"
+    },
+    {
       "source": "native-items/pear.png",
       "file": "runtime-webp/native-items/pear.webp",
       "width": 64,
@@ -5032,6 +5052,16 @@
       "sha256": "c8bda36a78ab73346fb19325c6ce750c4e140d1a719000e60587250c2805d0a4"
     },
     {
+      "source": "native-items/premium_fairy_dew.png",
+      "file": "runtime-webp/native-items/premium_fairy_dew.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 912,
+      "bytes": 576,
+      "sourceSha256": "5b9e1f2de20bac2cd9cf104509d95e7bd41936b5b47b92d4c3cc129591ad60cb",
+      "sha256": "08fe79057c3a3decfadfb462192b6b0d121bec4f6c62622d65a371ba0fdf900d"
+    },
+    {
       "source": "native-items/premium_felix_felicis.png",
       "file": "runtime-webp/native-items/premium_felix_felicis.webp",
       "width": 64,
@@ -5060,6 +5090,16 @@
       "bytes": 448,
       "sourceSha256": "93fc73bb77e2a63ff00158fe3a411ef7139474e58228c1f052274087bc5c652d",
       "sha256": "0e2d8ee4e7074dc8510cfe0d87c433734e16aea5d3f3b1192e3ba5ab06aaebf8"
+    },
+    {
+      "source": "native-items/premium_singing_shell.png",
+      "file": "runtime-webp/native-items/premium_singing_shell.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 898,
+      "bytes": 560,
+      "sourceSha256": "7dc5fb802de7695f1e65450eae8540ded768447f8bf8ce4b30246d4ca22e13d8",
+      "sha256": "797e64e06d01d9765a38af4f8c6d2de1b66f8760646c424b8835c72e8d0ba2c2"
     },
     {
       "source": "native-items/premium_skele_gro.png",
@@ -5132,6 +5172,16 @@
       "sha256": "db3432b330b41742a5fcde62e5c45433cc09fde6145366c273189e6c80b9cf62"
     },
     {
+      "source": "native-items/produce_fairy.png",
+      "file": "runtime-webp/native-items/produce_fairy.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 974,
+      "bytes": 584,
+      "sourceSha256": "df19c69e57a0a2b42a6fc1d0ede1479b52256f28a81019bfa349b7258315f028",
+      "sha256": "be2ba30d82db330cd1b848b92f95fa688781b401d226ce1c968aac88b09ef6fc"
+    },
+    {
       "source": "native-items/produce_fwooper.png",
       "file": "runtime-webp/native-items/produce_fwooper.webp",
       "width": 64,
@@ -5190,6 +5240,16 @@
       "bytes": 840,
       "sourceSha256": "2ef54fab5b4f296a4003592d27c1f2b07703092f58649c355b81e354fcc6bd12",
       "sha256": "50999ef226179f70eb231aecc07e4a653c8588d1f2dd74b1178adea07528f7d5"
+    },
+    {
+      "source": "native-items/produce_merfolk.png",
+      "file": "runtime-webp/native-items/produce_merfolk.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 880,
+      "bytes": 624,
+      "sourceSha256": "3024aaf8797184d99be6fdee4b36c70fa3b4a6db9af8b88163f1b23c07cf131f",
+      "sha256": "091937f37e6bdb1780734cf574659de61dde0a813d39d90e03f99759dd939f6d"
     },
     {
       "source": "native-items/produce_mooncalf.png",
@@ -5782,6 +5842,46 @@
       "sha256": "4d5235aa99960baa446b3885f639e7313a267ad43ee976be86a9602fd5a3c2ea"
     },
     {
+      "source": "native-items/skill_fairy_dust.png",
+      "file": "runtime-webp/native-items/skill_fairy_dust.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 1599,
+      "bytes": 1066,
+      "sourceSha256": "99ed1e21fdcc6fe3757963b13da7fcf220e45b457e0997b34517ba286ad7d525",
+      "sha256": "fb06af70fdf7ba09cba222b61c1e73dca7bf0edd465793a3b1e87d86e78e82a6"
+    },
+    {
+      "source": "native-items/skill_fairy_lantern.png",
+      "file": "runtime-webp/native-items/skill_fairy_lantern.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 1256,
+      "bytes": 822,
+      "sourceSha256": "df49b1c7f53b0f991ec66cb7b8a0130fc14e3ac8006ac8d8794e53d5bd3bd86f",
+      "sha256": "9a7781deedd6fcfa993c0b92abad418200422d43ef57866f02accfcc73d7897a"
+    },
+    {
+      "source": "native-items/skill_merfolk_lord.png",
+      "file": "runtime-webp/native-items/skill_merfolk_lord.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 1439,
+      "bytes": 980,
+      "sourceSha256": "0d337e69841d057ceb007998dbc1ed8186907856b30463a455a0aedc7dc1cfb0",
+      "sha256": "6f9061939c15b51fb84eaca03849de1c37854e9fcd2b1583f371eef8daf47a8c"
+    },
+    {
+      "source": "native-items/skill_merfolk_song.png",
+      "file": "runtime-webp/native-items/skill_merfolk_song.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 1622,
+      "bytes": 1100,
+      "sourceSha256": "b993b28e33ed686b235f3500338c9dccd365ae96f9b43e503d007801c7de1fb3",
+      "sha256": "2f75d992336a56ec286cadf48c4a5eef820be85ebe95ca4341489f357b2f89b8"
+    },
+    {
       "source": "native-items/skills-s2.png",
       "file": "runtime-webp/native-items/skills-s2.webp",
       "width": 384,
@@ -6172,6 +6272,16 @@
       "sha256": "ea08c7e1a3c7bf1a48df11f8d9767eaaab32cd9fdbc4aef3f175ee519681b2bf"
     },
     {
+      "source": "native-complete-objects/keepsake_fairy/frame-01.png",
+      "file": "runtime-webp/native-complete-objects/keepsake_fairy/frame-01.webp",
+      "width": 56,
+      "height": 56,
+      "sourceBytes": 880,
+      "bytes": 546,
+      "sourceSha256": "7bf5399ec50f477821cf093283dac635315eb9d11e29019c650108606b5a9da9",
+      "sha256": "3f054a1849c8d03491bfb8d1f362eceddad08aa2c7a9137e909d3b20ba178903"
+    },
+    {
       "source": "native-complete-objects/keepsake_fwooper/frame-01.png",
       "file": "runtime-webp/native-complete-objects/keepsake_fwooper/frame-01.webp",
       "width": 56,
@@ -6230,6 +6340,16 @@
       "bytes": 478,
       "sourceSha256": "046de4c914694c711887241a943893da117ccd4e8aeada5edabef78bbac49414",
       "sha256": "cc9ffa72f1373b9b586662ef7593f30cabfd4378143f444be5a9f690dd031cde"
+    },
+    {
+      "source": "native-complete-objects/keepsake_merfolk/frame-01.png",
+      "file": "runtime-webp/native-complete-objects/keepsake_merfolk/frame-01.webp",
+      "width": 56,
+      "height": 56,
+      "sourceBytes": 820,
+      "bytes": 502,
+      "sourceSha256": "b662383122ad25328585bbb0869c159bd947d95e897c564cfe45794e1b614231",
+      "sha256": "10a120a297858920b3ff90eeb6654cc6ff93637de599f831678acb81002ca9de"
     },
     {
       "source": "native-complete-objects/keepsake_mooncalf/frame-01.png",
@@ -6782,6 +6902,106 @@
       "sha256": "8fadbdb7d4749dc36f1012557a90ba2d1f995773dec1b215595d279bbbfa851c"
     },
     {
+      "source": "creature-motion-assets/native/fairy/left-atlas.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/left-atlas.webp",
+      "width": 384,
+      "height": 576,
+      "sourceBytes": 32249,
+      "bytes": 20272,
+      "sourceSha256": "dea674da38cc3b3554f4b3eeb465c468ccebfc5c7432ecd3e833475ea5f305f3",
+      "sha256": "1d0bf22294bd7b9991cf473550e259f4834e9f2e46400bb810941df66ec43398"
+    },
+    {
+      "source": "creature-motion-assets/native/fairy/left-night-01.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/left-night-01.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 2052,
+      "bytes": 1232,
+      "sourceSha256": "87115ac9d47694e6bc0e09312d46caba9a71dd69daf76673bbfb2e9db675e561",
+      "sha256": "18f24873528de45d9740695030b90bc84b3779ed438ec4422462265673abf752"
+    },
+    {
+      "source": "creature-motion-assets/native/fairy/left-night-02.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/left-night-02.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 2078,
+      "bytes": 1304,
+      "sourceSha256": "4ce64d4298d7080329a766ccaf02b18642f91de84be978c0065079181f2827e2",
+      "sha256": "2c2155aa523d3d6a1a6d5df511a82d3440f57803ca25fc0ab2bf3af89244bea4"
+    },
+    {
+      "source": "creature-motion-assets/native/fairy/left-night-03.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/left-night-03.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 2013,
+      "bytes": 1292,
+      "sourceSha256": "926af3310d1743917ed81f0365d32bb66e2866ca13232a45cb546375bc30a7e3",
+      "sha256": "b932f6ec43457fa848b4273559a151eb0147d99c94f23a12554b8f5e3b45fbfb"
+    },
+    {
+      "source": "creature-motion-assets/native/fairy/left-night-04.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/left-night-04.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 2009,
+      "bytes": 1240,
+      "sourceSha256": "59ec958c33521e8d5c25ad3047d5f5c4d9a6845800b271a862bf7c099f37d6e9",
+      "sha256": "d652464ee7044c6038339ab1790099ff6529c8c2e6c07562e250132dc6510d15"
+    },
+    {
+      "source": "creature-motion-assets/native/fairy/right-atlas.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/right-atlas.webp",
+      "width": 384,
+      "height": 576,
+      "sourceBytes": 32313,
+      "bytes": 20378,
+      "sourceSha256": "391cfae83ec38b7b3da69498691b911d36aa93342356427bec8a0c252aeca8b9",
+      "sha256": "5be51cd3ce8f1f6a51e5e35de4054cba6b348e10f5154a7ffd8c81962e1c6b83"
+    },
+    {
+      "source": "creature-motion-assets/native/fairy/right-night-01.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/right-night-01.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 2056,
+      "bytes": 1228,
+      "sourceSha256": "2169bd2f3758461afcf162dee757d521134a51b0af14da1f16abdb9d49efeb8e",
+      "sha256": "531ec1443c8f4ea753c351f722c588bd7267126f5a76eada38f04d5ccc707827"
+    },
+    {
+      "source": "creature-motion-assets/native/fairy/right-night-02.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/right-night-02.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 2092,
+      "bytes": 1298,
+      "sourceSha256": "f2b9470959bc3f4c8fee2daa2a2471ed00a6294ea89d5e11dd7cd810d5eeacf2",
+      "sha256": "11d559779c5ecd4afb7a0a82d08e8808a8143be80994c2b70d1fcdb59ed26ae7"
+    },
+    {
+      "source": "creature-motion-assets/native/fairy/right-night-03.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/right-night-03.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 2029,
+      "bytes": 1290,
+      "sourceSha256": "1c22f896adcedbdd7557317476c87e184ab69ab44465c6b69a7211b171166690",
+      "sha256": "dfb99602222e97c5ffaf4bb460b42b682e83f540fee876c1ce16ca31c4d69ae1"
+    },
+    {
+      "source": "creature-motion-assets/native/fairy/right-night-04.png",
+      "file": "runtime-webp/creature-motion-assets/native/fairy/right-night-04.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 2029,
+      "bytes": 1236,
+      "sourceSha256": "67f720f19192ad4c2bf22489dc18a16a1c5db658aca21ae409a800377bb467a3",
+      "sha256": "6773ee2fd754ac86bb0e2444614bb883bd2a195af918cc8782503269b2794b03"
+    },
+    {
       "source": "creature-motion-assets/native/fwooper/left-atlas.png",
       "file": "runtime-webp/creature-motion-assets/native/fwooper/left-atlas.webp",
       "width": 384,
@@ -6942,6 +7162,206 @@
       "sha256": "49ce57fea1cae98e0d0b9cd136aa26fc5ddd1c87bb6114d967b014efbd66d6ad"
     },
     {
+      "source": "creature-motion-assets/native/merfolk/left-atlas.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/left-atlas.webp",
+      "width": 512,
+      "height": 640,
+      "sourceBytes": 53977,
+      "bytes": 32524,
+      "sourceSha256": "8b75c6e88838d88981d4d6fa04de3b04ca844909db882aaa32e73329b2dad034",
+      "sha256": "46581ace99aedc19b146bf9668b2540e1fdc72ad610d840a68db435a5ddd99d1"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/right-atlas.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/right-atlas.webp",
+      "width": 512,
+      "height": 640,
+      "sourceBytes": 53778,
+      "bytes": 32424,
+      "sourceSha256": "d713d0dd609f6ce4e1302bee3df07dd32ad32a0231ce7be55358761769ca3e38",
+      "sha256": "3bdf2154ea69f97405345d1f8df6eae46d8d81112e529405a907c0b8f51138c3"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-left-atlas.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-left-atlas.webp",
+      "width": 512,
+      "height": 192,
+      "sourceBytes": 14231,
+      "bytes": 8402,
+      "sourceSha256": "6ee25e79983f18f6f75c0d5c5e192b390d05b09feac50d9f1bca3f8da38855b6",
+      "sha256": "b1d190ffaf6e0aaa5b76eaf075ac60f862ba21005e12e7c5b107559b21be660a"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-left-growth-01.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-left-growth-01.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 831,
+      "bytes": 410,
+      "sourceSha256": "8cc90c765c21634383a5d0cd409002ae20e1f281691fc01d9521ef05a79fdf3a",
+      "sha256": "35d07d1b769b124e08bdd495e0a5c2468c705d17944dd7987deb6d3c16655f01"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-left-growth-02.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-left-growth-02.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 1260,
+      "bytes": 658,
+      "sourceSha256": "3927a40b9f35ce1d4f58e2447dd188c7b0d455d7c759f0d1631318db5deb3d5c",
+      "sha256": "5b2aabebc7eb3b26126b2886b05fca8ff10fef984f5550e0d25d1b6025748b36"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-left-growth-03.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-left-growth-03.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 1797,
+      "bytes": 1002,
+      "sourceSha256": "a57b908c6510329330ba5b4e8c6bd326618baf2523cf10ab52a40c85293839dd",
+      "sha256": "1ec284a9e96cf5da11091e0e51672401598dbbad4285f884ccb9d29c131d33a9"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-left-growth-04.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-left-growth-04.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2443,
+      "bytes": 1418,
+      "sourceSha256": "2ec480dc9a1d97ba7518200e269bf41058aa76530748b23b6d3e93312bc0af72",
+      "sha256": "57943e22741f69584a85ac1f55f49f4928f8b82e7ba384ff93c6668ae1ff8d8b"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-left-swim-01.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-left-swim-01.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2468,
+      "bytes": 1440,
+      "sourceSha256": "e2d88b557eecee92ea2277c7eb450205b6a9308b81d339b0afdd0c9d3c8a242b",
+      "sha256": "9a2ab146c8855ba26ba6c079d60d92a615bdc27d9ec99f7d277966402f974227"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-left-swim-02.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-left-swim-02.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2624,
+      "bytes": 1632,
+      "sourceSha256": "37ee0a5ff651737292cdc1bc15892d97222b34061cf462aaa78bdb1b4126493e",
+      "sha256": "cb08934fe896d6a899d51e3cc05f4c66a985562d1844621c39b5bc87b60213b9"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-left-swim-03.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-left-swim-03.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2582,
+      "bytes": 1524,
+      "sourceSha256": "8bb2324f19898be59ed598cd85f7f52f79103051b00396728bc049ff5207bbf6",
+      "sha256": "52262982ae5768c9d7ea41620c403e1dfbccfb97291dd690f6032e0f07e48ffd"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-left-swim-04.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-left-swim-04.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2449,
+      "bytes": 1440,
+      "sourceSha256": "c1bdd151f1367dc47d8ab25c802d715a56665b0476204bbcfe9fe2bfdc0f008e",
+      "sha256": "a36030d4b3ee0fbc8f04242ba17057d2abd4387165d03c5ebd8b4fe4b2d763c7"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-right-atlas.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-right-atlas.webp",
+      "width": 512,
+      "height": 192,
+      "sourceBytes": 14123,
+      "bytes": 8398,
+      "sourceSha256": "e3fc704edc7bb1103929d4305fe2e6facb243eb2fd6b5de978133b7a7e6a5a95",
+      "sha256": "ef0a862e8f354b52e025d78200ddf374262b29b6b0e410b9ce26df6404e7d563"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-right-growth-01.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-right-growth-01.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 829,
+      "bytes": 406,
+      "sourceSha256": "81dd74ccdca9a7ff068e757c0cc0e56d070979e33a8a0a2dd0459358420ae7fe",
+      "sha256": "17982d124b79b76174b4417ebfb82819325c3c482515244378f0bb71656ebcd4"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-right-growth-02.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-right-growth-02.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 1254,
+      "bytes": 656,
+      "sourceSha256": "055ef37a2b64c3b8eb811515d56abc7f91af2ec0ee6a83f57fb4fdd62a9b4d56",
+      "sha256": "516f74448d44d35b072b03a5515921b7d94c81e8b0f018e85ca309379412a885"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-right-growth-03.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-right-growth-03.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 1794,
+      "bytes": 1004,
+      "sourceSha256": "93c08f1804bf42704b6fad3cc11a4c462cd662348083e996f062aa696be97cc3",
+      "sha256": "db1de24b905107051cb8c0b923f26dc82f59830af1ef5ff78afb394b6472727c"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-right-growth-04.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-right-growth-04.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2436,
+      "bytes": 1420,
+      "sourceSha256": "50bd8aba7e24b1a9c666522d51b612921d833d59fafd5484288c7271a9564847",
+      "sha256": "551f12fd8d93806a2235925b44196970cd24163e7a1ce879711e77a4668b2b1d"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-right-swim-01.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-right-swim-01.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2477,
+      "bytes": 1440,
+      "sourceSha256": "bcb672c9c779e3ca504a78b3ff03b12aff6a9a83ed4fe4df89db2a6346b1999c",
+      "sha256": "35822e5990ebbd229bbef86f1328921aae9af583221ab4f730c69f44276906f9"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-right-swim-02.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-right-swim-02.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2605,
+      "bytes": 1638,
+      "sourceSha256": "3163b3b752df082e271c6254b96523f1d07df2b371ae84c08f4b599474c5efe1",
+      "sha256": "acffa384e28819812a529ec3ede90269942e7f2d342b2be27d954be731911284"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-right-swim-03.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-right-swim-03.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2564,
+      "bytes": 1524,
+      "sourceSha256": "dfb3a3aa0ce8e168c84754a7efb6817bb05bd13def0d9393d19cef70ef1274d2",
+      "sha256": "7f032bda621068506e6c662fd6f4b1b01e9dfcb22db3bb435b47ae39a4cfa643"
+    },
+    {
+      "source": "creature-motion-assets/native/merfolk/submerged-right-swim-04.png",
+      "file": "runtime-webp/creature-motion-assets/native/merfolk/submerged-right-swim-04.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2447,
+      "bytes": 1448,
+      "sourceSha256": "f3ba65af31bfddaf4e02d8ff2b4d65839b1664a0a953041843954b11c618a82f",
+      "sha256": "3d85a2a9c3b7869bfe17ac06577cc7288ef262529870e11b8397f7e3023219aa"
+    },
+    {
       "source": "creature-motion-assets/native/mooncalf/left-atlas.png",
       "file": "runtime-webp/creature-motion-assets/native/mooncalf/left-atlas.webp",
       "width": 384,
@@ -7090,6 +7510,1186 @@
       "bytes": 33800,
       "sourceSha256": "196e1aa6359af08227c14e54b2a4bd1300f8325e012805ec958aa4e49f26c6ba",
       "sha256": "9001e3826afb5b38684da2d00f9dea35f7c07a2860ef826f6b4a9d0e7e917a11"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/environment/kelp-garden.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/environment/kelp-garden.webp",
+      "width": 320,
+      "height": 172,
+      "sourceBytes": 9239,
+      "bytes": 5962,
+      "sourceSha256": "fa09060072069aa82f09e92b1846b543a0f6684b7647b9f81fc406fb0321bdc5",
+      "sha256": "c07b40900b7554aa9d286501996a731b4f45504c08b132fffe6c7637db030a1a"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/environment/merfolk-rock.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/environment/merfolk-rock.webp",
+      "width": 256,
+      "height": 140,
+      "sourceBytes": 5913,
+      "bytes": 4086,
+      "sourceSha256": "a542dde48f973c461c50951d772c248251eacad187f32e25d7d5578d5d267bc4",
+      "sha256": "1c41ce56d19dd5c5bb9ec15c028110914fac2bc6bf601a7ba4f77a65c384057c"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-action-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-action-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4269,
+      "bytes": 2522,
+      "sourceSha256": "62ab3904250aa16474597bae47be6d1e2f94f68939bbdfedc4a28a5827d17952",
+      "sha256": "74a8855043db5c1c40aae8152fb9f341c3936da718bac55c0c378dc130775884"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-action-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-action-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4940,
+      "bytes": 3104,
+      "sourceSha256": "9ac0fc8b9ca50c27766595642d6ca6b1dee292f12bcfd7b4b8cda3d792a52fab",
+      "sha256": "ea2af836f5fbe9e73d6f70cbe8ce5341fd92b159edbe0d93bd2ebd255bdfb692"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-action-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-action-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4462,
+      "bytes": 2820,
+      "sourceSha256": "5394d4ccf6024dc01ce549d9b9bf169dbb2aadc427b2497a5278d00fb832524a",
+      "sha256": "789349bb03bba1102ef6e22be652f9d522fa89d6d90a762fd411691b5113d0af"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-action-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-action-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4854,
+      "bytes": 3068,
+      "sourceSha256": "6fa9ee32b37dabadb68578465b86b7e3f7ed4f9660750460d6bc781f49e95e86",
+      "sha256": "ca260d752433da661aded0648754bab845454729960135a21f15376da2ce273c"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-care-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-care-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4821,
+      "bytes": 2950,
+      "sourceSha256": "c4c4cd392a3d33354b64d9abf1b143e41be8ccf658e14d4036cd180f8c695e8f",
+      "sha256": "fc3bb16d00fe8326b1a622871ea75e1afd6045c2245b507817aebdd7e53b90d3"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-care-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-care-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4279,
+      "bytes": 2516,
+      "sourceSha256": "0616cc8f0d50f96feaa9ce84453bfefddf3d46d8c7abf07de9de4a07bad5ce0e",
+      "sha256": "b84d666d41b5e21577f1662af00cb891e4ea86ca2674a0d1977f2abf45915210"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-care-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-care-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 3771,
+      "bytes": 2156,
+      "sourceSha256": "2b419ea9268a61878998d06eb5def12041b03df70b5b08d9acee9c5549185529",
+      "sha256": "83c44b0ef9083ffc62d1f0a5d3cf7252313fec791811479e89232fdedb16756a"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-care-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-care-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4118,
+      "bytes": 2400,
+      "sourceSha256": "0f222d6dfdd0660e517f250dbba7f9e08dcd36695abe583f0e1353080924697f",
+      "sha256": "b4beabc248e21c5693ad3bb3c96181053aecae3953ff616bc61773b7f98f5395"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-eat-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-eat-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5055,
+      "bytes": 3144,
+      "sourceSha256": "fb907cf9cb48d562d8083aa09daba49b06e7cbb185c7dd50af1d7e377ba27fc9",
+      "sha256": "eeff093e7a743edc35d5f885afd848eb92cea143438375dc198f321ccf35d930"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-eat-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-eat-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4754,
+      "bytes": 2936,
+      "sourceSha256": "aedde30c05f7f6f9ac6c257bd595f5b0c17bf8b3903a7d9e98f74700cd9962e1",
+      "sha256": "8351a69c20795c44ee8566c03fbcb15579f12d97df65453b198a10c39a95bbc1"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-eat-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-eat-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4616,
+      "bytes": 2834,
+      "sourceSha256": "e0f47dda480e1f728d29208f122b6bda7861cb0db3d7bbaee60a59c75e879034",
+      "sha256": "3d614e7a37d53eb894fcbfb227165993aa59789c4f35747e1884f9dee68bfa31"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-eat-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-eat-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4784,
+      "bytes": 2970,
+      "sourceSha256": "70019bf680341866388f50b8d18d25e7b969db2e027b764fa3363ed67dd47d03",
+      "sha256": "85bb465e6134b19967b3c07833dae59acf9783d59f82a8449cd3ff013e3888a2"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-growth-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-growth-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 1351,
+      "bytes": 726,
+      "sourceSha256": "ca716b05f17300406295c520f413a8407c7f550d66230d874a6b773a8170429c",
+      "sha256": "3359b70b1a4d48d8a0407d28fb76947fe76fe7c633301e98129c47932513c5c3"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-growth-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-growth-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 2884,
+      "bytes": 1630,
+      "sourceSha256": "64c8e4ab8a5059b15e6735536c4e90709ffa7f190f4b74421e37fba7c1a492db",
+      "sha256": "2fb90af456c46d9ab363a965d7e174af039bb863b3c9b77179b02e2a76c8bad6"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-growth-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-growth-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 3830,
+      "bytes": 2218,
+      "sourceSha256": "c76a1089171941248163ed0262c754d0aaa508a7399dc64be46fe1a15025dd7e",
+      "sha256": "13369594a7988a58bd61d321cc0765d8ee5f3292890fb37b360abe1eb1fa0ddd"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-growth-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-growth-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4981,
+      "bytes": 3088,
+      "sourceSha256": "1c6b470e0cfafd6c24e4c2e52c8373d189289569e81310f45df7bf8361842a6d",
+      "sha256": "d1e94b370fbc32abb6edde00efecf5b9ec7938d667f761952a91d781b050d26b"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-idle-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-idle-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4352,
+      "bytes": 2574,
+      "sourceSha256": "4a4036cf85a56682e486f98ec2d86f4bbddef480b61b43bac359719b8baf32fe",
+      "sha256": "fb9e08a150daa6f0826850af7c01b788d5aba4222ca797804ffb023fab30a53c"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-idle-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-idle-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4337,
+      "bytes": 2666,
+      "sourceSha256": "0e8fe393bc4ec41714bba4ab79ac28531d46f0aee88c2ae8ee8244081c38d1fb",
+      "sha256": "eb93df9ea2978aacf075ed8477bfbb5b2a5d42257127429319586ec43b1d3a7b"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-idle-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-idle-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4315,
+      "bytes": 2630,
+      "sourceSha256": "fec661ea7486f0e4fa5699b4b70dbb8538f5643a87e4ce10632b246de5e39c96",
+      "sha256": "161934b3966690d06dc5dcd2d2a00511f2f7215327e38401f07fa3fd47c9fe40"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-idle-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-idle-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4257,
+      "bytes": 2640,
+      "sourceSha256": "2f257b2850c28c9ea8e5dcc7bc885593a483498cff538a8a66ada1f10060e9a5",
+      "sha256": "cb009aca9b211cf98e329443f38ec28862ab480fbfb80c971f211a172eabff4b"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-night-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-night-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5582,
+      "bytes": 3426,
+      "sourceSha256": "d2aadd1fd14d1153149f00f459f8cb65262113dc80088727de8985826c3f87b2",
+      "sha256": "fddac238ab656a41f52a9a5e82929b41c2359f2a471683c228f9fcd2fec2ed92"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-night-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-night-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5627,
+      "bytes": 3564,
+      "sourceSha256": "17131856d125c729e7a22b623f66a34bcf2b273923da61b2fd751ab202b1730e",
+      "sha256": "037fb924bfd57a88b9d4543f965a31e5c9e83754e1e1bbbb1159977f8f280e6d"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-night-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-night-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5538,
+      "bytes": 3514,
+      "sourceSha256": "5583c0520ce507f968dd7fa7b9af6d26bbce5597f87a5f502e7496f33de48f0f",
+      "sha256": "de1d32250562d473fbb1d054ddc81e98456173bc7754439c04404fcc001d84a4"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/left-night-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/left-night-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5518,
+      "bytes": 3462,
+      "sourceSha256": "a28bd1b4b59c3b5b6b6fcce9db57b3a42c6cd0f74b3147104bbc4190c9157a0d",
+      "sha256": "d9dcf8c828d89fe33b456d48d832c3ca2bec1abc9636d27a756cc209310021f2"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-action-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-action-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4278,
+      "bytes": 2524,
+      "sourceSha256": "d64225064709e4fa8b042bb62b86ebe990a479e420517b9889a1d0370ccd1e76",
+      "sha256": "a9d41a369fbd764e6d36b0358ea5ef7a38dd2f43feeb0665ab0844c06aea26a8"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-action-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-action-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4934,
+      "bytes": 3130,
+      "sourceSha256": "b9946c145699e57b02c7033811e782a3fcda93e690a0adea7ab8393f115d7a10",
+      "sha256": "21d84db46fdb4efc7ff61c3f0bcf07b57e0d19dbb4d8a952f2de5106ee13bc56"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-action-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-action-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4429,
+      "bytes": 2822,
+      "sourceSha256": "4facf8b93c7d62fc0265ecceea663895fbc1f2ffe38fe3c4cf3e726a028bbc27",
+      "sha256": "8c927131cdaa86308783d8ac1db66986de3949b5d2f23e77bf229f6fc7d458c5"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-action-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-action-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4905,
+      "bytes": 3070,
+      "sourceSha256": "1a41e2a13a490e09a48262538f3b53d0f4276017dfe87518260de17b691d5a8a",
+      "sha256": "d5d0ac6f005f729cab3c82128fdb6f63f5c1b839c77c6a1356c2789a258c2383"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-care-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-care-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4900,
+      "bytes": 2952,
+      "sourceSha256": "d6322d4edbe5130435467834f9ee8355e94fa77a2648eb5f3928847fb493ee1c",
+      "sha256": "dbb79e746093c9cc969aede655a7bbfbdcfcb64d9d88e6e2cb069f6878cccb65"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-care-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-care-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4335,
+      "bytes": 2516,
+      "sourceSha256": "bddeef9f28f4d95a6e3980e49ea863f7fd64e6135ffe95685338f339756bb919",
+      "sha256": "554eac7fe1889b672b81d78a31b9bbcc93e5307a9ea30c112774cd049cf13024"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-care-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-care-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 3814,
+      "bytes": 2166,
+      "sourceSha256": "85c7f9d0573721a1051cb564d932b29eb44200f4a801e266e4b4dd2ed656425a",
+      "sha256": "577c881d752b4066bebbe23a65d92034673ef68f8738edbe6e2007a978a99720"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-care-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-care-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4112,
+      "bytes": 2380,
+      "sourceSha256": "3863d8696599ef04a69041b4d237fe2a0b5c27a350297d58c956732e08284b13",
+      "sha256": "c4edcd37ef007693d004f085910d4accd0e03890d098b831a310581a46cfa0b7"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-eat-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-eat-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5025,
+      "bytes": 3134,
+      "sourceSha256": "d902909365af4dde5df1ec74037154f9ed2d4c982d279eee455d51769e0ffe5e",
+      "sha256": "083334b45904d8cf28f241c1b991ccf70b896a3393456f198dad094e13dcf710"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-eat-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-eat-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4756,
+      "bytes": 2938,
+      "sourceSha256": "ebb4d5a36a7d439824600a6820b7782df525c6728826e1949212a15b2bbc3342",
+      "sha256": "65754a32f315cd48b3eaec3d52596eaa9e63033642833dbc4dfbd4fb1df97c6b"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-eat-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-eat-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4624,
+      "bytes": 2836,
+      "sourceSha256": "c648fdffe1412ea52dd39a83ff29c2e354937d77ed001c42de436c542650f0ba",
+      "sha256": "c066b3633f331023a198dada2b564c3f550c1c1fa0bc0a46e6d8bbd1028c8e91"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-eat-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-eat-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4818,
+      "bytes": 2972,
+      "sourceSha256": "0f75fd06bea8c3c6f88c3814a070f2f633c15a410aec73d73585954f7f171c24",
+      "sha256": "a2f12e832dd6138c200731da8b249fa6421c556872ffe946a4e3168c9b0a0ce2"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-growth-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-growth-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 1355,
+      "bytes": 728,
+      "sourceSha256": "dcc945ce90131b9ff8c3f9ad06522f3fb241d2ada94696ebe1b518fe5a4dfa51",
+      "sha256": "40fa43080140ebfa7d889b6ed7fb17179403d6a8a6a6eafd35014eae2dcb1d7f"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-growth-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-growth-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 2876,
+      "bytes": 1620,
+      "sourceSha256": "3256ef27fd54267409cb0717f8d3aeaa2467452ed94c737e9022d7e1e89dc893",
+      "sha256": "05bce3501f4ac9197efa59f20d0397229b8cdf058da28d870ae4f03302311011"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-growth-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-growth-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 3824,
+      "bytes": 2220,
+      "sourceSha256": "e58ebfd83f6e8274025659d9c97ef34a2349bc4b40aa6307683d137ea6e9d54d",
+      "sha256": "666efda4b3977666eeed01f719f50380700fdbe35bc5a806c1e298e7a30e2925"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-growth-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-growth-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4967,
+      "bytes": 3076,
+      "sourceSha256": "d70f3cf09d371e84514156fbe52be69a921f3e3bf6ad0ca3ded8c1c36fbeca88",
+      "sha256": "4ece61022edfa2fa7074c14e356dad768a0d25bc8fcd55a0056fe4d26b70df6b"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-idle-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-idle-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4369,
+      "bytes": 2562,
+      "sourceSha256": "83a837a3d52f1ac94f8f408d9fded7dbf1b59600702d7771d7c98ba5e07cf833",
+      "sha256": "31feac96d5d22767493caaa0e02e535296146d032a01f9b31b7a823eef284951"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-idle-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-idle-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4362,
+      "bytes": 2600,
+      "sourceSha256": "6bd22d686541fc1188d102ae03891a4cac6d6d4f01bc087c97f3f189a71ac7d8",
+      "sha256": "186d34a6efe1e9fd2666626dea84067ef9dd4ba538612f8e76bc9411031929f9"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-idle-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-idle-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4402,
+      "bytes": 2638,
+      "sourceSha256": "7b189483398b189dd56066ae554850020b5cd899ad4a629d1a8da34f38a048f8",
+      "sha256": "098fd487d759d0ec71bb032f3ecb65ca90321f411c1da2263114fc77861e07d7"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-idle-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-idle-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 4270,
+      "bytes": 2580,
+      "sourceSha256": "e07c3dfe34e1e9ccf3b2652404e764a9e25288869b6cb5894b25c7bee1b2cc89",
+      "sha256": "ca865202f5df6d692fd7e8da4687c17eb2440d91832fc5c26fa02f72ccca9dfc"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-night-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-night-01.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5568,
+      "bytes": 3478,
+      "sourceSha256": "2e71bfef8d1d4bb09a1145aee5319b82cc9c6067bf1df632bee0aecd31b9bc52",
+      "sha256": "aa2beed38f69c196eb7ba604c1e64cb2baf77114a7270f413c159b574f01543c"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-night-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-night-02.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5663,
+      "bytes": 3560,
+      "sourceSha256": "1172aaf88627503c2fa61da7e13d8435acd8db25dd3568a354e05aa6b866e6fa",
+      "sha256": "430f4ac9b9c8ad301b09b07923dde7472cfe5e711f1ced12fa570c6a7cfd09e3"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-night-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-night-03.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5488,
+      "bytes": 3518,
+      "sourceSha256": "6df33d85b4d219298a0b66bbcc5d5468dffdba34a22e80a3ff1dd8d0c6640058",
+      "sha256": "0e219797e7ec09d851cdd81af22ef1aac67412e841c298cc022442333018170d"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/fairy/right-night-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/fairy/right-night-04.webp",
+      "width": 192,
+      "height": 192,
+      "sourceBytes": 5487,
+      "bytes": 3462,
+      "sourceSha256": "ac680833e5ebd9fa456246c8d460ea5a2ea0268c35a716701574fbce167b0fc4",
+      "sha256": "540580b4a9e2779f376adcf4375f9faf2311d7d8a5b13dd97c095db11c7914a8"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-action-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-action-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 8370,
+      "bytes": 5156,
+      "sourceSha256": "5ecdee92a870816380a498746bfec1cbcc4a2c6ccd582907c4628e3ef9d60f50",
+      "sha256": "965ea9bcecd331bf827bf6ed01a092de65fb4ed21b3b3f3f12e9eb5ff926d64f"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-action-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-action-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9306,
+      "bytes": 6106,
+      "sourceSha256": "42a9e67ef648d0e5b003c49c9c49458d5b6c2bd4f5a2d50378b66797c6a5c8ef",
+      "sha256": "16294d105eefacde42f741a93cfb418cf68417b0a73c9085d0af098c257379ab"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-action-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-action-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 7893,
+      "bytes": 5056,
+      "sourceSha256": "0d6d0f1e398312cb3d3b4287cae836e90b90e01caaa8721d62a2bbe75134a449",
+      "sha256": "b29fdfc391b11c1270a9eda293a101eafcc5495004603686d37c9379d9ae2483"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-action-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-action-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 4465,
+      "bytes": 2504,
+      "sourceSha256": "ef012628f135050ccb06324f4620eb8aafae04a06872b48515bbaa245f3ce9b1",
+      "sha256": "a172dd7e1a2688ed11772c1620d7d26071d26fbe258bd9ff5eba7dd0bed6640d"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-care-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-care-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9932,
+      "bytes": 6484,
+      "sourceSha256": "14ae921b677cc5ff0c965e0e2ddcef274f6f107c9e7723691179c74ae477856d",
+      "sha256": "a5fbcf4d72885bdc35f76a019d70e018843efae36fd3a0614313f2d0d3937316"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-care-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-care-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10228,
+      "bytes": 6660,
+      "sourceSha256": "cea010ae36dc426bb54a971bae0cc9ad604e73d635e91ee001b3b0bd59bf4950",
+      "sha256": "582259f5e1b11710476cc351e0f1f433ff6265ab3f7cca76943e3599a625da81"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-care-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-care-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9666,
+      "bytes": 6290,
+      "sourceSha256": "cbdcb4efd05e40f9c926c3d685bdbb4cbb74b5e221b005fc83cfef39e7fbb6c0",
+      "sha256": "f39d8631086b8bcd20f8dfb819efdcb94cb3d5f777655114075c62fba7fa700a"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-care-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-care-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10800,
+      "bytes": 7082,
+      "sourceSha256": "2fdba6015cc8fbb3dfa75ba8f2ee18ad22883cc9b6e114e5b6b62b90189e4224",
+      "sha256": "cca081b9b41c4355cdf6fbe370476671f2156063c991fc1c1043706baf522ba0"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-eat-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-eat-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9685,
+      "bytes": 6062,
+      "sourceSha256": "29289defc0dfa2f1a695d2821a4c460919eeabd2a78a78df6b6f047410ed4a48",
+      "sha256": "6ebd2d0f6d063cf5aea284dd4d3f376eb92c4285e27286347a9791095eb9ce8b"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-eat-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-eat-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10376,
+      "bytes": 6810,
+      "sourceSha256": "d6d4a98e1e1e134c608b2dc3fdedbc21c72b8bc333c321693c63bd3671be2e1d",
+      "sha256": "98510e7352ed62e3fd39235ce2132e36873431e3575956359fc63e0efd544cff"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-eat-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-eat-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10288,
+      "bytes": 6678,
+      "sourceSha256": "54ed74d8c58e2b397c1d4f3ed8181d544fe99012f2cb37685f1decc281db7faf",
+      "sha256": "a5bf889d70cea8ad86da1e558e811f073b06a3def45db0c6401407172f2859a5"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-eat-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-eat-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10035,
+      "bytes": 6502,
+      "sourceSha256": "b7313333b61298dcd5e1bb05d4c493879135e9d3c7e65eefb34613062b2168fa",
+      "sha256": "e8656891f69634b9b89b5a237d5b2636c94a28acb08a21323a74e1e19f89c8df"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-growth-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-growth-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 2616,
+      "bytes": 1362,
+      "sourceSha256": "75bb4f0824d03c666808effa8b447bc562a77df9a1e0705468b6e11a20c5f8a6",
+      "sha256": "16292eb871f59cdaefa36d4b651462eb76cec979d0f142c340336d06384e5b80"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-growth-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-growth-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 4572,
+      "bytes": 2524,
+      "sourceSha256": "0ecb34e409b8724090ce4e9d956fbbdfa72d5629df78cedcc3485a322183cd98",
+      "sha256": "583834afc84bdfe79316205a3703d86ab6b1e22f4307a7c4c81108d8ef533dec"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-growth-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-growth-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 6686,
+      "bytes": 4150,
+      "sourceSha256": "8714a5771fd1bd1c03fac3bd72d06432d78b7f1ed4ec50239464eedba6f6db7a",
+      "sha256": "ab5f16394dee624ec8c3c43a83d24f302ceb63f4d549ff97b10915616f59f2ea"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-growth-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-growth-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9351,
+      "bytes": 5996,
+      "sourceSha256": "418342c5385d82fa956aaf7a27be0b74ab05455743a270d6b551f265ed0a3cbd",
+      "sha256": "6c8c833a8ca160321e19d438da1470c00ae1ae133c51f40584438257f6135fbd"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-idle-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-idle-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9787,
+      "bytes": 6346,
+      "sourceSha256": "eeed3f7cf8c5dc3c82da4c5fe25efcaa1e4bcdfbf3ff9e84db1958529c0db084",
+      "sha256": "7fa722aab482e5690c35c44746ee1119bd253a9839a6284964f00743628a91b7"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-idle-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-idle-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9605,
+      "bytes": 6130,
+      "sourceSha256": "dd448a368833ba15cf875a4b9fe9af57ed342eac66e18f0911d1e6648d436a8b",
+      "sha256": "c283ece791442033f1e6403446a5e588196b7dab429e2b9f448d7ceb97de847d"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-idle-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-idle-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10107,
+      "bytes": 6546,
+      "sourceSha256": "94dc871f2f3a2af7aa00fe535b564333626e5c80b5dc159aeb3a9014739a0322",
+      "sha256": "3cde09d905dcb409fcc304e1a6a9004f66d0a22e29e7e32cde5e4b3c3c00b3a2"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/left-idle-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/left-idle-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9658,
+      "bytes": 6222,
+      "sourceSha256": "ccac254a5e57c30c6db47fa76a03a1f0d2cf36b9cf252f68f44ae45765449841",
+      "sha256": "4b4b0907387e7e7dd659facca16142d5a76fb58bdb46b20d4b90d7280fc8cee2"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-action-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-action-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 8378,
+      "bytes": 5148,
+      "sourceSha256": "6fc8bfd27f2e2cab30d2e20037b4619b4f39b764a05e14911c26daf648f74ddc",
+      "sha256": "79a0f83db94792c8efcfd643c5e5e49ca0a1ad8cdeeca5ab892b255999d1ef82"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-action-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-action-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9316,
+      "bytes": 6072,
+      "sourceSha256": "206f0a5c7c8b1046d4e50f3e8f79fe29983f6fc13338d89fc002c0446c9c82d3",
+      "sha256": "bdac57f06cf09baf01c47110f8261796cb26d85f9591d54bfd159f74a88507e3"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-action-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-action-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 7870,
+      "bytes": 5018,
+      "sourceSha256": "f0abecb0c009121c594189de0f039520e36ecb072e18083b2d77fcf9ddfd4919",
+      "sha256": "d075588122c66e3309dc89f4bcf93668d2800012f6d93c727284dd63b2d5af1c"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-action-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-action-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 4455,
+      "bytes": 2476,
+      "sourceSha256": "ecb30a76f56de1d1413c85fa2f938186ca5037216bbe244d6e040616d07096ff",
+      "sha256": "5d3da5dc096a0bead76bd578617bf384771ef3d12962d14fda3b7193f3cdf3d2"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-care-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-care-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9820,
+      "bytes": 6512,
+      "sourceSha256": "042ffe3cbbd511d51e976de5b3fb56f1ef26b655a1598cf7dcf65dbfde44b1ba",
+      "sha256": "6d23d3b02b08233a706be95271b3d03a2a2f05e4f6c74b36777cf323f62925cc"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-care-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-care-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10189,
+      "bytes": 6650,
+      "sourceSha256": "86171a49185f8d117e87d16b37364425fca3c8ba403963e7ae3f92550971fceb",
+      "sha256": "8f18dc29da4aea8f23c4a27ab5748a160fc0fa3bbafa2a81505f7d61712394f3"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-care-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-care-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9594,
+      "bytes": 6282,
+      "sourceSha256": "dc3695865c3bd1b4e221409ac08b7e7bbe4c2f8e7dbf90dbe6837a7c96bc8657",
+      "sha256": "02f8f7ebb6544f1588584039845a705c805e0698bba3e9b08d9fa21238e5e2ce"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-care-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-care-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10756,
+      "bytes": 7070,
+      "sourceSha256": "3ae0ffd217fcd01dd8e9a0f837074f1cf83ebc415e137b5a790ac7f94ec287f0",
+      "sha256": "f40257609859e4e506768adbb9e9005eefe47ec293554f799047c6b53cabcdb6"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-eat-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-eat-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9609,
+      "bytes": 6064,
+      "sourceSha256": "9af99a78a57fe61ad081740a187740541b9e2df083a686e7036356dd20636208",
+      "sha256": "4d0c7e15ec81140d56816a60057639179a6100827185f569f3ca176ced553fa1"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-eat-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-eat-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10350,
+      "bytes": 6822,
+      "sourceSha256": "84af9b2434e03edc95b4edb23d361da6cfa568adb72734954567c7b68ea54e2f",
+      "sha256": "8192adfae119d6ff11bdc630ad894032e1a02f475481710ec323b021348fd2fd"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-eat-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-eat-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10255,
+      "bytes": 6676,
+      "sourceSha256": "3ab773fea73814217e659492bc8fd7e8e8188d9fd9dea555544d1e17a217ef67",
+      "sha256": "eff604a9bc0f20604efbb562bb56331823028a972a85b9c44e71490b37cbdb66"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-eat-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-eat-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10041,
+      "bytes": 6504,
+      "sourceSha256": "7f37ee6bd22e3fbf087933f8901ab90f231156150aab2cbd8652dccdf299afea",
+      "sha256": "70ada300fd39c34ff9ba81f5aa8b67b7d72362fb45ed45e7ecfc33e4db858e31"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-growth-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-growth-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 2634,
+      "bytes": 1360,
+      "sourceSha256": "734979db815f0d0d8a6a8e0a5ebeaf6c395bc91af8c40e0684ebe5c05a0f573d",
+      "sha256": "60b76cc1b419b13a4a10c2adbbeccafa88ca53c8b730aa59bdfb789aa795d620"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-growth-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-growth-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 4530,
+      "bytes": 2510,
+      "sourceSha256": "4b392e2671e79151d918de57293e7baf07f29627e9a66fd4aa450dcb3bd706cf",
+      "sha256": "365d503c2e1f1438495bbac4ba42a375b3ccb9b0ff958920519d86b8eda8edae"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-growth-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-growth-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 6699,
+      "bytes": 4146,
+      "sourceSha256": "0975e91c3372577f9c402666435b5ee39861f6e888da95cf504972a5ba6ace5d",
+      "sha256": "3db4eb284743b4df14e9411e8137f2cbbdc48ffb92d2cf17dd7ff03f6574061c"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-growth-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-growth-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9345,
+      "bytes": 5998,
+      "sourceSha256": "86fa60eaba15e9bf76f6b630948f8d92835b1d5b7d90373b3d84eb21f172b58b",
+      "sha256": "bd7b308ad1584ce0d4d5984621499b6620a518a6f65905a5799f9d2dfc08f7fd"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-idle-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-idle-01.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9781,
+      "bytes": 6336,
+      "sourceSha256": "44c9919543eda700471543d198ef6020a051b79b39324e3b3f1d6551dfe3c399",
+      "sha256": "4e6c4fffc7c34e3c3d858ed3c621478271777afaf1e72effc49069b7a53ab019"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-idle-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-idle-02.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9580,
+      "bytes": 6122,
+      "sourceSha256": "27e448ec79b4d3597958c2dca5474e39d7e94b5122a89f0e8d0f376694302f71",
+      "sha256": "50f711086a91852c697a4586081bfaeee064e123e72274347e79494d8445e271"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-idle-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-idle-03.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 10072,
+      "bytes": 6554,
+      "sourceSha256": "512ae0f913a585ca5f585803211bedd3cc00a688924d6b6cf4588ee9474bd964",
+      "sha256": "67bb61411ca7689273f68c3a2b7c73cea6a9ac126601882725c3c4e5af60017b"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/right-idle-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/right-idle-04.webp",
+      "width": 256,
+      "height": 256,
+      "sourceBytes": 9620,
+      "bytes": 6224,
+      "sourceSha256": "cb5f52a61c07da4ec209e55f49abd725116360c2950dfd56fcbb6c87e4b025a3",
+      "sha256": "cd11a2ba9928b9726c9713f2b6818ad1842655f391087622343f6c7c7a86f247"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-left-growth-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-left-growth-01.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 2041,
+      "bytes": 1046,
+      "sourceSha256": "a3dbfcecb1ebf91a104c4bed67ed613ed986c76e459661ab8944b006e1fd31df",
+      "sha256": "4f4b1a5b0005fd5a47921715adc5b83051ee4b0b3452cb10de19ee59df47dbc4"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-left-growth-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-left-growth-02.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 3369,
+      "bytes": 1848,
+      "sourceSha256": "7bcf91bcf81dbc98622c5658c0faf7f2c54e7b9aec441dbdc2976555b6478e15",
+      "sha256": "244f0504aa020ea4fa8c7c66eab9bbd180969e0526fd0ac9f696ea24e78d7408"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-left-growth-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-left-growth-03.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 5078,
+      "bytes": 2960,
+      "sourceSha256": "8683360e47f34944b66e2efd581fa23b091b27feef1ebbd1e7c7fd17d2bdef26",
+      "sha256": "ed7d63d0e36fe69d98b1d2c5230ed26a862976a99c6c0538160ec2f028cf2e2c"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-left-growth-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-left-growth-04.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7214,
+      "bytes": 4406,
+      "sourceSha256": "077ca1f189bb05a17a12bc926527eca93bd981364a019eaa3f52a00c39f3f452",
+      "sha256": "4f1c7a7c6eedf25cf468dc8ea4c3a6788ffe8820d41621affcb554ca4187d0e5"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-left-swim-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-left-swim-01.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7239,
+      "bytes": 4432,
+      "sourceSha256": "b1686ef9891ef9a33007412af75cd8efae66a22114b0254fef438f53b0f492ff",
+      "sha256": "57a4e76f4b078c0c8df381deee466526cd97c7e984d92ba32b6d8b23d688e5b4"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-left-swim-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-left-swim-02.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7626,
+      "bytes": 4858,
+      "sourceSha256": "bd33cf9c3c0024292e7aed55c9c4ac359e9e056683a70000b8f5e450ec26bc65",
+      "sha256": "076a41e9b231d9513d0d44be44ba9b0a69754695f6e9f0e96aa1fe3646ab2f08"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-left-swim-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-left-swim-03.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7439,
+      "bytes": 4520,
+      "sourceSha256": "af00f9765a8b40049363d253fd974c36c0f8ce847b16e7cca75fb150b0632503",
+      "sha256": "ff1cbad9e13c1a8cdb57eabd0ca626a5c7e5d3e9d41dafbdbce2f3c8e07b284e"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-left-swim-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-left-swim-04.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7259,
+      "bytes": 4440,
+      "sourceSha256": "7cc5ab5452323d26e3462f84421e4f2e9818ef151815bd8f7c54d04fe2566aaf",
+      "sha256": "2604160de82b618ec9d68b6f8418338daa6d073bba8ec6327ae9d1f7f96e7d5a"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-right-growth-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-right-growth-01.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 2020,
+      "bytes": 1046,
+      "sourceSha256": "0e98d56fb2533f0cacacd38a6c20af29e71eb780a4209ac51c845f661ef437c3",
+      "sha256": "558696686145959abea7d9f84e5494e21867f34d5b823fe8ae566b3b378c6902"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-right-growth-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-right-growth-02.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 3344,
+      "bytes": 1848,
+      "sourceSha256": "cda9128852c6dc8717e641a2994d3c0524b56d031974f0efe334e3ee1abd2e49",
+      "sha256": "e2523a9a5fdcded85d2d41f9fbf24923f10e3464ebac26e3addabcc2f94a49fd"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-right-growth-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-right-growth-03.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 5011,
+      "bytes": 2962,
+      "sourceSha256": "b98e0e6d417564820dad1affab14c12d0a200ebb9fc6ca1954c4dbbd37b8c31e",
+      "sha256": "c33bba9552cfd43b42ce3791bcc8ff7b6a67d2edc40f4e6d593c542fdd5ab43f"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-right-growth-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-right-growth-04.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7178,
+      "bytes": 4410,
+      "sourceSha256": "1df909c028ad1d482ed7024cdadda9ac1b3286b56ab99e87a18b03cd8f3021cb",
+      "sha256": "579f763f7e8223fabe6936559f7034976fb7ed05604519e23c8daa67db4384b6"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-right-swim-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-right-swim-01.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7251,
+      "bytes": 4436,
+      "sourceSha256": "15367adbf4f25541b7691265401780e8e218bb3fa3f58332d2f4b575e39ecfc8",
+      "sha256": "d0826be4291846cdca966a53d9208bfbf839cdfd51633505dc9af3568c9a1c9a"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-right-swim-02.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-right-swim-02.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7626,
+      "bytes": 4862,
+      "sourceSha256": "20f80aa65197274b3d22d09a22a2a83dcc5d430f5d84e3092e7111626944f4d1",
+      "sha256": "416ce180c1bd62cc712cea46965a55448c174f59bcddbd2d0f503c6bd487553b"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-right-swim-03.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-right-swim-03.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7448,
+      "bytes": 4530,
+      "sourceSha256": "0074fc04ac8d9716686233f7763588321dd503335894d7736da1bdcfd967d0f2",
+      "sha256": "70af2aecb86bdd091b6e04b21b5f1635e8c0b052514942009d50f0d0805d0a07"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/merfolk/submerged-right-swim-04.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/merfolk/submerged-right-swim-04.webp",
+      "width": 256,
+      "height": 192,
+      "sourceBytes": 7279,
+      "bytes": 4442,
+      "sourceSha256": "4d9ee6f5832a90a7b28896e3c69cd43305f30c8914316fe10d0304d3d5bfb761",
+      "sha256": "8662810caa228363d541caa6ef2b39216375b0bb4a2c3047a37f20e1e5d208d2"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-complete-objects/keepsake_fairy/frame-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-complete-objects/keepsake_fairy/frame-01.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2270,
+      "bytes": 1400,
+      "sourceSha256": "c4e9f146efa45086c3a52c49637fe3bbaa8d96a43c24562d2e2959ab51f660a1",
+      "sha256": "0d7dbf6eeaec5504c05f73097d13f8f2ee67b2b473bb7052b6d0f030719b7b87"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-complete-objects/keepsake_merfolk/frame-01.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-complete-objects/keepsake_merfolk/frame-01.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2201,
+      "bytes": 1304,
+      "sourceSha256": "d56a22a5d187ef084486e3f0c5ceefd83e0a08c0682eb9eeeed4b1881a0ded72",
+      "sha256": "37731802f3a89b34ce9f8a91a0f298e8e40bd9b7715c2cb89ddda64720d3a78f"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/fairy_feed.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/fairy_feed.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2223,
+      "bytes": 1346,
+      "sourceSha256": "0087426d29a3f67b85003fc38562143a51021ae2296a6354c854102df2da724a",
+      "sha256": "2fbbb21d687d18a49d230dd2147c74ac35015c4b8328eda35a9c2d77b4465b69"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/merfolk_feed.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/merfolk_feed.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 1980,
+      "bytes": 1232,
+      "sourceSha256": "5d60fdbe59eec7f5752d7bae0010c240820db8a856fda189b34b0a25885082ea",
+      "sha256": "381933a9b31f6b4320f2d16471cf57131315a8b48e37de1f0eb3a58daa4b822d"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/premium_fairy_dew.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/premium_fairy_dew.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2239,
+      "bytes": 1324,
+      "sourceSha256": "75a69a7ae90ed0690b6f0dc4a6a4c6db65d7e815804a0cb54fd13754d97f410d",
+      "sha256": "032277883f3ecb55119d499d944089558a4185f6c6a780c1e58b509d59860156"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/premium_singing_shell.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/premium_singing_shell.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2200,
+      "bytes": 1412,
+      "sourceSha256": "e4dcdd70c3cb4a0798d12908a236e04383b20dea3b50b0bb9e57134ed15ad2cb",
+      "sha256": "5657f529936970aa2a70c6f4d7036144bb0680b244138f5349cba98bcdd038cd"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/produce_fairy.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/produce_fairy.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2435,
+      "bytes": 1450,
+      "sourceSha256": "b4609466a1f1a75370ba2b9864beae925d742850368759de2e0623652856941b",
+      "sha256": "1c94edbd1cffdecce975ea79b86841e6542af78687959f2058c51dcdfbb27105"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/produce_merfolk.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/produce_merfolk.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2000,
+      "bytes": 1364,
+      "sourceSha256": "4004eff65b58947a60a65b5185ddfa632a05cd32f068fdea6e19f069bed47072",
+      "sha256": "7415effbc3b55cf4e7339dafd3dd7eb5577c6f4a68f5167ae7d23a7d7a94dc6e"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/skill_fairy_dust.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/skill_fairy_dust.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 4115,
+      "bytes": 2720,
+      "sourceSha256": "4ade677de7e4daba30bf5b9d6f17fd9268adb6a810c5c66390489ce32cb27827",
+      "sha256": "213024ea91d2d6a01c69317f7a0686a3ad986809a7d2bed7a58fd285ccfb02d0"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/skill_fairy_lantern.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/skill_fairy_lantern.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2981,
+      "bytes": 1820,
+      "sourceSha256": "069b71b24b24de9c5f4ae2fe81c2644575ebe9779dbfdd768c547404e6fd2f01",
+      "sha256": "7005fba21c29d7bf2a67342997dd188b85622ab3c99de7bfdf17b98866b4431c"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/skill_merfolk_lord.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/skill_merfolk_lord.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 3731,
+      "bytes": 2424,
+      "sourceSha256": "ec9455930a91b2f95a3c6080af2f32c87db985a9c36b5195e62cf994453c2e20",
+      "sha256": "716b4b5fa14199299cb7578d9aba2b6533b860871996add6e809943b05598608"
+    },
+    {
+      "source": "decor-assets/hd-mer-fairy/native-items/skill_merfolk_song.png",
+      "file": "runtime-webp/decor-assets/hd-mer-fairy/native-items/skill_merfolk_song.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 4334,
+      "bytes": 2838,
+      "sourceSha256": "78362a801b6bbefbf1bc8cf56312f873a5f01f364a747f457264d7d43237790f",
+      "sha256": "f6a974621f1c04de434c54c39a686269b56e68164d732df6048061a0281b46d4"
     },
     {
       "source": "decor-assets/native/decor_broom_rack_atlas.png",
@@ -21342,6 +22942,26 @@
       "sha256": "18d3dddd7428cea0b7dbc3499bda6c516350af8219e0ae24dbcce6b4cdeba2e0"
     },
     {
+      "source": "environment/pond/kelp-garden.png",
+      "file": "runtime-webp/environment/pond/kelp-garden.webp",
+      "width": 160,
+      "height": 86,
+      "sourceBytes": 3500,
+      "bytes": 2366,
+      "sourceSha256": "febfef1e6a7201d908c70750c646c6b4adb7afccfd9eab4aee082e6a5034f414",
+      "sha256": "dc62d7cbffd1bc6e77bec206f6b678d87f450a06d1d07877247babc6d50cf40f"
+    },
+    {
+      "source": "environment/pond/merfolk-rock.png",
+      "file": "runtime-webp/environment/pond/merfolk-rock.webp",
+      "width": 128,
+      "height": 70,
+      "sourceBytes": 2283,
+      "bytes": 1586,
+      "sourceSha256": "aa14c85530a6ec65116be83850449b21511ed55874ccb161198c9509b5e67e58",
+      "sha256": "59da4c4fd871d79ef8b0eb8ce8a85e8a7cdc9b6ee0067faff5e2aff0540d7151"
+    },
+    {
       "source": "environment/pond/pond-1.png",
       "file": "runtime-webp/environment/pond/pond-1.webp",
       "width": 608,
@@ -32300,11 +33920,11 @@
     }
   ],
   "totals": {
-    "converted": 2236,
+    "converted": 2398,
     "existingWebp": 1983,
-    "originalBytes": 36695139,
-    "webpBytes": 31656464,
-    "savedBytes": 5038675,
-    "savedPercent": 13.73
+    "originalBytes": 37667099,
+    "webpBytes": 32260348,
+    "savedBytes": 5406751,
+    "savedPercent": 14.35
   }
 }

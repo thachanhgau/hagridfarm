@@ -1,0 +1,1300 @@
+Reading additional input from stdin...
+OpenAI Codex v0.169.1
+--------
+workdir: /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a20bda-1ba9-7d42-8737-14c359f686dd
+--------
+user
+Read docs/codex-briefs/mer-fairy-03.md and do exactly what it says.
+codex
+I’ll read the brief, check the relevant project instructions, and carry out its requirements.
+exec
+/bin/zsh -lc 'cat docs/codex-briefs/mer-fairy-03.md' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+# Codex brief — «Người cá + Nàng tiên», part 3: two redraws (24/11/2026)
+
+You are Codex in the Hagrid Farm repo (worktree `hagrid-mer-fairy-art`). **You only draw masters**; Claude Code reduces
+them. Same style rules as `docs/codex-briefs/mer-fairy-02.md` (read its Style section). Claude reduced brief 02's masters
+to native size (64×64 icons, 160×86 kelp) and two read badly there:
+
+1. **«Quà của hồ» icon** (was cell 1 of `garden-v05/masters-items/mer-fairy/items-sheet.png`): at 64 px it is a dark muddy
+   bowl; the fish and the kelp cannot be read. Redraw as ONE icon on a transparent 1024×1024 canvas:
+   `garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png`. Subject: a **big pale cream-pink scallop shell, opened flat
+   like a dish**, light inside, holding **two plump silver-white carp side by side** (clear fish shapes: head, eye, tail
+   fin, bright silver with a blue-grey back) and a small bundle of **bright silver-green kelp ribbons** tied with a reed.
+   Light, high-contrast colours, big shapes, nothing dark in the middle; it must read at 40 px. Compare with
+   `garden-v05/native-items/kappa_feed.png` (bold, readable).
+2. **Kelp garden** (was `garden-v05/environment/pond/masters/kelp-garden.png`): the two open mussels with pearls read as
+   **two staring eyes** in a face. Redraw as `garden-v05/environment/pond/masters/kelp-garden-v2.png` (transparent
+   1024×1024): the same loose isometric oval patch of long silver-green and teal ribbon kelp seen through dark water from
+   above, fronds swaying with a few tips breaking the surface, 4–5 small lily pads, thin pale ripple arcs touching the
+   fronds, **no mussels, no pearls, nothing round and paired that could look like eyes**; add instead a few small pale
+   water-starwort flowers on the pads. No water body, no rim, no shore; one connected patch, about twice as wide as deep,
+   almost flat.
+
+Delivery: add each prompt to `docs/codex-briefs/mer-fairy-art/prompts-scenery.json` is NOT allowed (do not edit existing
+files) — write `docs/codex-briefs/mer-fairy-art/prompts-03.json` (`{"items":[...]}`, fields `id`, `master`, `prompt`,
+`generatedFile`, `referenceFiles`). Two candidates each, keep the better one; rejected ones stay in
+`docs/codex-briefs/mer-fairy-art/`. Hard rules as brief 02 (no commit/push/deploy, no builders, no edits of existing
+files, stop and report on refusal or usage limit, never fake art with code). Report in
+`docs/codex-briefs/mer-fairy-03-report.md`.
+
+exec
+/bin/zsh -lc "rg -n 'mer-fairy|fairy|hagrid-mer' /Users/thachanh/.codex/memories/MEMORY.md" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ exited 1 in 0ms:
+exec
+/bin/zsh -lc "pwd; rg --files -g AGENTS.md -g 'SKILL.md' -g 'package.json' -g 'README*' -g 'docs/codex-briefs/*'" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+garden-v05/README.txt
+README.md
+garden-v05/special-products-assets/README.md
+docs/forest-lake-20261116/README.md
+docs/level-500-sim/README.md
+docs/isometric-hd-audit-20261115/README.md
+garden-v05/halloween-assets/README.md
+docs/codex-briefs/elves-dobby-pilot-last.md
+docs/codex-briefs/xmas-s7-part2-preview.png
+docs/codex-briefs/friends-harry-s6-report.md
+docs/codex-briefs/xmas-hearth-s7-last.md
+docs/codex-briefs/friends-harry-s6-report-try2.md
+docs/codex-briefs/xmas-hearth-s7-report.md
+docs/codex-briefs/friends-luna-s6-antigravity.log
+docs/codex-briefs/creatures-art-02-report.md
+docs/codex-briefs/pumpkin-01.md
+docs/codex-briefs/masters-02.json
+docs/codex-briefs/guests-01-preview.png
+docs/codex-briefs/edge-art-01-last.md
+docs/codex-briefs/friends-harry-s6-last.md
+docs/codex-briefs/pond-art-05-report.md
+docs/codex-briefs/works-02-pass2-last.md
+docs/codex-briefs/guests-01-last.md
+docs/codex-briefs/keepsake-shelf-01.md
+docs/codex-briefs/mer-fairy-01.md
+docs/codex-briefs/rare-fish-01-last.md
+docs/codex-briefs/xmas-set-s7-preview.png
+docs/codex-briefs/pond-art-03-preview.png
+docs/codex-briefs/ma-lum-s5-last.md
+docs/codex-briefs/pond-art-05-last.md
+docs/codex-briefs/story-keepsakes-01-last.md
+docs/codex-briefs/works-02.md
+docs/codex-briefs/pond-art-03.md
+docs/codex-briefs/elves-dobby-pilot-v2-last.md
+docs/codex-briefs/story-keepsakes-01.md
+docs/codex-briefs/creatures-art-02-last.log
+docs/codex-briefs/creatures-art-02b-last.log
+docs/codex-briefs/skills-s2-last.log
+docs/codex-briefs/xmas-s7-part2.md
+docs/codex-briefs/pond-art-03-report.md
+docs/codex-briefs/creatures-art-02.md
+docs/codex-briefs/pond-art-04-last.md
+docs/codex-briefs/run-codex.sh
+docs/codex-briefs/ui-audit-code.md
+docs/codex-briefs/pond-art-05-last.log
+docs/codex-briefs/pond-art-04-last.log
+docs/codex-briefs/skills-s2-report.md
+docs/codex-briefs/mer-fairy-01-last.log
+docs/codex-briefs/elves-v3.md
+docs/codex-briefs/works-01-preview.png
+docs/codex-briefs/ma-lum-s5-last.log
+docs/codex-briefs/gnome-toss-01-last.md
+docs/codex-briefs/xmas-set-s7-trial-last.md
+docs/codex-briefs/pond-art-02.md
+docs/codex-briefs/guests-01.md
+docs/codex-briefs/hagrid-chibi-s7.md
+docs/codex-briefs/works-02-last.md
+docs/codex-briefs/skills-s2-v2-report.md
+docs/codex-briefs/works-02-lock-hut.png
+docs/codex-briefs/ma-lum-s5.md
+docs/codex-briefs/masters-03.json
+docs/codex-briefs/friends-harry-s6-last.log
+docs/codex-briefs/grid-fit-batch-01-report.md
+docs/codex-briefs/elves-dobby-pilot-preview.png
+docs/codex-briefs/ma-lum-s5-report.md
+docs/codex-briefs/night-pond-01-check.jpg
+docs/codex-briefs/floo-frame-badges-s2-last.log
+docs/codex-briefs/elves-dobby-pilot-v2.md
+docs/codex-briefs/winter-s3-last.md
+docs/codex-briefs/elves-dobby-pilot-scene.png
+docs/codex-briefs/winter-s3-report.md
+docs/codex-briefs/rare-fish-01.md
+docs/codex-briefs/floo-level-frames-s5-last.md
+docs/codex-briefs/edge-art-01-report.md
+docs/codex-briefs/creatures-art-02-last.md
+docs/codex-briefs/pumpkin-01-badge-bi-ro.webp
+docs/codex-briefs/statue-night-last.md
+docs/codex-briefs/statue-night-rider-preview.png
+docs/codex-briefs/pond-art-02-last.log
+docs/codex-briefs/pond-art-03-last.log
+docs/codex-briefs/statue-glow-halo-preview.png
+docs/codex-briefs/statue-glow-report.md
+docs/codex-briefs/creatures-art-02-preview.png
+docs/codex-briefs/xmas-hearth-s7.md
+docs/codex-briefs/xmas-s7-part2-report.md
+docs/codex-briefs/visit-floo.md
+docs/codex-briefs/pond-art-04-report.md
+docs/codex-briefs/elves-dobby-pilot.md
+docs/codex-briefs/hagrid-chibi-s7-antigravity.log
+docs/codex-briefs/hedwig-chibi-s7-antigravity.log
+docs/codex-briefs/statue-glow.md
+docs/codex-briefs/friends-hermione-s6-antigravity.log
+docs/codex-briefs/elves-v3-report.md
+docs/codex-briefs/works-02-preview.png
+docs/codex-briefs/floo-frame-badges-s2-last.md
+docs/codex-briefs/statue-glow-preview.png
+docs/codex-briefs/edge-art-02.md
+docs/codex-briefs/elves-v3-preview.png
+docs/codex-briefs/masters-04.json
+docs/codex-briefs/elves-part2-last.md
+docs/codex-briefs/night-pond-01.md
+docs/codex-briefs/fang-chibi-s7-antigravity.log
+docs/codex-briefs/works-02-lock-buckbeak.png
+docs/codex-briefs/statue-night-rider.md
+docs/codex-briefs/edge-art-02-last.md
+docs/codex-briefs/pond-art-05-preview.png
+docs/codex-briefs/norbert-s4.md
+docs/codex-briefs/pond-art-02-report.md
+docs/codex-briefs/keepsake-shelf-01-check.jpg
+docs/codex-briefs/floo-level-frames-s5-report.md
+docs/codex-briefs/story-keepsakes-01-report.md
+docs/codex-briefs/friends-neville-s6.md
+docs/codex-briefs/friends-ron-s6.md
+docs/codex-briefs/floo-frame-badges-s2.md
+docs/codex-briefs/garden-fire-preview.png
+docs/codex-briefs/masters-05.json
+docs/codex-briefs/works-01-last.md
+docs/codex-briefs/works-02-lock-owl.png
+docs/codex-briefs/grid-fit-pilot-01-report.md
+docs/codex-briefs/gnome-toss-01-report.md
+docs/codex-briefs/hedwig-chibi-s7.md
+docs/codex-briefs/garden-fire-report.md
+docs/codex-briefs/creatures-art-02b-report.md
+docs/codex-briefs/norbert-s4-last.md
+docs/codex-briefs/floo-level-frames-s5-last.log
+docs/codex-briefs/edge-art-01-preview.png
+docs/codex-briefs/skills-s2-last.md
+docs/codex-briefs/friends-s6-preview.png
+docs/codex-briefs/statue-glow-halo-last.md
+docs/codex-briefs/statue-glow-trial-dark-dobby.png
+docs/codex-briefs/pumpkin-01-preview.png
+docs/codex-briefs/story-keepsakes-01-preview.png
+docs/codex-briefs/norbert-s4-report.md
+docs/codex-briefs/pumpkin-01-last.md
+docs/codex-briefs/pumpkin-01-report.md
+docs/codex-briefs/statue-night.md
+docs/codex-briefs/gnome-toss-01.md
+docs/codex-briefs/edge-art-01-last.log
+docs/codex-briefs/mer-fairy-02-report.md
+docs/codex-briefs/garden-fire.md
+docs/codex-briefs/keepsake-shelf-01-preview.png
+docs/codex-briefs/friends-harry-s6-antigravity.log
+docs/codex-briefs/statue-night-rider-last.md
+docs/codex-briefs/winter-s3-preview.png
+docs/codex-briefs/elves-v3-last.md
+docs/codex-briefs/ui-audit-art-last.md
+docs/codex-briefs/friends-fred-s6.md
+docs/codex-briefs/mer-fairy-03-last.md
+docs/codex-briefs/floo-level-frames-s5.md
+docs/codex-briefs/grid-fit-masters.md
+docs/codex-briefs/fang-chibi-s7.md
+docs/codex-briefs/elves-dobby-pilot-v2-preview.png
+docs/codex-briefs/pond-art-02-last.md
+docs/codex-briefs/edge-art-02-report.md
+docs/codex-briefs/winter-s3.md
+docs/codex-briefs/works-02-lock-fence.png
+docs/codex-briefs/elves-dobby-pilot-report.md
+docs/codex-briefs/works-guide.png
+docs/codex-briefs/norbert-s4-last.log
+docs/codex-briefs/skills-s2-v2-last.md
+docs/codex-briefs/friends-fred-s6-antigravity.log
+docs/codex-briefs/masters-06.json
+docs/codex-briefs/mer-fairy-03-last.log
+docs/codex-briefs/mer-fairy-02-last.log
+docs/codex-briefs/statue-night-preview.png
+docs/codex-briefs/friends-harry-s6-preview.png
+docs/codex-briefs/creatures-art-02b-last.md
+docs/codex-briefs/creatures-art-02b.md
+docs/codex-briefs/elves-dobby-pilot-v2-report.md
+docs/codex-briefs/visit-floo-report.md
+docs/codex-briefs/rare-fish-01-report.md
+docs/codex-briefs/statue-glow-last.md
+docs/codex-briefs/friends-hermione-s6.md
+docs/codex-briefs/friends-luna-s6.md
+docs/codex-briefs/mer-fairy-preview.html
+docs/codex-briefs/xmas-set-s7.md
+docs/codex-briefs/statue-glow-halo-report.md
+docs/codex-briefs/pumpkin-01-badge-bi-ro@4x.png
+docs/codex-briefs/xmas-set-s7-trial.png
+docs/codex-briefs/friends-ginny-s6.md
+docs/codex-briefs/pond-art-01-report.md
+docs/codex-briefs/elves-batch-01-last.md
+docs/codex-briefs/works-02-last.log
+docs/codex-briefs/edge-art-01.md
+docs/codex-briefs/mer-fairy-01-report.md
+docs/codex-briefs/mer-fairy-02-last.md
+docs/codex-briefs/visit-floo-preview.png
+docs/codex-briefs/pond-art-03-last.md
+docs/codex-briefs/skills-s2.md
+docs/codex-briefs/statue-glow-halo.md
+docs/codex-briefs/friends-harry-s6-antigravity3.log
+docs/codex-briefs/mer-fairy-03.md
+docs/codex-briefs/xmas-set-s7-last.md
+docs/codex-briefs/grid-fit-pilot-01.md
+docs/codex-briefs/ui-audit-preview.png
+docs/codex-briefs/edge-art-02-last.log
+docs/codex-briefs/friends-neville-s6-antigravity.log
+docs/codex-briefs/pond-art-01.md
+docs/codex-briefs/friends-harry-s6-antigravity2.log
+docs/codex-briefs/friends-ginny-s6-antigravity.log
+docs/codex-briefs/pond-art-01-preview.png
+docs/codex-briefs/grid-fit-batch.md
+docs/codex-briefs/floo-frame-badges-s2-report.md
+docs/codex-briefs/xmas-s7-part2-last.md
+docs/codex-briefs/elves-part2.md
+docs/codex-briefs/pond-art-01-last.md
+docs/codex-briefs/works-02-pass3.log
+docs/codex-briefs/pond-art-05.md
+docs/codex-briefs/mer-fairy-01-last.md
+docs/codex-briefs/elves-v3-scene.png
+docs/codex-briefs/hpvn-2-months-statues.md
+docs/codex-briefs/friends-harry-s6.md
+docs/codex-briefs/skills-s2-v2-last.log
+docs/codex-briefs/statue-night-report.md
+docs/codex-briefs/friends-harry-s6-report-try1.md
+docs/codex-briefs/pond-art-04-preview.png
+docs/codex-briefs/skills-s2-v2.md
+docs/codex-briefs/friends-ron-s6-antigravity.log
+docs/codex-briefs/keepsake-shelf-01-last.md
+docs/codex-briefs/pond-art-04.md
+docs/codex-briefs/ui-audit-art.md
+docs/codex-briefs/xmas-hearth-s7-preview.png
+docs/codex-briefs/pond-art-01-last.log
+docs/codex-briefs/mer-fairy-02.md
+docs/codex-briefs/gnome-toss-01-preview.png
+docs/codex-briefs/works-01.md
+docs/codex-briefs/statue-night-rider-report.md
+docs/codex-briefs/elves-batch-01.md
+docs/codex-briefs/elves-batch-01-report.md
+
+exec
+/bin/zsh -lc 'cat docs/codex-briefs/mer-fairy-02.md; cat /Users/thachanh/.codex/skills/.system/imagegen/SKILL.md; git status --short; ls -l docs/codex-briefs/mer-fairy-art/ garden-v05/masters-items/mer-fairy/ garden-v05/environment/pond/masters/' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+# Codex brief — Hagrid Farm «Người cá ở hồ, Nàng tiên ở Bìa Rừng», part 2: rock, kelp garden, keepsakes, icons (24/11/2026)
+
+You are Codex in the Hagrid Farm repo (worktree `hagrid-mer-fairy-art`, branch `codex/mer-fairy-art`). **You only draw
+masters.** Claude Code (Anthropic) reduces them, registers them, tests and commits after you. Keep repo exploration short.
+Another Codex run draws brief `mer-fairy-01.md` (the two creatures) in the same worktree at the same time: touch only the
+files named here.
+
+Context: the **Người cá** (a beautiful golden-haired mermaid with a teal-silver tail and a seashell top) shares the dark
+forest pond; by day she sits on a mossy rock on the bank. The **Nàng tiên** (a tiny winged fairy) lives in the trees on
+the north edge and glows at night. No Veela, no emoji-like art.
+
+## Style
+
+Fantasy pixel art matching the garden around it: look at `garden-v05/environment/pond/pond-2.png` (the dark pond with
+mossy stones and ferns) and `garden-v05/environment/pond/pond-nook.png` (the «Góc nghỉ» willow vignette beside it).
+Fine dark aubergine outline `#231F2E`, rich but muted forest palette, sculpted highlights from the top-left, slight
+overhead 2:1 isometric view, crisp pixels (no blur, no soft gradients, no semi-transparent glow), TRUE transparent
+background, no text, labels, frames, ground plate or drop shadow outside the object. Palette as close as possible to
+`#231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73
+#F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0`.
+
+## A. Scenery (each one object centred on a transparent 1024×1024 image)
+
+| master | subject | fits on the map |
+|---|---|---|
+| `garden-v05/environment/pond/masters/merfolk-rock.png` | **The mermaid's rock**: a low, broad **mossy boulder on the pond bank**, grey-green stone (`#41465C` `#687486` `#A6B1AE`) with thick moss cushions (`#3F6A45` `#71934B`), a few ferns and two pale pebbles at its foot, a little water-worn on its pond side. Its top is a **smooth, gently sloping flat seat** (clearly visible from above, about 60% of the rock's width) where a mermaid can sit; a thin trickle of water and two tiny white shells on the seat. No creature on it. Squat and wide, not a tall crag. | footprint **2×2 tiles** (an isometric diamond 128 px wide × 64 px deep at native size); the rock is about 40 px tall above its diamond, so draw it **about twice as wide as tall** |
+| `garden-v05/environment/pond/masters/kelp-garden.png` | **Underwater kelp garden**, seen through dark pond water from above: a loose isometric oval patch of long ribbon kelp in silver-green and teal (`#24483F` `#3F6A45` `#70A8B6` `#B7DEE0`), swaying fronds with **a few tips breaking the surface**, 3–4 small lily pads, two open freshwater mussels with tiny pale pearls among the roots, a few thin pale ripple arcs on the surface touching the fronds. **No water body, no pond rim, no shore** (the pond is under it): only the kelp, pads, mussels and ripples, all touching one another as one connected patch. | footprint **3×2 tiles** (diamond 160 px wide × 80 px deep); almost flat, at most 24 px tall above its footprint |
+
+Make two candidates of the rock, keep the better one, say why.
+
+## B. Keepsake statues (in `garden-v05/masters-complete-objects/`, 1024×1024 each)
+
+Style reference: `keepsake_kappa.png`, `keepsake_porlock.png`, `keepsake_unicorn.png` there. Same low two-step warm grey
+stone plinth with the same simple gold front inset, no lettering; they must look like one set with the existing ones.
+
+| master | subject |
+|---|---|
+| `keepsake_merfolk.png` | a **mermaid statuette** seated on a small rock on the plinth, long hair, seashell top, tail curled around the rock; polished pale stone with a little gold on the hair |
+| `keepsake_fairy.png` | a **tiny fairy statuette** on a flower stem on the plinth, four dragonfly wings spread; pale stone with gold on the wings |
+
+## C. Item icons — one sheet `garden-v05/masters-items/mer-fairy/items-sheet.png`, 3 columns × 2 rows
+
+Equal cells, one isolated item centred in each with a wide transparent margin (≥ 40 px between items). Reference the
+existing icon look: `garden-v05/masters-items/premium_pen_feast-v2.png`, `garden-v05/masters-items/edge/items-sheet-a.png`,
+`garden-v05/native-items/produce_kappa.png`, `garden-v05/native-items/kappa_feed.png`. Icons end up 64×64 (drawn at 40
+px in lists), so **bold, simple, instantly readable silhouettes**; no tiny detail that vanishes.
+
+| cell | id | name | subject |
+|---|---|---|---|
+| 1 | `merfolk_feed` | «Quà của hồ» (made from carp + silver kelp) | a big pale scallop shell used as a dish holding **two small silver carp** and a bundle of **silvery-green kelp** tied with a reed |
+| 2 | `fairy_feed` | «Mật hoa» (made from white daisies + strawberries) | a large **white daisy** flower used as a cup, brimming with **golden nectar**, with **one ripe strawberry** leaning against it |
+| 3 | `produce_merfolk` | «Ngọc trai hồ» | an **open dark freshwater mussel shell** holding one big **lustrous pearl** (cream with a blue-pink sheen and a bright highlight) |
+| 4 | `produce_fairy` | «Bụi tiên» | a small **corked glass vial of sparkling gold dust**, a little stream of gold motes spilling from its lip (touching it) |
+| 5 | `premium_fairy_dew` | «Giọt sương tiên» (premium, Galleons) | one large **crystal-clear pale aqua dewdrop** cradled in a curled green leaf, a tiny gold star glint inside the drop, a thin gold filigree stem — precious-looking, clearly different from the vial |
+| 6 | `premium_singing_shell` | «Vỏ sò hát» (premium, Galleons) | a **pink-pearl spiral conch shell** with a gold rim at its mouth and three small curved pale-gold **sound arcs** coming out of the mouth (touching it) — clearly a shell that sings |
+
+## D. Skill icons — one sheet `garden-v05/masters-items/mer-fairy/skills-sheet.png`, 2 columns × 2 rows
+
+Match `garden-v05/masters-items/skills-s2-v2/skills-sheet-1.png` (same framing, size and finish as those skill icons).
+
+| cell | skill | subject |
+|---|---|---|
+| 1 | «Khúc hát dưới hồ» (the mermaid's song: every carp lot and water crop ripens) | a pink conch on a pond ripple with pale-gold sound arcs rising over a small carp leaping |
+| 2 | «Vua của hồ» (always on: pond creatures always happy) | a small **coral-and-pearl crown** resting on a lily pad over pond ripples |
+| 3 | «Bụi tiên» (the fairy's dust: the whole garden ripens now) | a swirl of **gold fairy dust** falling on a sprouting seedling that bursts into a ripe plant |
+| 4 | «Đèn tiên» (always on at night: creatures keep their mood, no pests) | a **small glowing fairy light** (a bright gold orb with tiny wings) under a **crescent moon**, drawn with solid pixel rings, no soft glow |
+
+## Delivery
+
+- Record every image prompt in `docs/codex-briefs/mer-fairy-art/prompts-scenery.json` (create it as `{"items": []}`; one
+  entry per master: `id`, `master`, `prompt`, `generatedFile`, `referenceFiles`).
+- Masters (6 files): `merfolk-rock.png`, `kelp-garden.png`, `keepsake_merfolk.png`, `keepsake_fairy.png`,
+  `mer-fairy/items-sheet.png`, `mer-fairy/skills-sheet.png` at the paths above. You may place generated art onto the
+  canvas with a small script in `docs/codex-briefs/mer-fairy-art/` (crop/place, nearest-neighbour only, no painting, no
+  quantising).
+- Do not write native frames, previews or any `.mjs` / `.json` outside `docs/codex-briefs/mer-fairy-art/`, and do not run
+  any builder or importer. Rejected candidates stay under `docs/codex-briefs/mer-fairy-art/`.
+- Hard rules: no git commit/push/deploy; do not edit existing files; do not touch HPVNN or `functions/`. If image
+  generation refuses a subject, stop that item, list it with the refusal text, and do not rename or describe around it.
+  If image generation or usage is unavailable, stop and say so: never fake art with code.
+- Report in `docs/codex-briefs/mer-fairy-02-report.md`: a table of id, master path, size, candidate kept and why, your
+  verdict (good / redo), plus anything refused.
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+?? docs/codex-briefs/mer-fairy-01-last.log
+?? docs/codex-briefs/mer-fairy-01-last.md
+?? docs/codex-briefs/mer-fairy-01-report.md
+?? docs/codex-briefs/mer-fairy-01.md
+?? docs/codex-briefs/mer-fairy-02-last.log
+?? docs/codex-briefs/mer-fairy-02-last.md
+?? docs/codex-briefs/mer-fairy-02-report.md
+?? docs/codex-briefs/mer-fairy-02.md
+?? docs/codex-briefs/mer-fairy-03-last.log
+?? docs/codex-briefs/mer-fairy-03-last.md
+?? docs/codex-briefs/mer-fairy-03.md
+?? docs/codex-briefs/mer-fairy-art/
+?? docs/codex-briefs/mer-fairy-preview.html
+?? garden-v05/build-mer-fairy-art.mjs
+?? garden-v05/creature-motion-assets/masters/refresh-20261124/
+?? garden-v05/creature-motion-assets/masters/submerged-20261124/
+?? garden-v05/creature-motion-assets/native/fairy/
+?? garden-v05/creature-motion-assets/native/merfolk/
+?? garden-v05/decor-assets/hd-mer-fairy/
+?? garden-v05/environment/pond/kelp-garden.png
+?? garden-v05/environment/pond/masters/kelp-garden.png
+?? garden-v05/environment/pond/masters/merfolk-rock.png
+?? garden-v05/environment/pond/merfolk-rock.png
+?? garden-v05/masters-complete-objects/keepsake_fairy.png
+?? garden-v05/masters-complete-objects/keepsake_merfolk.png
+?? garden-v05/masters-items/mer-fairy/
+?? garden-v05/mer-fairy-art.mjs
+?? garden-v05/native-complete-objects/keepsake_fairy/
+?? garden-v05/native-complete-objects/keepsake_merfolk/
+?? garden-v05/native-items/fairy_feed.png
+?? garden-v05/native-items/merfolk_feed.png
+?? garden-v05/native-items/premium_fairy_dew.png
+?? garden-v05/native-items/premium_singing_shell.png
+?? garden-v05/native-items/produce_fairy.png
+?? garden-v05/native-items/produce_merfolk.png
+?? garden-v05/native-items/skill_fairy_dust.png
+?? garden-v05/native-items/skill_fairy_lantern.png
+?? garden-v05/native-items/skill_merfolk_lord.png
+?? garden-v05/native-items/skill_merfolk_song.png
+docs/codex-briefs/mer-fairy-art/:
+total 38592
+-rw-r--r--@ 1 thachanh  staff  2329029 Nov 24 11:29 fairy-rejected-a.png
+-rw-r--r--@ 1 thachanh  staff  1833971 Nov 24 11:35 items-sheet-b.png
+-rw-r--r--@ 1 thachanh  staff  1613775 Nov 24 11:36 items-sheet-c.png
+-rw-r--r--@ 1 thachanh  staff  1872025 Nov 24 11:30 items-sheet.png
+-rw-r--r--@ 1 thachanh  staff   788944 Nov 24 11:34 keepsake_fairy-b.png
+-rw-r--r--@ 1 thachanh  staff  1223280 Nov 24 11:29 keepsake_fairy.png
+-rw-r--r--@ 1 thachanh  staff   876350 Nov 24 11:28 keepsake_merfolk.png
+-rw-r--r--@ 1 thachanh  staff   520674 Nov 24 11:33 kelp-garden-c.png
+-rw-r--r--@ 1 thachanh  staff  1647656 Nov 24 11:32 kelp-garden-clean.png
+-rw-r--r--@ 1 thachanh  staff  1524276 Nov 24 11:27 kelp-garden.png
+-rw-r--r--@ 1 thachanh  staff  2243160 Nov 24 11:27 merfolk-rejected-a.png
+-rw-r--r--@ 1 thachanh  staff   969099 Nov 24 11:26 merfolk-rock-a.png
+-rw-r--r--@ 1 thachanh  staff   765907 Nov 24 11:26 merfolk-rock-b.png
+-rw-r--r--@ 1 thachanh  staff     2514 Nov 24 11:33 place-creature-masters.py
+-rw-r--r--@ 1 thachanh  staff     4547 Nov 24 11:38 place-masters.swift
+-rw-r--r--@ 1 thachanh  staff    33508 Nov 24 11:35 prompts-creatures.json
+-rw-r--r--@ 1 thachanh  staff    34495 Nov 24 11:38 prompts-scenery.json
+-rw-r--r--@ 1 thachanh  staff  1429624 Nov 24 11:31 skills-sheet.png
+-rw-r--r--@ 1 thachanh  staff     2177 Nov 24 11:37 verification.txt
+-rw-r--r--@ 1 thachanh  staff      776 Nov 24 11:37 verify-alpha.swift
+
+garden-v05/environment/pond/masters/:
+total 11688
+drwxr-xr-x@  6 thachanh  staff      192 Nov 24 11:19 beds-orchard-20261108
+drwxr-xr-x@ 14 thachanh  staff      448 Nov 24 11:19 coordinate-locked-20261116
+-rw-r--r--@  1 thachanh  staff   384230 Nov 24 11:37 kelp-garden.png
+-rw-r--r--@  1 thachanh  staff   382033 Nov 24 11:37 merfolk-rock.png
+-rw-r--r--@  1 thachanh  staff  1039132 Nov 24 11:19 pond-1.png
+-rw-r--r--@  1 thachanh  staff  1159385 Nov 24 11:19 pond-2.png
+-rw-r--r--@  1 thachanh  staff   782504 Nov 24 11:19 pond-3-v1.png
+-rw-r--r--@  1 thachanh  staff  1159552 Nov 24 11:19 pond-3.png
+-rw-r--r--@  1 thachanh  staff   306440 Nov 24 11:19 pond-bed.png
+-rw-r--r--@  1 thachanh  staff   750791 Nov 24 11:19 pond-nook.png
+drwxr-xr-x@  4 thachanh  staff      128 Nov 24 11:19 woodland-20261108
+
+garden-v05/masters-items/mer-fairy/:
+total 3592
+-rw-r--r--@ 1 thachanh  staff  1066126 Nov 24 11:37 items-sheet.png
+-rw-r--r--@ 1 thachanh  staff   766970 Nov 24 11:37 skills-sheet.png
+
+codex
+I’m using the imagegen skill to make two candidates for each redraw. I’ll select the stronger masters, preserve the rejected candidates, and leave existing files and native-size assets untouched.
+exec
+/bin/zsh -lc "sed -n '90,145p' /Users/thachanh/.codex/skills/.system/imagegen/SKILL.md; ls -a | head -20" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+.
+..
+.git
+.gitignore
+README.md
+docs
+garden-v05
+outputs
+qa-v19
+
+codex
+The first icon candidate clearly separates the two fish and the tied kelp against a light shell. I’m generating the second option, then I’ll compare them and make the kelp redraws without mussels or pearls.
+codex
+Three of four candidates are generated. The first kelp option has a wide, flat silhouette, five irregularly placed pads, and no eye-like shell pair. I’ll compare it with the final candidate, then check canvas sizes and transparency before saving the selections.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from PIL import Image
+from pathlib import Path
+for p in Path('/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd').glob('*.png'):
+ im=Image.open(p); a=im.getchannel('A') if 'A' in im.getbands() else None
+ print(p.name, im.size, im.mode, a.getextrema() if a else None, a.getbbox() if a else None)
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'PIL'
+
+exec
+/bin/zsh -lc 'cat docs/codex-briefs/mer-fairy-art/verify-alpha.swift; cat docs/codex-briefs/mer-fairy-art/place-masters.swift' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+import Foundation
+import CoreGraphics
+import ImageIO
+for path in CommandLine.arguments.dropFirst() {
+ let source=CGImageSourceCreateWithURL(URL(fileURLWithPath:path) as CFURL,nil)!
+ let im=CGImageSourceCreateImageAtIndex(source,0,nil)!
+ let c=CGContext(data:nil,width:im.width,height:im.height,bitsPerComponent:8,bytesPerRow:im.width*4,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
+ c.draw(im,in:CGRect(x:0,y:0,width:im.width,height:im.height))
+ let p=c.data!.assumingMemoryBound(to:UInt8.self)
+ var hist=[Int](repeating:0,count:256)
+ for i in 0..<(im.width*im.height) { hist[Int(p[i*4+3])] += 1 }
+ print(path, "alpha histogram:", hist.enumerated().filter{$0.element>0}.map{"\($0.offset):\($0.element)"}.joined(separator:","))
+}
+import Foundation
+import CoreGraphics
+import ImageIO
+import UniformTypeIdentifiers
+
+// Crop, nearest-neighbour scale, and place only; never paint or quantize art.
+let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+let folder = root.appendingPathComponent("docs/codex-briefs/mer-fairy-art")
+let data = try Data(contentsOf: folder.appendingPathComponent("prompts-scenery.json"))
+let masters = (try JSONSerialization.jsonObject(with: data) as! [String: Any])["items"] as! [[String: Any]]
+let records = masters.flatMap { $0["candidates"] as! [[String: Any]] }
+func load(_ path: String) -> CGImage {
+    let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil)!
+    return CGImageSourceCreateImageAtIndex(src, 0, nil)!
+}
+func context(_ w: Int, _ h: Int) -> CGContext {
+    let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w*4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    ctx.interpolationQuality = .none
+    return ctx
+}
+func stats(_ im: CGImage) -> (CGRect, Int, Int) {
+    let c = context(im.width, im.height)
+    c.draw(im, in: CGRect(x: 0, y: 0, width: im.width, height: im.height))
+    let p = c.data!.assumingMemoryBound(to: UInt8.self)
+    var x0=im.width, y0=im.height, x1=0, y1=0, partial=0, clear=0
+    for y in 0..<im.height { for x in 0..<im.width {
+        let a=p[(y*im.width+x)*4+3]
+        if a == 0 { clear += 1 } else {
+            x0=min(x0,x); y0=min(y0,y); x1=max(x1,x+1); y1=max(y1,y+1)
+            if a < 255 { partial += 1 }
+        }
+    }}
+    return (CGRect(x:x0,y:y0,width:x1-x0,height:y1-y0), partial, clear)
+}
+func write(_ im: CGImage, _ path: String) throws {
+    let url=root.appendingPathComponent(path)
+    // These six paths were created by this run; do not use this script on existing assets.
+    try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+    let d=CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil)!
+    CGImageDestinationAddImage(d, im, nil)
+    precondition(CGImageDestinationFinalize(d))
+}
+let selected: Set<String> = ["merfolk-rock-b", "kelp-garden-c", "keepsake_merfolk", "keepsake_fairy-b", "items-sheet", "skills-sheet"]
+for row in records {
+    let id=row["id"] as! String, src=row["generatedFile"] as! String
+    let im=load(src), s=stats(im)
+    print("SOURCE \(id): \(im.width)x\(im.height), bbox \(s.0), partial alpha \(s.1), transparent \(s.2)")
+    let archive="docs/codex-briefs/mer-fairy-art/\(id).png"
+    if !FileManager.default.fileExists(atPath: root.appendingPathComponent(archive).path) { try FileManager.default.copyItem(atPath: src, toPath: root.appendingPathComponent(archive).path) }
+    guard selected.contains(id) else { continue }
+    let master=row["master"] as! String
+    let sheet=id.contains("sheet")
+    let w = id == "items-sheet" ? 1536 : 1024, h=1024
+    let c=context(w,h)
+    if sheet {
+        let cols=id == "items-sheet" ? 3 : 2, rows=2
+        let sw=im.width/cols, sh=im.height/rows
+        for yy in 0..<rows { for xx in 0..<cols {
+            let crop=im.cropping(to: CGRect(x:xx*sw,y:yy*sh,width:sw,height:sh))!
+            let box=stats(crop).0
+            let obj=crop.cropping(to:box)!
+            let scale=min(400.0/Double(obj.width),400.0/Double(obj.height))
+            let dw=Int(Double(obj.width)*scale), dh=Int(Double(obj.height)*scale)
+            c.draw(obj,in:CGRect(x:xx*512+(512-dw)/2,y:(1-yy)*512+(512-dh)/2,width:dw,height:dh))
+        }}
+    } else {
+        // Crop transparent scanner noise around the visible art, without altering pixels.
+        let visual: CGRect
+        switch id {
+        case "merfolk-rock-b": visual=CGRect(x:155,y:165,width:1420,height:605)
+        case "kelp-garden-c": visual=CGRect(x:55,y:470,width:1145,height:430)
+        case "keepsake_merfolk": visual=CGRect(x:205,y:5,width:820,height:1245)
+        case "keepsake_fairy-b": visual=CGRect(x:210,y:80,width:840,height:1125)
+        default: visual=s.0
+        }
+        let obj=im.cropping(to:visual)!
+        let scale=min(896.0/Double(obj.width),896.0/Double(obj.height))
+        let dw=Int(Double(obj.width)*scale), dh=Int(Double(obj.height)*scale)
+        c.draw(obj,in:CGRect(x:(w-dw)/2,y:(h-dh)/2,width:dw,height:dh))
+    }
+    let out=c.makeImage()!
+    try write(out, master)
+    let final=stats(out)
+    print("MASTER \(master): \(w)x\(h), bbox \(final.0), partial alpha \(final.1), transparent \(final.2)")
+}
+
+apply patch
+patch: completed
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/docs/codex-briefs/mer-fairy-art/prompts-03.json
+diff --git a/docs/codex-briefs/mer-fairy-art/prompts-03.json b/docs/codex-briefs/mer-fairy-art/prompts-03.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..9cb116f154677504c21932d79f893778aa98bea1
+--- /dev/null
++++ b/docs/codex-briefs/mer-fairy-art/prompts-03.json
+@@ -0,0 +1,36 @@
++{
++  "items": [
++    {
++      "id": "merfolk_feed-v2-a",
++      "master": "garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png",
++      "prompt": "Create candidate A: one isolated fantasy pixel-art inventory icon on a TRUE transparent 1024x1024 canvas. A BIG pale cream-pink scallop shell opened FLAT like a shallow dish, with a bright ivory interior, holding exactly TWO PLUMP SILVER-WHITE CARP side by side. Each fish clearly has its own head, dark eye, blue-grey back, bright silver belly and distinct tail fin, broad simple silhouette. A small bundle of bright silver-green kelp ribbons tied with one reed sits beside the fish. The shell and both fish dominate the image. Light high-contrast colors, no muddy dark center. Must read instantly at 40 pixels: big shapes and restrained broad pixel clusters, not intricate detail. Slight overhead 2:1 isometric view, fine dark aubergine #231F2E outlines, sculpted top-left highlights, crisp hard pixel edges, no blur, no gradients, no semitransparent glow. Palette #231F2E #41465C #687486 #A6B1AE #D6D8BF #70A8B6 #B7DEE0 with pale cream-pink shell and silver-green kelp. Centered, fill about 85 percent of canvas with ample transparent edge margin. No text, frame, plate under the shell, external drop shadow, scenery or water. Style consistent with the supplied Hagrid garden pixel-art references.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-30ac6c82-e4c3-445f-8ea3-44acfbde10e6.png",
++      "referenceFiles": []
++    },
++    {
++      "id": "merfolk_feed-v2-b",
++      "master": "garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png",
++      "prompt": "Candidate B. Draw ONE game inventory icon, TRUE transparent background, square 1024x1024 canvas, generous transparent margin on ALL four sides. Big pale cream-pink SCALLOP shell opened flat like a shallow dish viewed from slightly overhead 2:1 isometric angle. Its interior stays light ivory, NOT a dark bowl. In the dish exactly TWO plump silver-white CARP side by side, separated enough that their heads, eyes, silver bellies, blue-grey backs and forked tail fins are instantly readable individually at 40px. Bright silver-green kelp ribbons tied with a straw-colored reed rest in a small bundle along the lower side. Composition: wide scalloped fan-shell, two bold simple fish shapes, small kelp bundle, no other objects. Fantasy pixel art matching Hagrid forest garden: fine dark aubergine #231F2E outlines, crisp intentionally chunky pixel clusters, top-left solid highlights, rich restrained colors. Use #41465C #687486 #A6B1AE #D6D8BF #70A8B6 #B7DEE0 plus pale cream and pink for the shell. High light-dark separation, few details, light center. No blurred edges, soft gradients, glow, text, frame, ground plate, outside drop shadow or background scenery. Entire shell visible inside canvas. Produce only one icon.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b9e0b9b8-727b-4ca8-a3fb-fcbe552fb5c1.png",
++      "referenceFiles": []
++    },
++    {
++      "id": "kelp-garden-v2-a",
++      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
++      "prompt": "Draw candidate A, one isolated fantasy pixel-art KELP GARDEN master on a TRUE TRANSPARENT 1024x1024 canvas. Reference image 1 is a style reference for crisp forest-garden pixel art and palette only, NOT the subject or full pond. Subject: a loose connected isometric oval patch of long silver-green and teal ribbon kelp, seen from above through dark pond water, but draw NO water body or water fill: transparent gaps between fronds. Almost flat, twice as wide as deep, about 850px wide by 420px deep, centered with generous transparent margins. Long graceful fronds sway across the oval and overlap/connect; just a few tips curl up breaking the implied surface. Exactly five small lily pads at irregular asymmetric positions, with a few SMALL pale water-starwort flowers attached to pads. Thin pale ripple arcs touch fronds. Asymmetric natural vegetation composition, no face. ABSOLUTELY NO mussels, shells, pearls, eyes, animals, paired round objects, rim, shore, rocks, ground plate, external shadow, text or frame. Rich muted forest colors #231F2E #24483F #3F6A45 #71934B #70A8B6 #B7DEE0, fine dark aubergine pixel outlines, solid top-left sculpted highlights, crisp pixel clusters, no blur or smooth gradients, no glow. Use broad readable ribbon silhouettes with restrained detail suitable for eventual 160x86 reduction. One connected patch only.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b6029f2c-18ad-45c7-b88b-7c5783b40ddc.png",
++      "referenceFiles": [
++        "garden-v05/environment/pond/pond-2.png"
++      ]
++    },
++    {
++      "id": "kelp-garden-v2-b",
++      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
++      "prompt": "Candidate B, fantasy pixel-art kelp garden asset. Generate on a TRUE transparent 1024x1024 square canvas with the full object inside generous transparent margins. A single loose connected oval of LONG SILVER-GREEN AND TEAL RIBBON KELP, seen slightly overhead in 2:1 isometric perspective through implied dark pond water. No water fill or body is drawn: all gaps are transparent. Nearly flat, silhouette about twice as wide as deep. Bold flowing overlapping fronds sway sideways, a few curled tips break the implied surface; pale silver-teal highlights on broad ribbons. FOUR small notched lily pads scattered asymmetrically, a few tiny pale star-shaped water-starwort flowers on the pads. Thin pale ripple arcs TOUCH the fronds. Strictly vegetation, pads, flowers, and ripple arcs only. NO mussels, NO shells, NO pearls, NO paired round objects, no face, eyes, fish, shore, pond rim, stones, ground plate, outside shadow, text, frame. Reference is ONLY for Hagrid garden palette and crisp pixel style, not a pond composition. Use solid crisp blocky pixel clusters and fine #231F2E aubergine outlines, rich muted #24483F #3F6A45 #71934B #70A8B6 #B7DEE0, top-left sculpted highlights. No blur, gradient, glow or painterly texture. Limit tiny detail so ribbon silhouettes remain readable at eventual 160x86 size.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-63c6c012-69a1-40d4-a240-d1f76b0fe61a.png",
++      "referenceFiles": [
++        "garden-v05/environment/pond/pond-2.png"
++      ]
++    }
++  ]
++}
+
+exec
+/bin/zsh -lc 'swift -module-cache-path /tmp/mer-fairy-03-swift-cache docs/codex-briefs/mer-fairy-art/verify-alpha.swift /Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b6029f2c-18ad-45c7-b88b-7c5783b40ddc.png' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 1340ms:
+/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b6029f2c-18ad-45c7-b88b-7c5783b40ddc.png alpha histogram: 0:1122064,1:49208,2:17027,3:10751,4:7596,5:5362,6:4011,7:3272,8:2581,9:2149,10:1710,11:1416,12:1130,13:960,14:873,15:740,16:744,17:706,18:554,19:523,20:464,21:428,22:393,23:404,24:378,25:344,26:326,27:324,28:281,29:309,30:251,31:253,32:260,33:264,34:259,35:271,36:255,37:234,38:231,39:209,40:194,41:199,42:224,43:168,44:201,45:185,46:202,47:185,48:186,49:183,50:170,51:159,52:153,53:162,54:166,55:175,56:154,57:171,58:174,59:155,60:186,61:166,62:195,63:163,64:176,65:159,66:177,67:160,68:161,69:149,70:149,71:160,72:147,73:164,74:171,75:135,76:174,77:158,78:159,79:150,80:163,81:163,82:132,83:154,84:141,85:132,86:138,87:132,88:152,89:136,90:130,91:128,92:145,93:145,94:157,95:141,96:140,97:142,98:115,99:144,100:124,101:133,102:135,103:124,104:122,105:145,106:133,107:143,108:136,109:123,110:139,111:148,112:137,113:142,114:112,115:134,116:127,117:140,118:146,119:157,120:147,121:152,122:148,123:140,124:116,125:144,126:160,127:135,128:143,129:152,130:144,131:151,132:137,133:134,134:126,135:136,136:132,137:131,138:147,139:140,140:153,141:150,142:158,143:152,144:156,145:149,146:149,147:148,148:158,149:136,150:159,151:139,152:142,153:144,154:147,155:155,156:144,157:125,158:165,159:143,160:161,161:176,162:148,163:120,164:180,165:154,166:140,167:158,168:172,169:156,170:169,171:153,172:151,173:150,174:177,175:151,176:149,177:141,178:172,179:173,180:155,181:163,182:180,183:168,184:165,185:177,186:156,187:177,188:156,189:178,190:187,191:202,192:206,193:195,194:177,195:203,196:216,197:198,198:212,199:200,200:199,201:231,202:201,203:252,204:200,205:228,206:265,207:245,208:240,209:259,210:229,211:268,212:307,213:275,214:271,215:303,216:309,217:355,218:336,219:357,220:335,221:370,222:377,223:393,224:407,225:474,226:499,227:503,228:515,229:616,230:605,231:722,232:777,233:845,234:936,235:1070,236:1154,237:1286,238:1490,239:1725,240:2030,241:2362,242:2999,243:3650,244:4502,245:5749,246:7981,247:10032,248:13523,249:20263,250:32175,251:67769,252:102514,253:11044,254:247,255:719
+
+codex
+All four candidates are generated. I’m selecting icon B for its clearer separation and margins. Both kelp candidates have defects: A has translucent edge haze, and B has a visible halo and a ring-like layout. I’ll ask imagegen to repair A’s transparency and edges; the brief prohibits painting or quantizing it with code.
+apply patch
+patch: completed
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/docs/codex-briefs/mer-fairy-art/place-03.swift
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/docs/codex-briefs/mer-fairy-art/prompts-03.json
+diff --git a/docs/codex-briefs/mer-fairy-art/place-03.swift b/docs/codex-briefs/mer-fairy-art/place-03.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b1b934296c46c9a1d49120b5bd27bb9c44d7605
+--- /dev/null
++++ b/docs/codex-briefs/mer-fairy-art/place-03.swift
+@@ -0,0 +1,40 @@
++import Foundation
++import CoreGraphics
++import ImageIO
++import UniformTypeIdentifiers
++
++// Archive generated candidates, then nearest-neighbour scale/place selected masters only.
++let fm = FileManager.default
++let folder = "docs/codex-briefs/mer-fairy-art/"
++let data = try Data(contentsOf: URL(fileURLWithPath: folder + "prompts-03.json"))
++let rows = (try JSONSerialization.jsonObject(with: data) as! [String:Any])["items"] as! [[String:Any]]
++for row in rows {
++ let id = row["id"] as! String
++ let path = row["generatedFile"] as! String
++ let archive = folder + id + ".png"
++ precondition(!fm.fileExists(atPath: archive), "Refuse overwrite")
++ try fm.copyItem(atPath: path, toPath: archive)
++ let src = CGImageSourceCreateWithURL(URL(fileURLWithPath:path) as CFURL,nil)!
++ let im = CGImageSourceCreateImageAtIndex(src,0,nil)!
++ print("SOURCE \(id): \(im.width)x\(im.height)")
++ guard id == "merfolk_feed-v2-b" || id == "kelp-garden-v2-a-repaired" else { continue }
++ let target = row["master"] as! String
++ precondition(!fm.fileExists(atPath:target), "Refuse overwrite")
++ let ctx = CGContext(data:nil,width:1024,height:1024,bitsPerComponent:8,bytesPerRow:4096,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
++ ctx.interpolationQuality = .none
++ let scale = min(1024.0/Double(im.width),1024.0/Double(im.height))
++ let w = Int(Double(im.width)*scale), h = Int(Double(im.height)*scale)
++ ctx.draw(im,in:CGRect(x:(1024-w)/2,y:(1024-h)/2,width:w,height:h))
++ let out = ctx.makeImage()!
++ let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath:target) as CFURL,UTType.png.identifier as CFString,1,nil)!
++ CGImageDestinationAddImage(dest,out,nil)
++ precondition(CGImageDestinationFinalize(dest))
++ let p = ctx.data!.assumingMemoryBound(to:UInt8.self)
++ var clear=0, partial=0, opaque=0, minX=1024, minY=1024, maxX=0, maxY=0
++ for y in 0..<1024 { for x in 0..<1024 {
++  let a=p[(y*1024+x)*4+3]
++  if a == 0 { clear += 1 } else if a == 255 { opaque += 1 } else { partial += 1 }
++  if a >= 128 { minX=min(minX,x); minY=min(minY,y); maxX=max(maxX,x); maxY=max(maxY,y) }
++ }}
++ print("MASTER \(target): 1024x1024; alpha clear=\(clear) partial=\(partial) opaque=\(opaque); visible bounds >=128: \(minX),\(minY)..\(maxX),\(maxY)")
++}
+diff --git a/docs/codex-briefs/mer-fairy-art/prompts-03.json b/docs/codex-briefs/mer-fairy-art/prompts-03.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..2c18f186c8b52c03337472fbc1e7a5dbab92c7d8
+--- /dev/null
++++ b/docs/codex-briefs/mer-fairy-art/prompts-03.json
+@@ -0,0 +1,45 @@
++{
++  "items": [
++    {
++      "id": "merfolk_feed-v2-a",
++      "master": "garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png",
++      "prompt": "Create candidate A: one isolated fantasy pixel-art inventory icon on a TRUE transparent 1024x1024 canvas. A BIG pale cream-pink scallop shell opened FLAT like a shallow dish, with a bright ivory interior, holding exactly TWO PLUMP SILVER-WHITE CARP side by side. Each fish clearly has its own head, dark eye, blue-grey back, bright silver belly and distinct tail fin, broad simple silhouette. A small bundle of bright silver-green kelp ribbons tied with one reed sits beside the fish. The shell and both fish dominate the image. Light high-contrast colors, no muddy dark center. Must read instantly at 40 pixels: big shapes and restrained broad pixel clusters, not intricate detail. Slight overhead 2:1 isometric view, fine dark aubergine #231F2E outlines, sculpted top-left highlights, crisp hard pixel edges, no blur, no gradients, no semitransparent glow. Palette #231F2E #41465C #687486 #A6B1AE #D6D8BF #70A8B6 #B7DEE0 with pale cream-pink shell and silver-green kelp. Centered, fill about 85 percent of canvas with ample transparent edge margin. No text, frame, plate under the shell, external drop shadow, scenery or water. Style consistent with the supplied Hagrid garden pixel-art references.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-30ac6c82-e4c3-445f-8ea3-44acfbde10e6.png",
++      "referenceFiles": []
++    },
++    {
++      "id": "merfolk_feed-v2-b",
++      "master": "garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png",
++      "prompt": "Candidate B. Draw ONE game inventory icon, TRUE transparent background, square 1024x1024 canvas, generous transparent margin on ALL four sides. Big pale cream-pink SCALLOP shell opened flat like a shallow dish viewed from slightly overhead 2:1 isometric angle. Its interior stays light ivory, NOT a dark bowl. In the dish exactly TWO plump silver-white CARP side by side, separated enough that their heads, eyes, silver bellies, blue-grey backs and forked tail fins are instantly readable individually at 40px. Bright silver-green kelp ribbons tied with a straw-colored reed rest in a small bundle along the lower side. Composition: wide scalloped fan-shell, two bold simple fish shapes, small kelp bundle, no other objects. Fantasy pixel art matching Hagrid forest garden: fine dark aubergine #231F2E outlines, crisp intentionally chunky pixel clusters, top-left solid highlights, rich restrained colors. Use #41465C #687486 #A6B1AE #D6D8BF #70A8B6 #B7DEE0 plus pale cream and pink for the shell. High light-dark separation, few details, light center. No blurred edges, soft gradients, glow, text, frame, ground plate, outside drop shadow or background scenery. Entire shell visible inside canvas. Produce only one icon.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b9e0b9b8-727b-4ca8-a3fb-fcbe552fb5c1.png",
++      "referenceFiles": []
++    },
++    {
++      "id": "kelp-garden-v2-a",
++      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
++      "prompt": "Draw candidate A, one isolated fantasy pixel-art KELP GARDEN master on a TRUE TRANSPARENT 1024x1024 canvas. Reference image 1 is a style reference for crisp forest-garden pixel art and palette only, NOT the subject or full pond. Subject: a loose connected isometric oval patch of long silver-green and teal ribbon kelp, seen from above through dark pond water, but draw NO water body or water fill: transparent gaps between fronds. Almost flat, twice as wide as deep, about 850px wide by 420px deep, centered with generous transparent margins. Long graceful fronds sway across the oval and overlap/connect; just a few tips curl up breaking the implied surface. Exactly five small lily pads at irregular asymmetric positions, with a few SMALL pale water-starwort flowers attached to pads. Thin pale ripple arcs touch fronds. Asymmetric natural vegetation composition, no face. ABSOLUTELY NO mussels, shells, pearls, eyes, animals, paired round objects, rim, shore, rocks, ground plate, external shadow, text or frame. Rich muted forest colors #231F2E #24483F #3F6A45 #71934B #70A8B6 #B7DEE0, fine dark aubergine pixel outlines, solid top-left sculpted highlights, crisp pixel clusters, no blur or smooth gradients, no glow. Use broad readable ribbon silhouettes with restrained detail suitable for eventual 160x86 reduction. One connected patch only.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b6029f2c-18ad-45c7-b88b-7c5783b40ddc.png",
++      "referenceFiles": [
++        "garden-v05/environment/pond/pond-2.png"
++      ]
++    },
++    {
++      "id": "kelp-garden-v2-b",
++      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
++      "prompt": "Candidate B, fantasy pixel-art kelp garden asset. Generate on a TRUE transparent 1024x1024 square canvas with the full object inside generous transparent margins. A single loose connected oval of LONG SILVER-GREEN AND TEAL RIBBON KELP, seen slightly overhead in 2:1 isometric perspective through implied dark pond water. No water fill or body is drawn: all gaps are transparent. Nearly flat, silhouette about twice as wide as deep. Bold flowing overlapping fronds sway sideways, a few curled tips break the implied surface; pale silver-teal highlights on broad ribbons. FOUR small notched lily pads scattered asymmetrically, a few tiny pale star-shaped water-starwort flowers on the pads. Thin pale ripple arcs TOUCH the fronds. Strictly vegetation, pads, flowers, and ripple arcs only. NO mussels, NO shells, NO pearls, NO paired round objects, no face, eyes, fish, shore, pond rim, stones, ground plate, outside shadow, text, frame. Reference is ONLY for Hagrid garden palette and crisp pixel style, not a pond composition. Use solid crisp blocky pixel clusters and fine #231F2E aubergine outlines, rich muted #24483F #3F6A45 #71934B #70A8B6 #B7DEE0, top-left sculpted highlights. No blur, gradient, glow or painterly texture. Limit tiny detail so ribbon silhouettes remain readable at eventual 160x86 size.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-63c6c012-69a1-40d4-a240-d1f76b0fe61a.png",
++      "referenceFiles": [
++        "garden-v05/environment/pond/pond-2.png"
++      ]
++    },
++    {
++      "id": "kelp-garden-v2-a-repaired",
++      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
++      "prompt": "Repair ONLY the pixel-edge and transparency defects in this kelp garden candidate. Preserve its asymmetric connected oval composition of long flowing silver-green/teal kelp ribbons, five small lily pads and tiny pale water-starwort flowers, no shells, no pearls, no eyes, no paired round objects. Make it true HARD-EDGED game pixel art: each plant interior entirely opaque solid colors, crisp stair-step pixel edges, exterior and gaps entirely transparent. Remove ALL low-opacity haze, wispy alpha noise, blurry fringe, soft shading, glow and detached specks. Use few solid flat color steps for highlights and shadows, dark aubergine #231F2E contours, #24483F #3F6A45 #71934B #70A8B6 #B7DEE0. Keep thin solid pale ripple arcs touching plants. One nearly flat loose patch about twice as wide as deep, centered with generous transparent margins on a 1024x1024 square canvas. No background fill, water body, rim, shore, ground, text, frame, external shadow or halo. Broad crisp pixels and simple ribbon shapes to remain readable when Claude later reduces to 160x86. Do not output the image over a checkerboard; use genuine transparency.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-13caa655-c867-4f30-8c7f-ae77f5e6221b.png",
++      "referenceFiles": [
++        "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b6029f2c-18ad-45c7-b88b-7c5783b40ddc.png"
++      ]
++    }
++  ]
++}
+
+exec
+/bin/zsh -lc 'swift -module-cache-path /tmp/mer-fairy-03-swift-cache docs/codex-briefs/mer-fairy-art/place-03.swift' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 339ms:
+SOURCE merfolk_feed-v2-a: 1254x1254
+SOURCE merfolk_feed-v2-b: 1254x1254
+MASTER garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png: 1024x1024; alpha clear=545966 partial=501960 opaque=650; visible bounds >=128: 22,189..1000,901
+SOURCE kelp-garden-v2-a: 1261x1247
+SOURCE kelp-garden-v2-b: 1536x1024
+SOURCE kelp-garden-v2-a-repaired: 1317x1194
+MASTER garden-v05/environment/pond/masters/kelp-garden-v2.png: 1024x1024; alpha clear=729562 partial=318552 opaque=462; visible bounds >=128: 18,301..998,758
+
+exec
+/bin/zsh -lc 'git diff --stat; git ls-files --others --exclude-standard docs/codex-briefs/mer-fairy-art/prompts-03.json docs/codex-briefs/mer-fairy-art/place-03.swift garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png garden-v05/environment/pond/masters/kelp-garden-v2.png' in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 24ms:
+ garden-v05/runtime-image-url.mjs      |    2 +-
+ garden-v05/runtime-webp-manifest.json | 1990 ++++++++++++++++++++++++++++++---
+ 2 files changed, 1806 insertions(+), 186 deletions(-)
+docs/codex-briefs/mer-fairy-art/place-03.swift
+docs/codex-briefs/mer-fairy-art/prompts-03.json
+garden-v05/environment/pond/masters/kelp-garden-v2.png
+garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png
+
+codex
+Both selected masters are saved at 1024×1024. The repaired kelp keeps the flat patch and removes the visible halo and eye-like pairing. Transparency checks still found partial-alpha pixels in both generated outputs; I’ll note that limit in the report. Native-size readability remains for Claude’s reduction pass. I also found concurrent runtime-file changes and left them untouched.
+apply patch
+patch: completed
+/Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art/docs/codex-briefs/mer-fairy-03-report.md
+diff --git a/docs/codex-briefs/mer-fairy-03-report.md b/docs/codex-briefs/mer-fairy-03-report.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..58a36d68d6e02dd47c30ce0884437b66e7d2ea78
+--- /dev/null
++++ b/docs/codex-briefs/mer-fairy-03-report.md
+@@ -0,0 +1,28 @@
++# Mer-fairy 03 redraw report
++
++Generated with the built-in imagegen tool on 2026-11-24. Two initial candidates per subject; kelp A received one additional imagegen repair for edge haze. All five generated outputs are preserved under `docs/codex-briefs/mer-fairy-art/`. Every generation prompt, original generated file, master destination and tool reference is recorded in `prompts-03.json` there.
++
++| id | master | size | candidate kept and why | verdict |
++|---|---|---|---|---|
++| merfolk_feed | `garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png` | 1024×1024 RGBA PNG | B: light cream-pink open scallop dish; two separate silver-white fish with blue-grey backs, individual heads, eyes and tails; bright tied kelp bundle. Clearer separation and margins than A. | good at master scale; native 40 px reading requires Claude's reduction check |
++| kelp-garden | `garden-v05/environment/pond/masters/kelp-garden-v2.png` | 1024×1024 RGBA PNG | A repaired: broad connected silver-green/teal ribbons, five asymmetrically placed pads with pale flowers, touching ripple arcs, no mussels, pearls or eye pair. Approximately 2.14:1 visible footprint. B rejected for halo, implied water fill and ring-like layout; original A had soft edge haze. | good composition at master scale; residual partial alpha noted below |
++
++## Verification and limits
++
++- Inspected the existing pond, pond-nook, kappa feed and old kelp master; inspected both saved masters after placement. Selected kelp has no water body, rim or shore, and no paired shell forms. Icon has a light interior and large fish silhouettes.
++- Actual generated sizes were not reliably 1024 square despite the prompts. `place-03.swift` only archives candidates and scales/centers the selected whole image using nearest-neighbour sampling into transparent 1024×1024 canvases. No painting, quantization, alpha thresholding or native reduction was performed. Generated alpha is preserved through placement.
++- Icon: 545,966 fully transparent pixels; 501,960 partial-alpha pixels; 650 opaque pixels. Visible bounds at alpha ≥128: x22–1000, y189–901.
++- Kelp: 729,562 fully transparent pixels; 318,552 partial-alpha pixels; 462 opaque pixels. Visible bounds at alpha ≥128: x18–998, y301–758.
++- Both backgrounds have real transparency. The generator retained partial-alpha pixels across much of the artwork, plus some fine edge noise; these are not strict binary-alpha masters. The repaired kelp has no broad visible glow in the inspected master, but perfect hard-edge opacity is not claimed. No code cleanup was used to conceal this limit.
++- No native-size frames or previews were written. Readability at 40 px / 160×86 and appearance over the actual dark pond remain for Claude's reduction and integration pass.
++- No refusals or usage-limit errors. No builder/importer, commit, push or deploy. No files that existed at task start were edited by this run. Concurrent changes appeared in `garden-v05/runtime-image-url.mjs` and `garden-v05/runtime-webp-manifest.json`; they were left untouched.
++
++## Candidate archive
++
++- `mer-fairy-art/merfolk_feed-v2-a.png` — rejected A.
++- `mer-fairy-art/merfolk_feed-v2-b.png` — selected B, original generated size.
++- `mer-fairy-art/kelp-garden-v2-a.png` — original A before repair.
++- `mer-fairy-art/kelp-garden-v2-b.png` — rejected B.
++- `mer-fairy-art/kelp-garden-v2-a-repaired.png` — selected repaired A, original generated size.
++
++Completion: 2/2 requested master files, 2/2 initial candidate pairs, 5/5 prompts logged, report saved. Native reduction and integration remain outside this brief.
+diff --git a/docs/codex-briefs/mer-fairy-art/place-03.swift b/docs/codex-briefs/mer-fairy-art/place-03.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b1b934296c46c9a1d49120b5bd27bb9c44d7605
+--- /dev/null
++++ b/docs/codex-briefs/mer-fairy-art/place-03.swift
+@@ -0,0 +1,40 @@
++import Foundation
++import CoreGraphics
++import ImageIO
++import UniformTypeIdentifiers
++
++// Archive generated candidates, then nearest-neighbour scale/place selected masters only.
++let fm = FileManager.default
++let folder = "docs/codex-briefs/mer-fairy-art/"
++let data = try Data(contentsOf: URL(fileURLWithPath: folder + "prompts-03.json"))
++let rows = (try JSONSerialization.jsonObject(with: data) as! [String:Any])["items"] as! [[String:Any]]
++for row in rows {
++ let id = row["id"] as! String
++ let path = row["generatedFile"] as! String
++ let archive = folder + id + ".png"
++ precondition(!fm.fileExists(atPath: archive), "Refuse overwrite")
++ try fm.copyItem(atPath: path, toPath: archive)
++ let src = CGImageSourceCreateWithURL(URL(fileURLWithPath:path) as CFURL,nil)!
++ let im = CGImageSourceCreateImageAtIndex(src,0,nil)!
++ print("SOURCE \(id): \(im.width)x\(im.height)")
++ guard id == "merfolk_feed-v2-b" || id == "kelp-garden-v2-a-repaired" else { continue }
++ let target = row["master"] as! String
++ precondition(!fm.fileExists(atPath:target), "Refuse overwrite")
++ let ctx = CGContext(data:nil,width:1024,height:1024,bitsPerComponent:8,bytesPerRow:4096,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
++ ctx.interpolationQuality = .none
++ let scale = min(1024.0/Double(im.width),1024.0/Double(im.height))
++ let w = Int(Double(im.width)*scale), h = Int(Double(im.height)*scale)
++ ctx.draw(im,in:CGRect(x:(1024-w)/2,y:(1024-h)/2,width:w,height:h))
++ let out = ctx.makeImage()!
++ let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath:target) as CFURL,UTType.png.identifier as CFString,1,nil)!
++ CGImageDestinationAddImage(dest,out,nil)
++ precondition(CGImageDestinationFinalize(dest))
++ let p = ctx.data!.assumingMemoryBound(to:UInt8.self)
++ var clear=0, partial=0, opaque=0, minX=1024, minY=1024, maxX=0, maxY=0
++ for y in 0..<1024 { for x in 0..<1024 {
++  let a=p[(y*1024+x)*4+3]
++  if a == 0 { clear += 1 } else if a == 255 { opaque += 1 } else { partial += 1 }
++  if a >= 128 { minX=min(minX,x); minY=min(minY,y); maxX=max(maxX,x); maxY=max(maxY,y) }
++ }}
++ print("MASTER \(target): 1024x1024; alpha clear=\(clear) partial=\(partial) opaque=\(opaque); visible bounds >=128: \(minX),\(minY)..\(maxX),\(maxY)")
++}
+diff --git a/docs/codex-briefs/mer-fairy-art/prompts-03.json b/docs/codex-briefs/mer-fairy-art/prompts-03.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..2c18f186c8b52c03337472fbc1e7a5dbab92c7d8
+--- /dev/null
++++ b/docs/codex-briefs/mer-fairy-art/prompts-03.json
+@@ -0,0 +1,45 @@
++{
++  "items": [
++    {
++      "id": "merfolk_feed-v2-a",
++      "master": "garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png",
++      "prompt": "Create candidate A: one isolated fantasy pixel-art inventory icon on a TRUE transparent 1024x1024 canvas. A BIG pale cream-pink scallop shell opened FLAT like a shallow dish, with a bright ivory interior, holding exactly TWO PLUMP SILVER-WHITE CARP side by side. Each fish clearly has its own head, dark eye, blue-grey back, bright silver belly and distinct tail fin, broad simple silhouette. A small bundle of bright silver-green kelp ribbons tied with one reed sits beside the fish. The shell and both fish dominate the image. Light high-contrast colors, no muddy dark center. Must read instantly at 40 pixels: big shapes and restrained broad pixel clusters, not intricate detail. Slight overhead 2:1 isometric view, fine dark aubergine #231F2E outlines, sculpted top-left highlights, crisp hard pixel edges, no blur, no gradients, no semitransparent glow. Palette #231F2E #41465C #687486 #A6B1AE #D6D8BF #70A8B6 #B7DEE0 with pale cream-pink shell and silver-green kelp. Centered, fill about 85 percent of canvas with ample transparent edge margin. No text, frame, plate under the shell, external drop shadow, scenery or water. Style consistent with the supplied Hagrid garden pixel-art references.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-30ac6c82-e4c3-445f-8ea3-44acfbde10e6.png",
++      "referenceFiles": []
++    },
++    {
++      "id": "merfolk_feed-v2-b",
++      "master": "garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png",
++      "prompt": "Candidate B. Draw ONE game inventory icon, TRUE transparent background, square 1024x1024 canvas, generous transparent margin on ALL four sides. Big pale cream-pink SCALLOP shell opened flat like a shallow dish viewed from slightly overhead 2:1 isometric angle. Its interior stays light ivory, NOT a dark bowl. In the dish exactly TWO plump silver-white CARP side by side, separated enough that their heads, eyes, silver bellies, blue-grey backs and forked tail fins are instantly readable individually at 40px. Bright silver-green kelp ribbons tied with a straw-colored reed rest in a small bundle along the lower side. Composition: wide scalloped fan-shell, two bold simple fish shapes, small kelp bundle, no other objects. Fantasy pixel art matching Hagrid forest garden: fine dark aubergine #231F2E outlines, crisp intentionally chunky pixel clusters, top-left solid highlights, rich restrained colors. Use #41465C #687486 #A6B1AE #D6D8BF #70A8B6 #B7DEE0 plus pale cream and pink for the shell. High light-dark separation, few details, light center. No blurred edges, soft gradients, glow, text, frame, ground plate, outside drop shadow or background scenery. Entire shell visible inside canvas. Produce only one icon.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b9e0b9b8-727b-4ca8-a3fb-fcbe552fb5c1.png",
++      "referenceFiles": []
++    },
++    {
++      "id": "kelp-garden-v2-a",
++      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
++      "prompt": "Draw candidate A, one isolated fantasy pixel-art KELP GARDEN master on a TRUE TRANSPARENT 1024x1024 canvas. Reference image 1 is a style reference for crisp forest-garden pixel art and palette only, NOT the subject or full pond. Subject: a loose connected isometric oval patch of long silver-green and teal ribbon kelp, seen from above through dark pond water, but draw NO water body or water fill: transparent gaps between fronds. Almost flat, twice as wide as deep, about 850px wide by 420px deep, centered with generous transparent margins. Long graceful fronds sway across the oval and overlap/connect; just a few tips curl up breaking the implied surface. Exactly five small lily pads at irregular asymmetric positions, with a few SMALL pale water-starwort flowers attached to pads. Thin pale ripple arcs touch fronds. Asymmetric natural vegetation composition, no face. ABSOLUTELY NO mussels, shells, pearls, eyes, animals, paired round objects, rim, shore, rocks, ground plate, external shadow, text or frame. Rich muted forest colors #231F2E #24483F #3F6A45 #71934B #70A8B6 #B7DEE0, fine dark aubergine pixel outlines, solid top-left sculpted highlights, crisp pixel clusters, no blur or smooth gradients, no glow. Use broad readable ribbon silhouettes with restrained detail suitable for eventual 160x86 reduction. One connected patch only.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b6029f2c-18ad-45c7-b88b-7c5783b40ddc.png",
++      "referenceFiles": [
++        "garden-v05/environment/pond/pond-2.png"
++      ]
++    },
++    {
++      "id": "kelp-garden-v2-b",
++      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
++      "prompt": "Candidate B, fantasy pixel-art kelp garden asset. Generate on a TRUE transparent 1024x1024 square canvas with the full object inside generous transparent margins. A single loose connected oval of LONG SILVER-GREEN AND TEAL RIBBON KELP, seen slightly overhead in 2:1 isometric perspective through implied dark pond water. No water fill or body is drawn: all gaps are transparent. Nearly flat, silhouette about twice as wide as deep. Bold flowing overlapping fronds sway sideways, a few curled tips break the implied surface; pale silver-teal highlights on broad ribbons. FOUR small notched lily pads scattered asymmetrically, a few tiny pale star-shaped water-starwort flowers on the pads. Thin pale ripple arcs TOUCH the fronds. Strictly vegetation, pads, flowers, and ripple arcs only. NO mussels, NO shells, NO pearls, NO paired round objects, no face, eyes, fish, shore, pond rim, stones, ground plate, outside shadow, text, frame. Reference is ONLY for Hagrid garden palette and crisp pixel style, not a pond composition. Use solid crisp blocky pixel clusters and fine #231F2E aubergine outlines, rich muted #24483F #3F6A45 #71934B #70A8B6 #B7DEE0, top-left sculpted highlights. No blur, gradient, glow or painterly texture. Limit tiny detail so ribbon silhouettes remain readable at eventual 160x86 size.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-63c6c012-69a1-40d4-a240-d1f76b0fe61a.png",
++      "referenceFiles": [
++        "garden-v05/environment/pond/pond-2.png"
++      ]
++    },
++    {
++      "id": "kelp-garden-v2-a-repaired",
++      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
++      "prompt": "Repair ONLY the pixel-edge and transparency defects in this kelp garden candidate. Preserve its asymmetric connected oval composition of long flowing silver-green/teal kelp ribbons, five small lily pads and tiny pale water-starwort flowers, no shells, no pearls, no eyes, no paired round objects. Make it true HARD-EDGED game pixel art: each plant interior entirely opaque solid colors, crisp stair-step pixel edges, exterior and gaps entirely transparent. Remove ALL low-opacity haze, wispy alpha noise, blurry fringe, soft shading, glow and detached specks. Use few solid flat color steps for highlights and shadows, dark aubergine #231F2E contours, #24483F #3F6A45 #71934B #70A8B6 #B7DEE0. Keep thin solid pale ripple arcs touching plants. One nearly flat loose patch about twice as wide as deep, centered with generous transparent margins on a 1024x1024 square canvas. No background fill, water body, rim, shore, ground, text, frame, external shadow or halo. Broad crisp pixels and simple ribbon shapes to remain readable when Claude later reduces to 160x86. Do not output the image over a checkerboard; use genuine transparency.",
++      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-13caa655-c867-4f30-8c7f-ae77f5e6221b.png",
++      "referenceFiles": [
++        "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b6029f2c-18ad-45c7-b88b-7c5783b40ddc.png"
++      ]
++    }
++  ]
++}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json
+from pathlib import Path
+r=Path('docs/codex-briefs')
+a=json.loads((r/'mer-fairy-art/prompts-03.json').read_text())['items']
+assert len(a)==5
+for row in a:
+ assert all(k in row for k in ['id','master','prompt','generatedFile','referenceFiles'])
+ assert Path(row['master']).is_file()
+ assert Path(row['generatedFile']).is_file()
+ assert (r/'mer-fairy-art'/f\"{row['id']}.png\").is_file()
+print('Verified: 5 prompt records, 5 candidate archives, 2 master paths and report.')
+assert (r/'mer-fairy-03-report.md').is_file()
+PY" in /Users/thachanh/.codex/visualizations/2026/10/13/hagrid-mer-fairy-art
+ succeeded in 0ms:
+Verified: 5 prompt records, 5 candidate archives, 2 master paths and report.
+
+codex
+Saved both 1024×1024 masters, candidate archives, and all prompts.
+
+[Report](docs/codex-briefs/mer-fairy-03-report.md) records selections and verification limits: residual partial alpha remains; native-size readability awaits Claude’s reduction pass.
+
+No existing files edited, builders run, commits, pushes, or deployments.
+tokens used
+51,743
+Saved both 1024×1024 masters, candidate archives, and all prompts.
+
+[Report](docs/codex-briefs/mer-fairy-03-report.md) records selections and verification limits: residual partial alpha remains; native-size readability awaits Claude’s reduction pass.
+
+No existing files edited, builders run, commits, pushes, or deployments.

@@ -1,0 +1,230 @@
+{
+  "items": [
+    {
+      "id": "merfolk-rock",
+      "master": "garden-v05/environment/pond/masters/merfolk-rock.png",
+      "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. 1024x1024 canvas, one centered isolated low broad mossy grey-green boulder, about twice as wide as tall. Thick moss cushions along sides, a few ferns and exactly two pale pebbles at its foot, pond-facing stone water-worn. Top has a clearly visible smooth gently sloping flat seat spanning 60% of width, largely unobstructed for a mermaid to sit on. Thin trickle of water across rock and exactly two tiny white shells on seat. No creature. Intended 2x2 tile 128x64 diamond footprint, rock about 40 native pixels above footprint; no actual diamond plate. Wide empty transparent margins. Candidate B: low asymmetric water-worn boulder with an especially broad clear top plane, moss hugging back edge and left flank; front lip smoothly stepped.",
+      "referenceFiles": [
+        "garden-v05/environment/pond/pond-2.png",
+        "garden-v05/environment/pond/pond-nook.png"
+      ],
+      "generatedFile": "docs/codex-briefs/mer-fairy-art/merfolk-rock-b.png",
+      "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-98ae4c99-35f3-4260-93e6-049d350383fa.png",
+      "selectedCandidate": "merfolk-rock-b",
+      "candidates": [
+        {
+          "id": "merfolk-rock-a",
+          "master": "garden-v05/environment/pond/masters/merfolk-rock.png",
+          "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. 1024x1024 canvas, one centered isolated low broad mossy grey-green boulder, about twice as wide as tall. Thick moss cushions along sides, a few ferns and exactly two pale pebbles at its foot, pond-facing stone water-worn. Top has a clearly visible smooth gently sloping flat seat spanning 60% of width, largely unobstructed for a mermaid to sit on. Thin trickle of water across rock and exactly two tiny white shells on seat. No creature. Intended 2x2 tile 128x64 diamond footprint, rock about 40 native pixels above footprint; no actual diamond plate. Wide empty transparent margins. Candidate A: single broad gently rounded slab, seat in upper middle, moss flanks on left and right.",
+          "referenceFiles": [
+            "garden-v05/environment/pond/pond-2.png",
+            "garden-v05/environment/pond/pond-nook.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/merfolk-rock-a.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-37c8e445-d919-4a6c-a666-573b38e386f6.png"
+        },
+        {
+          "id": "merfolk-rock-b",
+          "master": "garden-v05/environment/pond/masters/merfolk-rock.png",
+          "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. 1024x1024 canvas, one centered isolated low broad mossy grey-green boulder, about twice as wide as tall. Thick moss cushions along sides, a few ferns and exactly two pale pebbles at its foot, pond-facing stone water-worn. Top has a clearly visible smooth gently sloping flat seat spanning 60% of width, largely unobstructed for a mermaid to sit on. Thin trickle of water across rock and exactly two tiny white shells on seat. No creature. Intended 2x2 tile 128x64 diamond footprint, rock about 40 native pixels above footprint; no actual diamond plate. Wide empty transparent margins. Candidate B: low asymmetric water-worn boulder with an especially broad clear top plane, moss hugging back edge and left flank; front lip smoothly stepped.",
+          "referenceFiles": [
+            "garden-v05/environment/pond/pond-2.png",
+            "garden-v05/environment/pond/pond-nook.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/merfolk-rock-b.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-98ae4c99-35f3-4260-93e6-049d350383fa.png"
+        }
+      ]
+    },
+    {
+      "id": "kelp-garden",
+      "master": "garden-v05/environment/pond/masters/kelp-garden.png",
+      "prompt": "Draw one isolated low oval patch of ribbon kelp, four small lily pads, two open mussels each with one pearl, three thin white ripple arcs touching leaves. Transparent PNG sprite. Every pixel outside hard object contours MUST be alpha zero. No lighting effects, no aura, no haze, no shadow, no glow, no background, no water fill. Flat 2:1 isometric overhead patch, not tall. Muted forest green and silver teal ribbons, aubergine pixel outlines. Hard square pixel clusters like a 128 pixel RPG sprite enlarged nearest-neighbour. Center on 1024 square with large empty TRANSPARENT margins. Do not draw a dark backdrop or soft pixels.",
+      "referenceFiles": [
+        "garden-v05/environment/pond/pond-2.png",
+        "garden-v05/environment/pond/pond-nook.png"
+      ],
+      "generatedFile": "docs/codex-briefs/mer-fairy-art/kelp-garden-c.png",
+      "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-69854867-2845-4864-8c83-a447868029ed.png",
+      "selectedCandidate": "kelp-garden-c",
+      "candidates": [
+        {
+          "id": "kelp-garden",
+          "master": "garden-v05/environment/pond/masters/kelp-garden.png",
+          "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. 1024x1024 canvas. One centered connected underwater kelp garden seen through dark pond water from above, but NO rendered water body, water fill, pond rim, shore, or background: transparency between fronds. Loose flattened isometric oval of long swaying ribbon kelp, silver-green and teal #24483F #3F6A45 #70A8B6 #B7DEE0, a few tips break surface. Exactly 4 small lily pads, two OPEN freshwater mussels with tiny pale pearls among roots, a few thin pale surface ripple arcs touching fronds. Everything touches as one patch. Footprint 3x2 tiles 160x80 at native scale, nearly flat, max 24px above footprint. Broad low silhouette, not tall upright bouquet. Wide transparent margins.",
+          "referenceFiles": [
+            "garden-v05/environment/pond/pond-2.png",
+            "garden-v05/environment/pond/pond-nook.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/kelp-garden.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-463ef289-8052-4e62-a966-080f180203a8.png"
+        },
+        {
+          "id": "kelp-garden-clean",
+          "master": "garden-v05/environment/pond/masters/kelp-garden.png",
+          "prompt": "Edit this kelp garden image. Remove ALL soft outer haze, halo, colored glow and background shadow; replace all backdrop with actual transparent alpha including gaps between leaves. Retain the connected kelp, four lily pads, two open mussels with pearls, thin ripple arcs and exact low wide silhouette. Crisp pixel cutout edges only. No soft effects anywhere. Preserve hard pixel shading and colors of object. Transparent background.",
+          "referenceFiles": [
+            "docs/codex-briefs/mer-fairy-art/kelp-garden.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/kelp-garden-clean.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-a2f83bf8-bd15-43f1-b6a4-080b7d896a98.png"
+        },
+        {
+          "id": "kelp-garden-c",
+          "master": "garden-v05/environment/pond/masters/kelp-garden.png",
+          "prompt": "Draw one isolated low oval patch of ribbon kelp, four small lily pads, two open mussels each with one pearl, three thin white ripple arcs touching leaves. Transparent PNG sprite. Every pixel outside hard object contours MUST be alpha zero. No lighting effects, no aura, no haze, no shadow, no glow, no background, no water fill. Flat 2:1 isometric overhead patch, not tall. Muted forest green and silver teal ribbons, aubergine pixel outlines. Hard square pixel clusters like a 128 pixel RPG sprite enlarged nearest-neighbour. Center on 1024 square with large empty TRANSPARENT margins. Do not draw a dark backdrop or soft pixels.",
+          "referenceFiles": [
+            "garden-v05/environment/pond/pond-2.png",
+            "garden-v05/environment/pond/pond-nook.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/kelp-garden-c.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-69854867-2845-4864-8c83-a447868029ed.png"
+        }
+      ]
+    },
+    {
+      "id": "keepsake_merfolk",
+      "master": "garden-v05/masters-complete-objects/keepsake_merfolk.png",
+      "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. 1024x1024. One centered mermaid STATUETTE carved polished pale stone, seated on small rock, long hair with modest gold accents, carved seashell top, tail curled around rock. Same collectible statue set as viewed kappa/porlock/unicorn: low TWO-STEP warm grey stone isometric rectangular plinth, light grey top, dark right side, simple wide gold front inset with NO lettering. Sculpture attached to plinth, bold readable silhouette, matching plinth proportions and pixel finish. Wide transparent margin.",
+      "referenceFiles": [
+        "garden-v05/masters-complete-objects/keepsake_kappa.png",
+        "garden-v05/masters-complete-objects/keepsake_porlock.png",
+        "garden-v05/masters-complete-objects/keepsake_unicorn.png"
+      ],
+      "generatedFile": "docs/codex-briefs/mer-fairy-art/keepsake_merfolk.png",
+      "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-f8eed772-4338-4233-aac5-d2107a0d3a61.png",
+      "selectedCandidate": "keepsake_merfolk",
+      "candidates": [
+        {
+          "id": "keepsake_merfolk",
+          "master": "garden-v05/masters-complete-objects/keepsake_merfolk.png",
+          "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. 1024x1024. One centered mermaid STATUETTE carved polished pale stone, seated on small rock, long hair with modest gold accents, carved seashell top, tail curled around rock. Same collectible statue set as viewed kappa/porlock/unicorn: low TWO-STEP warm grey stone isometric rectangular plinth, light grey top, dark right side, simple wide gold front inset with NO lettering. Sculpture attached to plinth, bold readable silhouette, matching plinth proportions and pixel finish. Wide transparent margin.",
+          "referenceFiles": [
+            "garden-v05/masters-complete-objects/keepsake_kappa.png",
+            "garden-v05/masters-complete-objects/keepsake_porlock.png",
+            "garden-v05/masters-complete-objects/keepsake_unicorn.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/keepsake_merfolk.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-f8eed772-4338-4233-aac5-d2107a0d3a61.png"
+        }
+      ]
+    },
+    {
+      "id": "keepsake_fairy",
+      "master": "garden-v05/masters-complete-objects/keepsake_fairy.png",
+      "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. 1024x1024. One centered tiny FAIRY STATUETTE, pale polished carved stone, perched on a flower stem physically attached to plinth, exactly FOUR dragonfly wings spread with restrained gold accents on wings, delicate yet bold readable silhouette. Same collectible statue set as viewed kappa/porlock/unicorn: low TWO-STEP warm grey stone isometric rectangular plinth, light grey top, dark right side, simple wide gold front inset with NO lettering. Matching plinth proportions and pixel finish. Wide transparent margin. STRICT CUTOUT: this is a stone object, no magic effects. Entire flower and stem ALSO carved PALE STONE, no green living foliage. All pixels outside hard object contours alpha zero including between wings and stem. No backdrop of any kind. Use bold coarse square pixel clusters like existing kappa statue, not detailed illustration. Leave 100px margins.",
+      "referenceFiles": [
+        "garden-v05/masters-complete-objects/keepsake_kappa.png",
+        "garden-v05/masters-complete-objects/keepsake_porlock.png",
+        "garden-v05/masters-complete-objects/keepsake_unicorn.png"
+      ],
+      "generatedFile": "docs/codex-briefs/mer-fairy-art/keepsake_fairy-b.png",
+      "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-1888a831-2242-475c-a2b7-3d0be4ae82df.png",
+      "selectedCandidate": "keepsake_fairy-b",
+      "candidates": [
+        {
+          "id": "keepsake_fairy",
+          "master": "garden-v05/masters-complete-objects/keepsake_fairy.png",
+          "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. 1024x1024. One centered tiny FAIRY STATUETTE, pale polished carved stone, perched on a flower stem physically attached to plinth, exactly FOUR dragonfly wings spread with restrained gold accents on wings, delicate yet bold readable silhouette. Same collectible statue set as viewed kappa/porlock/unicorn: low TWO-STEP warm grey stone isometric rectangular plinth, light grey top, dark right side, simple wide gold front inset with NO lettering. Matching plinth proportions and pixel finish. Wide transparent margin.",
+          "referenceFiles": [
+            "garden-v05/masters-complete-objects/keepsake_kappa.png",
+            "garden-v05/masters-complete-objects/keepsake_porlock.png",
+            "garden-v05/masters-complete-objects/keepsake_unicorn.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/keepsake_fairy.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-164d87d6-ae78-4c78-baaf-a31cc4368da4.png"
+        },
+        {
+          "id": "keepsake_fairy-b",
+          "master": "garden-v05/masters-complete-objects/keepsake_fairy.png",
+          "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. 1024x1024. One centered tiny FAIRY STATUETTE, pale polished carved stone, perched on a flower stem physically attached to plinth, exactly FOUR dragonfly wings spread with restrained gold accents on wings, delicate yet bold readable silhouette. Same collectible statue set as viewed kappa/porlock/unicorn: low TWO-STEP warm grey stone isometric rectangular plinth, light grey top, dark right side, simple wide gold front inset with NO lettering. Matching plinth proportions and pixel finish. Wide transparent margin. STRICT CUTOUT: this is a stone object, no magic effects. Entire flower and stem ALSO carved PALE STONE, no green living foliage. All pixels outside hard object contours alpha zero including between wings and stem. No backdrop of any kind. Use bold coarse square pixel clusters like existing kappa statue, not detailed illustration. Leave 100px margins.",
+          "referenceFiles": [
+            "garden-v05/masters-complete-objects/keepsake_kappa.png",
+            "garden-v05/masters-complete-objects/keepsake_porlock.png",
+            "garden-v05/masters-complete-objects/keepsake_unicorn.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/keepsake_fairy-b.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-1888a831-2242-475c-a2b7-3d0be4ae82df.png"
+        }
+      ]
+    },
+    {
+      "id": "items-sheet",
+      "master": "garden-v05/masters-items/mer-fairy/items-sheet.png",
+      "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. Item icon sheet, 1536x1024, exactly 3 columns x2 rows, equal 512x512 cells, no visible grid. One isolated bold simple readable object centered in each cell with at least 40px transparent margin on EVERY cell edge. Match viewed edge/items-sheet-a.png and native kappa item icons, designed for 64x64 downsize and 40px list display. No tiny details. ROW 1 left: big pale scallop dish holding exactly TWO small silver carp and silvery-green kelp bundle tied with reed. ROW 1 middle: large white DAISY flower cup brimming with golden nectar, ONE ripe strawberry leaning against it. ROW 1 right: open DARK freshwater mussel, ONE large cream lustrous pearl with blue-pink sheen and bright hard highlight. ROW 2 left: small corked glass vial of sparkling GOLD DUST, small stream of gold motes spilling from lip touching vial. ROW 2 middle: one large crystal-clear PALE AQUA DEWDROP cradled in curled green leaf, tiny gold star inside drop, thin gold filigree stem, distinctly different from vial. ROW 2 right: PINK-PEARL SPIRAL CONCH, gold rim at mouth, exactly THREE pale-gold curved sound arcs coming out of mouth and touching it. No other icons.",
+      "referenceFiles": [
+        "garden-v05/masters-items/premium_pen_feast-v2.png",
+        "garden-v05/masters-items/edge/items-sheet-a.png",
+        "garden-v05/native-items/produce_kappa.png",
+        "garden-v05/native-items/kappa_feed.png"
+      ],
+      "generatedFile": "docs/codex-briefs/mer-fairy-art/items-sheet.png",
+      "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-c715c7fc-a5e7-4cdd-ab86-831d6aacea2f.png",
+      "selectedCandidate": "items-sheet",
+      "candidates": [
+        {
+          "id": "items-sheet",
+          "master": "garden-v05/masters-items/mer-fairy/items-sheet.png",
+          "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. Item icon sheet, 1536x1024, exactly 3 columns x2 rows, equal 512x512 cells, no visible grid. One isolated bold simple readable object centered in each cell with at least 40px transparent margin on EVERY cell edge. Match viewed edge/items-sheet-a.png and native kappa item icons, designed for 64x64 downsize and 40px list display. No tiny details. ROW 1 left: big pale scallop dish holding exactly TWO small silver carp and silvery-green kelp bundle tied with reed. ROW 1 middle: large white DAISY flower cup brimming with golden nectar, ONE ripe strawberry leaning against it. ROW 1 right: open DARK freshwater mussel, ONE large cream lustrous pearl with blue-pink sheen and bright hard highlight. ROW 2 left: small corked glass vial of sparkling GOLD DUST, small stream of gold motes spilling from lip touching vial. ROW 2 middle: one large crystal-clear PALE AQUA DEWDROP cradled in curled green leaf, tiny gold star inside drop, thin gold filigree stem, distinctly different from vial. ROW 2 right: PINK-PEARL SPIRAL CONCH, gold rim at mouth, exactly THREE pale-gold curved sound arcs coming out of mouth and touching it. No other icons.",
+          "referenceFiles": [
+            "garden-v05/masters-items/premium_pen_feast-v2.png",
+            "garden-v05/masters-items/edge/items-sheet-a.png",
+            "garden-v05/native-items/produce_kappa.png",
+            "garden-v05/native-items/kappa_feed.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/items-sheet.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-c715c7fc-a5e7-4cdd-ab86-831d6aacea2f.png"
+        },
+        {
+          "id": "items-sheet-b",
+          "master": "garden-v05/masters-items/mer-fairy/items-sheet.png",
+          "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. Item icon sheet, 1536x1024, exactly 3 columns x2 rows, equal 512x512 cells, no visible grid. One isolated bold simple readable object centered in each cell with at least 40px transparent margin on EVERY cell edge. Match viewed edge/items-sheet-a.png and native kappa item icons, designed for 64x64 downsize and 40px list display. No tiny details. ROW 1 left: big pale scallop dish holding exactly TWO small silver carp and silvery-green kelp bundle tied with reed. ROW 1 middle: large white DAISY flower cup brimming with golden nectar, ONE ripe strawberry leaning against it. ROW 1 right: open DARK freshwater mussel, ONE large cream lustrous pearl with blue-pink sheen and bright hard highlight. ROW 2 left: small corked glass vial of sparkling GOLD DUST, small stream of gold motes spilling from lip touching vial. ROW 2 middle: one large crystal-clear PALE AQUA DEWDROP cradled in curled green leaf, tiny gold star inside drop, thin gold filigree stem, distinctly different from vial. ROW 2 right: PINK-PEARL SPIRAL CONCH, gold rim at mouth, exactly THREE pale-gold curved sound arcs coming out of mouth and touching it. No other icons. STRICT CUTOUT SHEET: all space outside the six hard silhouettes must be alpha ZERO. No backdrop, no glow, no colored haze or aura, no shadow. Emulate coarse bold 64-pixel RPG inventory icons enlarged nearest-neighbour. Each icon confined to central 75% of its own cell. Sound arcs physically connect to conch mouth, gold dust stream physically connects to vial lip. Crisp stepped edges.",
+          "referenceFiles": [
+            "garden-v05/masters-items/premium_pen_feast-v2.png",
+            "garden-v05/masters-items/edge/items-sheet-a.png",
+            "garden-v05/native-items/produce_kappa.png",
+            "garden-v05/native-items/kappa_feed.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/items-sheet-b.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-666fd1d2-2c52-4831-a246-82b8f894abaf.png"
+        },
+        {
+          "id": "items-sheet-c",
+          "master": "garden-v05/masters-items/mer-fairy/items-sheet.png",
+          "prompt": "Transparent PNG inventory sprite sheet. Six coarse pixel-art sprites on EMPTY TRANSPARENT background. 3 columns 2 rows, equal square cells, wide margins. Dark aubergine outline, muted forest palette, hard flat 3-tone clusters, 64-pixel RPG icon look enlarged. Top left scallop dish with TWO silver carp and tied green kelp; top middle white daisy cup holding honey nectar with one strawberry; top right open dark mussel with one big cream pearl. Bottom left corked vial of gold powder with small connected gold spill; bottom middle aqua dewdrop with small gold star inside cradled in curled green leaf and gold stem; bottom right pink spiral conch gold mouth rim and three CONNECTED gold sound arcs. No lights, no effects, no auras, no halos, no background fill. Every sprite entirely surrounded by alpha-zero pixels. No text or frames. 1536x1024.",
+          "referenceFiles": [
+            "garden-v05/masters-items/premium_pen_feast-v2.png",
+            "garden-v05/masters-items/edge/items-sheet-a.png",
+            "garden-v05/native-items/produce_kappa.png",
+            "garden-v05/native-items/kappa_feed.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/items-sheet-c.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-bbb8f1e5-80ad-47c1-8b93-752680539f8a.png"
+        }
+      ]
+    },
+    {
+      "id": "skills-sheet",
+      "master": "garden-v05/masters-items/mer-fairy/skills-sheet.png",
+      "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. Skill icon sheet, square 1024x1024 exactly 2 columns x2 rows, equal 512x512 cells, no visible grid. Match viewed skills-s2-v2/skills-sheet-1.png framing, chunky size, crisp clustered pixel finish. Each centered vignette isolated with wide transparent margins; no badges or frames. ROW 1 left: PINK CONCH on pond ripple, PALE GOLD sound arcs rising over one small LEAPING CARP; integrated readable song icon. ROW 1 right: CORAL AND PEARL CROWN resting on a LILY PAD above thin pond ripples. ROW 2 left: swirl of GOLD FAIRY DUST falling on a sprouting seedling visibly bursting into one RIPE PLANT with ripe fruit, bold growth motif. ROW 2 right: small bright GOLD ORB with tiny wings under a CRESCENT MOON, fairy light depicted with SOLID hard-edged pixel rings, NO soft glow or transparency bloom. No lettering, no numbers.",
+      "referenceFiles": [
+        "garden-v05/masters-items/skills-s2-v2/skills-sheet-1.png"
+      ],
+      "generatedFile": "docs/codex-briefs/mer-fairy-art/skills-sheet.png",
+      "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-0e667ea2-2499-4c4d-88cd-943aa05833be.png",
+      "selectedCandidate": "skills-sheet",
+      "candidates": [
+        {
+          "id": "skills-sheet",
+          "master": "garden-v05/masters-items/mer-fairy/skills-sheet.png",
+          "prompt": "Use case: stylized-concept. Hagrid Farm fantasy pixel-art master. Match the viewed garden references: fine dark aubergine #231F2E outline, rich muted forest palette, sculpted hard highlights from top-left, slight overhead 2:1 isometric view. Crisp deliberately stepped square pixels and flat clustered shading, no blur, gradients, antialiased painting, semi-transparent glow, text, labels, frames, ground plate or external drop shadow. TRUE transparent background. Palette close to #231F2E #4A3042 #735044 #A57554 #41465C #687486 #A6B1AE #D6D8BF #24483F #3F6A45 #71934B #B0BD67 #8B4A3F #C97952 #E7AE73 #F5D69A #874056 #C75B4B #ED8A45 #FFC36B #3E3B70 #6961A6 #70A8B6 #B7DEE0. Skill icon sheet, square 1024x1024 exactly 2 columns x2 rows, equal 512x512 cells, no visible grid. Match viewed skills-s2-v2/skills-sheet-1.png framing, chunky size, crisp clustered pixel finish. Each centered vignette isolated with wide transparent margins; no badges or frames. ROW 1 left: PINK CONCH on pond ripple, PALE GOLD sound arcs rising over one small LEAPING CARP; integrated readable song icon. ROW 1 right: CORAL AND PEARL CROWN resting on a LILY PAD above thin pond ripples. ROW 2 left: swirl of GOLD FAIRY DUST falling on a sprouting seedling visibly bursting into one RIPE PLANT with ripe fruit, bold growth motif. ROW 2 right: small bright GOLD ORB with tiny wings under a CRESCENT MOON, fairy light depicted with SOLID hard-edged pixel rings, NO soft glow or transparency bloom. No lettering, no numbers.",
+          "referenceFiles": [
+            "garden-v05/masters-items/skills-s2-v2/skills-sheet-1.png"
+          ],
+          "generatedFile": "docs/codex-briefs/mer-fairy-art/skills-sheet.png",
+          "originalGeneratedFile": "/Users/thachanh/.codex/generated_images/01a20bcc-3c19-7a52-bb02-141fea709bf7/exec-0e667ea2-2499-4c4d-88cd-943aa05833be.png"
+        }
+      ]
+    }
+  ]
+}

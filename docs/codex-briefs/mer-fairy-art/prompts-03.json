@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "id": "merfolk_feed-v2-a",
+      "master": "garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png",
+      "prompt": "Create candidate A: one isolated fantasy pixel-art inventory icon on a TRUE transparent 1024x1024 canvas. A BIG pale cream-pink scallop shell opened FLAT like a shallow dish, with a bright ivory interior, holding exactly TWO PLUMP SILVER-WHITE CARP side by side. Each fish clearly has its own head, dark eye, blue-grey back, bright silver belly and distinct tail fin, broad simple silhouette. A small bundle of bright silver-green kelp ribbons tied with one reed sits beside the fish. The shell and both fish dominate the image. Light high-contrast colors, no muddy dark center. Must read instantly at 40 pixels: big shapes and restrained broad pixel clusters, not intricate detail. Slight overhead 2:1 isometric view, fine dark aubergine #231F2E outlines, sculpted top-left highlights, crisp hard pixel edges, no blur, no gradients, no semitransparent glow. Palette #231F2E #41465C #687486 #A6B1AE #D6D8BF #70A8B6 #B7DEE0 with pale cream-pink shell and silver-green kelp. Centered, fill about 85 percent of canvas with ample transparent edge margin. No text, frame, plate under the shell, external drop shadow, scenery or water. Style consistent with the supplied Hagrid garden pixel-art references.",
+      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-30ac6c82-e4c3-445f-8ea3-44acfbde10e6.png",
+      "referenceFiles": []
+    },
+    {
+      "id": "merfolk_feed-v2-b",
+      "master": "garden-v05/masters-items/mer-fairy/merfolk_feed-v2.png",
+      "prompt": "Candidate B. Draw ONE game inventory icon, TRUE transparent background, square 1024x1024 canvas, generous transparent margin on ALL four sides. Big pale cream-pink SCALLOP shell opened flat like a shallow dish viewed from slightly overhead 2:1 isometric angle. Its interior stays light ivory, NOT a dark bowl. In the dish exactly TWO plump silver-white CARP side by side, separated enough that their heads, eyes, silver bellies, blue-grey backs and forked tail fins are instantly readable individually at 40px. Bright silver-green kelp ribbons tied with a straw-colored reed rest in a small bundle along the lower side. Composition: wide scalloped fan-shell, two bold simple fish shapes, small kelp bundle, no other objects. Fantasy pixel art matching Hagrid forest garden: fine dark aubergine #231F2E outlines, crisp intentionally chunky pixel clusters, top-left solid highlights, rich restrained colors. Use #41465C #687486 #A6B1AE #D6D8BF #70A8B6 #B7DEE0 plus pale cream and pink for the shell. High light-dark separation, few details, light center. No blurred edges, soft gradients, glow, text, frame, ground plate, outside drop shadow or background scenery. Entire shell visible inside canvas. Produce only one icon.",
+      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b9e0b9b8-727b-4ca8-a3fb-fcbe552fb5c1.png",
+      "referenceFiles": []
+    },
+    {
+      "id": "kelp-garden-v2-a",
+      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
+      "prompt": "Draw candidate A, one isolated fantasy pixel-art KELP GARDEN master on a TRUE TRANSPARENT 1024x1024 canvas. Reference image 1 is a style reference for crisp forest-garden pixel art and palette only, NOT the subject or full pond. Subject: a loose connected isometric oval patch of long silver-green and teal ribbon kelp, seen from above through dark pond water, but draw NO water body or water fill: transparent gaps between fronds. Almost flat, twice as wide as deep, about 850px wide by 420px deep, centered with generous transparent margins. Long graceful fronds sway across the oval and overlap/connect; just a few tips curl up breaking the implied surface. Exactly five small lily pads at irregular asymmetric positions, with a few SMALL pale water-starwort flowers attached to pads. Thin pale ripple arcs touch fronds. Asymmetric natural vegetation composition, no face. ABSOLUTELY NO mussels, shells, pearls, eyes, animals, paired round objects, rim, shore, rocks, ground plate, external shadow, text or frame. Rich muted forest colors #231F2E #24483F #3F6A45 #71934B #70A8B6 #B7DEE0, fine dark aubergine pixel outlines, solid top-left sculpted highlights, crisp pixel clusters, no blur or smooth gradients, no glow. Use broad readable ribbon silhouettes with restrained detail suitable for eventual 160x86 reduction. One connected patch only.",
+      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b6029f2c-18ad-45c7-b88b-7c5783b40ddc.png",
+      "referenceFiles": [
+        "garden-v05/environment/pond/pond-2.png"
+      ]
+    },
+    {
+      "id": "kelp-garden-v2-b",
+      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
+      "prompt": "Candidate B, fantasy pixel-art kelp garden asset. Generate on a TRUE transparent 1024x1024 square canvas with the full object inside generous transparent margins. A single loose connected oval of LONG SILVER-GREEN AND TEAL RIBBON KELP, seen slightly overhead in 2:1 isometric perspective through implied dark pond water. No water fill or body is drawn: all gaps are transparent. Nearly flat, silhouette about twice as wide as deep. Bold flowing overlapping fronds sway sideways, a few curled tips break the implied surface; pale silver-teal highlights on broad ribbons. FOUR small notched lily pads scattered asymmetrically, a few tiny pale star-shaped water-starwort flowers on the pads. Thin pale ripple arcs TOUCH the fronds. Strictly vegetation, pads, flowers, and ripple arcs only. NO mussels, NO shells, NO pearls, NO paired round objects, no face, eyes, fish, shore, pond rim, stones, ground plate, outside shadow, text, frame. Reference is ONLY for Hagrid garden palette and crisp pixel style, not a pond composition. Use solid crisp blocky pixel clusters and fine #231F2E aubergine outlines, rich muted #24483F #3F6A45 #71934B #70A8B6 #B7DEE0, top-left sculpted highlights. No blur, gradient, glow or painterly texture. Limit tiny detail so ribbon silhouettes remain readable at eventual 160x86 size.",
+      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-63c6c012-69a1-40d4-a240-d1f76b0fe61a.png",
+      "referenceFiles": [
+        "garden-v05/environment/pond/pond-2.png"
+      ]
+    },
+    {
+      "id": "kelp-garden-v2-a-repaired",
+      "master": "garden-v05/environment/pond/masters/kelp-garden-v2.png",
+      "prompt": "Repair ONLY the pixel-edge and transparency defects in this kelp garden candidate. Preserve its asymmetric connected oval composition of long flowing silver-green/teal kelp ribbons, five small lily pads and tiny pale water-starwort flowers, no shells, no pearls, no eyes, no paired round objects. Make it true HARD-EDGED game pixel art: each plant interior entirely opaque solid colors, crisp stair-step pixel edges, exterior and gaps entirely transparent. Remove ALL low-opacity haze, wispy alpha noise, blurry fringe, soft shading, glow and detached specks. Use few solid flat color steps for highlights and shadows, dark aubergine #231F2E contours, #24483F #3F6A45 #71934B #70A8B6 #B7DEE0. Keep thin solid pale ripple arcs touching plants. One nearly flat loose patch about twice as wide as deep, centered with generous transparent margins on a 1024x1024 square canvas. No background fill, water body, rim, shore, ground, text, frame, external shadow or halo. Broad crisp pixels and simple ribbon shapes to remain readable when Claude later reduces to 160x86. Do not output the image over a checkerboard; use genuine transparency.",
+      "generatedFile": "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-13caa655-c867-4f30-8c7f-ae77f5e6221b.png",
+      "referenceFiles": [
+        "/Users/thachanh/.codex/generated_images/01a20bda-1ba9-7d42-8737-14c359f686dd/exec-b6029f2c-18ad-45c7-b88b-7c5783b40ddc.png"
+      ]
+    }
+  ]
+}
