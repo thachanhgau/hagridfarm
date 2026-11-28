@@ -15,9 +15,9 @@ const hdText = await fs.readFile(hdPath, 'utf8');
 const hd = JSON.parse(hdText.match(/export const HD_ART=(\{.*\});/)[1]);
 
 const JOBS = [
-  { id: 'orchard-arch', src: 'orchard_arch_master_1795861703182.jpg', file: 'environment/edge/orchard-arch.png', w: 140, h: 148, targetW: 132, targetH: 144, pivotX: 70, pivotY: 136, bottom: 146 },
-  { id: 'orchard-press', src: 'orchard_press_master_1795861702824.jpg', file: 'environment/edge/orchard-press.png', w: 124, h: 108, targetW: 120, targetH: 102, pivotX: 62, pivotY: 96, bottom: 104 },
-  { id: 'orchard-basket', src: 'orchard_basket_master_1795861706277.jpg', file: 'environment/edge/orchard-basket.png', w: 96, h: 92, targetW: 92, targetH: 86, pivotX: 48, pivotY: 80, bottom: 88 },
+  { id: 'orchard-arch', src: 'orchard_arch_master_1795861703182.jpg', file: 'environment/edge/orchard-arch.png', w: 124, h: 132, targetW: 116, targetH: 126, pivotX: 62, pivotY: 120, bottom: 128 },
+  { id: 'orchard-press', src: 'orchard_press_master_1795861702824.jpg', file: 'environment/edge/orchard-press.png', w: 106, h: 92, targetW: 100, targetH: 86, pivotX: 53, pivotY: 82, bottom: 88 },
+  { id: 'orchard-basket', src: 'orchard_basket_master_1795861706277.jpg', file: 'environment/edge/orchard-basket.png', w: 82, h: 78, targetW: 78, targetH: 72, pivotX: 41, pivotY: 68, bottom: 74 },
 ];
 
 await fs.mkdir(path.join(root, 'masters-items/orchard-sanctuary'), { recursive: true });

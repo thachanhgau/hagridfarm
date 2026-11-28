@@ -1417,9 +1417,9 @@ export async function createGarden(canvas, options = {}) {
   function orchardObjects(orchard, now, clock = 0) {
     const out = [];
     const props = [
-      ['orchard-arch', [37.6, 17.7], 'roof', true],
-      ['orchard-press', [44.45, 22.1], 'prop', false],
-      ['orchard-basket', [35.45, 23.6], 'prop', true],
+      ['orchard-arch', [34.5, 16.7], 'roof', true],
+      ['orchard-basket', [38.5, 15.4], 'prop', true],
+      ['orchard-press', [42.0, 15.4], 'prop', false],
     ];
     for (const [id, spot, seasonalKind, hasLantern] of props) {
       const spec = EDGE_SCENERY[id];
@@ -1434,10 +1434,10 @@ export async function createGarden(canvas, options = {}) {
           ctx.globalAlpha = Number(pulse.toFixed(2));
           ctx.fillStyle = '#FFC36B';
           if (id === 'orchard-arch') {
-            ctx.fillRect(Math.round(xy[0] - 24), Math.round(xy[1] - 80), 10, 10);
-            ctx.fillRect(Math.round(xy[0] + 15), Math.round(xy[1] - 96), 10, 10);
+            ctx.fillRect(Math.round(xy[0] - 21), Math.round(xy[1] - 70), 9, 9);
+            ctx.fillRect(Math.round(xy[0] + 13), Math.round(xy[1] - 84), 9, 9);
           } else {
-            ctx.fillRect(Math.round(xy[0] + 18), Math.round(xy[1] - 42), 10, 10);
+            ctx.fillRect(Math.round(xy[0] + 15), Math.round(xy[1] - 36), 9, 9);
           }
           ctx.restore();
         }});

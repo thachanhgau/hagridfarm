@@ -28,9 +28,9 @@ export const EDGE_SCENERY = Object.freeze({
  "tree-plum-0": {"file":"environment/edge/tree-plum-0.png","footprint":[2,2],"cols":2,"rows":2,"width":128,"height":144,"pivotX":64,"pivotY":126,"groundCentre":{"x":64,"y":110},"footLift":0.5,"bounds":{"x":26,"y":32,"w":76,"h":78},"exact":true},
  "tree-plum-1": {"file":"environment/edge/tree-plum-1.png","footprint":[2,2],"cols":2,"rows":2,"width":128,"height":144,"pivotX":64,"pivotY":126,"groundCentre":{"x":64,"y":110},"footLift":0.5,"bounds":{"x":16,"y":30,"w":96,"h":80},"exact":true},
  "tree-plum-2": {"file":"environment/edge/tree-plum-2.png","footprint":[2,2],"cols":2,"rows":2,"width":128,"height":144,"pivotX":64,"pivotY":126,"groundCentre":{"x":64,"y":110},"footLift":0.5,"bounds":{"x":16,"y":30,"w":96,"h":80},"exact":true},
- "orchard-arch": {"file":"environment/edge/orchard-arch.png","footprint":[2,1],"cols":2,"rows":1,"width":140,"height":148,"pivotX":70,"pivotY":136,"groundCentre":{"x":70,"y":124},"footLift":0.5,"bounds":{"x":12,"y":2,"w":115,"h":144},"exact":true},
- "orchard-press": {"file":"environment/edge/orchard-press.png","footprint":[2,1],"cols":2,"rows":1,"width":124,"height":108,"pivotX":62,"pivotY":96,"groundCentre":{"x":62,"y":86},"footLift":0.5,"bounds":{"x":2,"y":15,"w":120,"h":89},"exact":true},
- "orchard-basket": {"file":"environment/edge/orchard-basket.png","footprint":[1,1],"cols":1,"rows":1,"width":96,"height":92,"pivotX":48,"pivotY":80,"groundCentre":{"x":48,"y":72},"footLift":0.5,"bounds":{"x":2,"y":15,"w":92,"h":73},"exact":true},
+ "orchard-arch": {"file":"environment/edge/orchard-arch.png","footprint":[2,1],"cols":2,"rows":1,"width":124,"height":132,"pivotX":62,"pivotY":120,"groundCentre":{"x":62,"y":108},"footLift":0.5,"bounds":{"x":12,"y":2,"w":100,"h":126},"exact":true},
+ "orchard-press": {"file":"environment/edge/orchard-press.png","footprint":[2,1],"cols":2,"rows":1,"width":106,"height":92,"pivotX":53,"pivotY":82,"groundCentre":{"x":53,"y":72},"footLift":0.5,"bounds":{"x":3,"y":14,"w":100,"h":74},"exact":true},
+ "orchard-basket": {"file":"environment/edge/orchard-basket.png","footprint":[1,1],"cols":1,"rows":1,"width":82,"height":78,"pivotX":41,"pivotY":68,"groundCentre":{"x":41,"y":60},"footLift":0.5,"bounds":{"x":2,"y":12,"w":78,"h":62},"exact":true},
 });
 // ORCHARD_PITS: the six 2×2 pits painted into orchard.png, offsets [col,row] from the orchard rectangle's top-left tile (plan §11.2).
 export const ORCHARD_PITS = Object.freeze([[1,1],[4,1],[7,1],[1,4],[4,4],[7,4]]);
