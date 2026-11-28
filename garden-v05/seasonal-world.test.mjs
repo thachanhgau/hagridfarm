@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {festivalObjects,clearOfBuildings,seasonPixel,worldPhase,weatherizeCanvas,roofSnowCoverage,drawSeasonalFence} from './garden-seasonal-world.mjs?v=24.9.65';
+import {festivalObjects,clearOfBuildings,seasonPixel,worldPhase,weatherizeCanvas,roofSnowCoverage,drawSeasonalFence,drawArchWeather} from './garden-seasonal-world.mjs?v=24.9.65';
 import {GARDEN_STAGES,stageContains} from './garden-growth.mjs?v=24.9.65';
 const map=JSON.parse(readFileSync(new URL('./scene-data.json',import.meta.url)));
 const decorAssets=new Map(['decor_pumpkin_lantern','decor_cauldron','decor_floating_candles','decor_mandrake_planter','decor_vine_arch'].map(id=>[id,{id,file:id+'.png'}]));
@@ -88,5 +88,49 @@ test('the inlined ground-snow pass gives exactly seasonPixel, covered or not',()
   const covered=depth<1?(x,y)=>kit.snowCovered(x,y,depth):null;
   for(let i=0;i<w*h;i++){if(!src[i*4+3])continue;const want=seasonPixel(src[i*4],src[i*4+1],src[i*4+2],i%w,Math.floor(i/w),w,h,'ground','snow',covered);
    assert.deepEqual([...out.slice(i*4,i*4+3)],want,`pixel ${i} depth ${depth}`);}
+ }
+});
+test('landmark seasonal shader adapts vines, timber, outlines, lantern glow, and snow caps across all seasons',async()=>{
+ const {snowCapImageData}=await import('./garden-winter.mjs');
+ const {collectLightSources}=await import('./garden-atmosphere.mjs');
+ const {drawOrchardSanctuaryGround,orchardSanctuaryObjects,ORCHARD_ARCH_EAVES}=await import('./garden-orchard-sanctuary.mjs');
+ // Outline (#231F2E) and warm lantern flame (#FFC36B) stay crisp in every season.
+ for(const w of ['clear','autumn','rain','snow']){
+  assert.deepEqual(seasonPixel(35,31,46,10,10,80,80,'landmark',w),[35,31,46],`outline ${w}`);
+  assert.deepEqual(seasonPixel(255,195,107,10,10,80,80,'landmark',w),[255,195,107],`lantern ${w}`);
+ }
+ // Vines turn russet-gold in autumn and frosted in snow; timber warms in autumn, dampens in rain, cools in snow.
+ const autVine=seasonPixel(63,115,69,10,10,80,80,'landmark','autumn');
+ assert.ok(autVine[0]>autVine[1]&&autVine[1]>autVine[2],'autumn vine warms to russet/gold');
+ const rainWood=seasonPixel(165,117,84,10,10,80,80,'landmark','rain');
+ assert.ok(rainWood[0]<140&&rainWood[2]>=80,'rain dampens timber');
+ const snowWood=seasonPixel(165,117,84,10,10,80,80,'landmark','snow');
+ assert.ok(snowWood[0]<150&&snowWood[2]>88,'snow cools timber');
+ // Landmark snow pass also applies snowCapImageData on flat tops without touching alpha=0.
+ const w=12,h=12,data=new Uint8ClampedArray(w*h*4);
+ for(let y=4;y<11;y++)for(let x=2;x<10;x++)data.set([165,117,84,255],(y*w+x)*4);
+ let out;const canvas={width:w,height:h,getContext:()=>({getImageData:()=>({width:w,height:h,data}),putImageData:im=>{out=im;}})};
+ weatherizeCanvas(canvas,'landmark','snow',1,{snowCapImageData},1);
+ assert.deepEqual([...out.data.slice((4*w+5)*4,(4*w+5)*4+3)],[214,216,191],'flat top receives winter snow cap');
+ assert.equal(out.data[(3*w+5)*4+3],0,'transparent air above top untouched');
+ // Archway weather FX draws rain drips, snow icicles, and autumn leaves cleanly with integer rects.
+ for(const weather of ['rain','snow','autumn']){
+  const rects=[],ctx={save(){},restore(){},fillRect(x,y,rw,rh){rects.push([x,y,rw,rh]);}};
+  drawArchWeather(ctx,{xy:[200,300],asset:{pivotX:62,pivotY:115}},weather,1200,ORCHARD_ARCH_EAVES);
+  assert.ok(rects.length>=ORCHARD_ARCH_EAVES.length,`arch fx ${weather}`);
+  assert.ok(rects.every(r=>r.every(Number.isInteger)));
+ }
+ // Orchard sanctuary landmarks emit dusk/night lights and seasonal ground pads/stones across all 4 seasons.
+ const iso=(c,r)=>[1120+(c-r)*32,300+(c+r)*16];
+ const objs=orchardSanctuaryObjects(iso,{weatherMode:'snow',atmosphereMode:'night',clock:1200});
+ const props=objs.filter(o=>o.kind==='asset');
+ assert.equal(props.length,3);
+ assert.ok(props.every(o=>o.asset.seasonalKind==='landmark'));
+ const lights=collectLightSources(props);
+ assert.equal(lights.length,4,'2 arch lanterns + 1 basket stump lantern + 1 press elixir glow');
+ for(const weatherMode of ['clear','autumn','rain','snow']){
+  const calls=[],ctx={save(){},restore(){},fillRect(x,y,rw,rh){calls.push([x,y,rw,rh]);}};
+  const res=drawOrchardSanctuaryGround(ctx,{iso,weatherMode,clock:1200});
+  assert.ok(res.stones>=10&&calls.length>20&&calls.every(r=>r.every(Number.isInteger)));
  }
 });

@@ -29,6 +29,22 @@ const SNOW_LIP=[166,177,174],SNOW_RIM=[232,240,237],SNOW_SHADES=[[135,168,180],[
 export function seasonPixel(r,g,b,x,y,width,height,kind,weather,covered=null){
  const green=g>r*.97&&g>b*1.08,lum=(r+g+b)/3;
  const patch=((Math.floor(x/5)*13+Math.floor(y/3)*7)%17)/17;
+ if(kind==='landmark'){
+  // Preserve dark ink outlines (#231F2E) and glowing warm lantern flames across every season.
+  if(lum<38||(r>=220&&g>=155&&b<=145))return [r,g,b];
+  if(weather==='snow'){
+   if(green)return lum>40&&patch>.25?[...SNOW_SHADES[Math.min(3,Math.floor(lum/45))]]:[Math.round(r*.68),Math.round(g*.78),Math.min(255,Math.round(b*.96+14))];
+   const fruit=(r>145&&g<92&&b<95)||(r>88&&b>102&&g<78);
+   if(fruit)return [Math.round(r*.94),Math.round(g*.96),Math.min(255,Math.round(b*1.03+4))];
+   return [Math.round(r*.84),Math.round(g*.9),Math.min(255,Math.round(b*1.02+10))];
+  }
+  if(weather==='autumn'){
+   if(green)return [[105,68,39],[164,87,39],[195,123,48],[225,168,69]][Math.min(3,Math.floor(lum/42)+Number(patch>.75))];
+   return [Math.min(255,Math.round(r*1.04)),Math.round(g*.97),Math.round(b*.88)];
+  }
+  if(weather==='rain')return [Math.round(r*.74),Math.round(g*.81),Math.min(255,Math.round(b*.89+6))];
+  return [r,g,b];
+ }
  if(weather==='snow'){
   if(kind==='roof'||kind==='greenhouse-roof'){
    const covered=roofSnowCoverage(kind,x,y,width,height);
@@ -138,6 +154,7 @@ export function weatherizeCanvas(canvas,kind,weather,depth=1,kit=null,pixelDensi
   const rgb=seasonPixel(d[i],d[i+1],d[i+2],Math.floor(x/k),Math.floor(y/k),lw,lh,kind,weather,covered);
   d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];
  }
+ if(kind==='landmark'&&weather==='snow'&&kit?.snowCapImageData)kit.snowCapImageData(im,pixelDensity);
  c.putImageData(im,0,0);return canvas;
 }
 export function worldPhase(clock=0,period=1680){return clock>0?Math.floor(clock/(period/4))%4:0;}
@@ -204,6 +221,31 @@ export function drawRoofWeather(c,object,weather,clock){
  }else if(weather==='snow'){
   c.fillStyle='#e8f0ed';for(const [dx,dy] of eaves){c.fillRect(Math.round(left+dx),Math.round(top+dy),2,3+dx%3);}
  }
+}
+export function drawArchWeather(c,object,weather,clock,eaves=[]){
+ if(!c||!object?.asset||!eaves.length||weather==='clear')return;
+ const a=object.asset,[x,y]=object.xy,left=x-a.pivotX,top=y-a.pivotY;
+ c.save?.();
+ if(weather==='rain'){
+  const phase=worldPhase(clock,960);
+  c.fillStyle='#b7dee0';
+  for(let i=0;i<eaves.length;i++){const [dx,dy]=eaves[i],step=(phase+i)%4;c.fillRect(Math.round(left+dx),Math.round(top+dy+2+step*3),1,4);}
+ }else if(weather==='snow'){
+  for(let i=0;i<eaves.length;i++){
+   const [dx,dy]=eaves[i],h=3+(i%3);
+   c.fillStyle='#e8f0ed';c.fillRect(Math.round(left+dx),Math.round(top+dy),2,h);
+   c.fillStyle='#b7dee0';c.fillRect(Math.round(left+dx),Math.round(top+dy+h),1,2);
+  }
+ }else if(weather==='autumn'&&clock>0){
+  const colors=['#ed8a45','#ffc36b','#c75b4b'];
+  for(let i=0;i<eaves.length;i++){
+   const [dx,dy]=eaves[i],t=((clock/2200+i*.31)%1);
+   const lx=Math.round(left+dx+Math.sin(t*6.28+i)*6),ly=Math.round(top+dy+t*26);
+   c.fillStyle='#231f2e';c.fillRect(lx-1,ly-1,4,3);
+   c.fillStyle=colors[i%colors.length];c.fillRect(lx,ly,2,2);
+  }
+ }
+ c.restore?.();
 }
 export function drawHeroMotion(c,object,event,clock){
  if(!object.hero)return;

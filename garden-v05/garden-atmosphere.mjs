@@ -128,10 +128,19 @@ export function collectLightSources(objects = []) {
       }
     } else if (obj.kind === 'asset' && obj.type === 'prop' && obj.id === 'hut') {
       lights.push({ id: 'hut', x: x - 8, y: y - 54, radius: 92, color: [255, 194, 102] });
+    } else if (obj.kind === 'asset' && obj.type === 'prop' && obj.id === 'orchard-arch') {
+      lights.push(
+        { id: 'orchard-arch-left', x: x - 14, y: y - 66, radius: 66, color: [255, 194, 102] },
+        { id: 'orchard-arch-right', x: x + 19, y: y - 71, radius: 66, color: [255, 194, 102] },
+      );
+    } else if (obj.kind === 'asset' && obj.type === 'prop' && obj.id === 'orchard-basket') {
+      lights.push({ id: 'orchard-basket-lantern', x: x + 25, y: y - 24, radius: 54, color: [255, 194, 102] });
+    } else if (obj.kind === 'asset' && obj.type === 'prop' && obj.id === 'orchard-press') {
+      lights.push({ id: 'orchard-press-elixirs', x: x - 11, y: y - 20, radius: 46, color: [245, 206, 130] });
     } else if (obj.type === 'pumpkin-arch') {
       lights.push(
-        { id: 'pumpkin-arch-left', x: x - 16, y: y - 40, radius: 62, color: [255, 194, 102] },
-        { id: 'pumpkin-arch-right', x: x + 30, y: y - 62, radius: 62, color: [255, 194, 102] },
+        { id: 'pumpkin-arch-left', x: x - 19, y: y - 32, radius: 62, color: [255, 194, 102] },
+        { id: 'pumpkin-arch-right', x: x + 33, y: y - 59, radius: 62, color: [255, 194, 102] },
       );
     } else if (obj.kind === 'pumpkin') {
       lights.push({ id: 'pumpkin-glow', x, y: y - 26, radius: 74, color: [255, 195, 107] });

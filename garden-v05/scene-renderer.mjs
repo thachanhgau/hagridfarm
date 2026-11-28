@@ -19,9 +19,10 @@ import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=26.55';
 import {drawGardenPathDetails} from './garden-path-details.mjs?v=26.55';
 import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=26.55';
 import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=26.55';
-import {PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_FILES,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=26.55';
+import {PUMPKIN_ARCH_EAVES,PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_FILES,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=26.55';
+import {ORCHARD_ARCH_EAVES,drawOrchardSanctuaryGround,orchardSanctuaryObjects,drawOrchardTreeFx} from './garden-orchard-sanctuary.mjs?v=26.55';
 import {groundStore} from './ground-store.mjs?v=26.55';
-import {FESTIVAL_FILES,festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=26.55';
+import {FESTIVAL_FILES,festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawArchWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=26.55';
 import {drawV24Ground} from './garden-v24-scenery.mjs?v=26.55';
 import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=26.55';
 import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=26.55';
@@ -791,7 +792,7 @@ export async function createGarden(canvas, options = {}) {
   function seasonalImage(file,kind,coat=null){
     const source=coat?coatImage(file,coat):imageFor(file);if(activeWeather==='clear'||!source)return source;
     const key=kind+':'+(coat||'')+':'+file;if(seasonalImages.has(key))return seasonalImages.get(key);
-    const result=effectCanvas(source,copy=>weatherizeCanvas(copy,kind,activeWeather,1,kit));seasonalImages.set(key,tagArt(result,file,{...source[ART_SOURCE],season:{kind,weather:activeWeather}}));return result;
+    const result=effectCanvas(source,copy=>weatherizeCanvas(copy,kind,activeWeather,1,kit));seasonalImages.set(key,tagArt(result,file,{...source[ART_SOURCE],season:{kind,weather:activeWeather,cap:Boolean(kit)}}));return result;
   }
   let terrainStageId = null;
   let terrainLayoutKey = '';
@@ -1400,7 +1401,7 @@ export async function createGarden(canvas, options = {}) {
   }
 
   // Phase 3 «Bìa Rừng»: ground art at iso(rect centre) − groundCentre (null while the deferred file loads: next frame draws it).
-  function drawEdgeGround(ctx, builtIds) {
+  function drawEdgeGround(ctx, builtIds, clock = 0) {
     const parts = [...(builtIds.has('edge_2') ? [['pasture', EDGE_LAYOUT.pasture]] : []), ...(builtIds.has('edge_3') ? [['orchard', EDGE_LAYOUT.orchard]] : [])];
     ctx.save();
     ctx.imageSmoothingEnabled = false;
@@ -1411,38 +1412,12 @@ export async function createGarden(canvas, options = {}) {
       ctx.drawImage(image, Math.round(x - spec.groundCentre.x), Math.round(y - spec.groundCentre.y));
     }
     ctx.restore();
+    if (builtIds.has('edge_3')) drawOrchardSanctuaryGround(ctx, {iso, weatherMode: activeWeather, clock});
   }
 
-  // Roots meet the pit centre; plus 3 bespoke orchard sanctuary landmarks & golden/Cổ thụ live sparkles.
-  function orchardObjects(orchard, now, clock = 0) {
-    const out = [];
-    const props = [
-      ['orchard-arch', [34.5, 16.7], 'roof', true],
-      ['orchard-basket', [38.5, 15.4], 'prop', true],
-      ['orchard-press', [42.0, 15.4], 'prop', false],
-    ];
-    for (const [id, spot, seasonalKind, hasLantern] of props) {
-      const spec = EDGE_SCENERY[id];
-      if (!spec) continue;
-      const xy = iso(...spot);
-      const asset = {file: spec.file, width: spec.width, height: spec.height, pivotX: spec.pivotX, pivotY: spec.pivotY, seasonalKind};
-      out.push({kind: 'asset', type: 'prop', id, species: id, asset, xy});
-      if (hasLantern && clock) {
-        out.push({kind: 'fx', id: `${id}-glow`, xy: [xy[0], xy[1] + 2], draw: (ctx) => {
-          const pulse = 0.22 + 0.14 * Math.sin(clock / 420 + spot[0]);
-          ctx.save();
-          ctx.globalAlpha = Number(pulse.toFixed(2));
-          ctx.fillStyle = '#FFC36B';
-          if (id === 'orchard-arch') {
-            ctx.fillRect(Math.round(xy[0] - 21), Math.round(xy[1] - 70), 9, 9);
-            ctx.fillRect(Math.round(xy[0] + 13), Math.round(xy[1] - 84), 9, 9);
-          } else {
-            ctx.fillRect(Math.round(xy[0] + 15), Math.round(xy[1] - 36), 9, 9);
-          }
-          ctx.restore();
-        }});
-      }
-    }
+  // Roots meet the pit centre; plus grounded seasonal orchard sanctuary landmarks & tree live sparkles.
+  function orchardObjects(orchard, now, clock = 0, weather = 'clear', atmosphere = 'day') {
+    const out = orchardSanctuaryObjects(iso, {weatherMode: weather, atmosphereMode: atmosphere, clock});
     asArray(orchard?.trees).slice(0, EDGE_LAYOUT.pits.length).forEach((tree, i) => {
       const stage = treeStage(tree, now), spec = stage < 0 ? null : EDGE_SCENERY[`tree-${tree.kind}-${stage}`];
       if (!spec) return;
@@ -1451,34 +1426,7 @@ export async function createGarden(canvas, options = {}) {
       out.push({kind: 'asset', type: 'prop', id: `orchard-${i}`, species: `tree-${tree.kind}`, asset, xy});
       const tier = Number(tree.tier) || 1;
       if (stage === 2 || tier >= 3) {
-        out.push({kind: 'fx', id: `orchard-fx-${i}`, xy: [xy[0], xy[1] + 4], draw: (ctx) => {
-          ctx.save();
-          if (clock) {
-            const count = tier >= 4 ? 5 : stage === 2 ? 4 : 3;
-            for (let k = 0; k < count; k++) {
-              const phase = (clock / 1800 + i * 0.37 + k * 0.24) % 1;
-              const ang = k * 1.4 + clock / 2200 + i;
-              const sx = Math.round(xy[0] + Math.cos(ang) * (20 + (k % 3) * 11));
-              const sy = Math.round(xy[1] - 32 - phase * 58 + Math.sin(ang * 2) * 3);
-              const a = Math.sin(phase * Math.PI) * 0.8;
-              if (a <= 0.1) continue;
-              ctx.globalAlpha = Number(a.toFixed(2));
-              ctx.fillStyle = k % 2 ? '#F5D69A' : '#FFC36B';
-              const s = k === 0 && tier >= 4 ? 3 : 2;
-              ctx.fillRect(sx, sy, s, s);
-            }
-          }
-          // Tier 4 Cổ thụ golden crown star badge above canopy.
-          if (tier >= 4) {
-            const bob = clock ? Math.round(Math.sin(clock / 650 + i) * 2) : 0;
-            const cx = Math.round(xy[0]), cy = Math.round(xy[1] - 98 + bob);
-            ctx.globalAlpha = 1;
-            ctx.fillStyle = '#231F2E'; ctx.fillRect(cx - 5, cy - 3, 10, 6); ctx.fillRect(cx - 3, cy - 5, 6, 10);
-            ctx.fillStyle = '#FFC36B'; ctx.fillRect(cx - 3, cy - 1, 6, 2); ctx.fillRect(cx - 1, cy - 3, 2, 6);
-            ctx.fillStyle = '#F5D69A'; ctx.fillRect(cx - 1, cy - 1, 2, 2);
-          }
-          ctx.restore();
-        }});
+        out.push({kind: 'fx', id: `orchard-fx-${i}`, xy: [xy[0], xy[1] + 4], draw: (ctx) => drawOrchardTreeFx(ctx, xy, {tier, stage, index: i, clock, weatherMode: weather})});
       }
     });
     return out;
@@ -1922,6 +1870,8 @@ export async function createGarden(canvas, options = {}) {
     if (object.kind === 'asset') {
       drawAsset(object.asset, object.xy[0] + (object.drift || 0), object.xy[1] + (object.hop || 0), object.stage > 0 ? object.breeze : null, object.motion, object.facing === 'right'&&!object.authoredFacing);
       if (object.type === 'prop' && object.id === 'hut') {drawHutMotion(context, object.xy[0], object.xy[1], clock);if(!object.asset.winter)drawRoofWeather(context,object,activeWeather,clock);}
+      if (object.id === 'orchard-arch') drawArchWeather(context, object, activeWeather, clock, ORCHARD_ARCH_EAVES);
+      if (object.id === 'pumpkin-arch') drawArchWeather(context, object, activeWeather, clock, PUMPKIN_ARCH_EAVES);
       if (object.item?.kind === 'creature') breathOf(object.asset, [object.xy[0] + (object.drift || 0), object.xy[1] + (object.hop || 0)], object.facing === 'right' && !object.authoredFacing, object.facing === 'right', object.species, clock);
       if (object.item?.kind === 'crop') drawCropBreeze(context, object);
       if (object.item?.kind === 'creature' && object.motion?.sparkle) {
@@ -2034,7 +1984,7 @@ export async function createGarden(canvas, options = {}) {
     // Winter: snow lies even under a clear sky; its scenery is requested only while winter is on.
     if (options.friendsKit && !friends) for (const file of (friends = options.friendsKit).FRIEND_FILES) deferredFiles.add(file);
     if (options.xmasKit && !xmasKit) for (const file of (xmasKit = options.xmasKit).XMAS_FILES) deferredFiles.add(file);
-    if (options.winterKit && !kit) { kit = options.winterKit; for (const file of [...kit.WINTER_FILES, ...kit.STATUE_GLOW_FILES]) deferredFiles.add(file); }
+    if (options.winterKit && !kit) { kit = options.winterKit; for (const file of [...kit.WINTER_FILES, ...kit.STATUE_GLOW_FILES]) deferredFiles.add(file); if (activeWeather === 'snow') seasonalImages.clear(); }
     activeWinter = kit && options.winter?.active ? options.winter : null;
     const groundWeather = activeWinter && weatherMode === 'clear' ? 'snow' : weatherMode;
     prepareWeather(groundWeather, activeWinter && groundWeather === 'snow' ? activeWinter.depth : 1, Boolean(kit) && (Boolean(activeWinter) || groundWeather === 'snow'));syncBackdropLighting(atmosphereMode,weatherMode,eventMode,Boolean(activeWinter));activeEvent=eventMode;
@@ -2120,7 +2070,7 @@ export async function createGarden(canvas, options = {}) {
     const hasEdge = currentStage.id === 8, builtIds = openBuiltIds(state);
     resolveCreaturePoints(state, options.decorations, builtIds);
     map.columns = hasEdge ? 46 : 34;
-    if (hasEdge) drawEdgeGround(context, builtIds);
+    if (hasEdge) drawEdgeGround(context, builtIds, clock);
     // Dedicated «Vườn Bí Rợ» ceremonial stone-and-oak plinth drawn flat on the ground pass before y-sorted objects.
     if (propsVisible) {
       const [px, py] = iso(...PUMPKIN_YARD_SPOTS.plinth).map(Math.round);
@@ -2174,7 +2124,7 @@ export async function createGarden(canvas, options = {}) {
     if (norbert) elfList.push(norbert);
     const fx = propsVisible && friends ? friends.friendObjects(iso, clock, options.now, elfList, {night: atmosphereMode === 'night', winter: !!activeWinter, cheering, all: options.allFriends, blocked}) : [];
     if (propsVisible && xmasKit) fx.push(...xmasKit.hearthObjects(iso, options.xmas, elfList, {clock, decorations: options.decorations})); // December hearth, vớ, egg; S7 part 2 by date
-    const objects = [...boundaryFence, ...(propsVisible ? pumpkinYardObjects(iso, activeWeather) : []), ...(hasEdge && propsVisible && options.orchard ? orchardObjects(options.orchard, logicalNow, clock) : []), ...wizList, ...elfList, ...fx, ...storeDecorationObjects];
+    const objects = [...boundaryFence, ...(propsVisible ? pumpkinYardObjects(iso, activeWeather) : []), ...(hasEdge && propsVisible && options.orchard ? orchardObjects(options.orchard, logicalNow, clock, activeWeather, atmosphereMode) : []), ...wizList, ...elfList, ...fx, ...storeDecorationObjects];
     if (propsVisible) {
       for (const prop of map.objects ?? []) {
         // Legacy edge-tree anchors straddled the fence; the bounded forest layers own trees now.
@@ -2374,7 +2324,7 @@ export async function createGarden(canvas, options = {}) {
         draw: () => {
           if (imageFor(file)) drawAsset({...pumpkin.kit.PUMPKIN_FRAME, file}, x, y);
           else pumpkin.kit.drawPumpkin(context, x, y, pumpkin.kg, pumpkin.cracked);
-          if (pumpkin.kg !== null && !pumpkin.cracked) drawPumpkinSparkles(context, x, y - 16, clock);
+          if (pumpkin.kg !== null && !pumpkin.cracked) drawPumpkinSparkles(context, x, y - 16, clock, activeWeather);
         },
       });
       if (pumpkin.gnome && gnomes?.kit) {

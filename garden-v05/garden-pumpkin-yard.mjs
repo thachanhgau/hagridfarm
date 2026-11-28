@@ -114,7 +114,53 @@ export function pumpkinBedCorners(iso, bed = PUMPKIN_BED) {
   return [iso(c0, r0), iso(c1, r0), iso(c1, r1), iso(c0, r1)].map(([x, y]) => [Math.round(x), Math.round(y)]);
 }
 
-/** Paint the flagstone stepping walk into Vườn Bí Rợ (the ceremonial plinth itself renders as an HD raster layer). */
+// Measured underside of yard-arch.png (116×128, pivot 58,106) for seasonal rain drips, icicles & autumn leaves.
+export const PUMPKIN_ARCH_EAVES = Object.freeze([
+  [21, 59],
+  [49, 58],
+  [63, 44],
+  [77, 43],
+]);
+
+// Outer corner spots inside the 6×6 bay for seasonal yard accents (clear of plinth, flagstones, wagon & scale).
+const YARD_SEASON_SPOTS = Object.freeze([
+  [-10.6, 4.4, 13],
+  [-8.6, 4.1, 29],
+  [-6.1, 5.2, 43],
+  [-10.5, 8.9, 59],
+  [-6.3, 8.7, 71],
+]);
+
+function drawYardSeasonAccent(ctx, x, y, seed, weather, palette) {
+  if (weather === 'clear') {
+    if (seed % 2 === 0) return;
+    fill(ctx, x - 3, y, 6, 2, '#3f6a45');
+    fill(ctx, x - 2, y - 2, 2, 2, '#f5d69a');
+    fill(ctx, x + 1, y - 1, 2, 2, '#ed8a45');
+  } else if (weather === 'autumn') {
+    const colors = ['#ed8a45', '#e7ae73', '#a57554', '#8b4a3f'];
+    for (let j = 0; j < 6; j += 1) {
+      const dx = ((j * 11 + seed) % 23) - 11, dy = ((j * 7 + seed) % 11) - 5;
+      fill(ctx, x + dx, y + dy, 4 + (j % 2), 2, colors[(j + seed) % colors.length]);
+    }
+  } else if (weather === 'rain') {
+    if (seed % 2 === 0) return;
+    const w = 11 + (seed % 5);
+    for (let dy = -2; dy <= 2; dy += 2) {
+      const span = Math.max(4, w - Math.abs(dy) * 3);
+      fill(ctx, x - span, y + dy, span * 2, 2, '#24483f');
+    }
+    fill(ctx, x - w + 4, y - 1, Math.max(5, w - 2), 2, '#70a8b6');
+  } else if (weather === 'snow') {
+    const w = 12 + (seed % 5);
+    for (let dy = -3; dy <= 2; dy += 2) {
+      const span = Math.max(4, w - Math.abs(dy) * 2);
+      fill(ctx, x - span, y + dy, span * 2, 2, dy >= 1 ? '#b7dee0' : palette.snow);
+    }
+  }
+}
+
+/** Paint the flagstone stepping walk & seasonal yard accents into Vườn Bí Rợ (the plinth itself is HD raster). */
 export function drawPumpkinYardGround(ctx, {iso, weatherMode = 'clear'} = {}) {
   if (!ctx || typeof ctx.fillRect !== 'function' || typeof iso !== 'function') {
     return Object.freeze({stones: 0, corners: []});
@@ -130,13 +176,24 @@ export function drawPumpkinYardGround(ctx, {iso, weatherMode = 'clear'} = {}) {
     const [sx, sy] = iso(col, row);
     drawStone(ctx, sx, Math.round(sy) + 3, size, palette, i + 1, mode);
   }
+  for (const [col, row, seed] of YARD_SEASON_SPOTS) {
+    const [ax, ay] = iso(col, row);
+    drawYardSeasonAccent(ctx, Math.round(ax), Math.round(ay), seed, mode, palette);
+  }
   ctx.restore?.();
   return Object.freeze({stones: ENTRY_STONES.length, corners, yard: PUMPKIN_YARD});
 }
 
-/** Subtle warm golden motes drifting above the giant pumpkin sanctuary so it reads as magical and alive. */
-export function drawPumpkinSparkles(ctx, x, y, clock = 0) {
+/** Subtle season-tuned magical motes drifting above the giant pumpkin sanctuary so it reads as alive in all seasons. */
+export function drawPumpkinSparkles(ctx, x, y, clock = 0, weatherMode = 'clear') {
   if (!ctx || !clock) return;
+  const pair = weatherMode === 'snow'
+    ? ['#ffc36b', '#b7dee0']
+    : weatherMode === 'autumn'
+      ? ['#ed8a45', '#ffc36b']
+      : weatherMode === 'rain'
+        ? ['#b7dee0', '#f5d69a']
+        : ['#ffc36b', '#f5d69a'];
   ctx.save?.();
   for (let i = 0; i < 6; i += 1) {
     const phase = (clock / 1900 + i * 0.618) % 1;
@@ -146,7 +203,7 @@ export function drawPumpkinSparkles(ctx, x, y, clock = 0) {
     const alpha = Math.sin(phase * Math.PI) * 0.72;
     if (alpha <= 0.08) continue;
     ctx.globalAlpha = Number(alpha.toFixed(2));
-    ctx.fillStyle = i % 2 === 0 ? '#ffc36b' : '#f5d69a';
+    ctx.fillStyle = pair[i % 2];
     const size = i % 3 === 0 ? 3 : 2;
     ctx.fillRect(sx, sy, size, size);
   }
@@ -162,7 +219,7 @@ export function pumpkinYardObjects(iso) {
     type: 'pumpkin-arch',
     id: 'pumpkin-arch',
     species: 'pumpkin-arch',
-    asset: {...PUMPKIN_YARD_ART.arch, seasonalKind: 'roof'},
+    asset: {...PUMPKIN_YARD_ART.arch, seasonalKind: 'landmark'},
     cellA: [-5.05, 6.05],
     cellB: [-4.85, 8.3],
     xy: [ax, ay],
@@ -173,7 +230,7 @@ export function pumpkinYardObjects(iso) {
     type: 'pumpkin-prop',
     id: 'pumpkin-wagon',
     species: 'pumpkin-wagon',
-    asset: PUMPKIN_YARD_ART.wagon,
+    asset: {...PUMPKIN_YARD_ART.wagon, seasonalKind: 'landmark'},
     feet: PUMPKIN_YARD_SPOTS.wagon,
     xy: [wx, wy],
   });
@@ -183,7 +240,7 @@ export function pumpkinYardObjects(iso) {
     type: 'pumpkin-prop',
     id: 'pumpkin-scale',
     species: 'pumpkin-scale',
-    asset: PUMPKIN_YARD_ART.scale,
+    asset: {...PUMPKIN_YARD_ART.scale, seasonalKind: 'landmark'},
     feet: PUMPKIN_YARD_SPOTS.scale,
     xy: [scx, scy],
   });
