@@ -96,15 +96,20 @@ function fill(ctx, x, y, w, h, color) {
 }
 
 function drawStone(ctx, x, baseline, width, palette, variant, weather) {
-  const w = Math.max(10, Math.round(width)), h = 7;
+  const d = densityOf(ctx), p = 1 / d;
+  const w = Math.max(8, Math.round(width * 0.65)), h = 4;
   const top = Math.round(baseline) - h, left = Math.round(x) - Math.floor(w / 2);
-  fill(ctx, left - 2, baseline - 2, w + 4, 3, palette.stoneDark);
-  fill(ctx, left + 3, top, w - 6, 2, palette.stoneLight);
-  fill(ctx, left, top + 2, w, 2, palette.stone);
-  fill(ctx, left - 1, top + 4, w + 2, 1, palette.stone);
-  fill(ctx, left + 3, baseline - 2, w - 7, 2, palette.stoneDark);
-  if (weather === 'snow') fill(ctx, left + 2 + (variant % 3) * 2, top - 1, Math.min(9, w - 4), 2, palette.snow);
-  else if (weather === 'autumn') fill(ctx, left + (variant * 5) % Math.max(4, w - 4), top - 2, 3, 2, palette.leafWarm);
+  if (d > 1) {
+    fillAt(ctx, left + p, top, w - 2 * p, h, palette.stoneDark, d);
+    fillAt(ctx, left, top + p, w, h - 2 * p, palette.stoneDark, d);
+    fillAt(ctx, left + p, top + p, w - 2 * p, h - 2 * p, palette.stone, d);
+    fillAt(ctx, left + 2 * p, top + p, w - 4 * p, p, weather === 'snow' ? palette.snow : palette.stoneLight, d);
+  } else {
+    fill(ctx, left, top, w, h, palette.stoneDark);
+    fill(ctx, left + 1, top + 1, w - 2, h - 2, palette.stone);
+    fill(ctx, left + 2, top + 1, w - 4, 1, weather === 'snow' ? palette.snow : palette.stoneLight);
+  }
+  if (weather === 'autumn' && variant % 2 === 0) fill(ctx, left + 2, top, 3, 2, palette.leafWarm);
 }
 
 /** Corners of the 2×2 giant pumpkin bed in renderer order (N, E, S, W). */
@@ -131,31 +136,33 @@ const YARD_SEASON_SPOTS = Object.freeze([
   [-6.3, 8.7, 71],
 ]);
 
-function drawYardSeasonAccent(ctx, x, y, seed, weather, palette) {
-  if (weather === 'clear') {
-    if (seed % 2 === 0) return;
-    fill(ctx, x - 3, y, 6, 2, '#3f6a45');
-    fill(ctx, x - 2, y - 2, 2, 2, '#f5d69a');
-    fill(ctx, x + 1, y - 1, 2, 2, '#ed8a45');
-  } else if (weather === 'autumn') {
+function drawYardSeasonAccent(ctx, x, y, seed, weather) {
+  const d = densityOf(ctx), p = 1 / d;
+  if (weather === 'autumn') {
     const colors = ['#ed8a45', '#e7ae73', '#a57554', '#8b4a3f'];
     for (let j = 0; j < 6; j += 1) {
       const dx = ((j * 11 + seed) % 23) - 11, dy = ((j * 7 + seed) % 11) - 5;
-      fill(ctx, x + dx, y + dy, 4 + (j % 2), 2, colors[(j + seed) % colors.length]);
+      if (d > 1) {
+        fillAt(ctx, x + dx + p, y + dy, 4 - 2 * p, 2, colors[(j + seed) % colors.length], d);
+        fillAt(ctx, x + dx, y + dy + p, 4, 2 - 2 * p, colors[(j + seed) % colors.length], d);
+      } else {
+        fill(ctx, x + dx, y + dy, 4, 2, colors[(j + seed) % colors.length]);
+      }
     }
-  } else if (weather === 'rain') {
-    if (seed % 2 === 0) return;
+  } else if (weather === 'rain' && seed % 2 === 1) {
     const w = 11 + (seed % 5);
-    for (let dy = -2; dy <= 2; dy += 2) {
-      const span = Math.max(4, w - Math.abs(dy) * 3);
-      fill(ctx, x - span, y + dy, span * 2, 2, '#24483f');
-    }
-    fill(ctx, x - w + 4, y - 1, Math.max(5, w - 2), 2, '#70a8b6');
-  } else if (weather === 'snow') {
-    const w = 12 + (seed % 5);
-    for (let dy = -3; dy <= 2; dy += 2) {
-      const span = Math.max(4, w - Math.abs(dy) * 2);
-      fill(ctx, x - span, y + dy, span * 2, 2, dy >= 1 ? '#b7dee0' : palette.snow);
+    if (d > 1) {
+      for (let k = 0, t = -3; t < 3.5 - p / 2; k += 1, t = -3 + k * p) {
+        const span = Math.max(3, w - Math.abs(t) * 2.5);
+        fillAt(ctx, x - span, y + t, span * 2, p, '#24483f', d);
+      }
+      fillAt(ctx, x - w + 4, y - 1, Math.max(5, w - 2), p * 2, '#70a8b6', d);
+    } else {
+      for (let dy = -2; dy <= 2; dy += 2) {
+        const span = Math.max(4, w - Math.abs(dy) * 3);
+        fill(ctx, x - span, y + dy, span * 2, 2, '#24483f');
+      }
+      fill(ctx, x - w + 4, y - 1, Math.max(5, w - 2), 2, '#70a8b6');
     }
   }
 }
@@ -178,7 +185,7 @@ export function drawPumpkinYardGround(ctx, {iso, weatherMode = 'clear'} = {}) {
   }
   for (const [col, row, seed] of YARD_SEASON_SPOTS) {
     const [ax, ay] = iso(col, row);
-    drawYardSeasonAccent(ctx, Math.round(ax), Math.round(ay), seed, mode, palette);
+    drawYardSeasonAccent(ctx, Math.round(ax), Math.round(ay), seed, mode);
   }
   ctx.restore?.();
   return Object.freeze({stones: ENTRY_STONES.length, corners, yard: PUMPKIN_YARD});

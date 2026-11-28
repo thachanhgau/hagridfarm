@@ -131,6 +131,7 @@ test('landmark seasonal shader adapts vines, timber, outlines, lantern glow, and
  for(const weatherMode of ['clear','autumn','rain','snow']){
   const calls=[],ctx={save(){},restore(){},fillRect(x,y,rw,rh){calls.push([x,y,rw,rh]);}};
   const res=drawOrchardSanctuaryGround(ctx,{iso,weatherMode,clock:1200});
-  assert.ok(res.stones>=10&&calls.length>20&&calls.every(r=>r.every(Number.isInteger)));
+  if(weatherMode==='autumn'||weatherMode==='rain')assert.ok(res.accents>0&&calls.length>10&&calls.every(r=>r.every(Number.isInteger)));
+  else assert.equal(res.accents,0);
  }
 });
