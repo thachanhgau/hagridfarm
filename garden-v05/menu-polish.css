@@ -1243,6 +1243,155 @@ html,body{font-family:var(--gp-body)}
  color:#231F2E;
 }
 
+/* ---- 10. Thăm vườn (Floo hearth hero, Hòm thư cú & filter bar): prevent mail crush on 600–800px iframes ---- */
+#gameShell #panel .visit-hero{
+ grid-template-columns:minmax(84px,132px) minmax(240px,1fr) auto !important;
+ gap:12px;min-height:112px;padding:12px 14px;
+ border:2px solid #B49A66;border-radius:4px;
+ box-shadow:0 0 0 2px #231F2E,0 4px 0 rgba(20,38,32,.78);
+}
+#gameShell #panel .visit-hero>.visit-mail{grid-column:2}
+#gameShell #panel .visit-hero>.visit-hero-side,#gameShell #panel .visit-hero>.visit-hero-copy{
+ grid-column:3;gap:12px;
+}
+#gameShell #panel .visit-mail{
+ display:grid;grid-template-columns:auto minmax(112px,1fr) auto;align-items:center;gap:10px;
+ min-width:0;min-height:68px;padding:8px 12px !important;
+ border-radius:4px !important;border:1.5px solid rgba(180,154,102,.48) !important;
+ background:linear-gradient(135deg,rgba(20,38,32,.88),rgba(35,31,46,.82)) !important;
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.18),0 2px 0 rgba(20,38,32,.65) !important;
+}
+#gameShell #panel .visit-mail.has-unread{
+ border-color:#FFC36B !important;
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.28),0 0 16px rgba(255,195,107,.24) !important;
+}
+#gameShell #panel .visit-mail-owl{width:44px;height:44px;flex:none}
+#gameShell #panel .visit-mail-owl .px-icon{width:40px;height:40px}
+#gameShell #panel .visit-mail-copy{min-width:0;gap:2px}
+#gameShell #panel .visit-mail>.visit-mail-copy strong{
+ font:700 14.5px/1.15 var(--gp-display);color:#F5D69A;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#gameShell #panel .visit-mail>.visit-mail-copy small{
+ font:600 12px/1.2 var(--gp-body);color:#B0BD67;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#gameShell #panel .visit-mail .visit-stack{flex:none}
+#gameShell #panel .visit-mail .visit-stack .visit-avatar{width:28px;height:28px;margin-left:-8px}
+#gameShell #panel .visit-hero-copy b{font:700 34px/1 var(--gp-display);font-variant-numeric:tabular-nums}
+#gameShell #panel .visit-hero-go{
+ min-height:42px !important;height:42px;padding:0 16px !important;
+ border:2px solid #231F2E !important;border-radius:3px !important;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%) !important;
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 3px 0 #231F2E !important;
+ color:#231F2E !important;font:700 14px/1 var(--gp-display) !important;
+}
+#gameShell #panel .visit-filter{align-items:center;gap:8px}
+#gameShell #panel .visit-filter .visit-search{
+ min-height:40px;height:40px;border:2px solid #231F2E;border-radius:3px;
+ background:#142620;box-shadow:inset 0 2px 0 rgba(20,38,32,.9);
+ color:#F5D69A;font:600 13px/1 var(--gp-body);
+}
+#gameShell #panel .visit-grid .visit-tile{
+ border:2px solid #231F2E !important;border-radius:4px !important;
+ background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.24),0 2px 0 rgba(20,38,32,.68) !important;
+}
+/* Medium iframe & narrow desktop widths (561–780px): give Hòm thư cú full width over the hearth instead of crushing it */
+@media (max-width:780px){
+ #gameShell #panel .visit-hero{
+  grid-template-columns:minmax(72px,112px) minmax(0,1fr) !important;
+  gap:10px;padding:12px;
+ }
+ #gameShell #panel .visit-hero>.visit-mail{grid-column:2;grid-row:1}
+ #gameShell #panel .visit-hero>.visit-hero-side,
+ #gameShell #panel .visit-hero>.visit-hero-copy{
+  grid-column:2;grid-row:2;justify-content:flex-end;gap:12px;
+ }
+}
+@media (max-width:560px){
+ #gameShell #panel .visit-hero{
+  grid-template-columns:minmax(0,1fr) !important;
+  padding:96px 12px 12px;gap:10px;
+ }
+ #gameShell #panel .visit-hero>.visit-mail{grid-column:1;grid-row:1}
+ #gameShell #panel .visit-hero>.visit-hero-side,
+ #gameShell #panel .visit-hero>.visit-hero-copy{
+  grid-column:1;grid-row:2;justify-content:space-between;width:100%;
+ }
+ #gameShell #panel .visit-mail{grid-template-columns:auto minmax(0,1fr)}
+}
+
+/* ---- 11. Xây › Trang trí dock (#buildDock / #decorWorkPane): prevent vertical text crush on phones & align craft ---- */
+#gameShell #playDock .build-decor-tabs{
+ gap:3px;padding:2px;border:2px solid #231F2E;border-radius:3px;background:#142620;
+ box-shadow:inset 0 2px 0 rgba(20,38,32,.9);
+}
+#gameShell #playDock .build-decor-tabs button{
+ min-height:36px;height:36px;border-radius:2px;
+ font:700 12.5px/1 var(--gp-body);color:#D6D8BF;
+}
+#gameShell #playDock .build-decor-tabs button[aria-pressed="true"]{
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%);
+ box-shadow:inset 0 1px 0 #E8F0ED,inset 0 -2px 0 #C97952;
+ color:#231F2E;
+}
+#gameShell #playDock #decorWorkPane:not([hidden]){
+ display:grid;grid-template-columns:minmax(130px,1fr) auto auto auto auto;
+ align-items:center;gap:6px;
+}
+#gameShell #playDock #decorWorkPane .decor-dock-copy{
+ border-top:1px solid rgba(180,154,102,.28);padding-top:5px;min-width:0;
+}
+#gameShell #playDock #decorDockName{
+ font:700 13.5px/1.2 var(--gp-display);color:#F5D69A;
+ overflow-wrap:break-word;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#gameShell #playDock #decorDockStatus{
+ font:600 11px/1.2 var(--gp-body);color:#D6D8BF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#gameShell #playDock #decorWorkPane :is(#decorDockStash,#decorDockCopy,#decorDockCollection,#decorDockShop){
+ border:2px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#24483F 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.32),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
+ color:#F5D69A;font:700 12px/1 var(--gp-body);
+}
+#gameShell #playDock #decorWorkPane #decorDockStash{
+ height:42px;min-height:42px;padding:0 10px;flex-direction:row;gap:4px;white-space:nowrap;
+}
+#gameShell #playDock #decorWorkPane #decorDockPlace{
+ height:42px;min-height:42px;
+}
+#gameShell #playDock #decorWorkPane :is(#decorDockCollection,#decorDockShop,#decorDockCopy){
+ width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
+}
+@media (max-width:540px){
+ #gameShell #playDock #decorWorkPane:not([hidden]){
+  display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;
+ }
+ #gameShell #playDock #decorWorkPane>:is(.item-tray,.decor-dock-empty){
+  flex:1 0 100%;width:100%;
+ }
+ #gameShell #playDock #decorWorkPane .decor-dock-copy{
+  flex:1 0 100%;width:100%;flex-direction:row;align-items:baseline;justify-content:space-between;gap:8px;
+  padding-top:5px;border-top:1px solid rgba(180,154,102,.28);
+ }
+ #gameShell #playDock #decorDockName{font-size:13px;min-width:0;flex:1 1 auto}
+ #gameShell #playDock #decorDockStatus{font-size:11px;flex:0 0 auto}
+ #gameShell #playDock #decorWorkPane #decorDockPlace{
+  flex:1 1 auto;width:auto;min-width:96px;height:40px;min-height:40px;padding:0 10px;font-size:12.5px;
+ }
+ #gameShell #playDock #decorWorkPane #decorDockStash{
+  flex:0 0 auto;min-width:56px;height:40px;min-height:40px;padding:0 10px;
+ }
+ #gameShell #playDock #decorWorkPane :is(#decorDockCollection,#decorDockShop,#decorDockCopy){
+  flex:0 0 40px;width:40px;min-width:40px;height:40px;min-height:40px;
+ }
+ #gameShell #playDock #decorWorkPane #decorDockSubmit{
+  flex:0 0 auto;height:40px;min-height:40px;
+ }
+}
+
 /* Comfortable touch targets on phones & coarse pointers (preserve tablet multi-column grid) */
 @media (max-width:480px){
  #gameShell :is(#panel,.store-popover) .store-cards-grid{
