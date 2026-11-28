@@ -83,17 +83,19 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
     openLetter('owl');
    }
   };
-  sec.append(el('div',{class:`gp-hero owl-chest${grandReady?' is-ready':grandClaimed?' is-claimed':' is-locked'}`},[
-   el('div',{class:'gp-tile-art'},[pixelIcon('chest',3),grandClaimed?el('span',{class:'gp-corner is-done'},[pixelIcon('check',1)]):grandReady?null:lockBadge()]),
-   el('div',{class:'gp-hero-copy'},[
-    el('small',{text:`Chuỗi ${summary.streakDays} ngày`}),
-    el('strong',{text:'Rương Cú Vàng'}),
-    el('div',{class:'owl-chest-meter'},[meter(n,goal,`${n}/${goal} thư`),el('b',{text:`${n}/${goal}`})]),
-    rewardChips(items,{...DAILY_GRAND_CHEST_REWARD,label:chestLabel}),
+  sec.append(el('div',{class:'owl-quest-group','data-group':'daily'},[
+   el('div',{class:`gp-hero owl-chest${grandReady?' is-ready':grandClaimed?' is-claimed':' is-locked'}`},[
+    el('div',{class:'gp-tile-art'},[pixelIcon('chest',3),grandClaimed?el('span',{class:'gp-corner is-done'},[pixelIcon('check',1)]):grandReady?null:lockBadge()]),
+    el('div',{class:'gp-hero-copy'},[
+     el('small',{text:`Chuỗi ${summary.streakDays} ngày`}),
+     el('strong',{text:'Rương Cú Vàng'}),
+     el('div',{class:'owl-chest-meter'},[meter(n,goal,`${n}/${goal} thư`),el('b',{text:`${n}/${goal}`})]),
+     rewardChips(items,{...DAILY_GRAND_CHEST_REWARD,label:chestLabel}),
+    ]),
+    chestBtn,
    ]),
-   chestBtn,
+   questTiles(qState.quests||[]),
   ]));
-  sec.append(questTiles(qState.quests||[]));
   // «Việc thêm»: a second chest once the owl quests and every bonus quest are done.
   const bonus=qState.bonusQuests||[],bonusChest=qState.bonusChest;
   if(bonus.length&&bonusChest){
@@ -111,16 +113,19 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
      openLetter('owl');
     }
    };
-   sec.append(el('div',{class:`gp-hero owl-chest${bonusChest.ready?' is-ready':bonusChest.claimed?' is-claimed':' is-locked'}`},[
-    el('div',{class:'gp-tile-art'},[pixelIcon('chest',3),bonusChest.claimed?el('span',{class:'gp-corner is-done'},[pixelIcon('check',1)]):bonusChest.ready?null:lockBadge()]),
-    el('div',{class:'gp-hero-copy'},[
-     el('small',{text:'Việc thêm'}),
-     el('strong',{text:'Rương Bác Hagrid'}),
-     el('div',{class:'owl-chest-meter'},[meter(done,all.length,`${done}/${all.length} việc`),el('b',{text:`${done}/${all.length}`})]),
-     rewardChips(items,{...bonusChest.reward,label:bonusLabel}),
+   sec.append(el('div',{class:'owl-quest-group','data-group':'bonus'},[
+    el('div',{class:`gp-hero owl-chest${bonusChest.ready?' is-ready':bonusChest.claimed?' is-claimed':' is-locked'}`},[
+     el('div',{class:'gp-tile-art'},[pixelIcon('chest',3),bonusChest.claimed?el('span',{class:'gp-corner is-done'},[pixelIcon('check',1)]):bonusChest.ready?null:lockBadge()]),
+     el('div',{class:'gp-hero-copy'},[
+      el('small',{text:'Việc thêm'}),
+      el('strong',{text:'Rương Bác Hagrid'}),
+      el('div',{class:'owl-chest-meter'},[meter(done,all.length,`${done}/${all.length} việc`),el('b',{text:`${done}/${all.length}`})]),
+      rewardChips(items,{...bonusChest.reward,label:bonusLabel}),
+     ]),
+     bonusBtn,
     ]),
-    bonusBtn,
-   ]),questTiles(bonus));
+    questTiles(bonus),
+   ]));
   }
   return sec;
  }
@@ -142,13 +147,20 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
         }
        },{text:'Nhận',class:'primary','data-claim-owl-quest':q.id})
      : iconButton('arrow',routeLabel,()=>routeQuest(q.route),{'data-route-daily-quest':q.route});
+   const doneBadge=q.claimed?el('span',{class:'owl-quest-done','aria-hidden':'true'},[pixelIcon('check',1),el('span',{text:'Xong'})]):null;
    list.append(el('article',{class:`owl-quest-card gp-tile${q.claimed?' is-claimed':done?' is-ready':''}`,'data-quest-id':q.id,'aria-label':`${q.title} · ${q.claimed?'Đã nhận':`${q.progress}/${q.target}`} · ${rewardText}`},[
-    el('div',{class:'gp-tile-art','aria-hidden':'true'},[pixelIcon(OWL_QUEST_ICONS[q.id]||'owl',3),q.claimed?el('span',{class:'gp-corner is-done'},[pixelIcon('check',1)]):null]),
-    el('strong',{class:'gp-tile-name owl-quest-title',text:q.title}),
-    meter(q.progress,q.target,`${q.progress}/${q.target}`),
-    el('b',{class:'owl-quest-count',text:`${Math.min(q.progress,q.target)}/${q.target}`}),
-    rewardChips(items,{...q.reward,label:rewardText}),
-    el('div',{class:'gp-tile-actions'},action?[action]:[]),
+    el('div',{class:'gp-tile-art','aria-hidden':'true'},[pixelIcon(OWL_QUEST_ICONS[q.id]||'owl',2),q.claimed?el('span',{class:'gp-corner is-done'},[pixelIcon('check',1)]):null]),
+    el('div',{class:'owl-quest-main'},[
+     el('strong',{class:'gp-tile-name owl-quest-title',text:q.title}),
+     el('div',{class:'owl-quest-meta'},[
+      el('div',{class:'owl-quest-progress'},[
+       meter(q.progress,q.target,`${q.progress}/${q.target}`),
+       el('b',{class:'owl-quest-count',text:`${Math.min(q.progress,q.target)}/${q.target}`}),
+      ]),
+      rewardChips(items,{...q.reward,label:rewardText}),
+     ]),
+    ]),
+    el('div',{class:'gp-tile-actions'},action?[action]:doneBadge?[doneBadge]:[]),
    ]));
   }
   return list;
