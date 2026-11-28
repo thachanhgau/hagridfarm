@@ -439,11 +439,17 @@ export function createPanels(ctx){
    const tile=(name,id,opts,...rest)=>el("article",{class:"card gp-tile","data-item-id":id},[previewable(el("div",{class:"gp-tile-art"},[visualItemIcon(items,id,{size:88,...opts})]),name,opts?.kind==="decoration"?decorAngles(id,opts):size=>[visualItemIcon(items,id,{...opts,size,badge:""})],opts?.kind==="decoration"?2:1),el("strong",{class:"gp-tile-name",text:name}),...rest]);
    const turnText=facing=>facing==="right"?"Đang nhìn phải":"Đang nhìn trái";
    // «Cất hết» (owner 18/11/2026, level 130): a second tap within 5 s confirms (a sandboxed game has no confirm()).
-   if(ctx.storeAllDecor&&s.level>=CREATURE_HOMES_LEVEL)body.append(toolbar(button(confirmStoreAll?"Bấm lần nữa để cất hết":"Cất hết đồ trang trí",()=>{
+   const storeAllBtn=ctx.storeAllDecor&&s.level>=CREATURE_HOMES_LEVEL?button(confirmStoreAll?"Bấm lần nữa để cất hết":"Cất hết đồ trang trí",()=>{
     if(!confirmStoreAll){confirmStoreAll=true;refresh();setTimeout(()=>{if(confirmStoreAll){confirmStoreAll=false;refresh();}},5000);return;}
     confirmStoreAll=false;ctx.storeAllDecor();
-   },{class:confirmStoreAll?"danger":"","data-store-all-decor":"true",title:"Cất mọi món đang bày vào kho; bày lại từng món sau"})));
-   body.append(renderGardenDefaults(ctx,{s,wallet,tile,priceRow,canPay,run,refresh,turnText}));
+   },{class:`decor-head-btn${confirmStoreAll?" danger":""}`,"data-store-all-decor":"true",title:"Cất mọi món đang bày vào kho; bày lại từng món sau"}):null;
+   const defaultsSec=renderGardenDefaults(ctx,{s,wallet,tile,priceRow,canPay,run,refresh,turnText});
+   if(storeAllBtn){
+    const head=defaultsSec.querySelector("h3.gp-section-title");
+    if(head){const bar=el("div",{class:"decor-section-head"});head.before(bar);bar.append(head,storeAllBtn);}
+    else body.append(toolbar(storeAllBtn));
+   }
+   body.append(defaultsSec);
 
    const decorState=ctx.getDecorations?.()??session?.decorations??{};
    const allDecors=[...(ctx.decorAssets?.values?.()??[])].filter(a=>a.rotatable||a.id?.startsWith("decor_"));
@@ -503,7 +509,11 @@ export function createPanels(ctx){
     if(kept>0)k.append(defaultDecorToggle(ctx,"keepsake:"+a.id,"đài kỷ vật "+a.label,refresh));
     g.append(k);
    }
-   if(g.childElementCount)body.append(el("h3",{class:"gp-section-title",text:"Kỷ vật sinh vật"}),...(seals?[toolbar(button("Hướng dẫn",()=>ctx.openGuide?.("seal",ctx.getKeepsakes?.())))]:[]),g);
+   if(g.childElementCount){
+    const kh=el("h3",{class:"gp-section-title",text:"Kỷ vật sinh vật"});
+    if(seals)body.append(el("div",{class:"decor-section-head"},[kh,button("Hướng dẫn",()=>ctx.openGuide?.("seal",ctx.getKeepsakes?.()),{class:"decor-head-btn"})]),g);
+    else body.append(kh,g);
+   }
   },
 
   layout(){
