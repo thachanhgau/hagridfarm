@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "0d1a3200d1e0",
+  "revision": "befe1101044e",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -21312,6 +21312,36 @@
       "sha256": "2a91b7f1c6166a14a6b23b22cf9abfc2b5821932a79b08bdf15172692272ab94"
     },
     {
+      "source": "environment/edge/orchard-arch.png",
+      "file": "runtime-webp/environment/edge/orchard-arch.webp",
+      "width": 140,
+      "height": 148,
+      "sourceBytes": 26793,
+      "bytes": 21140,
+      "sourceSha256": "ddc309fd7a9b778528070e0a6ff4e0087932de163d6f787211ed89f997120d07",
+      "sha256": "dbadbac37aad3eaa1c93d66f4d41ee7c719a326f24bde2d986dac0cabe7ac2f1"
+    },
+    {
+      "source": "environment/edge/orchard-basket.png",
+      "file": "runtime-webp/environment/edge/orchard-basket.webp",
+      "width": 96,
+      "height": 92,
+      "sourceBytes": 11338,
+      "bytes": 9096,
+      "sourceSha256": "44d468c2ea1320c03740e04e26871eaad037a913eebc696096770a055fff4b73",
+      "sha256": "78ac28337ecf4d92b384d1afe9311cf644ba8be0c75ceef82e3a48c3fa9b87d7"
+    },
+    {
+      "source": "environment/edge/orchard-press.png",
+      "file": "runtime-webp/environment/edge/orchard-press.webp",
+      "width": 124,
+      "height": 108,
+      "sourceBytes": 21096,
+      "bytes": 16800,
+      "sourceSha256": "99dbe8bfa2f956e34991d66451fc9874ec27396878bf66b2971fd8de76c26d37",
+      "sha256": "01a1bad7a965fd4df3a904ea1cdc9b060afa9bbeb9d9e0b280d16a73b313d2b7"
+    },
+    {
       "source": "environment/edge/orchard.png",
       "file": "runtime-webp/environment/edge/orchard.webp",
       "width": 576,
@@ -26339,6 +26369,11 @@
       "sha256": "3ab2a00ae57a3945b96f60c898676b71ea0f9ac5c59c5771db7e77f8fd5ea3f8"
     },
     {
+      "file": "decor-assets/hd/3aeb798b1497961cf28eedf4.webp",
+      "bytes": 25866,
+      "sha256": "3aeb798b1497961cf28eedf4b4e5ab91646185a6899948b98e104fcf46fb7e17"
+    },
+    {
       "file": "decor-assets/hd/3af1d779409fc0532dae5f71.webp",
       "bytes": 2716,
       "sha256": "3af1d779409fc0532dae5f7186eb47a97b2b7797f108bd6722be088c210482b2"
@@ -28039,6 +28074,11 @@
       "sha256": "6bf8b6675e135e218ebd1f4fb241073a631701c8682ceec5f48f753a2e92e9fd"
     },
     {
+      "file": "decor-assets/hd/6c2ce201ff5e56a885d84594.webp",
+      "bytes": 20468,
+      "sha256": "6c2ce201ff5e56a885d845946dd44e9263b33d0c9e3758660009ded59bd52ffc"
+    },
+    {
       "file": "decor-assets/hd/6c3814b75c31c22d7ea2fa75.webp",
       "bytes": 1982,
       "sha256": "6c3814b75c31c22d7ea2fa7538bf97ac426563fcb12127b2be98eb9d62776f06"
@@ -28837,6 +28877,11 @@
       "file": "decor-assets/hd/8282a056e47d084c11a104e9-atlas.webp",
       "bytes": 45310,
       "sha256": "8282a056e47d084c11a104e9beb0b9255e5f17c8a6f71f84c423ccdc1be264d5"
+    },
+    {
+      "file": "decor-assets/hd/82960f23d92af351fa4e23da.webp",
+      "bytes": 11322,
+      "sha256": "82960f23d92af351fa4e23dae6ee696c004dfec78505efd0b35da946ca750c63"
     },
     {
       "file": "decor-assets/hd/82c7b8e0ceb283961bb2a012.webp",
@@ -34040,11 +34085,11 @@
     }
   ],
   "totals": {
-    "converted": 2408,
-    "existingWebp": 1987,
-    "originalBytes": 38333885,
-    "webpBytes": 32716950,
-    "savedBytes": 5616935,
-    "savedPercent": 14.65
+    "converted": 2411,
+    "existingWebp": 1990,
+    "originalBytes": 38450768,
+    "webpBytes": 32821642,
+    "savedBytes": 5629126,
+    "savedPercent": 14.64
   }
 }

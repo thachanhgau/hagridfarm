@@ -3,7 +3,7 @@ import {EVENT_PRODUCTS,FESTIVAL_PRODUCTS,SPECIAL_PRODUCTS} from "./special-produ
 import {festivalStatus,vnDayKey} from "./garden-events.mjs?v=26.55";
 import {TAN_SUC_LEVEL} from "./balance-data.mjs?v=26.55";
 import {PREMIUM_PRODUCTS} from "./premium-products.mjs?v=26.55";
-export const CATALOG_VERSION="garden-2026-11-28-vip-passes";
+export const CATALOG_VERSION="garden-2026-11-28-orchard-overhaul";
 // Big update 25.0 §3 (owner 04/11/2026): prices below are the 24.x base; the store sells at base × min(8, 3 + level / 50),
 // festival goods × 4, rounded to 1 G under 100, 10 G under 1,000, else 100 G. Seeds and water up to level 24 keep their
 // price; level-250 weekly passes keep their fixed price; event gifts are never sold. Same rule as HPVN functions/games/garden-wallet-catalog.js storePrice.
@@ -474,7 +474,7 @@ export const STORE_CATALOG=Object.freeze([
     "price": 15,
     "quantity": 1,
     "dailyLimit": 6,
-    "description": "Trồng vào một hố ở Vườn cây lâu năm · quả đầu sau 72 giờ, rồi cứ 72 giờ hái được 4 Táo."
+    "description": "Trồng vào một hố ở Vườn Cây Cổ Thụ · mỗi 18 giờ ra 4–10 Táo (tăng theo bậc Cổ thụ), có tỷ lệ Trái Hoàng Kim ×2 & dùng ủ phép màu."
   },
   {
     "id": "sapling_pear",
@@ -486,7 +486,7 @@ export const STORE_CATALOG=Object.freeze([
     "price": 15,
     "quantity": 1,
     "dailyLimit": 6,
-    "description": "Trồng vào một hố ở Vườn cây lâu năm · quả đầu sau 72 giờ, rồi cứ 72 giờ hái được 4 Lê."
+    "description": "Trồng vào một hố ở Vườn Cây Cổ Thụ · mỗi 18 giờ ra 4–10 Lê (tăng theo bậc Cổ thụ), có tỷ lệ Trái Hoàng Kim ×2 & dùng ủ phép màu."
   },
   {
     "id": "sapling_plum",
@@ -498,7 +498,7 @@ export const STORE_CATALOG=Object.freeze([
     "price": 15,
     "quantity": 1,
     "dailyLimit": 6,
-    "description": "Trồng vào một hố ở Vườn cây lâu năm · quả đầu sau 72 giờ, rồi cứ 72 giờ hái được 4 Mận."
+    "description": "Trồng vào một hố ở Vườn Cây Cổ Thụ · mỗi 18 giờ ra 4–10 Mận (tăng theo bậc Cổ thụ), có tỷ lệ Trái Hoàng Kim ×2 & dùng ủ phép màu."
   },
   {
     "id": "puff_feed",

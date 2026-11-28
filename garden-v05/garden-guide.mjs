@@ -131,7 +131,7 @@ export const GUIDE = Object.freeze([
     ['#adoptButton', '#creatureTool'], f => f.hasCreature('fairy'), f => f.connected),
   L('edge', 260, 'Bìa Rừng', 'Bác nhờ ba việc ở Bìa Rừng: phát lối mòn, rào bãi chăn, ươm vườn cây.',
     ['#orchardTool', '#buildTool'], f => f.built('edge_1'), f => f.connected),
-  L('orchard', 260, 'Vườn cây', 'Mua cây non ở Cửa hàng, trồng vào hố; 72 giờ ra quả, «Hái quả» lấy hết một lần.',
+  L('orchard', 260, 'Vườn Cây Cổ Thụ', 'Trồng cây non vào hố: 18 giờ ra quả, lớn dần lên Bậc 4 Cổ thụ (10 quả/vụ, Trái Hoàng Kim ×2). Mỗi ngày bấm «Rung» hái lộc & dùng «Ủ quả» pha rượu phép!',
     ['#orchardTool'], f => f.ev.has('orchard'), f => f.connected && f.built('edge_3')),
 ]);
 

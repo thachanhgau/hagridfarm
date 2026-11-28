@@ -1413,14 +1413,75 @@ export async function createGarden(canvas, options = {}) {
     ctx.restore();
   }
 
-  // Roots meet the pit centre; the generic decoration pivot includes a 16px footprint lift.
-  function orchardObjects(orchard, now) {
-    return asArray(orchard?.trees).slice(0, EDGE_LAYOUT.pits.length).flatMap((tree, i) => {
+  // Roots meet the pit centre; plus 3 bespoke orchard sanctuary landmarks & golden/Cổ thụ live sparkles.
+  function orchardObjects(orchard, now, clock = 0) {
+    const out = [];
+    const props = [
+      ['orchard-arch', [37.6, 17.7], 'roof', true],
+      ['orchard-press', [44.45, 22.1], 'prop', false],
+      ['orchard-basket', [35.45, 23.6], 'prop', true],
+    ];
+    for (const [id, spot, seasonalKind, hasLantern] of props) {
+      const spec = EDGE_SCENERY[id];
+      if (!spec) continue;
+      const xy = iso(...spot);
+      const asset = {file: spec.file, width: spec.width, height: spec.height, pivotX: spec.pivotX, pivotY: spec.pivotY, seasonalKind};
+      out.push({kind: 'asset', type: 'prop', id, species: id, asset, xy});
+      if (hasLantern && clock) {
+        out.push({kind: 'fx', id: `${id}-glow`, xy: [xy[0], xy[1] + 2], draw: (ctx) => {
+          const pulse = 0.22 + 0.14 * Math.sin(clock / 420 + spot[0]);
+          ctx.save();
+          ctx.globalAlpha = Number(pulse.toFixed(2));
+          ctx.fillStyle = '#FFC36B';
+          if (id === 'orchard-arch') {
+            ctx.fillRect(Math.round(xy[0] - 24), Math.round(xy[1] - 80), 10, 10);
+            ctx.fillRect(Math.round(xy[0] + 15), Math.round(xy[1] - 96), 10, 10);
+          } else {
+            ctx.fillRect(Math.round(xy[0] + 18), Math.round(xy[1] - 42), 10, 10);
+          }
+          ctx.restore();
+        }});
+      }
+    }
+    asArray(orchard?.trees).slice(0, EDGE_LAYOUT.pits.length).forEach((tree, i) => {
       const stage = treeStage(tree, now), spec = stage < 0 ? null : EDGE_SCENERY[`tree-${tree.kind}-${stage}`];
-      if (!spec) return [];
+      if (!spec) return;
+      const xy = iso(...EDGE_LAYOUT.pits[i]);
       const asset = {file: spec.file, width: spec.width, height: spec.height, pivotX: spec.groundCentre.x, pivotY: spec.groundCentre.y, seasonalKind: 'tree'};
-      return [{kind: 'asset', type: 'prop', id: `orchard-${i}`, species: `tree-${tree.kind}`, asset, xy: iso(...EDGE_LAYOUT.pits[i])}];
+      out.push({kind: 'asset', type: 'prop', id: `orchard-${i}`, species: `tree-${tree.kind}`, asset, xy});
+      const tier = Number(tree.tier) || 1;
+      if (stage === 2 || tier >= 3) {
+        out.push({kind: 'fx', id: `orchard-fx-${i}`, xy: [xy[0], xy[1] + 4], draw: (ctx) => {
+          ctx.save();
+          if (clock) {
+            const count = tier >= 4 ? 5 : stage === 2 ? 4 : 3;
+            for (let k = 0; k < count; k++) {
+              const phase = (clock / 1800 + i * 0.37 + k * 0.24) % 1;
+              const ang = k * 1.4 + clock / 2200 + i;
+              const sx = Math.round(xy[0] + Math.cos(ang) * (20 + (k % 3) * 11));
+              const sy = Math.round(xy[1] - 32 - phase * 58 + Math.sin(ang * 2) * 3);
+              const a = Math.sin(phase * Math.PI) * 0.8;
+              if (a <= 0.1) continue;
+              ctx.globalAlpha = Number(a.toFixed(2));
+              ctx.fillStyle = k % 2 ? '#F5D69A' : '#FFC36B';
+              const s = k === 0 && tier >= 4 ? 3 : 2;
+              ctx.fillRect(sx, sy, s, s);
+            }
+          }
+          // Tier 4 Cổ thụ golden crown star badge above canopy.
+          if (tier >= 4) {
+            const bob = clock ? Math.round(Math.sin(clock / 650 + i) * 2) : 0;
+            const cx = Math.round(xy[0]), cy = Math.round(xy[1] - 98 + bob);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = '#231F2E'; ctx.fillRect(cx - 5, cy - 3, 10, 6); ctx.fillRect(cx - 3, cy - 5, 6, 10);
+            ctx.fillStyle = '#FFC36B'; ctx.fillRect(cx - 3, cy - 1, 6, 2); ctx.fillRect(cx - 1, cy - 3, 2, 6);
+            ctx.fillStyle = '#F5D69A'; ctx.fillRect(cx - 1, cy - 1, 2, 2);
+          }
+          ctx.restore();
+        }});
+      }
     });
+    return out;
   }
 
   function drawPondLife(ctx, x, y, k, view, creatures, clock, logicalNow, facings = {}) {
@@ -2113,7 +2174,7 @@ export async function createGarden(canvas, options = {}) {
     if (norbert) elfList.push(norbert);
     const fx = propsVisible && friends ? friends.friendObjects(iso, clock, options.now, elfList, {night: atmosphereMode === 'night', winter: !!activeWinter, cheering, all: options.allFriends, blocked}) : [];
     if (propsVisible && xmasKit) fx.push(...xmasKit.hearthObjects(iso, options.xmas, elfList, {clock, decorations: options.decorations})); // December hearth, vớ, egg; S7 part 2 by date
-    const objects = [...boundaryFence, ...(propsVisible ? pumpkinYardObjects(iso, activeWeather) : []), ...(hasEdge && propsVisible && options.orchard ? orchardObjects(options.orchard, logicalNow) : []), ...wizList, ...elfList, ...fx, ...storeDecorationObjects];
+    const objects = [...boundaryFence, ...(propsVisible ? pumpkinYardObjects(iso, activeWeather) : []), ...(hasEdge && propsVisible && options.orchard ? orchardObjects(options.orchard, logicalNow, clock) : []), ...wizList, ...elfList, ...fx, ...storeDecorationObjects];
     if (propsVisible) {
       for (const prop of map.objects ?? []) {
         // Legacy edge-tree anchors straddled the fence; the bounded forest layers own trees now.
@@ -2535,9 +2596,14 @@ export async function createGarden(canvas, options = {}) {
       const [x, y] = iso(P.col + (P.cols - 1) / 2, P.row + (P.rows - 1) / 2);
       return Math.abs(world.x - x) <= 44 && world.y >= y - 104 && world.y <= y + 8;
     })) return {kind: 'works'};
-    for (const {xy, asset: a} of interactiveOrchard) {
+    for (const {id, xy, asset: a} of [...interactiveOrchard].sort((u, v) => v.xy[1] - u.xy[1])) {
       const left = xy[0] - a.pivotX, top = xy[1] - a.pivotY;
-      if (world.x >= left && world.x <= left + a.width && world.y >= top && world.y <= top + a.height) return {kind: 'orchard'};
+      if (world.x >= left && world.x <= left + a.width && world.y >= top && world.y <= top + a.height) {
+        if (id === 'orchard-press') return {kind: 'orchard', open: 'brew'};
+        if (id === 'orchard-basket') return {kind: 'orchard', open: 'shake'};
+        const m = /^orchard-(\d+)$/.exec(id);
+        return m ? {kind: 'orchard', spot: Number(m[1])} : {kind: 'orchard'};
+      }
     }
     return null;
   }

@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DB} from './balance-data.mjs';
-import {edgeProgress, edgeStepText, treeTiles, ripeCount, saplingChoices, harvestText, SAPLINGS, pitInfo, defaultPit} from './garden-orchard-ui.mjs';
+import {edgeProgress, edgeStepText, treeTiles, ripeCount, saplingChoices, harvestText, harvestSummaryText, canBrewAny, SAPLINGS, pitInfo, defaultPit} from './garden-orchard-ui.mjs';
+import {shakePos, shakeBand, brewResultText} from './garden-orchard-modals.mjs';
 import {itemDisplayName, levelName} from './ui-utils.mjs';
 
 test('the Vườn cây button leads to Hagrid\'s next request from the unlock level until the orchard stands', () => {
@@ -61,8 +62,27 @@ test('the sapling picker falls to a kind in stock and labels read Táo / Lê / M
 });
 
 test('the store has the «Cây non» tab and the edge icon fallback exists', () => {
- const store = fs.readFileSync(new URL('./garden-store-ui.mjs', import.meta.url), 'utf8');
- assert.match(store, /\["sapling","Cây non"\]/);
- assert.match(store, /item\.kind==="sapling"/);
+ const store = fs.readFileSync(new URL('./garden-store-catalog.mjs', import.meta.url), 'utf8');
+ assert.match(store, /"sapling_apple"/);
+ const storeUi = fs.readFileSync(new URL('./garden-store-ui.mjs', import.meta.url), 'utf8');
+ assert.match(storeUi, /\["sapling","Cây non"\]/);
+ assert.match(storeUi, /item\.kind==="sapling"/);
  assert.match(fs.readFileSync(new URL('./ui-utils.mjs', import.meta.url), 'utf8'), /\^edge_\(\\d\+\)\$/);
+});
+
+test('orchard overhaul UI helpers: golden harvest summary, brew readiness, and shake rhythm bands', () => {
+ const txt = harvestSummaryText({items: {apple: 16}, golden: [{spot: 0, kind: 'apple', bonus: 8}], boost: 1, xp: 720, tieredUp: [{spot: 0, kind: 'apple', tier: 4, label: 'Cổ thụ'}]});
+ assert.match(txt, /Táo ×16/);
+ assert.match(txt, /Trái Hoàng Kim/);
+ assert.match(txt, /Cổ thụ/);
+ const o = {brews: [{id: 'apple_cider', cost: {apple: 4}, cap: 2, used: 0}]};
+ assert.equal(canBrewAny(o, {apple: 4}), true);
+ assert.equal(canBrewAny(o, {apple: 3}), false);
+ assert.equal(canBrewAny({brews: [{id: 'apple_cider', cost: {apple: 4}, cap: 2, used: 2}]}, {apple: 9}), false);
+ const tok = {periodMs: 1000, zone: [0.35, 0.65], sweet: [0.45, 0.55]};
+ assert.equal(shakePos(tok, 250), 0.5);
+ assert.equal(shakeBand(tok, 0.5), 'sweet');
+ assert.equal(shakeBand(tok, 0.4), 'zone');
+ assert.equal(shakeBand(tok, 0.1), 'miss');
+ assert.match(brewResultText({label: 'Rượu Táo Ấm', cheered: 5, cured: 'unicorn'}), /Rượu Táo Ấm/);
 });

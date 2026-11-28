@@ -108,9 +108,9 @@ export function pastureSpot(seed){
  const [col,row]=PASTURE_SPOTS[seed%PASTURE_SPOTS.length];
  return {col,row};
 }
-// Tree art stage from the snapshot: ripe → 2 (fruit); more than 48 h to the first fruit → 0 (sapling); otherwise 1 (grown, regrowing).
+// Tree art stage from the snapshot: ripe → 2 (fruit); already matured (harvests > 0) or past first 7 h → 1 (lush tree); brand-new sapling → 0.
 export function treeStage(tree,now){
  if(!tree)return -1;
  const left=Number(tree.readyAt)-now;
- return tree.ripe||left<=0?2:left>48*3600000?0:1;
+ return tree.ripe||left<=0?2:(Number(tree.harvests)>0||left<=11*3600000)?1:0;
 }
