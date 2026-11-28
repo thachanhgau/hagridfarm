@@ -20,6 +20,8 @@ export function createGardenClient(transport){
  const revision=()=>snapshot.garden.progression.revision;
  return {
   get snapshot(){return snapshot;},
+  // HPVN's copy of the last snapshot (garden-cache): drawn at once; the boot read, queued first, replaces it before any action.
+  seed:s=>{if(snapshot||!s?.garden?.progression)return false;snapshot=s;return true;},
   read:()=>queue(()=>call('getHagridGarden',{})),
   act:command=>queue(()=>mutate('performHagridGardenAction',{...command,expectedRevision:revision()})),
   // Free taps (care, pet, rotate, postcard, shareFloo, startTour): one requestId per tap; they never wait on a lost write.

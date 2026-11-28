@@ -19,3 +19,20 @@ test('the client sends the catalog hash it holds and keeps its catalog when the 
   await client.free('care');
   assert.deepEqual(client.snapshot.catalog.map(i => i.id), ['pumpkin', 'carrot']);
 });
+
+test('a seeded snapshot (HPVN garden-cache) shows at once; the queued read replaces it before any action', async () => {
+  const sent = [];
+  let answer;
+  const client = createGardenClient((name, data) => { sent.push({name, data}); return name === 'getHagridGarden' ? new Promise(r => { answer = r; }) : Promise.resolve({garden: {progression: {revision: 8}}}); });
+  const read = client.read();
+  assert.equal(client.seed({garden: {progression: {revision: 3}}, catalog: [{id: 'old'}]}), true);
+  assert.equal(client.snapshot.garden.progression.revision, 3);
+  const act = client.free('care');
+  await new Promise(r => setImmediate(r));
+  assert.equal(sent.length, 1, 'the action waits behind the real read');
+  answer({garden: {progression: {revision: 7}}, catalog: [{id: 'pumpkin'}], catalogHash: 'h1'});
+  await read; await act;
+  assert.equal(sent[1].data.expectedRevision, 7, 'the action carries the real revision, never the cached one');
+  assert.equal(client.seed({garden: {progression: {revision: 3}}}), false, 'a late cache never replaces the real snapshot');
+  assert.equal(client.snapshot.garden.progression.revision, 8);
+});
