@@ -1323,7 +1323,10 @@ export async function createGarden(canvas, options = {}) {
     const kit = shelfNow.kit, [x, y] = object.xy;
     if (!imageFor(frameFile(asset))) kit.drawShelfFallback(context, x, y, facing);
     for (const place of kit.slotPlaces(shelfNow.view, x, y, facing, (id) => decorAssets.get(id))) {
-      const art = place.art, image = art && imageFor(art.file);
+      const art = place.art;
+      // Kỷ vật truyện / ấn kỷ vật are not in the first-frame pack: load on first draw (threw «Thiếu asset đã nạp: …story-keepsakes/s01.png», 28/11/2026).
+      if (art?.file) deferredFiles.add(art.file);
+      const image = art && imageFor(art.file);
       if (!image) { kit.drawSlotFallback(context, place); continue; }
       const b = art.bounds ?? {x: 0, y: 0, w: art.width, h: art.height}, kx = image.width / art.width, ky = image.height / art.height, w = b.w * place.scale, h = b.h * place.scale;
       context.drawImage(image, b.x * kx, b.y * ky, b.w * kx, b.h * ky, Math.round(place.x - w / 2), Math.round(place.y - h), Math.round(w), Math.round(h));

@@ -319,3 +319,16 @@ test('a lit statue behind the built pond renders at night (pond has no sprite fi
   garden.render(state,options);await new Promise(r=>setImmediate(r));
   assert.doesNotThrow(()=>garden.render(state,options));
 });
+
+test('a story keepsake on the Kệ kỷ vật loads on first draw instead of throwing (28/11/2026)', async () => {
+  const kit = await import('./garden-shelf.mjs'), {STORY_ART} = await import('./story-keepsake-art.mjs');
+  const {canvas, requested, drawCalls} = recordingCanvas(), garden = await createGarden(canvas, {decorAssets: manifest.items});
+  const now = 1_700_000_000_000, state = E.testProfile(100, now), id = kit.SHELF_ID;
+  const options = {now, clock: 0, propsVisible: true, eventMode: 'none', shelf: {kit, view: {slots: [{id: 'story:s01', kind: 'story', chapter: 's01', label: 'Vòng cổ của Fang'}]}},
+    decorations: {owned: [id], placements: [id], positions: {[id]: [2.5, 26]}, rotations: {}}};
+  assert.doesNotThrow(() => garden.render(state, options));
+  const url = runtimeImageUrl(STORY_ART.s01.file);
+  assert.ok(requested.has(url), 'the keepsake art is requested');
+  await new Promise(r => setImmediate(r)); drawCalls.length = 0; garden.render(state, options);
+  assert.ok(drawCalls.some(c => c.file === url), 'the keepsake is drawn once loaded');
+});
