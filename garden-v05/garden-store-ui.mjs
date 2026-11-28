@@ -300,9 +300,11 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
    else if(room===0)action=el("span",{class:"gp-state",text:"Kho đầy"});
    else if(!owned&&!tiered&&!item.bundles&&remaining===0)action=el("span",{class:"gp-state",text:"Hết hôm nay"});
    else action=buy;
+   const isSubNote=(special||item.season)&&!owned;
+   const stockNoteText=isSubNote?(item.season?`Chỉ bán trong ${SEASON_LABELS[item.season]||"mùa lễ hội"}`:`${BOOK_TITLES[item.book]||""} · ch. ${item.chapter}`):ownedStockText(item,snap);
    card.append(head,...(angleBtn?[angleBtn]:[]),...(saleBadge?[saleBadge]:[]),
     el("strong",{class:"gp-tile-name",text:item.label}),
-    el("small",{class:"gp-tile-sub store-stock-note",text:(special||item.season)&&!owned?(item.season?`Chỉ bán trong ${SEASON_LABELS[item.season]||"mùa lễ hội"}`:`${BOOK_TITLES[item.book]||""} · ch. ${item.chapter}`):ownedStockText(item,snap)}),
+    el("small",{class:`gp-tile-sub store-stock-note${!isSubNote&&!isDecor&&stockNoteText?" is-stock-pill":""}`,text:stockNoteText}),
     el("div",{class:"store-meta-row"},[price,el("small",{class:owned?"meta decor-owned":"meta",text:quota})]),
     ...(bundleRow?[bundleRow]:[]),
     el("div",{class:"store-action-row gp-tile-actions"},isDecor||item.kind==="nest"||!snap||item.locked?(more&&action===buy?[action,more]:[action]):[el("div",{class:"gp-stepper",role:"group","aria-label":"Số "+unit+" "+item.label},[minus,qtyValue,plus]),action]));

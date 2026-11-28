@@ -409,12 +409,654 @@ html,body{font-family:var(--gp-body)}
  box-shadow:0 2px 0 rgba(35,31,46,.75);color:#F5D69A;
 }
 
-/* ---- 5. Reduced motion & paused motion safety ---- */
+/* ---- 5. Panel Header Craft (shared across Cửa hàng, Lễ hội, Kho & game popovers) ---- */
+#gameShell :is(#panel,.store-popover,.owl-letter) .popover-heading{
+ padding:6px 8px 6px 12px;
+ background:linear-gradient(180deg,rgba(36,72,63,.52) 0%,#142620 100%);
+ border-bottom:2px solid #231F2E;
+ box-shadow:inset 0 -1px 0 rgba(180,154,102,.28),0 2px 0 rgba(35,31,46,.55);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter) .popover-heading h2{
+ padding:5px 13px 6px;border-radius:3px;clip-path:none;
+ background:linear-gradient(180deg,#A57554 0%,#735044 35%,#735044 100%);
+ border:2px solid #231F2E;
+ box-shadow:inset 0 2px 0 rgba(245,214,154,.3),inset 0 -3px 0 #4A3042,0 2px 0 #231F2E;
+ font:700 17.5px/1.15 var(--gp-display);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter) .gp-close{
+ width:40px;height:40px;min-width:40px;min-height:40px;border-radius:3px;
+ background:linear-gradient(180deg,#C75B4B 0%,#8B4A3F 100%);
+ box-shadow:inset 0 2px 0 rgba(245,214,154,.32),inset 0 -3px 0 #874056,0 2px 0 #231F2E;
+}
+
+/* ---- 6. Cửa hàng (Shop), Quầy chợ (Market) & Thương hội (Trade): sleek compact cards & buy/sell controls ---- */
+#gameShell .store-overlay .store-popover{gap:8px;padding:0 12px 10px}
+#gameShell :is(#panel,.store-popover) .store-vault-banner{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+ margin:0;padding:6px 10px !important;
+ border:2px solid #231F2E !important;border-radius:4px !important;
+ background:linear-gradient(180deg,rgba(20,38,32,.92) 0%,rgba(20,38,32,.98) 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.28),0 2px 0 rgba(20,38,32,.7) !important;
+}
+#gameShell .store-popover .gp-wallet{gap:6px}
+#gameShell .store-popover .gp-wallet strong{
+ color:#FFC36B;font:700 18px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+ text-shadow:0 1px 0 #231F2E;
+}
+#gameShell .store-popover .gp-wallet small{color:#A6B1AE;font:600 11px/1 var(--gp-body)}
+#gameShell :is(#panel,.store-popover) .store-supply-pills{gap:6px}
+#gameShell :is(#panel,.store-popover) .store-supply-pills .reward-chip{
+ height:24px;padding:0 7px 0 5px !important;
+ border:1px solid rgba(180,154,102,.32) !important;border-radius:3px !important;
+ background:rgba(36,72,63,.78) !important;
+ color:#E8F0ED;font:700 12px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+@media (max-height:520px){
+ #gameShell :is(#panel,.store-popover) .store-vault-banner{display:none}
+}
+
+/* Store tabs & subtabs: crisp beveled emerald chips + brushed-gold active tab (all 7 desktop tabs fit cleanly) */
+#gameShell :is(#panel,.store-popover) .store-tabs:is(.store-popover *){
+ display:flex;flex-wrap:nowrap;align-items:center;gap:3px;
+ overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+ margin:0;padding:1px 1px 3px;min-height:0;
+}
+#gameShell :is(#panel,.store-popover) .store-tabs:is(.store-popover *) .gp-tab{
+ flex:1 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:3px;
+ height:35px;min-height:35px;min-width:0;padding:0 6px 0 5px;
+ border:2px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#24483F 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.28),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
+ color:#D6D8BF;font:700 11.5px/1 var(--gp-body);white-space:nowrap;
+ transition:transform .08s cubic-bezier(0.2,0,0,1),border-color .12s cubic-bezier(0.2,0,0,1);
+}
+#gameShell :is(#panel,.store-popover) .store-tabs:is(.store-popover *) .gp-tab .px-icon{width:14px;height:14px;flex:none}
+#gameShell :is(#panel,.store-popover) .store-tabs:is(.store-popover *) .gp-tab span{font-size:11.5px;line-height:1}
+#gameShell :is(#panel,.store-popover) .store-tabs:is(.store-popover *) .gp-tab .gp-tab-count{
+ position:static;min-width:0;height:auto;padding:1px 4px;border-radius:2px;
+ background:rgba(35,31,46,.82);border:1px solid rgba(180,154,102,.26);
+ color:#F5D69A;font:700 10px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover) .store-tabs:is(.store-popover *) .gp-tab[aria-pressed="true"]{
+ border-color:#231F2E;transform:none;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%);
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -2px 0 #C97952,0 2px 0 #231F2E;
+ color:#231F2E;
+}
+#gameShell :is(#panel,.store-popover) .store-tabs:is(.store-popover *) .gp-tab[aria-pressed="true"] .gp-tab-count{
+ background:rgba(35,31,46,.16);border-color:rgba(35,31,46,.24);color:#231F2E;
+}
+@media (hover:hover) and (pointer:fine){
+ #gameShell :is(#panel,.store-popover) .store-tabs:is(.store-popover *) .gp-tab:not([aria-pressed="true"]):hover{
+  border-color:#B49A66;color:#F5D69A;
+ }
+}
+#gameShell .store-popover .store-subtabs{gap:4px;margin:-2px 0 0;padding:0 0 2px}
+#gameShell .store-popover .store-subtabs button{
+ min-height:30px;height:30px;min-width:0;padding:0 9px;
+ border:1.5px solid #231F2E;border-radius:3px;
+ background:#142620;box-shadow:inset 0 1px 0 rgba(180,154,102,.18);
+ color:#A6B1AE;font:700 11.5px/1 var(--gp-body);
+}
+#gameShell .store-popover .store-subtabs button[aria-pressed="true"]{
+ border-color:#B49A66;background:#735044;color:#F5D69A;
+ box-shadow:inset 0 1px 0 #A57554,0 2px 0 #231F2E;
+}
+
+/* Compact sculpted Store Cards: ~2 full rows visible on desktop, clean corner stock stamp, unified buy console */
+#gameShell :is(#panel,.store-popover) .store-cards-grid{
+ grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:8px;padding:2px 2px 6px;
+}
+#gameShell :is(#panel,.store-popover) .store-card.gp-tile{
+ position:relative;padding:24px 8px 8px;gap:3px;
+ border:2px solid #231F2E;border-radius:4px;clip-path:none;
+ background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.28),inset 0 -2px 0 rgba(20,38,32,.96),0 3px 0 rgba(20,38,32,.72);
+ transition:border-color .12s cubic-bezier(0.2,0,0,1);
+}
+#gameShell :is(#panel,.store-popover) .store-card.decor-card.gp-tile{padding-top:10px}
+@media (hover:hover) and (pointer:fine){
+ #gameShell :is(#panel,.store-popover) .store-card.gp-tile:hover{
+  border-color:#B49A66;
+  box-shadow:inset 0 1px 0 rgba(245,214,154,.36),inset 0 -2px 0 rgba(20,38,32,.96),0 3px 0 rgba(20,38,32,.78);
+ }
+}
+#gameShell :is(#panel,.store-popover) .store-card .gp-tile-art{
+ width:54px;height:54px;margin-top:0;border-radius:3px;
+ border:2px solid #231F2E;
+ background:radial-gradient(ellipse at 50% 70%,rgba(113,147,75,.24),transparent 72%),#142620;
+ box-shadow:inset 0 0 0 1px rgba(180,154,102,.28),0 2px 0 #142620;
+}
+#gameShell :is(#panel,.store-popover) .store-card.decor-card .gp-tile-art{width:88px;height:88px;margin-top:0}
+#gameShell :is(#panel,.store-popover) .store-card>.store-angle-btn{
+ top:5px;right:5px;width:32px;height:32px;min-width:32px;min-height:32px;border-radius:3px;
+ background:linear-gradient(180deg,#24483F,#142620);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.32),0 2px 0 #231F2E;
+}
+#gameShell :is(#panel,.store-popover) .store-card .gp-tile-name{
+ margin-top:2px;font:700 13.5px/1.18 var(--gp-display);color:#F5D69A;
+ text-shadow:0 1px 0 #231F2E;
+}
+#gameShell :is(#panel,.store-popover) .store-card .store-stock-note:empty{display:none}
+#gameShell :is(#panel,.store-popover):not(.is-list) .store-card .store-stock-note.is-stock-pill{
+ position:absolute;top:5px;right:5px;z-index:1;
+ padding:2px 5px;border:1px solid rgba(180,154,102,.42);border-radius:2px;
+ background:rgba(20,38,32,.92);color:#D6D8BF;
+ font:700 10.5px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+ pointer-events:none;
+}
+#gameShell :is(#panel,.store-popover) .store-card .store-sale-badge{
+ padding:2px 6px;border-radius:2px;border:1.5px solid #231F2E;
+ background:#8B4A3F;color:#F5D69A;font:700 10.5px/1.15 var(--gp-body);
+}
+#gameShell :is(#panel,.store-popover) .store-card .store-meta-row{gap:2px}
+#gameShell :is(#panel,.store-popover) .store-card .gp-price{
+ height:20px;padding:0 !important;
+ color:#FFC36B;font:700 13.5px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover) .store-card .gp-price small{color:#A6B1AE;font:600 11px/1 var(--gp-body)}
+#gameShell :is(#panel,.store-popover) .store-card .store-meta-row .meta{
+ color:#A6B1AE;font:600 10.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;
+}
+
+/* Compact quick-pick bundle chips (replaces 44px giant green brick) */
+#gameShell :is(#panel,.store-popover) .store-card .store-bundles{
+ width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:2px;
+}
+#gameShell :is(#panel,.store-popover) .store-card .store-bundle-chip{
+ flex:1 1 auto;min-width:0;min-height:26px;height:26px;padding:0 7px;
+ border:1.5px solid #3F6A45;border-radius:3px;
+ background:rgba(20,38,32,.92);
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.12),0 2px 0 #231F2E;
+ color:#D6D8BF;font:700 11px/1 var(--gp-body);font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+}
+#gameShell :is(#panel,.store-popover) .store-card .store-bundle-chip[aria-pressed="true"]{
+ border-color:#231F2E;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 100%);
+ box-shadow:inset 0 1px 0 #E8F0ED,0 2px 0 #231F2E;
+ color:#231F2E;
+}
+@media (hover:hover) and (pointer:fine){
+ #gameShell :is(#panel,.store-popover) .store-card .store-bundle-chip:not([aria-pressed="true"]):not(:disabled):hover{
+  border-color:#B49A66;color:#F5D69A;background:#24483F;
+ }
+}
+
+/* Unified Purchase Console: full-width fused stepper + full-width brushed-gold CTA */
+#gameShell :is(#panel,.store-popover):not(.is-list) .store-card .store-action-row{
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;
+ gap:5px;width:100%;margin-top:auto;padding-top:3px;
+}
+#gameShell :is(#panel,.store-popover):not(.is-list) .store-card .store-action-row>*{
+ width:100%;max-width:100%;
+}
+#gameShell :is(#panel,.store-popover) .gp-stepper{
+ display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:stretch;
+ height:32px;border:2px solid #231F2E;border-radius:3px;
+ background:#142620;box-shadow:inset 0 2px 0 rgba(20,38,32,.9),0 2px 0 rgba(20,38,32,.55);
+ overflow:hidden;
+}
+#gameShell :is(#panel,.store-popover) .gp-stepper .gp-step{
+ width:32px;min-width:32px;min-height:0;height:100%;padding:0;border:0;border-radius:0;
+ background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%);
+ box-shadow:inset 0 1px 0 rgba(176,189,103,.38);
+}
+#gameShell :is(#panel,.store-popover) .gp-stepper .gp-step:first-child{border-right:1.5px solid #231F2E}
+#gameShell :is(#panel,.store-popover) .gp-stepper .gp-step:last-child{border-left:1.5px solid #231F2E}
+#gameShell :is(#panel,.store-popover) .gp-stepper .gp-step:active:not(:disabled){transform:none;background:#142620;box-shadow:none}
+#gameShell :is(#panel,.store-popover) .gp-stepper .gp-step:disabled{
+ background:#231F2E;box-shadow:inset 0 1px 0 rgba(104,116,134,.28);color:#687486;
+}
+#gameShell :is(#panel,.store-popover) .gp-stepper .gp-step .px-icon{width:16px;height:16px}
+#gameShell :is(#panel,.store-popover) .gp-qty-value{
+ display:flex;align-items:center;justify-content:center;gap:2px;
+ min-width:0;padding:0 4px;background:#142620;
+ color:#F5D69A;font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover) .gp-qty-value b{font:700 14.5px/1 var(--gp-display)}
+#gameShell :is(#panel,.store-popover) .gp-qty-value small{color:#A6B1AE;font:600 10.5px/1 var(--gp-body);transform:translateY(1px)}
+
+/* Full-width Brushed-Gold Buy/Sell/Place CTA (unified with Dock CTA) */
+#gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action),
+#gameShell .store-popover .store-buy-all-row>button{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ min-width:0;min-height:36px;height:36px;padding:0 10px;
+ border:2px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%);
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 2px 0 #231F2E;
+ color:#231F2E;font:700 13.5px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+ text-shadow:0 1px 0 rgba(232,240,237,.45);
+ transition:transform .08s cubic-bezier(0.2,0,0,1),filter .12s cubic-bezier(0.2,0,0,1);
+}
+#gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action):active:not(:disabled){
+ transform:translateY(2px);
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -1px 0 #C97952,0 1px 0 #231F2E;
+}
+#gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action):disabled{
+ background:#41465C;border-color:#231F2E;color:#A6B1AE;text-shadow:none;
+ box-shadow:inset 0 1px 0 #687486,inset 0 -2px 0 #231F2E,0 2px 0 #231F2E;
+}
+/* Secondary «Mua thêm» button on already-owned decorations */
+#gameShell :is(#panel,.store-popover) .store-buy-btn.store-more-btn{
+ min-height:30px;height:30px;font-size:12px;text-shadow:none;
+ background:linear-gradient(180deg,#24483F 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.32),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
+ color:#F5D69A;
+}
+#gameShell :is(#panel,.store-popover) .store-card .lock-badge.is-wide,
+#gameShell :is(#panel,.store-popover) .store-card .gp-state{
+ justify-content:center;width:100%;min-height:32px;border-radius:3px;box-sizing:border-box;
+}
+
+/* Preserve compact horizontal action row in «Hạt cần mua» (.is-list) */
+#gameShell :is(#panel,.store-popover).is-list .store-card{padding:8px 10px;gap:2px 10px}
+#gameShell :is(#panel,.store-popover).is-list .store-card .gp-tile-art{width:52px;height:52px;margin-top:0}
+#gameShell :is(#panel,.store-popover).is-list .store-card .store-action-row{
+ flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;margin-top:6px;
+}
+#gameShell :is(#panel,.store-popover).is-list .store-card .gp-stepper{flex:0 0 124px;width:124px}
+#gameShell :is(#panel,.store-popover).is-list .store-card .store-buy-btn{flex:1 1 auto;width:auto}
+
+/* Quầy chợ (Market): sleek single-row desktop sell bar, crisp two-row phone bar */
+#gameShell .store-popover .market-day{
+ padding:7px 10px;border:1.5px solid rgba(180,154,102,.32);border-radius:4px;
+ background:rgba(20,38,32,.86);color:#D6D8BF;font:600 12px/1.35 var(--gp-body);
+ font-variant-numeric:tabular-nums;
+}
+#gameShell .store-popover .market-clear{
+ padding:8px 10px;border:2px solid #B49A66;border-radius:4px;
+ background:linear-gradient(180deg,rgba(74,48,66,.55),rgba(20,38,32,.92));
+ box-shadow:0 2px 0 #231F2E;
+}
+#gameShell .store-popover .market-clear .store-buy-btn{width:auto;flex:none;padding:0 12px}
+#gameShell .store-popover .market-row{
+ grid-column:1/-1;display:grid;grid-template-columns:48px minmax(0,1fr) auto;
+ gap:6px 10px;align-items:center;padding:8px 10px;
+ border:2px solid #231F2E;border-radius:4px;
+ background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.24),0 2px 0 rgba(20,38,32,.68);
+}
+#gameShell .market-row .market-art{
+ width:48px;height:48px;border-radius:3px;border:2px solid #231F2E;
+ background:#142620;box-shadow:inset 0 0 0 1px rgba(180,154,102,.28);
+}
+#gameShell .market-row .market-copy strong{color:#F5D69A;font:700 13.5px/1.15 var(--gp-display)}
+#gameShell .market-row .market-copy .gp-price{height:18px;padding:0 !important;font-size:13px}
+#gameShell .market-row .market-copy small{color:#A6B1AE;font:600 11px/1.25 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell .market-row :is(.market-actions,.gp-state){grid-column:auto;display:flex;align-items:center;gap:6px}
+#gameShell .market-row .gp-stepper{grid-template-columns:32px 54px 32px;height:36px;width:auto}
+#gameShell .market-row .market-qty-input{
+ width:54px;min-height:0;height:100%;padding:0 4px;border:0;
+ background:#142620;color:#F5D69A;font:700 14px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover) .market-row .store-bundle-chip{
+ min-height:36px;height:36px;min-width:0;padding:0 10px;
+ border:1.5px solid #3F6A45;border-radius:3px;
+ background:rgba(20,38,32,.92);color:#D6D8BF;
+ font:700 11.5px/1 var(--gp-body);
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.12),0 2px 0 #231F2E;
+}
+@media (hover:hover) and (pointer:fine){
+ #gameShell :is(#panel,.store-popover) .market-row .store-bundle-chip:not(:disabled):hover{
+  border-color:#B49A66;color:#F5D69A;background:#24483F;
+ }
+}
+#gameShell :is(#panel,.store-popover) .market-row .store-buy-btn{width:auto;flex:none;min-width:96px;height:36px;min-height:36px;padding:0 12px}
+@media (max-width:560px){
+ #gameShell .store-popover .market-row{grid-template-columns:48px minmax(0,1fr)}
+ #gameShell .market-row :is(.market-actions,.gp-state){grid-column:1/-1;width:100%}
+ #gameShell :is(#panel,.store-popover) .market-row .store-buy-btn{flex:1 1 auto;min-width:0}
+}
+
+/* Thương hội (Trade): align buttons & offer cards to the same pixel emerald-brass language */
+#gameShell :is(#panel,.owl-letter) .trade-seg{
+ padding:3px;border:2px solid #231F2E;border-radius:4px;background:#142620;
+ box-shadow:inset 0 2px 0 rgba(20,38,32,.9);
+}
+#gameShell :is(#panel,.owl-letter) .trade-seg>button{
+ min-height:36px !important;border-radius:3px !important;font:700 12.5px/1 var(--gp-body) !important;
+}
+#gameShell :is(#panel,.owl-letter) .trade-seg>button[aria-selected="true"]{
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%) !important;
+ box-shadow:inset 0 1px 0 #E8F0ED,inset 0 -2px 0 #C97952 !important;
+ color:#231F2E !important;
+}
+#gameShell :is(#panel,.owl-letter) .trade-cell{
+ border:2px solid #231F2E;border-radius:4px;
+ background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.24),0 2px 0 rgba(20,38,32,.68);
+}
+#gameShell :is(#panel,.owl-letter) :is(.trade-new,.trade-act.primary,.trade-submit){
+ border:2px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%);
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 2px 0 #231F2E;
+ color:#231F2E;font-weight:700;
+}
+#gameShell :is(#panel,.owl-letter) .trade-act:not(.primary){
+ border:2px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.32),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
+ color:#F5D69A;
+}
+
+/* ---- 7. Lễ hội (Festival): compact cinematic hero, docked store button, sculpted reward bay ---- */
+#gameShell #panel .v24-events-panel{display:grid;gap:10px}
+#gameShell #panel .v24-events-panel .v24-event-hero{
+ position:relative;margin:0;padding:0 !important;
+ border:2px solid #B49A66 !important;border-radius:4px !important;
+ background:#142620 !important;
+ box-shadow:0 0 0 2px #231F2E,0 4px 0 rgba(20,38,32,.78) !important;
+ overflow:hidden;clip-path:none !important;
+}
+#gameShell #panel .v24-events-panel .v24-event-hero-art{
+ display:block;width:100%;height:148px;max-height:148px;aspect-ratio:auto;
+ object-fit:cover;object-position:center 40%;
+}
+#gameShell #panel .v24-events-panel .v24-event-hero-copy{
+ position:absolute;inset:auto 0 0 0;z-index:1;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1px 12px;
+ padding:28px 12px 10px;border-top:0;
+ background:linear-gradient(180deg,rgba(20,38,32,0) 0%,rgba(20,38,32,.78) 38%,rgba(20,38,32,.96) 100%);
+}
+#gameShell #panel .v24-events-panel .v24-event-hero-copy .journey-kicker{
+ grid-column:1;color:#FFC36B;font:700 10px/1.1 var(--gp-body);letter-spacing:.08em;text-transform:uppercase;
+ text-shadow:0 1px 0 #231F2E;
+}
+#gameShell #panel .v24-events-panel .v24-event-hero-title{
+ grid-column:1;margin:0;color:#F5D69A;font:700 19px/1.15 var(--gp-display);text-shadow:0 2px 0 #231F2E;
+}
+#gameShell #panel .v24-events-panel .v24-event-hero-when{
+ grid-column:1;margin:0;color:#D6D8BF;font:600 12px/1.2 var(--gp-body);text-shadow:0 1px 0 #231F2E;
+}
+#gameShell #panel .v24-events-panel .events-store-btn{
+ grid-column:2;grid-row:1/4;align-self:end;
+ min-height:36px;height:36px;padding:0 11px 0 8px;gap:5px;
+ border:2px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%);
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 3px 0 #231F2E;
+ color:#231F2E;font:700 12.5px/1 var(--gp-body);white-space:nowrap;
+}
+#gameShell #panel .v24-events-panel .events-store-btn:active:not(:disabled){
+ transform:translateY(2px);
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -1px 0 #C97952,0 1px 0 #231F2E;
+}
+
+/* Sculpted Milestone Progress Bay */
+#gameShell #panel .v24-events-panel .v24-event-progress{
+ margin:0;padding:10px 12px 11px;
+ border:2px solid #231F2E;border-radius:4px;
+ background:linear-gradient(180deg,rgba(20,38,32,.86) 0%,rgba(20,38,32,.96) 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.26),0 3px 0 rgba(20,38,32,.65);
+}
+#gameShell #panel .v24-events-panel .v24-event-progress .journey-section-head{
+ margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(180,154,102,.2);
+}
+#gameShell #panel .v24-events-panel .gp-points{
+ color:#F5D69A;font:700 18px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+ text-shadow:0 1px 0 #231F2E;
+}
+#gameShell #panel .v24-events-panel .v24-event-progress :is(.gp-state,.journey-stage-pill){
+ min-height:24px;height:24px;padding:0 8px;border-radius:3px;
+ border:1px solid rgba(180,154,102,.38);background:#231F2E;
+ font:700 11.5px/1 var(--gp-body);
+}
+#gameShell #panel .v24-events-panel .v24-event-stats{margin:0 0 8px;gap:3px 12px}
+#gameShell #panel .v24-events-panel .gp-track{margin:2px 0 0;gap:6px}
+#gameShell #panel .v24-events-panel .gp-track:not(.is-pending):before,
+#gameShell #panel .v24-events-panel .gp-track:not(.is-pending):after{
+ top:23px;height:8px;border-radius:2px;
+}
+#gameShell #panel .v24-events-panel .gp-track:not(.is-pending):before{
+ background:#231F2E;border:1.5px solid #41465C;
+ box-shadow:inset 0 2px 0 rgba(20,38,32,.9);
+}
+#gameShell #panel .v24-events-panel .gp-track-stop{gap:4px}
+#gameShell #panel .v24-events-panel .gp-track-node{
+ width:54px;height:54px;min-width:54px;min-height:54px;border-radius:4px;
+ border:2px solid #B49A66;
+ background:radial-gradient(circle at 36% 28%,#24483F 0%,#142620 100%);
+ box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(245,214,154,.24),0 3px 0 #142620;
+}
+#gameShell #panel .v24-events-panel .is-locked .gp-track-node{
+ border-color:#41465C;
+ box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(104,116,134,.22),0 3px 0 #142620;
+}
+#gameShell #panel .v24-events-panel .is-ready .gp-track-node{
+ border-color:#FFC36B;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 52%,#E7AE73 100%);
+ box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 #E8F0ED,0 3px 0 #142620;
+}
+#gameShell #panel .v24-events-panel .gp-track-points{
+ height:20px;padding:0 7px;border:1px solid rgba(180,154,102,.48);border-radius:2px;
+ background:#231F2E;color:#FFC36B;font:700 11.5px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell #panel .v24-events-panel .gp-track-stop .reward-chips{gap:4px}
+#gameShell #panel .v24-events-panel .gp-track-stop .reward-chip{
+ height:20px;padding:0 3px !important;font:700 11.5px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell #panel .v24-events-panel .v24-event-secret{
+ margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(180,154,102,.2);
+}
+
+/* Compact Festival Scene Picker */
+#gameShell #panel .v24-events-panel .v24-event-themes{margin:0}
+#gameShell #panel .v24-events-panel .v24-event-themes .journey-section-head{margin:0 0 6px}
+#gameShell #panel .v24-events-panel .v24-event-themes h3{margin:0;font-size:14.5px}
+#gameShell #panel .v24-events-panel .v24-event-selection{
+ grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;
+}
+#gameShell #panel .v24-events-panel .v24-event-choice{
+ min-height:0;border:2px solid #231F2E;border-radius:4px;
+ background:#142620;
+ box-shadow:inset 0 0 0 1px rgba(180,154,102,.22),0 2px 0 rgba(20,38,32,.75);
+}
+#gameShell #panel .v24-events-panel .v24-event-choice-art{aspect-ratio:16/10}
+#gameShell #panel .v24-events-panel .v24-event-choice-label{
+ padding:5px 4px;border-top:1px solid rgba(180,154,102,.2);
+ font:700 11.5px/1.1 var(--gp-body);color:#D6D8BF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#gameShell #panel .v24-events-panel .v24-event-choice[aria-pressed="true"]{
+ border-color:#FFC36B;
+ box-shadow:0 0 0 2px #231F2E,0 0 0 3.5px #FFC36B,0 3px 0 rgba(20,38,32,.85);
+}
+#gameShell #panel .v24-events-panel .v24-event-choice[aria-pressed="true"] .v24-event-choice-label{
+ border-top-color:#231F2E;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 55%,#E7AE73 100%);
+ color:#231F2E;
+}
+@media (hover:hover) and (pointer:fine){
+ #gameShell #panel .v24-events-panel .v24-event-choice:not([aria-pressed="true"]):hover{
+  border-color:#B49A66;
+ }
+}
+@media (max-width:560px){
+ #gameShell #panel .v24-events-panel .v24-event-selection{
+  grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;
+ }
+}
+@media (max-width:460px){
+ #gameShell #panel .v24-events-panel .v24-event-hero-art{height:112px;max-height:112px}
+ #gameShell #panel .v24-events-panel .v24-event-hero-copy{
+  position:static;grid-template-columns:minmax(0,1fr);gap:3px;
+  padding:8px 10px 10px;border-top:2px solid #231F2E;background:#142620;
+ }
+ #gameShell #panel .v24-events-panel .events-store-btn{
+  grid-column:1;grid-row:auto;width:100%;margin-top:5px;min-height:40px;height:40px;
+ }
+}
+
+/* ---- 8. Kho (Inventory): sculpted header, zero-clip tabs, compact pixel cards ---- */
+#gameShell #panel .inv-summary-strip{
+ display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:8px 10px;
+ border:2px solid #231F2E;border-radius:4px;
+ background:linear-gradient(180deg,rgba(20,38,32,.88) 0%,rgba(20,38,32,.96) 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.26),0 2px 0 rgba(20,38,32,.68);
+}
+#gameShell #panel .inv-stat-card + .inv-stat-card{
+ padding-left:14px;border-left:2px solid rgba(35,31,46,.85) !important;
+ box-shadow:inset 1px 0 0 rgba(180,154,102,.2) !important;
+}
+#gameShell #panel .inv-stat-copy small{
+ font:700 10px/1.1 var(--gp-body);letter-spacing:.08em;color:#A6B1AE;
+}
+#gameShell #panel .inv-stat-copy strong{
+ font:700 17px/1.15 var(--gp-display);color:#F5D69A;font-variant-numeric:tabular-nums;
+}
+#gameShell #panel .inv-stat-sub{font:600 11.5px/1.2 var(--gp-body);color:#A6B1AE;font-variant-numeric:tabular-nums}
+#gameShell #panel .inv-summary-strip .inv-quick-actions{gap:5px}
+#gameShell #panel .inv-summary-strip .inv-quick-actions .icon-btn{
+ width:38px;min-width:38px;height:38px;min-height:38px;border-radius:3px;
+ border:2px solid #231F2E;
+ background:linear-gradient(180deg,#24483F 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.32),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
+}
+
+/* Fix «Sản vật & Kỷ ... 17» truncation on desktop by letting tabs size to content */
+#gameShell #panel .inv-filter-bar{margin:0 0 10px}
+#gameShell #panel .inv-tabs{
+ display:flex;flex-wrap:nowrap;gap:5px;padding:0;overflow-x:auto;scrollbar-width:none;
+}
+#gameShell #panel .inv-tabs::-webkit-scrollbar{display:none}
+#gameShell #panel .inv-tab-btn{
+ flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-width:0;min-height:36px;height:36px;padding:0 10px;
+ border:2px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#24483F 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.28),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
+ color:#D6D8BF;font:700 12.5px/1 var(--gp-body);white-space:nowrap;
+}
+#gameShell #panel .inv-tab-name{overflow:visible;text-overflow:clip}
+#gameShell #panel .inv-tab-btn b{
+ padding:2px 5px;border-radius:2px;
+ background:rgba(35,31,46,.82);border:1px solid rgba(180,154,102,.24);
+ color:#F5D69A;font:700 11px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell #panel .inv-tab-btn[aria-pressed="true"]{
+ border-color:#231F2E;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%);
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -2px 0 #C97952,0 2px 0 #231F2E;
+ color:#231F2E;
+}
+#gameShell #panel .inv-tab-btn[aria-pressed="true"] b{
+ background:rgba(35,31,46,.16);border-color:rgba(35,31,46,.24);color:#231F2E;
+}
+@media (hover:hover) and (pointer:fine){
+ #gameShell #panel .inv-tab-btn:not([aria-pressed="true"]):hover{
+  border-color:#B49A66;color:#F5D69A;
+ }
+}
+@media (max-width:640px){
+ #gameShell #panel .inv-summary-strip{gap:10px;padding:7px 8px}
+ #gameShell #panel .inv-stat-card + .inv-stat-card{padding-left:10px}
+ #gameShell #panel .inv-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ #gameShell #panel .inv-tab-btn{min-height:40px;height:40px;padding:0 4px;gap:4px}
+}
+
+/* Inventory Section Headings & Sculpted Compact Pixel Cards (outranking legacy wizard-ui.css !important) */
+#gameShell #panel .inv-section{margin-bottom:14px}
+#gameShell #panel .inv-section-head{
+ margin:0 0 8px;padding:0 0 5px;border-bottom:1px solid rgba(180,154,102,.28);
+}
+#gameShell #panel .inv-section-head .journey-kicker{
+ font:700 10px/1.1 var(--gp-body);letter-spacing:.08em;color:#A6B1AE;
+}
+#gameShell #panel .inv-section-head h3{margin:2px 0 0;font:700 15px/1.15 var(--gp-display);color:#F5D69A}
+#gameShell #panel .inv-section-count{
+ padding:3px 7px;border-radius:3px;border:1px solid rgba(180,154,102,.38);
+ background:#142620;color:#F5D69A;font:700 11px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell #panel .inv-visual-grid{
+ grid-template-columns:repeat(auto-fill,minmax(144px,1fr)) !important;gap:8px !important;
+}
+#gameShell #panel .inv-card{
+ position:relative;padding:16px 8px 8px !important;gap:3px;
+ border:2px solid #231F2E !important;border-radius:4px !important;
+ background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.28),inset 0 -2px 0 rgba(20,38,32,.96),0 3px 0 rgba(20,38,32,.7) !important;
+ transition:border-color .12s cubic-bezier(0.2,0,0,1);
+}
+@media (hover:hover) and (pointer:fine){
+ #gameShell #panel .inv-card:hover{
+  border-color:#B49A66 !important;
+  box-shadow:inset 0 1px 0 rgba(245,214,154,.36),inset 0 -2px 0 rgba(20,38,32,.96),0 3px 0 rgba(20,38,32,.78) !important;
+ }
+}
+#gameShell #panel .inv-card-top{
+ position:absolute;top:5px;right:5px;width:auto;z-index:1;pointer-events:none;
+}
+#gameShell #panel .inv-qty-pill{
+ padding:2px 6px;border:1.5px solid #231F2E;border-radius:2px;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 100%);
+ box-shadow:inset 0 1px 0 #E8F0ED,0 2px 0 rgba(20,38,32,.72);
+ color:#231F2E;font:700 11.5px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell #panel .inv-art-wrap{
+ width:56px;height:56px;margin:4px 0 2px;border-radius:3px;
+ border:2px solid #231F2E;
+ background:radial-gradient(ellipse at 50% 70%,rgba(113,147,75,.22),transparent 72%),#142620;
+ box-shadow:inset 0 0 0 1px rgba(180,154,102,.26),0 2px 0 #142620;
+}
+#gameShell #panel .inv-art-wrap .visual-slot{border:0;background:none;box-shadow:none}
+#gameShell #panel .inv-item-title{
+ font:700 13px/1.2 var(--gp-display);color:#F5D69A;text-shadow:0 1px 0 #231F2E;
+}
+#gameShell #panel .inv-kind-tag{
+ padding:0;margin-bottom:4px;border:0;border-radius:0;background:transparent;
+ color:#A6B1AE;font:600 11px/1.2 var(--gp-body);
+}
+#gameShell #panel .inv-card-action{
+ width:100%;min-width:0;min-height:34px !important;height:34px;
+ margin-top:auto;padding:0 8px !important;
+ border:2px solid #231F2E !important;border-radius:3px !important;
+ background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.38),inset 0 -2px 0 #142620,0 2px 0 #231F2E !important;
+ color:#F5D69A !important;font:700 12px/1 var(--gp-body) !important;
+}
+#gameShell #panel .inv-card-action:active:not(:disabled){
+ transform:translateY(2px);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.32),0 1px 0 #231F2E !important;
+}
+@media (hover:hover) and (pointer:fine){
+ #gameShell #panel .inv-card-action:hover:not(:disabled){
+  background:linear-gradient(180deg,#71934B 0%,#3F6A45 100%) !important;
+  border-color:#B49A66 !important;color:#E8F0ED !important;
+ }
+}
+
+/* Comfortable touch targets on phones & coarse pointers (preserve tablet multi-column grid) */
+@media (max-width:480px){
+ #gameShell :is(#panel,.store-popover) .store-cards-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+ }
+ #gameShell #panel .inv-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:7px !important}
+}
+@media (max-width:480px),(pointer:coarse){
+ #gameShell :is(#panel,.store-popover) .store-tabs:is(.store-popover *) .gp-tab{
+  flex:0 0 auto;min-height:40px;height:40px;padding:0 9px 0 7px;
+ }
+ #gameShell :is(#panel,.store-popover) .store-card .store-bundle-chip{min-height:32px;height:32px}
+ #gameShell :is(#panel,.store-popover) .gp-stepper{height:38px;grid-template-columns:36px minmax(0,1fr) 36px}
+ #gameShell :is(#panel,.store-popover) .gp-stepper .gp-step{width:36px;min-width:36px}
+ #gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action){min-height:40px;height:40px}
+ #gameShell #panel .inv-card-action{min-height:40px !important;height:40px}
+}
+@media (max-width:359px){
+ #gameShell :is(#panel,.store-popover) .gp-stepper{grid-template-columns:32px minmax(0,1fr) 32px}
+ #gameShell :is(#panel,.store-popover) .gp-stepper .gp-step{width:32px;min-width:32px}
+}
+
+/* ---- 9. Reduced motion & paused motion safety ---- */
 @media (prefers-reduced-motion:reduce){
  #gameShell .hud-btn>.px-icon,#gameShell .camera-tools button>.px-icon,#gameShell .hud .hud-level,
  #gameShell .hud .hud-res,#gameShell .hud .next-goal,#gameShell #playDock .primary,
  #gameShell #playDock .tool:before,#gameShell #playDock .tool .tool-glyph,#gameShell #playDock .dock-toggle,
- #gameShell #panel[data-view=menu] .garden-menu-medal{transition:none}
+ #gameShell #panel[data-view=menu] .garden-menu-medal,
+ #gameShell :is(#panel,.store-popover) .store-card.gp-tile,
+ #gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action),
+ #gameShell #panel .inv-card{transition:none}
 }
 .motion-paused #gameShell .hud-btn>.px-icon,.motion-paused #gameShell #playDock .tool:before,
-.motion-paused #gameShell #panel[data-view=menu] .garden-menu-medal{transition:none}
+.motion-paused #gameShell #panel[data-view=menu] .garden-menu-medal,
+.motion-paused #gameShell :is(#panel,.store-popover) .store-card.gp-tile,
+.motion-paused #gameShell #panel .inv-card{transition:none}

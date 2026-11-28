@@ -556,30 +556,34 @@ export function createPanels(ctx){
   events(){
    const s=getState();
    const ev=ctx.getEvent?.()??{id:"event_halloween"};
-   if(ctx.openStore)body.append(iconButton("shop","Mở Cửa hàng lễ hội",()=>{close();ctx.openStore("festival");},{text:"Cửa hàng lễ hội",class:"primary"}));
-   body.append(
-    renderEventsAndTasksSection({
-     E,
-     items,
-     state:s,
-     extra:ctx.getAchievementExtra?.()??{},
-     eventMode:ev.id,
-     onSelectEvent:eventId=>{ctx.onSelectEvent?.(eventId);refresh();},
-     onApplyEventTheme:cfg=>{ctx.onApplyEventTheme?.(cfg);refresh();},
-     onClaimEventMilestone:mId=>{ctx.onClaimEventMilestone?.(mId);refresh();},
-     onClaimDailyQuest:qId=>{ctx.onClaimDailyQuest?.(qId);refresh();},
-     onClaimGrandChest:()=>{ctx.onClaimGrandChest?.();refresh();},
-     onRouteQuest:route=>{
-      if(route==="craft")show("craft");
-      else if(route==="creature")show("creatures");
-      else if(route==="tour")show("tour");
-      else if(route==="events")refresh();
-      else{close();ctx.focusPlot?.(0);}
-     },
-     onPetCreature:speciesId=>{ctx.onPetCreature?.(speciesId);refresh();},
-     onClaimAffinityGift:giftId=>{ctx.onClaimAffinityGift?.(giftId);refresh();},
-    })
-   );
+   const section=renderEventsAndTasksSection({
+    E,
+    items,
+    state:s,
+    extra:ctx.getAchievementExtra?.()??{},
+    eventMode:ev.id,
+    onSelectEvent:eventId=>{ctx.onSelectEvent?.(eventId);refresh();},
+    onApplyEventTheme:cfg=>{ctx.onApplyEventTheme?.(cfg);refresh();},
+    onClaimEventMilestone:mId=>{ctx.onClaimEventMilestone?.(mId);refresh();},
+    onClaimDailyQuest:qId=>{ctx.onClaimDailyQuest?.(qId);refresh();},
+    onClaimGrandChest:()=>{ctx.onClaimGrandChest?.();refresh();},
+    onRouteQuest:route=>{
+     if(route==="craft")show("craft");
+     else if(route==="creature")show("creatures");
+     else if(route==="tour")show("tour");
+     else if(route==="events")refresh();
+     else{close();ctx.focusPlot?.(0);}
+    },
+    onPetCreature:speciesId=>{ctx.onPetCreature?.(speciesId);refresh();},
+    onClaimAffinityGift:giftId=>{ctx.onClaimAffinityGift?.(giftId);refresh();},
+   });
+   if(ctx.openStore){
+    const storeBtn=iconButton("shop","Mở Cửa hàng lễ hội",()=>{close();ctx.openStore("festival");},{text:"Cửa hàng lễ hội",class:"primary events-store-btn"});
+    const heroCopy=section.querySelector(".v24-event-hero-copy");
+    if(heroCopy)heroCopy.append(storeBtn);
+    else body.append(storeBtn);
+   }
+   body.append(section);
   },
 
   profile(){
