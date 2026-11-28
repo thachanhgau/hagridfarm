@@ -268,8 +268,9 @@ html,body{font-family:var(--gp-body)}
 #gameShell #playDock #creatureDock #petProgress::-moz-progress-bar{background:#FFC36B}
 
 /* ---- 3. Bottom Diamond-Medallion Brass Tool Belt: crisp pixel SVG diamonds + brass clasp ---- */
+.dock-collapsed #gameShell #playDock{max-width:540px}
 #gameShell #playDock .dock-rail{
- width:min(100%,484px);
+ width:min(100%,540px);
  border:2px solid #B49A66;border-radius:4px;
  background:
   linear-gradient(#F5D69A,#B49A66) 4px 4px/4px 4px no-repeat,
@@ -281,8 +282,8 @@ html,body{font-family:var(--gp-body)}
  box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(245,214,154,.26),inset 0 -3px 0 #142620,0 4px 0 rgba(20,38,32,.92),0 10px 24px rgba(20,38,32,.6);
 }
 #gameShell #playDock .dock-rail:before,#gameShell #playDock .dock-rail:after{display:none}
-#gameShell #playDock .tools{padding:5px 8px;margin-right:48px;gap:4px}
-#gameShell #playDock .tool{font-family:var(--gp-body)}
+#gameShell #playDock .tools{padding:5px 10px 5px 8px;margin-right:54px;gap:4px}
+#gameShell #playDock .tool{font-family:var(--gp-body);flex:1 0 48px;min-width:48px}
 #gameShell #playDock .tool:before{
  top:3px;left:calc(50% - 20px);width:40px;height:40px;
  border:0;box-shadow:none;transform:none;
@@ -332,19 +333,23 @@ html,body{font-family:var(--gp-body)}
  color:#F5D69A;
  transition:transform .08s cubic-bezier(0.2,0,0,1);
 }
+#gameShell #playDock .dock-toggle:focus-visible{outline:2px solid #F5D69A;outline-offset:1px}
 #gameShell #playDock .dock-toggle:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(245,214,154,.24),0 1px 0 #231F2E}
 
+@media (max-width:540px){
+ #gameShell #playDock .tools:after{content:'';flex:0 0 8px}
+}
 @media (max-width:480px){
  #gameShell #playDock .tools{
-  padding:5px 8px;margin-right:46px;gap:3px;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
-  mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
+  padding:5px 8px;margin-right:52px;gap:3px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 10px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 10px),transparent 100%);
  }
  #gameShell #playDock .tools .tool{min-width:46px;flex:0 0 46px;padding:0}
  #gameShell #playDock .tool:before{width:36px;height:36px;left:calc(50% - 18px);top:4px}
  #gameShell #playDock .tool[aria-pressed=true]:before{top:2px}
  #gameShell #playDock .tool>span:not(.tool-glyph){font-size:9.5px;letter-spacing:-.02em}
- #gameShell #playDock .dock-toggle{right:4px;width:38px;min-width:38px}
+ #gameShell #playDock .dock-toggle{right:6px;width:38px;min-width:38px}
 }
 @media (max-height:450px) and (orientation:landscape){
  #gameShell #playDock .tool:before{width:34px;height:34px;left:calc(50% - 17px);top:3px;scale:1}
