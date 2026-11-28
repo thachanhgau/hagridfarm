@@ -27,8 +27,9 @@ const SURFACES={
  weatherGround:c=>{for(const w of weathers)drawV24Ground(c,{weatherMode:w,clock:1000,iso,stage,map:scene});},
 };
 const PINNED={
- boundaryFence:'2d23401c97b643d1a04d3943e03df0ef5695fa17a350c5bac7f2db60c37f1862',
- seasonalFence:'61d8ac6508d0ffd097fbab9ab26f292602fb70601baf9dea0a0bb454752e4866',
+ // Re-pinned 28/11/2026 on purpose: stageBoundary now encloses the dedicated «Vườn Bí Rợ» bay west of Hagrid's hut (PUMPKIN_BAY).
+ boundaryFence:'99dd9cbe187a5ac461f3a9aed812ae2679fc8d9402a33f865d387ead746160ec',
+ seasonalFence:'d402a53853ec5075df7f053c9345c33929fa5e63f1e78632c37dd47bde78cd6b',
  penFence:'84c09b6fd0b1801fdf9d24946236f523c323ca39cc466a4f22ad18ccd5f551f4',
  penHabitat:'80b5614e960374b880618a63c98d0dc3c5e7cd7a7fe802d17da64f6fe0e46e4c',
  plotBorder:'d2b8b0d904c4a6f86233dd7eab9a76821bcc3c73f11c19e30c4c66190fdf4d7a',

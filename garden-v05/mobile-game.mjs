@@ -531,21 +531,17 @@ function syncDuty(){syncWeather();const d=currentDuty(),now=Date.now();dutyChip.
   const owlDay='owlDay' in d?d.owlDay:localStorage.getItem('hagrid-duty-owl');
   if(soon&&!d.leave&&owlDay!==today&&owlShown!==today){owlShown=today;localStorage.setItem('hagrid-duty-owl',today);if('owlDay' in d)wallet.owl?.().catch(()=>{});audio.play('owl');message(todo?`🦉 Thư cú: vườn có ${todo} việc cần con ngay.`:`🦉 Thư cú: còn ${duration(next-now)} là vườn gặp chuyện.`,null,{label:'Xem',run:openDuty});}
  }catch{}}
-// Mở rộng 2 B «Bí rợ bự chảng» (snapshot.pumpkin, level 30+): the patch beside the hut opens the care box; the day's
-// gnome on it throws like Part A and sends {action:'pumpkin', care:'gnome'}. Visiting: the host's weight and «Cổ vũ».
+// Mở rộng 2 B «Bí rợ bự chảng» (snapshot.pumpkin, level 30+): dedicated Vườn Bí Rợ bay west of Hagrid's hut opens the
+// care box; the day's gnome on it throws like Part A and sends {action:'pumpkin', care:'gnome'}. Visiting: «Cổ vũ».
 var pumpkinKit=null,pumpkinKitLoading=false; // var: draw() may run before this line
 function currentPumpkin(){return !activeTourSnapshot&&connected&&walletReady?wallet.snapshot?.pumpkin||null:null;}
 function pumpkinRender(){const host=activeTourSnapshot?.visit?.pumpkin,v=currentPumpkin();if(!host&&!v)return null;
  if(!pumpkinKit){if(!pumpkinKitLoading){pumpkinKitLoading=true;import('./garden-pumpkin.mjs?v=26.55').then(m=>{pumpkinKit=m;draw();}).catch(()=>{pumpkinKitLoading=false;});}return null;}
  if(host)return {kit:pumpkinKit,kg:host.kg,cracked:host.cracked,gnome:false,place:pumpkinPlace};
- const p=v.pumpkin;return {kit:pumpkinKit,kg:p?p.kg:null,cracked:!!p?.cracked,gnome:!!p&&!v.weighed&&!p.cracked&&!p.today?.includes('gnome')&&!gnomeHidden.has('pumpkin'),place:pumpkinPlace};}
-// The renderer asks for this garden's patch on the layout it just applied: the ground rules of a 2×2 decoration
-// (decorSpotProblem: built plots, pens, decorations, scenery, paths, fence), searched again only when the ground changes.
-let pumpkinPatchKey='',pumpkinPatchAt=null;
-function pumpkinPlace(map,stage,state,decorations){
- const key=JSON.stringify([stage?.id,stage?.pond,state?.layout,state?.built,state?.construction,state?.plots?.length,state?.decorations,state?.decorationRotations,decorations]);
- if(key!==pumpkinPatchKey){pumpkinPatchKey=key;pumpkinPatchAt=pumpkinKit.pumpkinPatchFor((c,r)=>decorSpotProblem(c,r,{map,stage,state,decorations,itemId:'pumpkin_patch',footprint:[2,2]}));}
- return pumpkinPatchAt;}
+ const p=v.pumpkin,careDue=!!p&&!v.weighed&&!p.cracked&&(p.today?.length||0)<4;
+ return {kit:pumpkinKit,kg:p?p.kg:null,cracked:!!p?.cracked,weighed:!!v.weighed,claim:Boolean(v.claimWeek),careDue,gnome:!!p&&!v.weighed&&!p.cracked&&!p.today?.includes('gnome')&&!gnomeHidden.has('pumpkin'),place:pumpkinPlace};}
+let pumpkinPatchAt=null;
+function pumpkinPlace(){return pumpkinPatchAt=pumpkinKit.PUMPKIN_PATCH;}
 // Section 4 «Công trình chung» + «Thẻ tem cú» (snapshot.works on a read and after a gift; snapshot.stamps always): the week's
 // finished parts stand beside the hut in every garden (the viewer's own week, also on a visit); a tap opens the frame.
 var worksKit=null,worksKitLoading=false; // var: draw() may run before this line
@@ -599,10 +595,15 @@ function frameNotice(){const v=wallet?.snapshot?.flooFrames;if(!connected||!wall
  d.append(el('h2',{text:'Khung Floo mới'}),el('div',{class:'frame-notice-bubble','data-frame':f.key,'aria-hidden':'true'},[el('strong',{text:letterName()||'Con'}),el('span',{text:'Chào cả nhà Mạng Floo!'})]),el('p',{text:`Con đã có ${f.label}. Đeo lên để cả Mạng Floo cùng thấy.`}),
   button('Đeo ngay',()=>{close();flooFrame.wear(f.key,true);},{class:'primary'}),button('Để sau',close,{class:'frame-notice-later'}));
  d.addEventListener('cancel',e=>{e.preventDefault();close();});closeOnBackdrop(d,close);document.body.append(d);d.showModal();}
-function openPumpkinBox(tab){if(!pumpkinKit||!currentPumpkin())return;audio.play('care');
- pumpkinKit.openPumpkin({frame:flooFrame,view:currentPumpkin(),getView:currentPumpkin,dayKey:new Date(Date.now()+serverOffset+7*3600000).toISOString().slice(0,10),inventory:()=>state.inventory,
+function focusPumpkinYard(){const xy=iso(-8.5,5.5);camera?.centerAt?.(xy[0],xy[1]-20,Math.max(1.15,camera?.scale?.()||1.15));}
+function openPumpkinBox(tab){const view=currentPumpkin();if(!view){message(connected?'Vườn Bí Rợ bự chảng mở từ cấp 30 — mỗi tuần gieo một hạt bí cạnh chòi bác Hagrid.':'Vườn Bí Rợ bự chảng dành cho thành viên HPVN từ cấp 30.');return;}
+ if(!pumpkinKit){import('./garden-pumpkin.mjs?v=26.55').then(m=>{pumpkinKit=m;draw();openPumpkinBox(tab);}).catch(()=>{});return;}
+ audio.play('care');
+ pumpkinKit.openPumpkin({frame:flooFrame,view,getView:currentPumpkin,dayKey:new Date(Date.now()+serverOffset+7*3600000).toISOString().slice(0,10),inventory:()=>state.inventory,
   claim:c=>serverClaim(c,'care').then(async r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));if(r.ok&&c.care==='claim')await wallet.frame('hagrid-bi-ro').catch(()=>null);/* the weekly frame goes on as it is won */draw();return r;}),board:d=>wallet.pumpkinBoard(d),cheer:target=>serverClaim({action:'pumpkin',care:'cheer',target},'care').then(r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));return r;}),admin:!!wallet?.snapshot?.saleAdmin,gnome:pumpkinGnomeHint},tab);}
-function pumpkinVisitTap(){const p=activeTourSnapshot?.visit?.pumpkin,t=activeTourSnapshot?.tour;if(!p||!pumpkinKit||!t)return;
+function pumpkinVisitTap(){const p=activeTourSnapshot?.visit?.pumpkin,t=activeTourSnapshot?.tour;if(!t)return;
+ if(!p){message(`Vườn của ${t.ownerName} tuần này chưa trồng Bí rợ bự chảng.`);return;}
+ if(!pumpkinKit)return;
  const cheer=()=>serverClaim({action:'pumpkin',care:'cheer',target:t.uid},'care').then(r=>{if(!r.ok)return;p.cheered=true;p.cheers=r.receipt?.pumpkin?.cheers??p.cheers+1;message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));});
  message(`Bí của ${t.ownerName} nặng ${pumpkinKit.kgText(p.kg)}${p.cracked?' · đã nứt':''} · ${p.cheers||0} lượt cổ vũ${p.cheered?' · hôm nay bạn đã cổ vũ':''}.`,null,p.cheered?null:{label:'Cổ vũ',run:cheer});}
 // Mở rộng 2 C «Hồ sâu về đêm» (snapshot.nightPond once the pond is dug): the visitors come from the VN clock
@@ -965,7 +966,7 @@ function followRoute(route,id){
  if(route==='owl'){wizard?.openLetter('owl');return;}
  if(route==='mail'){openMail();return;}
  if(route==='orders'||route==='cup'){hagridWork.open(route);return;}
- if(route==='pumpkin'){openPumpkinBox();return;}
+ if(route==='pumpkin'){focusPumpkinYard();openPumpkinBox();return;}
  if(route==='guests'){if(guestWho()&&!currentGuests()?.today?.met)guestTap();else openGuestBook();return;}
  if(route==='works'||route==='stamps'){openWorksBox(route==='stamps'?'stamps':'project');return;}
  if(route==='gnome'){camera?.overview();gnomeHint();return;}

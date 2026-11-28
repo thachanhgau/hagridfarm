@@ -11,7 +11,8 @@ test('scenic shoreline is deterministic and irregular without moving fenced land
  const north=outline.filter(([,r])=>r<POND_LAND.rowTop);
  assert.ok(north.length>15);
  assert.ok(new Set(north.map(([,r])=>r.toFixed(2))).size>10);
- assert.ok(outline.every(([c,r])=>c>=-5.5&&c<=45.5&&r>=-16&&r<=33.5));
+ assert.ok(outline.every(([c,r])=>c>=-10.5&&c<=45.5&&r>=-16&&r<=33.5));
+ assert.ok(outline.some(([c,r])=>c===-10.5&&r===2.5)&&outline.some(([c,r])=>c===-10.5&&r===8.5),'keeps Vườn Bí Rợ bay');
 });
 test('pond ground texture reaches the whole scenic skirt instead of stopping at the old rectangular extension',()=>{
  const map={terrainExtensions:[{col:-3,row:-3,width:39,height:40}]};

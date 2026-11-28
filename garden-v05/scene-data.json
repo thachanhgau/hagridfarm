@@ -752,9 +752,9 @@
     },
     {
       "id": "hut-meadow",
-      "col": -7,
+      "col": -12,
       "row": -3,
-      "width": 7,
+      "width": 12,
       "height": 15
     }
   ],

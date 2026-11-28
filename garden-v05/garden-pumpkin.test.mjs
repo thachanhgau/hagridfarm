@@ -57,24 +57,24 @@ test('the sowing day is never a missed dot (the server does not count it)', () =
  assert.deepEqual(tray.dots.slice(0, 4).map(d => d.state), ['empty', 'empty', 'miss', 'today']);
 });
 
-// Owner 20/11/2026: the V26.31 patch (row 9) sat on Nền 5. The home must pass the 2×2 decoration ground rules
-// (decorSpotProblem) with every plot slot and pen built, and a blocked home moves to the nearest free 2×2.
-test('the pumpkin patch home is free ground in a fully built garden, and moves off anything standing on it', async () => {
+// Dedicated «Vườn Bí Rợ» bay west of Hagrid's hut (PUMPKIN_BAY, cols −10.5…−5.5 × rows 2.5…8.5):
+// the 2×2 giant pumpkin bed lives permanently inside its own reserved bay, never displaced by plots or decorations.
+test('the giant pumpkin patch lives permanently inside the dedicated Vườn Bí Rợ bay beside Hagrid hut', async () => {
  const fs = await import('node:fs');
  globalThis.FARM_SCENE = structuredClone(JSON.parse(fs.readFileSync(new URL('./scene-data.json', import.meta.url))));
  globalThis.FARM_MOTION = JSON.parse(fs.readFileSync(new URL('./motion-data.json', import.meta.url)));
  const {PUMPKIN_PATCH: P, pumpkinPatchFor} = await import('./garden-pumpkin.mjs');
+ const {PUMPKIN_YARD, inPumpkinYard, GARDEN_STAGES} = await import('./garden-growth.mjs');
  const {decorSpotProblem} = await import('./decor-placement-ui.mjs');
- const {GARDEN_STAGES} = await import('./garden-growth.mjs');
  const map = FARM_SCENE, stage = GARDEN_STAGES.at(-1);
- const state = {plots: map.plots.map(() => ({})), built: [...map.plots.map((_, i) => `plot_${i + 1}`), ...map.pens.map(pen => pen.id)], decorations: []};
- const problem = (decorations, layout) => (c, r) => decorSpotProblem(c, r, {map, stage, state: {...state, layout}, decorations, itemId: 'pumpkin_patch', footprint: [2, 2]});
- assert.equal(problem({})(P.col + 1, P.row + 1), '');
- assert.deepEqual(pumpkinPatchFor(problem({})), P);
- // A cauldron on the home cells: the patch moves to the nearest free 2×2, clear of it.
- const decorations = {owned: ['decor_cauldron'], placements: ['decor_cauldron'], positions: {decor_cauldron: [P.col + 1, P.row + 1]}};
- const moved = pumpkinPatchFor(problem(decorations));
- assert.notDeepEqual(moved, P);
- assert.equal(problem(decorations)(moved.col + 1, moved.row + 1), '');
- assert.ok(Math.abs(moved.col - P.col) + Math.abs(moved.row - P.row) <= 4, JSON.stringify(moved));
+ assert.ok(inPumpkinYard(P.col - 0.5, P.row - 0.5));
+ assert.ok(inPumpkinYard(P.col + P.cols - 0.5, P.row + P.rows - 0.5));
+ assert.ok(P.col - 0.5 > PUMPKIN_YARD.col && P.col + P.cols - 0.5 < PUMPKIN_YARD.right, 'leaves margin inside the bay');
+ assert.ok(P.row - 0.5 > PUMPKIN_YARD.rowTop && P.row + P.rows - 0.5 < PUMPKIN_YARD.rowBottom, 'leaves north/south margin');
+ // Player decorations are blocked from entering Vườn Bí Rợ, and the pumpkin patch stays fixed regardless of yard decor.
+ assert.notEqual(decorSpotProblem(P.col + 1, P.row + 1, {map, stage, state: {plots: [], built: [], decorations: []}, decorations: {}, itemId: 'decor_cauldron'}), '');
+ assert.deepEqual(pumpkinPatchFor(() => 'busy'), P);
+ // The old grass spot (3, 8) beside the owl post is now completely free for normal decorations.
+ const full = {plots: map.plots.map(() => ({})), built: [...map.plots.map((_, i) => `plot_${i + 1}`), ...map.pens.map(pen => pen.id)], decorations: []};
+ assert.equal(decorSpotProblem(4, 9, {map, stage, state: full, decorations: {}, itemId: 'decor_cauldron'}), '');
 });

@@ -3,21 +3,14 @@
 // sends {action:'pumpkin', care, item?, target?}. «Đuổi ma lùm» is Part A's throw on the gnome sitting on the patch.
 import {el,closeOnBackdrop,itemDisplayName} from './ui-utils.mjs?v=26.55';
 import {iconButton} from './pixel-icons.mjs?v=26.55';
+import {PUMPKIN_BED} from './garden-pumpkin-yard.mjs?v=26.55';
 
 const DAY = 86_400_000;
-// Hut yard, on the grass south-east of the owl post (col 1 row 8), just north of Nền 5: clear of the owl, Hagrid, every
-// plot and pen slot and every default decoration home. Cells are centred on whole numbers (cells 3–4 × 8–9). The V26.31
-// home (row 9) sat one row on Nền 5, so every garden with Thửa 5 had the mound on its crops (owner 20/11/2026).
-export const PUMPKIN_PATCH = Object.freeze({col: 3, row: 8, cols: 2, rows: 2});
-/** This garden's patch: the home, else the nearest 2×2 (rings out to 8 tiles) whose ground is free.
- * `problemAt(footCol, footRow)` is decorSpotProblem for a 2×2 item ('' = free); its foot is one cell south-east. */
-export function pumpkinPatchFor(problemAt) {
- const P = PUMPKIN_PATCH;
- for (let ring = 0; ring <= 8; ring++) for (let dr = -ring; dr <= ring; dr++) for (let dc = -ring; dc <= ring; dc++) {
-  if (Math.max(Math.abs(dc), Math.abs(dr)) === ring && !problemAt(P.col + dc + 1, P.row + dr + 1)) return {...P, col: P.col + dc, row: P.row + dr};
- }
- return P;
-}
+// Dedicated «Vườn Bí Rợ» bay west of Hagrid's hut (garden-growth PUMPKIN_BAY, cols −10.5…−5.5 × rows 2.5…8.5):
+// permanent 2×2 giant pumpkin bed, always clear of plots, pens, Fang, Hagrid, and player decorations.
+export const PUMPKIN_PATCH = PUMPKIN_BED;
+/** This garden's giant pumpkin bed: permanently centred inside the dedicated Vườn Bí Rợ bay beside Hagrid's hut. */
+export function pumpkinPatchFor() { return PUMPKIN_PATCH; }
 export const CARE_LABEL = Object.freeze({water: 'Tưới', cover: 'Che sương', gnome: 'Đuổi ma lùm', feed: 'Bón'});
 export const DAY_NAMES = Object.freeze(['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
 const CUP_LABEL = ['Cúp vàng', 'Cúp bạc', 'Cúp đồng'];
@@ -150,7 +143,7 @@ function boardTab(board, which, acp, cheerRow) {
 function guideTab(view) {
  const level = view?.unlockLevel || 30;
  return [rows(['Việc', 'Cách làm và kết quả'], [
-  ['Khi nào có', `Từ cấp ${level}. Mỗi tuần từ 0 giờ thứ Hai tới 20 giờ Chủ nhật giờ Việt Nam có một ô bí cạnh chòi bác Hagrid; gieo miễn phí một hạt mỗi tuần, bí nặng 40 kg lúc gieo.`],
+  ['Khi nào có', `Từ cấp ${level}. Mỗi tuần từ 0 giờ thứ Hai tới 20 giờ Chủ nhật giờ Việt Nam có khu Vườn Bí Rợ riêng cạnh chòi bác Hagrid; gieo miễn phí một hạt mỗi tuần, bí nặng 40 kg lúc gieo.`],
   ['Tưới', 'Mỗi ngày một lần, tốn 1 nước tưới thường, bí nặng thêm 6 tới 10 kg.'],
   ['Che sương', 'Mỗi ngày một lần, không tốn gì, bí nặng thêm 6 tới 10 kg.'],
   ['Đuổi ma lùm', 'Mỗi ngày có một con ma lùm ngồi trên bí. Giữ nó, kéo tay quay một vòng rồi thả như khi dọn ma lùm; bí nặng thêm 6 tới 10 kg.'],

@@ -128,6 +128,8 @@ export function collectLightSources(objects = []) {
       }
     } else if (obj.kind === 'asset' && obj.type === 'prop' && obj.id === 'hut') {
       lights.push({ id: 'hut', x: x - 8, y: y - 54, radius: 92, color: [255, 194, 102] });
+    } else if (obj.kind === 'pumpkin-post') {
+      lights.push({ id: obj.id, x, y: y - 50, radius: 64, color: [255, 194, 102] });
     } else if (obj.kind === 'festival') {
       const spec = obj.hero ? (obj.id === 'hero-yule' ? {radius:94,offsetY:-70,color:[255,207,126]} : obj.id === 'hero-halloween' ? {radius:64,offsetY:-23,color:[255,167,84]} : null) : STORE_DECOR_LIGHTS[obj.asset?.id];
       if (spec) lights.push({id:obj.id,x,y:y+spec.offsetY,radius:spec.radius,color:spec.color});

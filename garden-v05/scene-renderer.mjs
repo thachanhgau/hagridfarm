@@ -19,6 +19,7 @@ import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=26.55';
 import {drawGardenPathDetails} from './garden-path-details.mjs?v=26.55';
 import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=26.55';
 import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=26.55';
+import {PUMPKIN_BED,drawPumpkinYardGround,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=26.55';
 import {groundStore} from './ground-store.mjs?v=26.55';
 import {FESTIVAL_FILES,festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=26.55';
 import {drawV24Ground} from './garden-v24-scenery.mjs?v=26.55';
@@ -33,7 +34,7 @@ import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=26.55';
 import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=26.55';
 import {drawNaturalMeadow} from './meadow-ground.mjs?v=26.55';
 import {insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=26.55';
-import {EDGE_LAYOUT,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=26.55';
+import {EDGE_LAYOUT,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,inPumpkinYard,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=26.55';
 import {earnedDecorArt,earnedDecorFiles,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=26.55';
 import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=26.55';
 import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=26.55';
@@ -1145,7 +1146,7 @@ export async function createGarden(canvas, options = {}) {
     // Ground snow on the GPU, same pixels: Chrome ~1 s → ~50 ms. Safari (GestureEvent: every iOS browser) keeps the CPU
     // loop, measured faster there (iPhone 17 Simulator, 16/11/2026). ponytail: re-measure on a real iPhone if Safari lags.
     weatherizeCanvas(cachedCanvas,'ground',activeWeather,activeSnowDepth,kit,layerDensity,typeof GestureEvent==='undefined');
-    if(withForest)drawCottageGround(cachedContext,{iso,weatherMode:activeWeather});
+    if(withForest){drawCottageGround(cachedContext,{iso,weatherMode:activeWeather});drawPumpkinYardGround(cachedContext,{iso,weatherMode:activeWeather});}
     if (withForest) {
       // Existing perimeter placements and the stage's unopened grove both
       // live on the forest floor, outside the clipped active meadow.
@@ -2106,7 +2107,7 @@ export async function createGarden(canvas, options = {}) {
     if (norbert) elfList.push(norbert);
     const fx = propsVisible && friends ? friends.friendObjects(iso, clock, options.now, elfList, {night: atmosphereMode === 'night', winter: !!activeWinter, cheering, all: options.allFriends, blocked}) : [];
     if (propsVisible && xmasKit) fx.push(...xmasKit.hearthObjects(iso, options.xmas, elfList, {clock, decorations: options.decorations})); // December hearth, vớ, egg; S7 part 2 by date
-    const objects = [...boundaryFence, ...(hasEdge && propsVisible && options.orchard ? orchardObjects(options.orchard, logicalNow) : []), ...wizList, ...elfList, ...fx, ...storeDecorationObjects];
+    const objects = [...boundaryFence, ...(propsVisible ? pumpkinYardObjects(iso, activeWeather) : []), ...(hasEdge && propsVisible && options.orchard ? orchardObjects(options.orchard, logicalNow) : []), ...wizList, ...elfList, ...fx, ...storeDecorationObjects];
     if (propsVisible) {
       for (const prop of map.objects ?? []) {
         // Legacy edge-tree anchors straddled the fence; the bounded forest layers own trees now.
@@ -2291,23 +2292,56 @@ export async function createGarden(canvas, options = {}) {
         else gnomes.kit.drawGnome(context, x, y, 1);
       }});
     }
-    // Mở rộng 2 B: the week's pumpkin on its 2×2 patch beside the hut (art: kit.pumpkinFile, else drawn by code); the
-    // day's «Đuổi ma lùm» gnome sits on it and throws like a toss gnome (gnomeHits key 'pumpkin').
+    // Mở rộng 2 B: the week's pumpkin on its dedicated 2×2 bed inside Vườn Bí Rợ west of Hagrid's hut
+    // (art: kit.pumpkinFile, else drawn by code); the day's «Đuổi ma lùm» gnome sits on it (gnomeHits key 'pumpkin').
     if (pumpkin) {
       const P = pumpkin.patch, [x, y] = iso(P.col + (P.cols - 1) / 2, P.row + (P.rows - 1) / 2).map(Math.round);
       const file = pumpkin.kit.pumpkinFile(pumpkin.kg, pumpkin.cracked);
-      objects.push({kind: 'pumpkin', id: 'pumpkin', xy: [x, y], draw: () => {
-        if (imageFor(file)) drawAsset({...pumpkin.kit.PUMPKIN_FRAME, file}, x, y);
-        else pumpkin.kit.drawPumpkin(context, x, y, pumpkin.kg, pumpkin.cracked);
-      }});
+      objects.push({
+        kind: 'pumpkin',
+        id: 'pumpkin',
+        xy: [x, y],
+        cellA: [P.col - 0.5, P.row - 0.5],
+        cellB: [P.col + P.cols - 0.5, P.row + P.rows - 0.5],
+        draw: () => {
+          if (imageFor(file)) drawAsset({...pumpkin.kit.PUMPKIN_FRAME, file}, x, y);
+          else pumpkin.kit.drawPumpkin(context, x, y, pumpkin.kg, pumpkin.cracked);
+        },
+      });
       if (pumpkin.gnome && gnomes?.kit) {
         const gx = x + 18, gy = y - 6, tick = animationClock && clock ? animationClock : 0, gfile = gnomes.kit.gnomeFile('gnome_common', Math.floor(tick / 300) % 2 ? 'wriggle-2' : 'wriggle-1');
         gnomeHits.push({key: 'pumpkin', xy: [gx, gy]});
-        objects.push({kind: 'gnome', id: 'gnome:pumpkin', xy: [gx, gy + 1], draw: () => {
+        objects.push({kind: 'gnome', id: 'gnome:pumpkin', xy: [gx, gy + 1], feet: [P.col + P.cols - 0.5, P.row + P.rows - 0.5], draw: () => {
           if (imageFor(gfile)) drawAsset({...gnomes.kit.GNOME_FRAME, file: gfile}, gx, gy);
           else gnomes.kit.drawGnome(context, gx, gy, tick);
         }});
       }
+    }
+    if (options.plotNames !== false && propsVisible) {
+      const bed = pumpkin?.patch ?? PUMPKIN_BED;
+      const [sx, sy] = iso(bed.col + 0.85, bed.row + bed.rows + 0.25).map(Math.round);
+      const px = Math.ceil(11 * labelScale);
+      let parts, rule = null;
+      if (pumpkin) {
+        if (pumpkin.claim) {
+          parts = [['Bí rợ', '#FFC36B'], [' · Nhận thưởng', '#FFC36B']];
+          rule = '#FFC36B';
+        } else if (pumpkin.kg === null) {
+          parts = [['Vườn Bí Rợ', pumpkin.weighed ? '#F5D69A' : '#FFC36B'], [pumpkin.weighed ? ' · Đã cân' : ' · Gieo bí', pumpkin.weighed ? '#A6B1AE' : '#FFC36B']];
+          rule = pumpkin.weighed ? null : '#FFC36B';
+        } else if (pumpkin.cracked) {
+          parts = [['Bí rợ', '#F5D69A'], [` · ${pumpkin.kit.kgText(pumpkin.kg)} · nứt`, '#A6B1AE']];
+        } else if (pumpkin.weighed) {
+          parts = [['Bí rợ', '#F5D69A'], [` · ${pumpkin.kit.kgText(pumpkin.kg)}`, '#A6B1AE']];
+        } else {
+          parts = [['Bí rợ', pumpkin.careDue ? '#FFC36B' : '#F5D69A'], [` · ${pumpkin.kit.kgText(pumpkin.kg)}`, pumpkin.careDue ? '#FFC36B' : '#F5D69A']];
+          if (pumpkin.careDue) rule = '#FFC36B';
+        }
+      } else {
+        const locked = Number(state?.level || 1) < 30;
+        parts = [['Vườn Bí Rợ', locked ? '#A6B1AE' : '#F5D69A'], [locked ? ' · Lv 30' : '', '#A6B1AE']];
+      }
+      objects.push({kind: 'sign', id: 'sign:pumpkin', xy: [sx, sy], feet: [bed.col + 0.85, bed.row + bed.rows + 0.25], draw: ctx => plotSign(ctx, parts, sx, sy, px, rule)});
     }
     // Section 4: each finished part of the week's project on its own 2×2 beside the hut (nothing drawn until its art loads).
     works?.spots.forEach((P, i) => {
@@ -2480,9 +2514,12 @@ export async function createGarden(canvas, options = {}) {
       const b = a.bounds ?? {x: 0, y: 0, w: a.width, h: a.height}, left = xy[0] - a.pivotX + b.x, top = xy[1] - a.pivotY + b.y;
       if (world.x >= left && world.x <= left + b.w && world.y >= top && world.y <= top + b.h) return {kind: 'pond', itemId: 'scene:pond'};
     }
-    // Cells are centred on whole numbers: the patch ground runs from col − 0.5 to col + cols − 0.5.
-    const patch = lastPumpkin?.patch;
-    if (patch && tapCol >= patch.col - 0.5 && tapCol < patch.col + patch.cols - 0.5 && tapRow >= patch.row - 0.5 && tapRow < patch.row + patch.rows - 0.5) return {kind: 'pumpkin'};
+    // Dedicated «Vườn Bí Rợ» bay west of Hagrid's hut: tapping anywhere inside the bay or on the giant pumpkin opens it.
+    const patch = lastPumpkin?.patch ?? PUMPKIN_BED;
+    const [pkX, pkY] = iso(patch.col + (patch.cols - 1) / 2, patch.row + (patch.rows - 1) / 2);
+    if (inPumpkinYard(tapCol, tapRow)
+      || (tapCol >= patch.col - 0.5 && tapCol < patch.col + patch.cols - 0.5 && tapRow >= patch.row - 0.5 && tapRow < patch.row + patch.rows - 0.5)
+      || (Math.abs(world.x - pkX) <= 60 && world.y >= pkY - 104 && world.y <= pkY + 24)) return {kind: 'pumpkin'};
     // A part is a tall sprite (the lantern gate rises ~1.5 cells): its ground cells or the body drawn above them open the frame.
     // ponytail: a fixed body box (±44 px, 104 px up) instead of per-pixel alpha; tighten per part if a neighbour's tap is stolen.
     if (lastWorks?.spots.some(P => {

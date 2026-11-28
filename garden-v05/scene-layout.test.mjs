@@ -172,7 +172,7 @@ test('renderer remaps built and unbuilt slots, then restores identity without dr
   garden.render(state, {now, clock: now, propsVisible: false});
   const fenceIds = garden.order().filter(object => object.id.startsWith('boundary:')).map(object => object.id);
   assert.equal(garden.growthStage().id,6,'legacy moved buildings expand the visible frontier');
-  assert.equal(fenceIds.length,83,'the complete perimeter includes the greenhouse rear recess');
+  assert.equal(fenceIds.length,90,'the complete perimeter includes the greenhouse rear recess and Vườn Bí Rợ bay');
   assert.equal(new Set(fenceIds).size, fenceIds.length, 'keepsakes must not duplicate the perimeter fence');
   assert.deepEqual([garden.map.plots[0].col, garden.map.plots[0].row], [authored.plots[11].col, authored.plots[11].row]);
   assert.deepEqual([garden.map.plots[11].col, garden.map.plots[11].row], [authored.plots[0].col, authored.plots[0].row]);

@@ -3,16 +3,19 @@ import assert from 'node:assert/strict';
 import scene from './scene-data.json' with {type:'json'};
 import {newGame,testProfile} from './progression-engine.mjs';
 import {createBoundaryFence} from './garden-landscape.mjs';
-import {EDGE_STAGE,inEdgeStrip,fitBounds,pastureSpot,treeStage,EDGE_LAYOUT,GARDEN_STAGES,GREENHOUSE_BAY,gardenStage,stageContains,stageBoundary,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=24.9.65';
+import {EDGE_STAGE,inEdgeStrip,fitBounds,pastureSpot,treeStage,EDGE_LAYOUT,GARDEN_STAGES,GREENHOUSE_BAY,PUMPKIN_BAY,PUMPKIN_YARD,inPumpkinYard,gardenStage,stageContains,stageBoundary,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=24.9.65';
 const area=stage=>{const p=stageBoundary(stage);return Math.abs(p.reduce((sum,a,i)=>{const b=p[(i+1)%p.length];return sum+a[0]*b[1]-b[0]*a[1]},0))/2;};
 test('seven monotone spatial chapters grow from a quarter-sized starter yard',()=>{
  assert.deepEqual(GARDEN_STAGES.map(s=>s.level),[1,10,24,48,72,100,110]);
  assert.ok(area(GARDEN_STAGES[0])<area(GARDEN_STAGES.at(-1))*.3);
  for(let i=1;i<GARDEN_STAGES.length;i++){
   assert.ok(area(GARDEN_STAGES[i])>area(GARDEN_STAGES[i-1]));
-   // The greenhouse bay is scenery behind the north fence, not buildable land.
-  for(const p of stageBoundary(GARDEN_STAGES[i-1]).filter(p=>!GREENHOUSE_BAY.includes(p)))assert.ok(stageContains(GARDEN_STAGES[i],...p));
+   // The greenhouse bay and dedicated Vườn Bí Rợ bay are reserved homestead bays, not buildable land.
+  for(const p of stageBoundary(GARDEN_STAGES[i-1]).filter(p=>!GREENHOUSE_BAY.includes(p)&&!PUMPKIN_BAY.includes(p)))assert.ok(stageContains(GARDEN_STAGES[i],...p));
  }
+ assert.ok(inPumpkinYard(-8.5,5.5)&&!inPumpkinYard(-4,5.5));
+ assert.equal(stageContains(GARDEN_STAGES.at(-1),-8.5,5.5),false,'player decorations stay out of Vườn Bí Rợ');
+ assert.equal(PUMPKIN_YARD.col,-10.5);
 });
 test('every level transition includes all buildable plots and pens without editing state',()=>{
  for(let level=1;level<=100;level++){

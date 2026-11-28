@@ -84,7 +84,7 @@ export const GUIDE = Object.freeze([
   // Section 4 (22/11/2026): the weekly shared project (the stamp card's lesson sits at level 6).
   L('works', 30, 'Công trình chung', 'Mỗi tuần bác Hagrid giao cả diễn đàn một công trình; góp sản vật từ Kho cho ba mốc chung, đủ phần của mình thì nhận món trang trí giữ mãi.',
     ['#nextGoal'], f => f.ev.has('works'), f => f.connected && f.works),
-  L('pumpkin', 30, 'Bí rợ bự chảng', 'Mỗi tuần một hạt bí ở luống cạnh chòi; ngày nào cũng chăm, 20 giờ Chủ nhật cân bí lấy giải.',
+  L('pumpkin', 30, 'Bí rợ bự chảng', 'Mỗi tuần một hạt bí ở khu Vườn Bí Rợ riêng cạnh chòi bác Hagrid; ngày nào cũng chăm, 20 giờ Chủ nhật cân bí lấy giải.',
     [], f => f.ev.has('pumpkin') || f.pumpkin, f => f.connected),
   L('gift', 30, 'Tặng đồ', 'Ghé vườn bạn rồi bấm Tặng đồ: món rời Kho ngay, bạn nhận ở Hòm thư cú.',
     ['#menuButton'], f => f.ev.has('gift'), f => f.connected),
