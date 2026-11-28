@@ -3,7 +3,7 @@
 // tour mode (read only) and «Chăm giúp» takes 15 minutes off its growing crops, 3 gardens a day.
 // Owner 01/11/2026: one grid of bare rows, gardens that can be helped first, «Thăm liên tục» walks
 // them one after another from the banner (‹ ›), the host is told who helped, and a burning garden shows it.
-import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=26.55';
+import {el, button, closeOnBackdrop, num} from './ui-utils.mjs?v=26.55';
 import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=26.55';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.55';
 import {pixelIcon} from './pixel-icons.mjs?v=26.55';
@@ -98,7 +98,7 @@ let lastTab = 'recent'; // the panel re-renders after a wallet write (a «Giúp�
 export const VISIT_TABS = Object.freeze([['recent', 'Gần đây'], ['friends', 'Bạn vườn'], ['visitors', 'Ai ghé tôi'], ['liked', 'Nhiều tim']]);
 const EMPTY = {recent: 'Chưa có vườn nào khác.', friends: 'Chưa có bạn vườn.', visitors: 'Chưa ai ghé vườn con.', liked: 'Chưa vườn nào được thả tim.', search: 'Không thấy thành viên này.'};
 
-const KIND_ICON = {help: 'care', note: 'quill', like: 'heart', 'fire-out': 'water', visit: 'floo', gift: 'chest', thanks: 'heart_gold'};
+const KIND_ICON = {help: 'care', note: 'quill', like: 'heart', 'fire-out': 'water', visit: 'floo', gift: 'chest', thanks: 'heart_gold', trade: 'shop'};
 
 /** «Tim vàng» (Cú nhờ việc, 22/11/2026): a helper's count on the garden card, show-off only. Null at 0. */
 export function goldHeartChip(n) {
@@ -203,6 +203,12 @@ export function mailLine(m, label = id => id) {
     case 'note': return `nhắn: «${m.text || ''}»`;
     case 'like': return 'thả tim vườn con';
     case 'fire-out': return m.price ? `dập lửa giúp · ${m.price} G` : 'dập lửa giúp';
+    case 'trade': {
+      const fmt = goods => Object.entries(goods || {}).map(([id, n]) => `${num(n)} ${label(id)}`).join(', ');
+      return m.tradeKind === 'sale'
+        ? `mua ${m.summary || fmt(m.give)} ở Thương hội · nhận ${num(m.received || 0)} G`
+        : `đổi ${m.wantSummary || fmt(m.want)} lấy ${m.summary || fmt(m.give)} ở Thương hội`;
+    }
     default: return 'ghé xem vườn';
   }
 }

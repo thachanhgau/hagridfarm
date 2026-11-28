@@ -49,6 +49,8 @@ test('each letter reads as what the sender did', () => {
   assert.equal(mailLine({kind: 'note', text: 'Vườn đẹp quá'}), 'nhắn: «Vườn đẹp quá»');
   assert.equal(mailLine({kind: 'like'}), 'thả tim vườn con');
   assert.equal(mailLine({kind: 'fire-out', price: 240}), 'dập lửa giúp · 240 G');
+  assert.equal(mailLine({kind: 'trade', tradeKind: 'sale', summary: '10 Bí ngô', received: 800}), 'mua 10 Bí ngô ở Thương hội · nhận 800 G');
+  assert.equal(mailLine({kind: 'trade', tradeKind: 'barter', summary: '10 Bí ngô', wantSummary: '5 Cà rốt'}), 'đổi 5 Cà rốt lấy 10 Bí ngô ở Thương hội');
   assert.equal(mailLine({kind: 'visit'}), 'ghé xem vườn');
 });
 

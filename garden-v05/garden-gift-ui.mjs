@@ -10,7 +10,8 @@ const NOTE_MAX = 120;
 /** «Hạt bí ngô», «Bí ngô», «Khẩu phần …»: the name of a gift item id (`seed:<crop>` is a seed bag). */
 export function giftLabel(item, labels = {}) {
   const id = String(item || '');
-  if (id.startsWith('seed:')) return 'Hạt ' + (labels[id.slice(5)] || id.slice(5)).toLowerCase();
+  if (id.startsWith('seed:') || id.startsWith('seed_')) return 'Hạt ' + (labels[id.slice(5)] || id.slice(5)).toLowerCase();
+  if (id.startsWith('keepsake_')) return 'Ấn kỷ vật ' + (labels[id.slice(9)] || id.slice(9));
   return labels[id] || itemDisplayName(id, id);
 }
 
