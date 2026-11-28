@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "0cd0b66d50f5",
+  "revision": "0d1a3200d1e0",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -23142,6 +23142,46 @@
       "sha256": "5f3c9aa2965bb13f253dff6139eb440ed628c14b533637876c5f3956a9ccc838"
     },
     {
+      "source": "environment/pumpkin/yard-arch.png",
+      "file": "runtime-webp/environment/pumpkin/yard-arch.webp",
+      "width": 116,
+      "height": 128,
+      "sourceBytes": 15571,
+      "bytes": 12722,
+      "sourceSha256": "6eeb2f2e5c7d566d7ca488a31945e0ab0b8319aa27acb3e6e5c87d3de059a420",
+      "sha256": "7d4c6afe50883225de57259086ee6c2d6d69715071dc1e2ac95625edd85f62f9"
+    },
+    {
+      "source": "environment/pumpkin/yard-plinth.png",
+      "file": "runtime-webp/environment/pumpkin/yard-plinth.webp",
+      "width": 212,
+      "height": 112,
+      "sourceBytes": 30534,
+      "bytes": 22506,
+      "sourceSha256": "d7ef0702e5cec618cd287e3696fdec0dba48a311fde2021f793f3b0948222b4a",
+      "sha256": "87d78cf04a32e7334e66029b75c68aa0fbe09be77d4fe0f36cb2311ea03ea7ea"
+    },
+    {
+      "source": "environment/pumpkin/yard-scale.png",
+      "file": "runtime-webp/environment/pumpkin/yard-scale.webp",
+      "width": 88,
+      "height": 96,
+      "sourceBytes": 8420,
+      "bytes": 6712,
+      "sourceSha256": "ade60e65ea82f7a2f2cbc871e7ae8a60ac379b3cd1a5259429bf3445e90be847",
+      "sha256": "586c6de5c848e9d0aeb89d71a1bc6faf963e76dfd979d33dde02a076c6eaaed0"
+    },
+    {
+      "source": "environment/pumpkin/yard-wagon.png",
+      "file": "runtime-webp/environment/pumpkin/yard-wagon.webp",
+      "width": 92,
+      "height": 84,
+      "sourceBytes": 11780,
+      "bytes": 9564,
+      "sourceSha256": "998315c7b5bc35cc0837fcc3cc997585bbef1c6edd4e1289023e7bd60273aa52",
+      "sha256": "572ba2d798e4f4781bb1354771af2a920783b489bf22e6c42777228a8caa54cd"
+    },
+    {
       "source": "environment/statue-night/ev_dark_dobby_red_right-n0.png",
       "file": "runtime-webp/environment/statue-night/ev_dark_dobby_red_right-n0.webp",
       "width": 128,
@@ -25264,6 +25304,11 @@
       "sha256": "2112d290a19ef0a0f33c90eca7708e8ef37bb2982761d1135594c21995388350"
     },
     {
+      "file": "decor-assets/hd/216644b2ec37a7a93721290e.webp",
+      "bytes": 28226,
+      "sha256": "216644b2ec37a7a93721290eaa55b10f4b2077697ce9695ac58b472093973dba"
+    },
+    {
       "file": "decor-assets/hd/217c403773859fae67276ed3-atlas.webp",
       "bytes": 16224,
       "sha256": "217c403773859fae67276ed35ad086a9bcc5cace55d5145be6c868b4380b1f12"
@@ -27274,6 +27319,11 @@
       "sha256": "5672dceb498c8372e42647819f961d6fffb51ce79a206d559833e3157c4d54fe"
     },
     {
+      "file": "decor-assets/hd/56815fff02ed290afdfd78b9.webp",
+      "bytes": 12982,
+      "sha256": "56815fff02ed290afdfd78b93d8c897ba8047ef14688455853504191579acae7"
+    },
+    {
       "file": "decor-assets/hd/5685b74e9a74f73614e53bf6-atlas.webp",
       "bytes": 14856,
       "sha256": "5685b74e9a74f73614e53bf6e4c500ce0ffc044b1902d59a5569572cbf159410"
@@ -27367,6 +27417,11 @@
       "file": "decor-assets/hd/589a1dc7a3a75a9e094365ef.webp",
       "bytes": 6562,
       "sha256": "589a1dc7a3a75a9e094365ef45410b257bb6511af199c9c17b864f46101d31bf"
+    },
+    {
+      "file": "decor-assets/hd/589ea789c48dd2c1513e6eb0.webp",
+      "bytes": 20910,
+      "sha256": "589ea789c48dd2c1513e6eb038c09f803d57f0e1b5dc6ab97280e2f9be1e83e7"
     },
     {
       "file": "decor-assets/hd/58c4c9aa6f35e09ef23d6730.webp",
@@ -30317,6 +30372,11 @@
       "file": "decor-assets/hd/ac36acee9ff2a32ec236b413-atlas.webp",
       "bytes": 57620,
       "sha256": "ac36acee9ff2a32ec236b41318a299b847c3b412d561175164efbdca53029f4c"
+    },
+    {
+      "file": "decor-assets/hd/acb3c130fe120f3e6a79dcc6.webp",
+      "bytes": 16804,
+      "sha256": "acb3c130fe120f3e6a79dcc64d93c64c91a5a8378c37d6b45f671e3d3bfdeeac"
     },
     {
       "file": "decor-assets/hd/acb98cc291de3ceb19cdc582.webp",
@@ -33980,11 +34040,11 @@
     }
   ],
   "totals": {
-    "converted": 2404,
-    "existingWebp": 1983,
-    "originalBytes": 38188658,
-    "webpBytes": 32586524,
-    "savedBytes": 5602134,
-    "savedPercent": 14.67
+    "converted": 2408,
+    "existingWebp": 1987,
+    "originalBytes": 38333885,
+    "webpBytes": 32716950,
+    "savedBytes": 5616935,
+    "savedPercent": 14.65
   }
 }

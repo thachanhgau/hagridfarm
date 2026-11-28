@@ -19,7 +19,7 @@ import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=26.55';
 import {drawGardenPathDetails} from './garden-path-details.mjs?v=26.55';
 import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=26.55';
 import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=26.55';
-import {PUMPKIN_BED,drawPumpkinYardGround,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=26.55';
+import {PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_FILES,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=26.55';
 import {groundStore} from './ground-store.mjs?v=26.55';
 import {FESTIVAL_FILES,festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=26.55';
 import {drawV24Ground} from './garden-v24-scenery.mjs?v=26.55';
@@ -2030,6 +2030,7 @@ export async function createGarden(canvas, options = {}) {
     for (const file of gnomes?.kit.GNOME_FILES ?? []) deferredFiles.add(file);
     if (gnomes) deferredFiles.add(gnomes.kit.DUTY_FLY_FILE);
     for (const file of options.pumpkin?.kit.PUMPKIN_FILES ?? []) deferredFiles.add(file); // art loads late; code draws meanwhile
+    if (propsVisible) for (const file of PUMPKIN_YARD_FILES) deferredFiles.add(file);
     // Section 4 «Công trình chung»: {kit: garden-works, files: the week's finished parts, place → their 2×2 spots by the hut}.
     const works = lastWorks = options.works?.files?.length ? {...options.works, spots: options.works.place?.(map, currentStage, state, options.decorations) ?? []} : null;
     for (const file of works?.files ?? []) deferredFiles.add(file);
@@ -2059,6 +2060,11 @@ export async function createGarden(canvas, options = {}) {
     resolveCreaturePoints(state, options.decorations, builtIds);
     map.columns = hasEdge ? 46 : 34;
     if (hasEdge) drawEdgeGround(context, builtIds);
+    // Dedicated «Vườn Bí Rợ» ceremonial stone-and-oak plinth drawn flat on the ground pass before y-sorted objects.
+    if (propsVisible) {
+      const [px, py] = iso(...PUMPKIN_YARD_SPOTS.plinth).map(Math.round);
+      if (imageFor(PUMPKIN_YARD_ART.plinth.file)) drawAsset({...PUMPKIN_YARD_ART.plinth, seasonalKind: 'ground'}, px, py);
+    }
     drawSelection(state, selectedPlot, lineCells);
     drawPlotFrames(state, logicalNow, selectedPlot);
     if (options.previewLayout) drawLayoutSwapPreview(options.previewLayout);
@@ -2295,7 +2301,8 @@ export async function createGarden(canvas, options = {}) {
     // Mở rộng 2 B: the week's pumpkin on its dedicated 2×2 bed inside Vườn Bí Rợ west of Hagrid's hut
     // (art: kit.pumpkinFile, else drawn by code); the day's «Đuổi ma lùm» gnome sits on it (gnomeHits key 'pumpkin').
     if (pumpkin) {
-      const P = pumpkin.patch, [x, y] = iso(P.col + (P.cols - 1) / 2, P.row + (P.rows - 1) / 2).map(Math.round);
+      const P = pumpkin.patch, [x, baseY] = iso(P.col + (P.cols - 1) / 2, P.row + (P.rows - 1) / 2).map(Math.round);
+      const y = baseY + PUMPKIN_SPRITE_Y_OFFSET;
       const file = pumpkin.kit.pumpkinFile(pumpkin.kg, pumpkin.cracked);
       objects.push({
         kind: 'pumpkin',
@@ -2306,20 +2313,21 @@ export async function createGarden(canvas, options = {}) {
         draw: () => {
           if (imageFor(file)) drawAsset({...pumpkin.kit.PUMPKIN_FRAME, file}, x, y);
           else pumpkin.kit.drawPumpkin(context, x, y, pumpkin.kg, pumpkin.cracked);
+          if (pumpkin.kg !== null && !pumpkin.cracked) drawPumpkinSparkles(context, x, y - 16, clock);
         },
       });
       if (pumpkin.gnome && gnomes?.kit) {
-        const gx = x + 18, gy = y - 6, tick = animationClock && clock ? animationClock : 0, gfile = gnomes.kit.gnomeFile('gnome_common', Math.floor(tick / 300) % 2 ? 'wriggle-2' : 'wriggle-1');
+        // Peek mischievously beside the upper-right vines of the pumpkin plinth (100% clear of the pumpkin face and archway).
+        const gx = x + 36, gy = y - 42, tick = animationClock && clock ? animationClock : 0, gfile = gnomes.kit.gnomeFile('gnome_common', Math.floor(tick / 300) % 2 ? 'wriggle-2' : 'wriggle-1');
         gnomeHits.push({key: 'pumpkin', xy: [gx, gy]});
-        objects.push({kind: 'gnome', id: 'gnome:pumpkin', xy: [gx, gy + 1], feet: [P.col + P.cols - 0.5, P.row + P.rows - 0.5], draw: () => {
+        objects.push({kind: 'gnome', id: 'gnome:pumpkin', xy: [gx, gy + 1], feet: [P.col + 0.1, P.row - 1.1], draw: () => {
           if (imageFor(gfile)) drawAsset({...gnomes.kit.GNOME_FRAME, file: gfile}, gx, gy);
           else gnomes.kit.drawGnome(context, gx, gy, tick);
         }});
       }
     }
     if (options.plotNames !== false && propsVisible) {
-      const bed = pumpkin?.patch ?? PUMPKIN_BED;
-      const [sx, sy] = iso(bed.col + 0.85, bed.row + bed.rows + 0.25).map(Math.round);
+      const [sx, sy] = iso(...PUMPKIN_YARD_SPOTS.sign).map(Math.round);
       const px = Math.ceil(11 * labelScale);
       let parts, rule = null;
       if (pumpkin) {
@@ -2341,7 +2349,7 @@ export async function createGarden(canvas, options = {}) {
         const locked = Number(state?.level || 1) < 30;
         parts = [['Vườn Bí Rợ', locked ? '#A6B1AE' : '#F5D69A'], [locked ? ' · Lv 30' : '', '#A6B1AE']];
       }
-      objects.push({kind: 'sign', id: 'sign:pumpkin', xy: [sx, sy], feet: [bed.col + 0.85, bed.row + bed.rows + 0.25], draw: ctx => plotSign(ctx, parts, sx, sy, px, rule)});
+      objects.push({kind: 'sign', id: 'sign:pumpkin', xy: [sx, sy], feet: PUMPKIN_YARD_SPOTS.sign, draw: ctx => plotSign(ctx, parts, sx, sy, px, rule)});
     }
     // Section 4: each finished part of the week's project on its own 2×2 beside the hut (nothing drawn until its art loads).
     works?.spots.forEach((P, i) => {

@@ -581,7 +581,7 @@ async function guestTap(){const who=guestWho();if(!who||!loadGuestKit())return;a
 const WORKS_LETTER_KEY='hagrid-works-letter';
 function syncWorksLetter(){const v=currentWorks();if(!v||!loaded||activeTourSnapshot||currentStamps()?.count>0||gardenStorage.getItem(WORKS_LETTER_KEY)===v.week)return;/* the first action of the week stamps it; after that the letter stays in the frame («Thư»): storage inside HPVN lasts one visit */if(!loadWorksKit())return void setTimeout(syncWorksLetter,800);
  gardenStorage.setItem(WORKS_LETTER_KEY,v.week);setTimeout(()=>{if(!document.querySelector('dialog[open]'))showHagridLetter(worksKit.worksLetter(v));},2400);}
-const pumpkinGnomeHint=()=>message('Giữ con ma lùm ngồi trên bí, kéo tay quay một vòng rồi thả để đuổi nó.');
+const pumpkinGnomeHint=()=>message('Giữ con ma lùm đang lảng vảng cạnh bồn bí, kéo tay quay một vòng rồi thả để đuổi nó.');
 // Khung Floo where it is won (Bí rợ box, Sổ khách quý): the same setHagridFlooFrame as the list in «Việc của bác Hagrid».
 const flooFrame={state:key=>{const v=wallet?.snapshot?.flooFrames,f=v?.frames?.find(x=>x.key===key);return f?{unlocked:!!f.unlocked,worn:v.worn===key,label:f.label}:null;},
  wear:async(key,on)=>{try{const r=await wallet.frame(on?key:null);if(r?.ok)message(on?'Đã đeo khung trên Mạng Floo.':'Đã tháo khung Floo.');return r;}catch(e){showRefusal(e);return {ok:false};}}};
@@ -595,7 +595,7 @@ function frameNotice(){const v=wallet?.snapshot?.flooFrames;if(!connected||!wall
  d.append(el('h2',{text:'Khung Floo mới'}),el('div',{class:'frame-notice-bubble','data-frame':f.key,'aria-hidden':'true'},[el('strong',{text:letterName()||'Con'}),el('span',{text:'Chào cả nhà Mạng Floo!'})]),el('p',{text:`Con đã có ${f.label}. Đeo lên để cả Mạng Floo cùng thấy.`}),
   button('Đeo ngay',()=>{close();flooFrame.wear(f.key,true);},{class:'primary'}),button('Để sau',close,{class:'frame-notice-later'}));
  d.addEventListener('cancel',e=>{e.preventDefault();close();});closeOnBackdrop(d,close);document.body.append(d);d.showModal();}
-function focusPumpkinYard(){const xy=iso(-8.5,5.5);camera?.centerAt?.(xy[0],xy[1]-20,Math.max(1.15,camera?.scale?.()||1.15));}
+function focusPumpkinYard(){const xy=iso(-8.5,6.5);camera?.centerAt?.(xy[0],xy[1]-20,Math.max(1.15,camera?.scale?.()||1.15));}
 function openPumpkinBox(tab){const view=currentPumpkin();if(!view){message(connected?'Vườn Bí Rợ bự chảng mở từ cấp 30 — mỗi tuần gieo một hạt bí cạnh chòi bác Hagrid.':'Vườn Bí Rợ bự chảng dành cho thành viên HPVN từ cấp 30.');return;}
  if(!pumpkinKit){import('./garden-pumpkin.mjs?v=26.55').then(m=>{pumpkinKit=m;draw();openPumpkinBox(tab);}).catch(()=>{});return;}
  audio.play('care');

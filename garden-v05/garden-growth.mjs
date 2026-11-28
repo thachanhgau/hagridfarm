@@ -34,13 +34,13 @@ export function stageContains(stage,col,row){
 // The north fence steps back behind the greenhouse. It is part of the land, so
 // meadow, forest floor and tree clearance all follow the same line as the rail.
 export const GREENHOUSE_BAY=Object.freeze([[-.5,-.5],[-.5,-3.5],[5.5,-3.5],[5.5,-.5]]);
-// Dedicated «Vườn Bí Rợ» bay west of Hagrid's hut: reserved for the weekly giant pumpkin feature
-// (clear of plots, pens, Fang, Hagrid, and player decorations across every stage).
-export const PUMPKIN_BAY=Object.freeze([[-5.5,8.5],[-10.5,8.5],[-10.5,2.5],[-5.5,2.5]]);
-export const PUMPKIN_YARD=Object.freeze({col:-10.5,right:-5.5,rowTop:2.5,rowBottom:8.5});
+// Dedicated 6×6 square «Vườn Bí Rợ» bay west of Hagrid's hut (cols −11.5…−5.5 × rows 3.5…9.5):
+// south wall continues cleanly along row 9.5 past Fang with zero zigzag; 2×2 giant pumpkin bed sits dead-centre.
+export const PUMPKIN_BAY=Object.freeze([[-11.5,9.5],[-11.5,3.5],[-5.5,3.5]]);
+export const PUMPKIN_YARD=Object.freeze({col:-11.5,right:-5.5,rowTop:3.5,rowBottom:9.5});
 export const inPumpkinYard=(col,row)=>Number.isFinite(col)&&Number.isFinite(row)&&col>=PUMPKIN_YARD.col&&col<=PUMPKIN_YARD.right&&row>=PUMPKIN_YARD.rowTop&&row<=PUMPKIN_YARD.rowBottom;
 // The meadow (stage.pond) is ground, not fence: `fence` gives the line the rail runs on.
-export function stageBoundary(stage,{fence=false}={}){const [nw,...rest]=stageOutline(stage);return [nw,...(stage.pond&&!fence?POND_MEADOW:GREENHOUSE_BAY),...rest,...PUMPKIN_BAY];}
+export function stageBoundary(stage,{fence=false}={}){const outline=stageOutline(stage),[nw,...rest]=outline.slice(0,-1);return [nw,...(stage.pond&&!fence?POND_MEADOW:GREENHOUSE_BAY),...rest,...PUMPKIN_BAY];}
 export const fenceOpenings=stage=>stage.pond?POND_OPENINGS:[];
 function stageOutline(stage){
  // Every corner lies on a cell line (cells are centred on whole numbers).

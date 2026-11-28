@@ -13,9 +13,9 @@ test('seven monotone spatial chapters grow from a quarter-sized starter yard',()
    // The greenhouse bay and dedicated Vườn Bí Rợ bay are reserved homestead bays, not buildable land.
   for(const p of stageBoundary(GARDEN_STAGES[i-1]).filter(p=>!GREENHOUSE_BAY.includes(p)&&!PUMPKIN_BAY.includes(p)))assert.ok(stageContains(GARDEN_STAGES[i],...p));
  }
- assert.ok(inPumpkinYard(-8.5,5.5)&&!inPumpkinYard(-4,5.5));
- assert.equal(stageContains(GARDEN_STAGES.at(-1),-8.5,5.5),false,'player decorations stay out of Vườn Bí Rợ');
- assert.equal(PUMPKIN_YARD.col,-10.5);
+ assert.ok(inPumpkinYard(-8.5,6.5)&&!inPumpkinYard(-4,6.5));
+ assert.equal(stageContains(GARDEN_STAGES.at(-1),-8.5,6.5),false,'player decorations stay out of Vườn Bí Rợ');
+ assert.equal(PUMPKIN_YARD.col,-11.5);
 });
 test('every level transition includes all buildable plots and pens without editing state',()=>{
  for(let level=1;level<=100;level++){

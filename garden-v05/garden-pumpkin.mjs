@@ -146,7 +146,7 @@ function guideTab(view) {
   ['Khi nào có', `Từ cấp ${level}. Mỗi tuần từ 0 giờ thứ Hai tới 20 giờ Chủ nhật giờ Việt Nam có khu Vườn Bí Rợ riêng cạnh chòi bác Hagrid; gieo miễn phí một hạt mỗi tuần, bí nặng 40 kg lúc gieo.`],
   ['Tưới', 'Mỗi ngày một lần, tốn 1 nước tưới thường, bí nặng thêm 6 tới 10 kg.'],
   ['Che sương', 'Mỗi ngày một lần, không tốn gì, bí nặng thêm 6 tới 10 kg.'],
-  ['Đuổi ma lùm', 'Mỗi ngày có một con ma lùm ngồi trên bí. Giữ nó, kéo tay quay một vòng rồi thả như khi dọn ma lùm; bí nặng thêm 6 tới 10 kg.'],
+  ['Đuổi ma lùm', 'Mỗi ngày có một con ma lùm lảng vảng cạnh bồn bí. Giữ nó, kéo tay quay một vòng rồi thả như khi dọn ma lùm; bí nặng thêm 6 tới 10 kg.'],
   ['Bón', 'Mỗi ngày một lần, tốn 1 sản phẩm thu từ thú (không nhận đồ mua ở tiệm), bí nặng thêm 10 tới 16 kg.'],
   ['Bỏ ngày', 'Bỏ trọn một ngày không chăm thì bí sụt một phần mười cân. Bỏ hai ngày liền thì bí nứt và cân đứng yên tới hết tuần.'],
   ['Cân bí', '20 giờ Chủ nhật cân bí, cân đóng băng. Bảng cân bí chung toàn diễn đàn; bằng cân thì ai đạt cân đó sớm hơn đứng trên. Cần cấp vườn 30 và tài khoản đủ tuổi.'],

@@ -1,7 +1,7 @@
 import {densityOf,deviceLine,snapRects} from './device-pixels.mjs?v=26.55';
 // Presentation boundary is separate from scenic grass and fixed gameplay slots.
 // Owner 27/10/2026: fences run on cell lines and paths along cell centres, one cell wide.
-export const FARM_BOUNDARY = Object.freeze([[-5.5,-.5],[-.5,-.5],[-.5,-3.5],[5.5,-3.5],[5.5,-.5],[33.5,-.5],[33.5,33.5],[-.5,33.5],[-2.5,31.5],[-2.5,9.5],[-5.5,9.5],[-5.5,8.5],[-10.5,8.5],[-10.5,2.5],[-5.5,2.5]]);
+export const FARM_BOUNDARY = Object.freeze([[-5.5,-.5],[-.5,-.5],[-.5,-3.5],[5.5,-3.5],[5.5,-.5],[33.5,-.5],[33.5,33.5],[-.5,33.5],[-2.5,31.5],[-2.5,9.5],[-11.5,9.5],[-11.5,3.5],[-5.5,3.5]]);
 export function insideFarm(col,row) {
   return Number.isFinite(col) && Number.isFinite(row) && col >= -5.5 && col <= 33.5 && row >= -.5 && row <= 33.5 && (col >= -2.5 || row <= 9.5) && col-row >= -34;
 }
@@ -129,7 +129,7 @@ export function drawMeadowDetails(ctx,map,reserved=[],drawCluster=null){
   }));
   const safe=(col,row)=>{
     if(onPath(col,row))return false;
-    if(col>=-11&&col<=-4.5&&row>=2&&row<=9)return false;
+    if(col>=-12&&col<=-4.5&&row>=3&&row<=10)return false;
     if(!insideFarm(col,row))return true;
     const occupied=areas.some(area=>col>area.col-1.1&&col<area.col+area.width+1.1&&row>area.row-1.1&&row<area.row+area.height+1.1);
     const nearProp=props.some(prop=>Math.hypot(col-prop.col,row-prop.row)<2.8);
