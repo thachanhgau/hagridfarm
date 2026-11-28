@@ -709,35 +709,478 @@ html,body{font-family:var(--gp-body)}
  #gameShell :is(#panel,.store-popover) .market-row .store-buy-btn{flex:1 1 auto;min-width:0}
 }
 
-/* Thương hội (Trade): align buttons & offer cards to the same pixel emerald-brass language */
-#gameShell :is(#panel,.owl-letter) .trade-seg{
- padding:3px;border:2px solid #231F2E;border-radius:4px;background:#142620;
- box-shadow:inset 0 2px 0 rgba(20,38,32,.9);
+/* ---- 6b. Thương hội (Wizarding Guild Trading Hall): guild ledger, exchange cards, composer & guide ---- */
+#gameShell :is(#owlLetter,.owl-letter).trade-sheet{
+ width:min(548px,calc(100vw - 20px));max-height:min(88dvh,780px);padding:0 12px 12px;
 }
-#gameShell :is(#panel,.owl-letter) .trade-seg>button{
- min-height:36px !important;border-radius:3px !important;font:700 12.5px/1 var(--gp-body) !important;
+#gameShell .trade-sheet .popover-heading{margin:0 -12px 10px}
+#gameShell .trade-sheet .trade-body{display:grid;gap:10px}
+#gameShell .trade-sheet .trade-status{
+ min-height:0;margin:8px 0 0;color:#F5D69A;font:600 12.5px/1.35 var(--gp-body);
 }
-#gameShell :is(#panel,.owl-letter) .trade-seg>button[aria-selected="true"]{
+#gameShell .trade-sheet .trade-status:empty{display:none}
+#gameShell .trade-sheet .trade-head{display:grid;gap:8px}
+
+/* Guild Ledger Banner: live Galleons balance + active slots + crisp gold Treo món CTA */
+#gameShell .trade-sheet .trade-banner{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;
+ border:2px solid #231F2E;border-radius:5px;
+ background:radial-gradient(120% 90% at 0% 0%,rgba(113,147,75,.24) 0%,transparent 58%),linear-gradient(168deg,#24483F 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.28),inset 0 -2px 0 rgba(20,38,32,.92),0 2px 0 rgba(20,38,32,.72);
+}
+#gameShell .trade-sheet .trade-vault{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+#gameShell .trade-sheet .trade-stat{display:flex;align-items:center;gap:6px;min-width:0}
+#gameShell .trade-sheet .trade-stat:first-child{flex:1 1 auto}
+#gameShell .trade-sheet .trade-stat + .trade-stat{
+ flex:none;padding-left:12px;border-left:2px solid rgba(35,31,46,.85);
+ box-shadow:inset 1px 0 0 rgba(180,154,102,.2);
+}
+#gameShell .trade-sheet .trade-stat .px-icon{width:18px;height:18px;flex:none}
+#gameShell .trade-sheet .trade-stat-copy{display:grid;gap:1px;min-width:0}
+#gameShell .trade-sheet .trade-stat-copy small{
+ color:#A6B1AE;font:700 9.5px/1 var(--gp-body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+}
+#gameShell .trade-sheet .trade-stat-copy span,
+#gameShell .trade-sheet .trade-stat-copy>b{
+ color:#F5D69A;font:700 13.5px/1.15 var(--gp-display);font-variant-numeric:tabular-nums;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #231F2E;
+}
+#gameShell .trade-sheet .trade-stat-copy em{font-style:normal;color:#FFC36B;font-size:11.5px}
+#gameShell .trade-sheet .trade-new{
+ flex:none !important;width:auto !important;display:inline-flex !important;align-items:center;justify-content:center;gap:5px;
+ min-height:36px !important;height:36px;padding:0 12px 0 9px !important;
+ border:2px solid #231F2E !important;border-radius:4px !important;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%) !important;
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 2px 0 #231F2E !important;
+ color:#231F2E !important;font:700 12.5px/1 var(--gp-display) !important;white-space:nowrap;
+}
+#gameShell .trade-sheet .trade-new .px-icon{width:16px;height:16px}
+#gameShell .trade-sheet .trade-new:active:not(:disabled){
+ transform:translateY(2px);box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -1px 0 #C97952,0 1px 0 #231F2E !important;
+}
+
+/* Segmented Tabs with Pixel Icons & Count Badges */
+#gameShell .trade-sheet .trade-seg{
+ display:flex;gap:3px;padding:3px;border:2px solid #231F2E;border-radius:4px;
+ background:#142620;box-shadow:inset 0 2px 0 rgba(20,38,32,.92);
+}
+#gameShell .trade-sheet .trade-seg>button{
+ flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ min-height:36px !important;height:36px;padding:0 8px !important;
+ border:0 !important;border-radius:3px !important;background:transparent !important;box-shadow:none !important;
+ color:#D6D8BF !important;font:700 12.5px/1 var(--gp-body) !important;white-space:nowrap;
+}
+#gameShell .trade-sheet .trade-seg>button .px-icon{width:16px;height:16px;flex:none}
+#gameShell .trade-sheet .trade-seg>button[aria-selected="true"]{
  background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%) !important;
  box-shadow:inset 0 1px 0 #E8F0ED,inset 0 -2px 0 #C97952 !important;
  color:#231F2E !important;
 }
-#gameShell :is(#panel,.owl-letter) .trade-cell{
+#gameShell .trade-sheet .trade-tab-count{
+ display:inline-block;padding:1px 5px;border-radius:2px;
+ background:rgba(35,31,46,.82);border:1px solid rgba(180,154,102,.32);
+ color:#F5D69A;font:700 10.5px/1.15 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell .trade-sheet .trade-seg>button[aria-selected="true"] .trade-tab-count{
+ background:rgba(35,31,46,.16);border-color:rgba(35,31,46,.28);color:#231F2E;
+}
+
+/* Filter Pill Strip (Board & Kho composer) */
+#gameShell .trade-sheet .trade-filter-bar{
+ display:flex;flex-wrap:wrap;gap:5px;margin:0;
+}
+#gameShell .trade-sheet .trade-filter-bar[hidden]{display:none}
+#gameShell .trade-sheet .trade-filter-bar>button{
+ width:auto !important;min-width:0;min-height:28px !important;height:28px;padding:0 10px !important;
+ border:1.5px solid #231F2E !important;border-radius:3px !important;
+ background:rgba(20,38,32,.86) !important;box-shadow:inset 0 1px 0 rgba(180,154,102,.18) !important;
+ color:#D6D8BF !important;font:700 11.5px/1 var(--gp-body) !important;white-space:nowrap;
+}
+#gameShell .trade-sheet .trade-filter-bar>button[aria-pressed="true"]{
+ border-color:#B49A66 !important;
+ background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.36) !important;
+ color:#F5D69A !important;
+}
+
+/* Sculpted Exchange Offer Cards */
+#gameShell .trade-sheet .trade-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#gameShell .trade-sheet .trade-cell{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:9px 10px;
+ border:2px solid #231F2E;border-radius:5px;
+ background:linear-gradient(180deg,rgba(36,72,63,.78) 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.28),inset 0 -2px 0 rgba(20,38,32,.92),0 2px 0 rgba(20,38,32,.72);
+ transition:border-color .12s cubic-bezier(0.2,0,0,1);
+}
+#gameShell .trade-sheet .trade-cell.is-sale{
+ background:radial-gradient(110% 80% at 100% 0%,rgba(255,195,107,.12) 0%,transparent 55%),linear-gradient(180deg,rgba(36,72,63,.78) 0%,#142620 100%);
+}
+#gameShell .trade-sheet .trade-cell.is-barter{
+ background:radial-gradient(110% 80% at 100% 0%,rgba(112,168,182,.14) 0%,transparent 55%),linear-gradient(180deg,rgba(36,72,63,.78) 0%,#142620 100%);
+}
+#gameShell .trade-sheet .trade-cell.is-done,
+#gameShell .trade-sheet .trade-cell.is-cancelled{
+ opacity:.8;background:linear-gradient(180deg,rgba(20,38,32,.84) 0%,rgba(20,38,32,.96) 100%);
+}
+@media (hover:hover) and (pointer:fine){
+ #gameShell .trade-sheet .trade-cell.is-open:hover{border-color:#B49A66}
+}
+#gameShell .trade-sheet .trade-card-head{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding-bottom:6px;border-bottom:1px solid rgba(180,154,102,.2);
+}
+#gameShell .trade-sheet .trade-kind-pill{
+ display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px 0 5px;
+ border:1px solid rgba(180,154,102,.42);border-radius:3px;
+ background:rgba(20,38,32,.9);color:#F5D69A;
+ font:700 10.5px/1 var(--gp-display);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;
+}
+#gameShell .trade-sheet .trade-kind-pill.is-sale{border-color:rgba(255,195,107,.55);color:#FFC36B}
+#gameShell .trade-sheet .trade-kind-pill.is-barter{border-color:rgba(112,168,182,.55);color:#B7DEE0}
+#gameShell .trade-sheet .trade-kind-pill .px-icon{width:14px;height:14px}
+#gameShell .trade-sheet .trade-meta{
+ color:#A6B1AE;font:600 11.5px/1.2 var(--gp-body);text-align:right;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+
+/* Visual Exchange Row: Give Tray ⇄ Price / Want Tray */
+#gameShell .trade-sheet .trade-exchange{
+ display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);align-items:stretch;gap:6px;
+}
+#gameShell .trade-sheet .trade-side,
+#gameShell .trade-sheet .trade-price-box{
+ display:grid;align-content:start;gap:4px;min-width:0;padding:6px 7px;
+ border:1.5px solid #231F2E;border-radius:4px;background:rgba(20,38,32,.78);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.14);
+}
+#gameShell .trade-sheet .trade-price-box{
+ align-content:center;justify-items:center;text-align:center;
+ border-color:rgba(180,154,102,.44);
+ background:radial-gradient(circle at 50% 30%,rgba(255,195,107,.16) 0%,rgba(20,38,32,.9) 75%);
+}
+#gameShell .trade-sheet .trade-side-label{
+ color:#A6B1AE;font:700 9.5px/1 var(--gp-body);letter-spacing:.06em;text-transform:uppercase;
+}
+#gameShell .trade-sheet .trade-art{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+#gameShell .trade-sheet .trade-item-chip{
+ display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2px 6px 2px 3px;
+ border:1px solid rgba(180,154,102,.28);border-radius:3px;background:rgba(36,72,63,.55);
+}
+#gameShell .trade-sheet .trade-item-chip .visual-slot{flex:none;background:none;border:0;box-shadow:none}
+#gameShell .trade-sheet .trade-item-copy{display:inline-flex;align-items:baseline;gap:3px;min-width:0}
+#gameShell .trade-sheet .trade-item-copy b{
+ color:#FFC36B;font:700 12px/1 var(--gp-display);font-variant-numeric:tabular-nums;flex:none;
+}
+#gameShell .trade-sheet .trade-item-copy em{
+ font-style:normal;color:#E8F0ED;font:600 11.5px/1.15 var(--gp-body);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#gameShell .trade-sheet .trade-art-more{
+ padding:2px 6px;border-radius:3px;background:#231F2E;color:#F5D69A;
+ font:700 11px/1.2 var(--gp-display);
+}
+#gameShell .trade-sheet .trade-bridge{
+ align-self:center;justify-self:center;display:grid;place-items:center;
+ width:26px;height:26px;border:1.5px solid #B49A66;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#3F6A45 0%,#142620 100%);
+ box-shadow:0 0 0 2px #231F2E;
+}
+#gameShell .trade-sheet .trade-bridge .px-icon{width:14px;height:14px}
+#gameShell .trade-sheet .trade-price{
+ display:inline-flex;align-items:center;gap:4px;color:#FFC36B;
+ font:700 17px/1 var(--gp-display);font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #231F2E;
+}
+#gameShell .trade-sheet .trade-price .px-icon{width:16px;height:16px}
+#gameShell .trade-sheet .trade-price em{font-style:normal;font-size:12px;color:#F5D69A}
+
+/* Offer Card Footer: Warning/Fee Note + Armed Action CTA */
+#gameShell .trade-sheet .trade-card-foot{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px;
+}
+#gameShell .trade-sheet .trade-note{
+ flex:1 1 auto;min-width:0;color:#B0BD67;font:600 11.5px/1.3 var(--gp-body);
+}
+#gameShell .trade-sheet .trade-note.is-muted{color:#A6B1AE}
+#gameShell .trade-sheet .trade-note.is-warn{color:#ED8A45;font-weight:700}
+#gameShell .trade-sheet .trade-act{
+ flex:none;width:auto !important;min-width:96px;min-height:36px !important;height:36px;padding:0 14px !important;
+ border:2px solid #231F2E !important;border-radius:4px !important;
+ font:700 12.5px/1 var(--gp-display) !important;white-space:nowrap;
+}
+#gameShell .trade-sheet .trade-act.primary{
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%) !important;
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 2px 0 #231F2E !important;
+ color:#231F2E !important;
+}
+#gameShell .trade-sheet .trade-act.primary.is-armed{
+ background:linear-gradient(180deg,#FFC36B 0%,#ED8A45 100%) !important;
+ box-shadow:inset 0 2px 0 #F5D69A,inset 0 -3px 0 #8B4A3F,0 0 0 2px #F5D69A,0 2px 0 #231F2E !important;
+ color:#231F2E !important;
+}
+#gameShell .trade-sheet .trade-act.is-cancel{
+ background:linear-gradient(180deg,#735044 0%,#4A3042 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.34),inset 0 -2px 0 #231F2E,0 2px 0 #231F2E !important;
+ color:#F5D69A !important;
+}
+#gameShell .trade-sheet .trade-act.is-cancel.is-armed{
+ background:linear-gradient(180deg,#C75B4B 0%,#8B4A3F 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.4),inset 0 -2px 0 #874056,0 0 0 2px #ED8A45 !important;
+ color:#E8F0ED !important;
+}
+#gameShell .trade-sheet .trade-act:disabled{
+ background:#41465C !important;color:#A6B1AE !important;
+ box-shadow:inset 0 1px 0 #687486,inset 0 -2px 0 #231F2E,0 2px 0 #231F2E !important;
+}
+#gameShell .trade-sheet .trade-state{
+ display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;
+ border:1px solid rgba(113,147,75,.52);border-radius:3px;
+ background:rgba(36,72,63,.58);color:#B0BD67;font:700 11.5px/1 var(--gp-body);
+}
+#gameShell .trade-sheet .trade-state.is-cancelled{
+ border-color:rgba(104,116,134,.45);background:rgba(65,70,92,.4);color:#A6B1AE;
+}
+#gameShell .trade-sheet .trade-state .px-icon{width:14px;height:14px}
+
+/* Rich Empty State Card */
+#gameShell .trade-sheet .trade-empty-card{
+ display:grid;justify-items:center;gap:8px;padding:22px 16px 20px;text-align:center;
+ border:2px solid #231F2E;border-radius:6px;list-style:none;
+ background:radial-gradient(circle at 50% 24%,rgba(255,195,107,.14) 0%,transparent 52%),linear-gradient(180deg,rgba(20,38,32,.78) 0%,rgba(20,38,32,.96) 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.28),0 3px 0 rgba(20,38,32,.72);
+}
+#gameShell .trade-sheet .trade-empty-emblem{
+ display:grid;place-items:center;width:64px;height:64px;margin-bottom:2px;
+ border:2px solid #B49A66;border-radius:6px;
+ background:radial-gradient(circle at 36% 28%,#3F6A45 0%,#24483F 58%,#142620 100%);
+ box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(245,214,154,.36),0 4px 0 #142620;
+}
+#gameShell .trade-sheet .trade-empty-emblem .px-icon{width:48px;height:48px}
+#gameShell .trade-sheet .trade-empty-title{
+ color:#F5D69A;font:700 16.5px/1.2 var(--gp-display);text-shadow:0 2px 0 #231F2E;
+}
+#gameShell .trade-sheet .trade-empty-desc{
+ max-width:340px;margin:0;color:#D6D8BF;font:500 12.5px/1.45 var(--gp-body);
+}
+#gameShell .trade-sheet .trade-empty-perks{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 2px;
+}
+#gameShell .trade-sheet .trade-perk{
+ display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 5px;
+ border:1px solid rgba(180,154,102,.32);border-radius:3px;background:rgba(36,72,63,.55);
+ color:#F5D69A;font:600 11px/1 var(--gp-body);white-space:nowrap;
+}
+#gameShell .trade-sheet .trade-perk .px-icon{width:14px;height:14px}
+#gameShell .trade-sheet .trade-empty-cta{
+ margin-top:4px;width:auto !important;display:inline-flex !important;align-items:center;justify-content:center;gap:6px;
+ min-height:38px !important;height:38px;padding:0 18px !important;
+ border:2px solid #231F2E !important;border-radius:4px !important;
+ background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.38),inset 0 -2px 0 #142620,0 2px 0 #231F2E !important;
+ color:#F5D69A !important;font:700 13px/1 var(--gp-display) !important;
+}
+#gameShell .trade-sheet .trade-empty-cta.primary{
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%) !important;
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 3px 0 #231F2E !important;
+ color:#231F2E !important;
+}
+#gameShell .trade-sheet .trade-empty-cta .px-icon{width:16px;height:16px}
+#gameShell .trade-sheet .trade-more{
+ justify-self:center;min-height:36px !important;height:36px;padding:0 18px !important;
  border:2px solid #231F2E;border-radius:4px;
+ background:linear-gradient(180deg,#24483F 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.32),0 2px 0 #231F2E;color:#F5D69A;
+}
+
+/* Sculpted Trade Guide Table */
+#gameShell .trade-sheet .trade-guide-cell{
+ list-style:none;padding:6px;border:2px solid #231F2E;border-radius:5px;
+ background:rgba(20,38,32,.86);box-shadow:inset 0 1px 0 rgba(180,154,102,.22);
+}
+#gameShell .trade-sheet .trade-guide{border-spacing:0 5px;font-size:12.5px}
+#gameShell .trade-sheet .trade-guide th{
+ width:31%;padding:7px 9px;border-radius:4px 0 0 4px;
+ border:1px solid rgba(180,154,102,.24);border-right:0;
+ background:#24483F;color:#F5D69A;font:700 12px/1.3 var(--gp-display);
+}
+#gameShell .trade-sheet .trade-guide td{
+ padding:7px 9px;border-radius:0 4px 4px 0;
+ border:1px solid rgba(180,154,102,.18);border-left:0;
+ background:rgba(36,72,63,.45);color:#E8F0ED;font:500 12px/1.4 var(--gp-body);
+}
+
+/* Create Offer Composer (Treo món) */
+#gameShell .trade-sheet .trade-step-head{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;
+}
+#gameShell .trade-sheet .trade-h{
+ margin:0;color:#F5D69A;font:700 13.5px/1.2 var(--gp-display);text-shadow:0 1px 0 #231F2E;
+}
+#gameShell .trade-sheet .trade-step-count{
+ padding:2px 7px;border:1px solid rgba(180,154,102,.38);border-radius:3px;
+ background:#142620;color:#FFC36B;font:700 11px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell .trade-sheet .trade-pick{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;
+ max-height:208px;overflow:auto;padding:7px;
+ border:2px solid #231F2E;border-radius:5px;background:#142620;
+ box-shadow:inset 0 2px 0 rgba(20,38,32,.92);
+}
+#gameShell .trade-sheet .trade-tile{
+ position:relative;display:grid;justify-items:center;align-content:start;gap:3px;
+ min-height:74px !important;padding:18px 4px 5px !important;
+ border:2px solid #231F2E !important;border-radius:4px !important;
+ background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.2) !important;
+}
+#gameShell .trade-sheet .trade-tile-qty{
+ position:absolute;top:3px;right:3px;z-index:1;
+ padding:1px 4px;border:1px solid rgba(180,154,102,.46);border-radius:2px;
+ background:rgba(20,38,32,.94);color:#FFC36B;
+ font:700 9.5px/1.15 var(--gp-display);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+#gameShell .trade-sheet .trade-tile.is-picked .trade-tile-qty{
+ border-color:#FFC36B;background:#231F2E;color:#F5D69A;
+}
+#gameShell .trade-sheet .trade-tile .visual-slot{background:none;border:0;box-shadow:none}
+#gameShell .trade-sheet .trade-tile.is-picked{
+ border-color:#FFC36B !important;
+ background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.42),0 0 0 1px rgba(255,195,107,.35) !important;
+}
+#gameShell .trade-sheet .trade-tile-label{
+ max-width:100%;color:#D6D8BF;font:600 10px/1.15 var(--gp-body);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#gameShell .trade-sheet .trade-tile.is-picked .trade-tile-label{color:#F5D69A}
+#gameShell .trade-sheet .trade-chosen{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+#gameShell .trade-sheet .trade-chosen[hidden]{display:none}
+#gameShell .trade-sheet .trade-chosen-cell{
+ display:grid;grid-template-columns:32px minmax(0,1fr) auto 34px;align-items:center;gap:8px;
+ padding:6px 8px;border:2px solid #231F2E;border-radius:4px;
  background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%);
- box-shadow:inset 0 1px 0 rgba(180,154,102,.24),0 2px 0 rgba(20,38,32,.68);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.22);
 }
-#gameShell :is(#panel,.owl-letter) :is(.trade-new,.trade-act.primary,.trade-submit){
- border:2px solid #231F2E;border-radius:3px;
- background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%);
- box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 2px 0 #231F2E;
- color:#231F2E;font-weight:700;
+#gameShell .trade-sheet .trade-chosen-copy{display:grid;gap:1px;min-width:0}
+#gameShell .trade-sheet .trade-chosen-copy strong{
+ color:#F5D69A;font:700 12.5px/1.15 var(--gp-display);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-#gameShell :is(#panel,.owl-letter) .trade-act:not(.primary){
- border:2px solid #231F2E;border-radius:3px;
- background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%);
- box-shadow:inset 0 1px 0 rgba(180,154,102,.32),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
- color:#F5D69A;
+#gameShell .trade-sheet .trade-chosen-copy small{color:#A6B1AE;font:600 10.5px/1.1 var(--gp-body)}
+#gameShell .trade-sheet .trade-stepper{
+ display:grid;grid-template-columns:28px 54px 28px;align-items:stretch;
+ border:2px solid #231F2E;border-radius:3px;overflow:hidden;background:#142620;
+}
+#gameShell .trade-sheet .trade-step-btn{
+ min-width:28px;width:28px;min-height:32px !important;height:32px;padding:0 !important;
+ border:0 !important;border-radius:0 !important;
+ background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%) !important;
+ box-shadow:none !important;color:#F5D69A !important;font:700 15px/1 var(--gp-display) !important;
+}
+#gameShell .trade-sheet .trade-step-btn:disabled{background:#41465C !important;color:#A6B1AE !important}
+#gameShell .trade-sheet .trade-stepper .trade-qty{
+ min-height:32px;height:32px;padding:0 4px;border:0;border-radius:0;
+ border-left:1px solid #231F2E;border-right:1px solid #231F2E;
+ background:#142620;color:#F5D69A;font:700 13px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell .trade-sheet .trade-remove{
+ width:34px;min-width:34px;min-height:34px !important;height:34px;padding:0 !important;
+ border:2px solid #231F2E !important;border-radius:3px !important;
+ background:linear-gradient(180deg,#8B4A3F 0%,#4A3042 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.25) !important;
+}
+#gameShell .trade-sheet .trade-remove .px-icon{width:16px;height:16px}
+#gameShell .trade-sheet .trade-want-row{
+ display:grid;grid-template-columns:minmax(0,1fr) 64px auto;gap:6px;align-items:stretch;
+}
+#gameShell .trade-sheet .trade-select,
+#gameShell .trade-sheet .trade-want-row .trade-qty{
+ min-height:38px;height:38px;padding:0 8px;
+ border:2px solid #231F2E;border-radius:4px;background:#142620;
+ box-shadow:inset 0 2px 0 rgba(20,38,32,.9);
+ color:#F5D69A;font:600 13px/1 var(--gp-body);
+}
+#gameShell .trade-sheet .trade-add{
+ min-height:38px !important;height:38px;padding:0 12px !important;
+ border:2px solid #231F2E !important;border-radius:4px !important;
+ background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%) !important;
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.36),inset 0 -2px 0 #142620,0 2px 0 #231F2E !important;
+ color:#F5D69A !important;font:700 12.5px/1 var(--gp-display) !important;
+}
+#gameShell .trade-sheet .trade-sale-row{display:grid;gap:8px}
+#gameShell .trade-sheet .trade-price-field{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:0 10px;
+ border:2px solid #B49A66;border-radius:4px;background:#142620;
+ box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(20,38,32,.92);
+}
+#gameShell .trade-sheet .trade-price-field .px-icon{width:18px;height:18px}
+#gameShell .trade-sheet .trade-price-input{
+ min-height:40px;height:40px;padding:0;border:0;border-radius:0;background:transparent;
+ color:#FFC36B;font:700 16px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell .trade-sheet .trade-price-input:focus{outline:0}
+#gameShell .trade-sheet .trade-price-unit{color:#F5D69A;font:700 13px/1 var(--gp-display)}
+#gameShell .trade-sheet .trade-presets{display:flex;flex-wrap:wrap;gap:5px}
+#gameShell .trade-sheet .trade-preset-chip{
+ width:auto !important;min-width:0;min-height:28px !important;height:28px;padding:0 9px !important;
+ border:1.5px solid #231F2E !important;border-radius:3px !important;
+ background:rgba(36,72,63,.72) !important;box-shadow:inset 0 1px 0 rgba(180,154,102,.24) !important;
+ color:#F5D69A !important;font:700 11.5px/1 var(--gp-display) !important;font-variant-numeric:tabular-nums;
+}
+#gameShell .trade-sheet .trade-receipt{
+ display:grid;gap:4px;padding:8px 10px;border:1.5px solid rgba(180,154,102,.32);border-radius:4px;
+ background:rgba(20,38,32,.86);
+}
+#gameShell .trade-sheet .trade-receipt-row{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ color:#D6D8BF;font:600 12px/1.2 var(--gp-body);
+}
+#gameShell .trade-sheet .trade-receipt-row b{font:700 12.5px/1 var(--gp-display);font-variant-numeric:tabular-nums;color:#F5D69A}
+#gameShell .trade-sheet .trade-receipt-row.is-fee b{color:#ED8A45}
+#gameShell .trade-sheet .trade-receipt-row.is-total{
+ margin-top:3px;padding-top:5px;border-top:1px solid rgba(180,154,102,.22);color:#F5D69A;font-weight:700;
+}
+#gameShell .trade-sheet .trade-receipt-row.is-total b{color:#B0BD67;font-size:14px}
+#gameShell .trade-sheet .trade-receipt-hint{color:#A6B1AE;font:600 11.5px/1.35 var(--gp-body)}
+#gameShell .trade-sheet .trade-submit{
+ margin-top:4px;min-height:42px !important;height:42px;
+ border:2px solid #231F2E !important;border-radius:4px !important;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%) !important;
+ box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 3px 0 #231F2E !important;
+ color:#231F2E !important;font:700 14px/1 var(--gp-display) !important;
+}
+#gameShell .trade-sheet .trade-submit:disabled{
+ background:#41465C !important;color:#A6B1AE !important;
+ box-shadow:inset 0 1px 0 #687486,inset 0 -2px 0 #231F2E,0 2px 0 #231F2E !important;
+}
+@media (max-width:560px){
+ #gameShell :is(#owlLetter,.owl-letter).trade-sheet{padding:0 9px 10px}
+ #gameShell .trade-sheet .popover-heading{margin:0 -9px 9px}
+ #gameShell .trade-sheet .trade-banner{padding:6px 8px;gap:6px}
+ #gameShell .trade-sheet .trade-vault{gap:6px}
+ #gameShell .trade-sheet .trade-stat{gap:4px}
+ #gameShell .trade-sheet .trade-stat + .trade-stat{padding-left:6px}
+ #gameShell .trade-sheet .trade-stat .px-icon{width:15px;height:15px}
+ #gameShell .trade-sheet .trade-stat-copy small{font-size:8.5px;letter-spacing:.04em}
+ #gameShell .trade-sheet .trade-stat-copy span,
+ #gameShell .trade-sheet .trade-stat-copy>b{font-size:11.5px}
+ #gameShell .trade-sheet .trade-stat-copy em{font-size:10.5px}
+ #gameShell .trade-sheet .trade-new{
+  min-height:34px !important;height:34px;padding:0 8px 0 6px !important;gap:3px;font-size:11.5px !important;
+ }
+ #gameShell .trade-sheet .trade-new .px-icon{width:14px;height:14px}
+ #gameShell .trade-sheet .trade-seg>button{padding:0 5px !important;gap:4px;font-size:12px !important}
+ #gameShell .trade-sheet .trade-filter-bar{gap:4px}
+ #gameShell .trade-sheet .trade-filter-bar>button{padding:0 7px !important;font-size:11px !important}
+ #gameShell .trade-sheet .trade-exchange{grid-template-columns:minmax(0,1fr);gap:5px}
+ #gameShell .trade-sheet .trade-bridge{width:22px;height:22px;transform:rotate(90deg)}
+ #gameShell .trade-sheet .trade-price-box{
+  display:flex;align-items:center;justify-content:space-between;padding:7px 9px;text-align:left;
+ }
+ #gameShell .trade-sheet .trade-empty-card{padding:18px 12px 16px}
+}
+@media (max-width:349px){
+ #gameShell .trade-sheet .trade-banner{flex-wrap:wrap}
+ #gameShell .trade-sheet .trade-new{flex:1 0 100%;width:100% !important}
 }
 
 /* ---- 7. Lễ hội (Festival): compact cinematic hero, docked store button, sculpted reward bay ---- */
@@ -1040,17 +1483,52 @@ html,body{font-family:var(--gp-body)}
  display:flex;flex:1 1 auto;min-width:0;gap:3px;padding:2px;
  border:2px solid #231F2E;border-radius:3px;background:#142620;
  box-shadow:inset 0 2px 0 rgba(20,38,32,.92);
+ overflow-x:auto;scrollbar-width:none;
 }
+#gameShell :is(#panel,.owl-letter) .creature-seg::-webkit-scrollbar{display:none}
 #gameShell :is(#panel,.owl-letter) .creature-seg>button{
- flex:1 1 0;min-width:0;min-height:34px;height:34px;margin:0;padding:0 8px;
+ flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ min-height:34px;height:34px;margin:0;padding:0 6px;
  border:0;border-radius:2px;background:transparent;box-shadow:none;
- color:#D6D8BF;font:700 12.5px/1 var(--gp-body);white-space:nowrap;
+ color:#D6D8BF;font:700 12px/1 var(--gp-body);white-space:nowrap;
  transition:background-color .12s cubic-bezier(0.2,0,0,1),color .12s cubic-bezier(0.2,0,0,1);
 }
 #gameShell :is(#panel,.owl-letter) .creature-seg>button>b{
- display:inline-block;margin-left:5px;padding:1px 5px;border-radius:2px;
+ display:inline-block;margin-left:0;padding:1px 4px;border-radius:2px;
  background:rgba(35,31,46,.82);border:1px solid rgba(180,154,102,.24);
- color:#F5D69A;font:700 10.5px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;
+ color:#F5D69A;font:700 10px/1.15 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell #panel .guide-seg{margin:0 0 10px}
+#gameShell #panel .guide-seg>button{padding:0 5px;font-size:11.5px;gap:3px}
+#gameShell #panel .guide-list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+#gameShell #panel .guide-item{
+ display:grid;grid-template-columns:28px minmax(0,1fr);gap:9px;align-items:start;
+ padding:9px 10px;border:2px solid #231F2E;border-radius:4px;
+ background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.24),0 2px 0 rgba(20,38,32,.68);
+}
+#gameShell #panel .guide-item.is-current{
+ border-color:#FFC36B;
+ background:linear-gradient(180deg,rgba(63,106,69,.82) 0%,rgba(36,72,63,.92) 100%);
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.36),0 2px 0 rgba(20,38,32,.75);
+}
+#gameShell #panel .guide-item.is-done{
+ opacity:.82;background:linear-gradient(180deg,rgba(20,38,32,.78) 0%,rgba(20,38,32,.92) 100%);
+}
+#gameShell #panel .guide-item.is-locked{opacity:.68}
+#gameShell #panel .guide-mark{
+ display:grid;place-items:center;width:28px;height:28px;margin-top:1px;
+ border:1.5px solid #231F2E;border-radius:4px;background:#142620;
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.24);
+}
+#gameShell #panel .guide-item.is-current .guide-mark{border-color:#FFC36B;background:#24483F}
+#gameShell #panel .guide-item.is-done .guide-mark{border-color:#71934B;background:rgba(36,72,63,.7)}
+#gameShell #panel .guide-item strong{
+ display:block;margin-bottom:2px;color:#F5D69A;font:700 13.5px/1.25 var(--gp-display);
+ text-shadow:0 1px 0 #231F2E;
+}
+#gameShell #panel .guide-item small{
+ display:block;color:#D6D8BF;font:500 12px/1.4 var(--gp-body);opacity:1;
 }
 @media (hover:hover) and (pointer:fine){
  #gameShell :is(#panel,.owl-letter) .creature-seg>button:not([aria-selected="true"]):hover{
@@ -1711,11 +2189,12 @@ html,body{font-family:var(--gp-body)}
  #gameShell :is(#panel,.store-popover) .store-card.gp-tile,
  #gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action),
  #gameShell #panel .inv-card,#gameShell #panel .decor-tiles>.gp-tile,
- #gameShell #owlLetter .owl-quest-card.gp-tile,
+ #gameShell #owlLetter .owl-quest-card.gp-tile,#gameShell .trade-sheet .trade-cell,
  #gameShell :is(#panel,.owl-letter) .creature-seg>button{transition:none}
 }
 .motion-paused #gameShell .hud-btn>.px-icon,.motion-paused #gameShell #playDock .tool:before,
 .motion-paused #gameShell #panel[data-view=menu] .garden-menu-medal,
 .motion-paused #gameShell :is(#panel,.store-popover) .store-card.gp-tile,
 .motion-paused #gameShell #panel .inv-card,#gameShell #panel .decor-tiles>.gp-tile,
-.motion-paused #gameShell #owlLetter .owl-quest-card.gp-tile{transition:none}
+.motion-paused #gameShell #owlLetter .owl-quest-card.gp-tile,
+.motion-paused #gameShell .trade-sheet .trade-cell{transition:none}
