@@ -11,7 +11,7 @@ const WEEKDAYS = ['CN','T2','T3','T4','T5','T6','T7'];
 const TABS = [['sale','Sale'],['store','Bảng giá'],['market','Quầy chợ'],['gift','Tặng đồ'],['fire','Đốt vườn'],['level','Quyền HPH']];
 const FIRE_MODES = [['visual','Chỉ hình'],['real','Cháy thật']];
 const FIRE_UNITS = [['m','Phút',1],['h','Giờ',60],['d','Ngày',1440]];
-const GROUPS = [['seed','Hạt giống',i=>i.kind==='seed'],['supply','Vật tư',i=>['water','food','boost','spring'].includes(i.kind)],['premium','Cao cấp',i=>['premium','nest'].includes(i.kind)],
+const GROUPS = [['seed','Hạt giống',i=>i.kind==='seed'],['supply','Vật tư',i=>['water','food','boost','spring'].includes(i.kind)],['premium','Cao cấp',i=>['premium','nest','pass'].includes(i.kind)],
  ['decor','Trang trí',i=>i.kind==='decoration'&&!i.collection],['special','Đặc biệt',i=>i.collection==='special'],['festival','Lễ hội',i=>i.collection==='festival']];
 const ITEM_FIELDS = [['price','Giá (G)'],['dailyLimit','Mua/ngày'],['stockCap','Trữ tối đa'],['usesPerDay','Dùng/ngày']];
 const MARKET_FIELDS = [['level','Mở từ cấp'],['dailyCap','Trần G/ngày'],['perCropDaily','Mỗi loại/ngày'],['premiumCap','Trần hàng giá cao/ngày'],['premiumCapMaster','Trần khi có Bậc thầy']];

@@ -7,10 +7,14 @@ import {itemArtKey} from './ui-utils.mjs?v=26.55';
 
 // Level-500 roadmap P4 (§10): what the store shows must equal what the server charges (garden-premium-core saleTotal).
 test('the premium catalog is in the store mirror with the 25.0 catalog version', () => {
- assert.equal(CATALOG_VERSION, 'garden-2026-11-24-merfolk-fairy');
+ assert.equal(CATALOG_VERSION, 'garden-2026-11-28-vip-passes');
  for (const item of PREMIUM_PRODUCTS) assert.deepEqual(STORE_CATALOG.find(x => x.id === item.id), storePrice(item), item.id);
  const spring = STORE_CATALOG.find(item => item.id === 'spring_water');
  assert.deepEqual([spring.stockCap, spring.usesPerDay, spring.bundles], [60, 10, true]);
+ const tradePass = STORE_CATALOG.find(item => item.id === 'trade_pass');
+ const sowCharm = STORE_CATALOG.find(item => item.id === 'sow_charm');
+ assert.deepEqual([tradePass.kind, tradePass.level, tradePass.price, tradePass.durationDays], ['pass', 250, 150000, 7]);
+ assert.deepEqual([sowCharm.kind, sowCharm.level, sowCharm.price, sowCharm.durationDays], ['pass', 250, 200000, 7]);
 });
 
 test('bundles ×5/×10/×30 and a sale add up to at most 90% off (HPH ACP, owner 10/11/2026)', () => {

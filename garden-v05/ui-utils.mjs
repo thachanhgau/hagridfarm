@@ -19,6 +19,8 @@ const PREMIUM_ART_KEYS = Object.freeze({
  fairy_dew: "premium_fairy_dew",
  singing_shell: "premium_singing_shell",
  warm_nest: "premium_warm_nest",
+ trade_pass: "premium_trade_pass",
+ sow_charm: "premium_sow_charm",
 });
 const CANONICAL_ART_KEYS = Object.freeze({
  ...Object.fromEntries(Object.values(SUPPLY_ART_KEYS).map(key => [key, key])),
@@ -260,7 +262,7 @@ export function visualItemIcon(items, id, { size = 52, kind = "", decorAssets = 
  const artKey = itemArtKey(rawId, { kind });
  const supplyKey = supplyArtKey(rawId, kind);
  const premiumKey = premiumArtKey(rawId);
- const isPremiumSurface = kind === "premium" || kind === "nest" || Boolean(premiumKey) || rawId.startsWith("premium_") || rawId.startsWith("warm_nest_");
+ const isPremiumSurface = kind === "premium" || kind === "nest" || kind === "pass" || Boolean(premiumKey) || rawId.startsWith("premium_") || rawId.startsWith("warm_nest_");
  const isCrafted = rawId === "insects" || rawId.startsWith("insects_") || rawId === "fish" || rawId.startsWith("fish_");
  const isCanonicalOutput = CANONICAL_OUTPUT_IDS.includes(rawId) || outputArtKey(rawId) !== null;
  const craftedKey = isCrafted ? (artKey || (rawId.startsWith("fish") ? "recipe_fish" : "recipe_insects")) : null;
@@ -525,6 +527,8 @@ export function serverRefusal(error,{labels={},modelText=null}={}){
   'slot-occupied':{px:'plot',text:'Chỗ này đã có đồ'},
   'no-creature':{px:'heart',text:'Chưa có sinh vật'},
   'daily-cap':{px:'shop',text:'Hết lượt mua hôm nay'},
+  'pass-active':{px:'chest',text:'Thẻ này đang hiệu lực'},
+  'pass-required':{px:'chest',text:'Cần kích hoạt Bùa chăm vườn huyền thoại'},
   'bond-incomplete':{px:'heart',text:'Chưa đủ điểm gắn kết'},
   'bond-not-found':{px:'heart',text:'Không có quà này'},
   'achievement-locked':{px:'profile',text:'Thành tựu chưa mở'},

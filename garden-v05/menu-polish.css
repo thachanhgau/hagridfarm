@@ -2180,7 +2180,229 @@ html,body{font-family:var(--gp-body)}
  #gameShell :is(#panel,.store-popover) .gp-stepper .gp-step{width:32px;min-width:32px}
 }
 
-/* ---- 10. Reduced motion & paused motion safety ---- */
+/* ---- 10. Level-250 VIP Passes (Store cards, Market VIP banner, Gieo cả vườn sheet) ---- */
+#gameShell :is(#panel,.store-popover) .store-card.kind-pass{
+ border-color:#B49A66;
+ background:linear-gradient(180deg,rgba(63,106,69,.38) 0%,rgba(24,53,45,.94) 48%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(255,195,107,.42),inset 0 -2px 0 #142620,0 3px 0 rgba(20,38,32,.78);
+}
+#gameShell :is(#panel,.store-popover) .store-card.kind-pass.is-pass-active{
+ border-color:#FFC36B;
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.55),inset 0 -2px 0 #142620,0 0 0 1px rgba(255,195,107,.28),0 3px 0 rgba(20,38,32,.82);
+}
+#gameShell :is(#panel,.store-popover) .store-card.kind-pass .store-pass-perk{
+ margin:2px 0 4px;padding:5px 7px;border-radius:3px;
+ border:1px solid rgba(180,154,102,.28);background:rgba(20,38,32,.64);
+ color:#D6D8BF;font:500 11px/1.35 var(--gp-body);text-align:left;
+}
+#gameShell :is(#panel,.store-popover) .store-card.kind-pass .store-stock-note.is-pass-pill{
+ border-color:rgba(255,195,107,.55);background:rgba(63,106,69,.42);color:#F5D69A;
+}
+#gameShell :is(#panel,.store-popover) .gp-state.is-pass-active{
+ border-color:#71934B;background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%);
+ color:#F5D69A;box-shadow:inset 0 1px 0 rgba(245,214,154,.36),0 2px 0 #231F2E;
+}
+
+/* Quầy chợ VIP 1.000.000 G/ngày banner & level-250 upsell strip */
+#gameShell :is(#panel,.store-popover) .market-vip-banner{
+ grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:9px 11px;margin:0 0 2px;
+ border:2px solid #B49A66;border-radius:4px;
+ background:linear-gradient(180deg,rgba(63,106,69,.42) 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(255,195,107,.4),0 2px 0 rgba(20,38,32,.8);
+}
+#gameShell :is(#panel,.store-popover) .market-vip-art{
+ flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:3px;
+ border:1.5px solid #231F2E;background:#18352D;
+ box-shadow:inset 0 0 0 1px rgba(245,214,154,.24);
+}
+#gameShell :is(#panel,.store-popover) .market-vip-copy{flex:1 1 auto;min-width:0;display:grid;gap:4px}
+#gameShell :is(#panel,.store-popover) .market-vip-head{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+#gameShell :is(#panel,.store-popover) .market-vip-head strong{
+ color:#F5D69A;font:700 13.5px/1.15 var(--gp-display);text-shadow:0 1px 0 #231F2E;
+}
+#gameShell :is(#panel,.store-popover) .market-vip-timer{
+ padding:2px 7px;border-radius:2px;border:1.5px solid #231F2E;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 100%);
+ color:#231F2E;font:700 11px/1.15 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover) .market-vip-bar{
+ height:7px;border-radius:2px;border:1.5px solid #231F2E;background:#142620;overflow:hidden;
+}
+#gameShell :is(#panel,.store-popover) .market-vip-bar>i{
+ display:block;height:100%;background:linear-gradient(90deg,#71934B 0%,#FFC36B 100%);
+}
+#gameShell :is(#panel,.store-popover) .market-vip-copy small{
+ color:#D6D8BF;font:600 11.5px/1.3 var(--gp-body);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover) .market-vip-upsell{
+ grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+ padding:7px 10px;border:1.5px solid rgba(180,154,102,.46);border-radius:4px;
+ background:rgba(20,38,32,.78);
+}
+#gameShell :is(#panel,.store-popover) .market-vip-upsell-copy{
+ display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px;
+ color:#F5D69A;font:600 11.5px/1.3 var(--gp-body);
+}
+
+/* Plant dock «Gieo cả vườn» button */
+#gameShell #playDock #plantAllButton{
+ border-color:#231F2E;
+ background:linear-gradient(180deg,#71934B 0%,#3F6A45 100%);
+ color:#F5D69A;
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.44),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
+}
+#gameShell #playDock #plantAllButton.is-vip-locked{
+ background:linear-gradient(180deg,#664935 0%,#4F3828 100%);
+ color:#F5D69A;
+}
+
+/* «Gieo cả vườn» multi-crop dialog */
+#gameShell :is(#owlLetter,.owl-letter).sow-all-sheet{
+ width:min(548px,calc(100vw - 16px));max-width:calc(100vw - 16px);
+}
+#gameShell .sow-all-sheet .sow-all-body{display:grid;gap:10px}
+#gameShell .sow-all-sheet .sow-all-banner{
+ display:flex;align-items:center;gap:10px;padding:8px 10px;
+ border:2px solid #B49A66;border-radius:4px;
+ background:linear-gradient(180deg,rgba(63,106,69,.36) 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(255,195,107,.35),0 2px 0 rgba(20,38,32,.75);
+}
+#gameShell .sow-all-sheet .sow-all-banner-art{
+ flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:3px;
+ border:1.5px solid #231F2E;background:#18352D;
+}
+#gameShell .sow-all-sheet .sow-all-banner-copy{flex:1 1 auto;min-width:0;display:grid;gap:3px}
+#gameShell .sow-all-sheet .sow-all-banner-head{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+#gameShell .sow-all-sheet .sow-all-banner-head strong{
+ color:#F5D69A;font:700 13.5px/1.15 var(--gp-display);text-shadow:0 1px 0 #231F2E;
+}
+#gameShell .sow-all-sheet .sow-all-timer{
+ padding:2px 7px;border-radius:2px;border:1.5px solid #231F2E;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 100%);
+ color:#231F2E;font:700 11px/1.15 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell .sow-all-sheet .sow-all-banner-copy small{
+ color:#D6D8BF;font:600 11.5px/1.25 var(--gp-body);font-variant-numeric:tabular-nums;
+}
+#gameShell .sow-all-sheet .sow-all-toolbar{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+#gameShell .sow-all-sheet .sow-all-sel-count{
+ color:#F5D69A;font:700 12px/1.2 var(--gp-body);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-all-tools{display:flex;align-items:center;gap:6px}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-all-tools button.gp-chip{
+ min-height:30px;height:30px;padding:0 9px;border:1.5px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#24483F 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.28),0 2px 0 #231F2E;
+ color:#D6D8BF;font:700 11.5px/1 var(--gp-body);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-all-tools button.gp-chip[aria-pressed="true"]{
+ border-color:#FFC36B;background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%);
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.4),0 2px 0 #231F2E;color:#F5D69A;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-all-grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));grid-auto-rows:max-content;align-content:start;gap:6px;
+ max-height:min(42vh,296px);overflow-y:auto;padding:4px 2px;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet button.sow-crop-tile{
+ position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+ gap:3px;width:100%;height:auto;min-height:94px;padding:21px 5px 7px;margin:0;
+ border:2px solid #231F2E;border-radius:4px;
+ background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.26),inset 0 -2px 0 #142620,0 2px 0 rgba(20,38,32,.78);
+ color:#E8F0ED;text-align:center;
+ transition:border-color .12s cubic-bezier(0.2,0,0,1),transform .08s cubic-bezier(0.2,0,0,1);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet button.sow-crop-tile[aria-pressed="true"]{
+ border-color:#FFC36B;
+ background:linear-gradient(180deg,rgba(113,147,75,.48) 0%,rgba(24,53,45,.96) 100%);
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.52),inset 0 -2px 0 #142620,0 0 0 1px rgba(255,195,107,.3),0 2px 0 #231F2E;
+ color:#F5D69A;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet button.sow-crop-tile.is-empty-stock:not([aria-pressed="true"]){opacity:.58}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-stock-badge{
+ position:absolute;top:3px;right:3px;padding:1px 4px;border-radius:2px;
+ border:1px solid #231F2E;background:#142620;color:#F5D69A;
+ font:700 10px/1.15 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-stock-badge.is-zero{background:#4F3828;color:#D97C56}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-share-badge{
+ position:absolute;top:3px;left:3px;padding:1px 5px;border-radius:2px;
+ border:1px solid #231F2E;background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 100%);
+ color:#231F2E;font:700 9.5px/1.15 var(--gp-display);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-crop-art{
+ flex:none;width:40px;height:40px;display:grid;place-items:center;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-crop-art .visual-slot{border:0;background:none;box-shadow:none}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-crop-name{
+ font:700 11.5px/1.18 var(--gp-display);color:#F5D69A;text-shadow:0 1px 0 #231F2E;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-crop-time{color:#A6B1AE;font:600 10px/1.1 var(--gp-body)}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-all-summary{
+ display:grid;gap:6px;padding:8px 10px;border:1.5px solid rgba(180,154,102,.34);
+ border-radius:4px;background:rgba(20,38,32,.86);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-split-pills{display:flex;flex-wrap:wrap;gap:5px}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-split-pill{
+ padding:3px 7px;border-radius:3px;border:1px solid rgba(180,154,102,.36);
+ background:#18352D;color:#F5D69A;font:600 11px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-split-pill.is-short{border-color:#D97C56;background:#4F3828;color:#F5D69A}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-water-line{
+ margin:0;color:#D6D8BF;font:600 11.5px/1.3 var(--gp-body);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-water-line.is-warn{color:#FFC36B}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-all-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet button.sow-restock-btn{
+ flex:0 0 auto;min-height:40px;height:40px;padding:0 12px;border:2px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#664935 0%,#4F3828 100%);
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.3),0 2px 0 #231F2E;
+ color:#F5D69A;font:700 12.5px/1 var(--gp-body);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet button.sow-go-btn{
+ flex:1 1 200px;min-height:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ border:2px solid #231F2E;border-radius:3px;
+ background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 62%,#E8924A 100%);
+ box-shadow:inset 0 1px 0 #E8F0ED,inset 0 -2px 0 #664935,0 3px 0 #231F2E;
+ color:#231F2E;font:700 13px/1.1 var(--gp-display);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet button.sow-go-btn:disabled{
+ opacity:.55;filter:grayscale(.35);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-card{
+ display:grid;justify-items:center;gap:8px;padding:14px 12px;text-align:center;
+ border:2px solid #B49A66;border-radius:4px;
+ background:linear-gradient(180deg,rgba(63,106,69,.32) 0%,#142620 100%);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-art{
+ width:76px;height:76px;display:grid;place-items:center;border-radius:4px;
+ border:2px solid #231F2E;background:#18352D;
+ box-shadow:inset 0 0 0 1px rgba(255,195,107,.3),0 3px 0 #142620;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-title{
+ color:#F5D69A;font:700 16px/1.2 var(--gp-display);text-shadow:0 1px 0 #231F2E;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-meta{
+ padding:3px 9px;border-radius:2px;border:1px solid rgba(255,195,107,.45);
+ background:#142620;color:#FFC36B;font:700 11.5px/1.2 var(--gp-display);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-copy{
+ margin:0;max-width:44ch;color:#D6D8BF;font:500 12.5px/1.45 var(--gp-body);
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-actions{width:100%;display:flex;justify-content:center;margin-top:4px}
+@media (max-width:480px){
+ #gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-all-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet button.sow-crop-tile{min-height:88px;padding:20px 3px 6px}
+}
+
+/* ---- 11. Reduced motion & paused motion safety ---- */
 @media (prefers-reduced-motion:reduce){
  #gameShell .hud-btn>.px-icon,#gameShell .camera-tools button>.px-icon,#gameShell .hud .hud-level,
  #gameShell .hud .hud-res,#gameShell .hud .next-goal,#gameShell #playDock .primary,

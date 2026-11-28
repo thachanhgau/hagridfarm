@@ -15,6 +15,7 @@ import {decorLabelFor,decorPlaceFields,decorSpot,decorUndoFields,decorFootprintR
 import {setupWizardUI} from './wizard-ui.mjs?v=26.55';
 import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=26.55';
 import {showStore} from './garden-store-ui.mjs?v=26.55';
+import {openSowAllDialog,countOpenGardenPlots,SOW_ALL_LEVEL} from './garden-sow-all-ui.mjs?v=26.55';
 import {setupProfile} from './profile-ui.mjs?v=26.55';
 import * as E from './progression-engine.mjs?v=26.55';
 import {createGarden,iso,plotCorners,plotCellPosition,clientToWorld} from './scene-renderer.mjs?v=26.55';
@@ -712,7 +713,7 @@ function showRewards(before,after,events=[]){
  const xp=after.xp-before.xp;if(xp>0)juice.chip({amount:xp,label:'XP',from:source,target:$('levelButton'),delay:200,size});
 }
 const COMBO_SHOW_MS=600;
-function playCommandSound(command,beforeState=state){const act=command?.action;if(act)playtest.track('action',{action:act});if(act==='plant'||act==='replant')comboPlay('plant');else if(act==='harvest')comboPlay('harvest');else if(act==='feed'||act==='claimAnimals')comboPlay('care');else if(act==='moveBuilding'||act==='placeDecoration')audio.play('rotate');else audio.play('care');if(act){guideEvent(act);if(act==='craft')guideEvent('craft:'+command.recipeId);recordFestivalAction(act);if(act==='adopt'||act==='feed'||act==='claimAnimals')recordCreatureAffinity(command.species||species,act,gardenStorage,beforeState);for(const [type,amount] of questAmounts(act,command,beforeState))wizard?.recordQuestAction?.(type,amount);syncHudV20Buttons();}}
+function playCommandSound(command,beforeState=state){const act=command?.action;if(act)playtest.track('action',{action:act});if(act==='plant'||act==='replant'||act==='plantAll')comboPlay('plant');else if(act==='harvest')comboPlay('harvest');else if(act==='feed'||act==='claimAnimals')comboPlay('care');else if(act==='moveBuilding'||act==='placeDecoration')audio.play('rotate');else audio.play('care');if(act){guideEvent(act);if(act==='craft')guideEvent('craft:'+command.recipeId);recordFestivalAction(act==='plantAll'?'plant':act);if(act==='adopt'||act==='feed'||act==='claimAnimals')recordCreatureAffinity(command.species||species,act,gardenStorage,beforeState);for(const [type,amount] of questAmounts(act,command,beforeState))wizard?.recordQuestAction?.(type,amount);syncHudV20Buttons();}}
 // Quests count real work (garden-quests.mjs questAmounts): cells, harvests, batches, meals.
 function questAmounts(act,command,before){return questAmountsFor(act,before,connected?wallet?.snapshot?.garden?.progression||state:state,command);}
 
@@ -885,6 +886,16 @@ function refresh(){
  // Nothing to sow: say why on its face, in the plant button's order (kinds before seeds before water).
  const fillWhy=!fill?.free||fill.steps.length?'':typeCap?'Đủ 3 loại':fill.seeds[seed]?'Hết hạt':fill.water?'Hết nước':'';
  if(fill?.free)setAction($('fillPlotButton'),{icon:'sow',label:fillWhy||'Gieo cả thửa',text:`Gieo cả thửa ${selectedPlot+1} · ${fill.free} ô trống · ${c.label}${fillWhy?' · '+fillWhy:''}`});
+ // «Gieo cả vườn» (owner 28/11/2026, level 250+, Bùa chăm vườn huyền thoại): multi-crop even split across all open plots.
+ const sowOpen=state.level>=SOW_ALL_LEVEL?countOpenGardenPlots(state,currentDecorations()?.storedBuildings,now):null;
+ const sowUntil=Number(wallet?.snapshot?.garden?.premium?.passes?.sow_charm||0);
+ const sowActive=!connected||sowUntil>Date.now();
+ if($('plantAllButton')){
+  $('plantAllButton').hidden=!sowOpen?.freeCells;
+  $('plantAllButton').disabled=!loaded||(connected&&!walletReady)||busy||Boolean(workTrays?.isRunning());
+  $('plantAllButton').classList.toggle('is-vip-locked',!sowActive);
+  if(sowOpen?.freeCells)setAction($('plantAllButton'),{icon:sowActive?'sow':'chest',label:'Gieo cả vườn',text:sowActive?`Gieo cả vườn · ${sowOpen.openPlots} thửa (${sowOpen.freeCells} ô trống)`:'Gieo cả vườn · Cần Bùa chăm vườn huyền thoại (Cửa hàng › Cao cấp)'});
+ }
  $('cropCareButton').disabled=!loaded||!chosen().some(i=>slots[i]&&!E.growth(slots[i],now).mature)||(connected&&(!walletReady||busy||careLeft()<1));
  $('replantButton').disabled=!loaded||!state.plots[selectedPlot].patterns.length;
  const allReady=state.plots.reduce((sum,p)=>sum+p.slots.filter(e=>e&&E.growth(e,now).mature).length,0);$('readyCount').textContent=allReady;$('readyCount').hidden=!allReady;$('harvestTool').disabled=!loaded;$('harvestTool').classList.toggle('is-idle',!allReady);
@@ -1050,6 +1061,16 @@ $('plantButton').onclick=()=>{const restock=$('plantButton').dataset.restock;if(
 // var: refresh() may run before this line (then the button stays hidden until the next refresh).
 var FILL_PLOT_LEVEL=130,fillSupplies=()=>connected?wallet?.snapshot?.garden?.supplies:null;
 $('fillPlotButton').onclick=()=>workTrays.runPlan(()=>fillPlotPlan({state,plotIndex:selectedPlot,species:seed,supplies:fillSupplies(),now:logical()}));
+if($('plantAllButton'))$('plantAllButton').onclick=()=>openSowAllDialog({
+ state,items,wallet,connected,decorations:currentDecorations(),initialSeed:seed,now:logical(),busy:busy||Boolean(workTrays?.isRunning()),
+ onOpenStore:tab=>openStore(tab,$('plantAllButton')),
+ onOpenSeedStore:ids=>openSeedStore(ids),
+ onPlantAll:async(speciesList,plan)=>{
+  const summary=[...plan.bySpecies.entries()].filter(([,v])=>v.cells>0).map(([sp,v])=>`${v.cells} ${CROP[sp]?.label||sp}`).join(', ');
+  const msg=`Đã gieo toàn vườn ${plan.plannedCells} ô (${summary}).`;
+  return run(s=>plan.steps.reduce((cur,st)=>E.plant(cur,st.plotIndex,st.cells,st.species,Date.now()),s),msg,{action:'plantAll',species:speciesList});
+ },
+});
 $('replantButton').onclick=()=>{$('seedOptions').close();return run(s=>E.replant(s,selectedPlot,Date.now()),'Đã gieo lại các hàng đủ điều kiện.',{action:'replant',plotIndex:selectedPlot});};
 // Gặt: harvests every ripe crop and says what came in; with nothing ripe it shows the row that ripens first.
 $('harvestTool').onclick=()=>{

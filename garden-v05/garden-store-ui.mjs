@@ -4,7 +4,7 @@ import {previewable} from "./art-preview.mjs?v=26.55";
 import {STORE_CATALOG,storeLock,storeVisible} from "./garden-store-catalog.mjs?v=26.55";
 import {pixelIcon,iconButton,ICONS} from "./pixel-icons.mjs?v=26.55";
 import {SPECIAL_COLLECTION,BOOK_TITLES,SEASON_LABELS} from "./special-products.mjs?v=26.55";
-import {BUNDLE_SIZES,bundlePercent,saleLeft} from "./premium-products.mjs?v=26.55";
+import {BUNDLE_SIZES,bundlePercent,saleLeft,passTimeLeft} from "./premium-products.mjs?v=26.55";
 import {marketCards} from "./garden-market-ui.mjs?v=26.55";
 
 const DECOR_COPY = Object.freeze({
@@ -24,9 +24,17 @@ const KIND_LABELS = Object.freeze({
  decoration: "Trang trí · 2 góc xoay",
 });
 const KIND_ICONS = Object.freeze({all: "more", seed: "seed", water: "water", food: "feed", boost: "boost", premium: "chest", decoration: "scenery", special: "trophy", festival: "festival", market: "coin", fry: ICONS.pond ? "pond" : "water", sapling: "seed"});
+const PASS_PERKS = Object.freeze({
+ trade_pass: "Bán nông sản & sản vật mọi cấp tới 1.000.000 G/ngày · bỏ trần 100/loại.",
+ sow_charm: "Gieo đồng loạt mọi thửa đất trống · tự chia đều khi chọn nhiều loại cây.",
+});
 // Level-500 P4: a premium item's unit, and what is in stock against its cap.
-const unitOf = item => item.kind === "nest" ? "ổ" : item.supply === "primeMeal" ? "phần" : item.kind === "boost" || item.kind === "spring" || item.kind === "premium" ? "chai" : "gói";
+const unitOf = item => item.kind === "pass" ? "thẻ" : item.kind === "nest" ? "ổ" : item.supply === "primeMeal" ? "phần" : item.kind === "boost" || item.kind === "spring" || item.kind === "premium" ? "chai" : "gói";
 const stockOf = (item, snap) => item.supply ? Number(snap?.garden?.supplies?.[item.supply] ?? 0) : 0;
+const passUntilOf = (item, snap) => {
+ const raw = Number(item.activeUntil ?? snap?.garden?.premium?.passes?.[item.id] ?? 0);
+ return Number.isFinite(raw) && raw > Date.now() ? raw : 0;
+};
 const coinChip = (n, extra = "") => el("span", {class: "gp-price"}, [pixelIcon("coin", 1), el("b", {text: num(n)}), extra ? el("small", {text: extra}) : null]);
 
 // Owner 21/11/2026: each store decoration may be owned twice, the piece and its copy `<id>~2`.
@@ -54,7 +62,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
  // Festival pieces (`season`) have their own shop tab, «Lễ hội».
  const GROUPS=[["all","Tất cả",["all"]],["grow","Giống",["seed","sapling","fry"]],["water","Nước",["water","boost"]],["food","Thức ăn",["food"]],["decor","Trang trí",["decoration","special","festival"]],["premium","Cao cấp",["premium"]],["market","Quầy chợ",["market"]]];
  const subtabs=el("div",{class:"store-subtabs",role:"group","aria-label":"Loại trong nhóm",hidden:true});
- const tabOf=i=>i.season?"festival":i.collection===SPECIAL_COLLECTION?"special":i.kind==="spring"||i.kind==="nest"?"premium":i.kind;
+ const tabOf=i=>i.season?"festival":i.collection===SPECIAL_COLLECTION?"special":i.kind==="spring"||i.kind==="nest"||i.kind==="pass"?"premium":i.kind;
  const categories=[
   ["all","Tất cả"],
   ["seed","Hạt giống"],
@@ -92,6 +100,10 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
   if(item.kind==="fry"||item.kind==="sapling")return `Kho ${num(stockOf(item,snap))}`;
   if(item.kind==="spring")return `Kho ${num(sup?.spring??0)}`;
   if(item.kind==="nest")return item.owned?"Đã lót ổ":`Chuồng ${item.pen} · mua 1 lần`;
+  if(item.kind==="pass"){
+   const until=passUntilOf(item,snap);
+   return until?`Còn ${passTimeLeft(until).replace(/^còn /,"")}`:`${item.durationDays||7} ngày · Cấp ${item.level}+`;
+  }
   if(item.kind==="food"){
    const invId=item.inventoryId||item.id;
    const count=snap?.garden?.progression?.inventory?.[invId]??state?.inventory?.[invId]??0;
@@ -166,11 +178,11 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
    const present=kinds.filter(k=>counts.has(k));
    if(!present.length)continue;
    const count=present.reduce((n,k)=>n+counts.get(k),0),open=kinds.includes(filter);
-   const tab=button("",()=>{if(!kinds.includes(filter))filter=present[0];render();tabs.querySelector("[aria-pressed=\"true\"]")?.focus();},{"data-kind":present.length===1?present[0]:gid,"aria-pressed":String(open),"aria-label":`${gname} (${count})`,title:gname,class:"store-tab-btn gp-tab"});
+   const tab=button("",()=>{if(!kinds.includes(filter)){filter=present[0];cards.scrollTop=0;}render();tabs.querySelector("[aria-pressed=\"true\"]")?.focus();},{"data-kind":present.length===1?present[0]:gid,"aria-pressed":String(open),"aria-label":`${gname} (${count})`,title:gname,class:"store-tab-btn gp-tab"});
    tab.append(pixelIcon(KIND_ICONS[present[0]],2),el("span",{text:gname}),el("b",{class:"gp-tab-count",text:String(count)}));
    tabs.append(tab);
    if(open&&present.length>1)for(const k of present){
-    const chip=button("",()=>{filter=k;render();subtabs.querySelector("[aria-pressed=\"true\"]")?.focus();},{"data-kind":k,"aria-pressed":String(k===filter),class:"store-subtab"});
+    const chip=button("",()=>{filter=k;cards.scrollTop=0;render();subtabs.querySelector("[aria-pressed=\"true\"]")?.focus();},{"data-kind":k,"aria-pressed":String(k===filter),class:"store-subtab"});
     chip.append(el("span",{text:names.get(k)}),el("b",{text:String(counts.get(k))}));
     subtabs.append(chip);
    }
@@ -178,7 +190,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
   subtabs.hidden=!subtabs.childElementCount;
 
   if(filter==="market"&&snap?.market){
-   cards.append(...marketCards({market:snap.market,inventory:snap.garden.progression.inventory,items,quantities:sellQuantities,busy:purchasing,onSell:async(goods,total,what)=>{
+   cards.append(...marketCards({market:snap.market,inventory:snap.garden.progression.inventory,items,quantities:sellQuantities,busy:purchasing,level:state.level,onOpenVipStore:()=>{filter="premium";render();tabs.querySelector('[data-kind="premium"]')?.scrollIntoView({block:"nearest",inline:"center"});},onSell:async(goods,total,what)=>{
     purchasing=true;notice.textContent="Đang xác nhận giao dịch…";render();
     try{await onSell(goods,total);notice.textContent=`Đã bán ${what}, nhận ${num(total)} Galleons.`;sellQuantities.clear();}
     catch(e){notice.textContent=e.message;}
@@ -193,6 +205,9 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
   for(const item of shown){
    if(item===firstOwned&&ownedCount<shown.length)cards.append(el("p",{class:"store-owned-divider",text:`Đã có · ${ownedCount}`}));
    const isDecor=item.kind==="decoration";
+   const isPass=item.kind==="pass";
+   const passUntil=isPass?passUntilOf(item,snap):0;
+   const passActive=passUntil>Date.now();
    const decorState=snap?.garden?.decorations;
    // Owner 21/11/2026: a decoration may be bought twice; the second is the copy `<id>~2` (server applyPurchase).
    const copies=isDecor?decorCopies(snap,item.id):0,owned=copies>0,canMore=owned&&copies<MAX_DECOR_COPIES;
@@ -202,8 +217,8 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
    const facing=owned?decorFacingFor(decorState,item.id):"default";
    const location=slot>=0?(decorState.positions?.[item.id]?"Đang bày trong vườn":DECOR_SLOTS.find(s=>s.id===slot)?.label):null;
 
-   const card=el("article",{class:`card store-card gp-tile kind-${item.kind}${isDecor?" decor-card":""}${item.locked?" is-locked":""}`,"data-store-item":item.id});
-   const packBadge=isDecor?"2 góc":`×${item.quantity}`;
+   const card=el("article",{class:`card store-card gp-tile kind-${item.kind}${isDecor?" decor-card":""}${passActive?" is-pass-active":""}${item.locked?" is-locked":""}`,"data-store-item":item.id});
+   const packBadge=isDecor?"2 góc":isPass?`${item.durationDays||7} ngày`:`×${item.quantity}`;
    // Decorations preview either angle in the card (both are drawn views, never a mirror).
    const shownFacing=previewFacing.get(item.id)||facing;
    const artId=item.kind==="food"?item.id:item.icon||item.id;
@@ -231,7 +246,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
    let count=Math.min(max,quantities.get(item.id)||1);
    const totalCost=()=>packTotal(item,count);
    const unit=unitOf(item);
-   const canBuy=()=>snap&&!pendingPrice&&!purchasing&&(isDecor?copies<MAX_DECOR_COPIES:!item.owned)&&room!==0&&(tiered||item.bundles||isDecor||remaining!==0)&&spendable>=totalCost();
+   const canBuy=()=>snap&&!pendingPrice&&!purchasing&&!passActive&&(isDecor?copies<MAX_DECOR_COPIES:!item.owned)&&room!==0&&(tiered||item.bundles||isDecor||isPass||remaining!==0)&&spendable>=totalCost();
    const buyLabel=()=>owned?"Đặt "+item.label:`Mua ${count} ${unit} ${item.label} · ${num(totalCost())} Galleons`;
 
    const purchase=async()=>{
@@ -240,7 +255,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
      const n=count;render();
      try{
       await onPurchase(item.id,n);
-      notice.textContent=isDecor?"Đã có "+item.label+". Bấm Đặt để trang trí vườn.":"Đã mua "+n+" "+unit+" "+item.label+".";
+      notice.textContent=isDecor?"Đã có "+item.label+". Bấm Đặt để trang trí vườn.":isPass?`Đã kích hoạt ${item.label} trong ${item.durationDays||7} ngày!`:"Đã mua "+n+" "+unit+" "+item.label+".";
       if(onlyIds?.length===1&&!isDecor){purchasing=false;close();return;}
      }catch(e){
       notice.textContent=e.message;
@@ -273,7 +288,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
    const step=d=>pick(Math.min(max,Math.max(1,count+d)));
    // Gói ×5/×10/×30 (−10/20/30%), only those the stock cap still allows.
    // «Tối đa» (owner 17/11/2026): the rest of today's normal-price packs (bundles: the most allowed) the Galleons cover.
-   const bundleRow=(item.bundles||!isDecor&&item.kind!=="nest")&&snap&&!item.locked&&!pendingPrice&&room!==0&&max>1?el("div",{class:"store-bundles gp-chips",role:"group","aria-label":"Gói mua nhiều "+item.label}):null;
+   const bundleRow=(item.bundles||!isDecor&&item.kind!=="nest"&&!isPass)&&snap&&!item.locked&&!pendingPrice&&room!==0&&max>1?el("div",{class:"store-bundles gp-chips",role:"group","aria-label":"Gói mua nhiều "+item.label}):null;
    const most=()=>{let n=tiered?Math.min(max,remaining):max;while(n>1&&packTotal(item,n)>spendable)n--;return n;};
    const pick=n=>{count=n;quantities.set(item.id,n);paintQty();paintBuy();paintBundles();};
    const paintBundles=()=>{if(!bundleRow)return;const top=most();bundleRow.replaceChildren(...(item.bundles?BUNDLE_SIZES.filter(n=>n>1&&n<=max):[]).map(n=>button(`×${n} −${bundlePercent(n)}%`,()=>pick(n),{class:"store-bundle-chip gp-chip","aria-pressed":String(count===n),"aria-label":`Gói ${n} ${unit}, giảm ${bundlePercent(n)}%`})),
@@ -283,7 +298,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
    paintQty();paintBuy();paintBundles();
 
    const angleTag=facing==="right"?"Góc nhìn qua phải":"Góc hiện tại";
-   const quota=item.stockCap?`Dùng ${item.usesPerDay}/ngày`:item.kind==="nest"?"Vĩnh viễn":isDecor?(owned?(location?`${location} · ${angleTag}`:"Đang cất"):""):tiered?(snap&&remaining===0?`Quá ${num(item.dailyLimit)} ${unit} · giá ×${item.overflowMultiplier}`:`Còn ${num(snap?remaining:item.dailyLimit)}/${num(item.dailyLimit)} giá thường`):(snap?`Còn ${remaining}/${item.dailyLimit} hôm nay`:`${item.dailyLimit} ${unit}/ngày`);
+   const quota=item.stockCap?`Dùng ${item.usesPerDay}/ngày`:isPass?(passActive?"Không cộng dồn":`Hiệu lực ${item.durationDays||7} ngày`):item.kind==="nest"?"Vĩnh viễn":isDecor?(owned?(location?`${location} · ${angleTag}`:"Đang cất"):""):tiered?(snap&&remaining===0?`Quá ${num(item.dailyLimit)} ${unit} · giá ×${item.overflowMultiplier}`:`Còn ${num(snap?remaining:item.dailyLimit)}/${num(item.dailyLimit)} giá thường`):(snap?`Còn ${remaining}/${item.dailyLimit} hôm nay`:`${item.dailyLimit} ${unit}/ngày`);
    const descText=isDecor?(DECOR_COPY[item.id]||item.description):item.description;
    const special=item.collection===SPECIAL_COLLECTION;
    card.title=descText;
@@ -297,17 +312,20 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
    else if(!snap)action=el("span",{class:"lock-badge is-wide",role:"img","aria-label":"Cần nối ví Gringotts để mua",title:"Cần nối ví Gringotts để mua"},[pixelIcon("lock",1),el("b",{text:"Nối ví"})]);
    else if(!owned&&pendingPrice)action=el("span",{class:"lock-badge is-wide",role:"img","aria-label":"Giá đang chờ duyệt, chưa bán",title:"Giá đang chờ duyệt, chưa bán"},[pixelIcon("lock",1),el("b",{text:"Chờ duyệt giá"})]);
    else if(item.kind==="nest"&&item.owned)action=el("span",{class:"gp-state",text:"Đã có"});
+   else if(isPass&&passActive)action=el("span",{class:"gp-state is-pass-active","data-pass-until":String(passUntil),text:`Đang dùng · ${passTimeLeft(passUntil).replace(/^còn /,"")}`});
    else if(room===0)action=el("span",{class:"gp-state",text:"Kho đầy"});
-   else if(!owned&&!tiered&&!item.bundles&&remaining===0)action=el("span",{class:"gp-state",text:"Hết hôm nay"});
+   else if(!owned&&!tiered&&!item.bundles&&!isPass&&remaining===0)action=el("span",{class:"gp-state",text:"Hết hôm nay"});
    else action=buy;
    const isSubNote=(special||item.season)&&!owned;
    const stockNoteText=isSubNote?(item.season?`Chỉ bán trong ${SEASON_LABELS[item.season]||"mùa lễ hội"}`:`${BOOK_TITLES[item.book]||""} · ch. ${item.chapter}`):ownedStockText(item,snap);
+   const perkNote=isPass&&PASS_PERKS[item.id]?el("p",{class:"store-pass-perk",text:PASS_PERKS[item.id]}):null;
    card.append(head,...(angleBtn?[angleBtn]:[]),...(saleBadge?[saleBadge]:[]),
     el("strong",{class:"gp-tile-name",text:item.label}),
-    el("small",{class:`gp-tile-sub store-stock-note${!isSubNote&&!isDecor&&stockNoteText?" is-stock-pill":""}`,text:stockNoteText}),
+    el("small",{class:`gp-tile-sub store-stock-note${!isSubNote&&!isDecor&&stockNoteText?" is-stock-pill":""}${passActive?" is-pass-pill":""}`,text:stockNoteText}),
+    ...(perkNote?[perkNote]:[]),
     el("div",{class:"store-meta-row"},[price,el("small",{class:owned?"meta decor-owned":"meta",text:quota})]),
     ...(bundleRow?[bundleRow]:[]),
-    el("div",{class:"store-action-row gp-tile-actions"},isDecor||item.kind==="nest"||!snap||item.locked?(more&&action===buy?[action,more]:[action]):[el("div",{class:"gp-stepper",role:"group","aria-label":"Số "+unit+" "+item.label},[minus,qtyValue,plus]),action]));
+    el("div",{class:"store-action-row gp-tile-actions"},isDecor||item.kind==="nest"||isPass||!snap||item.locked?(more&&action===buy?[action,more]:[action]):[el("div",{class:"gp-stepper",role:"group","aria-label":"Số "+unit+" "+item.label},[minus,qtyValue,plus]),action]));
    cards.append(card);
   }
   if(!cards.childElementCount){
@@ -330,7 +348,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
  tabs.querySelector("[aria-pressed=\"true\"]")?.scrollIntoView({block:"nearest",inline:"center"});
  // A sale that ends while the store is open: reload the catalog so price and button show the price the server takes.
  let refreshing=false;const refreshPrices=()=>{if(refreshing||purchasing||!onRefresh)return;refreshing=true;onRefresh().then(()=>{if(overlay.isConnected)render();},()=>{}).finally(()=>{refreshing=false;});};
- const tick=()=>{for(const badge of box.querySelectorAll("[data-ends]")){const ends=Number(badge.dataset.ends);if(ends<=Date.now()){badge.textContent="Đợt sale đã hết";badge.classList.add("is-over");refreshPrices();}else badge.textContent=badge.textContent.replace(/ · .*$/,` · ${saleLeft({endsAt:ends})}`);}};
+ const tick=()=>{for(const badge of box.querySelectorAll("[data-ends]")){const ends=Number(badge.dataset.ends);if(ends<=Date.now()){badge.textContent="Đợt sale đã hết";badge.classList.add("is-over");refreshPrices();}else badge.textContent=badge.textContent.replace(/ · .*$/,` · ${saleLeft({endsAt:ends})}`);}for(const passEl of box.querySelectorAll("[data-pass-until]")){const until=Number(passEl.dataset.passUntil);if(until<=Date.now()){refreshPrices();}else passEl.textContent=`Đang dùng · ${passTimeLeft(until).replace(/^còn /,"")}`;}};
  tick();clock=setInterval(tick,30000);
  heading.querySelector("button").focus();
  overlay.addEventListener("keydown",e=>{

@@ -11,10 +11,18 @@ const ROWS = [
  ["singing_shell","shellSong","Vỏ sò hát",200,357,10,2,"Thêm một lượt Khúc hát dưới hồ hôm nay, theo bậc của người cá. Cần người cá đã có kỹ năng, đang vui và khỏe. Dùng tối đa 2 lần mỗi ngày."],
 ];
 const NEST_LEVELS = [10,22,38,54,70,86];
+const PASS_DURATION_DAYS = 7;
+const PASS_ROWS = [
+ ["trade_pass","Thẻ buôn bán cao cấp",250,150000,PASS_DURATION_DAYS,
+  "Hiệu lực 7 ngày: nâng hạn mức bán toàn bộ nông sản và sản vật các cấp ở Quầy chợ lên 1.000.000 Galleons/ngày và bỏ giới hạn 100 món mỗi loại."],
+ ["sow_charm","Bùa chăm vườn huyền thoại",250,200000,PASS_DURATION_DAYS,
+  "Hiệu lực 7 ngày: mở khóa «Gieo cả vườn» — chọn 1 hoặc nhiều loại nông sản, tự chia đều và trồng cùng lúc lên toàn bộ các thửa đất trống."],
+];
 export const PREMIUM_PRODUCTS = Object.freeze([
  ...ROWS.map(([id,supply,label,level,price,stockCap,usesPerDay,description])=>Object.freeze({id,kind:"premium",supply,icon:id,label,level,price,quantity:1,dailyLimit:1000,stockCap,usesPerDay,bundles:true,description})),
  ...NEST_LEVELS.map((level,i)=>Object.freeze({id:`warm_nest_${i+1}`,kind:"nest",pen:i+1,icon:"warm_nest",label:`Ổ ấm chuồng ${i+1}`,level,price:5000+2000*i,quantity:1,dailyLimit:1,
   description:`Lót ổ cho chuồng thứ ${i+1}: hai sinh vật ở đó ăn nhanh hơn 20% mãi mãi. Mua một lần.`})),
+ ...PASS_ROWS.map(([id,label,level,price,durationDays,description])=>Object.freeze({id,kind:"pass",icon:id,label,level,price,quantity:1,dailyLimit:1,durationDays,description})),
 ]);
 // Gói mua nhiều: ×5 −10%, ×10 −20%, ×30 −30%; any quantity takes the largest tier it reaches. Sale + bundle ≤ 90% (HPH ACP, owner 10/11/2026; server TOTAL_MAX_PERCENT).
 export const BUNDLE_SIZES = Object.freeze([1,5,10,30]);
@@ -29,4 +37,13 @@ export function saleLeft(sale,now=Date.now()){
  if(m<=90)return `còn ${m} phút`;
  const d=new Date(sale.endsAt+7*3600000);
  return `đến ${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}${left>86400000?` ${d.getUTCDate()}/${d.getUTCMonth()+1}`:""}`;
+}
+// Remaining time text for a 7-day VIP pass («còn 6n 23g», «còn 5g 12p», «còn 18p»).
+export function passTimeLeft(until,now=Date.now()){
+ const left=Math.max(0,Number(until||0)-now);
+ if(left<=0)return "";
+ const mins=Math.ceil(left/60000),days=Math.floor(mins/1440),hrs=Math.floor((mins%1440)/60),rem=mins%60;
+ if(days>=1)return `còn ${days}n ${hrs}g`;
+ if(hrs>=1)return `còn ${hrs}g ${rem}p`;
+ return `còn ${Math.max(1,rem)}p`;
 }

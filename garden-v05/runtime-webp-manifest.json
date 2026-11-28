@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "256c2eefaea6",
+  "revision": "0cd0b66d50f5",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -5112,6 +5112,16 @@
       "sha256": "c513795e2d9f895d5cc9de4ad95adae1cff5948173e240f624662eb8262f791a"
     },
     {
+      "source": "native-items/premium_sow_charm.png",
+      "file": "runtime-webp/native-items/premium_sow_charm.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 569,
+      "bytes": 414,
+      "sourceSha256": "529ebeebfd0e3213934e7ff35182ee72503f1e3847609fe1bf09633d31c07347",
+      "sha256": "3da6b31fab00a11c7a2f8440893ca96b2a632cbf68faca7c143abc16f926e8ed"
+    },
+    {
       "source": "native-items/premium_spring_rain.png",
       "file": "runtime-webp/native-items/premium_spring_rain.webp",
       "width": 64,
@@ -5120,6 +5130,16 @@
       "bytes": 458,
       "sourceSha256": "afb4ddb0eee9dd48cdd9f6c8ddc0fabb3a8f4c43a08d06a26805974506e10df5",
       "sha256": "47e4800a99d05eec2f9aab422e41df37bb725b5b1377fb503fec31089d18f6ab"
+    },
+    {
+      "source": "native-items/premium_trade_pass.png",
+      "file": "runtime-webp/native-items/premium_trade_pass.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 416,
+      "bytes": 256,
+      "sourceSha256": "81db19d080c5967cb0559a0b9e35dd4adeac136d8cc774aeb7a0532a811452a8",
+      "sha256": "46dc44cef23ea7a5f48c90ad8ad1d736237c3a9c3f21600f2aaf85d7926846c0"
     },
     {
       "source": "native-items/premium_warm_nest.png",
@@ -33960,11 +33980,11 @@
     }
   ],
   "totals": {
-    "converted": 2402,
+    "converted": 2404,
     "existingWebp": 1983,
-    "originalBytes": 38187673,
-    "webpBytes": 32585854,
-    "savedBytes": 5601819,
+    "originalBytes": 38188658,
+    "webpBytes": 32586524,
+    "savedBytes": 5602134,
     "savedPercent": 14.67
   }
 }

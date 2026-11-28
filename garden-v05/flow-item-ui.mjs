@@ -6,6 +6,11 @@ import { UI_AUDIT_ART } from "./ui-audit-art.mjs?v=26.55";
 import { POND_ART, POND_SCENERY } from "./pond-art.mjs?v=26.55";
 import { EDGE_ART } from "./edge-art.mjs?v=26.55";
 import { MER_FAIRY_ITEMS, MER_FAIRY_KEEPSAKES } from "./mer-fairy-art.mjs?v=26.55";
+// Level-250 weekly VIP pass sprites (owner 28/11/2026): Thẻ buôn bán cao cấp & Bùa chăm vườn huyền thoại.
+const VIP_PASS_ART = Object.freeze({
+ premium_trade_pass: Object.freeze({ file: "native-items/premium_trade_pass.png", width: 64, height: 64, pivotX: 32, pivotY: 56, bounds: Object.freeze({ x: 4, y: 12, w: 56, h: 44 }) }),
+ premium_sow_charm: Object.freeze({ file: "native-items/premium_sow_charm.png", width: 64, height: 64, pivotX: 32, pivotY: 56, bounds: Object.freeze({ x: 4, y: 4, w: 54, h: 58 }) }),
+});
 // Người cá / Nàng tiên statues join KEEPSAKE_ART (complete-object-art is generated; every reader looks up at run time).
 Object.assign(KEEPSAKE_ART, MER_FAIRY_KEEPSAKES);
 
@@ -21,7 +26,7 @@ export const CANONICAL_OUTPUT_IDS = Object.freeze([
 export function flowArtSpec(key) {
  const baseRecipe=/^recipe_(crup_feed|knarl_feed|salamander_feed|kappa_feed|porlock_feed|merfolk_feed|fairy_feed)$/.exec(key);
  const pond=/^pond_([123])$/.exec(key);
- const spec = CATALOG_ART[key] ?? (baseRecipe?(POND_ART[baseRecipe[1]]??EDGE_ART[baseRecipe[1]]??MER_FAIRY_ITEMS[baseRecipe[1]]):null) ?? (pond?POND_SCENERY['pond-'+pond[1]]:null) ?? FLOW_ITEM_ART?.[key] ?? POND_ART[key] ?? EDGE_ART[key] ?? MER_FAIRY_ITEMS[key]; // pond items (fry, goldfish, produce_grindylow) and phase-2 produce/feed (crup, knarl, salamander) resolve like flow art
+ const spec = CATALOG_ART[key] ?? (baseRecipe?(POND_ART[baseRecipe[1]]??EDGE_ART[baseRecipe[1]]??MER_FAIRY_ITEMS[baseRecipe[1]]):null) ?? (pond?POND_SCENERY['pond-'+pond[1]]:null) ?? FLOW_ITEM_ART?.[key] ?? POND_ART[key] ?? EDGE_ART[key] ?? MER_FAIRY_ITEMS[key] ?? VIP_PASS_ART[key]; // pond items (fry, goldfish, produce_grindylow), phase-2 produce/feed, and level-250 VIP passes resolve like flow art
  return spec?.file ? spec : null;
 }
 

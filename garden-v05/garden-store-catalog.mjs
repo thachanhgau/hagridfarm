@@ -3,12 +3,12 @@ import {EVENT_PRODUCTS,FESTIVAL_PRODUCTS,SPECIAL_PRODUCTS} from "./special-produ
 import {festivalStatus,vnDayKey} from "./garden-events.mjs?v=26.55";
 import {TAN_SUC_LEVEL} from "./balance-data.mjs?v=26.55";
 import {PREMIUM_PRODUCTS} from "./premium-products.mjs?v=26.55";
-export const CATALOG_VERSION="garden-2026-11-24-merfolk-fairy";
+export const CATALOG_VERSION="garden-2026-11-28-vip-passes";
 // Big update 25.0 §3 (owner 04/11/2026): prices below are the 24.x base; the store sells at base × min(8, 3 + level / 50),
 // festival goods × 4, rounded to 1 G under 100, 10 G under 1,000, else 100 G. Seeds and water up to level 24 keep their
-// price; event gifts are never sold. Same rule as HPVN functions/games/garden-wallet-catalog.js storePrice.
+// price; level-250 weekly passes keep their fixed price; event gifts are never sold. Same rule as HPVN functions/games/garden-wallet-catalog.js storePrice.
 export const storePrice=item=>{
- if(item.reward||((item.kind==="seed"||item.kind==="water")&&item.level<=24))return item;
+ if(item.reward||item.kind==="pass"||((item.kind==="seed"||item.kind==="water")&&item.level<=24))return item;
  const raw=item.collection==="festival"?item.price*4:item.price*Math.min(400,150+item.level)/50,step=raw<100?1:raw<1000?10:100;
  return Object.freeze({...item,price:Math.round(raw/step)*step});
 };
