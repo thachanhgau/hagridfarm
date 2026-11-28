@@ -182,15 +182,19 @@
 /* Short phones: the camera column would run into the dock; pinch zooms, so the two zoom buttons go. */
 @media (max-height:640px) and (orientation:portrait){#gameShell .camera-tools #zoomIn,#gameShell .camera-tools #zoomOut{display:none}}
 .touring #playDock{display:none}
-/* «Gieo cả thửa» (level 130+, owner 13/11/2026): end of the seed row under «⋯»/«Gieo», so the seed name and the boost
-   shortcut keep the top row at every width; the seed tray (it scrolls anyway) gives up those two columns. */
-/* «Gieo cả thửa» is a second button under «Gieo», its width and the seed tray's height (no gap above it): the tray keeps the rest of the row (owner 19/11/2026 «UI tệ»). */
-#playDock #fillPlotButton{grid-column:4;grid-row:2;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:auto;min-height:40px;padding:0 4px;letter-spacing:0;margin:0;white-space:nowrap;font-size:12px}
-#playDock #fillPlotButton[hidden]{display:none}
-#playDock #fillPlotButton .action-label{white-space:nowrap;text-align:center;font-size:11px;letter-spacing:-.02em}
-#playDock #fillPlotButton .px-icon{width:24px;height:24px}
-#playDock #plantDock:has(#fillPlotButton:not([hidden])) .seed-side{grid-column:1/4}
-@media(max-width:440px){#playDock #fillPlotButton{font-size:11px}#playDock #fillPlotButton .px-icon{display:none}}
+/* Batch-sow buttons («Gieo cả thửa» level 130+ and «Gieo cả vườn» level 250+) share the right end of row 2
+   inside .seed-side beside the scrolling seed tray, flush with row 1's primary button and never adding a 3rd row. */
+#playDock #plantDock .seed-side{display:flex;align-items:stretch;gap:8px}
+#playDock #plantDock #seedTray{flex:1 1 auto;min-width:0;width:auto}
+#playDock .seed-batch-actions{flex:none;display:flex;align-items:center;gap:6px;padding:3px 0 5px 8px;border-left:1px solid #a99b5a55}
+#playDock .seed-batch-actions[hidden]{display:none}
+#playDock #fillPlotButton,#playDock #plantAllButton{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:94px;min-width:94px;height:50px;min-height:50px;margin:0;padding:3px 4px;white-space:nowrap;letter-spacing:0}
+#playDock #fillPlotButton[hidden],#playDock #plantAllButton[hidden]{display:none}
+#playDock #fillPlotButton .action-label,#playDock #plantAllButton .action-label{white-space:nowrap;text-align:center;font-size:10.5px;line-height:1;letter-spacing:-.01em}
+#playDock #fillPlotButton .px-icon{width:20px;height:20px;margin:0}
+@media(max-width:440px){#playDock #plantDock .seed-side{gap:6px}#playDock .seed-batch-actions{gap:5px;padding-left:6px}#playDock #fillPlotButton,#playDock #plantAllButton{width:80px;min-width:80px;padding:3px 2px}#playDock #fillPlotButton .action-label,#playDock #plantAllButton .action-label{font-size:10px;letter-spacing:-.02em}}
+@media(max-width:359px){#playDock .seed-batch-actions{gap:4px;padding-left:5px}#playDock #fillPlotButton,#playDock #plantAllButton{width:72px;min-width:72px}#playDock #fillPlotButton .action-label,#playDock #plantAllButton .action-label{font-size:9.5px}}
+@media(max-height:450px) and (orientation:landscape){#playDock .seed-batch-actions{padding-bottom:3px}#playDock #fillPlotButton,#playDock #plantAllButton{height:44px;min-height:44px;gap:1px}#playDock #fillPlotButton .px-icon{width:18px;height:18px}}
 /* ≤359 px the Nước phép shortcut is a 36 px badge on the portrait corner; its tap area grows to 44 px (owner 13/11/2026). */
 @media(max-width:359px){#playDock #dockBoost{overflow:visible}#playDock #dockBoost::after{content:"";position:absolute;inset:-5px -4px -5px -5px}}
 /* Before the wallet answers, `state` is a level-1 placeholder: no «Cấp 1», 0 nước or level-1 goal for a level-500 member (audit 19/11/2026). */

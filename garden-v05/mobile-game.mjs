@@ -22,7 +22,7 @@ import {createGarden,iso,plotCorners,plotCellPosition,clientToWorld} from './sce
 import {elfLine,elfShiftText} from './garden-elves.mjs?v=26.55';
 import {setupCamera} from './camera.mjs?v=26.55';
 import {createPanels} from './progression-panels.mjs?v=26.55';
-import {$,el,closeOnBackdrop,icon,button,num,duration,hours,realHours,setServerGrowth,plantingAction,serverRefusal,levelUnlockVisual} from './ui-utils.mjs?v=26.55';
+import {$,el,closeOnBackdrop,icon,button,num,duration,hours,realHours,setServerGrowth,plantingAction,serverRefusal,levelUnlockVisual,visualItemIcon} from './ui-utils.mjs?v=26.55';
 import {WATER_CROPS} from './water-crop-art.mjs?v=26.55';
 import {atmosphereConfig,nextAtmosphereMode,weatherConfig,nextWeatherMode} from './garden-atmosphere.mjs?v=26.55';
 import {createGardenAudio,comboStep} from './garden-audio.mjs?v=26.55';
@@ -892,11 +892,23 @@ function refresh(){
  const sowUntil=Number(wallet?.snapshot?.garden?.premium?.passes?.sow_charm||0);
  const sowActive=!connected||sowUntil>Date.now();
  if($('plantAllButton')){
-  $('plantAllButton').hidden=!sowOpen?.freeCells;
+  const showSowAll=Boolean(sowOpen?.freeCells);
+  $('plantAllButton').hidden=!showSowAll;
   $('plantAllButton').disabled=!loaded||(connected&&!walletReady)||busy||Boolean(workTrays?.isRunning());
   $('plantAllButton').classList.toggle('is-vip-locked',!sowActive);
-  if(sowOpen?.freeCells)setAction($('plantAllButton'),{icon:sowActive?'sow':'chest',label:'Gieo cả vườn',text:sowActive?`Gieo cả vườn · ${sowOpen.openPlots} thửa (${sowOpen.freeCells} ô trống)`:'Gieo cả vườn · Cần Bùa chăm vườn huyền thoại (Cửa hàng › Cao cấp)'});
+  if(showSowAll){
+   setAction($('plantAllButton'),{
+    icon:sowActive?'sow_charm':'sow_charm_locked',
+    sprite:visualItemIcon(items,'sow_charm',{size:22,kind:'pass'}),
+    label:'Gieo cả vườn',
+    text:sowActive?`Gieo cả vườn · ${sowOpen.openPlots} thửa (${sowOpen.freeCells} ô trống)`:'Gieo cả vườn · Cần Bùa chăm vườn huyền thoại (Cửa hàng › Cao cấp)',
+   });
+   if(!sowActive&&!$('plantAllButton').querySelector('.vip-lock-pip')){
+    const pip=pixelIcon('lock',1);pip.classList.add('vip-lock-pip');$('plantAllButton').append(pip);
+   }
+  }
  }
+ if($('seedBatchActions'))$('seedBatchActions').hidden=$('fillPlotButton').hidden&&(!$('plantAllButton')||$('plantAllButton').hidden);
  $('cropCareButton').disabled=!loaded||!chosen().some(i=>slots[i]&&!E.growth(slots[i],now).mature)||(connected&&(!walletReady||busy||careLeft()<1));
  $('replantButton').disabled=!loaded||!state.plots[selectedPlot].patterns.length;
  const allReady=state.plots.reduce((sum,p)=>sum+p.slots.filter(e=>e&&E.growth(e,now).mature).length,0);$('readyCount').textContent=allReady;$('readyCount').hidden=!allReady;$('harvestTool').disabled=!loaded;$('harvestTool').classList.toggle('is-idle',!allReady);

@@ -2246,16 +2246,56 @@ html,body{font-family:var(--gp-body)}
  color:#F5D69A;font:600 11.5px/1.3 var(--gp-body);
 }
 
-/* Plant dock «Gieo cả vườn» button */
+/* Plant dock row-2 batch actions («Gieo cả thửa» + «Gieo cả vườn») */
+#gameShell #playDock .seed-batch-actions{
+ padding:4px 0 6px 8px;
+ border-left:1px solid rgba(180,154,102,.32);
+}
+#gameShell #playDock #fillPlotButton:after,#gameShell #playDock #plantAllButton:after{
+ inset:2px;
+}
 #gameShell #playDock #plantAllButton{
  border-color:#231F2E;
- background:linear-gradient(180deg,#71934B 0%,#3F6A45 100%);
+ background:linear-gradient(180deg,#71934B 0%,#3F6A45 55%,#24483F 100%);
  color:#F5D69A;
- box-shadow:inset 0 1px 0 rgba(245,214,154,.44),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
+ text-shadow:0 1px 0 #231F2E;
+ box-shadow:inset 0 2px 0 #B0BD67,inset 0 -3px 0 #142620,0 3px 0 #231F2E,0 4px 10px rgba(20,38,32,.48);
+}
+#gameShell #playDock #plantAllButton:after{
+ border-color:rgba(255,195,107,.44);
+}
+#gameShell #playDock #plantAllButton:active:not(:disabled){
+ transform:translateY(2px);
+ box-shadow:inset 0 1px 0 #B0BD67,inset 0 -1px 0 #142620,0 1px 0 #231F2E;
 }
 #gameShell #playDock #plantAllButton.is-vip-locked{
- background:linear-gradient(180deg,#664935 0%,#4F3828 100%);
+ background:linear-gradient(180deg,#735044 0%,#4A3C2C 100%);
  color:#F5D69A;
+ box-shadow:inset 0 2px 0 rgba(245,214,154,.3),inset 0 -3px 0 #231F2E,0 3px 0 #231F2E,0 4px 10px rgba(20,38,32,.48);
+}
+#gameShell #playDock #plantAllButton.is-vip-locked:after{
+ border-color:rgba(245,214,154,.24);
+}
+#gameShell #playDock #plantAllButton.is-vip-locked:active:not(:disabled){
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.28),inset 0 -1px 0 #231F2E,0 1px 0 #231F2E;
+}
+#gameShell #playDock #plantAllButton .visual-slot{
+ background:none;border:0;box-shadow:none;border-radius:0;flex:none;pointer-events:none;margin:0;
+}
+#gameShell #playDock #plantAllButton.is-vip-locked .visual-slot{
+ opacity:.92;
+}
+#gameShell #playDock #plantAllButton .vip-lock-pip{
+ position:absolute;top:3px;right:3px;width:12px;height:12px;margin:0;z-index:2;
+ filter:drop-shadow(0 1px 0 #231F2E);
+}
+@media(max-width:440px){
+ #gameShell #playDock .seed-batch-actions{padding:4px 0 6px 6px}
+ #gameShell #playDock #plantAllButton .visual-slot{width:20px!important;height:20px!important}
+}
+@media(max-height:450px) and (orientation:landscape){
+ #gameShell #playDock .seed-batch-actions{padding-top:3px;padding-bottom:3px}
+ #gameShell #playDock #plantAllButton .visual-slot{width:18px!important;height:18px!important}
 }
 
 /* «Gieo cả vườn» multi-crop dialog */
