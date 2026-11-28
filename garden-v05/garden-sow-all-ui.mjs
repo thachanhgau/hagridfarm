@@ -1,6 +1,6 @@
 // Bùa chăm vườn huyền thoại (level 250+, 7 days): «Gieo cả vườn» multi-crop even-split planner & dialog.
 // Pure planner mirrors HPVN functions/games/garden-plant-all-core.js planPlantAll so the preview matches the server.
-import { $, el, button, num, realHours, icon, visualItemIcon, closeOnBackdrop } from "./ui-utils.mjs?v=26.55";
+import { $, el, button, num, realHours, icon, visualItemIcon, closeOnBackdrop, packTotal } from "./ui-utils.mjs?v=26.55";
 import { pixelIcon, iconButton } from "./pixel-icons.mjs?v=26.55";
 import { DB, CROP } from "./balance-data.mjs?v=26.55";
 import { passTimeLeft } from "./premium-products.mjs?v=26.55";
@@ -173,6 +173,7 @@ function shortHours(h) {
 
 export function openSowAllDialog({
  state,
+ getState = () => state,
  items,
  wallet,
  connected,
@@ -180,26 +181,34 @@ export function openSowAllDialog({
  initialSeed = null,
  now = Date.now(),
  busy = false,
+ onBuyCharm = null,
  onPlantAll,
  onOpenStore,
  onOpenSeedStore,
  returnFocus = document.activeElement,
 }) {
  document.getElementById("sowAllSheet")?.remove();
- const snap = wallet?.snapshot;
  const storedBuildings = decorations?.storedBuildings || [];
- const supplies = connected ? snap?.garden?.supplies || { seeds: {}, water: 0 } : null;
- const charmUntil = Number(snap?.garden?.premium?.passes?.sow_charm || 0);
- const charmActive = !connected || charmUntil > Date.now();
- const unlockedCrops = DB.crops.filter(c => c.level <= state.level);
- const openStats = countOpenGardenPlots(state, storedBuildings, now);
+ const curState = () => getState() || state;
+ const curSnap = () => wallet?.snapshot;
+ const curSupplies = () => (connected ? curSnap()?.garden?.supplies || { seeds: {}, water: 0 } : null);
+ const curCharmUntil = () => Number(curSnap()?.garden?.premium?.passes?.sow_charm || 0);
+ const isCharmActive = () => !connected || curCharmUntil() > Date.now();
+ const charmCatalogItem = () => curSnap()?.catalog?.find(i => i.id === "sow_charm") || { id: "sow_charm", price: 200000, durationDays: 7 };
 
  const selected = [];
- if (initialSeed && unlockedCrops.some(c => c.id === initialSeed)) {
-  if (!connected || (supplies?.seeds?.[initialSeed] || 0) > 0) selected.push(initialSeed);
- }
+ const seedDefaultSelection = () => {
+  if (selected.length || !initialSeed) return;
+  const unlocked = DB.crops.filter(c => c.level <= curState().level);
+  const sup = curSupplies();
+  if (unlocked.some(c => c.id === initialSeed) && (!connected || (sup?.seeds?.[initialSeed] || 0) > 0)) {
+   selected.push(initialSeed);
+  }
+ };
+ seedDefaultSelection();
  let inStockOnly = false;
  let submitting = false;
+ let buyError = "";
 
  const dialog = el("dialog", {
   id: "sowAllSheet",
@@ -226,27 +235,81 @@ export function openSowAllDialog({
  ($("gameShell") || document.body).append(dialog);
 
  function renderLocked() {
+  const openStats = countOpenGardenPlots(curState(), storedBuildings, now);
+  const snap = curSnap();
+  const item = charmCatalogItem();
+  const price = packTotal(item, 1);
+  const days = Number(item.durationDays || 7);
+  const spendable = Number(snap?.wallet?.spendable ?? 0);
+  const hasWallet = !connected || Boolean(snap);
+  const short = connected && snap ? Math.max(0, price - spendable) : 0;
+  const canBuyNow = Boolean(onBuyCharm) && hasWallet && short === 0 && !submitting && !busy;
+
+  const buyBtn = button("", async () => {
+   if (!onBuyCharm) {
+    close();
+    onOpenStore?.("premium");
+    return;
+   }
+   if (!canBuyNow) return;
+   submitting = true;
+   buyError = "";
+   renderLocked();
+   try {
+    await onBuyCharm();
+    submitting = false;
+    seedDefaultSelection();
+    if (dialog.isConnected) {
+     if (isCharmActive()) renderActive();
+     else renderLocked();
+    }
+   } catch (e) {
+    submitting = false;
+    buyError = e?.message || "Chưa mua được bùa, thử lại nhé.";
+    if (dialog.isConnected) renderLocked();
+   }
+  }, { class: "primary sow-go-btn", disabled: Boolean(onBuyCharm) && !canBuyNow });
+
+  const btnText = !onBuyCharm
+   ? "Mở Cửa hàng › Cao cấp"
+   : submitting
+    ? "Đang mua & kích hoạt…"
+    : !hasWallet
+     ? "Đang nối ví Gringotts…"
+     : short > 0
+      ? `Thiếu ${num(short)} Galleons`
+      : `Mua & kích hoạt · ${num(price)} G`;
+  if (onBuyCharm && hasWallet) buyBtn.append(pixelIcon("coin", 1));
+  buyBtn.append(el("span", { text: btnText }));
+
   body.replaceChildren(
    el("div", { class: "sow-locked-card" }, [
     el("div", { class: "sow-locked-art" }, [visualItemIcon(items, "sow_charm", { size: 68, kind: "pass" })]),
     el("strong", { class: "sow-locked-title", text: "Bùa chăm vườn huyền thoại" }),
-    el("span", { class: "sow-locked-meta", text: "Hiệu lực 7 ngày · 200.000 Galleons · Cấp 250+" }),
+    el("span", {
+     class: "sow-locked-meta",
+     text: `Hiệu lực ${days} ngày · ${num(price)} Galleons${item.sale ? ` (−${item.sale.percent}%)` : ""} · Cấp 250+`,
+    }),
     el("p", {
      class: "sow-locked-copy",
      text: `Kích hoạt bùa để trồng đồng loạt toàn bộ ${openStats.openPlots} thửa đất trống (${num(openStats.freeCells)} ô) chỉ với 1 lần chạm. Chọn 1 hoặc nhiều loại nông sản, vườn tự chia đều các thửa cho bạn.`,
     }),
-    el("div", { class: "sow-locked-actions" }, [
-     button("Mở Cửa hàng › Cao cấp", () => {
-      close();
-      onOpenStore?.("premium");
-     }, { class: "primary sow-go-btn" }),
-    ]),
+    connected && snap ? el("span", {
+     class: `sow-locked-balance${short > 0 ? " is-short" : ""}`,
+     text: short > 0 ? `Ví hiện có: ${num(spendable)} G · thiếu ${num(short)} G` : `Ví hiện có: ${num(spendable)} Galleons`,
+    }) : null,
+    buyError ? el("p", { class: "sow-locked-error", role: "alert", text: buyError }) : null,
+    el("div", { class: "sow-locked-actions" }, [buyBtn]),
    ]),
   );
  }
 
  function renderActive() {
-  const plan = planPlantAllClient({ state, storedBuildings, speciesList: selected, supplies, now });
+  const activeState = curState();
+  const supplies = curSupplies();
+  const charmUntil = curCharmUntil();
+  const unlockedCrops = DB.crops.filter(c => c.level <= activeState.level);
+  const plan = planPlantAllClient({ state: activeState, storedBuildings, speciesList: selected, supplies, now });
   const visibleCrops = inStockOnly && connected
    ? unlockedCrops.filter(c => (supplies?.seeds?.[c.id] || 0) > 0 || selected.includes(c.id))
    : unlockedCrops;
@@ -295,7 +358,7 @@ export function openSowAllDialog({
     isSelected && shareLabel ? el("span", { class: "sow-share-badge", text: shareLabel }) : null,
     el("div", { class: "sow-crop-art" }, [visualItemIcon(items, crop.id, { size: 38, kind: "harvest" })]),
     el("strong", { class: "sow-crop-name", text: crop.label }),
-    el("small", { class: "sow-crop-time", text: shortHours(realHours(crop, state.level)) }),
+    el("small", { class: "sow-crop-time", text: shortHours(realHours(crop, activeState.level)) }),
    ]);
    grid.append(tile);
   }
@@ -361,7 +424,7 @@ export function openSowAllDialog({
   body.replaceChildren(banner, toolbar, grid, summary, footer);
  }
 
- if (charmActive) renderActive();
+ if (isCharmActive()) renderActive();
  else renderLocked();
  dialog.showModal();
  dialog.querySelector(".gp-close")?.focus();

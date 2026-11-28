@@ -2436,6 +2436,16 @@ html,body{font-family:var(--gp-body)}
 #gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-copy{
  margin:0;max-width:44ch;color:#D6D8BF;font:500 12.5px/1.45 var(--gp-body);
 }
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-balance{
+ color:#A6B1AE;font:600 11.5px/1.25 var(--gp-body);font-variant-numeric:tabular-nums;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-balance.is-short{
+ color:#ED8A45;
+}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-error{
+ margin:0;padding:5px 9px;border-radius:3px;border:1px solid #C75B4B;
+ background:rgba(199,91,75,.18);color:#F5D69A;font:600 11.5px/1.3 var(--gp-body);
+}
 #gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-locked-actions{width:100%;display:flex;justify-content:center;margin-top:4px}
 @media (max-width:480px){
  #gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-all-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
