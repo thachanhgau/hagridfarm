@@ -135,17 +135,164 @@
 #gameShell .wallet-retry-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 #gameShell .wallet-retry-actions button{min-height:38px;padding:6px 14px;font:700 12.5px/1.1 var(--gp-body)}
 
-/* ---- Menu «Khu vườn» panoramic hero + centered 3-column medallion grid (fixes empty center void with 10–11 items) ---- */
-#gameShell #panel[data-view=menu] .garden-menu{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;gap:14px;padding:6px 4px 10px}
+/* ---- Menu «Khu vườn» — Wizarding RPG Hub (Hero Panorama + Categorized Engraved Cards) ---- */
+#gameShell #panel[data-view=menu]{max-width:560px;background:linear-gradient(180deg,#182B24 0%,#0E1B16 100%)}
+#gameShell #panel[data-view=menu] .garden-menu{display:grid;grid-template-columns:1fr;grid-template-rows:auto;gap:12px;padding:4px 2px 10px}
 #gameShell #panel[data-view=menu] .garden-menu:before{display:none}
-#gameShell #panel[data-view=menu] .garden-menu-art{grid-column:1;grid-row:1;width:100%;height:124px;margin:0;align-self:stretch;overflow:visible}
-#gameShell #panel[data-view=menu] .garden-menu-art img{object-position:center 32%}
-#gameShell #panel[data-view=menu] .garden-menu-seal{bottom:-14px;left:calc(50% - 19px)}
-#gameShell #panel[data-view=menu] .garden-menu-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;padding-top:10px}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node{grid-column:auto;flex:0 0 calc(33.333% - 6px);min-width:92px;max-width:136px;min-height:84px;padding:4px 2px;gap:6px}
-#gameShell #panel[data-view=menu] .garden-menu-medal{width:54px;height:54px}
-#gameShell #panel[data-view=menu] .garden-menu-label{font-size:12px;padding:2px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:380px){
- #gameShell #panel[data-view=menu] .garden-menu-art{height:106px}
- #gameShell #panel[data-view=menu] .garden-menu-label{font-size:11px;padding:2px 5px}
+#gameShell #panel[data-view=menu] .garden-menu-art{position:relative;grid-column:1;grid-row:auto;width:100%;height:132px;margin:0;padding:0;overflow:hidden;border:2px solid #C6A052;background:#101E19;box-shadow:0 0 0 2px #1C1724,0 10px 24px rgba(0,0,0,.55)}
+#gameShell #panel[data-view=menu] .garden-menu-art:after{inset:4px;border:1px solid rgba(245,214,154,.28);background:none;pointer-events:none}
+#gameShell #panel[data-view=menu] .garden-menu-art img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.92) contrast(1.04)}
+#gameShell #panel[data-view=menu] .garden-menu-hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,18,.08) 0%,rgba(12,22,18,.32) 48%,rgba(11,20,16,.94) 100%);pointer-events:none}
+#gameShell #panel[data-view=menu] .garden-menu-hero-bar{position:absolute;left:10px;right:10px;bottom:8px;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+#gameShell #panel[data-view=menu] .garden-menu-seal{position:static;width:36px;height:36px;flex:none;display:grid;place-items:center;border:2px solid #1E1722;background:#B94A3E;box-shadow:inset 0 2px 0 #E8875A,inset 0 -3px 0 #752E37,0 2px 0 #141019}
+#gameShell #panel[data-view=menu] .garden-menu-hero-copy{display:grid;gap:1px;min-width:0}
+#gameShell #panel[data-view=menu] .garden-menu-hero-copy strong{color:#FFF1C9;font:700 14px/1.2 var(--gp-display);text-shadow:0 1px 0 #141019;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gameShell #panel[data-view=menu] .garden-menu-hero-copy small{color:#C9B68E;font:600 11.5px/1.2 var(--gp-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gameShell #panel[data-view=menu] .garden-menu-hero-lvl{padding:4px 10px;border:1.5px solid #D9B05B;background:#261E14;color:#FFE49E;font:700 12px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,240,194,.22),0 2px 0 #141019;white-space:nowrap}
+#gameShell #panel[data-view=menu] .garden-menu-section{display:grid;gap:6px}
+#gameShell #panel[data-view=menu] .garden-menu-sec-head{display:flex;align-items:center;gap:8px;padding:0 2px}
+#gameShell #panel[data-view=menu] .garden-menu-sec-head span{color:#C8AE7B;font:700 11px/1.2 var(--gp-body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+#gameShell #panel[data-view=menu] .garden-menu-sec-head:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(198,160,82,.42),rgba(198,160,82,.05))}
+#gameShell #panel[data-view=menu] .garden-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0}
+#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node{grid-column:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:92px;padding:9px 6px 8px;border:1.5px solid #35584B;border-radius:4px;background:linear-gradient(180deg,#1D382F 0%,#12241E 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14),0 3px 0 #0B1612;text-align:center;transition:background-color .14s ease,border-color .14s ease,transform .08s ease}
+#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node.is-tone-warm{border-color:#6D5B3B;background:linear-gradient(180deg,#253328 0%,#16221C 100%)}
+#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node.is-tone-gold{border-color:#C69A48;background:linear-gradient(180deg,#302717 0%,#1B1812 100%);box-shadow:inset 0 1px 0 rgba(255,229,158,.24),0 3px 0 #0E0B07}
+#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node.is-tone-slate{border-color:#3A4F4D;background:linear-gradient(180deg,#1A2D2B 0%,#121F1E 100%)}
+#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node:active{transform:scale(.98);box-shadow:inset 0 1px 0 rgba(245,214,154,.1),0 1px 0 #0B1612}
+@media (hover:hover) and (pointer:fine){
+ #gameShell #panel[data-view=menu] .garden-menu .garden-menu-node:hover{border-color:#DFB664;background:linear-gradient(180deg,#27483D 0%,#183028 100%)}
+ #gameShell #panel[data-view=menu] .garden-menu .garden-menu-node.is-tone-gold:hover{border-color:#F5CF7E;background:linear-gradient(180deg,#3C311B 0%,#221D14 100%)}
+ #gameShell #panel[data-view=menu] .garden-menu-node:hover .garden-menu-medal{transform:none;filter:none}
+}
+#gameShell #panel[data-view=menu] .garden-menu-medal{width:46px;height:46px;flex:none}
+#gameShell #panel[data-view=menu] .garden-menu-medal svg,#gameShell #panel[data-view=menu] .garden-menu-medal .px-icon{width:24px;height:24px}
+#gameShell #panel[data-view=menu] .garden-menu-copy{display:grid;gap:2px;width:100%}
+#gameShell #panel[data-view=menu] .garden-menu-label{padding:0;border:0;background:transparent;box-shadow:none;color:#F8E7BE;font:700 12.5px/1.2 var(--gp-body);text-shadow:0 1px 0 #141019;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gameShell #panel[data-view=menu] .garden-menu-sub{color:#9BB8AC;font:500 10.5px/1.2 var(--gp-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:460px){
+ #gameShell #panel[data-view=menu] .garden-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gameShell #panel[data-view=menu] .garden-menu .garden-menu-node{flex-direction:row;justify-content:flex-start;text-align:left;min-height:62px;padding:7px 9px;gap:9px}
+ #gameShell #panel[data-view=menu] .garden-menu-art{height:114px}
+}
+
+/* ---- «Bí rợ bự chảng» — Hero, Pixel-Icon Feed Cards & Championship Podium ---- */
+#gameShell :is(#panel,.owl-letter).pumpkin-guide{background:linear-gradient(180deg,#172B24 0%,#0E1B16 100%);border:2px solid #B59049}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-hero{display:grid;justify-items:stretch;text-align:left;gap:10px;padding:12px 14px;margin:0 0 12px;border:1.5px solid #9D793B;border-radius:4px;background:linear-gradient(135deg,#261E16 0%,#152922 65%,#10201A 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.18),0 4px 14px rgba(0,0,0,.35)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-hero-top{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:12px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-hero-stage{width:82px;height:68px;display:grid;place-items:center;border:1.5px solid #5B4A30;border-radius:4px;background:radial-gradient(circle at 50% 62%,#36281A 0%,#141F1A 78%);overflow:hidden}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-hero-art{width:76px;height:58px;object-fit:contain;image-rendering:pixelated}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-hero-copy{display:grid;gap:4px;min-width:0}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-hero-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-hero .pumpkin-kg{color:#FFE49E;font:700 24px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #1B140E}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-stage-pill{padding:2px 8px;border:1px solid #967439;border-radius:3px;background:#2C2215;color:#F8D784;font:700 11px/1.2 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-stage-pill.is-cracked{border-color:#9C4B42;background:#331A18;color:#F7B3AA}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-stage-pill.is-weighed{border-color:#539A6C;background:#163325;color:#A9E5C2}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-dots{justify-content:space-between;padding:6px 10px;border:1px solid #2C483E;border-radius:4px;background:#0F1E19}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-action{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:58px;padding:10px 11px;border:1.5px solid #3B5F51;border-radius:4px;background:linear-gradient(180deg,#1F3C32 0%,#142821 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14),0 3px 0 #0B1612;color:#FAF0D4;text-align:left;transition:border-color .14s ease,background-color .14s ease,transform .08s ease}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-action.is-care-feed{border-color:#8F6E38;background:linear-gradient(180deg,#2A281A 0%,#181E17 100%)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-action.is-done,#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-action:disabled{border-color:#2D483E;background:#13231D;color:#9AB2A7;opacity:.76;box-shadow:none}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-action:active:not(:disabled){transform:scale(.98);box-shadow:0 1px 0 #0B1612}
+@media (hover:hover) and (pointer:fine){#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-action:hover:not(:disabled){border-color:#E2B866}}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-action-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #594A32;border-radius:4px;background:#101D18}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-action-copy{display:grid;gap:2px;min-width:0}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-action-copy strong{color:#FAF0D4;font:700 13.5px/1.2 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-action-copy small{color:#A9C4B8;font:600 11.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-action-badge{padding:3px 9px;border:1px solid #967439;border-radius:3px;background:#2A2215;color:#FFE299;font:700 11.5px/1.1 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-action-badge.is-done{border-color:#3B6652;background:#153024;color:#8ED2A8}
+
+/* Feed Produce Picker (with pixel icons & tabular quantity pills) */
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-bar{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0 0 10px;border:1.5px solid #355449;border-radius:4px;background:#12241E}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-back-btn{flex:none;min-height:34px;padding:4px 12px;border:1.5px solid #8A6B37;border-radius:4px;background:#241F17;box-shadow:0 2px 0 #0D0B08;color:#F8DF9E;font:700 12px/1.1 var(--gp-body);cursor:pointer}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-back-btn:active{transform:scale(.98);box-shadow:0 1px 0 #0D0B08}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-hint{display:grid;gap:1px;min-width:0}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-hint strong{color:#FAF0D4;font:700 13px/1.2 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-hint small{color:#A8C2B7;font:500 11.5px/1.2 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-feed{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:60px;padding:8px 10px;border:1.5px solid #385B4E;border-radius:4px;background:linear-gradient(180deg,#1D382F 0%,#12241E 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14),0 3px 0 #0B1612;color:#F9E9C2;text-align:left;cursor:pointer;transition:border-color .14s ease,background-color .14s ease,transform .08s ease}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-feed:active{transform:scale(.98);box-shadow:0 1px 0 #0B1612}
+@media (hover:hover) and (pointer:fine){#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-feed:hover{border-color:#E2B866;background:linear-gradient(180deg,#254539 0%,#162D25 100%)}}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-icon{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid #6E5835;border-radius:4px;background:#0F1D18;overflow:hidden}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-copy{display:grid;gap:2px;min-width:0}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-copy strong{color:#F9E9C2;font:700 12.5px/1.25 var(--gp-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-copy small{color:#C5B084;font:600 11px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-qty{padding:4px 8px;border:1px solid #4D7F66;border-radius:3px;background:#153327;color:#BFF2D2;font:700 12.5px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Leaderboard Podium + Fixed-Column Precision Table */
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-summary-pill{padding:3px 9px;border:1px solid #355449;border-radius:3px;background:#12241E;color:#C8DCD3;font:600 11.5px/1.2 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-summary-pill.is-num{font-variant-numeric:tabular-nums;color:#F8E4B5;border-color:#6C5A3B}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-summary-pill.is-gold{border-color:#C69A48;background:#292114;color:#FFE299}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:0 0 12px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod{display:grid;gap:4px;justify-items:center;text-align:center;padding:10px 8px;border:1.5px solid #455B54;border-radius:4px;background:linear-gradient(180deg,#1F332D 0%,#12201B 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 #0B1511}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1{order:2;padding:14px 10px 12px;border-color:#E2B857;background:linear-gradient(180deg,#362A16 0%,#1B1711 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.28),0 4px 0 #100D08}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2{order:1;border-color:#9EB2BD;background:linear-gradient(180deg,#243036 0%,#141C20 100%)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3{order:3;border-color:#C28454;background:linear-gradient(180deg,#2E2219 0%,#191411 100%)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-me{outline:2px solid #F2C96B;outline-offset:-3px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-top{display:flex;align-items:center;justify-content:center;gap:6px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-rank{padding:2px 7px;border-radius:3px;background:#12181B;color:#FFE49E;font:700 11.5px/1.1 var(--gp-display);font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2 .pumpkin-pod-rank{color:#DCE8EE}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3 .pumpkin-pod-rank{color:#F2BC8E}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-cup{width:30px;height:30px;object-fit:contain;image-rendering:pixelated}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-name{color:#FAF0D8;font:700 13px/1.25 var(--gp-body);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-kg{color:#FFE294;font:700 16px/1.15 var(--gp-display);font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2 .pumpkin-pod-kg{color:#E4EEF4}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3 .pumpkin-pod-kg{color:#F4C39A}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-cheers{color:#A6BEB3;font:600 11px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-acts{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;flex-wrap:wrap}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row{display:grid;grid-auto-flow:row;grid-template-columns:38px minmax(0,1fr) 84px 66px auto;align-items:center;gap:8px;padding:7px 10px;border:1px solid #2A473D;border-radius:4px;background:#152B23;color:#E8F0ED;box-shadow:none}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row:nth-child(even){background:#12251E}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row.is-me{border-color:#C69A48;border-left:3px solid #E5B95C;background:#23281A}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-rank{display:inline-grid;place-items:center;min-width:30px;padding:2px 4px;border:1px solid #355449;border-radius:3px;background:#101E19;color:#D8C59B;font:700 11.5px/1.1 var(--gp-display);font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-kg{text-align:right;color:#F8E1A6;font:700 13px/1.2 var(--gp-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-cheers{text-align:right;color:#9AB5A8;font:600 11.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-acts{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:74px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-cheer{min-height:30px;padding:3px 11px;border:1.5px solid #C89242;border-radius:3px;background:linear-gradient(180deg,#A65B26 0%,#7F4019 100%);box-shadow:0 2px 0 #1C1008;color:#FFF4D6;font:700 11.5px/1.1 var(--gp-body);cursor:pointer}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-cheer:active{transform:scale(.98);box-shadow:0 1px 0 #1C1008}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-cheered{padding:3px 8px;border:1px solid #4A6A5C;border-radius:3px;background:#13261F;color:#C8E0D4;font:600 11px/1.1 var(--gp-body);white-space:nowrap}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-me-tag{padding:3px 8px;border:1px solid #C69A48;border-radius:3px;background:#2C2314;color:#FFE299;font:700 11px/1.1 var(--gp-body);white-space:nowrap}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-hide{min-height:30px;padding:3px 8px;border:1px solid #72443E;border-radius:3px;background:rgba(122,59,50,.32);box-shadow:none;color:#EAB8B0;font:600 11px/1.1 var(--gp-body);cursor:pointer}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-hide.is-show{border-color:#4E8A67;background:rgba(63,106,69,.38);color:#C9F3D6}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-empty{padding:16px;text-align:center;color:#A6BEB3;font:500 12.5px/1.4 var(--gp-body)}
+@media (max-width:540px){
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-podium{grid-template-columns:1fr;align-items:stretch}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1,#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2,#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3{order:0}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-actions,#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feeds{grid-template-columns:1fr}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row{grid-template-columns:34px minmax(0,1fr) auto;row-gap:4px}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-cheers{display:none}
+}
+
+/* ---- «Gieo & chăm cây» (#seedOptions) — Tactile Farm Control Deck ---- */
+#gameShell #seedOptions{width:min(460px,calc(100vw - 18px));background:linear-gradient(180deg,#182D26 0%,#0E1B16 100%);border:2px solid #B59049;box-shadow:0 20px 50px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,232,175,.18)}
+#gameShell #seedOptions .seed-deck-hero{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:12px;padding:10px 12px;margin:0 0 10px;border:1.5px solid #4A6A5C;border-radius:4px;background:linear-gradient(135deg,#13241E 0%,#1B322A 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.12)}
+#gameShell #seedOptions .seed-mini-grid{display:grid;grid-template-columns:repeat(3,18px);grid-template-rows:repeat(3,18px);gap:3px;padding:5px;border:1.5px solid #6E5835;border-radius:4px;background:#0D1915;justify-content:center}
+#gameShell #seedOptions .seed-mini-cell{width:18px;height:18px;border:1px solid #355046;border-radius:2px;background:#1A3028}
+#gameShell #seedOptions .seed-mini-cell.is-crop{background:#2F6A44;border-color:#5AA678}
+#gameShell #seedOptions .seed-mini-cell.is-mature{background:#C8963E;border-color:#FFE299}
+#gameShell #seedOptions .seed-mini-cell.is-cool{background:#3A2C26;border-color:#7A5648}
+#gameShell #seedOptions .seed-mini-cell.is-line{box-shadow:inset 0 0 0 1.5px rgba(245,214,154,.55)}
+#gameShell #seedOptions .seed-mini-cell.is-target{border-color:#FFE299;box-shadow:inset 0 0 0 2px #FFE299}
+#gameShell #seedOptions .seed-deck-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#gameShell #seedOptions .seed-deck-stat{padding:5px 8px;border:1px solid #2A473D;border-radius:3px;background:#0F1E19;display:grid;gap:1px}
+#gameShell #seedOptions .seed-deck-stat small{color:#9BB6AA;font:600 10px/1.2 var(--gp-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gameShell #seedOptions .seed-deck-stat strong{color:#F8E5B8;font:700 12.5px/1.2 var(--gp-display);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gameShell #seedOptions .seed-config-card{display:grid;gap:7px;padding:10px 11px;margin:0 0 10px;border:1.5px solid #2F4F44;border-radius:4px;background:#101F1A}
+#gameShell #seedOptions .seed-cfg-row{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:8px}
+#gameShell #seedOptions .seed-cfg-row .sheet-label{margin:0;color:#CBB58A;font:700 11.5px/1.2 var(--gp-body)}
+#gameShell #seedOptions .seed-cfg-row :is(.direction-buttons,.line-buttons){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:0;padding:3px;border:1px solid #233D34;border-radius:4px;background:#0B1612}
+#gameShell #seedOptions.owl-letter .seed-cfg-row button{min-height:32px;padding:4px 6px;border:1px solid transparent;border-radius:3px;background:transparent;box-shadow:none;color:#BDD2C8;font:700 12px/1.1 var(--gp-body);font-variant-numeric:tabular-nums;transition:background-color .12s ease,color .12s ease,transform .08s ease}
+#gameShell #seedOptions.action-sheet.owl-letter .seed-cfg-row button[aria-pressed="true"],#gameShell #seedOptions.action-sheet.owl-letter .seed-cfg-row button.active{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);color:#1E150A;box-shadow:inset 0 1px 0 rgba(255,250,230,.55)}
+#gameShell #seedOptions .sheet-care-head{margin:0 0 6px;color:#C8AE7B;font:700 11px/1.2 var(--gp-body);letter-spacing:.06em;text-transform:uppercase}
+#gameShell #seedOptions .sheet-care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;padding:0;border:0}
+#gameShell #seedOptions .sheet-care button{min-height:40px;padding:6px 10px;border:1.5px solid #3A5E50;border-radius:4px;background:linear-gradient(180deg,#1F3D33 0%,#142821 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14),0 3px 0 #0B1612;color:#F5E6C4;font:700 12.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;transition:border-color .14s ease,transform .08s ease}
+#gameShell #seedOptions .sheet-care button:active:not(:disabled){transform:scale(.98);box-shadow:0 1px 0 #0B1612}
+#gameShell #seedOptions .sheet-care button:disabled{opacity:.46;box-shadow:none}
+#gameShell #seedOptions .sheet-care :is(#boostButton,#springButton,#premium-spring_rain){border-color:#4B8FA8;background:linear-gradient(180deg,#193A46 0%,#102630 100%);color:#C7EEFF}
+#gameShell #seedOptions .sheet-care #premium-felix_felicis{border-color:#C99B44;background:linear-gradient(180deg,#362B16 0%,#211A0E 100%);color:#FFE69E}
+#gameShell #seedOptions .sheet-care #soilGuideButton{grid-column:1 / -1;min-height:34px;border:1px solid #314E44;background:#101F1A;box-shadow:none;color:#A8C3B8;font:600 12px/1.2 var(--gp-body)}
+@media (hover:hover) and (pointer:fine){
+ #gameShell #seedOptions .sheet-care button:hover:not(:disabled){border-color:#E2B866}
+ #gameShell #seedOptions .sheet-care :is(#boostButton,#springButton,#premium-spring_rain):hover:not(:disabled){border-color:#84D0EB}
+ #gameShell #seedOptions .sheet-care #soilGuideButton:hover{border-color:#7E6A44;color:#F2DFB4}
 }

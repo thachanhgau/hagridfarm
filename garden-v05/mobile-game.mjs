@@ -609,7 +609,7 @@ function focusPumpkinYard(){const xy=iso(-8.5,6.5);camera?.centerAt?.(xy[0],xy[1
 function openPumpkinBox(tab){const view=currentPumpkin();if(!view){message(connected?'Vườn Bí Rợ bự chảng mở từ cấp 30 — mỗi tuần gieo một hạt bí cạnh chòi bác Hagrid.':'Vườn Bí Rợ bự chảng dành cho thành viên HPVN từ cấp 30.');return;}
  if(!pumpkinKit){import('./garden-pumpkin.mjs?v=27.0').then(m=>{pumpkinKit=m;draw();openPumpkinBox(tab);}).catch(()=>{});return;}
  audio.play('care');
- pumpkinKit.openPumpkin({frame:flooFrame,view,getView:currentPumpkin,dayKey:new Date(Date.now()+serverOffset+7*3600000).toISOString().slice(0,10),inventory:()=>state.inventory,
+ pumpkinKit.openPumpkin({items,frame:flooFrame,view,getView:currentPumpkin,dayKey:new Date(Date.now()+serverOffset+7*3600000).toISOString().slice(0,10),inventory:()=>state.inventory,
   claim:c=>serverClaim(c,'care').then(async r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));if(r.ok&&c.care==='claim')await wallet.frame('hagrid-bi-ro').catch(()=>null);/* the weekly frame goes on as it is won */draw();return r;}),board:d=>wallet.pumpkinBoard(d),cheer:target=>serverClaim({action:'pumpkin',care:'cheer',target},'care').then(r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));return r;}),admin:!!wallet?.snapshot?.saleAdmin,gnome:pumpkinGnomeHint},tab);}
 function pumpkinVisitTap(){const p=activeTourSnapshot?.visit?.pumpkin,t=activeTourSnapshot?.tour;if(!t)return;
  if(!p){message(`Vườn của ${t.ownerName} tuần này chưa trồng Bí rợ bự chảng.`);return;}
@@ -971,6 +971,32 @@ function refresh(){
  $('selectionHint').textContent=(session==='lab'?'THỬ · ':'')+(mode==='creature'?'':'Thửa '+(selectedPlot+1)+' · '+n+'/9 ô · '+types.size+'/3 loại'+(remaining.length?' · chín sau '+duration(Math.min(...remaining)):cooling?' · Đất vừa nhổ đang chờ':n?' · Có cây chín':' · Chọn hàng rồi gieo'));
  if(connected&&mode==='plant')$('selectionHint').textContent='Hạt '+(wallet.snapshot?.garden.supplies.seeds[seed]||0)+' · Nước tưới '+(wallet.snapshot?.garden.supplies.water||0)+' · '+$('selectionHint').textContent;
  $('selectionDetail').textContent=$('selectionHint').textContent;
+ const deckHero=$('seedDeckHero');
+ if(deckHero){
+  const targetCells=new Set(sowCells()),lineSet=new Set(chosen()),plotObj=state.plots[selectedPlot];
+  const mini=el('div',{class:'seed-mini-grid',role:'img','aria-label':`Xem trước Thửa ${selectedPlot+1}`},Array.from({length:9},(_,i)=>{
+   const cell=plotObj?.slots?.[i],mature=cell&&E.growth(cell,now).mature,cool=plotObj?.cooldowns?.[i]>now;
+   const cls='seed-mini-cell'+(targetCells.has(i)?' is-target':lineSet.has(i)?' is-line':'')+(mature?' is-mature':cell?' is-crop':cool?' is-cool':'');
+   return el('span',{class:cls});
+  }));
+  const seedQty=connected?(wallet.snapshot?.garden.supplies.seeds[seed]||0):null;
+  const waterQty=connected?(wallet.snapshot?.garden.supplies.water||0):null;
+  const timeText=remaining.length?`Chín sau ${duration(Math.min(...remaining))}`:cooling?'Đất đang hồi':n?'Có cây chín':'Sẵn sàng gieo';
+  deckHero.replaceChildren(
+   mini,
+   el('div',{class:'seed-deck-stats'},[
+    el('div',{class:'seed-deck-stat'},[el('small',{text:'Thửa chọn'}),el('strong',{text:`Thửa ${selectedPlot+1} · ${n}/9 ô`})]),
+    el('div',{class:'seed-deck-stat'},[el('small',{text:'Trạng thái'}),el('strong',{text:timeText})]),
+    ...(seedQty!==null?[
+     el('div',{class:'seed-deck-stat'},[el('small',{text:`Hạt ${labels[seed]||seed}`}),el('strong',{text:num(seedQty)})]),
+     el('div',{class:'seed-deck-stat'},[el('small',{text:'Nước tưới'}),el('strong',{text:num(waterQty)})]),
+    ]:[
+     el('div',{class:'seed-deck-stat'},[el('small',{text:'Loại cây'}),el('strong',{text:`${types.size}/3 loại`})]),
+     el('div',{class:'seed-deck-stat'},[el('small',{text:'Hạt đang chọn'}),el('strong',{text:labels[seed]||seed})]),
+    ]),
+   ]),
+  );
+ }
  $('selectionHint').textContent=mode==='plant'&&cooling?'Đất đang hồi phục':'';
  petControls?.refresh();
  $('creatureTool').hidden=state.level<DB.animals[0].level;
