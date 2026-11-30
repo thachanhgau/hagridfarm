@@ -162,14 +162,16 @@ function feedTab(tray, ctx) {
 }
 
 /** cheer(row, button): this week's board before the weigh-in, every row but your own, once a day per row (server). */
-function boardTab(board, which, acp, cheerRow) {
+function boardTab(board, which, acp, cheerRow, weeksBar) {
  const cheer = which === 'this' && !board?.weighed ? cheerRow : null;
- if (!board) return [el('small', {class: 'pond-label', text: 'Đang mở Bảng cân bí…'})];
- if (board.error) return [el('small', {class: 'pond-label', text: board.error})];
- const head = el('div', {class: 'pumpkin-board-summary'}, [
-  el('span', {class: 'pumpkin-summary-pill', text: which === 'last' ? 'Tuần trước' : 'Tuần này'}),
-  el('span', {class: 'pumpkin-summary-pill is-num', text: `${num(board.total || 0)} trái bí`}),
-  el('span', {class: `pumpkin-summary-pill${board.weighed ? ' is-gold' : ''}`, text: board.weighed ? 'Đã chốt cân' : 'Đang thi đấu'}),
+ if (!board) return [weeksBar, el('p', {class: 'pumpkin-board-empty', text: 'Đang mở Bảng cân bí…'})];
+ if (board.error) return [weeksBar, el('p', {class: 'pumpkin-board-empty', text: board.error})];
+ const head = el('div', {class: 'pumpkin-board-toolbar'}, [
+  weeksBar,
+  el('div', {class: 'pumpkin-board-summary'}, [
+   el('span', {class: 'pumpkin-summary-pill is-num', text: `${num(board.total || 0)} trái bí`}),
+   el('span', {class: `pumpkin-summary-pill${board.weighed ? ' is-gold' : ' is-live'}`, text: board.weighed ? 'Đã chốt cân' : 'Đang thi đấu'}),
+  ]),
  ]);
  const actionFor = r => {
   const isMe = r.uid === board.me?.uid;
@@ -182,21 +184,23 @@ function boardTab(board, which, acp, cheerRow) {
  const podiumRows = (board.rows || []).filter(r => r.rank >= 1 && r.rank <= 3);
  const restRows = (board.rows || []).filter(r => r.rank > 3);
 
- const podium = podiumRows.length ? [el('div', {class: 'pumpkin-podium', role: 'list', 'aria-label': 'Ba hạng đầu bảng cân bí'}, podiumRows.map(r => (
-  el('article', {class: `pumpkin-pod is-rank-${r.rank}${r.uid === board.me?.uid ? ' is-me' : ''}`, role: 'listitem'}, [
-   el('div', {class: 'pumpkin-pod-top'}, [
-    el('span', {class: 'pumpkin-pod-rank', text: `#${r.rank}`}),
-    el('img', {class: 'pumpkin-pod-cup', src: runtimeImageUrl(PODIUM_CUPS[r.rank - 1]), alt: CUP_LABEL[r.rank - 1], decoding: 'async'}),
-   ]),
-   el('strong', {class: 'pumpkin-pod-name', text: r.name || 'Phù thủy'}),
-   el('div', {class: 'pumpkin-pod-kg', text: kgText(r.kg) + (r.cracked ? ' · nứt' : '')}),
-   el('small', {class: 'pumpkin-pod-cheers', text: `${num(r.cheers || 0)} lượt cổ vũ`}),
-   el('div', {class: 'pumpkin-pod-acts'}, [
-    actionFor(r),
-    ...(acp ? [el('button', {type: 'button', class: 'pumpkin-hide', text: 'Ẩn', onclick: () => acp.hide(board.week, r.uid)})] : []),
-   ]),
-  ])
- )))] : [];
+ const podium = podiumRows.length ? [el('section', {class: 'pumpkin-stage', 'aria-label': 'Ba hạng đầu bảng cân bí'}, [
+  el('div', {class: 'pumpkin-podium', role: 'list'}, podiumRows.map(r => (
+   el('article', {class: `pumpkin-pod is-rank-${r.rank}${r.uid === board.me?.uid ? ' is-me' : ''}`, role: 'listitem'}, [
+    el('div', {class: 'pumpkin-pod-crest'}, [
+     el('img', {class: 'pumpkin-pod-cup', src: runtimeImageUrl(PODIUM_CUPS[r.rank - 1]), alt: CUP_LABEL[r.rank - 1], decoding: 'async'}),
+     el('span', {class: 'pumpkin-pod-seal', text: String(r.rank)}),
+    ]),
+    el('strong', {class: 'pumpkin-pod-name', text: r.name || 'Phù thủy'}),
+    el('div', {class: 'pumpkin-pod-kg', text: kgText(r.kg) + (r.cracked ? ' · nứt' : '')}),
+    el('small', {class: 'pumpkin-pod-cheers', text: `${num(r.cheers || 0)} cổ vũ`}),
+    el('div', {class: 'pumpkin-pod-acts'}, [
+     actionFor(r),
+     ...(acp ? [el('button', {type: 'button', class: 'pumpkin-hide', text: 'Ẩn', onclick: () => acp.hide(board.week, r.uid)})] : []),
+    ]),
+   ])
+  ))),
+ ])] : [];
 
  const cell = r => el('li', {class: 'pumpkin-row' + (r.rank <= 3 ? ` is-podium is-rank-${r.rank}` : '') + (r.uid === board.me?.uid ? ' is-me' : '')}, [
   el('b', {class: 'pumpkin-rank', text: `#${r.rank}`}),
@@ -277,9 +281,9 @@ export function openPumpkin(opts, tab = 'care') {
   const tray = pumpkinTray(opts.view, opts.dayKey, opts.inventory?.() ?? {});
   if (id === 'board') {
    loadBoard(which);
-   const weeks = el('div', {class: 'creature-seg pumpkin-weeks', role: 'tablist'}, [['this', 'Tuần này'], ['last', 'Tuần trước']].map(([w, text]) =>
+   const weeks = el('div', {class: 'creature-seg pumpkin-weeks', role: 'tablist', 'aria-label': 'Chọn tuần'}, [['this', 'Tuần này'], ['last', 'Tuần trước']].map(([w, text]) =>
     el('button', {type: 'button', role: 'tab', 'aria-selected': String(w === which), text, onclick: () => { which = w; show('board'); }})));
-   content.replaceChildren(weeks, ...boardTab(boards[which], which, acp, opts.cheer && cheerRow));
+   content.replaceChildren(...boardTab(boards[which], which, acp, opts.cheer && cheerRow, weeks));
   } else content.replaceChildren(...(id === 'guide' ? guideTab(opts.view) : !tray ? [] : feeding ? feedTab(tray, ctx) : careTab(tray, ctx)));
   for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
  };

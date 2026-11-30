@@ -37,15 +37,31 @@ export function createSaleAcp({call,notify}){
  const chipField=(label,group)=>el('div',{class:'acp-field'},[el('small',{text:label}),group]);
  // Empty = the code value (its hint); a typed value equal to it is not stored either.
  const numField=(label,base,value,set)=>field(label,el('input',{type:'number',min:'1',step:'1',inputmode:'numeric',placeholder:String(base),value:value??'',oninput:e=>set(e.target.value===''?undefined:Math.round(Number(e.target.value)))}));
- const chips=(label,list,current,pick)=>el('div',{class:'gp-chips acp-chips',role:'group','aria-label':label},list.map(([id,name])=>button(name,()=>pick(id),{class:'gp-chip','aria-pressed':String(id===current)})));
+ const chips=(label,list,current,pick,extraClass='')=>el('div',{class:`gp-chips acp-chips${extraClass?` ${extraClass}`:''}`,role:'group','aria-label':label},list.map(([id,name])=>button(name,()=>pick(id),{class:'gp-chip','aria-pressed':String(id===current)})));
+ const toggleCard=(title,sub,checked,onChange,tone='')=>el('label',{class:`acp-toggle acp-toggle-card${tone?` is-${tone}`:''}`},[
+  el('span',{class:'acp-toggle-copy'},[el('strong',{text:title}),...(sub?[el('small',{text:sub})]:[])]),
+  el('span',{class:'acp-switch-wrap'},[
+   el('input',{type:'checkbox',class:'acp-switch-input',...(checked?{checked:''}:{}),onchange:e=>onChange(e.target.checked)}),
+   el('span',{class:'acp-switch-track','aria-hidden':'true'}),
+  ]),
+ ]);
+ const secHead=(title,badgeText='')=>el('div',{class:'acp-sec-head'},[
+  el('span',{text:title}),
+  ...(badgeText?[el('b',{class:'acp-sec-badge',text:badgeText})]:[]),
+ ]);
  function itemRow(item){
   const row=draft.items[item.id]||{};
   const set=(key,value)=>{const next={...draft.items[item.id]};if(value===undefined||value===item[key])delete next[key];else next[key]=value;if(Object.keys(next).length)draft.items[item.id]=next;else delete draft.items[item.id];};
   return el('fieldset',{class:'acp-sale acp-compact'},[
-   el('p',{class:'sheet-label acp-item',text:`${item.label} · cấp ${item.level}`}),
+   el('div',{class:'acp-item-head'},[
+    el('strong',{class:'acp-item',text:item.label}),
+    el('span',{class:'acp-item-lvl',text:`Cấp ${item.level}`}),
+   ]),
    ...ITEM_FIELDS.filter(([key])=>item[key]!==undefined).map(([key,label])=>numField(label,item[key],row[key],value=>set(key,value))),
-   el('label',{class:'acp-toggle'},[el('input',{type:'checkbox',...((row.forSale??item.forSale)?{checked:''}:{}),onchange:e=>set('forSale',e.target.checked)}),el('span',{text:'Đang bán'})]),
-   ...(draft.items[item.id]?[iconButton('close',`Về mặc định ${item.label}`,()=>{delete draft.items[item.id];render();},{text:'Mặc định'})]:[]),
+   el('div',{class:'acp-item-foot'},[
+    toggleCard('Đang bán trong cửa hàng','Tắt để ẩn khỏi tiệm',row.forSale??item.forSale,v=>set('forSale',v),'compact'),
+    ...(draft.items[item.id]?[iconButton('close',`Về mặc định ${item.label}`,()=>{delete draft.items[item.id];render();},{text:'Mặc định',class:'acp-reset-btn'})]:[]),
+   ]),
   ]);
  }
  function storeTab(){
@@ -181,27 +197,45 @@ export function createSaleAcp({call,notify}){
  function render(){
   if(!view){body.replaceChildren(el('p',{class:'meta',text:'Đang tải cấu hình…'}));return;}
   const now=view.serverNow;
-  const tabs=chips('Mục ACP',TABS,tab,id=>{tab=id;status.textContent='';render();});
-  const saveRow=el('div',{class:'acp-actions'},[iconButton('check','Lưu cấu hình',save,{text:saving?'Đang lưu…':'Lưu',class:'primary',disabled:saving})]);
-  const version=el('p',{class:'meta',text:`Phiên bản ${num(view.config.revision)}`});
-  if(tab==='store'){body.replaceChildren(tabs,...storeTab(),saveRow,version);return;}
-  if(tab==='market'){body.replaceChildren(tabs,...marketTab(),saveRow,version);return;}
+  const tabs=chips('Mục ACP',TABS,tab,id=>{tab=id;status.textContent='';render();},'acp-tabs');
+  const footer=(leftText,buttons)=>el('div',{class:'acp-footer'},[
+   el('span',{class:'acp-version-pill',text:leftText}),
+   el('div',{class:'acp-actions'},buttons),
+  ]);
+  const saveBtn=iconButton('check','Lưu cấu hình',save,{text:saving?'Đang lưu…':'Lưu',class:'primary',disabled:saving});
+  const verText=`Phiên bản ${num(view.config.revision)}`;
+  if(tab==='store'){body.replaceChildren(tabs,...storeTab(),footer(verText,[saveBtn]));return;}
+  if(tab==='market'){body.replaceChildren(tabs,...marketTab(),footer(verText,[saveBtn]));return;}
   if(tab==='gift'){body.replaceChildren(tabs,...giftTab());return;}
   if(tab==='fire'){body.replaceChildren(tabs,...fireTab());return;}
   if(tab==='level'){body.replaceChildren(tabs,...levelTab());return;}
-  body.replaceChildren(tabs,
-   el('p',{class:'sheet-label',text:'Chương trình tự động (chạy theo code)'}),
-   ...view.programs.map(p=>el('label',{class:'acp-toggle'},[el('input',{type:'checkbox',...(draft.programs[p.id]?{checked:''}:{}),onchange:e=>{draft.programs[p.id]=e.target.checked;}}),el('span',{text:p.label})])),
-   // Season 2 (#62): one switch turns every creature skill off at once (garden_sales skillsOff).
-   el('label',{class:'acp-toggle'},[el('input',{type:'checkbox',...(draft.skillsOff?{checked:''}:{}),onchange:e=>{draft.skillsOff=e.target.checked;}}),el('span',{text:'Tắt kỹ năng sinh vật (Mùa 2)'})]),
-   el('p',{class:'meta',text:'Flash 30 phút sắp tới: '+(view.flash.length?view.flash.map(w=>`${when(w.startsAt)}–${when(w.endsAt).slice(-5)}`).join(' · '):'không còn trong 2 tuần này')}),
-   el('p',{class:'sheet-label',text:`Đợt sale tay (${draft.sales.length}/20)`}),
-   ...draft.sales.map(saleRow),
-   el('div',{class:'acp-actions'},[
+  const programCards=(view.programs||[]).map(p=>{
+   const parts=String(p.label||'').split(' · ');
+   return toggleCard(parts[0]||p.label,parts.slice(1).join(' · '),Boolean(draft.programs[p.id]),v=>{draft.programs[p.id]=v;});
+  });
+  const flashBox=el('div',{class:'acp-flash-card'},[
+   el('div',{class:'acp-flash-head'},[el('strong',{text:'Lịch Flash 30 phút sắp tới'}),el('small',{text:'Tự động chạy theo giờ VN'})]),
+   (view.flash||[]).length
+    ? el('div',{class:'acp-flash-pills'},view.flash.map(w=>el('span',{class:'acp-flash-pill',text:`${when(w.startsAt)}–${when(w.endsAt).slice(-5)}`})))
+    : el('small',{class:'acp-flash-empty',text:'Không còn đợt Flash nào trong 2 tuần tới.'}),
+  ]);
+  const running=draft.sales.filter(s=>s.startsAt<=now&&now<s.endsAt).length;
+  body.replaceChildren(
+   tabs,
+   secHead('Chương trình tự động','Chạy theo code'),
+   el('div',{class:'acp-toggle-list'},[
+    ...programCards,
+    toggleCard('Tắt kỹ năng sinh vật (Mùa 2)','Công tắc khẩn cấp · tạm dừng toàn bộ quyền năng sinh vật',draft.skillsOff,v=>{draft.skillsOff=v;},'danger'),
+   ]),
+   flashBox,
+   secHead('Đợt sale tay',`${draft.sales.length}/20`),
+   ...(draft.sales.length
+    ? draft.sales.map(saleRow)
+    : [el('div',{class:'acp-empty',text:'Chưa có đợt sale tay nào. Bấm «Thêm đợt» để tạo lịch giảm giá riêng tới 90%.'})]),
+   footer(`${verText} · ${running} đợt đang chạy`,[
     iconButton('plus','Thêm đợt sale',()=>{draft.sales.push(fresh());render();},{text:'Thêm đợt',disabled:draft.sales.length>=20}),
     iconButton('check','Lưu cấu hình sale',save,{text:saving?'Đang lưu…':'Lưu',class:'primary',disabled:saving}),
    ]),
-   el('p',{class:'meta',text:`Phiên bản ${num(view.config.revision)} · ${draft.sales.filter(s=>s.startsAt<=now&&now<s.endsAt).length} đợt đang chạy`}),
   );
  }
  const fromConfig=config=>structuredClone({programs:config.programs,sales:config.sales,items:config.items||{},market:{prices:{},producePrices:{},...config.market},skillsOff:config.skillsOff===true});

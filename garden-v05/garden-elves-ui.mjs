@@ -33,43 +33,68 @@ export function createElfCare({getSnapshot,fill,act,openKnit,labelOf,items,notif
 
  function renderShift(snap,view,stock){
   const level=snap?.garden?.progression?.level||1;
-  const done=Math.max(0,(view.cap||6)-(view.left??view.cap??6));
+  const cap=Math.max(1,view.cap||6);
+  const done=Math.max(0,cap-(view.left??cap));
+  const pct=Math.min(100,Math.round((done/cap)*100));
   const credits=view.totalCredits??((view.box.elf_sock||0)+(view.box.elf_hat||0)*2+(view.credit||0));
-  const watchOn=view.nightWatchUntil&&view.nightWatchUntil>Date.now();
-  const bonusNote=view.bonusCap>0?`Cơ bản ${view.baseCap} + thưởng ${view.bonusCap}`:`Cấp 150+: 10 · 250+: 16 · 500+: 24`;
+  const watchOn=Boolean(view.nightWatchUntil&&view.nightWatchUntil>Date.now());
+  const bonusNote=view.bonusCap>0?`Cơ bản ${view.baseCap} + thưởng ${view.bonusCap}`:'Mốc 150→10 · 250→16 · 500→24';
   const kpis=el('div',{class:'elf-kpi-grid'},[
-   el('div',{class:'elf-kpi'},[el('small',{text:'Công hôm nay'}),el('strong',{text:`${done} / ${view.cap} công`}),el('span',{text:bonusNote})]),
-   el('div',{class:'elf-kpi'},[el('small',{text:'Sức công trong hộp'}),el('strong',{text:`${num(credits)} công`}),el('span',{text:`1 Vớ = 1 công · 1 Nón = 2 công${view.credit?' · +1 công dư':''}`})]),
-   el('div',{class:'elf-kpi'},[el('small',{text:'Ca Trực Đêm 12 giờ'}),el('strong',{text:watchOn?`Đến ${clockText(view.nightWatchUntil)}`:'Chưa bật'}),el('span',{text:watchOn?'+18 công & chặn ma lùm':'Đổi 3 Nón ở tab Offer'})]),
+   el('div',{class:'elf-kpi is-shift'},[
+    el('small',{text:'Công hôm nay'}),
+    el('strong',{text:`${done} / ${cap} công`}),
+    el('div',{class:'elf-kpi-bar','aria-hidden':'true'},[el('i',{style:`width:${pct}%`})]),
+    el('span',{text:bonusNote}),
+   ]),
+   el('div',{class:'elf-kpi is-credits'},[
+    el('small',{text:'Sức công trong hộp'}),
+    el('strong',{text:`${num(credits)} công`}),
+    el('span',{text:`1 Vớ = 1 công · 1 Nón = 2 công${view.credit?' · +1 dư':''}`}),
+   ]),
+   el('div',{class:`elf-kpi is-watch${watchOn?' is-active':''}`},[
+    el('small',{text:'Ca Trực Đêm 12 giờ'}),
+    el('strong',{text:watchOn?`Đến ${clockText(view.nightWatchUntil)}`:'Chưa bật'}),
+    el('span',{text:watchOn?'+18 công & chặn ma lùm':'Đổi 3 Nón ở tab Offer'}),
+   ]),
   ]);
 
   const boxCards=WAGES.map(([id,label,worth])=>{
    const have=stock[id]||0,inBox=view.box[id]||0,room=Math.max(0,MAX_BOX-inBox),maxAdd=Math.min(have,room);
-   const doFill=async n=>{const res=await send({op:'fill',itemId:id,amount:n});if(res?.ok){notify([`🧦 Đã bỏ ${num(n)} ${label} (+${num(n*worth)} công) vào hộp gia tinh.`,elfShiftText(res.receipt?.elfJobs)].filter(Boolean).join(' · '));render();}};
+   const doFill=async n=>{const res=await send({op:'fill',itemId:id,amount:n});if(res?.ok){notify([`Đã bỏ ${num(n)} ${label} (+${num(n*worth)} công) vào hộp gia tinh.`,elfShiftText(res.receipt?.elfJobs)].filter(Boolean).join(' · '));render();}};
    const doWithdraw=async n=>{const res=await send({op:'withdraw',itemId:id,amount:n});if(res?.ok){notify(`Đã rút ${num(n)} ${label} về Kho.`);render();}};
-   return el('div',{class:'elf-box-card'},[
-    el('div',{class:'elf-box-row'},[
-     el('div',{class:'gp-hero'},[
-      visualItemIcon(items,`recipe_${id}`,{size:40}),
-      el('div',{class:'gp-hero-copy'},[
-       el('strong',{text:`${label} · ${worth} công/món`}),
-       el('small',{text:`Hộp: ${num(inBox)}/${MAX_BOX} · Kho: ${num(have)}`}),
+   return el('section',{class:'elf-box-card elf-wage-card'},[
+    el('div',{class:'elf-wage-head'},[
+     el('div',{class:'elf-wage-lead'},[
+      el('div',{class:'elf-wage-icon','aria-hidden':'true'},[visualItemIcon(items,`recipe_${id}`,{size:38})]),
+      el('div',{class:'elf-wage-title'},[
+       el('strong',{text:label}),
+       el('span',{class:'elf-worth-pill',text:`${worth} công / món`}),
       ]),
      ]),
+     el('div',{class:'elf-wage-stats'},[
+      el('span',{class:'elf-stat-chip',text:`Hộp ${num(inBox)}/${MAX_BOX}`}),
+      el('span',{class:`elf-stat-chip${have>0?' is-have':' is-empty'}`,text:`Kho ${num(have)}`}),
+     ]),
     ]),
-    el('div',{class:'elf-qty-bar'},[
-     ...[1,5,10].map(n=>button(`+${n}`,()=>doFill(n),{class:'elf-qty-btn',disabled:maxAdd<n,'data-elf-wage':`${id}:${n}`})),
-     button(maxAdd>0?`Bỏ tối đa (${num(maxAdd)})`:'Hết trong kho',()=>doFill(maxAdd),{class:'elf-qty-btn primary',disabled:maxAdd<1,'data-elf-wage':id}),
-     button('-1 về kho',()=>doWithdraw(1),{class:'elf-qty-btn is-ghost',disabled:inBox<1}),
-     inBox>1?button(`Rút hết (${num(inBox)})`,()=>doWithdraw(inBox),{class:'elf-qty-btn is-ghost'}):null,
-    ].filter(Boolean)),
+    el('div',{class:'elf-wage-controls'},[
+     el('div',{class:'elf-qty-steppers'},[1,5,10].map(n=>button(`+${n}`,()=>doFill(n),{class:'elf-qty-btn',disabled:maxAdd<n,'data-elf-wage':`${id}:${n}`}))),
+     button(maxAdd>0?`Bỏ tất cả (${num(maxAdd)})`:'Hết trong kho',()=>doFill(maxAdd),{class:'elf-qty-btn elf-qty-max primary',disabled:maxAdd<1,'data-elf-wage':id}),
+     el('div',{class:'elf-qty-withdraw'},[
+      button('-1 về kho',()=>doWithdraw(1),{class:'elf-qty-btn is-ghost',disabled:inBox<1}),
+      inBox>1?button(`Rút hết (${num(inBox)})`,()=>doWithdraw(inBox),{class:'elf-qty-btn is-ghost'}):null,
+     ].filter(Boolean)),
+    ]),
    ]);
   });
 
-  const modeBar=el('div',{class:'elf-box-card'},[
+  const knitBtn=openKnit?el('button',{type:'button',class:'elf-knit-btn',onclick:()=>{dialog.close();openKnit();}},[pixelIcon('craft',1),el('span',{text:'Đan Vớ & Nón'})]):null;
+  const modeBar=el('section',{class:'elf-box-card elf-config-card'},[
    el('div',{class:'elf-box-row'},[
-    el('strong',{text:'Chế độ trực & Danh sách việc'}),
-    openKnit?button('🧶 Đan Vớ & Nón (1–5 món)',()=>{dialog.close();openKnit();},{class:'elf-qty-btn'}):null,
+    el('div',{class:'elf-config-head'},[
+     el('strong',{text:'Chế độ trực & Danh sách việc'}),
+     el('small',{text:'Tùy chỉnh ca trực tự động cho gia tinh'}),
+    ]),
+    knitBtn,
    ].filter(Boolean)),
    el('div',{class:'elf-mode-seg',role:'group','aria-label':'Chế độ trực gia tinh'},MODES.map(([id,text])=>button(text,async()=>{
     const res=await send({op:'config',mode:id});if(res?.ok){notify(`Chế độ gia tinh: ${text}.`);render();}
@@ -87,17 +112,27 @@ export function createElfCare({getSnapshot,fill,act,openKnit,labelOf,items,notif
 
  function renderOffers(snap,view){
   const offers=view.offers;
-  if(!offers?.items?.length)return [el('p',{class:'meta',text:'Chưa có offer gia tinh.'})];
+  if(!offers?.items?.length)return [el('div',{class:'elf-empty-card',text:'Chưa có offer gia tinh.'})];
   const spendable=snap?.wallet?.spendable??0;
   const creatures=(snap?.garden?.progression?.creatures||[]).map(c=>c.species).filter(sp=>!NO_RECHARGE.has(sp));
   const usedSkills=snap?.skills?.creatures||{};
+  const totalSocks=(snap?.garden?.progression?.inventory?.elf_sock||0)+(view.box.elf_sock||0);
+  const totalHats=(snap?.garden?.progression?.inventory?.elf_hat||0)+(view.box.elf_hat||0);
   const nodes=[
-   el('p',{class:'meta',text:`Đồ len lấy từ Kho trước rồi mới lấy trong Hộp công · Kho + Hộp: ${num((snap?.garden?.progression?.inventory?.elf_sock||0)+(view.box.elf_sock||0))} Vớ · ${num((snap?.garden?.progression?.inventory?.elf_hat||0)+(view.box.elf_hat||0))} Nón`}),
+   el('div',{class:'elf-offer-banner'},[
+    el('span',{class:'elf-offer-banner-note',text:'Đồ len ưu tiên lấy từ Kho trước, thiếu mới lấy từ Hộp công.'}),
+    el('div',{class:'elf-offer-banner-pills'},[
+     el('span',{class:'elf-stat-chip is-have',text:`${num(totalSocks)} Vớ len`}),
+     el('span',{class:'elf-stat-chip is-have',text:`${num(totalHats)} Nón len`}),
+    ]),
+   ]),
   ];
   for(const grp of offers.groups||[]){
    const list=offers.items.filter(item=>item.group===grp.id);
    if(!list.length)continue;
-   const sec=el('section',{class:'elf-offer-group'},[el('p',{class:'sheet-label',text:grp.label})]);
+   const sec=el('section',{class:'elf-offer-group'},[
+    el('div',{class:'elf-sec-head'},[el('span',{text:grp.label})]),
+   ]);
    for(const item of list){
     let targetSelect=null;
     if(item.needsTarget){
@@ -122,7 +157,7 @@ export function createElfCare({getSnapshot,fill,act,openKnit,labelOf,items,notif
        el('span',{class:'elf-offer-cap',text:item.unlocked?`Còn ${item.left}/${item.cap} hôm nay`:`Mở từ cấp ${item.level}`}),
       ]),
       el('div',{class:'elf-offer-flow'},[
-       el('span',{class:'elf-offer-give',text:`Đưa: ${item.giveText}${haveNote?` (có ${haveNote})`:''}`}),
+       el('span',{class:'elf-offer-give',text:`Đưa: ${item.giveText}${haveNote?` (${haveNote})`:''}`}),
        el('span',{class:'elf-offer-arrow',text:'→'}),
        el('span',{class:'elf-offer-get',text:`Nhận: ${item.getText}`}),
       ]),
@@ -132,8 +167,8 @@ export function createElfCare({getSnapshot,fill,act,openKnit,labelOf,items,notif
       button(btnText,async()=>{
        const cmd={op:'offer',offerId:item.id,...(targetSelect?.value?{target:targetSelect.value}:{})};
        const res=await send(cmd);
-       if(res?.ok){notify(`🧦 ${item.title}: ${item.getText}.`);render();}
-      },{class:'primary',disabled:!canGo,'data-elf-offer':item.id}),
+       if(res?.ok){notify(`${item.title}: ${item.getText}.`);render();}
+      },{class:'elf-offer-btn primary',disabled:!canGo,'data-elf-offer':item.id}),
      ].filter(Boolean)),
     ]));
    }
@@ -144,15 +179,23 @@ export function createElfCare({getSnapshot,fill,act,openKnit,labelOf,items,notif
 
  function renderLog(view){
   const jobs=view.jobs||[],past=view.past||[];
-  const out=[el('p',{class:'meta',text:`Hôm nay đã làm ${jobs.length}/${view.cap} công.`})];
+  const out=[el('div',{class:'elf-sec-head'},[
+   el('span',{text:'Nhật ký ca trực hôm nay'}),
+   el('b',{class:'elf-sec-badge',text:`${jobs.length}/${view.cap} công`}),
+  ])];
   if(!jobs.length&&!past.length){
-   out.push(el('p',{class:'meta',text:'Chưa có ca trực nào. Bỏ Vớ hoặc Nón len vào hộp để gia tinh bắt đầu làm việc.'}));
+   out.push(el('div',{class:'elf-empty-card',text:'Chưa có ca trực nào. Bỏ Vớ hoặc Nón len vào hộp để gia tinh bắt đầu làm việc.'}));
    return out;
   }
-  for(const job of jobs)out.push(el('p',{class:'meta elf-job',text:`${clockText(job.at)} · ${elfJobText(job)} · trả bằng ${wageName(job.wage)}`}));
+  const makeRow=(job,timeStr)=>el('div',{class:'elf-log-row'},[
+   el('span',{class:'elf-log-time',text:timeStr}),
+   el('span',{class:'elf-log-desc',text:elfJobText(job)}),
+   el('span',{class:'elf-log-wage',text:wageName(job.wage)}),
+  ]);
+  if(jobs.length)out.push(el('div',{class:'elf-log-list'},jobs.map(job=>makeRow(job,clockText(job.at)))));
   if(past.length){
-   out.push(el('p',{class:'sheet-label',text:'Ca trực khi vắng (ngày trước)'}));
-   for(const job of past)out.push(el('p',{class:'meta elf-job',text:`${dayClockText(job.at)} · ${elfJobText(job)} · ${wageName(job.wage)}`}));
+   out.push(el('div',{class:'elf-sec-head'},[el('span',{text:'Ca trực khi vắng (ngày trước)'}),el('b',{class:'elf-sec-badge',text:`${past.length} ca`})]));
+   out.push(el('div',{class:'elf-log-list'},past.map(job=>makeRow(job,dayClockText(job.at)))));
   }
   return out;
  }
