@@ -1389,7 +1389,34 @@ if(connected){
  // Nước phép on the meal the selected creature is eating (server boost {species}): a quarter sooner, once per meal.
  const mealBoost=button('Nước phép',()=>{return run(null,'Đã tưới nước phép: bữa ăn xong sớm hơn 1/4.',{action:'boost',species});},{id:'mealBoostButton',disabled:true});$('affinityButton').after(mealBoost);
  mealBoost.after(premium('prime_meal','Bữa thượng hạng','Bữa ăn xong ngay.',()=>({species}),null),premium('skele_gro','Mọc Xương','Thuốc Mọc Xương: thêm 3 bữa vào đường trưởng thành.',()=>({species}),null),premium('pen_feast','Tiệc chuồng','Tiệc chuồng: mọi sinh vật xong bữa.',()=>({}),null));
- wallet.read().then(()=>{walletFresh=true;acceptWallet(state,WALLET_TEXT.ready,false);if(contest&&!activeTourSnapshot){setMode('build');workTrays?.selectDecor(null);}applyInitialView();}).catch(e=>{message(e.message);badge.textContent=WALLET_TEXT.retry;badge.hidden=false;badge.role='button';badge.tabIndex=0;const retry=()=>wallet.read().then(()=>{walletFresh=true;acceptWallet(state,WALLET_TEXT.reconnected,false);badge.textContent=WALLET_TEXT.badge;badge.hidden=!WALLET_TEXT.badge;}).catch(e=>message(e.message));badge.onclick=retry;badge.onkeydown=e=>{if(e.key==='Enter')retry();};});
+ const retryCard=el('div',{id:'walletRetryCard',class:'wallet-retry-card',role:'alert',hidden:true});
+ $('gameShell').append(retryCard);
+ const finishBoot=(note)=>{walletFresh=true;retryCard.hidden=true;badge.classList.remove('is-retry');badge.textContent=WALLET_TEXT.badge;badge.hidden=!WALLET_TEXT.badge;acceptWallet(state,note,false);if(contest&&!activeTourSnapshot){setMode('build');workTrays?.selectDecor(null);}applyInitialView();};
+ const showBootError=(e)=>{
+  const errText=e?.message||'Chưa nối được ví Gringotts. Hãy thử nối lại.';
+  message(errText);
+  badge.textContent=WALLET_TEXT.retry;badge.hidden=false;badge.classList.add('is-retry');badge.role='button';badge.tabIndex=0;
+  // Lift the host veil immediately so the user sees the clear recovery card instead of an empty forest stuck on «Đang nối ví…».
+  if(hpvnNonce&&!gardenShown){gardenShown=true;parent.postMessage({channel:'hpvn-game',nonce:hpvnNonce,action:'shown'},'*');}
+  const retryBtn=button('Thử nối lại',()=>retryWallet(),{class:'primary'});
+  const reloadBtn=button('Tải lại trang',()=>{try{location.reload();}catch{retryWallet();}});
+  retryCard.replaceChildren(
+   el('strong',{text:'Chưa nối được Khu Vườn Hagrid'}),
+   el('p',{text:errText}),
+   el('div',{class:'wallet-retry-actions'},[retryBtn,reloadBtn]),
+  );
+  retryCard.hidden=false;
+ };
+ let bootRetries=0;
+ const retryWallet=(auto=false)=>{
+  const btn=retryCard.querySelector('button.primary');if(btn){btn.disabled=true;btn.textContent='Đang nối lại…';}
+  return wallet.read().then(()=>finishBoot(auto?WALLET_TEXT.ready:WALLET_TEXT.reconnected)).catch(e=>{
+   if(!e?.definitive&&bootRetries<2){bootRetries+=1;setTimeout(()=>retryWallet(true),bootRetries===1?1500:3500);return;}
+   showBootError(e);
+  });
+ };
+ badge.onclick=()=>retryWallet(false);badge.onkeydown=e=>{if(e.key==='Enter')retryWallet(false);};
+ retryWallet(true);
  // Owner 28/11/2026 «vào là vào game luôn»: HPVN keeps this member's last garden, drawn at once while the read above
  // (queued first, so every action waits for it) brings the real one; letters and the tutorial wait for that one.
  if(!contest)wallet.host?.('garden-cache').then(c=>{const s=c?.snapshot;if(walletReady||c?.v!==RELEASE_ID||!Number.isFinite(c.savedAt)||!s)return;if(Number.isFinite(s.serverNow))s.serverNow+=Date.now()-c.savedAt;if(wallet.seed?.(s))acceptWallet(state,'',false);}).catch(()=>{});
