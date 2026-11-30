@@ -53,14 +53,17 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
   const view=snap.orders.hard;if(!view)return [];
   const inv=snap.garden?.progression?.inventory||{},open=view.open,label=el('p',{class:'sheet-label',text:`Đơn khó · ${num(view.marks)}/${num(view.frameMarks)} dấu`});
   if(!open&&!view.offer)return [label];
+  const maxStars=view.offer?.tiers?.length||3;
+  if(pick>maxStars)pick=maxStars;
   const terms=open||view.offer.tiers[pick-1],ready=Boolean(open)&&Object.entries(open.items).every(([id,n])=>(inv[id]||0)>=n);
   const control=open?el('span',{class:'work-hard-clock',role:'timer','aria-label':'Hạn giao'},[pixelIcon('clock',1),el('b',{text:hm(open.deadline-Date.now())})])
-   :el('div',{class:'work-hard-stars',role:'group','aria-label':'Chọn số sao'},[1,2,3].map(n=>el('button',{type:'button',class:'work-hard-star','aria-pressed':String(pick===n),'aria-label':`${n} sao`,'data-hard-stars':String(n),onclick:()=>{pick=n;render();}},[0,1,2].map(i=>pixelIcon(i<n?'star':'star_empty',1)))));
-  const action=open?iconButton(ready?'check':'lock',ready?`Giao đơn khó: +${num(open.xp)} XP`:'Kho chưa đủ hàng',ready?()=>run({kind:'deliver'},`Đã giao đơn khó: +${num(open.xp)} XP, +${open.marks} dấu thử thách.`):null,{text:ready?'Giao':'Thiếu',class:ready?'primary':'',disabled:!ready,'data-hard-deliver':''})
+   :el('div',{class:'work-hard-stars',role:'group','aria-label':'Chọn số sao'},Array.from({length:maxStars},(_,idx)=>idx+1).map(n=>el('button',{type:'button',class:'work-hard-star','aria-pressed':String(pick===n),'aria-label':`${n} sao`,'data-hard-stars':String(n),onclick:()=>{pick=n;render();}},Array.from({length:maxStars>3?n:3},(_,i)=>pixelIcon(i<n?'star':'star_empty',1)))));
+  const springTag=terms.spring?` · +${terms.spring} Suối thần`:'';
+  const action=open?iconButton(ready?'check':'lock',ready?`Giao đơn khó: +${num(open.xp)} XP`:'Kho chưa đủ hàng',ready?()=>run({kind:'deliver'},`Đã giao đơn khó: +${num(open.xp)} XP, +${open.marks} dấu thử thách${open.spring?`, +${open.spring} Nước suối thần`:''}.`):null,{text:ready?'Giao':'Thiếu',class:ready?'primary':'',disabled:!ready,'data-hard-deliver':''})
    :iconButton('tansuc',`Nhận đơn khó ${pick} sao`,()=>run({kind:'accept',stars:pick},`Đã nhận đơn khó ${pick} sao.`),{text:'Nhận',class:'primary','data-hard-accept':''});
   return [label,el('div',{class:`work-order work-hard${ready?' is-ready':''}`,'data-hard-order':open?'open':'offer'},[
    goods(terms.items,inv),
-   el('div',{class:'work-order-reward'},[control,el('small',{text:`+${num(terms.xp)} XP · +${terms.cup} điểm Cúp Nhà · +${terms.marks} dấu`})]),
+   el('div',{class:'work-order-reward'},[control,el('small',{text:`+${num(terms.xp)} XP · +${terms.cup} điểm Cúp Nhà · +${terms.marks} dấu${springTag}`})]),
    action,
   ])];
  }
@@ -120,10 +123,11 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
   if(view.tanSuc?.board)lastTanSuc=view.tanSuc.board;
   const champion=lastWeek?.[0]?.points?lastWeek[0]:null;
   const ends=new Date(view.endsAt+7*3600000);
+  const hasCap=Number.isFinite(view.dailyCap)&&view.dailyCap>0;
   return [
-   el('p',{class:'meta',text:`Tuần ${view.weekKey.slice(8)}/${view.weekKey.slice(5,7)} · 0:00 ${ends.getUTCDate()}/${ends.getUTCMonth()+1} · ${num(view.dailyCap)} điểm/ngày`}),
+   el('p',{class:'meta',text:`Tuần ${view.weekKey.slice(8)}/${view.weekKey.slice(5,7)} · 0:00 ${ends.getUTCDate()}/${ends.getUTCMonth()+1} · ${hasCap?`${num(view.dailyCap)} điểm/ngày`:'Không giới hạn điểm/ngày'}`}),
    level<view.unlockLevel?el('p',{class:'meta',text:`Góp điểm cho Nhà từ cấp ${view.unlockLevel}.`})
-    :view.house?el('div',{class:'gp-hero work-cup-me',style:`--house:${HOUSE_COLORS[view.house]}`},[pixelIcon('trophy',3),el('div',{class:'gp-hero-copy'},[el('strong',{text:`${view.houseLabel}: con góp ${num(view.points)} điểm tuần này`}),el('div',{class:'owl-chest-meter'},[meter(view.today,view.dailyCap),el('b',{text:`Hôm nay ${view.today}/${view.dailyCap}`})])])])
+    :view.house?el('div',{class:'gp-hero work-cup-me',style:`--house:${HOUSE_COLORS[view.house]}`},[pixelIcon('trophy',3),el('div',{class:'gp-hero-copy'},[el('strong',{text:`${view.houseLabel}: con góp ${num(view.points)} điểm tuần này`}),hasCap?el('div',{class:'owl-chest-meter'},[meter(view.today,view.dailyCap),el('b',{text:`Hôm nay ${view.today}/${view.dailyCap}`})]):el('small',{class:'meta',text:`Hôm nay +${num(view.today||0)} điểm`})])])
     :el('p',{class:'meta',text:'Chọn Nhà trong hồ sơ Mạng Floo để góp điểm Cúp Nhà.'}),
    lastBoard?board(lastBoard):el('p',{class:'meta',text:'Mở lại vườn để xem bảng điểm các Nhà.'}),
    champion?el('p',{class:'meta work-cup-champion',text:`Tuần trước: ${champion.label} dẫn đầu với ${num(champion.points)} điểm.`}):null,
@@ -141,7 +145,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
    const b=el('button',{type:'button',class:'gp-tab','aria-pressed':String(tab===id),onclick:()=>{tab=id;render();}});b.append(pixelIcon(glyph,2),el('span',{text:name}));return b;
   }));
   if(!snap?.orders){body.replaceChildren(el('p',{class:'meta',text:'Việc của bác Hagrid cần kết nối tài khoản.'}));return;}
-  body.replaceChildren(...(tab==='orders'?[...orders(snap),...hard(snap),...milestone(snap),...frames(snap,['challenge','level'])]:tab==='mastery'?mastery(snap):cup(snap))); // 25.0 S5: level frames under the orders; S7: Giáng sinh frames under the cup
+  body.replaceChildren(...(tab==='orders'?[...orders(snap),...hard(snap),...milestone(snap),...frames(snap,['challenge','level','contract'])]:tab==='mastery'?mastery(snap):cup(snap))); // 25.0 S5: level frames under the orders; S7: Giáng sinh frames under the cup
  }
  return {
   open(t){if(t==='orders'||t==='mastery'||t==='cup')tab=t;render();dialog.showModal();},

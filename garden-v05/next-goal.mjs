@@ -69,7 +69,7 @@ function storyRoute(step, snap) {
  if (k === 'gift' || k === 'help') return ['visits', 'guest_hagrid'];
  if (k === 'trade') return ['trade', 'coin'];
  if (k === 'built') return ['build', 'build'];
- if (k === 'creature' || k === 'bond') return ['creature', 'paw'];
+ if (['creature', 'bond', 'pet', 'feed', 'claimAnimals'].includes(k)) return ['creature', 'paw'];
  if (k.startsWith('craft')) return ['craft', 'craft'];
  return ['plant', 'sow'];
 }

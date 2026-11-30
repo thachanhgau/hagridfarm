@@ -69,7 +69,7 @@ function merTab() {
    ['Đèn tiên (Nàng tiên, đêm nào cũng thắp từ 18 giờ tới 6 giờ sáng, giờ Việt Nam)', 'Mấy bé trên cạn giữ nguyên tâm trạng cả đêm, ma lùm không dám mò vô cắn cây', 'Thêm nữa: đúng 18 giờ, bé nào đang buồn được nàng dỗ lên 70 tâm trạng'],
   ]),
   rows(['Bậc kỹ năng', 'Điều kiện', 'Lượt mỗi ngày'], [
-   ['Bậc 1', 'Bé lớn rồi và thân với con tới gắn bó cấp 3', '1 lượt'],
+   ['Bậc 1', 'Bé lớn rồi và thân với con tới gắn kết cấp 3', '1 lượt'],
    ['Bậc 2', 'Gắn bó cấp 5 và con dạy đủ ba trò', '2 lượt'],
    ['Bậc 3 · Tinh thông', 'Vườn của con lên tới cấp 1.000', '3 lượt'],
   ]),

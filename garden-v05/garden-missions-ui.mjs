@@ -41,7 +41,7 @@ function eventSection(ev,claimEvent,notify,rerender,serverNow){
  const gift=ev.finale;
  const card=gift.claimed
   ? el('div',{class:'gp-hero day-event-gift is-open'},[
-    el('div',{class:'day-event-statues','aria-hidden':'true'},gift.decor.map(id=>el('img',{src:`./decor-assets/native/${id}.png`,alt:'',width:64,height:88,draggable:'false'}))),
+    el('div',{class:'day-event-statues','aria-hidden':'true'},gift.decor.map(id=>el('img',{src:runtimeImageUrl(`./decor-assets/native/${id}.png`),alt:'',width:64,height:88,draggable:'false'}))),
     el('div',{class:'gp-hero-copy'},[el('strong',{text:'Quà của Hội Vận động cho Quyền lợi Gia tinh'}),el('small',{text:`${gift.decor.length} tượng · +${gift.boost} Nước phép`})]),
     iconButton('letter','Đọc thư của Hội Vận động cho Quyền lợi Gia tinh',()=>readLetter(gift.letter),{text:'Thư'}),
    ])
@@ -71,7 +71,7 @@ function rewardChips(r,itemIcon){
  const art=(id,fallback)=>itemIcon?.(id,22)||pixelIcon(fallback,1);
  const marks=[r.spring&&pixelIcon('rain',1),r.boost&&pixelIcon('boost',1),r.water&&pixelIcon('water',1),
   ...Object.keys(r.seeds||{}).map(id=>art(id,'seed')),...Object.keys(r.items||{}).map(id=>art(id,'feed')),
-  ...[].concat(r.decor||[]).map(id=>el('img',{src:`./decor-assets/native/${id}.png`,alt:'',width:22,height:22,draggable:'false'}))].filter(Boolean);
+  ...[].concat(r.decor||[]).map(id=>el('img',{src:runtimeImageUrl(`./decor-assets/native/${id}.png`),alt:'',width:22,height:22,draggable:'false'}))].filter(Boolean);
  const texts=String(r.label||'').split(', ').filter(Boolean);
  if(marks.length!==texts.length)return el('div',{class:'mission-gifts'},[el('span',{class:'mission-gift',text:r.label})]);
  return el('div',{class:'mission-gifts'},texts.map((t,i)=>el('span',{class:'mission-gift'},[marks[i],el('span',{text:t})])));

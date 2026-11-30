@@ -329,7 +329,7 @@ export function visualItemIcon(items, id, { size = 52, kind = "", decorAssets = 
   slot.setAttribute("aria-label", label);
   slot.append(el("span", { class: "sr-only", text: label }));
   if (itemArtSpec(rawId)) appendNativeArt(slot, rawId, Math.round(size * 0.9), "Ảnh ao đang cập nhật");
-  else slot.append(el("img", { src: "environment/layers/pond.png", alt: "", style: `width:${Math.round(size * 0.9)}px;height:auto;image-rendering:pixelated` }));
+  else slot.append(el("img", { src: runtimeImageUrl("environment/layers/pond.png"), alt: "", style: `width:${Math.round(size * 0.9)}px;height:auto;image-rendering:pixelated` }));
  } else if (isReward) {
   slot.classList.add("is-reward-art", rawId === "reward_medal" ? "is-medal" : "is-trophy");
   appendNativeArt(slot, rawId, Math.round(size * 0.9), "Ảnh huy hiệu đang cập nhật");

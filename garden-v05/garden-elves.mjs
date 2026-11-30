@@ -160,7 +160,12 @@ export const elfLine = (id, taps) => {
 };
 
 // A «Gia tinh trông vườn» job (server garden-elf-core) as one line, and the toast after an action the elves worked in.
-export const elfJobText = (job) => (job.kind === 'harvest'
-  ? `Gặt thửa ${job.plotIndex + 1} · ${job.crops} cây`
-  : `Cho ${CREATURE[job.species]?.label || job.species} ăn`);
+export const elfJobText = (job) => {
+  if (job.kind === 'harvest') return `Gặt thửa ${job.plotIndex + 1} · ${job.crops} cây`;
+  if (job.kind === 'feed') return `Cho ${CREATURE[job.species]?.label || job.species} ăn`;
+  if (job.kind === 'pond') return job.detail === 'algae' ? 'Vớt rêu ao' : 'Kéo lưới cá dưới ao';
+  if (job.kind === 'orchard') return `Hái ${job.count || 1} cây ăn quả Bìa Rừng`;
+  if (job.kind === 'duty') return job.detail === 'gnome' ? `Đuổi ma lùm thửa ${job.plotIndex + 1}` : `Dọn gốc khô thửa ${job.plotIndex + 1}`;
+  return 'Chăm vườn giúp';
+};
 export const elfShiftText = (jobs) => (jobs?.length ? `🧦 Gia tinh: ${jobs.map(elfJobText).join('; ')}` : '');

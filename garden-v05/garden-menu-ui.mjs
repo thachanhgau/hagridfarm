@@ -13,6 +13,7 @@ export function renderGardenMenu(ctx,actions){
  root.append(art);
  for(const [id,label,glyph] of [
   ['guide','Sổ tay','guide'],['tour','Thăm vườn','tour'],['trade','Thương hội','trade'],['profile','Hồ sơ','profile'],
+  ['elves','Gia tinh','elves'],['skills','Nhờ thú','skills'],['endgame','Tận Sức 500+','endgame'],
   ['events','Lễ hội','events'],['work','Việc bác Hagrid','work'],['acp','ACP','acp'],['settings','Cài đặt','settings'],
  ]){
   if(!actions[id])continue; // «Việc bác Hagrid» and «Thương hội» only with a wallet; «ACP» only for HPH

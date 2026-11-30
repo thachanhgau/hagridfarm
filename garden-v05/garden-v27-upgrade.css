@@ -1,0 +1,90 @@
+/* V27 Upgrade — Emerald-brass UI polish + Affinity, Elf Offers, Quick Skills & Endgame 500+ panels.
+   iOS Safari 16.0 safe: no color-mix(), no unguarded :has() subject rules. */
+
+/* ---- Affinity herd / hero switcher & source legend ---- */
+#gameShell #panel[data-view="affinity"] .affinity-nav-bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+#gameShell #panel[data-view="affinity"] .affinity-nav-btn{flex:1 1 auto;min-height:36px;padding:6px 10px;border:2px solid #231F2E;background:#1A352C;color:#E8F0ED;font:700 12px/1.2 var(--gp-body);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#gameShell #panel[data-view="affinity"] .affinity-nav-btn.is-all{background:#29493E;color:#F5D69A;border-color:#7E6034}
+#gameShell #panel[data-view="affinity"] .affinity-source-note{margin:6px 0 8px;padding:7px 10px;border:1px solid #35584A;background:#142822;color:#C7D6CF;font:500 11.5px/1.35 var(--gp-body)}
+#gameShell #panel[data-view="affinity"] .affinity-pick-btn{padding:0;border:2px solid #2C4A3F;background:#172F27;cursor:pointer;display:grid;place-items:center;min-width:52px;min-height:52px}
+#gameShell #panel[data-view="affinity"] .affinity-pets-tag{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #487560;background:#17342A;color:#A9E5C2;font:700 10.5px/1.1 var(--gp-body)}
+#gameShell #panel[data-view="affinity"] .affinity-pets-tag.is-done{border-color:#534A42;background:#262321;color:#A8A199}
+#gameShell #panel[data-view="affinity"] .affinity-pet.is-done{opacity:.6;filter:grayscale(.35)}
+#gameShell #panel[data-view="affinity"] .affinity-super-badge{display:inline-block;margin-left:3px;padding:1px 5px;border:1px solid #E2B866;background:#3A2C12;color:#FFE299;font:700 10px/1.1 var(--gp-body)}
+
+/* ---- Legacy dialog emerald-brass polish ---- */
+#gameShell :is(#elfCare,#creatureMood,#hagridWork,#missionLetter,#dutyPanel,#quickSkills,#endgamePanel){border:2px solid #7E6034;background:#13251F;color:#E8F0ED;box-shadow:0 16px 38px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,232,175,.16)}
+#gameShell :is(#elfCare,#creatureMood,#hagridWork,#missionLetter,#dutyPanel,#quickSkills,#endgamePanel) .popover-heading{border-bottom:2px solid #2A493E;padding-bottom:8px;margin-bottom:8px}
+
+/* ---- Tabs shared by Elves V27, Quick Skills & Endgame 500+ ---- */
+#gameShell .v27-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:0 0 10px}
+#gameShell .v27-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px 8px;border:2px solid #231F2E;background:#183229;color:#C9DAD2;font:700 12px/1.2 var(--gp-body);cursor:pointer}
+#gameShell .v27-tab[aria-pressed="true"]{border-color:#C99A49;background:#274B3E;color:#FFF0C2;box-shadow:inset 0 2px 0 rgba(255,232,175,.2)}
+
+/* ---- House-Elves V27 (Hộp công, Ca trực & Quầy Offer) ---- */
+#gameShell #elfCare{width:min(640px,calc(100vw - 16px));max-height:min(88vh,780px)}
+#gameShell .elf-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0 0 10px}
+#gameShell .elf-kpi{padding:8px 10px;border:2px solid #254036;background:#162D25;display:grid;gap:2px}
+#gameShell .elf-kpi small{color:#9EB6AC;font:600 11px/1.2 var(--gp-body)}
+#gameShell .elf-kpi strong{color:#FFE5A4;font:700 15px/1.2 var(--gp-body)}
+#gameShell .elf-kpi span{color:#B7CEC4;font:500 11px/1.2 var(--gp-body)}
+#gameShell .elf-box-card{padding:10px;border:2px solid #28463B;background:#173027;display:grid;gap:8px;margin:0 0 10px}
+#gameShell .elf-box-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#gameShell .elf-qty-bar{display:flex;gap:4px;flex-wrap:wrap}
+#gameShell .elf-qty-btn{min-height:34px;min-width:44px;padding:4px 8px;border:2px solid #231F2E;background:#224338;color:#F7DDA2;font:700 12px/1.1 var(--gp-body);cursor:pointer}
+#gameShell .elf-qty-btn.is-ghost{background:#192D27;color:#BDD2C8}
+#gameShell .elf-qty-btn:disabled{opacity:.42;cursor:not-allowed}
+#gameShell .elf-mode-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#gameShell .elf-mode-btn{min-height:36px;padding:6px 8px;border:2px solid #231F2E;background:#162C24;color:#BFD3CA;font:700 12px/1.2 var(--gp-body);cursor:pointer}
+#gameShell .elf-mode-btn[aria-pressed="true"]{border-color:#C99A49;background:#2B4F41;color:#FFF1C4}
+#gameShell .elf-task-chips{display:flex;flex-wrap:wrap;gap:6px}
+#gameShell .elf-task-chip{min-height:34px;padding:5px 10px;border:2px solid #2B493D;background:#152A23;color:#B2C7BE;font:700 11.5px/1.2 var(--gp-body);cursor:pointer}
+#gameShell .elf-task-chip[aria-pressed="true"]{border-color:#68B888;background:#1D4434;color:#DDF8E8}
+#gameShell .elf-offer-group{display:grid;gap:6px;margin:0 0 12px}
+#gameShell .elf-offer-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:9px 10px;border:2px solid #274439;background:#162D25}
+#gameShell .elf-offer-card.is-galleons{border-color:#8A6830;background:#231F18}
+#gameShell .elf-offer-copy{display:grid;gap:3px}
+#gameShell .elf-offer-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#gameShell .elf-offer-title strong{color:#F9E5B7;font:700 13px/1.25 var(--gp-body)}
+#gameShell .elf-offer-cap{padding:1px 6px;border:1px solid #3C6152;background:#12251E;color:#A9C7BA;font:700 10.5px/1.2 var(--gp-body)}
+#gameShell .elf-offer-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 12px/1.25 var(--gp-body);color:#DCEBE4}
+#gameShell .elf-offer-give{color:#F2B8A2}
+#gameShell .elf-offer-arrow{color:#E2B866;font-weight:700}
+#gameShell .elf-offer-get{color:#9EE6B8}
+#gameShell .elf-offer-act{display:grid;gap:4px;justify-items:end}
+#gameShell .elf-offer-select{min-height:32px;max-width:140px;border:2px solid #231F2E;background:#203D33;color:#F5D69A;font:600 12px/1.2 var(--gp-body)}
+
+/* ---- Quick Skills Panel (Nhờ thú nhanh) ---- */
+#gameShell #quickSkills{width:min(620px,calc(100vw - 16px));max-height:min(88vh,760px)}
+#gameShell .qskill-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border:2px solid #28463B;background:#162D25;margin:0 0 8px}
+#gameShell .qskill-toggle{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1.2 var(--gp-body);color:#E8F0ED;cursor:pointer}
+#gameShell .qskill-list{display:grid;gap:6px}
+#gameShell .qskill-row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;padding:8px 10px;border:2px solid #254137;background:#162C24}
+#gameShell .qskill-row.is-ready{border-color:#6BA87D;background:#1A372B}
+#gameShell .qskill-row.is-locked{opacity:.72}
+#gameShell .qskill-meta{display:grid;gap:2px}
+#gameShell .qskill-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#gameShell .qskill-head strong{color:#F8E4B5;font:700 13px/1.2 var(--gp-body)}
+#gameShell .qskill-rank{padding:1px 6px;border:1px solid #967237;background:#2C2415;color:#F8D784;font:700 10.5px/1.1 var(--gp-body)}
+#gameShell .qskill-desc{color:#C3D6CD;font:500 11.5px/1.3 var(--gp-body)}
+#gameShell .qskill-charges{color:#9EE6B8;font:700 11px/1.2 var(--gp-body)}
+
+/* ---- Endgame 500+ Panel (Tận Sức 500+) ---- */
+#gameShell #endgamePanel{width:min(650px,calc(100vw - 16px));max-height:min(88vh,780px)}
+#gameShell .eg-banner{padding:10px 12px;border:2px solid #9B7534;background:linear-gradient(135deg,#252015,#162D25);display:grid;gap:4px;margin:0 0 10px}
+#gameShell .eg-banner strong{color:#FFE59E;font:700 14px/1.25 var(--gp-body)}
+#gameShell .eg-banner small{color:#C8D8D1;font:500 12px/1.35 var(--gp-body)}
+#gameShell .eg-stage-card{padding:10px;border:2px solid #28463B;background:#162D25;display:grid;gap:8px;margin:0 0 8px}
+#gameShell .eg-stage-card.is-done{border-color:#539A6C;background:#173628}
+#gameShell .eg-stage-card.is-locked{opacity:.62}
+#gameShell .eg-req-list{display:flex;flex-wrap:wrap;gap:6px}
+#gameShell .eg-req-chip{padding:3px 8px;border:1px solid #35584B;background:#12241E;color:#DCECE5;font:600 11.5px/1.2 var(--gp-body)}
+#gameShell .eg-req-chip.is-short{border-color:#9C4B42;color:#F7B3AA}
+#gameShell .eg-alchemy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+#gameShell .eg-elixir-card{padding:10px;border:2px solid #305044;background:#173028;display:grid;gap:6px}
+#gameShell .eg-elixir-card.is-active{border-color:#D6A64E;background:#243528}
+#gameShell .eg-active-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid #D6A64E;background:#322814;color:#FFE299;font:700 11px/1.2 var(--gp-body);width:fit-content}
+#gameShell #hagridWork .work-frame-swatch[data-frame^="hagrid-contract-"]{background:#173228}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-contract-1"]{border-color:#D6A64E}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-contract-2"]{border-color:#6FE6D8}
+#gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-contract-3"]{border-color:#FFF0B8;box-shadow:0 0 0 2px #14111C,0 0 0 4px #F2C55C}

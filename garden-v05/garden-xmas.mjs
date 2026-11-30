@@ -128,7 +128,7 @@ const giftText = (gift) => Object.entries(gift).map(([k, v]) => `${GIFT[k] || k}
 export const sockTask = (s) => `Nộp ${s.qty} ${CROPS[s.crop] || s.crop}: ${s.label}`;
 const NAMES = {harry: 'Harry', ron: 'Ron', hermione: 'Hermione', ginny: 'Ginny'};
 /** What hanging one really adds: the member's room under the Cúp Nhà day cap, nothing without a house. Hanging stays allowed. */
-export const ornamentPoints = (yule, cup) => (yule.house ? Math.max(0, Math.min(yule.cup, (cup?.dailyCap ?? yule.cup) - (cup?.today ?? 0))) : 0);
+export const ornamentPoints = (yule, cup) => (yule.house ? (cup?.dailyCap == null ? yule.cup : Math.max(0, Math.min(yule.cup, cup.dailyCap - (cup?.today ?? 0)))) : 0);
 /** Why an ornament cannot be hung now ('' when it can). */
 export function ornamentLock(o, yule, stock = {}) {
   if (o.hung) return 'Đã treo';

@@ -390,7 +390,7 @@
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-khach-4"]{border-color:#C75B4B}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-khach-5"]{border-color:#70A8B6}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-khach-6"]{border-color:#FFC36B}
-#gameShell #hagridWork .work-frame-swatch[data-frame^="hagrid-tan-suc-"]{border-color:var(--ts);background:radial-gradient(circle at 0 0,color-mix(in srgb,var(--ts) 30%,transparent),transparent 70%),#1A1524}
+#gameShell #hagridWork .work-frame-swatch[data-frame^="hagrid-tan-suc-"]{border-color:var(--ts);background:radial-gradient(circle at 0 0,rgba(255,240,184,.2),transparent 70%),#1A1524}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-tan-suc-1000"]{--ts:#C98A52}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-tan-suc-2000"]{--ts:#C9D1D6}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-tan-suc-3000"]{--ts:#F2C55C}

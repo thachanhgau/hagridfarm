@@ -5,6 +5,7 @@ import {CREATURE} from './balance-data.mjs?v=26.55';
 import {witherCanvas} from './garden-duty-art.mjs?v=26.55';
 import {$,el,visualItemIcon,closeOnBackdrop} from './ui-utils.mjs?v=26.55';
 import {iconButton,pixelIcon} from './pixel-icons.mjs?v=26.55';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.55';
 
 const HOUR=3600000;
 export const left=(at,now=Date.now())=>{const ms=Math.max(0,at-now),h=Math.floor(ms/HOUR),m=Math.floor(ms%HOUR/60000);return h>=48?`${Math.floor(h/24)} ngày`:h?`${h} giờ${m?' '+m+' phút':''}`:`${m} phút`;};
@@ -60,7 +61,7 @@ export function createDutyPanel({getSnapshot,act,notify,labelOf}){
  function dryArt(plot){
   const d=getSnapshot()?.garden?.progression;
   const dead=getSnapshot()?.duty?.dead?.find(row=>row.plot===plot);
-  const crop=d?.plots?.[plot]?.slots?.[dead?.slot]?.species;
+  const crop=dead?.species||d?.plots?.[plot]?.slots?.[dead?.slot]?.species;
   if(!crop)return pixelIcon('harvest',2);
   const node=visualItemIcon(new Map(),crop,{size:40,kind:'harvest'}),img=node.querySelector('img');
   if(img){const dry=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);witherCanvas(c,'dead');c.style.cssText=img.style.cssText;c.style.imageRendering='pixelated';img.replaceWith(c);};if(img.complete&&img.naturalWidth)dry();else img.addEventListener('load',dry,{once:true});}
@@ -72,7 +73,7 @@ export function createDutyPanel({getSnapshot,act,notify,labelOf}){
   const tiles=[];
   const dead=[...new Set((duty.dead||[]).map(d=>d.plot))];
   for(const plot of dead)tiles.push(tile(dryArt(plot),`Dọn thửa ${plot+1}`,`${duty.dead.filter(d=>d.plot===plot).length} cây khô`,()=>run({kind:'clear',plotIndex:plot},r=>`🧹 Đã dọn ${r.cleared} gốc khô ở thửa ${plot+1}.`)));
-  for(const g of duty.gnomes||[])tiles.push(tile(el('img',{src:'environment/elves/ma-lum/idle.png',width:40,height:40,alt:'',style:'image-rendering:pixelated'}),`Tóm ma lùm · thửa ${g.plot+1}`,g.ate?`đã ăn ${g.ate} cây`:'chưa kịp ăn',()=>run({kind:'gnome',plotIndex:g.plot},r=>`💨 Quăng ma lùm qua rào${r.ate?` · nó đã ăn ${r.ate} cây`:''}.`)));
+  for(const g of duty.gnomes||[])tiles.push(tile(el('img',{src:runtimeImageUrl('environment/elves/ma-lum/idle.png'),width:40,height:40,alt:'',style:'image-rendering:pixelated'}),`Tóm ma lùm · thửa ${g.plot+1}`,g.ate?`đã ăn ${g.ate} cây`:'chưa kịp ăn',()=>run({kind:'gnome',plotIndex:g.plot},r=>`💨 Quăng ma lùm qua rào${r.ate?` · nó đã ăn ${r.ate} cây`:''}.`)));
   for(const s of duty.sick||[]){
    const name=labelOf(s.species),bottles=getSnapshot()?.garden?.supplies?.skeleGro||0;
    tiles.push(tile(visualItemIcon(new Map(),'skele_gro',{size:40}),`${name} · Thuốc Mọc Xương`,bottles?`còn ${bottles} chai`:'hết thuốc',bottles?()=>run({kind:'treat',species:s.species,pay:'skeleGro'},r=>`💊 ${name} khỏe lại · tâm trạng ${r.mood}.`):null));

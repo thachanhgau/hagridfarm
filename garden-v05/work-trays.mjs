@@ -32,9 +32,11 @@ export function inputShortages(recipe, state, batches = 1) {
  */
 export function craftChoice(recipe, state = {}, batches = 1) {
   const timed = Number(recipe?.hours ?? 0) > 0;
+  const isKnit = recipe?.station === 'Giỏ đan của Hermione';
+  const maxTimed = isKnit ? 5 : 1;
   const batchValid = safeInteger(batches) && batches >= 1 && batches <= MAX_CRAFT_BATCHES;
-  const timedBatchValid = !timed || batches === 1;
-  const effectiveBatches = timed ? 1 : batches;
+  const timedBatchValid = !timed || batches <= maxTimed;
+  const effectiveBatches = timed ? Math.min(maxTimed, Math.max(1, batches)) : batches;
   const needs = inputNeeds(recipe, effectiveBatches);
   const shortages = inputShortages(recipe, state, effectiveBatches);
   const jobs = Array.isArray(state.jobs) ? state.jobs : [];
@@ -523,15 +525,17 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       return;
     }
 
-    if (recipe.hours > 0) model.batches = 1;
+    const isKnit = recipe.station === 'Giỏ đan của Hermione';
+    if (recipe.hours > 0 && !isKnit) model.batches = 1;
+    if (isKnit && model.batches > 5) model.batches = 5;
     const choice = craftChoice(recipe, state, model.batches);
     const outputCount = Number(recipe.count) * choice.batches;
     dom.captionTitle.textContent = recipe.label + ' → ' + itemDisplayName(recipe.output, readLabel(labels, recipe.output));
-    dom.captionMeta.textContent = `${recipe.hours > 0 ? '⏱ ' + hours(realHours(recipe, state.level)) : 'Tức thì'} · ${recipe.station}`;
-    dom.stepper.hidden = recipe.hours > 0;
+    dom.captionMeta.textContent = `${recipe.hours > 0 ? '⏱ ' + hours(realHours(recipe, state.level) * choice.batches) : 'Tức thì'} · ${recipe.station}`;
+    dom.stepper.hidden = recipe.hours > 0 && !isKnit;
     dom.batchValue.textContent = `×${model.batches}`;
     dom.stepper.less.disabled = model.batches <= BATCH_STEPS[0];
-    dom.stepper.more.disabled = model.batches >= BATCH_STEPS[BATCH_STEPS.length - 1];
+    dom.stepper.more.disabled = model.batches >= (isKnit ? 5 : BATCH_STEPS[BATCH_STEPS.length - 1]);
 
     const inputText = Object.entries(choice.needs)
       .map(([id, need]) => `${readLabel(labels, id)} ${num(inventoryValue(state, id))}/${num(need)}`)

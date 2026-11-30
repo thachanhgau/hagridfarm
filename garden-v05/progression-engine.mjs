@@ -532,11 +532,12 @@ function normalizeJobs(raw, level) {
     if (stations.has(recipe.station)) reject('STATION_BUSY', `only one timed job may run at ${recipe.station}`);
     // `station` is only the recipe's label, rewritten below: a renamed station (17/11/2026 «Ao cá» → «Bể ươm cá») must not reject running jobs.
     if (job.output !== recipe.output || job.count !== recipe.count) reject('INVALID_STATE', 'craft job does not match recipe data');
+    const maxBatches = recipe.station === 'Giỏ đan của Hermione' ? 5 : 1;
     const batches = assertSafeInteger(job.batches, 'job.batches');
-    if (batches !== 1) reject('INVALID_STATE', 'timed craft jobs must contain exactly one batch');
+    if (batches < 1 || batches > maxBatches) reject('INVALID_STATE', 'timed craft jobs must contain valid batches');
     const startedAt = assertFiniteTime(job.startedAt, 'job.startedAt');
     const readyAt = assertFiniteTime(job.readyAt, 'job.readyAt');
-    if (readyAt < startedAt || readyAt - startedAt !== recipe.hours * 60 * 60 * 1000) reject('INVALID_STATE', 'craft job timing does not match balance data');
+    if (readyAt < startedAt || readyAt - startedAt !== recipe.hours * batches * 60 * 60 * 1000) reject('INVALID_STATE', 'craft job timing does not match balance data');
     seen.add(id);
     stations.add(recipe.station);
     return { id, recipeId, station: recipe.station, batches, output: recipe.output, count: recipe.count, startedAt, readyAt };
@@ -992,7 +993,8 @@ export function craft(state, recipeId, batches, wallNow) {
   assertSafeInteger(batches, 'batches');
   if (batches < 1 || batches > MAX_CRAFT_BATCHES) reject('INVALID_BATCHES', `batches must be between 1 and ${MAX_CRAFT_BATCHES}`);
   const recipe = RECIPE[recipeId];
-  if (recipe.hours > 0 && batches !== 1) reject('TIMED_BATCH_LIMIT', 'timed recipes accept one batch per station job');
+  const maxTimed = recipe.station === 'Giỏ đan của Hermione' ? 5 : 1;
+  if (recipe.hours > 0 && batches > maxTimed) reject('TIMED_BATCH_LIMIT', 'timed recipes accept one batch per station job');
   const inputs = recipeInputTotal(recipe, batches);
   for (const [id, count] of Object.entries(inputs)) if (base.inventory[id] < count) reject('MISSING_RESOURCE', `not enough ${id}`);
   if (recipe.hours > 0 && base.jobs.some((job) => job.station === recipe.station)) reject('STATION_BUSY', `${recipe.station} already has a timed job`);
@@ -1002,7 +1004,7 @@ export function craft(state, recipeId, batches, wallNow) {
     next.jobs.push({
       id: `job-${base.revision + 1}-${recipeId}`,
       recipeId, station: recipe.station, batches, output: recipe.output, count: recipe.count,
-      startedAt: logicalNow, readyAt: logicalNow + recipe.hours * 60 * 60 * 1000,
+      startedAt: logicalNow, readyAt: logicalNow + recipe.hours * batches * 60 * 60 * 1000,
     });
   } else {
     addInventory(next, recipe.output, recipe.count * batches);

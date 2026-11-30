@@ -11,16 +11,24 @@ const mature=(e,t)=>t>=e.plantedAt+(e.growMs??E.CROP[e.species]?.growMs??0);
 
 /** The skill entry of `species` in snapshot.skills, or a fled creature's (not listed by the server). */
 export function skillOf(snap,species){
+ if(species==='norbert')return snap?.skills?.norbert||null;
  const entry=snap?.skills?.creatures?.find(c=>c.species===species);
  if(entry)return entry;
  return snap?.duty?.fled?.some(f=>f.species===species)?{species,name:'',passive:false,rank:0,cap:0,left:0,blocked:'fled'}:null;
 }
 /** Ready = an active skill that helps now with a charge left. */
 export const isReady=s=>Boolean(s&&!s.passive&&!s.blocked&&s.left>0);
+const vnHour=t=>new Date(t+7*3600000).getUTCHours();
+export function mooncalfOpen(rank,now=Date.now()){
+ if(rank>=4)return true;
+ const h=vnHour(now),from=rank>=3?16:18,to=rank>=3?8:6;
+ return h>=from||h<to;
+}
 
 /** What an active skill can be used on now: plot indexes, creature species, [] when nothing fits, null = no target. */
 export function skillTargets(species,snap,now=Date.now()){
  const p=snap?.garden?.progression;if(!p)return [];
+ if(species==='norbert')return null;
  const t=now+(p.offsetMs||0),plots=(p.plots||[]).map((plot,i)=>[i,(plot?.slots||[]).filter(e=>e?.type==='crop')]).filter(([i])=>p.plots[i]);
  const ripe=crops=>crops.some(e=>mature(e,t)),growing=crops=>crops.some(e=>!mature(e,t));
  const duty=snap.duty||{};
@@ -30,8 +38,28 @@ export function skillTargets(species,snap,now=Date.now()){
  if(species==='dragon')return [...new Set([...(duty.dead||[]).map(d=>d.plot),...(duty.gnomes||[]).map(g=>g.plot)])].sort((a,b)=>a-b);
  // Nhím quậy: tired now, or tired at the next harvest (soilView lists seeds only then) — garden-skill-core knarl takes both.
  if(species==='knarl')return (snap.soil||[]).flatMap((s,i)=>s&&(s.tired<1||Object.keys(s.seeds||{}).length)?[i]:[]);
- if(species==='unicorn')return duty.on?(duty.sick||[]).map(s=>s.species):(p.creatures||[]).filter(c=>!E.CREATURE[c.species]?.habitat).map(c=>c.species);
- return null; // fwooper, hippogriff: no target
+ if(species==='unicorn'){
+  const sick=duty.on?(duty.sick||[]).map(s=>s.species):[];
+  const rank=skillOf(snap,'unicorn')?.rank||0;
+  if(duty.on&&sick.length)return sick;
+  if(!duty.on||rank>=3)return (p.creatures||[]).filter(c=>!E.CREATURE[c.species]?.habitat).map(c=>c.species);
+  return [];
+ }
+ return null; // fwooper, hippogriff, merfolk, fairy: no target
+}
+
+/** Ready active skills (including hatched Norbert) paired with their first valid target (if any). */
+export function readySkillList(snap,now=Date.now()){
+ const list=[...(snap?.skills?.creatures||[]),...(snap?.skills?.norbert?[snap.skills.norbert]:[])];
+ return list.filter(s=>{
+  if(!isReady(s))return false;
+  if(s.species==='mooncalf'&&!mooncalfOpen(s.rank,now))return false;
+  const targets=skillTargets(s.species,snap,now);
+  return targets===null||targets.length>0;
+ }).map(s=>{
+  const targets=skillTargets(s.species,snap,now);
+  return {skill:s,targets,defaultTarget:targets?targets[0]:undefined};
+ });
 }
 
 /** Kneazle «Mắt tinh» (when it helps): plots wilting within 3 h, pens' creatures with a meal done or falling sick within 3 h. */

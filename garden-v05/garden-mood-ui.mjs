@@ -7,6 +7,7 @@ import {COAT_STEPS,groomLabel} from './garden-winter.mjs?v=26.55';
 import {skillCard,skillText,skillTitle,section} from './garden-skills-card.mjs?v=26.55';
 import {skillOf} from './garden-skills-ui.mjs?v=26.55';
 import {CROP} from './progression-engine.mjs?v=26.55';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=26.55';
 
 export const NORBERT='norbert';
 // Play toys (roadmap §4: Đào mỏ – đồ lấp lánh, Kneazle – cuộn len, Chó ba đầu – thổi sáo cho ngủ, HP1).
@@ -41,7 +42,7 @@ export function moodTiles({species,entry,view,bondLevel=1,goldfish=0,now=Date.no
  if(!norbert){
   const roaming=entry.roamUntil&&entry.roamUntil>now;
   tile('roam','map',entry.roamUntil&&!roaming?'Đón về':'Thả rông 1 giờ',roaming?'Còn '+duration(entry.roamUntil-now):!entry.roamUntil&&(done.has('roam')?'Đã xong':view.roamsLeft<1&&'Hết lượt hôm nay'));
-  if(RIDERS.includes(species))tile('ride','floo','Cưỡi bay',bondLevel<5?'Cần gắn bó cấp 5':done.has('ride')&&'Đã xong');
+  if(RIDERS.includes(species))tile('ride','floo','Cưỡi bay',bondLevel<5?'Cần gắn kết cấp 5':done.has('ride')&&'Đã xong');
   if(species==='niffler'&&view.winter)tile('reclaim','chest','Đòi lại đồ trang trí',done.has('reclaim')&&'Đã xong');
   // Cá vàng from the pond (server garden-mood-core kind goldfish): +15, one fish, once a cycle.
   tile('goldfish','pond',goldfish>0?`Cá vàng ×${goldfish}`:'Cá vàng',done.has('goldfish')?'Đã xong':goldfish<1&&'Hết cá vàng');
@@ -90,8 +91,8 @@ export function createMoodCare({getSnapshot,tend,useSkill,usePremium,openStore,o
   showNav(dialog.open&&order().length>1);
   requestAnimationFrame(placeNav);
   title.textContent=labelOf(species);
-  sub.textContent=norbert?'':skillTitle(skillOf(snap,species));
-  face.replaceChildren(norbert?el('img',{src:'environment/elves/norbert/idle.png',width:40,height:40,alt:'',style:'image-rendering:pixelated'}):icon(items,species,3,40));
+  sub.textContent=skillTitle(skillOf(snap,species));
+  face.replaceChildren(norbert?el('img',{src:runtimeImageUrl('environment/elves/norbert/idle.png'),width:40,height:40,alt:'',style:'image-rendering:pixelated'}):icon(items,species,3,40));
   const mood=meter(entry.mood,100,happy?' is-happy':entry.mood<40?' is-low':'');
   Object.entries({role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(entry.mood),'aria-label':'Tâm trạng'}).forEach(([k,v])=>mood.setAttribute(k,v));
   // name · thin bar · n/m, the same row for tricks (LESSONS lessons each, in order) and coat steps (coat points).
@@ -104,7 +105,7 @@ export function createMoodCare({getSnapshot,tend,useSkill,usePremium,openStore,o
     // Level 160+: without today's món thích the server stops mood at happy − 1 (garden-mood-core capped), skills included.
     entry.favourite&&!entry.favMeal&&entry.mood>=view.happy-1?el('p',{class:'mood-note is-warn',text:`Dừng ở ${entry.mood}: ăn món có ${CROP[entry.favourite]?.label||entry.favourite} để lên tiếp`}):null),
    // Season 2: this creature's skill block (garden-skills-card); its gold action sends action `skill`.
-   norbert?null:skillCard({species,snap,now,use:async(sp,target)=>{const res=await useSkill(sp,target);const r=res?.ok&&res.receipt?.skill;if(r){notify(skillText(r));onSkill?.(r);render();}},
+   skillCard({species,snap,now,use:async(sp,target)=>{const res=await useSkill(sp,target);const r=res?.ok&&res.receipt?.skill;if(r){notify(skillText(r));onSkill?.(r);render();}},
     // Giọt sương tiên / Vỏ sò hát: one more cast (server usePremium); buying closes this panel for the store popup.
     useItem:usePremium&&(async id=>{const res=await usePremium(id);if(res?.ok){notify(id==='fairy_dew'?'Giọt sương tiên: cả vườn chín ngay.':'Vỏ sò hát: người cá hát thêm một lần.');onSkill?.({species});render();}}),
     buyItem:openStore&&(id=>{dialog.close();openStore(id);}),guide:openGuide&&(()=>openGuide('mer'))}),
