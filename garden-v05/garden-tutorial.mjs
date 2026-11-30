@@ -33,21 +33,22 @@ export const SEASON_LETTER=Object.freeze({
 // Release note (owner rule 22/11/2026: every release, a letter from bác Hagrid, approved by the owner before it ships).
 // Shown once per account: its id goes into the server's «Sổ tay» done list (guideDone), where a newer release id replaces it.
 // A {title, text} paragraph opens with its title on its own line. Small releases: one paragraph «cập nhật và sửa lỗi».
-export const RELEASE_ID='release-26-55';
-// 26.55 Người cá + Nàng tiên (docs/garden/merfolk-fairy-plan.md Phần 4), owner approved 24/11/2026.
+export const RELEASE_ID='release-26-56';
+// 26.56 Vườn Cây Cổ Thụ, Hầm ủ quả, Vườn Bí Rợ, 2 thẻ cấp 250, thư báo Thương hội; owner approved 28/11/2026.
 export const RELEASE_LETTER=Object.freeze({
  paragraphs:Object.freeze([
-  'Hồi giờ bác cứ thắc mắc sao hồ với bìa rừng nhà con rộng vậy mà vắng khách. Giờ thì có hai vị khách quý chịu về ở hẳn với con rồi đó.',
-  {title:'Người cá',text:'Từ cấp 200, con xây Hồ rong (bậc hồ thứ hai) xong là mời được người cá về hồ, ở chung với Thủy quái và Ma da. Bé hay ngồi trên mỏm đá bờ hồ. Bé ăn «Quà của hồ» nấu từ 6 Cá nhỏ và 3 Tảo bạc, và để lại Ngọc trai hồ.'},
-  {title:'Nàng tiên',text:'Từ cấp 250, con mời được nàng tiên về hàng cây ven rừng phía bắc vườn. Nàng không cần chuồng. Nàng ăn «Mật hoa» nấu từ 3 Cúc trắng và 3 Dâu tây, và để lại Bụi tiên. Vườn con có «Ươm vườn cây» thì nàng bay qua mấy gốc cây ăn quả chơi.'},
-  {title:'Tài của hai bé',text:'Bé lớn rồi và thân với con tới gắn kết cấp 3 là có tài, mỗi ngày nhờ được một lượt. Người cá hát một khúc là cá chép dưới hồ lên lưới hết, Ruộng nước gặt xong, bỏ thẳng vô kho cho con. Nàng tiên rắc một nắm bụi tiên là cây đang lớn khắp vườn chín hết, con chỉ việc ra gặt.'},
-  'Hai bé còn có tài lúc nào cũng có. Có người cá ở đó thì Thủy quái với Ma da lúc nào cũng vui, chẳng bao giờ ốm. Đêm nào nàng tiên cũng thắp đèn từ 6 giờ chiều tới 6 giờ sáng: mấy bé trên cạn giữ nguyên tâm trạng, ma lùm không dám mò vô cắn cây.',
-  'Thân tới gắn kết cấp 5 và dạy đủ ba trò thì mỗi ngày nhờ được hai lượt, mà tài cũng lớn hơn. Người cá hát xong thì bé nào trong vườn đang ăn dở cũng ăn xong luôn. Nàng tiên rắc bụi thì cây ăn quả ở Bìa Rừng chín theo, thửa nào đất mệt cũng khỏe lại.',
-  {title:'Vỏ sò hát và Giọt sương tiên',text:'Hết lượt trong ngày mà con còn muốn nhờ thì mua ở cửa hàng. Vỏ sò hát giá 2.500 Galleon, cho người cá hát thêm một lần. Giọt sương tiên giá 4.500 Galleon, cho nàng tiên rắc thêm một lần. Mỗi món dùng tối đa 2 lần mỗi ngày, trong kho giữ tối đa 10 món. Nút dùng hay mua nằm ngay trong thẻ kỹ năng ở «Chăm bé».'},
-  'Bé nào đang buồn, đang ốm hay đi lạc thì không giúp được. Mà có bị từ chối thì món với Galleon của con vẫn còn nguyên, khỏi lo. Ngọc trai hồ với Bụi tiên thì không tặng hay treo lên Thương hội được đâu.',
-  {title:'Sổ tay',text:'Sổ tay có thêm bài Người cá và Nàng tiên. Con bấm «Hướng dẫn» trong thẻ kỹ năng, mở tab «Cá và tiên» là thấy đủ bảng nghen.'},
+  'Mấy bữa nay bác với mấy bạn gia tinh xắn tay áo sửa sang lại khắp vườn con. Có mấy món mới, bác kể con nghe.',
+  {title:'Vườn Cây Cổ Thụ',text:'Cây ăn quả ở Bìa Rừng giờ cứ 18 giờ là ra quả, không phải chờ 72 giờ như trước. Có Ấn kỷ vật Que Xạo thì còn 16, 14 rồi 12 giờ. Cây hái càng nhiều lần càng lớn: Cây non cho 4 quả, hái đủ 3 lần thành Trưởng thành cho 6 quả, đủ 8 lần thành Sum suê cho 8 quả, đủ 16 lần thành Cổ thụ cho 10 quả.'},
+  {title:'Trái Hoàng Kim',text:'Mỗi lần hái, cây có thể ra Trái Hoàng Kim: số quả của cây đó gấp đôi và con được thêm 1 Nước phép (mỗi lần hái nhiều nhất 2 lọ). Cây non có 10 phần trăm, Cổ thụ có tới 40 phần trăm. Quầy chợ giờ mua Táo 120 Galleon, Lê 135 Galleon, Mận 150 Galleon một quả.'},
+  {title:'Rung cây hái lộc',text:'Mỗi ngày con rung cây được một lần. Mở «Rung cây hái lộc», canh vạch chạy vô ô sáng rồi bấm đủ 3 nhịp. Rung khéo nhất thì rơi 12 quả, cây đang lớn nhanh thêm 9 giờ, một cây chín liền, thêm 2 Nước phép và 1.200 điểm kinh nghiệm, mà cây nào cũng được tính thêm một lần hái để lên bậc. Rung trật hết vẫn rơi 2 quả, khỏi lo.'},
+  {title:'Hầm ủ quả',text:'Quả dư thì đem ủ. Rượu Táo Ấm (4 Táo): mọi bé vui thêm 18 điểm tâm trạng, bé nào đang ốm khỏi liền. Mứt Lê Sương Mai (4 Lê): cây đang lớn ngoài ruộng rút 40 phần trăm thời gian còn lại, đất mỏi khỏe lại. Siro Mận Tím (4 Mận): bữa ăn của các bé, mẻ chế biến và cá dưới ao rút một nửa thời gian còn lại, thêm 500 điểm kinh nghiệm. Ba món này mỗi món ủ 2 lần một ngày.'},
+  'Rượu Tam Quả Hoàng Kim (3 Táo, 3 Lê, 3 Mận) mỗi ngày ủ 1 lần: thửa ruộng nhiều cây đang lớn nhất chín ngay, cây ăn quả nhanh thêm 6 giờ, thêm 2 Nước phép, 1.500 điểm kinh nghiệm và 15 điểm Cúp Nhà.',
+  {title:'Vườn Bí Rợ',text:'Trái bí bự chảng giờ có khu rào riêng phía tây chòi bác, có cổng vòm treo đèn lồng, xe cút kít chở bí với cái cân đồng. Từ cấp 30 con ra đó gieo bí. Con ma lùm cũng dời lên góc giàn bí, hết che mặt trái bí rồi.'},
+  {title:'Hai thẻ đặc biệt từ cấp 250',text:'Cửa hàng, mục «Cao cấp», có hai món dùng 7 ngày. Thẻ buôn bán cao cấp giá 150.000 Galleon: Quầy chợ mua của con tới 1.000.000 Galleon một ngày cho mọi nông sản và sản vật, bỏ luôn giới hạn 100 món mỗi loại. Bùa chăm vườn huyền thoại giá 200.000 Galleon: mở nút «Gieo cả vườn» trên khay gieo, con chọn một hay nhiều loại hạt, bùa tự chia đều lên mọi thửa đang trống. Chưa có bùa thì bấm nút đó là mua được ngay tại chỗ. Thẻ còn hạn thì chưa mua thêm được, hết hạn rồi mua tiếp nghen.'},
+  {title:'Thương hội',text:'Có ai mua hay đổi món con treo ở Thương hội là có thư báo trong Hòm thư cú và Thư Sấm trên Mạng Floo. Bán lấy Galleon thì con thấy luôn bảng nhận tiền Gringotts, số tiền đã trừ phí 20 phần trăm.'},
+  {title:'Sửa sang khắp vườn',text:'Thanh menu, Cửa hàng, Quầy chợ, Lễ hội, Kho, Xây dựng, Thăm vườn, Thư cú, Sổ tay và Thương hội đều được làm lại cho gọn, dễ nhìn trên điện thoại. Hai khu mới cũng đổi theo mùa: tuyết phủ, lá thu, mưa, và lên đèn ban đêm.'},
  ]),
- postscript:'Tái bút: Người cá hát dưới nước thì hay, mà ngoi lên khỏi mặt nước là nghe rợn tóc gáy. Con cứ để bé hát dưới hồ nghen.',
+ postscript:'Tái bút: Rượu Táo Ấm là cho mấy bé uống, con đừng có lén nếm. Lần trước bác nếm thử một ngụm, Fang phải dắt bác về chòi đó.',
  signature:'Hagrid',
 });
 const PLACEHOLDER_NAMES = new Set(['', 'Người làm vườn', 'Thành viên thử nghiệm', 'Xem thử · không lưu']);

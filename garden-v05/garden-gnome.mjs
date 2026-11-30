@@ -2,9 +2,9 @@
 // The server owns the day's schedule, what is thrown, the water and «Sổ ma lùm»; the game draws snapshot.gnome and
 // sends {action:'gnome', slot}. Where a gnome stands, the swing, the distance, the combo and the personal best are
 // client-only and never sent. tossSchedule mirrors the server for the parity test (garden-gnome.test.mjs).
-import {el,closeOnBackdrop} from './ui-utils.mjs?v=26.55';
-import {iconButton} from './pixel-icons.mjs?v=26.55';
-import {drawGnome,GNOME_FRAME} from './garden-duty-art.mjs?v=26.55';
+import {el,closeOnBackdrop} from './ui-utils.mjs?v=27.0';
+import {iconButton} from './pixel-icons.mjs?v=27.0';
+import {drawGnome,GNOME_FRAME} from './garden-duty-art.mjs?v=27.0';
 
 const HOUR = 3_600_000, VN_OFFSET = 7 * HOUR, FIRST_HOUR = 6, LAST_HOUR = 22;
 export const TOSS_PER_DAY = 5;

@@ -1,11 +1,11 @@
-import {DECOR_SLOTS,decorFacingFor} from "./decor-runtime.mjs?v=26.55";
-import {$,el,button,num,visualItemIcon,packTotal} from "./ui-utils.mjs?v=26.55";
-import {previewable} from "./art-preview.mjs?v=26.55";
-import {STORE_CATALOG,storeLock,storeVisible} from "./garden-store-catalog.mjs?v=26.55";
-import {pixelIcon,iconButton,ICONS} from "./pixel-icons.mjs?v=26.55";
-import {SPECIAL_COLLECTION,BOOK_TITLES,SEASON_LABELS} from "./special-products.mjs?v=26.55";
-import {BUNDLE_SIZES,bundlePercent,saleLeft,passTimeLeft} from "./premium-products.mjs?v=26.55";
-import {marketCards} from "./garden-market-ui.mjs?v=26.55";
+import {DECOR_SLOTS,decorFacingFor} from "./decor-runtime.mjs?v=27.0";
+import {$,el,button,num,visualItemIcon,packTotal} from "./ui-utils.mjs?v=27.0";
+import {previewable} from "./art-preview.mjs?v=27.0";
+import {STORE_CATALOG,storeLock,storeVisible} from "./garden-store-catalog.mjs?v=27.0";
+import {pixelIcon,iconButton,ICONS} from "./pixel-icons.mjs?v=27.0";
+import {SPECIAL_COLLECTION,BOOK_TITLES,SEASON_LABELS} from "./special-products.mjs?v=27.0";
+import {BUNDLE_SIZES,bundlePercent,saleLeft,passTimeLeft} from "./premium-products.mjs?v=27.0";
+import {marketCards} from "./garden-market-ui.mjs?v=27.0";
 
 const DECOR_COPY = Object.freeze({
  decor_pumpkin_lantern: "Ánh bí ngô ấm bên lối đi (hỗ trợ 2 góc đặt).",

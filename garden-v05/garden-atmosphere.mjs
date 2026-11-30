@@ -1,4 +1,4 @@
-import { stableHash } from './scene-animation.mjs?v=26.55';
+import { stableHash } from './scene-animation.mjs?v=27.0';
 
 export const ATMOSPHERE_MODES = Object.freeze([
   Object.freeze({

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fairyRoute, fairyAt, merfolkInWater, addMerFairyMotion} from './mer-fairy-scene.mjs?v=26.55';
+import {fairyRoute, fairyAt, merfolkInWater, addMerFairyMotion} from './mer-fairy-scene.mjs?v=27.0';
 
 test('mer-fairy scene: fairy route, flight, merfolk in water, motion items', () => {
   assert.equal(fairyRoute({pond: true}).length, 5);
