@@ -24,6 +24,7 @@ export const POND_PATHS = Object.freeze([[[7.5, -0.5], [7.5, -5.5]], [[20.5, -0.
 export const COTTAGE_GROUND = Object.freeze({c0: -3.5, c1: -1.5, r0: 3.5, r1: 5.5});
 export const HEARTH_GROUND = Object.freeze(decorFootprintRect(16, 1.3, [2, 2]));
 export const FEAST_GROUND = Object.freeze(decorFootprintRect(12, 0.4, [2, 2]));
+export const SNOWMAN_GROUND = Object.freeze({c0: 18.5, c1: 19.5, r0: 0.5, r1: 1.5});
 export const PUMPKIN_YARD_GROUND = Object.freeze({c0: PUMPKIN_YARD.col, c1: PUMPKIN_YARD.right, r0: PUMPKIN_YARD.rowTop, r1: PUMPKIN_YARD.rowBottom});
 export const PUMPKIN_ARCH_GROUND = Object.freeze({c0: -5.5, c1: -4.5, r0: 6.0, r1: 8.5});
 
@@ -31,6 +32,7 @@ export const RESERVED_ZONES = Object.freeze([
   Object.freeze({id: 'zone:cottage', layer: 1, kind: 'landmark', label: 'Lều Hagrid', reason: 'Chỗ này vướng lều Hagrid.', rect: COTTAGE_GROUND}),
   Object.freeze({id: 'zone:hearth', layer: 1, kind: 'seasonal', label: 'Lò sưởi Giáng sinh', reason: 'Chỗ này là lò sưởi Giáng sinh.', rect: HEARTH_GROUND}),
   Object.freeze({id: 'zone:feast', layer: 1, kind: 'seasonal', label: 'Bàn tiệc Đêm Noel', reason: 'Chỗ này là bàn tiệc Đêm Noel.', rect: FEAST_GROUND}),
+  Object.freeze({id: 'zone:snowman', layer: 1, kind: 'seasonal', label: 'Người Tuyết Giáng sinh', reason: 'Chỗ này là Người Tuyết Giáng sinh.', rect: SNOWMAN_GROUND}),
   Object.freeze({id: 'zone:pumpkin-yard', layer: 1, kind: 'sanctuary', label: 'Vườn Bí Rợ', reason: 'Chỗ này là Vườn Bí Rợ.', rect: PUMPKIN_YARD_GROUND}),
   Object.freeze({id: 'zone:pumpkin-arch', layer: 1, kind: 'landmark', label: 'Cổng Vườn Bí Rợ', reason: 'Chỗ này vướng cảnh vật (Cổng Vườn Bí Rợ).', rect: PUMPKIN_ARCH_GROUND}),
 ]);

@@ -14,11 +14,11 @@ import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.0';
 import {earnedDecorArt} from './earned-decor-sprites.mjs?v=27.0';
 import {keepsakeDisplayPlacements,placementSuggestions} from './decor-placement-geometry.mjs?v=27.0';
 import {
-  HEARTH_GROUND,FEAST_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,
+  HEARTH_GROUND,FEAST_GROUND,SNOWMAN_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,
   walksThrough,bayOpen,openLand,groundRect,
   collectSpatialObstacles,evaluateDecorSpot,blockingDecorOnGround,
 } from './garden-spatial-registry.mjs?v=27.0';
-export {HEARTH_GROUND,FEAST_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,walksThrough,groundRect,blockingDecorOnGround,collectSpatialObstacles,evaluateDecorSpot};
+export {HEARTH_GROUND,FEAST_GROUND,SNOWMAN_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,walksThrough,groundRect,blockingDecorOnGround,collectSpatialObstacles,evaluateDecorSpot};
 
 const [,[,BAY_R0]]=GREENHOUSE_BAY;
 

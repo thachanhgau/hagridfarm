@@ -95,3 +95,33 @@
 #gameShell .decor-conflict-actions{display:flex;gap:6px;flex-wrap:wrap}
 #gameShell .decor-conflict-btn{min-height:30px;padding:4px 9px;font:700 11.5px/1.1 var(--gp-body)}
 #gameShell .decor-bar-find{min-height:36px}
+
+/* ---- V27.2 Noel Chain («Mùa Đông Rừng Cấm 2026») & Playful Controls ---- */
+#gameShell #xmasCare,#gameShell .xmas-mini-dialog{border:2px solid #9B7534;background:#13251F;color:#E8F0ED;box-shadow:0 16px 38px rgba(0,0,0,.64),inset 0 1px 0 rgba(255,232,175,.18)}
+#gameShell .xmas-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:6px;margin:0 0 10px}
+#gameShell .xmas-tl-step{padding:7px 8px;border:2px solid #264339;background:#152B23;display:grid;gap:2px}
+#gameShell .xmas-tl-step small{color:#9BB8AC;font:600 10px/1.2 var(--gp-body)}
+#gameShell .xmas-tl-step strong{color:#F5E2B3;font:700 11.5px/1.2 var(--gp-body)}
+#gameShell .xmas-tl-step span{color:#B8CEC4;font:500 10.5px/1.25 var(--gp-body)}
+#gameShell .xmas-tl-step.is-active{border-color:#D8A64D;background:#223D31;box-shadow:inset 0 1px 0 rgba(255,232,175,.2)}
+#gameShell .xmas-tl-step.is-done{border-color:#5AA678;background:#183829}
+#gameShell .xmas-tl-step.is-past{opacity:.66}
+#gameShell .xmas-fest-card{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border:2px solid #355D4E;background:#162F27;margin:0 0 8px}
+#gameShell .xmas-snowman-preview{width:64px;height:72px;image-rendering:pixelated;border:1px solid #2A4B40;background:#11231D}
+#gameShell .xmas-cracker-bar{border-color:#8F523B;background:#261C1B}
+#gameShell .xmas-aim-cta{border-color:#5585A6;background:#162A35}
+#gameShell .xmas-mini-dialog{width:min(460px,calc(100vw - 20px))}
+#gameShell .xmas-aim-targets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+#gameShell .xmas-aim-track{position:relative;height:28px;border:2px solid #231F2E;background:#12252E;margin:8px 0 10px;overflow:hidden}
+#gameShell .xmas-aim-sweet{position:absolute;top:0;bottom:0;left:38%;width:24%;background:rgba(242,193,78,.36);border-left:2px solid #F2C14E;border-right:2px solid #F2C14E}
+#gameShell .xmas-aim-marker{position:absolute;top:2px;bottom:2px;left:0;width:10px;margin-left:-5px;background:#FFFFFF;border:2px solid #231F2E;box-shadow:0 0 8px rgba(255,240,194,.8)}
+#gameShell .xmas-aim-fire{min-height:42px;min-width:160px;font-size:14px}
+#gameShell .xmas-cracker-canvas{display:block;width:216px;height:84px;margin:6px auto 10px;image-rendering:pixelated}
+#gameShell .xmas-cracker-result{padding:10px;border:2px solid #C99A49;background:#223426;margin:8px 0;display:grid;gap:4px}
+#gameShell .xmas-cracker-result strong{color:#FFE59E;font:700 13.5px/1.25 var(--gp-body)}
+#gameShell .xmas-cracker-result p{margin:0;color:#DCECE5;font:500 12px/1.35 var(--gp-body)}
+#gameShell .xmas-wishes-box{display:grid;gap:6px;margin:0 0 10px}
+#gameShell .xmas-wishes-grid{display:grid;gap:6px}
+#gameShell .xmas-wish-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 10px;border:2px solid #2C4B40;background:#162D25}
+#gameShell .xmas-wish-card.is-done{border-color:#68B888;background:#193A2B}
+#gameShell #herdWhistleButton{background:#23463A;border-color:#9B7534;color:#FFF0C2}

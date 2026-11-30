@@ -28,6 +28,7 @@ import {drawV24Ground} from './garden-v24-scenery.mjs?v=27.0';
 import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=27.0';
 import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=27.0';
 import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=27.0';
+import {drawToyEffects} from './garden-toys.mjs?v=27.0';
 import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=27.0';
 import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=27.0';
 import {elfObjects,elfFiles,elfWorkFiles,norbertFiles,norbertObject,CHEER_MS} from './garden-elves.mjs?v=27.0';
@@ -2125,7 +2126,7 @@ export async function createGarden(canvas, options = {}) {
     const norbert = propsVisible && options.norbert && norbertObject(iso, clock, {night: atmosphereMode === 'night', cheering: !!cheering.norbert, blocked});
     if (norbert) elfList.push(norbert);
     const fx = propsVisible && friends ? friends.friendObjects(iso, clock, options.now, elfList, {night: atmosphereMode === 'night', winter: !!activeWinter, cheering, all: options.allFriends, blocked}) : [];
-    if (propsVisible && xmasKit) fx.push(...xmasKit.hearthObjects(iso, options.xmas, elfList, {clock, decorations: options.decorations})); // December hearth, vớ, egg; S7 part 2 by date
+    if (propsVisible && xmasKit) fx.push(...xmasKit.hearthObjects(iso, options.xmas, elfList, {clock, decorations: options.decorations, visitSnowman: options.visitSnowman || null})); // December hearth, vớ, egg; S7 part 2 + V27.2 fest by date
     const objects = [...boundaryFence, ...(propsVisible ? pumpkinYardObjects(iso, activeWeather) : []), ...(hasEdge && propsVisible && options.orchard ? orchardObjects(options.orchard, logicalNow, clock, activeWeather, atmosphereMode) : []), ...wizList, ...elfList, ...fx, ...storeDecorationObjects];
     if (propsVisible) {
       for (const prop of map.objects ?? []) {
@@ -2454,6 +2455,7 @@ export async function createGarden(canvas, options = {}) {
       });
     }
     if (propsVisible && xmasKit) for (const spark of xmasKit.newYearFireworks(iso, options.xmas, {clock, now: options.now})) spark.draw(context);
+    if (clock > 0) drawToyEffects(context, clock);
     // «Đốt vườn»: options.fire is the server's garden.fire while it burns.
     if (options.fire) {
       if (fireCache?.stage !== currentStage.id) fireCache = {stage: currentStage.id, spots: fireSpots(currentStage, iso)};
@@ -2501,7 +2503,7 @@ export async function createGarden(canvas, options = {}) {
       const left = xy[0] - asset.pivotX + b.x;
       const top = xy[1] - asset.pivotY + b.y;
       if (world.x >= left - 5 && world.x <= left + b.w + 5 && world.y >= top - 5 && world.y <= top + b.h + 5) {
-        return {kind: 'decoration', itemId: actor.id, slot: actor.slot, facing: actor.facing};
+        return {kind: 'decoration', itemId: actor.id, slot: actor.slot, facing: actor.facing, xy: actor.xy};
       }
     }
     // The tutorial guest is tiny on phones: accept taps within ~44 CSS px of it.
@@ -2590,6 +2592,11 @@ export async function createGarden(canvas, options = {}) {
     toWorld:(clientX,clientY)=>{const w=clientToWorld(clientX,clientY,canvas.getBoundingClientRect(),map.width,map.height);return [w.x,w.y];},
     greet:()=>{reactionUntil=performance.now()+2600;},
     cheerElf:(id)=>{elfCheers[id]=performance.now()+CHEER_MS;},
+    cheerAllElves:()=>{const until=performance.now()+CHEER_MS;for(const e of elfList)if(!e.still)elfCheers[e.id]=until;},
+    herdActors:()=>({
+      creatures:interactiveActors.map(a=>({species:a.species,xy:a.xy,affinityLevel:a.affinityLevel||0})),
+      elves:elfList.filter(e=>!e.still).map(e=>({id:e.id,xy:e.xy})),
+    }),
     say:(id,text)=>{said={id,text,until:performance.now()+3600};},
     animate: (kind, target = {}) => animation.animate(kind, target),
     react: (before, after, options = {}) => animation.react(before, after, options),

@@ -15,6 +15,7 @@ import {fireworks} from './garden-friends.mjs?v=27.0';
 import {FEAST_GROUND, decorOnGround} from './decor-placement-ui.mjs?v=27.0';
 import {iconButton} from './pixel-icons.mjs?v=27.0';
 import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.0';
+import {festWorldObjects, openCrackerModal, openSnowballMinigame, renderFestSections, stampNoelPostcard} from './garden-xmas-fest-ui.mjs?v=27.0';
 
 const file = (name) => `environment/xmas/${name}.png`;
 export const XMAS_FILES = ['hearth', 'sock', 'sock-open', 'egg-0', 'egg-1', 'egg-2', 'egg-3', 'feast', 'carried-tree'].map(file);
@@ -54,7 +55,7 @@ export function newYearFireworks(iso, view, {clock = 0, now = Date.now()} = {}) 
 
 /** The hearth goes into `elves` (picked like a gia tinh, id 'xmas-hearth'); returns the vớ and egg drawn over it, and
  * by date the Đêm Noel feast and carried tree and a thrown banh tuyết. */
-export function hearthObjects(iso, view, elves = [], {clock = 0, decorations = null} = {}) {
+export function hearthObjects(iso, view, elves = [], {clock = 0, decorations = null, visitSnowman = null} = {}) {
   if (!view || view.hearth === false) return [];
   const [x, y] = iso(...HEARTH_SPOT), xy = [Math.round(x), Math.round(y)];
   elves.push({kind: 'elf', id: 'xmas-hearth', still: true, xy, flip: false, asset: {...HEARTH, file: file('hearth')}});
@@ -69,6 +70,7 @@ export function hearthObjects(iso, view, elves = [], {clock = 0, decorations = n
     out.push({kind: 'elf', id: 'xmas-carried-tree', still: true, xy: [Math.round(gx), Math.round(gy) + 1], flip: false,
       asset: {...CARRIED, file: file('carried-tree'), pivotX: CARRIED.pivotX - HAND[0], pivotY: CARRIED.pivotY - HAND[1], bounds: {x: 0, y: 0, w: 0, h: 0}}});
   }
+  if (view.fest || visitSnowman) out.push(...festWorldObjects(iso, view, elves, {clock, decorations, visitSnowman}));
   if (thrown && clock > 0) {
     const k = (clock - thrown.start) / THROW_MS, target = elves.find((o) => o.id === thrown.target);
     if (k >= 1) thrown = null;
@@ -146,8 +148,8 @@ export function sockLock(s, chapter, stock = {}) {
   return (stock[s.crop] || 0) >= s.qty ? '' : `Thiếu ${CROPS[s.crop] || s.crop}`;
 }
 
-/** The hearth panel: the ten vớ, bác Hagrid's letters, the egg's fire. `act` sends action `xmas` and resolves {ok, receipt}. */
-export function createXmasCare({getSnapshot, act, notify}) {
+/** The hearth panel: the ten vớ, bác Hagrid's letters, the egg's fire, and V27.2 Noel chain. `act` sends action `xmas` and resolves {ok, receipt}. */
+export function createXmasCare({getSnapshot, act, notify, onAudio = null, onPostcard = null}) {
   const body = el('div', {class: 'elf-care-body'});
   const dialog = el('dialog', {id: 'xmasCare', class: 'owl-letter elf-care', 'aria-labelledby': 'xmasCareTitle'}, [
     el('div', {class: 'popover-heading'}, [el('h2', {id: 'xmasCareTitle', text: 'Lò sưởi Giáng sinh'}), iconButton('close', 'Đóng', () => dialog.close(), {class: 'gp-close'})]),
@@ -155,13 +157,56 @@ export function createXmasCare({getSnapshot, act, notify}) {
   ]);
   (document.getElementById('gameShell') || document.body).append(dialog);
   closeOnBackdrop(dialog);
-  const send = async (fields, after) => { const res = await act({action: 'xmas', ...fields}); if (res?.ok && res.receipt?.xmas) after(res.receipt.xmas); render(); };
+  const send = async (fields, after) => {
+    const res = await act({action: 'xmas', ...fields});
+    if (res?.ok && res.receipt?.xmas) after?.(res.receipt.xmas);
+    render();
+    return res?.receipt?.xmas || null;
+  };
 
   function render() {
     const snap = getSnapshot(), view = snap?.xmas, stock = snap?.garden?.progression?.inventory || {};
     if (!view) { body.replaceChildren(); if (dialog.open) dialog.close(); return; }
     const rows = [];
     const hero = (title, note, button) => el('div', {class: 'gp-hero elf-wage'}, [el('div', {class: 'gp-hero-copy'}, [el('strong', {text: title}), ...(note ? [el('small', {text: note})] : [])]), button]);
+    if (view.fest) {
+      rows.push(...renderFestSections(view, {
+        send,
+        notify,
+        onSnowballMinigame: (snow) => openSnowballMinigame({
+          targets: snow.targets,
+          names: NAMES,
+          onThrow: async ({target, bullseye}) => {
+            await send({kind: 'snowball', target, ...(bullseye ? {bullseye: true} : {})}, (r) => {
+              thrown = {target, start: performance.now()};
+              onAudio?.(r.bullseye ? 'cracker' : 'snow');
+              notify(`${r.bullseye ? '🎯 Trúng tâm! ' : '❄ '}${r.line} · +${r.cup} điểm Cúp${r.crackerEarned ? ' · +1 Pháo Nổ!' : ''}${r.sweater ? ' · Nhận khung Áo len bà Weasley!' : ''}`);
+            });
+          },
+        }),
+        onCrackerPull: (crackers) => openCrackerModal({
+          crackers,
+          onPull: async () => {
+            const res = await send({kind: 'cracker'}, (r) => {
+              onAudio?.('cracker');
+              notify(`🎉 ${r.prize.title}: ${r.prize.line}`);
+            });
+            return res;
+          },
+        }),
+        onNoelPostcard: () => {
+          const src = document.getElementById('world');
+          const stamped = stampNoelPostcard(src, {
+            house: view.fest?.snowman?.house || snap?.houseCup?.house || null,
+            playerName: snap?.profile?.username || 'Chủ vườn',
+            year: 2026,
+          });
+          onAudio?.('owl');
+          if (onPostcard) onPostcard(stamped);
+          else notify('📸 Đã tạo Bưu thiếp Mùa Đông Rừng Cấm 2026!');
+        },
+      }));
+    }
     if (view.newYear) {
       const N = view.newYear;
       rows.push(hero(`Pháo hoa Giao thừa · khung Floo «${N.year}»`, '',
@@ -259,5 +304,9 @@ export function xmasNudge(view, now = Date.now()) {
   if (view.letters.ready) return '🦉 Thư của bác Hagrid vừa tới: chạm lò sưởi để đọc.';
   if (view.chapter?.open && view.chapter.today < view.chapter.cap && view.chapter.socks.some((s) => s.unlocked && !s.opened)) return '🧦 Có vớ mới trên lò sưởi.';
   if (view.egg && !view.egg.hatched && !view.egg.stokedToday) return '🔥 Trứng rồng cần ủ lửa hôm nay.';
+  if (view.fest?.santaGnome?.open && !view.fest.santaGnome.caughtToday) return '🎅 Ma Lùm Mũ Noel đang rình gần bàn tiệc! Chạm bắt ngay để nhận Pháo Nổ.';
+  if (view.fest?.wishes?.open && !view.fest.wishes.todayDone && view.fest.wishes.picked.length < view.fest.wishes.total) return '🌟 Đừng quên treo 1 Điều Ước 2027 hôm nay ở Lò sưởi.';
+  if (view.fest?.snowman && !view.fest.snowman.pattedToday) return '⛄ Đắp tuyết cho Người Tuyết 4 Nhà bên cạnh Lò sưởi hôm nay nhé!';
+  if (view.fest?.drifts && view.fest.drifts.today < view.fest.drifts.cap) return `❄ Có ${view.fest.drifts.cap - view.fest.drifts.today} đống tuyết lấp lánh ngoài vườn để gom Bông tuyết!`;
   return '';
 }
