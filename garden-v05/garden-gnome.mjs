@@ -5,6 +5,7 @@
 import {el,closeOnBackdrop} from './ui-utils.mjs?v=27.0';
 import {iconButton} from './pixel-icons.mjs?v=27.0';
 import {drawGnome,GNOME_FRAME} from './garden-duty-art.mjs?v=27.0';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.0';
 
 const HOUR = 3_600_000, VN_OFFSET = 7 * HOUR, FIRST_HOUR = 6, LAST_HOUR = 22;
 export const TOSS_PER_DAY = 5;
@@ -109,38 +110,96 @@ export function arcPoint(from, to, k, peak) {
  return [Math.round(from[0] + (to[0] - from[0]) * k), Math.round(from[1] + (to[1] - from[1]) * k - Math.sin(k * Math.PI) * peak)];
 }
 
-const rows = (head, list) => el('div', {class: 'soil-guide-table', role: 'table', style: `--cols:${head.length}`}, [
- el('div', {class: 'soil-guide-row is-head', role: 'row'}, head.map(text => el('span', {role: 'columnheader', text}))),
- ...list.map(cells => el('div', {class: 'soil-guide-row', role: 'row'}, cells.map((text, i) => el('span', {role: 'cell', 'data-label': head[i], text})))),
-]);
+const GNOME_STATUE_FILE = 'decor-assets/native/ev_gnome_statue.png';
 
 function bookTab(view) {
  const caught = new Set(view?.book?.caught || []), all = view?.book?.all || RARE_GNOMES;
+ const caughtCount = all.filter(id => caught.has(id)).length;
+ const perDay = view?.perDay || TOSS_PER_DAY;
  const today = (view?.slots || []).filter(s => s.thrown).length;
- return [
-  el('div', {class: 'cast-book gnome-book'}, [
-   el('small', {class: 'pond-label', text: `Sổ ma lùm ${all.filter(id => caught.has(id)).length}/${all.length}`}),
-   el('div', {class: 'cast-fishes'}, all.map(id => {
-    const label = caught.has(id) ? GNOMES[id] || id : 'Chưa gặp';
-    return el('span', {class: 'cast-fish gnome-cell' + (caught.has(id) ? '' : ' is-locked'), title: label, 'aria-label': label},
-     [el('img', {src: gnomeFile(id, 'book'), alt: '', width: 40, height: 40, onerror: e => { e.target.hidden = true; }})]);
-   })),
+ const now = Date.now();
+ const upNow = gnomeSpots(view, now).length;
+ const best = readBest();
+ const pct = Math.min(100, Math.round((today / Math.max(1, perDay)) * 100));
+ const complete = caughtCount >= all.length;
+
+ const kpis = el('div', {class: 'gnome-kpi-grid'}, [
+  el('div', {class: 'gnome-kpi is-today'}, [
+   el('small', {text: 'Dọn hôm nay'}),
+   el('strong', {text: `${today} / ${perDay} con`}),
+   el('div', {class: 'gnome-kpi-bar', 'aria-hidden': 'true'}, [el('i', {style: `width:${pct}%`})]),
+   el('span', {text: upNow > 0 ? `${upNow} con đang ló lên vườn` : today >= perDay ? 'Đã dọn sạch hôm nay' : '+1 nước tưới mỗi con'}),
   ]),
-  rows(['Hôm nay', 'Kỷ lục ném xa của bạn'], [[`Đã ném ${today}/${view?.perDay || TOSS_PER_DAY} ma lùm`, readBest() ? `${readBest()} m` : 'Chưa có']]),
+  el('div', {class: 'gnome-kpi is-best'}, [
+   el('small', {text: 'Kỷ lục ném xa'}),
+   el('strong', {text: best ? `${best} m` : 'Chưa có'}),
+   el('span', {text: 'Lưu cục bộ trên máy này'}),
+  ]),
+  el('div', {class: `gnome-kpi is-dex${complete ? ' is-complete' : ''}`}, [
+   el('small', {text: 'Sổ ma lùm'}),
+   el('strong', {text: `${caughtCount} / ${all.length} loài`}),
+   el('span', {text: complete ? 'Đủ bộ · đã mở Tượng ma lùm' : `Còn ${all.length - caughtCount} loài hiếm`}),
+  ]),
+ ]);
+
+ const cards = el('div', {class: 'gnome-dex-grid', role: 'list', 'aria-label': 'Sáu loài ma lùm hiếm'}, all.map(id => {
+  const has = caught.has(id), isGold = id === 'gnome_gold';
+  const name = has ? (GNOMES[id] || id) : 'Chưa gặp';
+  const tag = has ? (isGold ? 'Hiếm nhất' : 'Đã ghi sổ') : (isGold ? 'Siêu hiếm' : 'Ẩn danh');
+  return el('article', {class: `gnome-card${has ? ' is-caught' : ' is-locked'}${isGold ? ' is-gold' : ''}`, role: 'listitem', 'aria-label': name}, [
+   el('div', {class: 'gnome-portrait'}, [
+    el('img', {
+     class: 'gnome-sprite',
+     src: runtimeImageUrl(gnomeFile(id, 'book')),
+     alt: has ? name : '',
+     width: 80,
+     height: 80,
+     decoding: 'async',
+    }),
+   ]),
+   el('strong', {class: 'gnome-card-name', text: name}),
+   el('span', {class: `gnome-card-tag${has ? ' is-caught' : ''}${isGold ? ' is-gold' : ''}`, text: tag}),
+  ]);
+ }));
+
+ const reward = el('div', {class: `gnome-reward-card${complete ? ' is-unlocked' : ''}`}, [
+  el('div', {class: 'gnome-reward-stage', 'aria-hidden': 'true'}, [
+   el('img', {class: 'gnome-statue-art', src: runtimeImageUrl(GNOME_STATUE_FILE), alt: '', width: 64, height: 96, decoding: 'async'}),
+  ]),
+  el('div', {class: 'gnome-reward-copy'}, [
+   el('div', {class: 'gnome-reward-head'}, [
+    el('strong', {text: 'Tượng ma lùm'}),
+    el('span', {class: `gnome-reward-pill${complete ? ' is-done' : ''}`, text: complete ? 'Đã mở khóa' : `Đủ ${all.length}/${all.length} loài`}),
+   ]),
+   el('p', {text: 'Đồ trang trí kỷ niệm của Sổ ma lùm — tự tặng một lần vào Kho khi sưu tầm đủ cả sáu loài hiếm.'}),
+  ]),
+ ]);
+
+ return [
+  kpis,
+  el('div', {class: 'gnome-sec-head'}, [el('span', {text: 'Bộ sưu tập ma lùm hiếm'}), el('b', {class: 'gnome-sec-badge', text: `${caughtCount}/${all.length}`})]),
+  cards,
+  reward,
  ];
 }
 
 function guideTab(view) {
  const level = view?.unlockLevel || 15, perDay = view?.perDay || TOSS_PER_DAY;
+ const entries = [
+  ['Khi nào có', `Từ cấp ${level}, mỗi ngày ${perDay} con chui lên ruộng từ 6 giờ sáng tới 10 giờ tối giờ Việt Nam, ở lại tới hết ngày.`],
+  ['Cách ném', 'Giữ con ma lùm, kéo tay quay quanh chỗ nó đứng rồi thả. Đủ một vòng thì nó bay qua hàng rào; chưa đủ thì rơi lại chỗ cũ.'],
+  ['Quãng ném', 'Quay nhiều vòng, nhanh thì ném xa hơn; ném con kế tiếp trong 20 giây thì chuỗi tăng một. Kỷ lục chỉ lưu ở trình duyệt này, không xếp hạng.'],
+  ['Phần thưởng', `Mỗi con được 1 nước tưới thường, tối đa ${perDay} nước mỗi ngày.`],
+  ['Sổ ma lùm', 'Mỗi lần ném có thể gặp một ma lùm hiếm chưa có (vàng hiếm nhất). Sổ chỉ để sưu tầm; đủ sáu loài nhận một lần Tượng ma lùm.'],
+  ['Ma lùm phá ruộng', 'Từ cấp 130, ma lùm trong việc của bác Hagrid cũng ném như vậy. Ma lùm dọn chơi không cắn cây, chó đuôi nĩa không ăn.'],
+ ];
  return [
-  rows(['Việc', 'Cách làm và kết quả'], [
-   ['Khi nào có', `Từ cấp ${level}, mỗi ngày ${perDay} con chui lên ruộng từ 6 giờ sáng tới 10 giờ tối giờ Việt Nam, ở lại tới hết ngày.`],
-   ['Cách ném', 'Giữ con ma lùm, kéo tay quay quanh chỗ nó đứng rồi thả. Đủ một vòng thì nó bay qua hàng rào; chưa đủ thì rơi lại chỗ cũ.'],
-   ['Quãng ném', 'Quay nhiều vòng, nhanh thì ném xa hơn; ném con kế tiếp trong 20 giây thì chuỗi tăng một. Kỷ lục chỉ lưu ở trình duyệt này, không xếp hạng.'],
-   ['Phần thưởng', `Mỗi con được 1 nước tưới thường, tối đa ${perDay} nước mỗi ngày.`],
-   ['Sổ ma lùm', 'Mỗi lần ném có thể gặp một ma lùm hiếm chưa có (vàng hiếm nhất). Sổ chỉ để sưu tầm; đủ sáu loài nhận một lần Tượng ma lùm.'],
-   ['Ma lùm phá ruộng', 'Từ cấp 130, ma lùm trong việc của bác Hagrid cũng ném như vậy. Ma lùm dọn chơi không cắn cây, chó đuôi nĩa không ăn.'],
-  ]),
+  el('div', {class: 'gnome-guide-list'}, entries.map(([title, desc]) =>
+   el('article', {class: 'gnome-guide-item'}, [
+    el('strong', {text: title}),
+    el('p', {text: desc}),
+   ]),
+  )),
  ];
 }
 
