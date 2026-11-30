@@ -6,8 +6,9 @@ import {createResolution,tagArt,ART_SOURCE,clientToWorld} from './render-resolut
 export {clientToWorld} from './render-resolution.mjs?v=27.0';
 import {WOODLAND_FILES,pondWoodlandObjects} from './pond-woodland.mjs?v=27.0';
 import {drawPlacementGrid} from './placement-grid.mjs?v=27.0';
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK} from './default-decor.mjs?v=27.0';
-import {gardenObjectMetrics,decorFootprint} from './garden-object-metrics.mjs?v=27.0';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,defaultDecorFootprint,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.0';
+import {gardenObjectMetrics,decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.0';
+import {RESERVED_ZONES} from './garden-spatial-registry.mjs?v=27.0';
 import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.0';
 export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.0';
 import {creatureView,creatureViewFrames} from './creature-view.mjs?v=27.0';
@@ -1299,7 +1300,7 @@ export async function createGarden(canvas, options = {}) {
     const k = tierScale(tier), xy = iso(...at), [x, y] = xy;
     const hit = tierImage ? {width: spec.width, height: spec.height, pivotX: spec.pivotX, pivotY: spec.pivotY}
       : {width: asset.width * k, height: asset.height * k, pivotX: asset.pivotX * k, pivotY: asset.pivotY * k};
-    const pond = {kind: 'pond', type: 'prop', id: 'pond', species: 'pond', asset: hit, xy, draw: (ctx) => {
+    const pond = {kind: 'pond', type: 'prop', id: 'pond', species: 'pond', asset: hit, xy, ground: decorFootprintRect(...at, tierFootprint(tier), POND_FACING), draw: (ctx) => {
       ctx.save();
       ctx.imageSmoothingEnabled = false;
       // Bờ hồ: the pond faces right, the exact mirror of its art about the pivot (pivotX is the canvas centre).
@@ -1423,7 +1424,7 @@ export async function createGarden(canvas, options = {}) {
       if (!spec) return;
       const xy = iso(...EDGE_LAYOUT.pits[i]);
       const asset = {file: spec.file, width: spec.width, height: spec.height, pivotX: spec.groundCentre.x, pivotY: spec.groundCentre.y, seasonalKind: 'tree'};
-      out.push({kind: 'asset', type: 'prop', id: `orchard-${i}`, species: `tree-${tree.kind}`, asset, xy});
+      out.push({kind: 'asset', type: 'prop', id: `orchard-${i}`, species: `tree-${tree.kind}`, asset, feet: EDGE_LAYOUT.pits[i], xy});
       const tier = Number(tree.tier) || 1;
       if (stage === 2 || tier >= 3) {
         out.push({kind: 'fx', id: `orchard-fx-${i}`, xy: [xy[0], xy[1] + 4], draw: (ctx) => drawOrchardTreeFx(ctx, xy, {tier, stage, index: i, clock, weatherMode: weather})});
@@ -1576,8 +1577,9 @@ export async function createGarden(canvas, options = {}) {
     for (const placement of display) {
       const count = Number(source[placement.species]);
       if (!Number.isFinite(count) || count <= 0 || isDefaultDecorHidden(decorations, 'keepsake:' + placement.species) && preview?.itemId !== 'keepsake:' + placement.species) continue;
-      const xy = iso(...(defaultDecorSpot(decorations, 'keepsake:' + placement.species, preview) ?? placement.anchor));
-      objects.push({kind: 'keepsake', type: 'keepsake', id: `keepsake:${placement.species}`, species: placement.species, count, xy});
+      const at = defaultDecorSpot(decorations, 'keepsake:' + placement.species, preview) ?? placement.anchor;
+      const xy = iso(...at);
+      objects.push({kind: 'keepsake', type: 'keepsake', id: `keepsake:${placement.species}`, species: placement.species, count, xy, ground: {c0: at[0] - 0.5, c1: at[0] + 0.5, r0: at[1] - 0.5, r1: at[1] + 0.5}});
     }
     return objects;
   }
@@ -2133,9 +2135,11 @@ export async function createGarden(canvas, options = {}) {
         if (prop.id === 'pond' && currentStage.pond) continue; // «cái to cái nhỏ kì»: the dug pond replaces the decorative one
         const asset = props.get(prop.id);
         if (!asset) throw new Error(`Không có prop asset ${prop.id}.`);
-        const xy = iso(...(defaultDecorSpot(options.decorations, 'scene:' + prop.id, options.previewDecoration) ?? [prop.col, prop.row]));
+        const propAt = defaultDecorSpot(options.decorations, 'scene:' + prop.id, options.previewDecoration) ?? [prop.col, prop.row];
+        const xy = iso(...propAt);
         const winterProp = winterFile(asset.file);
-        objects.push({kind: 'asset', type: 'prop', id: prop.id, species: prop.id, asset:winterProp?{...asset,file:winterProp,noSnowCap:true,winter:true}:{...asset,seasonalKind:prop.id==='hut'?'roof':['oak','pine'].includes(prop.id)?'tree':'water'}, xy});
+        const propGround = prop.id === 'pond' ? decorFootprintRect(...propAt, defaultDecorFootprint('scene:pond')) : sceneryGroundRect(prop.id, ...propAt);
+        objects.push({kind: 'asset', type: 'prop', id: prop.id, species: prop.id, asset:winterProp?{...asset,file:winterProp,noSnowCap:true,winter:true}:{...asset,seasonalKind:prop.id==='hut'?'roof':['oak','pine'].includes(prop.id)?'tree':'water'}, xy, ground: propGround});
       }
       // «Bờ hồ» (owner 08/11/2026): the built pond stands fixed on its own land (default-decor pondHome); the decorative
       // pond above stays where it was.
@@ -2143,7 +2147,7 @@ export async function createGarden(canvas, options = {}) {
       const pondProp = props.get('pond');
       if (pondTierNow) objects.push(...pondWoodlandObjects(iso));
       const nook = pondTierNow ? pondScenery('pond-nook') : null; // «Góc nghỉ» between the paddies and the pond
-      if (nook) objects.push({kind: 'asset', type: 'prop', id: 'pond-nook', species: 'pond-nook', asset: {file: nook.file, width: nook.width, height: nook.height, pivotX: nook.pivotX, pivotY: nook.pivotY, noSnowCap: true}, xy: iso(...POND_NOOK.at)});
+      if (nook) objects.push({kind: 'asset', type: 'prop', id: 'pond-nook', species: 'pond-nook', asset: {file: nook.file, width: nook.width, height: nook.height, pivotX: nook.pivotX, pivotY: nook.pivotY, noSnowCap: true}, xy: iso(...POND_NOOK.at), ground: decorFootprintRect(...POND_NOOK.at, POND_NOOK.footprint)});
       if (pondTierNow && pondProp) objects.push(...pondObjects(pondProp, winterFile(pondProp.file), pondHome(map, POND_TIER_IDS.slice(0, pondTierNow)), pondTierNow, options.pond, asArray(state.creatures).filter((e) => POND_SPECIES.has(e?.species)), clock, logicalNow, creatureFacings));
       objects.push(...merFairyObjects(state, pondTierNow && pondProp ? pondHome(map, POND_TIER_IDS.slice(0, pondTierNow)) : null, pondTierNow, hasEdge && builtIds.has('edge_3'), logicalNow, clock, creatureFacings));
       if (pondTierNow && pondProp && options.nightPond?.visitors.length) objects.push(...nightVisitorObjects(options.nightPond, pondHome(map, POND_TIER_IDS.slice(0, pondTierNow)), pondTierNow, animationClock));
@@ -2246,7 +2250,17 @@ export async function createGarden(canvas, options = {}) {
 
     // The built pond and its beds count as taken ground for festival props (a cauldron stood on the beds, phase 2), and so do
     // the week's Công trình chung parts (a Hội Ma table stood on the fence stakes, 22/11).
-    if(propsVisible)objects.push(...festivalObjects({eventMode,stage:currentStage,map,iso,decorAssets,occupied:[...storeDecorationObjects,...earnedDecorationObjects,...objects.filter((o)=>o.kind==='pond'||o.kind==='pond-bed'||o.kind==='pond-paddy'),...(works?.spots.slice(0,works.files.length).map((P)=>({xy:iso(P.col+(P.cols-1)/2,P.row+(P.rows-1)/2)}))??[])]}));
+    if(propsVisible){
+      const festivalBlockedRects=[
+        ...RESERVED_ZONES.map(z=>z.rect),
+        ...storeDecorationObjects.map(groundOf),
+        ...earnedDecorationObjects.map(groundOf),
+        ...objects.filter(o=>o.kind==='pond'||o.kind==='pond-bed'||o.kind==='pond-paddy'||o.kind==='keepsake'||o.kind==='wizard-scenery'||o.id==='hut'||o.id==='pond-nook').map(o=>o.ground||groundOf(o)),
+        ...(works?.spots.slice(0,works.files.length).map(P=>({c0:P.col-0.5,c1:P.col+P.cols-0.5,r0:P.row-0.5,r1:P.row+P.rows-0.5}))??[]),
+        ...(guest?.spot?[{c0:guest.spot.col-0.5,c1:guest.spot.col+guest.spot.cols-0.5,r0:guest.spot.row-0.5,r1:guest.spot.row+guest.spot.rows-0.5}]:[]),
+      ].filter(Boolean);
+      objects.push(...festivalObjects({eventMode,stage:currentStage,map,iso,decorAssets,blockedRects:festivalBlockedRects,occupied:[...storeDecorationObjects,...earnedDecorationObjects,...objects.filter((o)=>o.kind==='pond'||o.kind==='pond-bed'||o.kind==='pond-paddy'),...(works?.spots.slice(0,works.files.length).map((P)=>({xy:iso(P.col+(P.cols-1)/2,P.row+(P.rows-1)/2)}))??[])]}));
+    }
     // Each plot has a little wooden sign planted at its west corner (owner 05/11/2026), sorted with the sprites: whatever
     // stands in front of it covers it. Built plots say how they are doing: ripe count, or the time to the first ripe crop.
     // Settings «Tên thửa» (21/11/2026) hides these signs; the HUD still names the selected plot.
@@ -2456,6 +2470,11 @@ export async function createGarden(canvas, options = {}) {
     const point = ([col, row]) => ({c0: col, c1: col, r0: row, r1: row});
     if (object.kind === 'decoration') return decorFootprintRect(...object.at, object.footprint, object.facing);
     if (object.kind === 'store-decor') return decorFootprintRect(object.col, object.row, decorFootprint(object.id), object.facing);
+    if (object.kind === 'festival' && Number.isFinite(object.col) && Number.isFinite(object.row)) return decorFootprintRect(object.col, object.row, object.hero ? [2, 2] : [1, 1]);
+    if (object.kind === 'wizard-scenery' && object.id === 'greenhouse') {
+      const [col, row] = worldToGrid(object.xy[0], object.xy[1], map);
+      return sceneryGroundRect('herbology_greenhouse', col, row);
+    }
     if(object.cellA&&object.cellB)return {c0:Math.min(object.cellA[0],object.cellB[0]),c1:Math.max(object.cellA[0],object.cellB[0]),r0:Math.min(object.cellA[1],object.cellB[1]),r1:Math.max(object.cellA[1],object.cellB[1])};
     if (object.feet) return point(object.feet);
     if (object.item || (object.kind === 'wizard-scenery' && object.id !== 'greenhouse')) return point(worldToGrid(object.xy[0], object.xy[1], map));

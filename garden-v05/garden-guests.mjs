@@ -38,7 +38,7 @@ export function guestSprite(who, bowed = false) {
 export const GUEST_HOME = Object.freeze({col: -1, row: 5, cols: 2, rows: 2});
 export function guestSpot(problemAt, taken = []) {
  const clash = (a, b) => a.col < b.col + b.cols && b.col < a.col + a.cols && a.row < b.row + b.rows && b.row < a.row + a.rows;
- for (let ring = 0; ring <= 6; ring++) for (let dr = -ring; dr <= ring; dr++) for (let dc = -ring; dc <= ring; dc++) {
+ for (let ring = 0; ring <= 12; ring++) for (let dr = -ring; dr <= ring; dr++) for (let dc = -ring; dc <= ring; dc++) {
   if (Math.max(Math.abs(dc), Math.abs(dr)) !== ring) continue;
   const at = {...GUEST_HOME, col: GUEST_HOME.col + dc, row: GUEST_HOME.row + dr};
   if (!taken.some(o => clash(o, at)) && !problemAt(at.col + 1, at.row + 1)) return at;

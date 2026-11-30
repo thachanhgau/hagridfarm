@@ -26,7 +26,7 @@ function rowIcon(items,row,assets) {
 // Construction keeps its existing grid and handlers inside buildPane; decor shares only the shell.
 // Contest garden (garden-contest.mjs): `addCopy(row)` adds «Thêm bản» for a bought piece, `submit` puts «Nộp bài dự thi»
 // where «Mua thêm» was (everything is owned there).
-export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,openDecorate,openDefault,openStore,run,showPanel,getState,getRotations=()=>({}),setDefaultVisible,focusDecor,addCopy=null,submit=null}) {
+export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,openDecorate,openDefault,openStore,run,showPanel,getState,getRotations=()=>({}),setDefaultVisible,focusDecor,addCopy=null,submit=null,getOverlaps=null,onResolveOverlaps=null}) {
  const root=$('buildDock'),buildPane=el('div',{id:'buildWorkPane',class:'work-dock'});
  const pane=el('div',{id:'decorWorkPane',class:'decor-work-pane',hidden:true});
  const tabs=el('div',{class:'build-decor-tabs',role:'group','aria-label':'Xây dựng và trang trí'});
@@ -39,12 +39,17 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  buildTab.append(pixelIcon('build',1),el('span',{text:'Công trình'}));
  decorTab.append(pixelIcon('scenery',1),el('span',{text:'Trang trí'}));
  tabs.append(buildTab,decorTab);
+ const conflictBar=el('div',{class:'decor-conflict-bar',role:'status',hidden:true});
+ const conflictText=el('span',{class:'decor-conflict-text'});
+ const conflictRelocate=button('Tự dời chỗ trống',()=>{if(onResolveOverlaps&&getReady())act(()=>onResolveOverlaps('relocate'));},{class:'primary decor-conflict-btn'});
+ const conflictStash=button('Cất vào kho',()=>{if(onResolveOverlaps&&getReady())act(()=>onResolveOverlaps('stash'));},{class:'decor-conflict-btn'});
+ conflictBar.append(conflictText,el('div',{class:'decor-conflict-actions'},[conflictRelocate,conflictStash]));
  const tray=el('div',{id:'ownedDecorTray',class:'item-tray owned-decor-tray',role:'group','aria-label':'Trang trí của con · cuộn ngang'});
  const empty=el('p',{class:'decor-dock-empty',text:'Chưa có món trang trí. Ghé cửa hàng để chọn thêm.'});
  const title=el('strong',{id:'decorDockName'}),status=el('span',{id:'decorDockStatus'});
  const current=()=>currentRows().find(r=>r.id===selected);
  async function act(fn){
-  place.disabled=stash.disabled=copy.disabled=true;
+  place.disabled=stash.disabled=copy.disabled=conflictRelocate.disabled=conflictStash.disabled=true;
   try{await fn();}finally{refresh();(place.hidden?stash:place).focus({preventScroll:true});}
  }
  const place=button('',()=>{
@@ -75,7 +80,7 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  const send=submit&&button('',()=>submit(send),{id:'decorDockSubmit',class:'primary','aria-label':'Nộp bài dự thi'});
  send?.append(pixelIcon('trophy',1),el('span',{text:'Nộp bài'}));
  const footer=el('div',{class:'decor-dock-footer'},[collection,send||shop]);
- pane.append(tray,empty,detail,footer);
+ pane.append(conflictBar,tray,empty,detail,footer);
  root.classList.remove('work-dock');root.classList.add('build-decor-dock');
  root.setAttribute('aria-label','Xây dựng và trang trí');root.replaceChildren(tabs,buildPane,pane);
  function currentRows(){
@@ -104,6 +109,13 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
    entry.control.setAttribute('aria-pressed',row.id===selected);
    entry.control.setAttribute('aria-label',`${row.label} · ${row.placed?'Đang bày':'Đang cất'}`);
    entry.state.textContent=row.placed?'Đang bày':'Đang cất';
+  }
+  const overlaps=section==='decor'&&getOverlaps?getOverlaps():[];
+  conflictBar.hidden=!overlaps.length||!onResolveOverlaps;
+  if(!conflictBar.hidden){
+   const first=overlaps[0];
+   conflictText.textContent=overlaps.length===1?`1 món đang bị đè/vướng (${first.label}: ${first.reason})`:`Phát hiện ${overlaps.length} món bị đè/vướng sau khi sắp xếp hoặc cập nhật (vd: ${first.label}).`;
+   conflictRelocate.disabled=conflictStash.disabled=!getReady();
   }
   const row=rows.find(r=>r.id===selected);
   tray.hidden=!rows.length;empty.hidden=!!rows.length;detail.hidden=!row;

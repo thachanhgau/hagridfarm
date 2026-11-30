@@ -13,18 +13,19 @@ export const WORKS_FRAME = Object.freeze({width: 160, height: 144, pivotX: 80, p
 export const partFile = (project, i) => `environment/works/${project}-${i + 1}.png`;
 export const worksFiles = (project, tier) => Array.from({length: Math.min(3, tier || 0)}, (_, i) => partFile(project, i));
 
-/** The spots for `n` parts: each home, else the nearest free 2×2 (rings out to 6 tiles) that no other part or `taken` holds.
- * `problemAt(footCol, footRow)` is decorSpotProblem for a 2×2 item ('' = free); its foot is one cell south-east. */
+/** The spots for `n` parts: each home, else the nearest free 2×2 (rings out to 12 tiles) that no other part or `taken` holds.
+ * `problemAt(footCol, footRow)` is decorSpotProblem for a 2×2 item ('' = free); its foot is one cell south-east.
+ * Never falls back onto an occupied home over a player's decoration. */
 export function worksSpots(n, problemAt, taken = []) {
  const out = [], clash = (a, b) => a.col < b.col + b.cols && b.col < a.col + a.cols && a.row < b.row + b.rows && b.row < a.row + a.rows;
  for (const home of WORKS_HOMES.slice(0, n)) {
   let spot = null;
-  for (let ring = 0; ring <= 6 && !spot; ring++) for (let dr = -ring; dr <= ring && !spot; dr++) for (let dc = -ring; dc <= ring && !spot; dc++) {
+  for (let ring = 0; ring <= 12 && !spot; ring++) for (let dr = -ring; dr <= ring && !spot; dr++) for (let dc = -ring; dc <= ring && !spot; dc++) {
    if (Math.max(Math.abs(dc), Math.abs(dr)) !== ring) continue;
    const at = {...home, col: home.col + dc, row: home.row + dr};
    if (![...out, ...taken].some(o => clash(o, at)) && !problemAt(at.col + 1, at.row + 1)) spot = at;
   }
-  out.push(spot || home);
+  if (spot) out.push(spot);
  }
  return out;
 }

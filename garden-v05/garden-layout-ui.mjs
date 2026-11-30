@@ -10,10 +10,10 @@ export function openGardenLayout(ctx){
   E,
   camera,
   iso,
-  preview,
-  onMove:async(kind,index,targetSlot)=>{
+  previewLayout:preview,
+  onMoveBuilding:async(kind,index,targetSlot,label)=>{
    const name=(kind==='plot'?'Thửa ':'Chuồng ')+(index+1);
-   await run(x=>E.moveBuilding(x,kind,index,targetSlot),`Đã chuyển ${name} sang Nền ${targetSlot+1}.`,{action:'moveBuilding',kind,index,targetSlot});
+   await run(x=>E.moveBuilding(x,kind,index,targetSlot),label||`Đã chuyển ${name} sang Nền ${targetSlot+1}.`,{action:'moveBuilding',kind,index,targetSlot});
   },
   onClose:()=>draw(),
  });

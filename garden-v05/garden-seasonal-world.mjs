@@ -1,5 +1,6 @@
 import {PLOT_SCENERY_ART} from './plot-scenery-art.mjs?v=27.0';
 import {stageContains} from './garden-growth.mjs?v=27.0';
+import {decorFootprintRect,rectsOverlap} from './decor-runtime.mjs?v=27.0';
 import {densityOf,deviceLine,snapRects} from './device-pixels.mjs?v=27.0';
 function insidePolygon(x,y,points){
  let inside=false;
@@ -168,17 +169,22 @@ const POCKET_ITEMS=['scene_potion_bench','scene_herb_rack','scene_explorer_chest
 export function clearOfBuildings(col,row,map){
  return ![...(map?.plots||[]),...(map?.pens||[])].some(p=>col>p.col-.9&&col<p.col+p.width+.4&&row>p.row-.9&&row<p.row+p.height+.4);
 }
-export function festivalObjects({eventMode='none',stage,map,iso,decorAssets,occupied=[]}){
+export function festivalObjects({eventMode='none',stage,map,iso,decorAssets,occupied=[],blockedRects=[]}){
  const hero=FESTIVAL_HEROES[eventMode];if(!hero)return [];
+ const hitsRect=(col,row,fp)=>{
+  if(!blockedRects.length)return false;
+  const rect=decorFootprintRect(col,row,fp);
+  return blockedRects.some(b=>b&&rectsOverlap(rect,b));
+ };
  // Whole cells, and two rows off the north fence (row -0.5) so no rail is drawn across the hero.
- const heroSite=[[9,2],[-3,5],[-3,2]].find(([c,r])=>stageContains(stage,c,r)&&clearOfBuildings(c,r,map)&&!occupied.some(o=>Math.abs(o.xy[0]-iso(c,r)[0])<110&&Math.abs(o.xy[1]-iso(c,r)[1])<70));
+ const heroSite=[[9,2],[-3,5],[-3,2]].find(([c,r])=>stageContains(stage,c,r)&&clearOfBuildings(c,r,map)&&!hitsRect(c,r,[2,2])&&!occupied.some(o=>Math.abs(o.xy[0]-iso(c,r)[0])<110&&Math.abs(o.xy[1]-iso(c,r)[1])<70));
  const out=heroSite?[{kind:'festival',type:'festival',id:hero.id,asset:hero,xy:iso(...heroSite),col:heroSite[0],row:heroSite[1],hero:true}]:[];
  const ids=eventMode==='event_halloween'?['decor_pumpkin_lantern','decor_cauldron']:eventMode==='event_yule'?['decor_floating_candles']:['decor_mandrake_planter','decor_vine_arch'];
  let pocket=0;
  for(const sourceRow of [1,8,13,20,27])for(const col of [6,13,19]){
   const row=eventMode==='event_halloween'&&sourceRow===1&&col===6?4:sourceRow; // Clear the gateway, so the workbench remains visible.
   const pocketId=POCKET_ITEMS[pocket++];
-  if(!stageContains(stage,col,row)||!clearOfBuildings(col,row,map))continue;
+  if(!stageContains(stage,col,row)||!clearOfBuildings(col,row,map)||hitsRect(col,row,[1,1]))continue;
   const xy=iso(col,row);
   if(out.some(o=>o.hero&&Math.abs(o.xy[0]-xy[0])<135&&Math.abs(o.xy[1]-xy[1])<70)||occupied.some(o=>Math.abs(o.xy[0]-xy[0])<70&&Math.abs(o.xy[1]-xy[1])<45))continue;
   const index=out.length,id=eventMode==='event_herbology_fair'&&row>1?'decor_mandrake_planter':ids[index%ids.length],asset=eventMode==='event_halloween'?(PLOT_SCENERY_ART[pocketId]||decorAssets.get(pocketId)):decorAssets.get(id);if(!asset)continue;
