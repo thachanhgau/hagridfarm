@@ -8,13 +8,13 @@ import motion from './motion-data.json' with {type: 'json'};
 globalThis.FARM_SCENE = structuredClone(scene);
 globalThis.FARM_MOTION = motion;
 
-const {GARDEN_STAGES} = await import('./garden-growth.mjs?v=27.0');
-const {EXTENSION_PENS, plotPhysicalBounds} = await import('./garden-grid.mjs?v=27.0');
-const {WIZARD_LAYOUT} = await import('./wizard-scenery.mjs?v=27.0');
-const {sceneryGroundRect} = await import('./garden-object-metrics.mjs?v=27.0');
-const {decorFootprintRect, rectsOverlap} = await import('./decor-runtime.mjs?v=27.0');
-const {KEEPSAKE_DISPLAY_LAYOUT, KEEPSAKE_ACCESS_PATHS, keepsakeGroundRect} = await import('./decor-placement-geometry.mjs?v=27.0');
-const {pondHome, pondFootprint, pondBedRects, POND_NOOK, POND_FACING} = await import('./default-decor.mjs?v=27.0');
+const {GARDEN_STAGES} = await import('./garden-growth.mjs?v=27.1');
+const {EXTENSION_PENS, plotPhysicalBounds} = await import('./garden-grid.mjs?v=27.1');
+const {WIZARD_LAYOUT} = await import('./wizard-scenery.mjs?v=27.1');
+const {sceneryGroundRect} = await import('./garden-object-metrics.mjs?v=27.1');
+const {decorFootprintRect, rectsOverlap} = await import('./decor-runtime.mjs?v=27.1');
+const {KEEPSAKE_DISPLAY_LAYOUT, KEEPSAKE_ACCESS_PATHS, keepsakeGroundRect} = await import('./decor-placement-geometry.mjs?v=27.1');
+const {pondHome, pondFootprint, pondBedRects, POND_NOOK, POND_FACING} = await import('./default-decor.mjs?v=27.1');
 const {
   RESERVED_ZONES,
   PUMPKIN_ARCH_GROUND,
@@ -24,9 +24,9 @@ const {
   blockingDecorOnGround,
   auditGardenOverlaps,
   planOverlapResolution,
-} = await import('./garden-spatial-registry.mjs?v=27.0');
-const {worksSpots} = await import('./garden-works.mjs?v=27.0');
-const {festivalObjects} = await import('./garden-seasonal-world.mjs?v=27.0');
+} = await import('./garden-spatial-registry.mjs?v=27.1');
+const {worksSpots} = await import('./garden-works.mjs?v=27.1');
+const {festivalObjects} = await import('./garden-seasonal-world.mjs?v=27.1');
 
 const stage = Object.freeze({...GARDEN_STAGES.at(-1), pond: true});
 
