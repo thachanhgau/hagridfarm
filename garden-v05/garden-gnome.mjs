@@ -111,8 +111,46 @@ export function arcPoint(from, to, k, peak) {
 }
 
 const GNOME_STATUE_FILE = 'decor-assets/native/ev_gnome_statue.png';
+const GNOME_LORE = Object.freeze({
+ gnome_hat: {
+  tier: 'Hiếm',
+  blurb: 'Đội chiếc mũ nhọn màu đỏ sờn mép, rất khoái chui lên từ luống bí rợ rồi chạy lạch bạch quanh hàng rào.',
+  clue: 'Thường rúc gần luống đất — nghe bảo nó đội một chiếc mũ chóp đỏ dễ nhận ra từ xa.',
+  how: 'Xuất hiện ngẫu nhiên khi ném 5 ma lùm mỗi ngày (06:00–22:00 giờ VN), mỗi lượt có 10% ghi sổ loài hiếm chưa gặp.',
+ },
+ gnome_beard: {
+  tier: 'Hiếm',
+  blurb: 'Sở hữu bộ râu trắng dày cộm lấm tấm đất vườn, hay đứng im giả vờ làm hòn đá cuội dưới gốc cây.',
+  clue: 'Bác Hagrid kể có lão ma lùm râu rậm dài chấm đất, hay nấp sát mép luống.',
+  how: 'Xuất hiện ngẫu nhiên khi ném 5 ma lùm mỗi ngày (06:00–22:00 giờ VN), không trùng loài đã có trong sổ.',
+ },
+ gnome_noel: {
+  tier: 'Hiếm',
+  blurb: 'Đội mũ ông già Noel đỏ trắng quanh năm suốt tháng, cực kỳ thích nhòm trộm ánh lửa từ chòi bác Hagrid.',
+  clue: 'Dù trời nắng hay tuyết rơi, nó vẫn đội chiếc mũ bông tròn đặc trưng của mùa lễ hội.',
+  how: 'Xuất hiện ngẫu nhiên khi ném 5 ma lùm mỗi ngày (06:00–22:00 giờ VN), gặp quanh năm không cần chờ tháng 12.',
+ },
+ gnome_mud: {
+  tier: 'Hiếm',
+  blurb: 'Mình mẩy lấm lem bùn ướt từ đầu đến chân, cứ nghe tiếng tưới nước là lại trồi lên nghịch ngợm.',
+  clue: 'Thích lăn lộn dưới rãnh đất ẩm sau mỗi lần tưới cây — để ý dáng người dính đầy bùn đất.',
+  how: 'Xuất hiện ngẫu nhiên khi ném 5 ma lùm mỗi ngày (06:00–22:00 giờ VN), mỗi lượt +1 nước tưới thường.',
+ },
+ gnome_sleepy: {
+  tier: 'Rất hiếm',
+  blurb: 'Đội mũ ngủ sọc xám lúc nào cũng gà gật, nhiều khi bị tóm xoay vòng bay qua rào rồi vẫn còn ngái ngủ.',
+  clue: 'Hiếm gặp hơn bình thường — đầu gục xuống cùng chiếc mũ ngủ buông dài một bên.',
+  how: 'Tỉ lệ gặp thấp hơn các loài thường khi ném 5 ma lùm mỗi ngày (06:00–22:00 giờ VN).',
+ },
+ gnome_gold: {
+  tier: 'Siêu hiếm',
+  blurb: 'Loài ma lùm hiếm nhất trong cả khu vườn, toàn thân óng ánh sắc vàng như bước ra từ hầm Gringotts.',
+  clue: 'Loài siêu hiếm nhất trong Sổ ma lùm — tỏa ánh vàng rực khi chui lên luống cây.',
+  how: 'Trọng số thấp nhất trong 6 loài hiếm; sưu tầm các loài khác trước sẽ giúp tỉ lệ ra Ma lùm vàng tăng dần.',
+ },
+});
 
-function bookTab(view) {
+function bookTab(view, selectedId, onSelect) {
  const caught = new Set(view?.book?.caught || []), all = view?.book?.all || RARE_GNOMES;
  const caughtCount = all.filter(id => caught.has(id)).length;
  const perDay = view?.perDay || TOSS_PER_DAY;
@@ -142,11 +180,20 @@ function bookTab(view) {
   ]),
  ]);
 
- const cards = el('div', {class: 'gnome-dex-grid', role: 'list', 'aria-label': 'Sáu loài ma lùm hiếm'}, all.map(id => {
-  const has = caught.has(id), isGold = id === 'gnome_gold';
+ const cards = el('div', {class: 'gnome-dex-grid', role: 'list', 'aria-label': 'Sáu loài ma lùm hiếm'}, all.map((id, idx) => {
+  const has = caught.has(id), isGold = id === 'gnome_gold', active = selectedId === id;
+  const info = GNOME_LORE[id] || {tier: 'Hiếm'};
   const name = has ? (GNOMES[id] || id) : 'Chưa gặp';
-  const tag = has ? (isGold ? 'Hiếm nhất' : 'Đã ghi sổ') : (isGold ? 'Siêu hiếm' : 'Ẩn danh');
-  return el('article', {class: `gnome-card${has ? ' is-caught' : ' is-locked'}${isGold ? ' is-gold' : ''}`, role: 'listitem', 'aria-label': name}, [
+  const tag = has ? (isGold ? 'Siêu hiếm' : 'Đã ghi sổ') : info.tier;
+  return el('button', {
+   type: 'button',
+   class: `gnome-card${has ? ' is-caught' : ' is-locked'}${isGold ? ' is-gold' : ''}`,
+   role: 'listitem',
+   'aria-pressed': String(active),
+   'aria-label': `${name} · bấm để xem chi tiết`,
+   onclick: () => onSelect(active ? null : id),
+  }, [
+   el('span', {class: 'gnome-card-num', text: `#${idx + 1}`}),
    el('div', {class: 'gnome-portrait'}, [
     el('img', {
      class: 'gnome-sprite',
@@ -162,6 +209,37 @@ function bookTab(view) {
   ]);
  }));
 
+ let detail = null;
+ if (selectedId && all.includes(selectedId)) {
+  const has = caught.has(selectedId), isGold = selectedId === 'gnome_gold';
+  const idx = all.indexOf(selectedId) + 1;
+  const info = GNOME_LORE[selectedId] || {tier: 'Hiếm', blurb: 'Một loài ma lùm hiếm trong vườn bác Hagrid.', clue: 'Cứ chăm dọn ma lùm mỗi ngày để gặp loài này.', how: 'Xuất hiện ngẫu nhiên khi ném 5 ma lùm mỗi ngày.'};
+  detail = el('section', {class: `gnome-detail-card${has ? ' is-caught' : ' is-locked'}${isGold ? ' is-gold' : ''}`, 'aria-live': 'polite'}, [
+   el('div', {class: 'gnome-detail-stage', 'aria-hidden': 'true'}, [
+    el('img', {
+     class: 'gnome-detail-sprite',
+     src: runtimeImageUrl(gnomeFile(selectedId, 'book')),
+     alt: '',
+     width: 80,
+     height: 80,
+     decoding: 'async',
+    }),
+   ]),
+   el('div', {class: 'gnome-detail-copy'}, [
+    el('div', {class: 'gnome-detail-head'}, [
+     el('strong', {text: has ? (GNOMES[selectedId] || selectedId) : `Loài bí ẩn #${idx}`}),
+     el('span', {class: `gnome-card-tag${has ? ' is-caught' : ''}${isGold ? ' is-gold' : ''}`, text: info.tier}),
+     el('span', {class: `gnome-status-pill${has ? ' is-caught' : ''}`, text: has ? 'Đã ghi sổ' : 'Chưa gặp'}),
+     el('button', {type: 'button', class: 'gnome-detail-close', 'aria-label': 'Thu gọn ghi chép', text: '×', onclick: () => onSelect(null)}),
+    ]),
+    el('p', {class: 'gnome-detail-desc', text: has ? info.blurb : info.clue}),
+    el('small', {class: 'gnome-detail-how', text: `Cách gặp: ${info.how}`}),
+   ]),
+  ]);
+ } else {
+  detail = el('p', {class: 'gnome-inspect-hint', text: 'Chạm vào bất kỳ ô ma lùm nào phía trên để xem ghi chép và cách gặp.'});
+ }
+
  const reward = el('div', {class: `gnome-reward-card${complete ? ' is-unlocked' : ''}`}, [
   el('div', {class: 'gnome-reward-stage', 'aria-hidden': 'true'}, [
    el('img', {class: 'gnome-statue-art', src: runtimeImageUrl(GNOME_STATUE_FILE), alt: '', width: 64, height: 96, decoding: 'async'}),
@@ -171,14 +249,19 @@ function bookTab(view) {
     el('strong', {text: 'Tượng ma lùm'}),
     el('span', {class: `gnome-reward-pill${complete ? ' is-done' : ''}`, text: complete ? 'Đã mở khóa' : `Đủ ${all.length}/${all.length} loài`}),
    ]),
-   el('p', {text: 'Đồ trang trí kỷ niệm của Sổ ma lùm — tự tặng một lần vào Kho khi sưu tầm đủ cả sáu loài hiếm.'}),
+   el('p', {text: 'Đồ trang trí kỷ niệm (1×1 ô, xoay 2 hướng) — tự tặng một lần vào Kho khi sưu tầm đủ cả sáu loài hiếm.'}),
   ]),
  ]);
 
  return [
   kpis,
-  el('div', {class: 'gnome-sec-head'}, [el('span', {text: 'Bộ sưu tập ma lùm hiếm'}), el('b', {class: 'gnome-sec-badge', text: `${caughtCount}/${all.length}`})]),
+  el('div', {class: 'gnome-sec-head'}, [
+   el('span', {text: 'Bộ sưu tập ma lùm hiếm'}),
+   el('small', {class: 'gnome-sec-tip', text: 'Chạm để xem chi tiết'}),
+   el('b', {class: 'gnome-sec-badge', text: `${caughtCount}/${all.length}`}),
+  ]),
   cards,
+  detail,
   reward,
  ];
 }
@@ -207,8 +290,13 @@ function guideTab(view) {
 export function openGnomeBook(view, tab = 'book') {
  const content = el('div', {class: 'soil-guide-body'});
  const seg = el('div', {class: 'creature-seg soil-guide-seg', role: 'tablist', 'aria-label': 'Dọn ma lùm'});
+ const all = view?.book?.all || RARE_GNOMES;
+ const caught = view?.book?.caught || [];
+ let current = tab, selectedId = caught.find(id => all.includes(id)) || all[0] || null;
+ const select = id => { selectedId = id; if (current === 'book') show('book'); };
  const show = id => {
-  content.replaceChildren(...(id === 'guide' ? guideTab : bookTab)(view));
+  current = id;
+  content.replaceChildren(...(id === 'guide' ? guideTab(view) : bookTab(view, selectedId, select)));
   for (const b of seg.children) b.setAttribute('aria-selected', String(b.dataset.tab === id));
  };
  for (const [id, text] of [['book', 'Sổ ma lùm'], ['guide', 'Hướng dẫn']]) seg.append(el('button', {type: 'button', role: 'tab', 'data-tab': id, text, onclick: () => show(id)}));

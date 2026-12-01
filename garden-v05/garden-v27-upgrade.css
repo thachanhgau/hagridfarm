@@ -537,31 +537,60 @@
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-sec-head{display:flex;align-items:center;gap:8px;padding:2px 2px 0}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-sec-head span{color:#C9AE79;font:700 11px/1.2 var(--gp-body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-sec-head:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(198,160,82,.42),rgba(198,160,82,.06))}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-sec-tip{color:#8FA99E;font:500 11px/1.2 var(--gp-body);white-space:nowrap}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-sec-badge{padding:2px 8px;border:1px solid #4A6A5C;border-radius:3px;background:#101F1A;color:#DCEAE3;font:700 11px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
 
-/* 6-Species Illuminated Bestiary Grid */
+/* 6-Species Interactive Illuminated Bestiary Grid (full-body framing, zero clipping) */
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card{display:grid;justify-items:center;gap:5px;padding:10px 8px 9px;border:1.5px solid #2A463C;border-radius:5px;background:linear-gradient(180deg,#152922 0%,#0E1D18 100%);text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-caught{border-color:#5E8C70;background:linear-gradient(180deg,#1C382D 0%,#12241D 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.16),0 3px 8px rgba(0,0,0,.25)}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-gold.is-caught{border-color:#E5B95C;background:linear-gradient(180deg,#2D2816 0%,#181A13 100%);box-shadow:inset 0 1px 0 rgba(255,235,178,.28),0 4px 12px rgba(0,0,0,.32)}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-gold.is-locked{border-color:#5A4B2E}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-portrait{width:68px;height:60px;display:grid;place-items:end center;border:1.5px solid #355449;border-radius:5px;background:radial-gradient(circle at 50% 62%,#213D33 0%,#0C1713 80%);overflow:hidden}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-caught .gnome-portrait{border-color:#9C7D46;background:radial-gradient(circle at 50% 60%,#2D4838 0%,#101E19 80%)}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-gold.is-caught .gnome-portrait{border-color:#F0C564;background:radial-gradient(circle at 50% 58%,#4A3B1B 0%,#161812 80%)}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-sprite{width:76px;height:76px;object-fit:cover;object-position:50% 96%;image-rendering:pixelated;display:block}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-locked .gnome-sprite{filter:brightness(0) contrast(1.2);opacity:.48}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid button.gnome-card{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-height:132px;padding:10px 8px 9px;border:1.5px solid #2A463C;border-radius:6px;background:linear-gradient(180deg,#152922 0%,#0E1D18 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 #0A1410;color:#FAF0D4;text-align:center;cursor:pointer;transition:border-color .14s ease,background-color .14s ease,transform .08s ease,box-shadow .14s ease}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid button.gnome-card.is-caught{border-color:#538468;background:linear-gradient(180deg,#1B362C 0%,#11231C 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.16),0 3px 0 #0B1612}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid button.gnome-card.is-gold.is-caught{border-color:#D8A64D;background:linear-gradient(180deg,#2B2615 0%,#171A13 100%)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid button.gnome-card.is-gold.is-locked{border-color:#5A4B2E}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid button.gnome-card:active:not(:disabled){transform:scale(.98);box-shadow:0 1px 0 #0A1410}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid button.gnome-card[aria-pressed="true"]{border-color:#F2C86A;background:linear-gradient(180deg,#243E32 0%,#142820 100%);box-shadow:0 0 0 2px rgba(242,200,106,.32),inset 0 1px 0 rgba(255,240,196,.28),0 4px 12px rgba(0,0,0,.35);color:#FAF0D4}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid button.gnome-card.is-gold[aria-pressed="true"]{background:linear-gradient(180deg,#362E18 0%,#1C1D13 100%);border-color:#FFE08A}
+@media (hover:hover) and (pointer:fine){
+ #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid button.gnome-card:hover:not([aria-pressed="true"]){border-color:#B59049;background:linear-gradient(180deg,#203C31 0%,#13261F 100%)}
+}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card-num{position:absolute;top:6px;left:7px;color:#789589;font:700 10px/1 var(--gp-display);font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card[aria-pressed="true"] .gnome-card-num{color:#F5D482}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-portrait{position:relative;width:72px;height:72px;border:1.5px solid #355449;border-radius:6px;background:radial-gradient(circle at 50% 56%,#213D33 0%,#0C1713 80%);overflow:hidden}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-portrait:before{content:'';position:absolute;left:50%;bottom:7px;width:36px;height:8px;transform:translateX(-50%);border-radius:50%;background:rgba(4,10,8,.55)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-caught .gnome-portrait{border-color:#9C7D46;background:radial-gradient(circle at 50% 56%,#2C4838 0%,#101E19 82%)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-gold.is-caught .gnome-portrait{border-color:#F0C564;background:radial-gradient(circle at 50% 54%,#4B3B1B 0%,#161812 82%)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-sprite{position:absolute;left:50%;bottom:4px;width:96px;height:96px;max-width:none;max-height:none;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;display:block}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-locked .gnome-sprite{filter:brightness(0) contrast(1.2);opacity:.5}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card-name{color:#FAF0D4;font:700 12.5px/1.2 var(--gp-body);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-locked .gnome-card-name{color:#8FA99E}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card-tag{padding:2px 7px;border:1px solid #304E43;border-radius:3px;background:#0D1A15;color:#8CA69C;font:700 10px/1.15 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card.is-locked .gnome-card-name{color:#9BB4A9}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card-tag{padding:2px 7px;border:1px solid #304E43;border-radius:3px;background:#0D1A15;color:#93AEA3;font:700 10px/1.15 var(--gp-body);white-space:nowrap}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card-tag.is-caught{border-color:#4E8C68;background:#143023;color:#B2F0CA}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card-tag.is-gold{border-color:#A8823A;background:#261E11;color:#F8DB8F}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-card-tag.is-caught.is-gold{border-color:#EBC060;background:#352912;color:#FFE9A8}
 
+/* Click-to-Inspect Bestiary Detail Drawer */
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-card{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:13px;padding:12px 13px;border:1.5px solid #B59049;border-radius:6px;background:linear-gradient(135deg,#21281B 0%,#13261F 68%);box-shadow:inset 0 1px 0 rgba(255,235,178,.2),0 6px 18px rgba(0,0,0,.32)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-card.is-gold{border-color:#F0C564;background:linear-gradient(135deg,#2E2614 0%,#16241D 70%)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-stage{position:relative;width:92px;height:92px;border:1.5px solid #9D793B;border-radius:6px;background:radial-gradient(circle at 50% 56%,#2D4838 0%,#0E1B16 82%);overflow:hidden}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-stage:before{content:'';position:absolute;left:50%;bottom:8px;width:48px;height:10px;transform:translateX(-50%);border-radius:50%;background:rgba(4,10,8,.58)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-card.is-gold .gnome-detail-stage{border-color:#F0C564;background:radial-gradient(circle at 50% 54%,#4A3A1B 0%,#151812 82%)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-sprite{position:absolute;left:50%;bottom:4px;width:120px;height:120px;max-width:none;max-height:none;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;display:block}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-card.is-locked .gnome-detail-sprite{filter:brightness(0) contrast(1.2);opacity:.54}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-copy{display:grid;gap:5px;min-width:0}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-head strong{color:#FFE5A4;font:700 15px/1.2 var(--gp-display)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-status-pill{padding:2px 7px;border:1px solid #3B5B4E;border-radius:3px;background:#101F1A;color:#A6BEB3;font:700 10px/1.15 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-status-pill.is-caught{border-color:#539A6C;background:#153325;color:#B9F2CE}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-card button.gnome-detail-close{margin-left:auto;min-width:26px;min-height:26px;padding:0;border:1px solid #486457;border-radius:4px;background:#12241E;box-shadow:none;color:#C8DDD3;font:700 15px/1 var(--gp-body);cursor:pointer}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-card button.gnome-detail-close:active{transform:scale(.95);box-shadow:none}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-desc{margin:0;color:#E7F2EC;font:500 12.5px/1.45 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-how{color:#A8C3B7;font:500 11.5px/1.35 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-inspect-hint{margin:0;padding:8px 12px;border:1px solid #2A473D;border-radius:5px;background:#101F1A;color:#9BB6AA;text-align:center;font:500 12px/1.35 var(--gp-body)}
+
 /* Grand Reward Banner (Tượng ma lùm) */
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-reward-card{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:12px;padding:10px 12px;border:1.5px solid #6E5835;border-radius:5px;background:linear-gradient(135deg,#231E14 0%,#14251E 70%);box-shadow:inset 0 1px 0 rgba(255,232,175,.16)}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-reward-card{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;padding:10px 12px;border:1.5px solid #6E5835;border-radius:6px;background:linear-gradient(135deg,#231E14 0%,#14251E 70%);box-shadow:inset 0 1px 0 rgba(255,232,175,.16)}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-reward-card.is-unlocked{border-color:#E2B857;background:linear-gradient(135deg,#2E2616 0%,#183024 72%)}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-reward-stage{width:62px;height:66px;display:grid;place-items:center;border:1.5px solid #7C643B;border-radius:5px;background:radial-gradient(circle at 50% 60%,#362D1D 0%,#0E1A16 80%);overflow:hidden}
-#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-statue-art{width:46px;height:66px;object-fit:contain;image-rendering:pixelated;display:block}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-reward-stage{position:relative;width:64px;height:74px;border:1.5px solid #7C643B;border-radius:5px;background:radial-gradient(circle at 50% 60%,#362D1D 0%,#0E1A16 80%);overflow:hidden}
+#gameShell :is(#panel,.owl-letter).gnome-guide .gnome-statue-art{position:absolute;left:50%;bottom:-4px;width:56px;height:84px;max-width:none;max-height:none;transform:translateX(-50%);image-rendering:pixelated;display:block}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-reward-copy{display:grid;gap:4px;min-width:0}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-reward-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-reward-head strong{color:#FFE5A4;font:700 14px/1.2 var(--gp-display)}
@@ -577,6 +606,9 @@
 @media (max-width:500px){
  #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-kpi-grid{grid-template-columns:1fr}
  #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-dex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-card{grid-template-columns:1fr;justify-items:center;text-align:center}
+ #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-detail-head{justify-content:center}
+ #gameShell :is(#panel,.owl-letter).gnome-guide .gnome-sec-tip{display:none}
 }
 
 /* ---- «Bậc trách nhiệm» (#dutyPanel) — Clocks & Ma lùm / Garden Rescue Tiles ---- */
