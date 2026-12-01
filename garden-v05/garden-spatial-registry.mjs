@@ -83,7 +83,9 @@ export function collectSpatialObstacles({map, stage, state, decorations, skipId 
     if (size) {
       out.push({id: 'pond:lake', layer: 1, kind: 'pond', label: 'Hồ Bờ Bắc', reason: 'Chỗ này là hồ.', rect: grow(decorFootprintRect(...pondHome(null, builtList), size, POND_FACING), 1)});
     }
-    pondBedRects(null, builtList, pondBedCount(builtList)).forEach((rect, i) => {
+    // The contest garden draws no «Ruộng nước» (owner 01/12/2026), so that land is free; server: pondBeds:false.
+    const contestGarden = globalThis.document?.documentElement?.classList?.contains('contest-garden');
+    if (!contestGarden) pondBedRects(null, builtList, pondBedCount(builtList)).forEach((rect, i) => {
       out.push({id: `pond:bed:${i}`, layer: 1, kind: 'pond-bed', label: 'Ruộng nước', reason: 'Chỗ này là ruộng nước.', rect});
     });
     out.push({id: 'pond:nook', layer: 1, kind: 'landmark', label: 'Góc nghỉ Bờ hồ', reason: 'Chỗ này vướng cảnh vật (Góc nghỉ Bờ hồ).', rect: decorFootprintRect(...POND_NOOK.at, POND_NOOK.footprint)});
