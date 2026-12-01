@@ -10,8 +10,8 @@ const pad=n=>String(n).padStart(2,'0');
 const clockText=ms=>{const d=new Date(ms+7*3600000);return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;};
 
 export function createQuickSkills({getSnapshot,useSkill,setAuto,labelOf,notify}){
- const body=el('div',{class:'elf-care-body'});
- const dialog=el('dialog',{id:'quickSkills',class:'owl-letter elf-care','aria-labelledby':'quickSkillsTitle'},[
+ const body=el('div',{class:'elf-care-body qskill-body'});
+ const dialog=el('dialog',{id:'quickSkills',class:'owl-letter elf-care qskill-panel','aria-labelledby':'quickSkillsTitle'},[
   el('div',{class:'popover-heading'},[el('h2',{id:'quickSkillsTitle',text:'Nhờ thú nhanh'}),iconButton('close','Đóng',()=>dialog.close(),{class:'gp-close'})]),
   body,
  ]);
@@ -31,14 +31,14 @@ export function createQuickSkills({getSnapshot,useSkill,setAuto,labelOf,notify})
    return ra-rb||(b.rank-a.rank);
   });
 
-  const autoCheck=el('input',{type:'checkbox',checked:Boolean(view.auto)});
+  const autoCheck=el('input',{type:'checkbox',class:'qskill-switch-input',...(view.auto?{checked:''}:{})});
   autoCheck.onchange=async()=>{
    const res=await setAuto(autoCheck.checked);
-   if(res?.ok)notify(autoCheck.checked?'🐾 Đã bật chế độ thú tự phụ việc khi vắng từ 2 giờ.':'Đã tắt chế độ thú tự phụ việc khi vắng.');
+   if(res?.ok)notify(autoCheck.checked?'Đã bật chế độ thú tự phụ việc khi vắng từ 2 giờ.':'Đã tắt chế độ thú tự phụ việc khi vắng.');
    render();
   };
 
-  const castAllBtn=button(runningAll?'Đang nhờ...':`Nhờ tất cả sẵn sàng (${ready.length})`,async()=>{
+  const castAllBtn=button(runningAll?'Đang nhờ…':`Nhờ tất cả (${ready.length})`,async()=>{
    if(runningAll||!ready.length)return;
    runningAll=true;render();
    let done=0;
@@ -50,12 +50,18 @@ export function createQuickSkills({getSnapshot,useSkill,setAuto,labelOf,notify})
     if(res?.ok)done+=1;
    }
    runningAll=false;
-   if(done>0)notify(`🐾 Đã nhờ ${done} sinh vật phụ việc vườn xong!`);
+   if(done>0)notify(`Đã nhờ ${done} sinh vật phụ việc vườn xong!`);
    render();
-  },{class:'primary',disabled:runningAll||ready.length<1});
+  },{class:`qskill-all-btn${ready.length>0?' primary':''}`,disabled:runningAll||ready.length<1});
 
   const top=el('div',{class:'qskill-top'},[
-   el('label',{class:'qskill-toggle'},[autoCheck,el('span',{text:'Tự phụ việc khi vắng ≥ 2 giờ'})]),
+   el('label',{class:'qskill-toggle'},[
+    el('span',{class:'qskill-switch-wrap'},[autoCheck,el('span',{class:'qskill-switch-track','aria-hidden':'true'})]),
+    el('span',{class:'qskill-toggle-copy'},[
+     el('strong',{text:'Tự phụ việc'}),
+     el('small',{text:'Khi vắng ≥ 2 giờ'}),
+    ]),
+   ]),
    castAllBtn,
   ]);
 
@@ -64,41 +70,48 @@ export function createQuickSkills({getSnapshot,useSkill,setAuto,labelOf,notify})
    const targets=s.passive?null:skillTargets(s.species,snap,now);
    const moonBlocked=s.species==='mooncalf'&&!mooncalfOpen(s.rank,now);
    const canCast=isReady(s)&&!moonBlocked&&(targets===null||targets.length>0);
-   const status=s.blocked?(WHY[s.blocked]||s.blocked)
-    :s.passive?(s.cap?`Bị động · còn ${s.left}/${s.cap} hôm nay`:'Bị động · Luôn bật')
-    :moonBlocked?(s.rank>=3?'16:00–08:00':'18:00–06:00')
-    :`Còn ${s.left}/${s.cap} lượt hôm nay`;
+   const target=!s.passive&&targets&&targets.length?targets[0]:undefined;
+   const targetPill=typeof target==='number'?`Thửa ${target+1}`:typeof target==='string'?labelOf(target):'';
 
-   let actNode=null;
-   if(!s.passive){
-    const target=targets&&targets.length?targets[0]:undefined;
-    const targetTag=typeof target==='number'?` · Thửa ${target+1}`:typeof target==='string'?` · ${labelOf(target)}`:'';
-    actNode=button(canCast?`Nhờ ngay${targetTag}`:s.left<1&&!s.blocked?'Hết lượt':'Chờ việc',async()=>{
-     const res=await useSkill(s.species,target);
-     if(res?.ok&&res.receipt?.skill){notify(skillText(res.receipt.skill));render();}
-    },{class:canCast?'primary':'',disabled:!canCast,'data-quick-skill':s.species});
-   }
+   const statusPill=s.blocked?(WHY[s.blocked]||s.blocked)
+    :s.passive?(s.cap?`${s.left}/${s.cap}`:'Luôn bật')
+    :moonBlocked?(s.rank>=3?'16h–8h':'18h–6h')
+    :`${s.left}/${s.cap} lượt`;
+   const statusTone=s.blocked||moonBlocked?'is-muted':canCast?'is-ready':s.passive?'is-passive':'is-muted';
+
+   const actCol=s.passive
+    ? el('span',{class:'qskill-passive-badge',text:'Bị động'})
+    : button(canCast?'Nhờ ngay':s.left<1&&!s.blocked?'Hết lượt':'Chờ việc',async()=>{
+       const res=await useSkill(s.species,target);
+       if(res?.ok&&res.receipt?.skill){notify(skillText(res.receipt.skill));render();}
+      },{class:`qskill-act-btn${canCast?' primary':''}`,disabled:!canCast,'data-quick-skill':s.species,'aria-label':`${name} · ${s.name}${targetPill?` · ${targetPill}`:''}`});
 
    return el('article',{class:'qskill-row'+(canCast?' is-ready':s.rank<1?' is-locked':'')},[
-    skillIcon(s.species),
+    el('div',{class:'qskill-icon-box','aria-hidden':'true'},[skillIcon(s.species)]),
     el('div',{class:'qskill-meta'},[
      el('div',{class:'qskill-head'},[
       el('strong',{text:`${name} · ${s.name}`}),
+     ]),
+     el('div',{class:'qskill-pills'},[
       s.rank>0?el('span',{class:'qskill-rank',text:`Bậc ${ROMAN[Math.min(s.rank,4)]}`}):null,
+      el('span',{class:`qskill-charge-pill ${statusTone}`,text:statusPill}),
+      canCast&&targetPill?el('span',{class:'qskill-target-pill',text:targetPill}):null,
      ].filter(Boolean)),
      el('small',{class:'qskill-desc',text:skillSummary(s.species,s.rank||1)}),
-     el('small',{class:'qskill-charges',text:status}),
     ]),
-    actNode,
-   ].filter(Boolean));
+    el('div',{class:'qskill-act'},[actCol]),
+   ]);
   }));
 
   const log=(view.autoLog||[]).length?[
-   el('p',{class:'sheet-label',text:'Nhật ký thú tự phụ việc khi vắng'}),
-   ...view.autoLog.slice().reverse().map(row=>el('p',{class:'meta',text:`${clockText(row.at)} · ${labelOf(row.species)}: ${row.text}`})),
+   el('div',{class:'qskill-sec-head'},[el('span',{text:'Nhật ký tự phụ việc'}),el('b',{class:'qskill-sec-badge',text:String(view.autoLog.length)})]),
+   el('div',{class:'qskill-log-list'},view.autoLog.slice().reverse().map(row=>el('div',{class:'qskill-log-row'},[
+    el('span',{class:'qskill-log-time',text:clockText(row.at)}),
+    el('span',{class:'qskill-log-text',text:`${labelOf(row.species)}: ${row.text}`}),
+   ]))),
   ]:[];
 
-  body.replaceChildren(top,allList.length?rows:el('p',{class:'meta',text:'Đón sinh vật về vườn và gắn kết cấp 3 để mở kỹ năng.'}),...log);
+  body.replaceChildren(top,allList.length?rows:el('div',{class:'qskill-empty',text:'Đón sinh vật về vườn và gắn kết cấp 3 để mở kỹ năng.'}),...log);
  }
 
  return {

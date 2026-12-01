@@ -208,15 +208,15 @@ export function openSnowballMinigame({targets = ['harry', 'ron', 'hermione', 'gi
     el('div', {class: 'xmas-aim-sweet'}),
     marker,
   ]);
-  const status = el('p', {class: 'meta', text: 'Bấm «Ném ngay!» đúng lúc chấm trắng đi vào vùng vàng giữa để trúng tâm (+8 điểm Cúp & +1 Pháo nổ)!'});
+  const status = el('p', {class: 'xmas-mini-note', text: 'Canh chấm trắng vào vùng vàng: +8 điểm Cúp & +1 Pháo nổ.'});
 
-  const throwBtn = button('Ném ngay!', async () => {
+  const throwBtn = button('Ném ngay', async () => {
     if (!running) return;
     running = false;
     cancelAnimationFrame(rafId);
     const hit = isSnowballBullseye(pos);
     throwBtn.disabled = true;
-    status.textContent = hit ? '🎯 Trúng hồng tâm! Đang gửi cú ném vàng...' : '❄ Banh tuyết đang bay...';
+    status.textContent = hit ? 'Trúng hồng tâm!' : 'Banh tuyết đang bay…';
     try {
       await onThrow({target: picked, bullseye: hit});
     } finally {
@@ -294,8 +294,8 @@ export function openCrackerModal({crackers, onPull}) {
   drawCrackerCanvas(canvas, 0);
   const resultBox = el('div', {class: 'xmas-cracker-result', hidden: true});
   const canPull = crackers.pulledToday < crackers.cap && (crackers.count > 0 || crackers.flakes >= crackers.flakeCost);
-  const costNote = crackers.count > 0 ? `Còn ${crackers.count} Pháo nổ` : `Đổi ${crackers.flakeCost} Bông tuyết (đang có ${crackers.flakes})`;
-  const pullBtn = button(crackers.pulledToday >= crackers.cap ? 'Hôm nay đã giật đủ 3 quả' : 'Giật Pháo Nổ!', async () => {
+  const costNote = crackers.count > 0 ? `${crackers.count} pháo` : `Đổi ${crackers.flakeCost} bông (có ${crackers.flakes})`;
+  const pullBtn = button(crackers.pulledToday >= crackers.cap ? 'Đủ 3/3 hôm nay' : 'Giật pháo', async () => {
     pullBtn.disabled = true;
     const t0 = performance.now();
     const anim = (now) => {
@@ -308,7 +308,7 @@ export function openCrackerModal({crackers, onPull}) {
     if (res?.prize) {
       resultBox.hidden = false;
       resultBox.replaceChildren(
-        el('strong', {text: `🎉 ${res.prize.title}`}),
+        el('strong', {text: res.prize.title}),
         el('p', {text: res.prize.line}),
       );
     }
@@ -320,7 +320,10 @@ export function openCrackerModal({crackers, onPull}) {
       iconButton('close', 'Đóng', () => dialog.close(), {class: 'gp-close'}),
     ]),
     canvas,
-    el('p', {class: 'meta', text: `${costNote} · Hôm nay đã giật ${crackers.pulledToday}/${crackers.cap} · 0 Galleons, toàn bộ quà vui Noel.`}),
+    el('div', {class: 'xmas-chips is-center'}, [
+      el('span', {class: 'xmas-pill is-gold', text: costNote}),
+      el('span', {class: 'xmas-pill', text: `Hôm nay ${crackers.pulledToday}/${crackers.cap}`}),
+    ]),
     resultBox,
     el('div', {class: 'gp-actions'}, [pullBtn]),
   ]);
@@ -381,107 +384,163 @@ function snowmanPreviewCanvas(snowman) {
   return canvas;
 }
 
-/** Builds all V27.2 Noel Chain sections to insert cleanly into the Hearth dialog. */
+const SHORT_DATES = Object.freeze({1: '→10/12', 2: '11–17', 3: '18–25', 4: '24–25', 5: '26–31'});
+
+/** Builds compact, mobile-first V27.2 Noel Chain sections for the Hearth dialog. */
 export function renderFestSections(view, {send, notify, onSnowballMinigame, onCrackerPull, onNoelPostcard}) {
   const fest = view?.fest;
   if (!fest) return [];
   const rows = [];
 
-  // 1. 5-Stage Noel Journey Timeline
+  // 1. Compact 5-Stage Horizontal Stepper + 1-line active summary (zero orphan grid holes)
   if (Array.isArray(fest.timeline) && fest.timeline.length) {
-    rows.push(el('div', {class: 'xmas-timeline', role: 'list', 'aria-label': 'Hành trình Giáng sinh 5 chặng'}, fest.timeline.map((step) => (
-      el('div', {class: `xmas-tl-step is-${step.state}`, role: 'listitem'}, [
-        el('small', {text: `Chặng ${step.id} · ${step.dates}`}),
-        el('strong', {text: step.title}),
-        el('span', {text: step.note}),
-      ])
-    ))));
-  }
-
-  // 2. Người Tuyết 4 Nhà card
-  const sm = fest.snowman;
-  if (sm) {
-    const houseName = HOUSE_LABELS[sm.house] || 'HPVN';
-    const nextHint = sm.nextAt ? ` · cần ${sm.nextAt} lượt lên bậc ${sm.stage + 1}` : ' · Đã tối đa!';
-    rows.push(el('div', {class: 'xmas-fest-card'}, [
-      snowmanPreviewCanvas(sm),
-      el('div', {class: 'gp-hero-copy'}, [
-        el('strong', {text: `Người Tuyết Nhà ${houseName} · Bậc ${sm.stage}/${sm.maxStage}`}),
-        el('small', {text: `Đã đắp ${sm.pats} lượt${nextHint} · Bạn bè đắp phụ hôm nay: ${sm.friendPatsToday}/${sm.friendCap}`}),
-      ]),
-      iconButton('care', 'Đắp tuyết hôm nay', () => send({kind: 'snowman'}, (r) => {
-        notify(`⛄ Đắp Người Tuyết bậc ${r.stage}/5! +${r.gift.water}💧 +${r.cup} điểm Cúp${r.crackerEarned ? ' · +1 Pháo Nổ!' : ''}`);
-      }), {text: sm.pattedToday ? 'Mai đắp tiếp' : 'Đắp tuyết', class: sm.pattedToday ? '' : 'primary', disabled: sm.pattedToday}),
+    let pickedId = (fest.timeline.find((s) => s.state === 'active') || fest.timeline[0]).id;
+    const stepButtons = [];
+    const detailBar = el('div', {class: 'xmas-step-bar'});
+    const syncStep = () => {
+      const cur = fest.timeline.find((s) => s.id === pickedId) || fest.timeline[0];
+      for (const btn of stepButtons) btn.setAttribute('aria-pressed', String(Number(btn.dataset.step) === pickedId));
+      detailBar.replaceChildren(
+        el('div', {class: 'xmas-step-copy'}, [
+          el('strong', {text: `Chặng ${cur.id} · ${cur.title}`}),
+          el('small', {text: cur.note}),
+        ]),
+        el('span', {class: `xmas-pill is-state-${cur.state}`, text: cur.dates}),
+      );
+    };
+    for (const step of fest.timeline) {
+      const btn = el('button', {
+        type: 'button',
+        class: `xmas-step-node is-${step.state}`,
+        'data-step': String(step.id),
+        'aria-pressed': String(step.id === pickedId),
+        onclick: () => { pickedId = step.id; syncStep(); },
+      }, [
+        el('b', {text: step.state === 'done' ? '✓' : String(step.id)}),
+        el('small', {text: SHORT_DATES[step.id] || step.dates}),
+      ]);
+      stepButtons.push(btn);
+    }
+    syncStep();
+    rows.push(el('section', {class: 'xmas-journey', 'aria-label': 'Hành trình Giáng sinh 5 chặng'}, [
+      el('div', {class: 'xmas-stepper', role: 'group', 'aria-label': 'Chọn chặng'}, stepButtons),
+      detailBar,
     ]));
   }
 
-  // 3. Đống tuyết & Pháo Nổ Phù Thủy bar
+  // 2. Compact Người Tuyết 4 Nhà card
+  const sm = fest.snowman;
+  if (sm) {
+    const houseName = HOUSE_LABELS[sm.house] || 'HPVN';
+    const pct = sm.nextAt ? Math.min(100, Math.round((sm.pats / Math.max(1, sm.nextAt)) * 100)) : 100;
+    rows.push(el('section', {class: 'xmas-card xmas-snowman-card'}, [
+      el('div', {class: 'xmas-snowman-stage', 'aria-hidden': 'true'}, [snowmanPreviewCanvas(sm)]),
+      el('div', {class: 'xmas-card-main'}, [
+        el('div', {class: 'xmas-card-title'}, [
+          el('strong', {text: `Người Tuyết ${houseName}`}),
+          el('span', {class: 'xmas-pill is-gold', text: `Bậc ${sm.stage}/${sm.maxStage}`}),
+        ]),
+        el('div', {class: 'xmas-bar', 'aria-hidden': 'true'}, [el('i', {style: `width:${pct}%`})]),
+        el('div', {class: 'xmas-chips'}, [
+          el('span', {class: 'xmas-pill', text: sm.nextAt ? `Đắp ${sm.pats}/${sm.nextAt}` : 'Tối đa'}),
+          el('span', {class: 'xmas-pill', text: `Bạn phụ ${sm.friendPatsToday}/${sm.friendCap}`}),
+        ]),
+      ]),
+      button(sm.pattedToday ? 'Mai đắp' : 'Đắp tuyết', () => send({kind: 'snowman'}, (r) => {
+        notify(`Đắp Người Tuyết bậc ${r.stage}/5 · +${r.gift.water} nước · +${r.cup} điểm Cúp${r.crackerEarned ? ' · +1 Pháo nổ' : ''}`);
+      }), {class: `xmas-act-btn${sm.pattedToday ? '' : ' primary'}`, disabled: sm.pattedToday}),
+    ]));
+  }
+
+  // 3. Compact Pháo Nổ Phù Thủy card
   const cr = fest.crackers;
   const dr = fest.drifts;
   if (cr && dr) {
-    const hatLine = cr.hatActive ? ' · 👑 Đang đội Vương miện giấy!' : '';
     const canPull = cr.pulledToday < cr.cap && (cr.count > 0 || cr.flakes >= cr.flakeCost);
-    rows.push(el('div', {class: 'gp-hero elf-wage xmas-cracker-bar'}, [
-      el('div', {class: 'gp-hero-copy'}, [
-        el('strong', {text: `Pháo Nổ Phù Thủy: ${cr.count} quả · ❄ ${cr.flakes} Bông tuyết`}),
-        el('small', {text: `Đống tuyết ngoài vườn: ${dr.today}/${dr.cap} · Giật hôm nay ${cr.pulledToday}/${cr.cap}${hatLine}`}),
+    rows.push(el('section', {class: 'xmas-card xmas-cracker-card'}, [
+      el('div', {class: 'xmas-card-main'}, [
+        el('div', {class: 'xmas-card-title'}, [
+          el('strong', {text: 'Pháo Nổ Phù Thủy'}),
+          ...(cr.hatActive ? [el('span', {class: 'xmas-pill is-gold', text: 'Vương miện'})] : []),
+        ]),
+        el('div', {class: 'xmas-chips'}, [
+          el('span', {class: `xmas-pill${cr.count > 0 ? ' is-gold' : ''}`, text: `${cr.count} pháo`}),
+          el('span', {class: 'xmas-pill', text: `${cr.flakes} bông`}),
+          el('span', {class: 'xmas-pill', text: `Đống ${dr.today}/${dr.cap}`}),
+          el('span', {class: 'xmas-pill', text: `Giật ${cr.pulledToday}/${cr.cap}`}),
+        ]),
       ]),
-      iconButton('chest', 'Giật Pháo Nổ Phù Thủy', () => onCrackerPull?.(cr), {
-        text: cr.pulledToday >= cr.cap ? 'Đủ 3/3' : 'Giật pháo!',
-        class: canPull ? 'primary' : '',
+      button(cr.pulledToday >= cr.cap ? 'Đủ 3/3' : canPull ? 'Giật pháo' : 'Hết pháo', () => onCrackerPull?.(cr), {
+        class: `xmas-act-btn${canPull ? ' primary' : ''}`,
         disabled: !canPull,
       }),
     ]));
   }
 
-  // 4. Stage 2 Snowball Aiming Mini-Game launcher (when Snowball window is open)
+  // 4. Stage 2 Snowball Aiming Mini-Game launcher
   if (view.snow && view.snow.today < view.snow.cap && onSnowballMinigame) {
-    rows.push(el('div', {class: 'gp-hero elf-wage xmas-aim-cta'}, [
-      el('div', {class: 'gp-hero-copy'}, [
-        el('strong', {text: '🎯 Ném Tuyết Canh Tâm (Thưởng Pháo nổ)'}),
-        el('small', {text: `Trúng hồng tâm: +8 điểm Cúp + 1 Pháo Nổ · Đã trúng tâm ${fest.bullseyes || 0} lần`}),
+    rows.push(el('section', {class: 'xmas-card xmas-aim-card'}, [
+      el('div', {class: 'xmas-card-main'}, [
+        el('div', {class: 'xmas-card-title'}, [
+          el('strong', {text: 'Ném Tuyết Canh Tâm'}),
+          el('span', {class: 'xmas-pill is-gold', text: '+8 Cúp · +1 Pháo'}),
+        ]),
+        el('div', {class: 'xmas-chips'}, [
+          el('span', {class: 'xmas-pill', text: `Trúng tâm: ${fest.bullseyes || 0}`}),
+        ]),
       ]),
-      button('Chơi canh tâm', () => onSnowballMinigame(view.snow), {class: 'primary'}),
+      button('Canh tâm', () => onSnowballMinigame(view.snow), {class: 'xmas-act-btn primary'}),
     ]));
   }
 
   // 5. Stage 3 Santa Gnome (18–25/12)
   if (fest.santaGnome?.open) {
-    rows.push(el('div', {class: 'gp-hero elf-wage'}, [
-      el('div', {class: 'gp-hero-copy'}, [
-        el('strong', {text: '🎅 Ma Lùm Mũ Ông Già Noel'}),
-        el('small', {text: fest.santaGnome.caughtToday ? 'Hôm nay đã bắt gọn nó và thu lại nông sản Noel!' : 'Nó đang rình gần bàn tiệc! Chạm ngoài vườn hoặc bấm bắt ngay (+nông sản & +1 Pháo nổ).'}),
+    const done = Boolean(fest.santaGnome.caughtToday);
+    rows.push(el('section', {class: 'xmas-card'}, [
+      el('div', {class: 'xmas-card-main'}, [
+        el('div', {class: 'xmas-card-title'}, [
+          el('strong', {text: 'Ma Lùm Noel'}),
+          el('span', {class: `xmas-pill${done ? ' is-done' : ' is-gold'}`, text: done ? 'Đã bắt' : '+1 Pháo · Nông sản'}),
+        ]),
       ]),
-      button(fest.santaGnome.caughtToday ? 'Đã bắt' : 'Bắt ngay!', () => send({kind: 'santaGnome'}, (r) => {
-        notify(`🎅 Bắt gọn Ma Lùm Noel! +4 Bí ngô, +4 Cúc, +3 Dâu, +1 Pháo Nổ & +${r.cup} điểm Cúp!`);
-      }), {class: fest.santaGnome.caughtToday ? '' : 'primary', disabled: fest.santaGnome.caughtToday}),
+      button(done ? 'Đã bắt' : 'Bắt ngay', () => send({kind: 'santaGnome'}, (r) => {
+        notify(`Bắt gọn Ma Lùm Noel · +4 Bí, +4 Cúc, +3 Dâu, +1 Pháo & +${r.cup} Cúp`);
+      }), {class: `xmas-act-btn${done ? '' : ' primary'}`, disabled: done}),
     ]));
   }
 
   // 6. Stage 5 «5 Điều Ước 2027» (26–30/12)
   if (fest.wishes?.open) {
     const W = fest.wishes;
-    rows.push(el('div', {class: 'xmas-wishes-box'}, [
-      el('p', {class: 'meta', text: `🌟 5 Điều Ước 2027 (26–30/12) · Đã treo ${W.picked.length}/${W.total}${W.badge ? ' · 🏆 Đã nhận Huy hiệu Ước Nguyện + 2 Nước suối thần!' : ' · Treo đủ 5 nhận +2 Nước suối thần'}`}),
+    rows.push(el('section', {class: 'xmas-wishes-box'}, [
+      el('div', {class: 'xmas-sec-head'}, [
+        el('span', {text: '5 Điều Ước 2027'}),
+        el('b', {class: `xmas-pill${W.badge ? ' is-done' : ' is-gold'}`, text: W.badge ? 'Đủ 5/5 · ✓' : `${W.picked.length}/${W.total} · +2 Suối thần`}),
+      ]),
       el('div', {class: 'xmas-wishes-grid'}, W.choices.map((w) => (
         el('div', {class: `xmas-wish-card${w.done ? ' is-done' : ''}`}, [
-          el('div', {class: 'gp-hero-copy'}, [el('strong', {text: w.label}), el('small', {text: w.text})]),
-          button(w.done ? 'Đã treo' : W.todayDone ? 'Mai treo' : 'Treo ước', () => send({kind: 'wish', wishId: w.id}, (r) => {
-            notify(`🌟 Đã treo «${r.label}» (${r.total}/${r.need}) · +10💧 +1✨${r.completedAll ? ' · Đủ 5/5 nhận +2 Nước suối thần!' : ''}`);
-          }), {class: w.done || W.todayDone ? '' : 'primary', disabled: w.done || W.todayDone}),
+          el('div', {class: 'xmas-card-main'}, [
+            el('strong', {text: w.label}),
+            el('small', {text: w.text}),
+          ]),
+          button(w.done ? 'Đã treo' : W.todayDone ? 'Mai treo' : 'Treo', () => send({kind: 'wish', wishId: w.id}, (r) => {
+            notify(`Đã treo «${r.label}» (${r.total}/${r.need})${r.completedAll ? ' · +2 Nước suối thần!' : ''}`);
+          }), {class: `xmas-act-btn${w.done || W.todayDone ? '' : ' primary'}`, disabled: w.done || W.todayDone}),
         ])
       ))),
     ]));
   }
 
-  // 7. Stage 4 & 5: 1-tap Noel 2026 Postcard + 31/12 Sky Fireworks tip
+  // 7. Stage 4 & 5: 1-tap Noel 2026 Postcard
   if ((view.eve || view.newYear) && onNoelPostcard) {
-    rows.push(el('div', {class: 'gp-hero elf-wage'}, [
-      el('div', {class: 'gp-hero-copy'}, [
-        el('strong', {text: '📸 Bưu thiếp Mùa Đông Rừng Cấm 2026'}),
-        el('small', {text: view.newYear ? 'Đêm 31/12 (từ 18h): chạm bầu trời khu vườn để tự tay bắn pháo hoa màu Nhà!' : 'Đóng khung tuyết & huy hiệu Nhà lưu giữ kỷ niệm Noel 2026.'}),
+    rows.push(el('section', {class: 'xmas-card'}, [
+      el('div', {class: 'xmas-card-main'}, [
+        el('div', {class: 'xmas-card-title'}, [
+          el('strong', {text: 'Bưu thiếp Noel 2026'}),
+          ...(view.newYear ? [el('span', {class: 'xmas-pill is-gold', text: '31/12 chạm trời bắn pháo hoa'})] : []),
+        ]),
       ]),
-      button('Chụp bưu thiếp', () => onNoelPostcard(), {class: 'primary'}),
+      button('Chụp', () => onNoelPostcard(), {class: 'xmas-act-btn primary'}),
     ]));
   }
 

@@ -9,7 +9,7 @@
 // points, nine earn the «Áo len bà Weasley» Floo frame), «Dạ vũ Noel» 18–31/12 (twelve ornaments for the house tree,
 // whose size follows the house's share of the points), «Đêm Noel» 24–25/12 (feast at the hearth, bác Hagrid carries a
 // tree, a present with a letter), «Pháo hoa Giao thừa» 31/12 (fireworks at night, the 2027 Floo frame).
-import {el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.0';
+import {el,num,button,closeOnBackdrop} from './ui-utils.mjs?v=27.0';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.0';
 import {fireworks} from './garden-friends.mjs?v=27.0';
 import {FEAST_GROUND, decorOnGround} from './decor-placement-ui.mjs?v=27.0';
@@ -32,7 +32,7 @@ export const HEARTH = {width: 112, height: 120, pivotX: 56, pivotY: 116, bounds:
 export const MANTEL = {x0: 18, x1: 86, y: 58}, FIREBOX = [56, 104]; // Codex report: mantel face (12,48,92,60), egg pivot (56,104)
 const SOCK = {width: 14, height: 20, pivotX: 7, pivotY: 1}, EGG = {width: 22, height: 26, pivotX: 11, pivotY: 25};
 const CROPS = {pumpkin: 'Bí ngô', daisy: 'Cúc trắng', strawberry: 'Dâu tây'};
-const GIFT = {water: '💧', boost: '✨'};
+const GIFT = {water: 'Nước', boost: 'Suối thần'};
 
 // An overlay drawn at the hearth's own spot, shifted by its pivot so it lands at (x, y) on hearth.png.
 const overlay = (id, xy, frame, name, [x, y]) => ({kind: 'elf', id, still: true, xy, flip: false,
@@ -126,7 +126,7 @@ function treeCanvas(stage, ornaments) {
   return canvas;
 }
 
-const giftText = (gift) => Object.entries(gift).map(([k, v]) => `${GIFT[k] || k} ${v}`).join(' ');
+const giftText = (gift) => Object.entries(gift).map(([k, v]) => `+${v} ${GIFT[k] || k}`).join(' · ');
 export const sockTask = (s) => `Nộp ${s.qty} ${CROPS[s.crop] || s.crop}: ${s.label}`;
 const NAMES = {harry: 'Harry', ron: 'Ron', hermione: 'Hermione', ginny: 'Ginny'};
 /** What hanging one really adds: the member's room under the Cúp Nhà day cap, nothing without a house. Hanging stays allowed. */
@@ -150,8 +150,8 @@ export function sockLock(s, chapter, stock = {}) {
 
 /** The hearth panel: the ten vớ, bác Hagrid's letters, the egg's fire, and V27.2 Noel chain. `act` sends action `xmas` and resolves {ok, receipt}. */
 export function createXmasCare({getSnapshot, act, notify, onAudio = null, onPostcard = null}) {
-  const body = el('div', {class: 'elf-care-body'});
-  const dialog = el('dialog', {id: 'xmasCare', class: 'owl-letter elf-care', 'aria-labelledby': 'xmasCareTitle'}, [
+  const body = el('div', {class: 'elf-care-body xmas-body'});
+  const dialog = el('dialog', {id: 'xmasCare', class: 'owl-letter elf-care xmas-care', 'aria-labelledby': 'xmasCareTitle'}, [
     el('div', {class: 'popover-heading'}, [el('h2', {id: 'xmasCareTitle', text: 'Lò sưởi Giáng sinh'}), iconButton('close', 'Đóng', () => dialog.close(), {class: 'gp-close'})]),
     body,
   ]);
@@ -168,7 +168,27 @@ export function createXmasCare({getSnapshot, act, notify, onAudio = null, onPost
     const snap = getSnapshot(), view = snap?.xmas, stock = snap?.garden?.progression?.inventory || {};
     if (!view) { body.replaceChildren(); if (dialog.open) dialog.close(); return; }
     const rows = [];
-    const hero = (title, note, button) => el('div', {class: 'gp-hero elf-wage'}, [el('div', {class: 'gp-hero-copy'}, [el('strong', {text: title}), ...(note ? [el('small', {text: note})] : [])]), button]);
+    const secHead = (title, badge = '', tone = '') => el('div', {class: 'xmas-sec-head'}, [
+      el('span', {text: title}),
+      ...(badge ? [el('b', {class: `xmas-pill${tone ? ` ${tone}` : ''}`, text: badge})] : []),
+    ]);
+    const actBtn = (label, fn, {ready = false, disabled = false, ariaLabel = ''} = {}) => button(label, fn, {
+      class: `xmas-act-btn${ready ? ' primary' : ''}`,
+      disabled,
+      ...(ariaLabel ? {'aria-label': ariaLabel} : {}),
+    });
+    const rowCard = (title, {pill = '', pillTone = '', sub = '', act: btn = null, attrs = {}} = {}) => el('div', {class: 'xmas-card', ...attrs}, [
+      el('div', {class: 'xmas-card-main'}, [
+        el('div', {class: 'xmas-card-title'}, [
+          el('strong', {text: title}),
+          ...(pill ? [el('span', {class: `xmas-pill${pillTone ? ` ${pillTone}` : ''}`, text: pill})] : []),
+        ]),
+        ...(sub ? [el('small', {class: 'xmas-sub', text: sub})] : []),
+      ]),
+      ...(btn ? [btn] : []),
+    ]);
+    const shortLock = (text) => (text === 'Mai mở tiếp' ? 'Mai mở' : text === 'Mai treo tiếp' ? 'Mai treo' : text);
+
     if (view.fest) {
       rows.push(...renderFestSections(view, {
         send,
@@ -180,7 +200,7 @@ export function createXmasCare({getSnapshot, act, notify, onAudio = null, onPost
             await send({kind: 'snowball', target, ...(bullseye ? {bullseye: true} : {})}, (r) => {
               thrown = {target, start: performance.now()};
               onAudio?.(r.bullseye ? 'cracker' : 'snow');
-              notify(`${r.bullseye ? '🎯 Trúng tâm! ' : '❄ '}${r.line} · +${r.cup} điểm Cúp${r.crackerEarned ? ' · +1 Pháo Nổ!' : ''}${r.sweater ? ' · Nhận khung Áo len bà Weasley!' : ''}`);
+              notify(`${r.bullseye ? 'Trúng tâm! ' : ''}${r.line} · +${r.cup} điểm Cúp${r.crackerEarned ? ' · +1 Pháo Nổ!' : ''}${r.sweater ? ' · Nhận khung Áo len bà Weasley!' : ''}`);
             });
           },
         }),
@@ -189,7 +209,7 @@ export function createXmasCare({getSnapshot, act, notify, onAudio = null, onPost
           onPull: async () => {
             const res = await send({kind: 'cracker'}, (r) => {
               onAudio?.('cracker');
-              notify(`🎉 ${r.prize.title}: ${r.prize.line}`);
+              notify(`${r.prize.title}: ${r.prize.line}`);
             });
             return res;
           },
@@ -203,85 +223,132 @@ export function createXmasCare({getSnapshot, act, notify, onAudio = null, onPost
           });
           onAudio?.('owl');
           if (onPostcard) onPostcard(stamped);
-          else notify('📸 Đã tạo Bưu thiếp Mùa Đông Rừng Cấm 2026!');
+          else notify('Đã tạo Bưu thiếp Mùa Đông Rừng Cấm 2026!');
         },
       }));
     }
     if (view.newYear) {
       const N = view.newYear;
-      rows.push(hero(`Pháo hoa Giao thừa · khung Floo «${N.year}»`, '',
-        iconButton('chest', `Nhận khung Pháo hoa ${N.year}`, () => send({kind: 'newyear'}, (r) => notify(`🎆 Đã nhận khung Pháo hoa ${r.year}: đeo trong Khung Floo.`)),
-          {text: N.claimed ? 'Đã nhận' : 'Nhận khung', class: N.claimed || !N.ready ? '' : 'primary', disabled: N.claimed || !N.ready})));
+      rows.push(rowCard('Pháo hoa Giao thừa', {
+        pill: `Khung ${N.year}`,
+        pillTone: 'is-gold',
+        act: actBtn(N.claimed ? 'Đã nhận' : 'Nhận khung', () => send({kind: 'newyear'}, (r) => notify(`Đã nhận khung Pháo hoa ${r.year}: đeo trong Khung Floo.`)),
+          {ready: !N.claimed && N.ready, disabled: N.claimed || !N.ready, ariaLabel: `Nhận khung Pháo hoa ${N.year}`}),
+      }));
     }
     if (view.eve) {
       const E = view.eve;
-      rows.push(hero(`Đêm Noel · quà bí mật ${giftText(E.gift)}`, '',
-        iconButton('letter', 'Nhận quà Đêm Noel', () => send({kind: 'eve'}, (r) => {
-          notify(`🎁 Quà Đêm Noel: ${giftText(r.gift)}`);
+      rows.push(rowCard('Quà Đêm Noel', {
+        pill: giftText(E.gift),
+        pillTone: 'is-gold',
+        act: actBtn(E.claimed ? 'Đã nhận' : 'Nhận quà', () => send({kind: 'eve'}, (r) => {
+          notify(`Quà Đêm Noel: ${giftText(r.gift)}`);
           showHagridLetter({greeting: r.letter.greeting, mode: 'gift', letter: r.letter});
-        }), {text: E.claimed ? 'Đã nhận' : 'Nhận quà', class: E.claimed ? '' : 'primary', disabled: E.claimed})));
+        }), {ready: !E.claimed, disabled: E.claimed, ariaLabel: 'Nhận quà Đêm Noel'}),
+      }));
     }
     if (view.yule) {
       if (view.yule.board) lastBoard = {board: view.yule.board, stage: view.yule.stage, pointsAt: view.yule.points};
       const Y = {...lastBoard, ...view.yule};
       // Between reads, the member's own points since the last read are added to their house's row.
       if (!view.yule.board && lastBoard) Y.board = lastBoard.board.map((b) => (b.house === Y.house ? {...b, points: b.points + Y.points - lastBoard.pointsAt} : b)).sort((a, b) => b.points - a.points);
-      rows.push(el('p', {class: 'meta', text: Y.house
-        ? `Dạ vũ Noel (18–31/12) · cây thông nhà ${Y.houseLabel} · con góp ${num(Y.points)} điểm${Y.points >= Y.championMin ? '' : ` (từ ${Y.championMin} điểm mới nhận Cây thông nhà vô địch)`}`
-        : 'Dạ vũ Noel (18–31/12) · cây thông nhà: cần cấp 20 và nhà trong Floo'}));
+      rows.push(secHead('Dạ vũ Noel', Y.house
+        ? `${Y.houseLabel} · ${num(Y.points)}đ${Y.points >= Y.championMin ? '' : `/${Y.championMin}`}`
+        : 'Cần cấp 20 & Nhà', Y.house ? 'is-gold' : ''));
       if (Y.house) rows.push(treeCanvas(Y.stage ?? 0, Y.ornaments));
       if (Y.board) rows.push(el('ol', {class: 'xmas-board'}, Y.board.map((b) => el('li', b.house === Y.house ? {'aria-current': 'true'} : {}, [el('span', {text: b.label}), el('b', {text: num(b.points)})]))));
-      rows.push(el('p', {class: 'meta', text: `Món trang trí: hôm nay ${Y.today}/${Y.cap}`}));
+      const todoOrn = Y.ornaments.filter((o) => !o.hung);
+      const hungOrn = Y.ornaments.filter((o) => o.hung);
+      rows.push(secHead('Món cây thông', `${hungOrn.length}/${Y.ornaments.length} · Hôm nay ${Y.today}/${Y.cap}`, hungOrn.length === Y.ornaments.length ? 'is-done' : ''));
       const points = ornamentPoints(Y, snap?.houseCup);
-      for (const o of Y.ornaments) {
+      for (const o of todoOrn) {
         const lock = ornamentLock(o, Y, stock);
-        rows.push(hero(`Món ${o.n} · ${o.label}`, o.hung ? `Nộp ${o.qty} ${CROPS[o.crop] || o.crop}` : o.unlocked ? `Nộp ${o.qty} ${CROPS[o.crop] || o.crop} · ${points ? `+${points}` : 0} điểm` : '???',
-          iconButton('chest', `Treo ${o.label}`, () => send({kind: 'ornament', n: o.n}, () => notify(`🎄 Đã treo ${o.label} lên cây thông nhà.`)),
-            {text: lock || 'Treo', class: lock ? '' : 'primary', disabled: Boolean(lock)})));
+        rows.push(rowCard(`#${o.n} ${o.label}`, {
+          pill: o.unlocked && points ? `+${points}đ` : '',
+          pillTone: 'is-gold',
+          sub: o.unlocked ? `Nộp ${o.qty} ${CROPS[o.crop] || o.crop}` : 'Chưa mở khóa',
+          act: actBtn(lock ? shortLock(lock) : 'Treo', () => send({kind: 'ornament', n: o.n}, () => notify(`Đã treo ${o.label} lên cây thông nhà.`)),
+            {ready: !lock, disabled: Boolean(lock), ariaLabel: `Treo ${o.label}`}),
+        }));
+      }
+      if (hungOrn.length) {
+        rows.push(el('details', {class: 'xmas-done-fold'}, [
+          el('summary', {}, [
+            el('span', {text: `Đã treo ${hungOrn.length}/${Y.ornaments.length} món`}),
+            el('b', {class: 'xmas-pill is-done', text: 'Xem'}),
+          ]),
+          el('div', {class: 'xmas-done-grid'}, hungOrn.map((o) => el('span', {class: 'xmas-done-chip', text: `#${o.n} ${o.label}`}))),
+        ]));
       }
     }
     if (view.snow) {
       const S = view.snow, full = S.today >= S.cap;
-      rows.push(el('p', {class: 'meta', text: `Trận ném tuyết (11–17/12) · hôm nay ${S.today}/${S.cap} · mỗi banh tuyết +${S.cup} điểm Cúp Nhà · ${S.sweater ? 'đã có khung Áo len bà Weasley' : `${Math.min(S.throws, S.sweaterAt)}/${S.sweaterAt} tới khung Áo len bà Weasley`}`}));
-      rows.push(el('div', {class: 'gp-actions xmas-snow'}, S.targets.map((id) => iconButton('care', `Ném banh tuyết vào ${NAMES[id] || id}`, () => send({kind: 'snowball', target: id}, (r) => {
+      rows.push(secHead('Trận ném tuyết', `${S.today}/${S.cap} · ${S.sweater ? 'Áo len ✓' : `${Math.min(S.throws, S.sweaterAt)}/${S.sweaterAt} Áo len`}`, S.sweater ? 'is-done' : 'is-gold'));
+      rows.push(el('div', {class: 'xmas-snow-grid'}, S.targets.map((id) => actBtn(full ? 'Mai ném' : NAMES[id] || id, () => send({kind: 'snowball', target: id}, (r) => {
         thrown = {target: id, start: performance.now()};
-        notify(`❄ ${r.line}${r.sweater ? ' · Nhận khung Áo len bà Weasley!' : ''}`);
-      }), {text: full ? 'Mai ném tiếp' : NAMES[id] || id, class: full ? '' : 'primary', disabled: full}))));
+        notify(`${r.line}${r.sweater ? ' · Nhận khung Áo len bà Weasley!' : ''}`);
+      }), {ready: !full, disabled: full, ariaLabel: `Ném banh tuyết vào ${NAMES[id] || id}`}))));
     }
     const ch = view.chapter;
-    if (ch && !ch.open) rows.push(el('p', {class: 'meta', text: `Mười chiếc vớ: đã mở ${ch.socks.filter((s) => s.opened).length}/10${ch.tent ? ' · đã nhận Lều gia tinh' : ''}`}));
+    if (ch && !ch.open) {
+      const done = ch.socks.filter((s) => s.opened).length;
+      rows.push(secHead('10 Chiếc Vớ', `${done}/10${ch.tent ? ' · Lều ✓' : ''}`, ch.tent ? 'is-done' : ''));
+    }
     if (ch?.open) {
-      rows.push(el('p', {class: 'meta', text: `Mười chiếc vớ (tới 10/12) · hôm nay ${ch.today}/${ch.cap} · ${ch.tent ? 'đã nhận Lều gia tinh' : 'đủ 10 vớ nhận Lều gia tinh'}`}));
-      for (const s of ch.socks) {
+      const todoSocks = ch.socks.filter((s) => !s.opened);
+      const openedSocks = ch.socks.filter((s) => s.opened);
+      rows.push(secHead('10 Chiếc Vớ', `${openedSocks.length}/10 · Hôm nay ${ch.today}/${ch.cap}${ch.tent ? ' · Lều ✓' : ''}`, ch.tent ? 'is-done' : 'is-gold'));
+      for (const s of todoSocks) {
         const lock = sockLock(s, ch, stock);
-        rows.push(el('div', {class: 'gp-hero elf-wage', 'data-xmas-sock': String(s.n)}, [
-          el('div', {class: 'gp-hero-copy'}, [el('strong', {text: `Vớ ${s.n} · ${giftText(s.gift)}${s.n === 10 ? ' · Lều gia tinh' : ''}`}), el('small', {text: s.opened || s.unlocked ? sockTask(s) : '???'})]),
-          iconButton('chest', `Mở vớ ${s.n}`, () => send({kind: 'sock', n: s.n}, (r) => {
-            notify(`🧦 Vớ ${r.n}: ${giftText(r.gift)}`);
+        rows.push(rowCard(`Vớ ${s.n}`, {
+          pill: `${giftText(s.gift)}${s.n === 10 ? ' · Lều' : ''}`,
+          pillTone: 'is-gold',
+          sub: s.unlocked ? `${s.qty} ${CROPS[s.crop] || s.crop} · ${s.label}` : 'Chưa mở khóa',
+          attrs: {'data-xmas-sock': String(s.n)},
+          act: actBtn(lock ? shortLock(lock) : 'Mở vớ', () => send({kind: 'sock', n: s.n}, (r) => {
+            notify(`Vớ ${r.n}: ${giftText(r.gift)}`);
             if (r.letter) showHagridLetter({greeting: r.letter.greeting, mode: 'gift', letter: r.letter});
-          }), {text: lock || 'Mở vớ', class: lock ? '' : 'primary', disabled: Boolean(lock)}),
+          }), {ready: !lock, disabled: Boolean(lock), ariaLabel: `Mở vớ ${s.n}`}),
+        }));
+      }
+      if (openedSocks.length) {
+        rows.push(el('details', {class: 'xmas-done-fold'}, [
+          el('summary', {}, [
+            el('span', {text: `Đã mở ${openedSocks.length}/10 chiếc vớ${ch.tent ? ' · Đã nhận Lều gia tinh' : ''}`}),
+            el('b', {class: 'xmas-pill is-done', text: 'Chi tiết'}),
+          ]),
+          el('div', {class: 'xmas-done-grid'}, openedSocks.map((s) => el('span', {class: 'xmas-done-chip', 'data-xmas-sock': String(s.n), text: `Vớ ${s.n} · ${giftText(s.gift)}`}))),
         ]));
       }
     }
     const L = view.letters;
     if (L.read < L.total || !view.egg?.hatched) {
-      rows.push(el('div', {class: 'gp-hero elf-wage'}, [
-        el('div', {class: 'gp-hero-copy'}, [el('strong', {text: `Thư bác Hagrid ${L.read}/${L.total}`}), el('small', {text: L.read >= L.total ? 'Trứng rồng đã nằm trong lò sưởi.' : L.ready ? 'Cú vừa tới!' : 'Mai cú tới tiếp.'})]),
-        iconButton('letter', 'Đọc thư', () => {
+      rows.push(rowCard('Thư bác Hagrid', {
+        pill: `${L.read}/${L.total}`,
+        pillTone: L.ready ? 'is-gold' : L.read >= L.total ? 'is-done' : '',
+        sub: L.read >= L.total ? 'Trứng rồng trong lò sưởi' : L.ready ? 'Cú vừa tới' : 'Mai cú tới tiếp',
+        act: actBtn(L.ready ? 'Nhận thư' : 'Đọc lại', () => {
           if (!L.ready) { const last = L.texts[L.read - 1]; if (last) showHagridLetter({greeting: last.greeting, mode: 'gift', letter: last}); return; }
           send({kind: 'letter'}, (r) => showHagridLetter({greeting: r.letter.greeting, mode: 'gift', letter: r.letter}));
-        }, {text: L.ready ? 'Nhận thư' : 'Đọc lại', class: L.ready ? 'primary' : '', disabled: !L.ready && L.read === 0}),
-      ]));
+        }, {ready: L.ready, disabled: !L.ready && L.read === 0, ariaLabel: 'Đọc thư bác Hagrid'}),
+      }));
     }
     const egg = view.egg;
     if (egg) {
-      rows.push(el('div', {class: 'owl-chest-meter'}, [
-        el('small', {text: egg.hatched ? 'Norbert đã nở!' : 'Trứng rồng'}),
-        el('div', {class: 'gp-meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(egg.need), 'aria-valuenow': String(egg.stokes)}, [el('span', {style: `width:${Math.round(egg.stokes / egg.need * 100)}%`})]),
-        el('b', {text: `${egg.stokes}/${egg.need}`}),
+      const pct = Math.min(100, Math.round((egg.stokes / Math.max(1, egg.need)) * 100));
+      rows.push(el('div', {class: 'xmas-card'}, [
+        el('div', {class: 'xmas-card-main'}, [
+          el('div', {class: 'xmas-card-title'}, [
+            el('strong', {text: egg.hatched ? 'Norbert đã nở' : 'Trứng rồng'}),
+            el('span', {class: `xmas-pill${egg.hatched ? ' is-done' : ' is-gold'}`, text: `${egg.stokes}/${egg.need} ngày`}),
+          ]),
+          el('div', {class: 'xmas-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(egg.need), 'aria-valuenow': String(egg.stokes)}, [
+            el('i', {style: `width:${pct}%`}),
+          ]),
+        ]),
+        ...(egg.hatched ? [] : [actBtn(egg.stokedToday ? 'Mai ủ' : 'Ủ lửa', () => send({kind: 'stoke'}, (r) => notify(r.hatched ? 'Trứng nở rồi! Norbert lạch bạch ra khỏi lò sưởi.' : `Đã ủ lửa · ${r.stokes}/${egg.need} ngày`)),
+          {ready: !egg.stokedToday, disabled: egg.stokedToday, ariaLabel: 'Ủ lửa cho trứng rồng'})]),
       ]));
-      if (!egg.hatched) rows.push(iconButton('care', 'Ủ lửa cho trứng rồng', () => send({kind: 'stoke'}, (r) => notify(r.hatched ? '🐉 Trứng nở rồi! Norbert lạch bạch ra khỏi lò sưởi.' : `🔥 Đã ủ lửa · ${r.stokes}/${egg.need} ngày`)),
-        {text: egg.stokedToday ? 'Mai ủ tiếp' : 'Ủ lửa', class: egg.stokedToday ? '' : 'primary', disabled: egg.stokedToday}));
     }
     body.replaceChildren(...rows);
   }
