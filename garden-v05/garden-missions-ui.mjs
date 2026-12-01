@@ -1,7 +1,7 @@
 // «Nhiệm vụ bác Hagrid» (owner decision 19/10/2026): the server's mission chain
 // (snapshot.missions, action claimMission). One mission at a time; from level 20
 // a chapter of three steps. Only with a wallet: the server checks every step.
-import {$,el,closeOnBackdrop} from './ui-utils.mjs?v=27.0';
+import {$,el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.0';
 import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.0';
 import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.0';
 import {STORY_ART} from './story-keepsake-art.mjs?v=27.0';
@@ -77,18 +77,20 @@ function rewardChips(r,itemIcon){
  return el('div',{class:'mission-gifts'},texts.map((t,i)=>el('span',{class:'mission-gift'},[marks[i],el('span',{text:t})])));
 }
 
-export function createMissions({getSnapshot,claim,claimBacklog,claimEvent,notify,itemIcon}){
+export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEvent,notify,itemIcon}){
  const button=$('missionButton');
  const body=el('div',{class:'mission-body'});
  // A story chapter adds «Hướng dẫn» beside the mission card: one segmented row, shown only then.
- let tab='mission';
- const seg=el('div',{class:'soil-guide-seg',role:'tablist','aria-label':'Nhiệm vụ',hidden:true},[['mission','Nhiệm vụ'],['guide','Hướng dẫn']].map(([id,text])=>el('button',{type:'button',role:'tab','data-tab':id,text,onclick:()=>{tab=id;render();}})));
+ let tab='mission',armedSkipId=null,armTimer=null,skipping=false;
+ const clearArm=()=>{armedSkipId=null;if(armTimer){clearTimeout(armTimer);armTimer=null;}};
+ const seg=el('div',{class:'soil-guide-seg',role:'tablist','aria-label':'Nhiệm vụ',hidden:true},[['mission','Nhiệm vụ'],['guide','Hướng dẫn']].map(([id,text])=>el('button',{type:'button',role:'tab','data-tab':id,text,onclick:()=>{tab=id;clearArm();render();}})));
  const dialog=el('dialog',{id:'missionLetter',class:'owl-letter mission-letter','aria-labelledby':'missionTitle'},[
   el('div',{class:'popover-heading'},[el('h2',{id:'missionTitle',text:'Nhiệm vụ'}),iconButton('close','Đóng',()=>dialog.close(),{class:'gp-close'})]),
   seg,body,
  ]);
  ($('gameShell')||document.body).append(dialog);
  closeOnBackdrop(dialog);
+ dialog.addEventListener('close',clearArm);
 
  function render(){
   const ev=getSnapshot()?.dayEvent,story=Boolean(getSnapshot()?.missions?.current?.letter);
@@ -105,9 +107,41 @@ export function createMissions({getSnapshot,claim,claimBacklog,claimEvent,notify
   // Owner 19/11/2026 «làm lại UI», then «stunning hơn»: the current mission is a quest card (diamond medal, big title, chunky
   // meter, gift chips with the real sprites, chain progress); «Sắp tới» is a path of level medals joined by a line, one
   // cell per stop, all on one 56px column. «Nhận» only when there is a gift; no locked button.
+  if(armedSkipId&&armedSkipId!==m.id)clearArm();
   const action=m.claimable?iconButton('chest',`Nhận quà: ${m.reward.label}`,async()=>{const res=await claim(m.id);if(!res?.ok)return;
    if(res.reward.scene){notify(`Xong chương «${m.title}»: ${res.reward.label}`);render();showHagridLetter(storyScene(m.id,res.reward));return;}
-   notify(`🎁 Xong nhiệm vụ «${m.title}»: ${res.reward.label}!`);render();},{text:'Nhận quà',class:'primary mission-claim','data-claim-mission':m.id}):null;
+   notify(`Xong nhiệm vụ «${m.title}»: ${res.reward.label}!`);render();},{text:'Nhận quà',class:'primary mission-claim','data-claim-mission':m.id}):null;
+  const skipCost=Number.isFinite(m.skipCost)&&m.skipCost>0?m.skipCost:(m.level>=30?100000:m.chapter?75000:50000);
+  const spendable=getSnapshot()?.wallet?.spendable;
+  const shortG=Number.isFinite(spendable)&&spendable<skipCost;
+  const armed=armedSkipId===m.id;
+  const skipAct=!m.claimable&&m.open&&skip?el('div',{class:'mission-skip-row'},[
+   el('button',{
+    type:'button',
+    class:`mission-skip-btn${armed?' is-armed':''}`,
+    disabled:shortG||skipping,
+    'data-skip-mission':m.id,
+    title:shortG?`Cần ${num(skipCost)} G (hiện có ${num(spendable)} G)`:`Trả ${num(skipCost)} G để vượt ngay nhiệm vụ này và nhận quà`,
+    text:skipping?'Đang xử lý…':shortG?`Thiếu G · ${num(skipCost)} G`:armed?`Xác nhận trả ${num(skipCost)} G`:`Vượt ngay · ${num(skipCost)} G`,
+    onclick:async()=>{
+     if(shortG||skipping)return;
+     if(!armed){
+      clearArm();armedSkipId=m.id;
+      armTimer=setTimeout(()=>{armedSkipId=null;if(dialog.open)render();},6000);
+      render();return;
+     }
+     clearArm();skipping=true;render();
+     try{
+      const res=await skip(m.id);
+      if(!res?.ok)return;
+      const rw=res.receipt?.reward||res.reward||m.reward;
+      if(rw?.scene){notify(`Đã vượt chương «${m.title}» (-${num(skipCost)} G): ${rw.label}`);render();showHagridLetter(storyScene(m.id,rw));return;}
+      notify(`Đã vượt «${m.title}» (-${num(skipCost)} G): ${rw?.label||m.reward.label}`);
+     }finally{skipping=false;if(dialog.open)render();}
+    },
+   }),
+   ...(armed?[el('button',{type:'button',class:'mission-skip-cancel',text:'Hủy',onclick:()=>{clearArm();render();}})]:[]),
+  ]):null;
   const letter=m.letter?iconButton('letter',`Đọc thư chương «${m.title}»`,()=>showHagridLetter(storyLetter(m)),{text:'Thư',class:'mission-letter-button'}):null;
   const progress=st=>el('div',{class:'mission-meter'+(st.done?' is-done':'')},[meter(st.current,st.target),el('b',{text:`${st.current}/${st.target}`})]);
   const chain=Math.round(view.claimedCount/Math.max(1,view.totalCount)*100);
@@ -122,6 +156,7 @@ export function createMissions({getSnapshot,claim,claimBacklog,claimEvent,notify
     el('div',{class:'mission-steps'},m.steps.flatMap(st=>[m.chapter?el('small',{class:'mission-step'+(st.done?' is-done':''),text:st.label}):null,progress(st)])),
     el('div',{class:'mission-gift-row'},[el('small',{class:'mission-kicker',text:'Quà'}),rewardChips(m.reward,itemIcon)]),
     action,
+    skipAct,
     el('div',{class:'mission-chain'},[el('small',{text:'Hành trình'}),el('div',{class:'mission-chain-bar'},[el('span',{style:`width:${chain}%`})]),el('b',{text:`${view.claimedCount}/${view.totalCount}`})]),
    ]),
    ...(view.upcoming.length?[el('div',{class:'mission-path'},[el('p',{class:'mission-path-label',text:'Sắp tới'}),...view.upcoming.map(u=>el('div',{class:'mission-stop'},[
