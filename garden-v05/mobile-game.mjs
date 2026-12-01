@@ -24,6 +24,9 @@ import {createGarden,iso,plotCorners,plotCellPosition,clientToWorld} from './sce
 import {elfLine,elfShiftText} from './garden-elves.mjs?v=27.0';
 import {setupCamera} from './camera.mjs?v=27.0';
 import {createPanels} from './progression-panels.mjs?v=27.0';
+import {openGardenRenameDialog,cleanGardenName} from './garden-menu-ui.mjs?v=27.0';
+import {framePostcardView,POSTCARD_VIEW_RATIO} from './garden-postcard.mjs?v=27.0';
+import {GARDEN_STAGES} from './garden-growth.mjs?v=27.0';
 import {$,el,closeOnBackdrop,icon,button,num,duration,hours,realHours,setServerGrowth,plantingAction,serverRefusal,levelUnlockVisual,visualItemIcon} from './ui-utils.mjs?v=27.0';
 import {WATER_CROPS} from './water-crop-art.mjs?v=27.0';
 import {atmosphereConfig,nextAtmosphereMode,weatherConfig,nextWeatherMode} from './garden-atmosphere.mjs?v=27.0';
@@ -227,9 +230,107 @@ function countTap(kind){recordFestivalAction(kind);freeTap(kind);recordOwlQuestA
 // iOS canvases cannot write WebP: the PNG they give is turned into WebP by Floo's upload.
 async function postcardWebp(card){if(!card?.getContext)return null;const w=640,c=document.createElement('canvas');c.width=w;c.height=Math.round(card.height*w/card.width);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(card,0,0,c.width,c.height);return new Promise(r=>c.toBlob(b=>r(b),'image/webp',0.55));}
 function shareToFloo(card){audio.play('owl');return (hpvnNonce?postcardWebp(card).catch(()=>null):Promise.resolve(null)).then(image=>hpvnBridge.shareGardenToFloo({state,stage:renderer?.growthStage?.(),atmosphere:atmosphereConfig(atmosphereMode),weather:weatherConfig(weatherMode),event:eventConfig(eventMode),keeperTitle:currentKeeperTitle().badge,totalAffinity:currentAffinitySummary().totalAffinityLevels,sendToFloo:hpvnNonce?text=>wallet.host('floo-share',image?{text:'',image}:{text}):null,image})).then(r=>{if(r?.floo||r?.copied)countTap('shareFloo');return r;});}
+let customPostcardShot=null;
+const customNameKey=()=>`hagrid.garden.customName:${wallet?.snapshot?.profile?.username||session}`;
+function readLocalGardenName(){try{return cleanGardenName(gardenStorage.getItem(customNameKey())||'');}catch{return '';}}
+function writeLocalGardenName(name){try{if(name)gardenStorage.setItem(customNameKey(),name);else gardenStorage.removeItem(customNameKey());}catch{}}
+function getOwnGardenName(){const sv=connected&&walletReady&&typeof wallet?.snapshot?.gardenName==='string'?cleanGardenName(wallet.snapshot.gardenName):'';return sv||readLocalGardenName();}
+function activeGardenName(){return activeTourSnapshot?(activeTourSnapshot.tour?.gardenName||''):getOwnGardenName();}
+function syncGardenTitleReadout(){const stage=renderer?.growthStage?.();const nm=activeGardenName();if($('gardenStageName'))$('gardenStageName').textContent=nm||stage?.name||'Khu Vườn Hagrid';}
+async function saveCustomGardenName(nextRaw){
+ const clean=cleanGardenName(nextRaw);
+ const doneText=clean?`Đã đặt tên khu vườn: «${clean}».`:'Đã đưa tên khu vườn về mặc định.';
+ if(connected&&walletReady){
+  if(busy)throw Error('Đang xử lý thao tác khác, thử lại sau giây lát.');
+  busy=true;
+  try{
+   const before=state;
+   await wallet.act({action:'renameGarden',name:clean});
+   writeLocalGardenName(clean);
+   acceptWallet(before,'',false);
+   syncGardenTitleReadout();
+   panels?.invalidatePostcard?.();
+   panels?.refresh?.();
+   message(doneText);
+   return true;
+  }catch(e){
+   if(e?.reason==='unknown-action'||/không được hỗ trợ/i.test(String(e?.message||''))){
+    writeLocalGardenName(clean);
+    syncGardenTitleReadout();
+    panels?.invalidatePostcard?.();
+    panels?.refresh?.();
+    message(clean?`Đã đặt tên «${clean}» (xem trước trên máy này · sẽ lưu máy chủ sau khi phát hành API mới).`:'Đã đưa tên khu vườn về mặc định trên máy này.');
+    return true;
+   }
+   throw e;
+  }finally{busy=false;}
+ }
+ writeLocalGardenName(clean);
+ syncGardenTitleReadout();
+ panels?.invalidatePostcard?.();
+ panels?.refresh?.();
+ message(doneText);
+ return true;
+}
+function openRenameGarden(){
+ if(activeTourSnapshot){message('Chỉ đặt tên được cho khu vườn của chính mình.');return;}
+ openGardenRenameDialog({currentName:getOwnGardenName(),stageName:renderer?.growthStage?.()?.name||'Khu Vườn Hagrid',onSave:saveCustomGardenName});
+}
+function postcardPresets(){
+ const stage=renderer?.growthStage?.();
+ const hut=map.objects?.find(o=>o.id==='hut');
+ const list=[{label:'Toàn cảnh',move:()=>camera?.overview()}];
+ if(hut)list.push({label:'Lều Hagrid',move:()=>{const [x,y]=iso(hut.col,hut.row);camera?.centerAt(x,y-20,1.25);}});
+ list.push({label:'Thửa cây',move:()=>camera?.focusPlot(selectedPlot)});
+ if((state?.level||1)>=30)list.push({label:'Vườn Bí',move:()=>focusPumpkinYard()});
+ if(stage?.pond)list.push({label:'Bờ hồ',move:()=>{const [x,y]=iso(14,15.5);camera?.centerAt(x,y-20,1.15);}});
+ return list;
+}
+async function capturePostcardRect(rect){
+ const {captureView,centeredFrame}=contestKit||await import('./garden-contest.mjs?v=27.0');
+ draw();
+ const vp=$('cameraViewport'),world=$('world');
+ if(!vp||!world)return null;
+ let frame=rect;
+ if(!frame){
+  const vr=vp.getBoundingClientRect(),f=centeredFrame(vr.width,vr.height,POSTCARD_VIEW_RATIO);
+  frame={...f,left:vr.left+f.left,top:vr.top+f.top};
+ }
+ return captureView(vp,world,frame);
+}
+async function pickPostcardAngle(){
+ panels?.close?.();
+ const rect=await framePostcardView({
+  presets:postcardPresets(),
+  onJump:move=>camera?.glide?.(move,420),
+  onZoom:factor=>camera?.zoom?.(factor),
+ });
+ if(rect){
+  try{
+   const shot=await capturePostcardRect(rect);
+   if(shot){
+    customPostcardShot={canvas:shot,label:'Góc tự chọn trên vườn'};
+    audio.play('owl');
+    message('Đã chụp góc vườn yêu thích! Bấm «Khoe lên Mạng Floo» hoặc «Lưu ảnh PNG».');
+   }
+  }catch{message('Không chụp được góc vừa chọn; thử lại nhé.');}
+ }
+ panels?.invalidatePostcard?.();
+ panels?.show?.('postcard');
+}
+async function snapCurrentPostcardAngle(){
+ try{
+  const shot=await capturePostcardRect(null);
+  if(!shot)return null;
+  customPostcardShot={canvas:shot,label:'Góc camera hiện tại'};
+  audio.play('owl');
+  return customPostcardShot;
+ }catch{message('Không chụp được góc hiện tại; thử lại nhé.');return null;}
+}
+function resetPostcardAngle(){customPostcardShot=null;}
 function openPostcard(){return panels?.show('postcard');}
 // Called when the Bưu thiếp tab of Hồ sơ opens; null until the scene is drawn.
-function postcardOptions(){if(!loaded)return null;audio.play('owl');draw();return {onSaved:()=>countTap('postcard'),canvas:$('world'),state:{...(activeTourSnapshot?.state||state),decorations:currentDecorations()||state.decorations},stage:renderer?.growthStage?.(),atmosphere:atmosphereConfig(activeTourSnapshot?.atmosphereMode||atmosphereMode),weather:weatherConfig(activeTourSnapshot?.weatherMode||weatherMode),event:eventConfig(activeTourSnapshot?.eventMode||eventMode),playerName:activeTourSnapshot?activeTourSnapshot.tour.ownerName:($('playerName')?.textContent||'Người làm vườn'),keeperTitle:activeTourSnapshot?activeTourSnapshot.tour.keeperTitle:currentKeeperTitle().badge,totalAffinity:currentAffinitySummary().totalAffinityLevels,onShareFloo:shareToFloo,notify:message};}
+function postcardOptions(){if(!loaded)return null;audio.play('owl');draw();return {onSaved:()=>countTap('postcard'),canvas:$('world'),shotCanvas:customPostcardShot?.canvas||null,shotLabel:customPostcardShot?.label||'',state:{...(activeTourSnapshot?.state||state),decorations:currentDecorations()||state.decorations},stage:renderer?.growthStage?.(),atmosphere:atmosphereConfig(activeTourSnapshot?.atmosphereMode||atmosphereMode),weather:weatherConfig(activeTourSnapshot?.weatherMode||weatherMode),event:eventConfig(activeTourSnapshot?.eventMode||eventMode),playerName:activeTourSnapshot?activeTourSnapshot.tour.ownerName:($('playerName')?.textContent||'Người làm vườn'),gardenName:activeGardenName(),keeperTitle:activeTourSnapshot?activeTourSnapshot.tour.keeperTitle:currentKeeperTitle().badge,totalAffinity:currentAffinitySummary().totalAffinityLevels,onPickAngle:pickPostcardAngle,onSnapCurrent:snapCurrentPostcardAngle,onResetAngle:resetPostcardAngle,onRenameGarden:activeTourSnapshot?null:openRenameGarden,onShareFloo:shareToFloo,notify:message};}
 function toastAction({label,run}){const b=document.createElement('button');b.type='button';b.className='toast-action';b.textContent=label;b.onclick=()=>{const box=$('toast');box.classList.remove('visible');if(box.matches?.(':popover-open'))try{box.hidePopover();}catch{}run();};return b;}
 // One confirmed decoration change (place, move, turn, stash) can be undone once from its toast.
 function offerDecorUndo(prior,itemId,text){const undo=decorUndoFields(prior,currentDecorations(),itemId);message(text,null,undo&&{label:'Hoàn tác',run:()=>undoDecor(undo)});}
@@ -346,9 +447,10 @@ function openTrade(){openTradeHall({client:wallet,snapshot:()=>wallet.snapshot,i
 function stopTour(){
  if(!activeTourSnapshot||activeTourSnapshot.tour.contest)return;
  flooBurst();
- activeTourSnapshot=null;visitQueue=[];
+ activeTourSnapshot=null;visitQueue=[];customPostcardShot=null;
  audio.play('care');
  syncTourBanner();
+ syncGardenTitleReadout();
  camera?.overview();
  refresh();
  message('🏡 Đã trở về khu vườn của con.');
@@ -1078,7 +1180,7 @@ function bindGoalPress(chip){
 }
 function tickTimers(){const now=logical();document.querySelectorAll('[data-until]').forEach(e=>{const remaining=Number(e.dataset.until)-now;e.textContent=remaining<=0?'Sẵn sàng nhận':(e.dataset.prefix||'')+duration(remaining);e.classList.toggle('ready-text',remaining<=0);});document.querySelectorAll('[data-ready-button]').forEach(e=>e.disabled=Number(e.dataset.readyButton)>now);}
 // In HPVN the member's garden is the server's: draw nothing until it arrives (no placeholder garden, no ground built twice).
-function draw(clock=performance.now()){if(hpvnNonce&&!walletReady)return;const renderState=activeTourSnapshot?activeTourSnapshot.state:state;const renderAtmo=activeTourSnapshot?activeTourSnapshot.atmosphereMode:atmosphereMode;const renderWeather=activeTourSnapshot?activeTourSnapshot.weatherMode:weatherMode;const renderEarnedRot=activeTourSnapshot?activeTourSnapshot.decorationRotations:{...(state?.decorationRotations||{}),...earnedDecorRotations};renderer?.render(renderState,{friendsKit,xmasKit,xmas:activeTourSnapshot?activeTourSnapshot.visit?.xmas||null:connected&&walletReady?wallet.snapshot?.xmas:null,visitSnowman:activeTourSnapshot?activeTourSnapshot.visit?.snowman||null:null,allFriends:query.get('friends')==='all',labelScale:1/(camera?.scale?.()||1),norbert:!activeTourSnapshot&&connected&&walletReady&&!!wallet.snapshot?.mood?.norbert,elfWork:activeTourSnapshot?[]:(connected&&walletReady?wallet.snapshot?.elves?.jobs?.map(j=>j.kind):null)||[],selectedPlot,line:activeTourSnapshot?[]:mode==='plant'?chosen():[],now:Date.now(),clock:(!motionEnabled||motionMedia.matches)?0:clock,animationClock:clock,propsVisible,grid,gardenName,plotNames,decorations:currentDecorations(),decorationRotations:renderEarnedRot,creatureFacings:currentCreatureFacings(),creatureAffinities:currentCreatureAffinities(),creatureCoats:currentCreatureCoats(),winter:currentWinter(),winterKit,previewDecoration,previewLayout,atmosphereMode:renderAtmo,weatherMode:renderWeather,eventMode:activeTourSnapshot?.eventMode||eventMode,fire:currentFire(),duty:dutyRender(),gnomes:gnomeRender(),pumpkin:pumpkinRender(),works:worksRender(),guest:guestRender(),nightPond:nightRender(),shelf:shelfRender(),skillMarks:currentSkillMarks(),tiredPlots:tiredPlots(currentSoil()),pond:activeTourSnapshot?activeTourSnapshot.visit?.pond||null:currentPond(),orchard:activeTourSnapshot?activeTourSnapshot.visit?.orchard||null:connected&&walletReady?wallet.snapshot?.orchard||null:null,...(activeTourSnapshot?{}:tutorialRenderOptions())});placeTutorialBubble();if(hpvnNonce&&walletReady&&!gardenShown&&renderer?.groundShown?.()){gardenShown=true;requestAnimationFrame(()=>parent.postMessage({channel:'hpvn-game',nonce:hpvnNonce,action:'shown'},'*'));}const stage=renderer?.growthStage?.();if(stage&&(!connected||walletReady)&&stage.id!==lastGardenStage){const previous=lastGardenStage;lastGardenStage=stage.id;$('gardenStageName').textContent=stage.name;$('plotsButton').title='Giai đoạn '+stage.id+'/6 · '+stage.name;if(!activeTourSnapshot&&previous&&stage.id>previous){camera?.overview();message('Khu vườn đã mở rộng · '+stage.name+'.');}}}
+function draw(clock=performance.now()){if(hpvnNonce&&!walletReady)return;const renderState=activeTourSnapshot?activeTourSnapshot.state:state;const renderAtmo=activeTourSnapshot?activeTourSnapshot.atmosphereMode:atmosphereMode;const renderWeather=activeTourSnapshot?activeTourSnapshot.weatherMode:weatherMode;const renderEarnedRot=activeTourSnapshot?activeTourSnapshot.decorationRotations:{...(state?.decorationRotations||{}),...earnedDecorRotations};renderer?.render(renderState,{friendsKit,xmasKit,xmas:activeTourSnapshot?activeTourSnapshot.visit?.xmas||null:connected&&walletReady?wallet.snapshot?.xmas:null,visitSnowman:activeTourSnapshot?activeTourSnapshot.visit?.snowman||null:null,allFriends:query.get('friends')==='all',labelScale:1/(camera?.scale?.()||1),norbert:!activeTourSnapshot&&connected&&walletReady&&!!wallet.snapshot?.mood?.norbert,elfWork:activeTourSnapshot?[]:(connected&&walletReady?wallet.snapshot?.elves?.jobs?.map(j=>j.kind):null)||[],selectedPlot,line:activeTourSnapshot?[]:mode==='plant'?chosen():[],now:Date.now(),clock:(!motionEnabled||motionMedia.matches)?0:clock,animationClock:clock,propsVisible,grid,gardenName,plotNames,decorations:currentDecorations(),decorationRotations:renderEarnedRot,creatureFacings:currentCreatureFacings(),creatureAffinities:currentCreatureAffinities(),creatureCoats:currentCreatureCoats(),winter:currentWinter(),winterKit,previewDecoration,previewLayout,atmosphereMode:renderAtmo,weatherMode:renderWeather,eventMode:activeTourSnapshot?.eventMode||eventMode,fire:currentFire(),duty:dutyRender(),gnomes:gnomeRender(),pumpkin:pumpkinRender(),works:worksRender(),guest:guestRender(),nightPond:nightRender(),shelf:shelfRender(),skillMarks:currentSkillMarks(),tiredPlots:tiredPlots(currentSoil()),pond:activeTourSnapshot?activeTourSnapshot.visit?.pond||null:currentPond(),orchard:activeTourSnapshot?activeTourSnapshot.visit?.orchard||null:connected&&walletReady?wallet.snapshot?.orchard||null:null,...(activeTourSnapshot?{}:tutorialRenderOptions())});placeTutorialBubble();if(hpvnNonce&&walletReady&&!gardenShown&&renderer?.groundShown?.()){gardenShown=true;requestAnimationFrame(()=>parent.postMessage({channel:'hpvn-game',nonce:hpvnNonce,action:'shown'},'*'));}const stage=renderer?.growthStage?.();if(stage&&(!connected||walletReady)&&stage.id!==lastGardenStage){const previous=lastGardenStage;lastGardenStage=stage.id;syncGardenTitleReadout();$('plotsButton').title='Giai đoạn '+stage.id+'/'+GARDEN_STAGES.length+' · '+stage.name;if(!activeTourSnapshot&&previous&&stage.id>previous){camera?.overview();message('Khu vườn đã mở rộng · '+stage.name+'.');}}}
 const elfTaps={};
 // Knits (and so the wage box) open with Giỏ đan của Hermione.
 const ELF_CARE_LEVEL=DB.recipes.find(r=>r.id==='elf_sock').level;
@@ -1091,7 +1193,7 @@ function openVisualLayout(){
   preview:val=>{previewLayout=val;draw();},
  });
 }
-panels=createPanels({storeAllDecor:connected?()=>storeAllDecor():null,getKeepsakes:keepsakeView,openGuide:openSoilGuide,setDefaultDecorVisibility,placeDefault:(id,label)=>{panels.close();openDefaultDecoration({id,label});},getGuide:guideState,E,items,labels,layoutSlots,decorAssets,getDecorations:currentDecorations,openDecorate:openDecoration,quickRotateDecor:async(itemId,facing)=>{const spot=decorSpot(currentDecorations(),itemId),blocked=spot&&decorSpotProblem(spot[0],spot[1],{map,stage:renderer?.growthStage?.(),state,decorations:currentDecorations(),itemId,facing,asset:decorAssets.get(itemId),iso,assetOf:id=>decorAssets.get(id)});if(blocked){message(`Không xoay tại chỗ được: ${blocked} Bấm «Đặt» để dời món sang chỗ khác.`);return;}const prior=structuredClone(currentDecorations()??{});localDecorRotations[itemId]=facing;persistPrefs();audio.play('rotate');recordFestivalAction('rotate');wizard?.recordQuestAction?.('rotate');const at=decorSpot(currentDecorations(),itemId);if(wallet&&at){try{const before=state;await wallet.act({action:'placeDecoration',...decorPlaceFields(prior,itemId,at,facing)});acceptWallet(before,'',false);}catch(e){showRefusal(e);return;}}syncHudV20Buttons();draw();const turned=`Đã xoay sang ${facing==='right'?'Góc nhìn qua phải ↗':'Góc hiện tại ↖'}.`;if(wallet&&at)offerDecorUndo(prior,itemId,turned);else message(turned);},getEarnedDecorRotations:()=>({...state?.decorationRotations,...earnedDecorRotations}),rotateEarnedDecoration,getCreatureFacings:currentCreatureFacings,rotateCreatureFacing,getAffinityMap:()=>currentAffinitySummary().bySpeciesMap,openVisualLayout,openDecorDock:()=>{panels.close();setMode('build');workTrays.selectDecor(null);},getPostcard:postcardOptions,getAtmosphere:()=>atmosphereConfig(atmosphereMode),cycleAtmosphere,onSetAtmosphere:setAtmosphere,getWeather:()=>weatherConfig(weatherMode),cycleWeather,onSetWeather:setWeather,getEvent:()=>eventConfig(eventMode),onApplyEventTheme:applyEventTheme,onClaimEventMilestone:handleClaimEventMilestone,onClaimDailyQuest:handleClaimDailyQuest,onClaimGrandChest:handleClaimGrandChest,onPetCreature:handlePetCreature,onClaimAffinityGift:handleClaimAffinityGift,getActiveTourId:()=>activeTourSnapshot?.tour?.id||null,startTour,stopTour,helpTour,memberVisits:connected?close=>renderMemberVisits({level:state.level,helpers:wallet?.snapshot?.helpers||[],mailUnread:wallet?.snapshot?.mailUnread||0,mailRecent:wallet?.snapshot?.mailRecent||[],giftsWaiting:wallet?.snapshot?.giftsWaiting||0,openMail:()=>{close();openMail();},asks:state.level>=GIFT_LEVEL?askTab:null,load:data=>wallet.visit(data),onVisit:(uid,queue)=>{close();startVisit(uid,queue);}}):null,getAchievementExtra,openHagridWork:connected?()=>{panels.close();hagridWork.open();guideEvent('panel:work');}:null,openElfCare:connected?()=>{panels.close();openElfCare();}:null,openQuickSkills:connected?()=>{panels.close();openQuickSkills();}:null,openEndgame:connected?()=>{panels.close();openEndgame();}:null,openTrade:connected?()=>{panels.close();openTrade();}:null,canSaleAcp:()=>Boolean(connected&&walletReady&&wallet.snapshot?.saleAdmin),openSaleAcp:()=>{panels.close();saleAcp.open();},onSelectTitle:handleSelectTitle,onClaimAchievement:handleClaimAchievement,getSoundEnabled:()=>audio.enabled,toggleAudio,shareToFloo,getState:()=>state,getGardenStage:()=>renderer?.growthStage?.(),run,notify:message,selectCrop,selectCreature,focusPlot,camera,getSelection:()=>({selectedPlot,cells:chosen(),seed,species}),getSession:()=>({session,qa,saveAvailable,saveProblem,connected,isPreview:!!wallet?.isPreview}),getSupplies:currentSupplies,getGalleons,openStore:f=>openStore(f),openProfile:connected?null:()=>{panels.close();profileUI.show();},openHagridLetter:()=>openHagridLetter('keepsake'),replayTutorial,switchSession,exportSave,getViewPreferences:()=>({motionEnabled,systemReducedMotion:motionMedia.matches,propsVisible,grid,gardenName,plotNames,autoZoom}),toggleMotion:()=>{if(motionMedia.matches)return false;motionEnabled=!motionEnabled;persistPrefs();syncMotionPreference();draw();return motionEnabled;},toggleProps:()=>{propsVisible=!propsVisible;persistPrefs();draw();return propsVisible;},toggleGrid:()=>{grid=!grid;persistPrefs();draw();return grid;},toggleGardenName:()=>{gardenName=!gardenName;persistPrefs();draw();return gardenName;},togglePlotNames:()=>{plotNames=!plotNames;persistPrefs();draw();return plotNames;},toggleAutoZoom:()=>{autoZoom=!autoZoom;persistPrefs();return autoZoom;},tickTimers,exportPlaytest:playtest.enabled?exportPlaytest:null});
+panels=createPanels({storeAllDecor:connected?()=>storeAllDecor():null,getKeepsakes:keepsakeView,openGuide:openSoilGuide,setDefaultDecorVisibility,placeDefault:(id,label)=>{panels.close();openDefaultDecoration({id,label});},getGuide:guideState,E,items,labels,layoutSlots,decorAssets,getDecorations:currentDecorations,openDecorate:openDecoration,quickRotateDecor:async(itemId,facing)=>{const spot=decorSpot(currentDecorations(),itemId),blocked=spot&&decorSpotProblem(spot[0],spot[1],{map,stage:renderer?.growthStage?.(),state,decorations:currentDecorations(),itemId,facing,asset:decorAssets.get(itemId),iso,assetOf:id=>decorAssets.get(id)});if(blocked){message(`Không xoay tại chỗ được: ${blocked} Bấm «Đặt» để dời món sang chỗ khác.`);return;}const prior=structuredClone(currentDecorations()??{});localDecorRotations[itemId]=facing;persistPrefs();audio.play('rotate');recordFestivalAction('rotate');wizard?.recordQuestAction?.('rotate');const at=decorSpot(currentDecorations(),itemId);if(wallet&&at){try{const before=state;await wallet.act({action:'placeDecoration',...decorPlaceFields(prior,itemId,at,facing)});acceptWallet(before,'',false);}catch(e){showRefusal(e);return;}}syncHudV20Buttons();draw();const turned=`Đã xoay sang ${facing==='right'?'Góc nhìn qua phải ↗':'Góc hiện tại ↖'}.`;if(wallet&&at)offerDecorUndo(prior,itemId,turned);else message(turned);},getEarnedDecorRotations:()=>({...state?.decorationRotations,...earnedDecorRotations}),rotateEarnedDecoration,getCreatureFacings:currentCreatureFacings,rotateCreatureFacing,getAffinityMap:()=>currentAffinitySummary().bySpeciesMap,openVisualLayout,openDecorDock:()=>{panels.close();setMode('build');workTrays.selectDecor(null);},getPostcard:postcardOptions,getAtmosphere:()=>atmosphereConfig(atmosphereMode),cycleAtmosphere,onSetAtmosphere:setAtmosphere,getWeather:()=>weatherConfig(weatherMode),cycleWeather,onSetWeather:setWeather,getEvent:()=>eventConfig(eventMode),onApplyEventTheme:applyEventTheme,onClaimEventMilestone:handleClaimEventMilestone,onClaimDailyQuest:handleClaimDailyQuest,onClaimGrandChest:handleClaimGrandChest,onPetCreature:handlePetCreature,onClaimAffinityGift:handleClaimAffinityGift,getActiveTourId:()=>activeTourSnapshot?.tour?.id||null,startTour,stopTour,helpTour,memberVisits:connected?close=>renderMemberVisits({level:state.level,helpers:wallet?.snapshot?.helpers||[],mailUnread:wallet?.snapshot?.mailUnread||0,mailRecent:wallet?.snapshot?.mailRecent||[],giftsWaiting:wallet?.snapshot?.giftsWaiting||0,openMail:()=>{close();openMail();},asks:state.level>=GIFT_LEVEL?askTab:null,load:data=>wallet.visit(data),onVisit:(uid,queue)=>{close();startVisit(uid,queue);}}):null,getAchievementExtra,openHagridWork:connected?()=>{panels.close();hagridWork.open();guideEvent('panel:work');}:null,openElfCare:connected?()=>{panels.close();openElfCare();}:null,openQuickSkills:connected?()=>{panels.close();openQuickSkills();}:null,openEndgame:connected?()=>{panels.close();openEndgame();}:null,openTrade:connected?()=>{panels.close();openTrade();}:null,canSaleAcp:()=>Boolean(connected&&walletReady&&wallet.snapshot?.saleAdmin),openSaleAcp:()=>{panels.close();saleAcp.open();},getGardenName:activeGardenName,openRenameGarden:()=>openRenameGarden(),onSelectTitle:handleSelectTitle,onClaimAchievement:handleClaimAchievement,getSoundEnabled:()=>audio.enabled,toggleAudio,shareToFloo,getState:()=>state,getGardenStage:()=>renderer?.growthStage?.(),run,notify:message,selectCrop,selectCreature,focusPlot,camera,getSelection:()=>({selectedPlot,cells:chosen(),seed,species}),getSession:()=>({session,qa,saveAvailable,saveProblem,connected,isPreview:!!wallet?.isPreview}),getSupplies:currentSupplies,getGalleons,openStore:f=>openStore(f),openProfile:connected?null:()=>{panels.close();profileUI.show();},openHagridLetter:()=>openHagridLetter('keepsake'),replayTutorial,switchSession,exportSave,getViewPreferences:()=>({motionEnabled,systemReducedMotion:motionMedia.matches,propsVisible,grid,gardenName,plotNames,autoZoom}),toggleMotion:()=>{if(motionMedia.matches)return false;motionEnabled=!motionEnabled;persistPrefs();syncMotionPreference();draw();return motionEnabled;},toggleProps:()=>{propsVisible=!propsVisible;persistPrefs();draw();return propsVisible;},toggleGrid:()=>{grid=!grid;persistPrefs();draw();return grid;},toggleGardenName:()=>{gardenName=!gardenName;persistPrefs();draw();return gardenName;},togglePlotNames:()=>{plotNames=!plotNames;persistPrefs();draw();return plotNames;},toggleAutoZoom:()=>{autoZoom=!autoZoom;persistPrefs();return autoZoom;},tickTimers,exportPlaytest:playtest.enabled?exportPlaytest:null});
 const hagridWork=createHagridWork({getSnapshot:()=>(connected&&walletReady?wallet.snapshot:null),deliver:orderId=>serverClaim({action:'deliverOrder',orderId}),challenge:fields=>serverClaim({action:'challenge',...fields}),setFrame:async frameKey=>{try{return await wallet.frame(frameKey);}catch(e){showRefusal(e);return {ok:false};}},items,notify:message});
 // Admin-only: the ACP module loads when an admin first opens it (25.0 speed budget).
 const saleAcp={open(){import('./garden-sale-acp-ui.mjs?v=27.0').then(m=>{saleAcp.open=m.createSaleAcp({call:data=>wallet.sales(data),notify:message}).open;saleAcp.open();}).catch(e=>message('Không mở được ACP: '+e.message));}};
@@ -1401,7 +1503,7 @@ function openContestSubmit(returnFocus){if(!walletReady)return;contestKit.openCo
 // var: acceptWallet can run before this line is reached (see serverOffset).
 var walletFresh=false,cacheTimer=0;
 function saveGardenCache(){if(contest||!wallet?.host)return;clearTimeout(cacheTimer);cacheTimer=setTimeout(()=>wallet.host('garden-save',{v:RELEASE_ID,snapshot:wallet.snapshot}),3000);}
-function acceptWallet(before,text,showLevelChange=true){state=wallet.snapshot.garden.progression;const first=!walletReady;walletReady=true;if(first)adoptServerScene();syncDaily();syncFireNotice();syncDuty();syncXmas();syncSkills();if(walletFresh){syncHelpers(text);saveGardenCache();}const juiceEvents=renderer?.react?.(before,state)||[];refresh();if(showLevelChange)showRewards(before,state,juiceEvents);panels?.refresh();if(showLevelChange&&state.level>before.level)celebrate(before.level,state.level);$('walletValue').textContent=num(wallet.snapshot.wallet.spendable);$('galleonCounter').hidden=false;syncSupplies();const p=wallet.snapshot.profile;$('playerName').textContent=p.username||'Thành viên thử nghiệm';$('avatarButton').title=WALLET_TEXT.avatar;if(avatarSrc(p.avatarUrl)){$('avatarGlyph').replaceChildren(el('img',{src:avatarSrc(p.avatarUrl),onerror:e=>e.target.remove(),alt:'Avatar '+(p.username||'thành viên'),style:'width:28px;height:28px;border-radius:50%;object-fit:cover'}));}$('levelButton').title=WALLET_TEXT.title;missions.sync();hagridWork.sync();elfCare?.sync();quickSkills?.sync();endgamePanel?.sync();const readySkills=(wallet.snapshot?.skills?.creatures||[]).filter(c=>!c.passive&&!c.blocked&&c.left>0).length+(wallet.snapshot?.skills?.norbert&&!wallet.snapshot.skills.norbert.blocked&&wallet.snapshot.skills.norbert.left>0?1:0);if($('quickSkillsButton')){$('quickSkillsButton').hidden=false;$('quickSkillsButton').textContent=readySkills>0?`Nhờ thú (${readySkills})`:'Nhờ thú';}const elfText=elfShiftText(wallet.snapshot.receipt?.elfJobs);if(text||elfText)message([text,elfText].filter(Boolean).join(' · '));if(!tutorialChecked&&walletFresh)setupTutorial();if(contest)syncContest();}
+function acceptWallet(before,text,showLevelChange=true){state=wallet.snapshot.garden.progression;const first=!walletReady;walletReady=true;if(first)adoptServerScene();syncGardenTitleReadout();syncDaily();syncFireNotice();syncDuty();syncXmas();syncSkills();if(walletFresh){syncHelpers(text);saveGardenCache();}const juiceEvents=renderer?.react?.(before,state)||[];refresh();if(showLevelChange)showRewards(before,state,juiceEvents);panels?.refresh();if(showLevelChange&&state.level>before.level)celebrate(before.level,state.level);$('walletValue').textContent=num(wallet.snapshot.wallet.spendable);$('galleonCounter').hidden=false;syncSupplies();const p=wallet.snapshot.profile;$('playerName').textContent=p.username||'Thành viên thử nghiệm';$('avatarButton').title=WALLET_TEXT.avatar;if(avatarSrc(p.avatarUrl)){$('avatarGlyph').replaceChildren(el('img',{src:avatarSrc(p.avatarUrl),onerror:e=>e.target.remove(),alt:'Avatar '+(p.username||'thành viên'),style:'width:28px;height:28px;border-radius:50%;object-fit:cover'}));}$('levelButton').title=WALLET_TEXT.title;missions.sync();hagridWork.sync();elfCare?.sync();quickSkills?.sync();endgamePanel?.sync();const readySkills=(wallet.snapshot?.skills?.creatures||[]).filter(c=>!c.passive&&!c.blocked&&c.left>0).length+(wallet.snapshot?.skills?.norbert&&!wallet.snapshot.skills.norbert.blocked&&wallet.snapshot.skills.norbert.left>0?1:0);if($('quickSkillsButton')){$('quickSkillsButton').hidden=false;$('quickSkillsButton').textContent=readySkills>0?`Nhờ thú (${readySkills})`:'Nhờ thú';}const elfText=elfShiftText(wallet.snapshot.receipt?.elfJobs);if(text||elfText)message([text,elfText].filter(Boolean).join(' · '));if(!tutorialChecked&&walletFresh)setupTutorial();if(contest)syncContest();}
 if(connected){
  const badge=el('div',{class:'emulator-badge',text:WALLET_TEXT.badge});badge.hidden=!WALLET_TEXT.badge;$('gameShell').append(badge);
  const boost=button('Nước phép',()=>{$('seedOptions').close();return run(null,'Đã tưới nước phép cho hàng đang chọn.',{action:'boost',plotIndex:selectedPlot,cells:chosen()});},{id:'boostButton',disabled:true});$('cropCareButton').after(boost);$('dockBoost').onclick=()=>boost.click();

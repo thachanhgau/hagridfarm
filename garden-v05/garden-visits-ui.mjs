@@ -14,8 +14,9 @@ export const VISIT_ART = Object.freeze({hearth: 'environment/visit/floo-hearth.p
  * The scene is the host's own choice (server decorations.scene), never the visitor's; a host who never picked one gets the defaults. */
 export function buildVisitSnapshot(visit) {
   const name = visit.username || 'Thành viên', scene = visit.decorations?.scene;
+  const gardenName = typeof visit.gardenName === 'string' ? visit.gardenName.trim() : '';
   return {
-    tour: {id: 'visit:' + visit.uid, member: true, uid: visit.uid, ownerName: name, level: visit.level, title: 'Vườn của ' + name},
+    tour: {id: 'visit:' + visit.uid, member: true, uid: visit.uid, ownerName: name, gardenName, level: visit.level, title: gardenName || ('Vườn của ' + name)},
     visit,
     state: visit.progression,
     decorations: visit.decorations,
@@ -90,8 +91,9 @@ export function portalTile(v, onVisit, {state: forcedState, text: forcedText} = 
       goldHeartChip(v.goldHearts),
     ]),
     el('strong', {class: 'visit-tile-name', text: v.username || 'Thành viên'}),
+    v.gardenName ? el('small', {class: 'visit-tile-garden', text: v.gardenName}) : null,
     el('small', {class: 'visit-status', text}),
-  ]);
+  ].filter(Boolean));
 }
 
 let lastTab = 'recent'; // the panel re-renders after a wallet write (a «Giúp»); it reopens on the tab the member was on
@@ -371,13 +373,13 @@ export function visitBannerParts({tour, visit, helpsLeft = 0, queue = [], onHelp
   const at = queue.findIndex(v => v.uid === tour.uid);
   const fire = visit.fire && visit.fire.until > now ? visit.fire : null;
   const many = queue.length > 1;
-  const sub = [`còn ${helpsLeft} lượt chăm`, at >= 0 && many ? `vườn ${at + 1}/${queue.length}` : null, fire ? `🔥 cháy ${fireTimeLeft(fire.until, now)}` : null].filter(Boolean).join(' · ');
+  const sub = [tour.gardenName ? `Vườn của ${tour.ownerName}` : null, `còn ${helpsLeft} lượt chăm`, at >= 0 && many ? `vườn ${at + 1}/${queue.length}` : null, fire ? `🔥 cháy ${fireTimeLeft(fire.until, now)}` : null].filter(Boolean).join(' · ');
   const quick = {help: ['Chăm giúp', onHelp], next: ['Vườn tiếp ›', () => onMove(1)], home: ['Về vườn', onHome]}[quickVisitStep({visit, helpsLeft, many})];
   const canHelp = !(visit.helped || helpsLeft < 1 || visit.hostHelpsLeft < 1);
   const notes = visit.guestbook?.length || 0;
   return [
     el('span', {class: 'visit-who'}, [avatar(tour.initialOf || tour.ownerName, visit.avatarUrl), el('b', {class: 'visit-who-level', text: String(tour.level)})]),
-    el('div', {class: 'tour-banner-copy'}, [el('strong', {text: tour.ownerName}), el('small', {class: 'visit-sub', text: sub})]),
+    el('div', {class: 'tour-banner-copy'}, [el('strong', {text: tour.gardenName || tour.ownerName}), el('small', {class: 'visit-sub', text: sub})]),
     el('div', {class: 'visit-tools'}, [
       button(quick[0], quick[1], {class: 'primary visit-quick', 'data-banner-quick-visit': 'true'}),
       onLike ? chip(visit.liked ? 'heart' : 'heart_empty', String(visit.likes || 0), onLike, {class: 'visit-like' + (visit.liked ? ' is-liked' : ''), disabled: Boolean(visit.liked), 'aria-pressed': String(Boolean(visit.liked)), 'aria-label': visit.liked ? `Đã thả tim · ${visit.likes || 0} tim` : `Thả tim vườn · ${visit.likes || 0} tim`, 'data-banner-like': tour.uid}) : null,

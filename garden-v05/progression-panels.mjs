@@ -613,12 +613,17 @@ export function createPanels(ctx){
 
   profile(){
    const s=getState();
+   const customName=ctx.getGardenName?.()||"";
    body.append(el("section",{class:"v24-profile-view"},[
     el("div",{class:"v24-profile-id"},[
      el("span",{class:"gp-level-badge"+(s.level>E.TAN_SUC_LEVEL?" is-tan-suc":""),"aria-label":E.levelLabel(s.level)},[s.level>E.TAN_SUC_LEVEL?el("b",{},tanSucMark(s.level-E.TAN_SUC_LEVEL)):el("b",{text:String(s.level)})]),
-     el("div",{},[el("strong",{text:$("playerName")?.textContent||"Người làm vườn"}),el("small",{text:`${num(s.xp)} XP`})]),
+     el("div",{},[
+      el("strong",{text:$("playerName")?.textContent||"Người làm vườn"}),
+      el("small",{text:`${customName?`«${customName}» · `:""}${num(s.xp)} XP`}),
+     ]),
     ]),
     toolbar(
+     ...(ctx.openRenameGarden?[iconButton("quill","Đặt tên khu vườn",()=>ctx.openRenameGarden())]:[]),
      ...(ctx.openProfile?[iconButton("profile","Sửa hồ sơ",()=>{close();ctx.openProfile();})]:[]),
      iconButton("map","Lộ trình",()=>show("roadmap")),
      iconButton("heart","Gắn kết",()=>show("affinity")),
@@ -761,6 +766,7 @@ export function createPanels(ctx){
   menu(){
    body.append(renderGardenMenu(ctx,{
     guide:()=>show("guide"),tour:()=>show("tour"),trade:ctx.openTrade||null,profile:()=>show("profile"),
+    postcard:()=>show("postcard"),rename:ctx.openRenameGarden||null,
     elves:ctx.openElfCare||null,skills:ctx.openQuickSkills||null,endgame:ctx.openEndgame||null,
     events:()=>show("events"),settings:()=>show("settings"),work:ctx.openHagridWork||null,acp:ctx.canSaleAcp?.()?ctx.openSaleAcp:null,
    }));
@@ -786,5 +792,6 @@ export function createPanels(ctx){
   // Built once per visit to the tab: opening it snapshots the garden, so a refresh must not redo it.
   postcard:()=>{if(!postcardNode){const opts=ctx.getPostcard?.();if(!opts)return paragraph("Vườn đang tải, thử lại sau giây lát.","empty");postcardNode=renderPostcardSection(opts);}return postcardNode;},
  };
- return {show,refresh,close};
+ const invalidatePostcard=()=>{postcardNode=null;};
+ return {show,refresh,close,invalidatePostcard};
 }

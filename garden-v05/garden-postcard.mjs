@@ -8,6 +8,8 @@ import {pixelIcon, iconButton, lockBadge} from './pixel-icons.mjs?v=27.0';
  * 2. "Sổ tay Người Giữ Vườn" (Interactive Ecological Almanac: Seed -> Crop -> Recipe -> Creature -> Produce -> Keepsake)
  */
 
+export const POSTCARD_VIEW_RATIO = 904 / 476;
+
 export function extractPostcardMeta({
   state = {},
   stage = null,
@@ -16,6 +18,7 @@ export function extractPostcardMeta({
   event = null,
   totalAffinity = 0,
   playerName = 'Người giữ vườn',
+  gardenName = '',
   keeperTitle = '',
 } = {}) {
   const level = Math.max(1, Number(state?.level) || 1);
@@ -33,6 +36,7 @@ export function extractPostcardMeta({
 
   return {
     playerName: String(playerName || 'Người giữ vườn'),
+    gardenName: String(gardenName || '').trim(),
     keeperTitle: String(keeperTitle || ''),
     level,
     xp,
@@ -151,22 +155,80 @@ export function renderPostcardCanvas(sourceCanvas, metaInput = {}, doc = globalT
   // Left lines stop before the brand; fillText's maxWidth narrows long names instead of overlapping.
   const lineWidth = Math.max(120, width - 44 - brandWidth - 32 - 100);
   const plain = (text) => String(text).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim();
+  const customTitle = plain(meta.gardenName);
+  const ownerTitle = plain(meta.playerName);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#f5d69a';
   ctx.font = 'bold 22px Georgia, serif';
   spaced('1px');
-  ctx.fillText(plain(meta.playerName).toUpperCase(), 100, midY - 2, lineWidth);
+  ctx.fillText((customTitle || ownerTitle).toUpperCase(), 100, midY - 2, lineWidth);
   spaced('0px');
   ctx.fillStyle = '#d6d8bf';
   ctx.font = '14px Georgia, serif';
-  ctx.fillText(`${levelLabel(meta.level)} · ${meta.stageName}`, 100, midY + 18, lineWidth);
+  const subLine = customTitle
+    ? `${ownerTitle} · ${levelLabel(meta.level)} · ${meta.stageName}`
+    : `${levelLabel(meta.level)} · ${meta.stageName}`;
+  ctx.fillText(subLine, 100, midY + 18, lineWidth);
 
   return out;
 }
 
-// The Bưu thiếp tab of the Hồ sơ panel: a snapshot of the garden to save or show off.
+/**
+ * Interactive live camera viewfinder for «Khoe vườn»: hides HUD/dock, lets the player pan & zoom
+ * the real garden freely inside a 904:476 frame (exact 1:1 postcard aspect ratio), with 1-tap preset jumps.
+ */
+export function framePostcardView({presets = [], onJump, onZoom} = {}) {
+  return new Promise((resolve) => {
+    const box = el('div', {class: 'cover-frame postcard-view-frame', 'aria-hidden': 'true'}, [
+      el('span', {class: 'pv-corner is-tl'}),
+      el('span', {class: 'pv-corner is-tr'}),
+      el('span', {class: 'pv-corner is-bl'}),
+      el('span', {class: 'pv-corner is-br'}),
+    ]);
+    const done = (ok) => {
+      const rect = box.getBoundingClientRect();
+      document.body.classList.remove('framing-cover');
+      window.removeEventListener('keydown', onKey);
+      layer.remove();
+      resolve(ok ? rect : null);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); done(false); }
+    };
+    const topHint = el('div', {class: 'postcard-frame-hint'}, [
+      el('strong', {text: 'Chọn góc chụp khu vườn yêu thích'}),
+      el('small', {text: 'Kéo để di chuyển · Cuộn hoặc chụm hai ngón để phóng to'}),
+    ]);
+    const presetRow = presets.length ? el('div', {class: 'postcard-frame-presets', role: 'group', 'aria-label': 'Góc nhìn gợi ý'}, [
+      ...presets.map((p) => button(p.label, () => onJump?.(p.move), {class: 'postcard-preset-btn', type: 'button'})),
+      ...(onZoom ? [
+        button('−', () => onZoom(0.82), {class: 'postcard-zoom-btn', type: 'button', 'aria-label': 'Thu nhỏ'}),
+        button('+', () => onZoom(1.22), {class: 'postcard-zoom-btn', type: 'button', 'aria-label': 'Phóng to'}),
+      ] : []),
+    ]) : null;
+    const shoot = button('Chụp góc này', () => done(true), {class: 'primary postcard-shoot-btn', id: 'postcardShoot'});
+    const cancel = button('Hủy', () => done(false), {class: 'postcard-cancel-btn', id: 'postcardCancel'});
+    const dock = el('div', {class: 'postcard-frame-dock'}, [
+      ...(presetRow ? [presetRow] : []),
+      el('div', {class: 'postcard-frame-actions'}, [cancel, shoot]),
+    ]);
+    const layer = el('div', {
+      class: 'cover-framing postcard-framing',
+      role: 'dialog',
+      'aria-label': 'Chọn góc chụp bưu thiếp khu vườn',
+    }, [topHint, box, dock]);
+    window.addEventListener('keydown', onKey);
+    document.body.classList.add('framing-cover');
+    document.body.append(layer);
+    shoot.focus({preventScroll: true});
+  });
+}
+
+// The Bưu thiếp («Khoe vườn») studio: custom angle framing, garden naming, PNG save and Mạng Floo sharing.
 export function renderPostcardSection({
   canvas,
+  shotCanvas = null,
+  shotLabel = '',
   state,
   stage,
   atmosphere,
@@ -174,16 +236,40 @@ export function renderPostcardSection({
   event,
   totalAffinity,
   playerName,
+  gardenName = '',
   keeperTitle,
+  onPickAngle = null,
+  onSnapCurrent = null,
+  onResetAngle = null,
+  onRenameGarden = null,
   onShareFloo,
   onSaved,
   notify,
 }) {
-  const meta = extractPostcardMeta({state, stage, atmosphere, weather, event, totalAffinity, playerName, keeperTitle});
-  const postcardCanvas = renderPostcardCanvas(canvas, {state, stage, atmosphere, weather, event, totalAffinity, playerName, keeperTitle}, document);
-  postcardCanvas.className = 'postcard-preview-canvas';
-  postcardCanvas.setAttribute('role', 'img');
-  postcardCanvas.setAttribute('aria-label', `Bưu thiếp khu vườn, cấp ${meta.level}`);
+  const metaInput = {state, stage, atmosphere, weather, event, totalAffinity, playerName, gardenName, keeperTitle};
+  const meta = extractPostcardMeta(metaInput);
+  let activeSource = shotCanvas || canvas;
+  let activeLabel = shotCanvas ? (shotLabel || 'Góc tự chọn trên vườn') : 'Toàn cảnh mặc định';
+  let postcardCanvas = renderPostcardCanvas(activeSource, metaInput, document);
+  const setupCanvasNode = (node) => {
+    node.className = 'postcard-preview-canvas';
+    node.setAttribute('role', 'img');
+    node.setAttribute('aria-label', `Bưu thiếp khu vườn, cấp ${meta.level}`);
+    return node;
+  };
+  setupCanvasNode(postcardCanvas);
+
+  const canvasWrap = el('div', {class: 'postcard-canvas-wrap'}, [postcardCanvas]);
+  const anglePill = el('span', {class: `postcard-angle-pill${shotCanvas ? ' is-custom' : ''}`, text: `Góc chụp: ${activeLabel}`});
+  const rebuildPreview = (nextSource, nextLabel, isCustom) => {
+    activeSource = nextSource || canvas;
+    activeLabel = nextLabel;
+    postcardCanvas = setupCanvasNode(renderPostcardCanvas(activeSource, metaInput, document));
+    canvasWrap.replaceChildren(postcardCanvas);
+    anglePill.textContent = `Góc chụp: ${activeLabel}`;
+    anglePill.classList.toggle('is-custom', Boolean(isCustom));
+    resetBtn.disabled = !isCustom;
+  };
 
   const downloadPng = () => {
     try {
@@ -194,22 +280,59 @@ export function renderPostcardSection({
       });
       link.click();
       onSaved?.();
-      notify?.('📸 Đã tải ảnh Bưu thiếp Rừng Cấm (.png) về máy!');
+      notify?.('Đã tải ảnh Bưu thiếp Rừng Cấm (.png) về máy!');
     } catch {
       notify?.('Trình duyệt hiện tại hạn chế xuất ảnh trực tiếp.');
     }
   };
 
-  return el('section', {class: 'postcard-section', 'aria-label': `Bưu thiếp · Cấp ${meta.level}`}, [
-    el('div', {class: 'postcard-canvas-wrap'}, [postcardCanvas]),
+  const resetBtn = button('Toàn cảnh', () => {
+    onResetAngle?.();
+    rebuildPreview(canvas, 'Toàn cảnh mặc định', false);
+    notify?.('Đã chuyển bưu thiếp về góc toàn cảnh mặc định.');
+  }, {class: 'postcard-tool-btn', disabled: !shotCanvas, 'data-postcard-reset': 'true'});
+
+  const angleButtons = [];
+  if (onPickAngle) {
+    angleButtons.push(button('Chọn góc trên vườn', () => onPickAngle(), {
+      class: 'postcard-tool-btn is-accent',
+      'data-postcard-pick-angle': 'true',
+    }));
+  }
+  if (onSnapCurrent) {
+    angleButtons.push(button('Góc đang xem', async () => {
+      const snapped = await onSnapCurrent();
+      if (snapped?.canvas) {
+        rebuildPreview(snapped.canvas, snapped.label || 'Góc camera hiện tại', true);
+        notify?.('Đã chụp góc camera hiện tại vào bưu thiếp!');
+      }
+    }, {class: 'postcard-tool-btn', 'data-postcard-snap-current': 'true'}));
+  }
+  if (onPickAngle || onSnapCurrent) angleButtons.push(resetBtn);
+
+  const head = el('div', {class: 'postcard-studio-head'}, [
+    el('div', {class: 'postcard-studio-meta'}, [
+      el('strong', {text: meta.gardenName ? `«${meta.gardenName}»` : `${meta.stageName} (chưa đặt tên riêng)`}),
+      anglePill,
+    ]),
+    ...(onRenameGarden ? [button(meta.gardenName ? 'Đổi tên vườn' : 'Đặt tên vườn', () => onRenameGarden(), {
+      class: 'postcard-rename-btn',
+      'data-postcard-rename': 'true',
+    })] : []),
+  ]);
+
+  return el('section', {class: 'postcard-section postcard-studio', 'aria-label': `Bưu thiếp · Cấp ${meta.level}`}, [
+    head,
+    canvasWrap,
+    ...(angleButtons.length ? [el('div', {class: 'postcard-angle-bar', role: 'group', 'aria-label': 'Chọn góc chụp bưu thiếp'}, angleButtons)] : []),
     el('div', {class: 'actions postcard-actions'}, [
-      button('Lưu ảnh', downloadPng, {
-        class: 'primary',
+      ...(onShareFloo
+        ? [button('Khoe lên Mạng Floo', () => onShareFloo(postcardCanvas), {class: 'primary', 'data-postcard-floo': 'true'})]
+        : []),
+      button('Lưu ảnh PNG', downloadPng, {
+        class: onShareFloo ? 'postcard-save-btn' : 'primary',
         'data-download-postcard': 'true',
       }),
-      ...(onShareFloo
-        ? [button('Khoe vườn', () => onShareFloo(postcardCanvas), {'data-postcard-floo': 'true'})]
-        : []),
     ]),
   ]);
 }
