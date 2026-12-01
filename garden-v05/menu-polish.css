@@ -179,8 +179,8 @@ html,body{font-family:var(--gp-body)}
  box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -1px 0 #C97952,0 1px 0 #231F2E;
 }
 #gameShell #playDock .primary:disabled{
- background:#41465C;border-color:#231F2E;color:#A6B1AE;opacity:1;filter:none;text-shadow:none;
- box-shadow:inset 0 2px 0 #687486,inset 0 -2px 0 #231F2E,0 2px 0 #231F2E;
+ background:#101D19;border-color:#284038;color:#738E84;opacity:.85;filter:none;text-shadow:none;
+ box-shadow:none;
 }
 #gameShell #playDock .action-label{font-family:var(--gp-body);font-weight:700}
 #gameShell #playDock .action-count{
@@ -411,22 +411,25 @@ html,body{font-family:var(--gp-body)}
 
 /* ---- 5. Panel Header Craft (shared across Cửa hàng, Lễ hội, Kho & game popovers) ---- */
 #gameShell :is(#panel,.store-popover,.owl-letter) .popover-heading{
- padding:6px 8px 6px 12px;
- background:linear-gradient(180deg,rgba(36,72,63,.52) 0%,#142620 100%);
- border-bottom:2px solid #231F2E;
- box-shadow:inset 0 -1px 0 rgba(180,154,102,.28),0 2px 0 rgba(35,31,46,.55);
+ position:sticky;top:0;z-index:6;
+ padding:9px 10px 9px 12px;
+ background:linear-gradient(180deg,#12241D 0%,#0D1A15 100%);
+ border-bottom:1.5px solid #4A402A;
+ box-shadow:0 3px 10px rgba(0,0,0,.38);
 }
-#gameShell :is(#panel,.store-popover,.owl-letter) .popover-heading h2{
- padding:5px 13px 6px;border-radius:3px;clip-path:none;
- background:linear-gradient(180deg,#A57554 0%,#735044 35%,#735044 100%);
- border:2px solid #231F2E;
- box-shadow:inset 0 2px 0 rgba(245,214,154,.3),inset 0 -3px 0 #4A3042,0 2px 0 #231F2E;
- font:700 17.5px/1.15 var(--gp-display);
+#gameShell :is(#panel,.store-popover,.owl-letter) .popover-heading:not(.mood-head) h2{
+ padding:6px 14px;border-radius:3px;clip-path:none;
+ background:linear-gradient(180deg,#4D3728 0%,#2E2019 100%);
+ border:1.5px solid #C69A48;
+ box-shadow:inset 0 1px 0 rgba(255,232,175,.28),0 2px 0 #140F0C;
+ color:#FBE3A6;
+ font:800 17px/1.15 var(--gp-display);
 }
 #gameShell :is(#panel,.store-popover,.owl-letter) .gp-close{
- width:40px;height:40px;min-width:40px;min-height:40px;border-radius:3px;
- background:linear-gradient(180deg,#C75B4B 0%,#8B4A3F 100%);
- box-shadow:inset 0 2px 0 rgba(245,214,154,.32),inset 0 -3px 0 #874056,0 2px 0 #231F2E;
+ width:40px;height:40px;min-width:40px;min-height:40px;border-radius:4px;
+ border:1.5px solid #D99B66;
+ background:linear-gradient(180deg,#B94A3E 0%,#7B2F2C 100%);
+ box-shadow:inset 0 1px 0 rgba(255,220,180,.28),0 2px 0 #1A0F10;
 }
 
 /* ---- 6. Cửa hàng (Shop), Quầy chợ (Market) & Thương hội (Trade): sleek compact cards & buy/sell controls ---- */
@@ -634,8 +637,8 @@ html,body{font-family:var(--gp-body)}
  box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -1px 0 #C97952,0 1px 0 #231F2E;
 }
 #gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action):disabled{
- background:#41465C;border-color:#231F2E;color:#A6B1AE;text-shadow:none;
- box-shadow:inset 0 1px 0 #687486,inset 0 -2px 0 #231F2E,0 2px 0 #231F2E;
+ background:#101D19;border-color:#284038;color:#738E84;text-shadow:none;
+ box-shadow:none;
 }
 /* Secondary «Mua thêm» button on already-owned decorations */
 #gameShell :is(#panel,.store-popover) .store-buy-btn.store-more-btn{
@@ -928,8 +931,8 @@ html,body{font-family:var(--gp-body)}
  color:#E8F0ED !important;
 }
 #gameShell .trade-sheet .trade-act:disabled{
- background:#41465C !important;color:#A6B1AE !important;
- box-shadow:inset 0 1px 0 #687486,inset 0 -2px 0 #231F2E,0 2px 0 #231F2E !important;
+ background:#101D19 !important;border-color:#284038 !important;color:#738E84 !important;
+ box-shadow:none !important;
 }
 #gameShell .trade-sheet .trade-state{
  display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;
@@ -1076,7 +1079,7 @@ html,body{font-family:var(--gp-body)}
  background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%) !important;
  box-shadow:none !important;color:#F5D69A !important;font:700 15px/1 var(--gp-display) !important;
 }
-#gameShell .trade-sheet .trade-step-btn:disabled{background:#41465C !important;color:#A6B1AE !important}
+#gameShell .trade-sheet .trade-step-btn:disabled{background:#101D19 !important;color:#738E84 !important}
 #gameShell .trade-sheet .trade-stepper .trade-qty{
  min-height:32px;height:32px;padding:0 4px;border:0;border-radius:0;
  border-left:1px solid #231F2E;border-right:1px solid #231F2E;
@@ -1149,8 +1152,8 @@ html,body{font-family:var(--gp-body)}
  color:#231F2E !important;font:700 14px/1 var(--gp-display) !important;
 }
 #gameShell .trade-sheet .trade-submit:disabled{
- background:#41465C !important;color:#A6B1AE !important;
- box-shadow:inset 0 1px 0 #687486,inset 0 -2px 0 #231F2E,0 2px 0 #231F2E !important;
+ background:#101D19 !important;border-color:#284038 !important;color:#738E84 !important;
+ box-shadow:none !important;
 }
 @media (max-width:560px){
  #gameShell :is(#owlLetter,.owl-letter).trade-sheet{padding:0 9px 10px}
@@ -1658,8 +1661,8 @@ html,body{font-family:var(--gp-body)}
  font:700 12px/1 var(--gp-body);
 }
 #gameShell #panel .decor-tiles .gp-tile-actions>button:disabled{
- background:#41465C;border-color:#231F2E;color:#A6B1AE;text-shadow:none;
- box-shadow:inset 0 1px 0 #687486,inset 0 -2px 0 #231F2E,0 2px 0 #231F2E;
+ background:#101D19;border-color:#284038;color:#738E84;text-shadow:none;
+ box-shadow:none;
 }
 #gameShell #panel .decor-tiles .gp-tile-actions>button:active:not(:disabled){
  transform:translateY(2px);
@@ -1702,8 +1705,8 @@ html,body{font-family:var(--gp-body)}
  color:#231F2E;
 }
 #gameShell #panel .build-acts>button:disabled,#gameShell #panel .creature-cell>button:last-child:disabled{
- background:#41465C;border-color:#231F2E;color:#A6B1AE;text-shadow:none;
- box-shadow:inset 0 1px 0 #687486,inset 0 -2px 0 #231F2E,0 2px 0 #231F2E;
+ background:#101D19;border-color:#284038;color:#738E84;text-shadow:none;
+ box-shadow:none;
 }
 #gameShell #panel:is([data-view="build"],[data-view="layout"]) .panel-toolbar{
  display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;
@@ -1976,9 +1979,9 @@ html,body{font-family:var(--gp-body)}
 }
 #gameShell #owlLetter .owl-chest.gp-hero.is-locked>button:disabled{
  width:38px;min-width:38px;height:38px;min-height:38px;padding:0;
- border:2px solid #231F2E;border-radius:4px;
- background:linear-gradient(180deg,#41465C 0%,#231F2E 100%);
- box-shadow:inset 0 1px 0 rgba(104,116,134,.35),0 2px 0 #142620;
+ border:1.5px solid #284038;border-radius:4px;
+ background:#101D19;
+ box-shadow:none;
 }
 #gameShell #owlLetter .owl-chest.gp-hero.is-locked>button:disabled .px-icon{
  width:20px;height:20px;filter:none;opacity:.85;

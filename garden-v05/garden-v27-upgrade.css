@@ -12,9 +12,31 @@
 #gameShell #panel[data-view="affinity"] .affinity-pet.is-done{opacity:.6;filter:grayscale(.35)}
 #gameShell #panel[data-view="affinity"] .affinity-super-badge{display:inline-block;margin-left:3px;padding:1px 5px;border:1px solid #E2B866;background:#3A2C12;color:#FFE299;font:700 10px/1.1 var(--gp-body)}
 
-/* ---- Legacy dialog emerald-brass polish ---- */
-#gameShell :is(#elfCare,#creatureMood,#hagridWork,#missionLetter,#dutyPanel,#quickSkills,#endgamePanel){border:2px solid #9E7B3B;border-radius:4px;background:linear-gradient(180deg,#172B24 0%,#0E1B16 100%);color:#E8F0ED;box-shadow:0 20px 48px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,232,175,.18)}
-#gameShell :is(#elfCare,#creatureMood,#hagridWork,#missionLetter,#dutyPanel,#quickSkills,#endgamePanel) .popover-heading{border-bottom:1.5px solid #3C3A28;padding-bottom:8px;margin-bottom:10px}
+/* ---- Unified Wizarding Brass & Deep-Pine Foundation (ALL dialogs, #panel & .store-popover) ---- */
+#gameShell :is(#panel,.store-popover,.owl-letter){border:2px solid #B59049;border-image:none;border-radius:5px;background:linear-gradient(180deg,#172B24 0%,#0E1B16 100%);background-clip:padding-box;color:#E8F0ED;box-shadow:0 20px 48px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,232,175,.18)}
+#gameShell :is(#panel,.store-popover,.owl-letter) .popover-heading{position:sticky;top:0;z-index:6;background:linear-gradient(180deg,#12241D 0%,#0D1A15 100%);border-bottom:1.5px solid #4A402A;box-shadow:0 3px 10px rgba(0,0,0,.38)}
+#gameShell .store-overlay .store-popover .popover-heading{position:static;flex:none;margin:0 -12px}
+@media (max-width:480px){#gameShell .store-overlay .store-popover .popover-heading{margin:0 -8px}}
+#gameShell :is(#panel,.store-popover,.owl-letter) .popover-heading:not(.mood-head) h2{padding:6px 14px;border:1.5px solid #C69A48;border-radius:3px;background:linear-gradient(180deg,#4D3728 0%,#2E2019 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.28),0 2px 0 #140F0C;color:#FBE3A6;font:800 17px/1.15 var(--gp-display);clip-path:none}
+#gameShell :is(#panel,.store-popover,.owl-letter) .gp-close{width:40px;height:40px;min-width:40px;min-height:40px;border:1.5px solid #D99B66;border-radius:4px;background:linear-gradient(180deg,#B94A3E 0%,#7B2F2C 100%);box-shadow:inset 0 1px 0 rgba(255,220,180,.28),0 2px 0 #1A0F10}
+#gameShell :is(#panel,.store-popover,.owl-letter) button:focus-visible{outline:2px solid #FFF0C2;outline-offset:2px}
+#gameShell :is(#panel,.store-popover,.owl-letter) button:disabled:not(.setting-card):not(.affinity-pet):not(.gnome-card){border:1px solid #284038;border-radius:4px;background:#101D19;box-shadow:none;color:#738E84;opacity:.82;cursor:default}
+#gameShell :is(#panel,.store-popover,.owl-letter) .gp-state{border:1px solid #35564A;border-radius:4px;background:#0E1D17;color:#A9C3B7;font:700 11.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell .lock-badge,#gameShell .gp-corner{background:#182C25;border:1.5px solid #594B30;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,232,175,.16);color:#F5D69A}
+#gameShell .store-popover .store-sale-badge.is-over{background:#162821;color:#89A399}
+#gameShell :is(#panel,.store-popover,.owl-letter) .gp-tab{border:1.5px solid #2B493E;border-radius:5px;background:#0F1F1A;box-shadow:none;color:#A8C2B7;transition:background-color .12s ease,border-color .12s ease,color .12s ease,transform .08s ease}
+#gameShell :is(#panel,.store-popover,.owl-letter) .gp-tab[aria-selected="true"],#gameShell :is(#panel,.store-popover,.owl-letter) .gp-tab[aria-pressed="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.3);color:#1C140A;transform:none}
+#gameShell :is(#panel,.owl-letter) :is(.soil-guide-seg,.creature-seg){gap:4px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+#gameShell :is(#panel,.owl-letter) :is(.soil-guide-seg,.creature-seg)>button{min-height:36px;padding:5px 8px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12.5px/1.15 var(--gp-body);transition:background-color .14s ease,color .14s ease,transform .08s ease}
+#gameShell :is(#panel,.owl-letter) :is(.soil-guide-seg,.creature-seg)>button:active{transform:scale(.98);box-shadow:none}
+#gameShell :is(#panel,.owl-letter) :is(.soil-guide-seg,.creature-seg)>button[aria-selected="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.35);color:#1C140A}
+#gameShell :is(#panel,.owl-letter) :is(.journey-xp-bar,.gp-meter,.progress){height:6px;border:1px solid #264238;border-radius:999px;background:#0B1713}
+#gameShell :is(#panel,.owl-letter) :is(.journey-xp-bar,.gp-meter,.progress)>span{border-radius:999px;background:linear-gradient(90deg,#4D9A6B,#8AE0A8);box-shadow:none}
+#gameShell :is(#panel,.owl-letter) .sheet-label{display:flex;align-items:center;gap:8px;margin:8px 0 6px;color:#C9AE79;font:700 11px/1.2 var(--gp-body);letter-spacing:.06em;text-transform:uppercase}
+#gameShell :is(#panel,.owl-letter) .sheet-label:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(198,160,82,.42),rgba(198,160,82,.06))}
+#gameShell .store-popover .store-subtabs button{border:1px solid #2B493E;border-radius:4px;background:#0F1F1A;color:#A8C2B7;font:700 12px/1 var(--gp-body)}
+#gameShell .store-popover .store-subtabs button[aria-pressed="true"]{border-color:#C69A48;background:linear-gradient(180deg,#4D3728 0%,#2E2019 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.22);color:#FBE3A6}
+#gameShell .level-celebration section{border:2px solid #D8A64D;border-image:none;border-radius:6px;background:linear-gradient(180deg,#1A3229 0%,#0E1B16 100%);box-shadow:0 20px 48px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,232,175,.24)}
 
 /* ---- Recessed segmented tabs shared by Elves V27, Quick Skills & Endgame 500+ ---- */
 #gameShell :is(#elfCare,#quickSkills,#endgamePanel).owl-letter .v27-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:0 0 12px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
@@ -198,21 +220,38 @@
  #gameShell #quickSkills.owl-letter.qskill-panel .qskill-act{width:80px}
 }
 
-/* ---- Endgame 500+ Panel (Tận Sức 500+) ---- */
-#gameShell #endgamePanel{width:min(650px,calc(100vw - 16px));max-height:min(88vh,780px)}
-#gameShell .eg-banner{padding:10px 12px;border:2px solid #9B7534;background:linear-gradient(135deg,#252015,#162D25);display:grid;gap:4px;margin:0 0 10px}
-#gameShell .eg-banner strong{color:#FFE59E;font:700 14px/1.25 var(--gp-body)}
-#gameShell .eg-banner small{color:#C8D8D1;font:500 12px/1.35 var(--gp-body)}
-#gameShell .eg-stage-card{padding:10px;border:2px solid #28463B;background:#162D25;display:grid;gap:8px;margin:0 0 8px}
-#gameShell .eg-stage-card.is-done{border-color:#539A6C;background:#173628}
-#gameShell .eg-stage-card.is-locked{opacity:.62}
-#gameShell .eg-req-list{display:flex;flex-wrap:wrap;gap:6px}
-#gameShell .eg-req-chip{padding:3px 8px;border:1px solid #35584B;background:#12241E;color:#DCECE5;font:600 11.5px/1.2 var(--gp-body)}
-#gameShell .eg-req-chip.is-short{border-color:#9C4B42;color:#F7B3AA}
-#gameShell .eg-alchemy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
-#gameShell .eg-elixir-card{padding:10px;border:2px solid #305044;background:#173028;display:grid;gap:6px}
-#gameShell .eg-elixir-card.is-active{border-color:#D6A64E;background:#243528}
-#gameShell .eg-active-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid #D6A64E;background:#322814;color:#FFE299;font:700 11px/1.2 var(--gp-body);width:fit-content}
+/* ---- Endgame 500+ Panel («Kỷ Nguyên Tận Sức 500+») — Unified Brass & Deep-Pine ---- */
+#gameShell #endgamePanel.owl-letter.endgame-panel{width:min(640px,calc(100vw - 16px));max-height:min(88vh,780px);padding:0 12px 14px}
+#gameShell #endgamePanel.owl-letter.endgame-panel .endgame-body{display:grid;gap:9px}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-banner{padding:10px 12px;border:1.5px solid #9B7534;border-radius:5px;background:linear-gradient(135deg,#252015 0%,#142821 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.16);display:grid;gap:4px;margin:0}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-banner strong{color:#FFE59E;font:700 13.5px/1.25 var(--gp-body)}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-banner small{color:#BFD3CA;font:500 11.5px/1.35 var(--gp-body)}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-stage-card{padding:10px 11px;border:1.5px solid #2B493E;border-radius:5px;background:linear-gradient(180deg,#162D25 0%,#0F1F19 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.08);display:grid;gap:8px;margin:0}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-stage-card.is-done{border-color:#4A8E64;background:linear-gradient(180deg,#163326 0%,#10231B 100%)}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-stage-card.is-locked{opacity:.68}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-box-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-box-row strong{color:#FAF0D4;font:700 13.5px/1.2 var(--gp-body)}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-box-row .meta{color:#A9C3B7;font:600 11.5px/1.25 var(--gp-body)}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-req-list{display:flex;flex-wrap:wrap;gap:5px}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-req-chip{padding:3px 8px;border:1px solid #35584B;border-radius:4px;background:#0D1C16;color:#D6EAE0;font:600 11.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-req-chip.is-short{border-color:#8F4740;background:#221514;color:#F6B9B0}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-qty-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #223D34}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-qty-bar button{min-height:36px;padding:5px 12px;border-radius:4px;font:700 12px/1.15 var(--gp-body);cursor:pointer;transition:transform .08s ease,border-color .12s ease}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-qty-bar button.primary{border:1.5px solid #E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-qty-bar button.elf-qty-btn{border:1.5px solid #3B5F51;background:linear-gradient(180deg,#1F3E33 0%,#142922 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14);color:#F7E5B8}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-qty-bar button:active:not(:disabled){transform:scale(.98);box-shadow:none}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-qty-bar button:disabled{border:1px solid #284038;background:#101D19;box-shadow:none;color:#738E84;opacity:.82;cursor:default}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-offer-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 11px;border:1.5px solid #2B493E;border-radius:5px;background:linear-gradient(180deg,#162D25 0%,#0F1F19 100%)}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-offer-copy{display:grid;gap:2px;min-width:0}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-offer-copy strong{color:#FAF0D4;font:700 13px/1.2 var(--gp-body)}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-offer-copy .meta{color:#A8C2B7;font:500 11.5px/1.25 var(--gp-body)}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-offer-cap{padding:2px 8px;border:1px solid #3C6152;border-radius:3px;background:#0D1C16;color:#B4D0C4;font:700 10.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-offer-card button{min-height:34px;min-width:84px;padding:5px 11px;border-radius:4px;font:700 12px/1.15 var(--gp-body);border:1.5px solid #3B5F51;background:linear-gradient(180deg,#1F3E33 0%,#142922 100%);color:#F7E5B8}
+#gameShell #endgamePanel.owl-letter.endgame-panel .elf-offer-card button.primary{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);color:#1C140A}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-alchemy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-elixir-card{padding:10px 11px;border:1.5px solid #2E4E42;border-radius:5px;background:linear-gradient(180deg,#173028 0%,#10211B 100%);display:grid;gap:7px}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-elixir-card.is-active{border-color:#D6A64E;background:linear-gradient(180deg,#243528 0%,#15231B 100%)}
+#gameShell #endgamePanel.owl-letter.endgame-panel .eg-active-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px solid #C69A48;border-radius:3px;background:#2B2314;color:#FFE299;font:700 11px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;width:fit-content}
 #gameShell #hagridWork .work-frame-swatch[data-frame^="hagrid-contract-"]{background:#173228}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-contract-1"]{border-color:#D6A64E}
 #gameShell #hagridWork .work-frame-swatch[data-frame="hagrid-contract-2"]{border-color:#6FE6D8}
@@ -877,3 +916,40 @@
 .cover-framing.postcard-framing button.postcard-cancel-btn{min-height:40px;padding:6px 16px;border:1.5px solid #486A5C;border-radius:5px;background:#142821;color:#E4F0EA;font:700 12.5px/1.1 var(--gp-body);cursor:pointer}
 .cover-framing.postcard-framing button.postcard-shoot-btn.primary{min-height:40px;padding:6px 20px;border:1.5px solid #F0C667;border-radius:5px;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A;font:700 13px/1.1 var(--gp-body);cursor:pointer}
 #gameShell .visit-tile-garden{display:block;max-width:100%;color:#E8CB82;font:600 10.5px/1.2 var(--gp-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---- «Việc của bác Hagrid» (#hagridWork) — Recessed Tabs & Engraved Order/Cup Cards ---- */
+#gameShell #hagridWork.owl-letter.work-letter{width:min(600px,calc(100vw - 16px));max-height:min(88vh,760px);padding:0 12px 14px}
+#gameShell #hagridWork.owl-letter.work-letter .work-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 10px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+#gameShell #hagridWork.owl-letter.work-letter .work-tabs button.gp-tab{flex-direction:row;gap:6px;min-width:0;min-height:38px;padding:5px 8px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12px/1.15 var(--gp-body)}
+#gameShell #hagridWork.owl-letter.work-letter .work-tabs button.gp-tab[aria-pressed="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.3);color:#1C140A}
+#gameShell #hagridWork.owl-letter.work-letter .work-order{padding:9px 10px;border:1.5px solid #2B493E;border-radius:5px;background:linear-gradient(180deg,#162C24 0%,#0F1F19 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.08)}
+#gameShell #hagridWork.owl-letter.work-letter .work-order.is-ready{border-color:#53936B;background:linear-gradient(180deg,#19362A 0%,#11251D 100%)}
+#gameShell #hagridWork.owl-letter.work-letter .work-order>:is(button,.gp-state){min-height:36px;border-radius:4px}
+#gameShell #hagridWork.owl-letter.work-letter .work-order>button.primary{border:1.5px solid #E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
+#gameShell #hagridWork.owl-letter.work-letter .work-hard-stars{flex-wrap:wrap;gap:4px}
+#gameShell #hagridWork.owl-letter.work-letter .work-hard-star{min-width:36px;min-height:34px;padding:3px 7px;border:1.5px solid #2E4E42;border-radius:4px;background:#0F1F1A;box-shadow:none}
+#gameShell #hagridWork.owl-letter.work-letter .work-hard-star[aria-pressed="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#332A18 0%,#211A0E 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.28)}
+#gameShell #hagridWork.owl-letter.work-letter .work-mastery-cell{border:1.5px solid #2A473D;border-radius:5px;background:linear-gradient(180deg,#152A22 0%,#0E1D17 100%);padding:7px 5px;gap:4px}
+#gameShell #hagridWork.owl-letter.work-letter .work-mastery-cell.tier-3{border-color:#D8A64D;box-shadow:inset 0 1px 0 rgba(255,232,175,.2)}
+#gameShell #hagridWork.owl-letter.work-letter .work-cup-board li{padding:7px 10px;border:1px solid #2A473D;border-left:5px solid var(--house);border-radius:4px;background:#12241E}
+#gameShell #hagridWork.owl-letter.work-letter .work-frame{padding:8px 10px;border:1.5px solid #2B493E;border-radius:5px;background:linear-gradient(180deg,#162C24 0%,#0F1F19 100%)}
+#gameShell #hagridWork.owl-letter.work-letter .work-frame.is-worn{border-color:#D8A64D;box-shadow:inset 0 1px 0 rgba(255,232,175,.2)}
+#gameShell #hagridWork.owl-letter.work-letter .work-frame>button{min-height:34px;min-width:74px;padding:4px 10px;border-radius:4px;font:700 12px/1.15 var(--gp-body)}
+#gameShell #hagridWork.owl-letter.work-letter .work-frame>button.primary{border:1.5px solid #E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);color:#1C140A}
+
+/* ---- «Nộp bài dự thi» (#contestSubmit) — Unified Wizarding Brass Dialog ---- */
+.contest-submit{border:2px solid #B59049;border-radius:6px;background:linear-gradient(180deg,#172B24 0%,#0E1B16 100%);color:#E8F0ED;box-shadow:0 20px 48px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,232,175,.18);padding:14px}
+.contest-submit h2{display:inline-block;width:fit-content;margin:0 0 8px;padding:6px 14px;border:1.5px solid #C69A48;border-radius:3px;background:linear-gradient(180deg,#4D3728 0%,#2E2019 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.28),0 2px 0 #140F0C;color:#FBE3A6;font:800 16.5px/1.15 var(--gp-display)}
+.contest-submit input:not([type="checkbox"]),.contest-submit textarea{border:1.5px solid #35564A;border-radius:5px;background:#0B1612;color:#FAF0D4}
+.contest-submit input:not([type="checkbox"]):focus,.contest-submit textarea:focus{outline:2px solid #FFF0C2;outline-offset:1px;border-color:#C69A48}
+.contest-submit .contest-sure{padding:8px 10px;border:1px solid #2E4E42;border-radius:5px;background:#10201A;align-items:center}
+.contest-submit .contest-sure input{accent-color:#E5B95C;cursor:pointer}
+.contest-submit .contest-cover{border:1.5px solid #6E5835;border-radius:5px;background:#0B1612}
+.contest-submit .contest-actions button,.contest-submit #contestCoverPick,.cover-framing button{min-height:38px;border:1.5px solid #3B5F51;border-radius:4px;background:linear-gradient(180deg,#1F3E33 0%,#142922 100%);color:#F7E5B8;cursor:pointer}
+.contest-submit .contest-actions button.primary,.cover-framing button.primary{border:1.5px solid #E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
+.contest-submit button:disabled{border:1px solid #284038;background:#101D19;box-shadow:none;color:#738E84;opacity:.82;cursor:default}
+
+/* ---- «Cài đặt» (#panel .garden-settings) — Crisp Engraved Toggle Cards ---- */
+#gameShell #panel .garden-settings .settings-grid{gap:7px}
+#gameShell #panel .garden-settings .setting-card{padding:8px 10px;border:1.5px solid #2B493E;border-radius:5px;background:linear-gradient(180deg,#162C24 0%,#0F1F19 100%);color:#E8F0ED}
+#gameShell #panel .garden-settings .setting-card[aria-checked="true"]{border-color:#4D8A65;background:linear-gradient(180deg,#183428 0%,#10221B 100%)}

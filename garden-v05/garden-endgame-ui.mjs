@@ -10,9 +10,9 @@ const letterBody=text=>String(text||'').replace(/^\s*Con thân mến!\s*/,'').re
 
 export function createEndgamePanel({getSnapshot,actEndgame,actAlchemy,setFrame,labelOf,notify}){
  let tab='contracts';
- const body=el('div',{class:'elf-care-body'});
+ const body=el('div',{class:'elf-care-body endgame-body'});
  const tabs=el('div',{class:'v27-tabs',role:'tablist','aria-label':'Mục Tận Sức 500+'});
- const dialog=el('dialog',{id:'endgamePanel',class:'owl-letter elf-care','aria-labelledby':'endgameTitle'},[
+ const dialog=el('dialog',{id:'endgamePanel',class:'owl-letter elf-care endgame-panel','aria-labelledby':'endgameTitle'},[
   el('div',{class:'popover-heading'},[el('h2',{id:'endgameTitle',text:'Kỷ Nguyên Tận Sức 500+'}),iconButton('close','Đóng',()=>dialog.close(),{class:'gp-close'})]),
   tabs,body,
  ]);
@@ -98,7 +98,7 @@ export function createEndgamePanel({getSnapshot,actEndgame,actAlchemy,setFrame,l
      el('span',{class:'elf-offer-cap',text:`Còn ${ex.left}/${ex.cap} hôm nay`}),
     ]),
     el('small',{class:'meta',text:ex.summary}),
-    ex.activeUntil?el('span',{class:'eg-active-tag',text:`✨ Đang bật đến ${clockText(ex.activeUntil)}`}):null,
+    ex.activeUntil?el('span',{class:'eg-active-tag',text:`Đang bật đến ${clockText(ex.activeUntil)}`}):null,
     el('div',{class:'eg-req-list'},chips),
     el('div',{class:'elf-qty-bar'},[
      button(ex.left<1?'Hết lượt':ex.canBrew?'Ủ tinh chất':'Thiếu đồ',async()=>{
