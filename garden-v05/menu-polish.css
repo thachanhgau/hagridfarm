@@ -1243,39 +1243,39 @@ html,body{font-family:var(--gp-body)}
  text-shadow:0 1px 0 #231F2E;
 }
 #gameShell #panel .v24-events-panel .v24-event-progress :is(.gp-state,.journey-stage-pill){
- min-height:24px;height:24px;padding:0 8px;border-radius:3px;
- border:1px solid rgba(180,154,102,.38);background:#231F2E;
+ min-height:24px;height:24px;padding:0 8px;border-radius:4px;
+ border:1px solid #35564A;background:#0E1D17;color:#A9C3B7;
  font:700 11.5px/1 var(--gp-body);
 }
 #gameShell #panel .v24-events-panel .v24-event-stats{margin:0 0 8px;gap:3px 12px}
 #gameShell #panel .v24-events-panel .gp-track{margin:2px 0 0;gap:6px}
 #gameShell #panel .v24-events-panel .gp-track:not(.is-pending):before,
 #gameShell #panel .v24-events-panel .gp-track:not(.is-pending):after{
- top:23px;height:8px;border-radius:2px;
+ top:23px;height:6px;border-radius:999px;
 }
 #gameShell #panel .v24-events-panel .gp-track:not(.is-pending):before{
- background:#231F2E;border:1.5px solid #41465C;
- box-shadow:inset 0 2px 0 rgba(20,38,32,.9);
+ background:#0B1713;border:1px solid #2A473D;
+ box-shadow:none;
 }
 #gameShell #panel .v24-events-panel .gp-track-stop{gap:4px}
 #gameShell #panel .v24-events-panel .gp-track-node{
- width:54px;height:54px;min-width:54px;min-height:54px;border-radius:4px;
- border:2px solid #B49A66;
- background:radial-gradient(circle at 36% 28%,#24483F 0%,#142620 100%);
- box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(245,214,154,.24),0 3px 0 #142620;
+ width:54px;height:54px;min-width:54px;min-height:54px;border-radius:5px;
+ border:1.5px solid #B59049;
+ background:radial-gradient(circle at 36% 28%,#203A30 0%,#0E1D17 100%);
+ box-shadow:inset 0 1px 0 rgba(245,214,154,.22),0 2px 6px rgba(0,0,0,.35);
 }
 #gameShell #panel .v24-events-panel .is-locked .gp-track-node{
- border-color:#41465C;
- box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(104,116,134,.22),0 3px 0 #142620;
+ border-color:#2F4F43;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
 }
 #gameShell #panel .v24-events-panel .is-ready .gp-track-node{
  border-color:#FFC36B;
- background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 52%,#E7AE73 100%);
- box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 #E8F0ED,0 3px 0 #142620;
+ background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);
+ box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.35);
 }
 #gameShell #panel .v24-events-panel .gp-track-points{
- height:20px;padding:0 7px;border:1px solid rgba(180,154,102,.48);border-radius:2px;
- background:#231F2E;color:#FFC36B;font:700 11.5px/1 var(--gp-display);font-variant-numeric:tabular-nums;
+ height:20px;padding:0 7px;border:1px solid #594B30;border-radius:3px;
+ background:#1A1812;color:#F7DA93;font:700 11.5px/1 var(--gp-display);font-variant-numeric:tabular-nums;
 }
 #gameShell #panel .v24-events-panel .gp-track-stop .reward-chips{gap:4px}
 #gameShell #panel .v24-events-panel .gp-track-stop .reward-chip{

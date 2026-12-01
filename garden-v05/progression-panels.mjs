@@ -608,6 +608,28 @@ export function createPanels(ctx){
     if(heroCopy)heroCopy.append(storeBtn);
     else body.append(storeBtn);
    }
+   const xmas=ctx.getXmas?.();
+   if(xmas&&ctx.openXmas){
+    const tl=Array.isArray(xmas.fest?.timeline)?xmas.fest.timeline:[];
+    const activeStep=tl.find(st=>st.state==="active")||tl[0]||null;
+    const pills=[];
+    if(xmas.fest?.snowman)pills.push(`Người Tuyết bậc ${xmas.fest.snowman.stage}/${xmas.fest.snowman.maxStage}`);
+    if(xmas.chapter?.open){const opened=(xmas.chapter.socks||[]).filter(x=>x.opened).length;pills.push(`Vớ ${opened}/10`);}
+    if(xmas.fest?.drifts)pills.push(`Đống tuyết ${xmas.fest.drifts.today}/${xmas.fest.drifts.cap}`);
+    if(xmas.fest?.crackers)pills.push(`${xmas.fest.crackers.count} pháo`);
+    else if(xmas.egg&&!xmas.egg.hatched)pills.push(`Trứng rồng ${xmas.egg.stokes}/${xmas.egg.need}`);
+    section.prepend(el("section",{class:"events-xmas-live"},[
+     el("div",{class:"events-xmas-copy"},[
+      el("div",{class:"events-xmas-head"},[
+       el("span",{class:"events-xmas-badge",text:"Đang diễn ra"}),
+       ...(activeStep?[el("span",{class:"events-xmas-stage",text:`Chặng ${activeStep.id}/${tl.length} · ${activeStep.dates}`})]:[]),
+      ]),
+      el("strong",{text:activeStep?`Lò sưởi Giáng sinh · ${activeStep.title}`:"Lò sưởi Giáng sinh"}),
+      ...(pills.length?[el("div",{class:"events-xmas-pills"},pills.map(t=>el("span",{class:"events-xmas-pill",text:t})))]:[]),
+     ]),
+     button("Mở Lò sưởi",()=>ctx.openXmas(),{class:"primary events-xmas-btn"}),
+    ]));
+   }
    body.append(section);
   },
 
