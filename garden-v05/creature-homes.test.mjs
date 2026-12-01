@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {resolveCreatureHomes,spotPoint,swapHome,homeChoices,homeExpansion} from './creature-homes.mjs';
+import {resolveCreatureHomes,spotPoint,swapHome,applyDraftSwap,draftChangesCount,spotsToHomesMap,homeChoices,homeExpansion} from './creature-homes.mjs';
 
 const land=ids=>ids.map(species=>({species}));
 const pens=n=>new Set(Array.from({length:n},(_,i)=>`pen_${i+1}`));
@@ -32,4 +32,14 @@ test('swap keeps a full map; choices list built pens and the open pasture with o
  assert.deepEqual([0,11,12,17,18,22].map(homeExpansion),['pen_1','pen_6','pen_ext_1','pen_ext_3','edge_2','edge_2']);
  assert.deepEqual(spotPoint({creatureSpots:[[1,2]]},0),[1,2]);
  assert.equal(spotPoint({creatureSpots:[]},18).length,2);
+});
+test('batch draft swaps multiple creatures in one map and resets count when swapped back',()=>{
+ const built=new Set([...pens(2),'edge_2']),base=resolveCreatureHomes(L,{},{built});
+ let draft=applyDraftSwap(L,base,'dragon',0);
+ draft=applyDraftSwap(L,draft,'bowtruckle',3);
+ assert.equal(draftChangesCount(base,draft),3);
+ assert.deepEqual(spotsToHomesMap(L,draft),{puffskein:22,bowtruckle:3,niffler:2,hippogriff:18,dragon:0});
+ draft=applyDraftSwap(L,draft,'bowtruckle',1);
+ draft=applyDraftSwap(L,draft,'dragon',22);
+ assert.equal(draftChangesCount(base,draft),0);
 });

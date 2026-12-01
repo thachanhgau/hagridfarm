@@ -969,3 +969,148 @@
  #gameShell #panel .v24-events-panel .events-xmas-live{grid-template-columns:1fr}
  #gameShell #panel .v24-events-panel button.events-xmas-btn.primary{width:100%}
 }
+
+/* ---- «Thửa đất» (#panel[data-view="plots"]) — Live 3x3 Plot Matrix, KPIs & Straight Action Rail ---- */
+#gameShell #panel[data-view="plots"] .plots-kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 9px}
+#gameShell #panel[data-view="plots"] .plots-kpi{display:grid;gap:2px;padding:8px 10px;border:1.5px solid #2A473D;border-top:2.5px solid #B59049;border-radius:5px;background:linear-gradient(180deg,#162D25 0%,#0F1F19 100%)}
+#gameShell #panel[data-view="plots"] .plots-kpi.is-planted{border-top-color:#53936B}
+#gameShell #panel[data-view="plots"] .plots-kpi.is-ready{border-top-color:#688076}
+#gameShell #panel[data-view="plots"] .plots-kpi.is-ready.has-ready{border-color:#C69A48;border-top-color:#F5CF7E;background:linear-gradient(180deg,#252216 0%,#14231C 100%)}
+#gameShell #panel[data-view="plots"] .plots-kpi small{color:#9BB6AA;font:700 10px/1.2 var(--gp-body);letter-spacing:.04em;text-transform:uppercase}
+#gameShell #panel[data-view="plots"] .plots-kpi strong{color:#FAF0D4;font:700 15px/1.2 var(--gp-display);font-variant-numeric:tabular-nums}
+#gameShell #panel[data-view="plots"] .plots-kpi.is-ready.has-ready strong{color:#FFE299}
+
+#gameShell #panel[data-view="plots"] .plots-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+#gameShell #panel[data-view="plots"] button.plots-tool-btn{flex:1 1 auto;min-height:36px;padding:5px 11px;border:1.5px solid #35564A;border-radius:4px;background:linear-gradient(180deg,#1C362D 0%,#12241E 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.12);color:#E8F0ED;font:700 12px/1.15 var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:transform .08s ease,border-color .12s ease}
+#gameShell #panel[data-view="plots"] button.plots-tool-btn.primary{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
+#gameShell #panel[data-view="plots"] button.plots-tool-btn:active:not(:disabled){transform:scale(.98);box-shadow:none}
+#gameShell #panel[data-view="plots"] button.plots-tool-btn:disabled{border:1px solid #284038;background:#101D19;box-shadow:none;color:#738E84;opacity:.82;cursor:default}
+
+#gameShell #panel[data-view="plots"] .plot-list{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+#gameShell #panel[data-view="plots"] .plot-row{display:grid;grid-template-columns:42px minmax(0,1fr) 66px 84px;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid #2A473D;border-radius:5px;background:linear-gradient(180deg,#162B23 0%,#0F1E18 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.07)}
+#gameShell #panel[data-view="plots"] .plot-row.is-ready{border-color:#53936B;background:linear-gradient(180deg,#19362A 0%,#11251D 100%)}
+#gameShell #panel[data-view="plots"] .plot-row.is-selected{border-color:#B59049;box-shadow:inset 0 1px 0 rgba(255,232,175,.18)}
+#gameShell #panel[data-view="plots"] .plot-mini-grid{width:42px;height:42px;flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:5px;box-sizing:border-box;border:1.5px solid #3C5D50;border-radius:5px;background:#0C1814}
+#gameShell #panel[data-view="plots"] .plot-row.is-ready .plot-mini-grid{border-color:#8A7240}
+#gameShell #panel[data-view="plots"] .plot-mini-grid i{display:block;border-radius:2px;background:#1D322A}
+#gameShell #panel[data-view="plots"] .plot-mini-grid i.is-growing{background:#52A673}
+#gameShell #panel[data-view="plots"] .plot-mini-grid i.is-ready{background:#F5CF7E}
+#gameShell #panel[data-view="plots"] .plot-mini-grid i.is-dead{background:#C75B4B}
+
+#gameShell #panel[data-view="plots"] .plot-row-copy{display:grid;gap:3px;min-width:0}
+#gameShell #panel[data-view="plots"] .plot-row-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+#gameShell #panel[data-view="plots"] .plot-row-copy strong{color:#FAF0D4;font:700 13.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell #panel[data-view="plots"] .plot-row-copy small{color:#9EB8AC;font:500 11.5px/1.25 var(--gp-body);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gameShell #panel[data-view="plots"] .plot-status-pill{padding:1px 6px;border:1px solid #324E43;border-radius:3px;background:#0D1A15;color:#93AEA3;font:700 10.5px/1.25 var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+#gameShell #panel[data-view="plots"] .plot-status-pill.is-growing{border-color:#3D7A56;background:#122B20;color:#A3E8BC}
+#gameShell #panel[data-view="plots"] .plot-status-pill.is-ready{border-color:#9C783A;background:#282012;color:#FFE299}
+#gameShell #panel[data-view="plots"] .plot-status-pill.is-dead{border-color:#94463F;background:#2A1514;color:#F6B9B0}
+#gameShell #panel[data-view="plots"] .plot-sel-pill{padding:1px 6px;border:1px solid #8A6A34;border-radius:3px;background:#241D12;color:#F8DD96;font:700 10px/1.25 var(--gp-body);white-space:nowrap}
+
+#gameShell #panel[data-view="plots"] .plot-row button.plot-go-btn,
+#gameShell #panel[data-view="plots"] .plot-row button.plot-act-btn{width:100%;min-width:0;min-height:36px;padding:4px 6px;border-radius:4px;font:700 12px/1.15 var(--gp-body);text-align:center;white-space:nowrap;cursor:pointer;transition:transform .08s ease,border-color .12s ease}
+#gameShell #panel[data-view="plots"] .plot-row button.plot-go-btn{border:1px solid #35564A;background:#10211B;box-shadow:none;color:#C8DDD3}
+#gameShell #panel[data-view="plots"] .plot-row button.plot-act-btn{border:1.5px solid #3B5F51;background:linear-gradient(180deg,#1D3B30 0%,#12251E 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.12);color:#F5E6C4}
+#gameShell #panel[data-view="plots"] .plot-row button.plot-act-btn.primary{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
+#gameShell #panel[data-view="plots"] .plot-row button.plot-go-btn:active,
+#gameShell #panel[data-view="plots"] .plot-row button.plot-act-btn:active:not(:disabled){transform:scale(.98);box-shadow:none}
+#gameShell #panel[data-view="plots"] .plot-row button.plot-act-btn:disabled{border:1px solid #284038;background:#101D19;box-shadow:none;color:#738E84;opacity:.82;cursor:default}
+
+#gameShell #panel[data-view="plots"] .plots-uproot-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 11px;border:1.5px solid #593530;border-radius:5px;background:linear-gradient(180deg,#211615 0%,#151010 100%)}
+#gameShell #panel[data-view="plots"] .plots-uproot-copy{display:grid;gap:2px;min-width:0}
+#gameShell #panel[data-view="plots"] .plots-uproot-copy strong{color:#F6C7BC;font:700 12.5px/1.2 var(--gp-body)}
+#gameShell #panel[data-view="plots"] .plots-uproot-copy small{color:#B89993;font:500 11px/1.25 var(--gp-body)}
+#gameShell #panel[data-view="plots"] button.plots-uproot-btn{min-height:36px;padding:5px 12px;border:1.5px solid #964940;border-radius:4px;background:transparent;box-shadow:none;color:#F6B9B0;font:700 12px/1.15 var(--gp-body);white-space:nowrap;cursor:pointer}
+#gameShell #panel[data-view="plots"] button.plots-uproot-btn.is-armed{border-color:#E06B5E;background:linear-gradient(180deg,#B94A3E 0%,#7B2F2C 100%);color:#FFF4EC}
+#gameShell #panel[data-view="plots"] button.plots-uproot-btn:disabled{border:1px solid #352928;background:#171313;color:#7D6C6A;opacity:.8;cursor:default}
+@media (max-width:440px){
+ #gameShell #panel[data-view="plots"] .plots-kpi-grid{gap:5px}
+ #gameShell #panel[data-view="plots"] .plots-kpi{padding:7px 8px}
+ #gameShell #panel[data-view="plots"] .plots-kpi strong{font-size:13.5px}
+ #gameShell #panel[data-view="plots"] .plot-row{grid-template-columns:38px minmax(0,1fr) 56px 76px;gap:6px;padding:7px 8px}
+ #gameShell #panel[data-view="plots"] .plot-mini-grid{width:38px;height:38px;padding:4px}
+ #gameShell #panel[data-view="plots"] .plots-uproot-card{grid-template-columns:1fr}
+ #gameShell #panel[data-view="plots"] button.plots-uproot-btn{width:100%}
+}
+
+/* ---- Persistent Sticky Panel Chain Navigation (Sinh vật ↔ Gắn kết ↔ Chế biến · Thửa đất ↔ Xây ↔ Bố trí ↔ Trang trí) ---- */
+#gameShell #panel .panel-chain-nav{position:sticky;top:57px;z-index:5;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0 0 10px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:0 -4px 0 #142620,0 4px 12px rgba(0,0,0,.38)}
+#gameShell #panel .panel-chain-nav button.panel-chain-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:36px;padding:5px 6px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12px/1.15 var(--gp-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:background-color .12s ease,border-color .12s ease,color .12s ease,transform .08s ease}
+#gameShell #panel .panel-chain-nav button.panel-chain-tab:active{transform:scale(.98);box-shadow:none}
+#gameShell #panel .panel-chain-nav button.panel-chain-tab[aria-selected="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.3);color:#1C140A}
+#gameShell #panel .panel-chain-nav button.panel-chain-tab.is-action{border-color:#6E5835;background:linear-gradient(180deg,#262015 0%,#18160F 100%);color:#FCE4A6}
+#gameShell #panel .panel-chain-nav .panel-chain-badge{padding:1px 5px;border-radius:999px;background:#264639;color:#FFE299;font:700 10.5px/1.1 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell #panel .panel-chain-nav button.panel-chain-tab[aria-selected="true"] .panel-chain-badge{background:rgba(28,20,10,.2);color:#1C140A}
+@media (hover:hover) and (pointer:fine){
+ #gameShell #panel .panel-chain-nav button.panel-chain-tab:hover:not([aria-selected="true"]){background:#152A22;color:#F3E2B8}
+}
+
+/* Compact Sinh vật bulk action strip (separated cleanly from chain nav) */
+#gameShell #panel .creature-bar.creature-bar-compact{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px solid #2A473D;border-radius:5px;background:#10201A}
+#gameShell #panel .creature-bar.build-cap-bar{margin:0 0 8px;padding:6px 10px;border:1px solid #2A473D;border-radius:5px;background:#10201A}
+#gameShell #panel .creature-bulk-acts{display:inline-flex;align-items:center;gap:6px}
+#gameShell #panel button.creature-bulk-btn{min-height:34px;min-width:0;padding:4px 12px;border:1.5px solid #3B5F51;border-radius:4px;background:linear-gradient(180deg,#1F3E33 0%,#142922 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.12);color:#F5E6C4;font:700 12px/1.15 var(--gp-body);white-space:nowrap;cursor:pointer}
+#gameShell #panel button.creature-bulk-btn.primary{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
+#gameShell #panel button.creature-bulk-btn:active{transform:scale(.98);box-shadow:none}
+
+/* ---- «Gắn kết» (#panel[data-view="affinity"]) — Fix Crushed Name & Vertical Tag Overlap ---- */
+#gameShell #panel[data-view="affinity"] .affinity-total{margin:0 0 6px;color:#C9AE79;font:700 11px/1.2 var(--gp-body);letter-spacing:.06em;text-transform:uppercase}
+#gameShell #panel[data-view="affinity"] .affinity-source-note{margin:0 0 10px;padding:7px 10px;border:1px solid #2E4E42;border-radius:5px;background:#10201A;color:#B8CFC5;font:500 11.5px/1.35 var(--gp-body)}
+#gameShell #panel[data-view="affinity"] .affinity-list{display:grid;gap:8px}
+#gameShell #panel[data-view="affinity"] .affinity-row{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px 11px;padding:10px 11px;border:1.5px solid #2A473D;border-radius:6px;background:linear-gradient(180deg,#162B23 0%,#0F1E18 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.08)}
+#gameShell #panel[data-view="affinity"] .affinity-row.is-ready{border-color:#9C783A;background:linear-gradient(180deg,#1E3226 0%,#12221B 100%)}
+#gameShell #panel[data-view="affinity"] .affinity-pick-btn{width:52px;height:52px;min-width:52px;min-height:52px;padding:0;border:1.5px solid #4A6859;border-radius:5px;background:radial-gradient(circle at 50% 45%,#203A30 0%,#0D1A15 84%);box-shadow:none;display:grid;place-items:center;cursor:pointer}
+#gameShell #panel[data-view="affinity"] .affinity-info{display:grid;gap:5px;min-width:0}
+#gameShell #panel[data-view="affinity"] .affinity-name{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#gameShell #panel[data-view="affinity"] .affinity-name strong{flex:1 1 auto;min-width:0;color:#FAF0D4;font:700 14.5px/1.2 var(--gp-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gameShell #panel[data-view="affinity"] .affinity-pets-tag{flex:none;white-space:nowrap;padding:2px 7px;border:1px solid #44835C;border-radius:3px;background:#132D21;color:#A8F0C2;font:700 10.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell #panel[data-view="affinity"] .affinity-pets-tag.is-done{border-color:#354C44;background:#0E1B16;color:#859E94}
+#gameShell #panel[data-view="affinity"] .affinity-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+#gameShell #panel[data-view="affinity"] .affinity-meta-row .affinity-progress{flex:1 1 130px;min-width:0}
+#gameShell #panel[data-view="affinity"] .affinity-bar{height:7px;border:1px solid #28453B;border-radius:999px;background:#0B1713}
+#gameShell #panel[data-view="affinity"] .affinity-bar span{background:linear-gradient(90deg,#D97A98,#F4B6C7);box-shadow:none}
+#gameShell #panel[data-view="affinity"] .affinity-max{padding:2px 7px;border:1px solid #9C783A;border-radius:3px;background:#2A2112;box-shadow:none;color:#FFE299;font:700 10.5px/1.2 var(--gp-body)}
+#gameShell #panel[data-view="affinity"] .affinity-gift{color:#F5D48A;font:600 11.5px/1.3 var(--gp-body)}
+#gameShell #panel[data-view="affinity"] .affinity-list .affinity-actions{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;padding-top:8px;border-top:1px solid #223D34}
+#gameShell #panel[data-view="affinity"] .affinity-actions button{min-width:0;min-height:38px;padding:5px 12px;border-radius:4px;font:700 12.5px/1.15 var(--gp-body);transition:transform .08s ease}
+#gameShell #panel[data-view="affinity"] .affinity-actions button.affinity-pet{border:1.5px solid #E89BB0;background:linear-gradient(180deg,#F7CED8 0%,#E89BB0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 #421C29;color:#28141B}
+#gameShell #panel[data-view="affinity"] .affinity-actions button.affinity-pet:disabled{border:1px solid #284038;background:#101D19;box-shadow:none;color:#738E84;opacity:.82}
+#gameShell #panel[data-view="affinity"] .affinity-actions button.affinity-claim.primary{border:1.5px solid #E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
+#gameShell #panel[data-view="affinity"] .affinity-actions button:active:not(:disabled){transform:scale(.98);box-shadow:none}
+
+/* ---- «Sắp xếp chuồng thú» (#creatureHomes) — All-in-One Batch Organizer ---- */
+#gameShell #creatureHomes.owl-letter.creature-homes{width:min(660px,calc(100vw - 16px));max-height:min(90vh,800px);padding:0 12px 14px}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-guide{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:8px 10px;border:1px solid #35564A;border-radius:5px;background:#10201A}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-guide-text{color:#C3D8CE;font:500 12px/1.3 var(--gp-body);min-width:0}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-guide-text b{color:#FFE299;font-weight:700}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-clear-btn{flex:none;min-height:30px;min-width:0;padding:3px 10px;border:1px solid #6E5835;border-radius:4px;background:#241D12;box-shadow:none;color:#FCE4A6;font:700 11.5px/1.1 var(--gp-body);cursor:pointer}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-group{display:grid;gap:6px;padding:8px;border:1.5px solid #2A473D;border-radius:5px;background:#11221C}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-group.is-pasture{grid-column:1 / -1}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-group h3{margin:0;color:#C9AE79;font:700 11px/1.2 var(--gp-body);letter-spacing:.05em;text-transform:uppercase}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-group.is-pasture .home-cells{grid-template-columns:repeat(5,minmax(0,1fr))}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-cell{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:66px;padding:5px 3px;border:1.5px solid #325447;border-radius:5px;background:linear-gradient(180deg,#1B372E 0%,#12251E 100%);box-shadow:none;color:#F5E6C4;cursor:pointer;transition:border-color .12s ease,background-color .12s ease,transform .08s ease}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-cell:active{transform:scale(.97);box-shadow:none}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-cell.is-empty{border:1.5px dashed #2A473D;background:#0C1814;color:#789288}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-groups.has-picked button.home-cell.is-empty{border-color:#7E6235;background:#14211A;color:#C9AE79}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-cell.is-moved{border-color:#53A675;box-shadow:inset 0 0 0 1px rgba(138,224,168,.3)}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-cell.is-here{border:1.5px solid #FFF0C2;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.6),0 2px 8px rgba(0,0,0,.35);color:#1C140A}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-cell.is-here small{color:#1C140A}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-cell.is-drop{border-color:#FFE08A;box-shadow:inset 0 0 0 2px #FFE08A}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-footer{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px -12px -14px;padding:10px 12px;background:linear-gradient(180deg,#12241D 0%,#0D1A15 100%);border-top:1.5px solid #4A402A;box-shadow:0 -4px 14px rgba(0,0,0,.4)}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-dirty-pill{padding:4px 9px;border:1px solid #35564A;border-radius:4px;background:#0D1A15;color:#8FA99E;font:700 11.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-dirty-pill.is-dirty{border-color:#9C783A;background:#261E12;color:#FFE299}
+#gameShell #creatureHomes.owl-letter.creature-homes .home-footer-acts{display:inline-flex;align-items:center;gap:7px;margin-left:auto}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-reset-btn,
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-save-btn{min-height:38px;min-width:0;padding:5px 14px;border-radius:4px;font:700 12.5px/1.15 var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-reset-btn{border:1.5px solid #3B5F51;background:linear-gradient(180deg,#1C362D 0%,#12241E 100%);box-shadow:none;color:#DCECE4}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-save-btn.primary{border:1.5px solid #E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-reset-btn:disabled,
+#gameShell #creatureHomes.owl-letter.creature-homes button.home-save-btn:disabled{border:1px solid #284038;background:#101D19;box-shadow:none;color:#738E84;opacity:.82;cursor:default}
+@media (max-width:480px){
+ #gameShell #panel .panel-chain-nav{top:53px}
+ #gameShell #creatureHomes.owl-letter.creature-homes .home-groups{grid-template-columns:1fr}
+ #gameShell #creatureHomes.owl-letter.creature-homes .home-group.is-pasture .home-cells{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gameShell #creatureHomes.owl-letter.creature-homes .home-footer{margin:10px -12px -14px;padding:9px 10px}
+}

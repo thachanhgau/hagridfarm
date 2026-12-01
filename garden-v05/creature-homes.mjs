@@ -30,13 +30,34 @@ export function spotPoint(map,s){
  return map.creatureSpots[s];
 }
 
+/** Return a new spots array after moving `species` to `target`, swapping with any occupant there. */
+export function applyDraftSwap(land,spots,species,target){
+ const next=[...spots];
+ const fromIdx=land.findIndex(e=>e?.species===species);
+ if(fromIdx<0)return next;
+ const fromSpot=next[fromIdx];
+ if(fromSpot===target)return next;
+ const occIdx=next.indexOf(target);
+ if(occIdx>=0)next[occIdx]=fromSpot;
+ next[fromIdx]=target;
+ return next;
+}
+
+/** How many creatures differ between two spot arrays. */
+export function draftChangesCount(baseSpots,draftSpots){
+ let changed=0;
+ for(let i=0;i<baseSpots.length;i+=1)if(baseSpots[i]!==draftSpots[i])changed+=1;
+ return changed;
+}
+
+/** Build the full `{species: spot}` map expected by server `setCreatureHomes`. */
+export function spotsToHomesMap(land,spots){
+ return Object.fromEntries(land.map((e,i)=>[e.species,spots[i]]));
+}
+
 /** The full species → spot map after `species` moves to `target`, swapping with whoever stands there. */
 export function swapHome(land,spots,species,target){
- const homes=Object.fromEntries(land.map((e,i)=>[e.species,spots[i]]));
- const from=homes[species],occupant=land.find((e,i)=>spots[i]===target)?.species;
- if(occupant)homes[occupant]=from;
- homes[species]=target;
- return homes;
+ return spotsToHomesMap(land,applyDraftSwap(land,spots,species,target));
 }
 
 /** Destinations for the dialog: built pens, then the pasture if open; each with its spots and occupants. */
@@ -52,28 +73,103 @@ export function homeChoices(land,spots,{built=new Set(),pastureOpen=built.has('e
  return groups;
 }
 
-/** «Dời chuồng» dialog: pens as a grid of groups, each spot a tile with the occupant's portrait. A tap moves `species`
- * there; press-and-hold (touch) or drag (mouse) any creature onto another spot moves it, swapping with whoever stands
- * there (owner 17/11/2026: «cho phép drag and drop»). move(species,target,name) runs the server command; the dialog
- * stays open and redraws from view() = {groups,current} (owner: «cứ ấn vô là tắt»). DOM only, opened from mobile-game. */
-export function openCreatureHomes({el,closeOnBackdrop,iconButton,portrait,label,labelOf,species,view,move}){
- const close=()=>dialog.close(),body=el('div',{class:'home-groups'});
+/** «Sắp xếp chuồng thú» dialog: rearrange ALL land creatures in one instant local draft (tap-to-select + tap-to-swap/move
+ * OR drag-and-drop any creature), then persist everything in a single `setCreatureHomes` save call. */
+export function openCreatureHomes({el,closeOnBackdrop,iconButton,portrait,labelOf,species=null,view,save=null,move=null}){
+ const close=()=>dialog.close();
+ const guide=el('div',{class:'home-guide'});
+ const body=el('div',{class:'home-groups'});
+ const footer=el('div',{class:'home-footer'});
+ const titleEl=el('h2',{id:'creatureHomesTitle',text:'Sắp xếp chuồng thú'});
+
+ const init=view().v;
+ const land=init.land,built=init.built;
+ let savedSpots=[...init.spots];
+ let draftSpots=[...init.spots];
+ let selected=species&&land.some(e=>e.species===species)?species:null;
  let pending=false,drag=null,justDragged=false;
- const go=async(who,spot,name)=>{if(pending)return;pending=true;body.setAttribute('aria-busy','true');
-  try{await move(who,spot,name);}finally{pending=false;body.removeAttribute('aria-busy');render();}};
- const tile=(g,c,current)=>{
-  const here=c.spot===current,name=c.species?labelOf(c.species):'Trống';
-  const b=el('button',{type:'button',class:'home-cell'+(here?' is-here':'')+(c.species?'':' is-empty'),'aria-disabled':String(here),'aria-label':`${g.name} · ${name}`,title:name,
-   'data-spot':c.spot,'data-group':g.name,...(c.species?{'data-species':c.species}:{})},
-   [c.species?portrait(c.species):el('span',{class:'home-cell-art'}),el('small',{text:name})]);
-  b.onclick=()=>{if(justDragged||here)return;go(species,c.spot,g.name);};
+
+ const swapNow=(who,spot)=>{
+  if(pending||!who)return;
+  const next=applyDraftSwap(land,draftSpots,who,spot);
+  if(next.every((s,i)=>s===draftSpots[i]))return;
+  draftSpots=next;
+  selected=null;
+  render();
+ };
+
+ const doSave=async()=>{
+  const changed=draftChangesCount(savedSpots,draftSpots);
+  if(pending||changed<1)return;
+  pending=true;body.setAttribute('aria-busy','true');render();
+  try{
+   const homes=spotsToHomesMap(land,draftSpots);
+   const ok=save?await save(homes,changed):await move?.(land[0]?.species,draftSpots[0],'chuồng');
+   if(ok!==false){
+    savedSpots=[...draftSpots];
+    dialog.close();
+    return;
+   }
+  }finally{
+   pending=false;body.removeAttribute('aria-busy');
+   if(dialog.open)render();
+  }
+ };
+
+ const tile=(g,c)=>{
+  const sp=c.species;
+  const isSel=Boolean(selected&&sp===selected);
+  const idx=sp?land.findIndex(e=>e.species===sp):-1;
+  const isMoved=idx>=0&&draftSpots[idx]!==savedSpots[idx];
+  const name=sp?labelOf(sp):'Trống';
+  const b=el('button',{type:'button',
+   class:'home-cell'+(isSel?' is-here':'')+(sp?'':' is-empty')+(isMoved?' is-moved':''),
+   'aria-pressed':String(isSel),
+   'aria-label':`${g.name} · ${name}`,
+   title:name,
+   'data-spot':c.spot,'data-group':g.name,...(sp?{'data-species':sp}:{})},
+   [sp?portrait(sp):el('span',{class:'home-cell-art'}),el('small',{text:name})]);
+  b.onclick=()=>{
+   if(justDragged||pending)return;
+   if(!selected){
+    if(sp){selected=sp;render();}
+    return;
+   }
+   if(sp===selected){selected=null;render();return;}
+   swapNow(selected,c.spot);
+  };
   return b;
  };
- function render(){const {groups,current}=view();body.replaceChildren(...groups.map(g=>el('section',{class:'home-group'+(g.name==='Bãi chăn'?' is-pasture':''),'aria-label':g.name},
-  [el('h3',{text:g.name}),el('div',{class:'home-cells'},g.cells.map(c=>tile(g,c,current)))])));}
+
+ function render(){
+  const groups=homeChoices(land,draftSpots,{built});
+  const changed=draftChangesCount(savedSpots,draftSpots);
+  body.classList.toggle('has-picked',Boolean(selected));
+  if(selected){
+   const clearBtn=el('button',{type:'button',class:'home-clear-btn',text:'Bỏ chọn',onclick:()=>{selected=null;render();}});
+   guide.replaceChildren(
+    el('span',{class:'home-guide-text'},[el('b',{text:labelOf(selected)}),el('span',{text:' · chạm ô bất kỳ để chuyển/đổi chỗ'})]),
+    clearBtn,
+   );
+  }else{
+   guide.replaceChildren(el('span',{class:'home-guide-text',text:'Chạm 1 bé rồi chạm ô bất kỳ để chuyển/đổi chỗ, hoặc kéo thả — xếp xong bấm Lưu.'}));
+  }
+  body.replaceChildren(...groups.map(g=>el('section',{class:'home-group'+(g.name==='Bãi chăn'?' is-pasture':''),'aria-label':g.name},
+   [el('h3',{text:g.name}),el('div',{class:'home-cells'},g.cells.map(c=>tile(g,c)))])));
+
+  const resetBtn=el('button',{type:'button',class:'home-reset-btn',text:'Hoàn tác',disabled:pending||changed<1,onclick:()=>{draftSpots=[...savedSpots];selected=null;render();}});
+  const saveBtn=el('button',{type:'button',class:`home-save-btn${changed>0?' primary':''}`,text:pending?'Đang lưu…':changed>0?`Lưu sắp xếp (${changed})`:'Lưu sắp xếp',disabled:pending||changed<1,onclick:doSave});
+  footer.replaceChildren(
+   el('span',{class:`home-dirty-pill${changed>0?' is-dirty':''}`,text:changed>0?`Đã đổi ${changed} vị trí`:'Chưa đổi vị trí'}),
+   el('div',{class:'home-footer-acts'},[resetBtn,saveBtn]),
+  );
+ }
+
  const dialog=el('dialog',{id:'creatureHomes',class:'owl-letter creature-homes','aria-labelledby':'creatureHomesTitle'},[
-  el('div',{class:'popover-heading'},[el('h2',{id:'creatureHomesTitle',text:`Dời chuồng · ${label}`}),iconButton('close','Đóng',close,{class:'gp-close'})]),body]);
- // Drag: touch lifts after a 250 ms hold (a quick swipe still scrolls the list), a mouse after 6 px.
+  el('div',{class:'popover-heading'},[titleEl,iconButton('close','Đóng',close,{class:'gp-close'})]),
+  guide,body,footer,
+ ]);
+ // Drag: touch lifts after a 220 ms hold (a quick swipe still scrolls the list), a mouse after 6 px.
  const cellAt=(x,y)=>document.elementFromPoint(x,y)?.closest?.('#creatureHomes .home-cell');
  const place=(x,y)=>{drag.ghost.style.left=`${x-drag.ox}px`;drag.ghost.style.top=`${y-drag.oy}px`;};
  function lift(){
@@ -86,12 +182,12 @@ export function openCreatureHomes({el,closeOnBackdrop,iconButton,portrait,label,
   d.ghost?.remove();d.cell.classList.remove('is-lifted');dialog.querySelector('.home-cell.is-drop')?.classList.remove('is-drop');
   if(!d.on)return;justDragged=true;setTimeout(()=>{justDragged=false;},80);
   const to=drop&&cellAt(d.x,d.y);
-  if(to&&to!==d.cell)go(d.species,Number(to.dataset.spot),to.dataset.group);
+  if(to&&to!==d.cell)swapNow(d.species,Number(to.dataset.spot));
  }
  body.addEventListener('pointerdown',e=>{
   const cell=e.target.closest('.home-cell[data-species]');if(!cell||pending||drag||e.button>0)return;
   drag={cell,species:cell.dataset.species,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,on:false,mouse:e.pointerType==='mouse'};
-  if(!drag.mouse)drag.timer=setTimeout(()=>drag&&!drag.on&&lift(),250);
+  if(!drag.mouse)drag.timer=setTimeout(()=>drag&&!drag.on&&lift(),220);
  });
  dialog.addEventListener('pointermove',e=>{
   if(!drag)return;drag.x=e.clientX;drag.y=e.clientY;
