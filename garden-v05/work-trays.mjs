@@ -12,6 +12,15 @@ const asEntries = value => value && typeof value === 'object' ? Object.entries(v
 const safeInteger = value => Number.isSafeInteger(value);
 const inventoryValue = (state, id) => Number(state?.inventory?.[id] ?? 0);
 
+/** Galleons price per batch for instant `buyCraft` (starts at 50,000 G; mirrors server `garden-v27-dispatch.js`). */
+export function craftBuyUnitPrice(recipe) {
+  if (!recipe) return 0;
+  if (recipe.level >= 150) return 100_000;
+  if (recipe.level >= 70) return 80_000;
+  if (recipe.level >= 30 || (recipe.hours || 0) > 0) return 65_000;
+  return 50_000;
+}
+
 /** Return the per-batch recipe input quantities without changing the recipe. */
 export function inputNeeds(recipe, batches = 1) {
   if (!recipe) return {};
@@ -312,8 +321,12 @@ const BATCH_STEPS = Object.freeze([1, 3, 5, 10, 25, 50, 100].filter(n => n <= MA
  */
 export function setupWorkTrays({ E, items, labels, getState, getReady, run, showPanel, getGalleons = () => Infinity, decor = null, getSupplies = () => null, notify = () => {}, openSeedStore = null, openStore = null, onBusy = () => {} }) {
   const local = {
-    craft: { selectedId: null, batches: 1, dom: null, buttons: new Map(), badges: new Map() },
+    craft: { selectedId: null, batches: 1, dom: null, buttons: new Map(), badges: new Map(), armedBuyKey: '', armTimer: null },
     build: { selectedId: null, dom: null, buttons: new Map(), badges: new Map() },
+  };
+  const clearCraftArm = () => {
+    local.craft.armedBuyKey = '';
+    if (local.craft.armTimer) { clearTimeout(local.craft.armTimer); local.craft.armTimer = null; }
   };
   const buildDecor = decor ? setupBuildDecorDock({...decor,items,getReady,run,showPanel}) : null;
   const cropIds = new Set((E.DB.crops ?? []).map(crop => crop.id));
@@ -375,10 +388,16 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
 
     const detail = el('div', { class: 'work-detail' });
     const detailText = el('span', { class: 'work-detail-text' });
-    detail.append(detailText);
+    let buy = null;
+    if (mode === 'craft') {
+      buy = button('Mua', () => dispatchBuyCraft(), { id: 'craftBuy', class: 'work-buy-btn' });
+      detail.append(detailText, buy);
+    } else {
+      detail.append(detailText);
+    }
 
     dock.replaceChildren(jobs, caption, controls, detail, seedSide);
-    model.dom = { dock, jobs, jobList, claim, caption, captionTitle, captionMeta, seedSide, tray, controls, stepper, batchValue, details, action, detail, detailText };
+    model.dom = { dock, jobs, jobList, claim, caption, captionTitle, captionMeta, seedSide, tray, controls, stepper, batchValue, details, action, detail, detailText, buy };
     return model.dom;
   }
 
@@ -522,6 +541,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       dom.action.disabled = true;
       setAction(dom.action, { icon: 'craft', label: 'Chưa mở' });
       if (dom.stepper) dom.stepper.hidden = true;
+      if (dom.buy) dom.buy.hidden = true;
       return;
     }
 
@@ -559,6 +579,23 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
     const go = label === 'Làm';
     dom.action.disabled = !ready || !(choice.canCraft || fix);
     setAction(dom.action, { icon: fix && fix !== 'Tạo' ? 'seed' : 'craft', label, count: go ? `×${choice.batches}` : '', text: `${label} · ${summary}` });
+
+    if (dom.buy) {
+      const unitCost = craftBuyUnitPrice(recipe);
+      const totalCost = unitCost * choice.batches;
+      const buyKey = `${recipe.id}:${choice.batches}`;
+      if (model.armedBuyKey && model.armedBuyKey !== buyKey) clearCraftArm();
+      const walletG = getGalleons();
+      const shortG = Number.isFinite(walletG) && walletG < totalCost;
+      const armed = model.armedBuyKey === buyKey;
+      dom.buy.hidden = !choice.unlocked;
+      dom.buy.disabled = !ready || !choice.unlocked || shortG;
+      dom.buy.className = `work-buy-btn${armed ? ' is-armed' : ''}`;
+      dom.buy.textContent = shortG ? `Thiếu G · ${num(totalCost)} G` : armed ? `Trả ${num(totalCost)} G?` : `Mua · ${num(totalCost)} G`;
+      dom.buy.title = shortG
+        ? `Cần ${num(totalCost)} G để mua ngay ×${num(outputCount)} ${readLabel(labels, recipe.output)}`
+        : `Mua ngay ×${num(outputCount)} ${readLabel(labels, recipe.output)} không cần nguyên liệu (${num(totalCost)} G)`;
+    }
   }
 
   function renderBuild(state) {
@@ -700,6 +737,32 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
     }
     const { choice, command } = derived;
     run(next => E.craft(next, selectedId, choice.batches, Date.now()), recipe.hours > 0 ? `Đã bắt đầu ${recipe.label} · xong sau ${hours(realHours(recipe, state.level))}.` : `Đã làm +${num(recipe.count * choice.batches)} ${readLabel(labels, recipe.output)}.`, command);
+  }
+
+  function dispatchBuyCraft() {
+    if (!getReady()) return;
+    const state = currentState();
+    const recipe = db.recipes.find(item => item.id === local.craft.selectedId);
+    if (!recipe || state.level < recipe.level) return;
+    const choice = craftChoice(recipe, state, local.craft.batches);
+    const totalCost = craftBuyUnitPrice(recipe) * choice.batches;
+    const walletG = getGalleons();
+    if (Number.isFinite(walletG) && walletG < totalCost) return;
+    const buyKey = `${recipe.id}:${choice.batches}`;
+    if (local.craft.armedBuyKey !== buyKey) {
+      clearCraftArm();
+      local.craft.armedBuyKey = buyKey;
+      local.craft.armTimer = setTimeout(() => { clearCraftArm(); refresh('craft'); }, 5000);
+      refresh('craft');
+      return;
+    }
+    clearCraftArm();
+    const qty = Number(recipe.count) * choice.batches;
+    run(null, `Đã mua nhanh +${num(qty)} ${readLabel(labels, recipe.output)} (-${num(totalCost)} G).`, {
+      action: 'buyCraft',
+      recipeId: recipe.id,
+      batches: choice.batches,
+    });
   }
 
   function dispatchBuild() {

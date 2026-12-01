@@ -14,11 +14,12 @@ import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=27.0";
 import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=27.0";
 import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=27.0";
 import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=27.0";
+import {craftBuyUnitPrice} from "./work-trays.mjs?v=27.0";
 import {runtimeImageUrl} from "./runtime-image-url.mjs?v=27.0";
 export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
- let active=null,petBurst=null,previousFocus=null,profileTab="achievements",postcardNode=null,recipeFilter="all",batches=1,roadStart=1,roadFilter="all",invFilter="all",confirmUproot=false,confirmStoreAll=false,buildTab="build",affinitySpecies=null;
+ let active=null,petBurst=null,previousFocus=null,profileTab="achievements",postcardNode=null,recipeFilter="all",batches=1,armedBuyCraftKey="",armedBuyCraftTimer=null,roadStart=1,roadFilter="all",invFilter="all",confirmUproot=false,confirmStoreAll=false,buildTab="build",affinitySpecies=null;
  const names={roadmap:"Lộ trình",profile:"Hồ sơ người giữ vườn",tour:"Thăm vườn",events:"Lễ hội",affinity:"Gắn kết",scenery:"Khung cảnh",settings:"Cài đặt",plots:"Thửa đất",crops:"Hạt giống",creatures:"Sinh vật",craft:"Chế biến",build:"Xây dựng",inventory:"Kho",layout:"Bố trí",collection:"Trang trí",menu:"Khu vườn",guide:"Sổ tay bác Hagrid"};
  const label=id=>labels[id]||id,now=()=>E.nowFor(getState(),Date.now()),paragraph=(text,cls="")=>el("p",{text,class:cls}),actions=(...children)=>el("div",{class:"actions"},children),toolbar=(...children)=>el("div",{class:"panel-toolbar"},children),keepsake=(px,text,label,fn)=>{const b=button("",fn,{"aria-label":label,title:label});b.append(pixelIcon(px,2),el("span",{text}));return b;},grid=()=>el("div",{class:"cards"});
  const detail=text=>el("details",{class:"v24-detail"},[el("summary",{text:"Chi tiết"}),paragraph(text)]);
@@ -326,7 +327,20 @@ export function createPanels(ctx){
     const isKnit=r.station==="Giỏ đan của Hermione";
     const n=r.hours?(isKnit?Math.min(5,batches):1):batches,costs=Object.entries(r.inputs).map(([id,q])=>({id,need:q*n,have:s.inventory[id]||0})),missing=costs.some(c=>c.have<c.need),busy=r.hours&&s.jobs.some(j=>j.station===r.station);
     const need=[...costChips(items,costs,0,false,24),...(r.hours?[el("span",{class:"craft-dur"},[pixelIcon("clock",1),el("span",{text:duration(realHours(r,s.level)*n*3600000)})])]:[])];
-    list.append(row(r,r.count*n,[button(busy?"Đang làm":isKnit&&n>1?`Đan ×${n}`:"Làm",()=>run(x=>E.craft(x,r.id,n,Date.now()),r.hours?`Đã bắt đầu mẻ ×${n}.`:"Đã chế biến thành phẩm.",{action:"craft",recipeId:r.id,batches:n}),{disabled:missing||busy,class:"primary","aria-label":`Làm ${r.label}: ${costs.map(c=>label(c.id)+" "+num(c.have)+"/"+num(c.need)).join(", ")}`})],need));
+    const buyCost=craftBuyUnitPrice(r)*n,walletG=ctx.getGalleons?.()??Infinity,shortG=Number.isFinite(walletG)&&walletG<buyCost;
+    const buyKey=`${r.id}:${n}`,armed=armedBuyCraftKey===buyKey;
+    const buyBtn=button(shortG?`Thiếu G`:armed?`Trả ${num(buyCost)} G?`:`Mua · ${num(buyCost)} G`,()=>{
+     if(shortG)return;
+     if(!armed){
+      if(armedBuyCraftTimer)clearTimeout(armedBuyCraftTimer);
+      armedBuyCraftKey=buyKey;
+      armedBuyCraftTimer=setTimeout(()=>{armedBuyCraftKey="";if(active==="craft")refresh();},5000);
+      refresh();return;
+     }
+     armedBuyCraftKey="";if(armedBuyCraftTimer){clearTimeout(armedBuyCraftTimer);armedBuyCraftTimer=null;}
+     run(null,`Đã mua nhanh ×${num(r.count*n)} ${label(r.output)} (-${num(buyCost)} G).`,{action:"buyCraft",recipeId:r.id,batches:n});
+    },{disabled:shortG,class:`craft-buy-btn${armed?" is-armed":""}`,title:shortG?`Cần ${num(buyCost)} G`:`Mua ngay ×${num(r.count*n)} ${label(r.output)} không cần nguyên liệu (${num(buyCost)} G)`});
+    list.append(row(r,r.count*n,[button(busy?"Đang làm":isKnit&&n>1?`Đan ×${n}`:"Làm",()=>run(x=>E.craft(x,r.id,n,Date.now()),r.hours?`Đã bắt đầu mẻ ×${n}.`:"Đã chế biến thành phẩm.",{action:"craft",recipeId:r.id,batches:n}),{disabled:missing||busy,class:"primary","aria-label":`Làm ${r.label}: ${costs.map(c=>label(c.id)+" "+num(c.have)+"/"+num(c.need)).join(", ")}`}),buyBtn],need));
    }
    body.append(list);
   },
