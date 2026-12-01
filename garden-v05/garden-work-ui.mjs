@@ -13,6 +13,10 @@ const labelOf = id => CROP[id]?.label || (id.startsWith('produce_') ? CREATURE[i
 const meter = (done,target) => el('div',{class:'gp-meter',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(target),'aria-valuenow':String(done)},[el('span',{style:`width:${Math.min(100,Math.round(done/Math.max(1,target)*100))}%`})]);
 // Level 160+ (docs/level-160-challenges.md §2A–B): Đơn khó and the milestone challenge, from snapshot.orders.
 const GOALS = Object.freeze({duty:['harvest','7 ngày không cây héo'],mood:['heart','Sinh vật vui 3 ngày liền'],marks:['star','10 dấu đơn khó']});
+// «Sinh vật vui» (members 01/12/2026): today kept, or the adults still under 80 (server challengeView).
+const moodNote = m => !Array.isArray(m.unhappy) ? '' : m.today ? ' · hôm nay đã tính'
+ : m.unhappy.length ? ` · chưa vui: ${m.unhappy.slice(0,3).map(c=>`${CREATURE[c.species]?.label||c.species} ${c.mood}`).join(', ')}${m.unhappy.length>3?` +${m.unhappy.length-3}`:''}`
+ : ' · đủ vui, thao tác 1 lần để tính';
 const hm = ms => {const m=Math.max(0,Math.ceil(ms/60000));return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;};
 const dm = at => {const d=new Date(at+7*3600000);return `${d.getUTCDate()}/${d.getUTCMonth()+1}`;};
 const stars = tier => el('span',{class:'work-stars',role:'img','aria-label':`Bậc ${tier}/3`},[0,1,2].map(i=>pixelIcon(i<tier?'star':'star_empty',1)));
@@ -77,7 +81,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
    :el('span',{class:'gp-state',text:m.state==='running'?(m.onLeave?'Tạm dừng':`${m.daysLeft} ngày`):m.state==='retry'?`Thử lại ${dm(m.retryAt)}`:`Cấp ${m.level??'—'}`});
   return [label,el('div',{class:`work-order work-milestone is-${m.state}`,'data-milestone':m.state},[
    el('div',{class:'work-goal'},[pixelIcon(icon,2),el('div',{class:'gp-hero-copy'},[el('strong',{text:m.level?`Mốc ${m.level}`:'Đủ mốc'}),el('small',{text:m.goal?name:'Hết thử thách'})])]),
-   el('div',{class:'work-order-reward'},m.goal?[meter(m.state==='running'?progress:0,target),el('small',{text:m.state==='running'?`${progress}/${target}`:`0/${target} · ${m.days||7} ngày`})]:[]),
+   el('div',{class:'work-order-reward'},m.goal?[meter(m.state==='running'?progress:0,target),el('small',{text:m.state==='running'?`${progress}/${target}${moodNote(m)}`:`0/${target} · ${m.days||7} ngày`})]:[]),
    action,
   ])];
  }
