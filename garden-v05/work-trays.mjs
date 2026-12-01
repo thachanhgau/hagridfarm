@@ -562,8 +562,10 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       .join(' · ');
     const detailReason = choice.busy ? `${recipe.station} đang bận` : choice.missing ? 'Thiếu nguyên liệu' : !choice.canCraft ? 'Chưa đủ điều kiện' : '';
     const summary = `${inputText} · +${num(outputCount)} ${readLabel(labels, recipe.output)}${detailReason ? ' · ' + detailReason : ''}`;
+    // Short ingredient chips already display «thiếu N» inline; omit redundant trailing text so the cost strip stays compact.
+    const chipReason = choice.busy ? `${recipe.station} đang bận` : (!choice.canCraft && !choice.missing) ? 'Chưa đủ điều kiện' : '';
     showCosts(dom, Object.entries(choice.needs).map(([id, need]) => ({ id, need, have: inventoryValue(state, id) })),
-      { id: recipe.output, count: outputCount }, detailReason, summary);
+      { id: recipe.output, count: outputCount }, chipReason, summary);
 
     const ready = getReady();
     // Short of inputs: «Trồng/Tạo» plants and crafts what is missing; with nothing to do now, buy seeds or water.
@@ -591,7 +593,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       dom.buy.hidden = !choice.unlocked;
       dom.buy.disabled = !ready || !choice.unlocked || shortG;
       dom.buy.className = `work-buy-btn${armed ? ' is-armed' : ''}`;
-      dom.buy.textContent = shortG ? `Thiếu G · ${num(totalCost)} G` : armed ? `Trả ${num(totalCost)} G?` : `Mua · ${num(totalCost)} G`;
+      dom.buy.textContent = shortG ? `Thiếu ${num(totalCost)} G` : armed ? `Trả ${num(totalCost)} G?` : `Mua · ${num(totalCost)} G`;
       dom.buy.title = shortG
         ? `Cần ${num(totalCost)} G để mua ngay ×${num(outputCount)} ${readLabel(labels, recipe.output)}`
         : `Mua ngay ×${num(outputCount)} ${readLabel(labels, recipe.output)} không cần nguyên liệu (${num(totalCost)} G)`;
