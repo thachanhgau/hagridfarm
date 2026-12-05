@@ -1,11 +1,11 @@
-import {DECOR_SLOTS,decorFacingFor} from "./decor-runtime.mjs?v=27.1";
-import {$,el,button,num,visualItemIcon,packTotal} from "./ui-utils.mjs?v=27.1";
-import {previewable} from "./art-preview.mjs?v=27.1";
-import {STORE_CATALOG,storeLock,storeVisible} from "./garden-store-catalog.mjs?v=27.1";
-import {pixelIcon,iconButton,ICONS} from "./pixel-icons.mjs?v=27.1";
-import {SPECIAL_COLLECTION,BOOK_TITLES,SEASON_LABELS} from "./special-products.mjs?v=27.1";
-import {BUNDLE_SIZES,bundlePercent,saleLeft,passTimeLeft} from "./premium-products.mjs?v=27.1";
-import {marketCards} from "./garden-market-ui.mjs?v=27.1";
+import {DECOR_SLOTS,decorFacingFor} from "./decor-runtime.mjs?v=27.1.1";
+import {$,el,button,num,visualItemIcon,packTotal} from "./ui-utils.mjs?v=27.1.1";
+import {previewable} from "./art-preview.mjs?v=27.1.1";
+import {STORE_CATALOG,storeLock,storeVisible} from "./garden-store-catalog.mjs?v=27.1.1";
+import {pixelIcon,iconButton,ICONS} from "./pixel-icons.mjs?v=27.1.1";
+import {SPECIAL_COLLECTION,BOOK_TITLES,SEASON_LABELS} from "./special-products.mjs?v=27.1.1";
+import {BUNDLE_SIZES,bundlePercent,saleLeft,passTimeLeft} from "./premium-products.mjs?v=27.1.1";
+import {marketCards} from "./garden-market-ui.mjs?v=27.1.1";
 
 const DECOR_COPY = Object.freeze({
  decor_pumpkin_lantern: "Ánh bí ngô ấm bên lối đi (hỗ trợ 2 góc đặt).",
@@ -159,7 +159,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
    sup?el("div",{class:"store-supply-pills gp-chips"},[
     el("span",{class:"reward-chip",title:"Nước"},[pixelIcon("water",1),el("b",{text:num(sup.water||0)})]),
     el("span",{class:"reward-chip",title:"Nước phép"},[pixelIcon("boost",1),el("b",{text:num(sup.boost||0)})]),
-    el("span",{class:"reward-chip",title:"Giống đã mở"},[pixelIcon("seed",1),el("b",{text:`${allItems.filter(i=>i.kind==="seed"&&!i.locked).length}/24`})]),
+    el("span",{class:"reward-chip",title:"Giống đã mở"},[pixelIcon("seed",1),el("b",{text:`${allItems.filter(i=>i.kind==="seed"&&!i.locked).length}/${allItems.filter(i=>i.kind==="seed").length}`})]),
    ]):null,
   ].filter(Boolean));
 

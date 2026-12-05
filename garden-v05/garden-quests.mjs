@@ -1,5 +1,5 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1';
-import {CROP} from './balance-data.mjs?v=27.1';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.1';
+import {CROP, DB} from './balance-data.mjs?v=27.1.1';
 export const OWL_QUEST_STORAGE_KEY = 'hpvn-garden-v21-owl-quests';
 
 // Owl quests, V24.9.8 (docs/economy-audit.md): three per day, picked by level and
@@ -21,7 +21,8 @@ export const OWL_QUEST_POOL = Object.freeze([
   {id: 'q_harvest_runs', route: 'plant', triggers: ['harvestRun'],
     // One run below level 6, so a one-visit day can still finish all three (docs/festival-pacing.md).
     build: ({level}) => {const n = level < 6 ? 1 : 2; return {title: `Gặt ${n} lần`, target: n, reward: {kind: 'water', amount: 6, itemId: 'pumpkin'}};}},
-  {id: 'q_craft', minLevel: 6, route: 'craft', triggers: ['craft'],
+  // Opens with the first recipe (level 9), as on the server: at 6 it was drawn on days nobody could craft.
+  {id: 'q_craft', minLevel: Math.min(...DB.recipes.map((recipe) => recipe.level)), route: 'craft', triggers: ['craft'],
     build: () => ({title: 'Chế biến 2 mẻ', target: 2, reward: {kind: 'water', amount: 4, itemId: 'oats', bonusQty: 4}})},
   {id: 'q_feed', needsCreature: true, route: 'creature', triggers: ['feed'],
     build: ({feedItem}) => ({title: 'Cho ăn 2 bữa', target: 2, reward: {kind: 'water', amount: 4, itemId: feedItem || 'puff_feed', bonusQty: 1}})},

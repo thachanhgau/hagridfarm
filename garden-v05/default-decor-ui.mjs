@@ -1,8 +1,8 @@
-import {el} from './ui-utils.mjs?v=27.1';
-import {iconButton} from './pixel-icons.mjs?v=27.1';
-import {isDefaultDecorHidden} from './default-decor.mjs?v=27.1';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1';
-import {previewable} from './art-preview.mjs?v=27.1';
+import {el} from './ui-utils.mjs?v=27.1.1';
+import {iconButton} from './pixel-icons.mjs?v=27.1.1';
+import {isDefaultDecorHidden} from './default-decor.mjs?v=27.1.1';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.1';
+import {previewable} from './art-preview.mjs?v=27.1.1';
 
 export function defaultDecorToggle(ctx, id, label, refresh) {
   const hidden = isDefaultDecorHidden(ctx.getDecorations?.(), id);
