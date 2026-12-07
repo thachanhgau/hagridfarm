@@ -63,17 +63,6 @@ function stampSprite(ctx, px, py, radius, color, d, fine) {
   }
   return {sprite: stampSprites.get(key), x: Math.floor(X) - left + t.e, y: Math.floor(Y) - top + t.f};
 }
-const stampShapes = new Map();
-function stampShape(radius, d, fine) {
-  if (typeof Path2D !== 'function' || typeof DOMMatrix !== 'function' || !Number.isInteger(d)) return null;
-  const key = `${radius}|${d}|${fine}`;
-  if (!stampShapes.has(key)) {
-    const shape = new Path2D();
-    stampRows({set fillStyle(_) {}, fillRect: (x, y, w, h) => shape.rect(x, y, w, h)}, 0, 0, radius, null, d, fine);
-    stampShapes.set(key, shape);
-  }
-  return stampShapes.get(key);
-}
 function stampRows(ctx, px, py, radius, color, d, fine) {
   const halfRows = Math.floor(radius / 2);
   const step = fine ? 1 / d : 2, inner = d > 1 ? 2 - 1 / d : 0;
@@ -84,13 +73,7 @@ function stampRows(ctx, px, py, radius, color, d, fine) {
 }
 function pathStamp(ctx, x, y, radius, color, d = 1, fine = false) {
   const px = Math.round(x), py = Math.round(y), stamp = stampSprite(ctx, px, py, radius, color, d, fine);
-  if (!stamp) {
-    // The bed pattern is anchored to the world, so it cannot be copied: one fill of the stamp's outline instead.
-    const shape = typeof color !== 'string' && stampShape(radius, d, fine);
-    if (!shape || typeof ctx.fill !== 'function') return stampRows(ctx, px, py, radius, color, d, fine);
-    const placed = new Path2D(); placed.addPath(shape, new DOMMatrix([1, 0, 0, 1, px, py]));
-    ctx.fillStyle = color; return ctx.fill(placed);
-  }
+  if (!stamp) return stampRows(ctx, px, py, radius, color, d, fine);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(stamp.sprite, stamp.x, stamp.y); ctx.restore();
 }
 
@@ -241,6 +224,20 @@ function paintSegment(ctx, map, start, end, routeIndex, segmentIndex, detail, d)
   const normal = [-dy / distance, dx / distance];
   const steps = Math.max(1, Math.ceil(distance / 3));
   const bed = detail === 'bed' ? (d > 1 && typeof ctx.createPattern === 'function' ? bedPattern(ctx, dx * dy < 0 ? 'row' : 'col', d) : COLORS.earth) : null;
+  // The HD outline and bed are one colour (or the world-anchored tile) a pass: the segment's stamps go in one Path2D
+  // and fill once, the same device rows pathStamp would fill. A fillRect a row on the ground's CPU canvas was ~0.5 M
+  // fills, the bed tile ~0.1 ms each: 5 s in Chrome, 15 s at 4× slower CPU (load plan Đợt 3, 07/12/2026; the sprite
+  // shortcut only takes a whole or half density, and phones run at 1.25 since V27.1.4).
+  if ((detail === 'outline' || detail === 'bed') && typeof Path2D === 'function' && typeof ctx.fill === 'function') {
+    const shape = new Path2D(), rows = {fillRect: (x, y, w, h) => shape.rect(x, y, w, h)};
+    for (let index = 0; index <= steps; index += 1) {
+      const amount = index / steps;
+      stampRows(rows, Math.round(a[0] + dx * amount), Math.round(a[1] + dy * amount), detail === 'outline' ? MAX_RADIUS : 28, null, d, true);
+    }
+    ctx.fillStyle = detail === 'outline' ? COLORS.edge : bed;
+    ctx.fill(shape);
+    return;
+  }
   for (let index = 0; index <= steps; index += 1) {
     const amount = index / steps;
     const x = a[0] + dx * amount;

@@ -52,3 +52,17 @@ test('HD path (density 2 and 1.5): deterministic sett bed, seamless tile, and no
   }
  }
 });
+test('HD outline and bed: one Path2D fill a segment, the same rows as one fillRect a row (density 1.25 and 2)',async()=>{
+ const scene=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('scene-data.json',import.meta.url),'utf8'));
+ for(const d of [1.25,2]){
+  const run=batched=>{const out=[];let style,fills=0;const tag=()=>style?.tile?'tile':style;
+   const ctx={set fillStyle(v){style=v;},get fillStyle(){return style;},getTransform:()=>({a:d}),createPattern:()=>({setTransform(){},tile:true}),
+    fillRect(...r){out.push([tag(),...r]);},...(batched?{fill(shape){fills++;for(const r of shape.rects)out.push([tag(),...r]);}}:{})};
+   globalThis.OffscreenCanvas=class{getContext(){return {putImageData(){}};}};globalThis.ImageData=class{};globalThis.DOMMatrix=class{};
+   if(batched)globalThis.Path2D=class{rects=[];rect(...r){this.rects.push(r);}};
+   try{drawGardenPathDetails(ctx,scene);}finally{for(const k of ['OffscreenCanvas','ImageData','DOMMatrix','Path2D'])delete globalThis[k];}
+   return {out,fills};};
+  const rows=run(false),paths=run(true);
+  assert.deepEqual(paths.out,rows.out);assert.ok(paths.fills>0&&paths.fills*100<rows.out.length,'one fill a segment, not one a row');
+ }
+});
