@@ -1,5 +1,5 @@
-import {GARDEN_PATHS} from './garden-landscape.mjs?v=27.1.3';
-import {densityOf, fillAt} from './device-pixels.mjs?v=27.1.3';
+import {GARDEN_PATHS} from './garden-landscape.mjs?v=27.1.4';
+import {densityOf, fillAt} from './device-pixels.mjs?v=27.1.4';
 
 // Neutral ground colours: the terrain cache is weatherized after this layer.
 const COLORS = Object.freeze({

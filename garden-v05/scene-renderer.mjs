@@ -1,52 +1,52 @@
-import {creatureRest,drawSleepSigns,CREATURE_SLEEP_FILES} from './creature-sleep.mjs?v=27.1.3';
-import {drawDecorIllumination,drawCreatureEmber} from './decor-lights.mjs?v=27.1.3';
-import {clipToScenicStage as clipToStage,pondMeadowOutline,pondMeadowMap,pondMeadowTrees} from './pond-meadow.mjs?v=27.1.3';
-import {HD_ART} from './hd-art-all.mjs?v=27.1.3';
-import {createResolution,tagArt,ART_SOURCE,clientToWorld} from './render-resolution.mjs?v=27.1.3';
-export {clientToWorld} from './render-resolution.mjs?v=27.1.3';
-import {WOODLAND_FILES,pondWoodlandObjects} from './pond-woodland.mjs?v=27.1.3';
-import {drawPlacementGrid} from './placement-grid.mjs?v=27.1.3';
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,defaultDecorFootprint,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.3';
-import {gardenObjectMetrics,decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.3';
-import {RESERVED_ZONES} from './garden-spatial-registry.mjs?v=27.1.3';
-import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.3';
-export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.3';
-import {creatureView,creatureViewFrames} from './creature-view.mjs?v=27.1.3';
-import {COMPLETE_SCENERY,KEEPSAKE_ART,completeObjectFiles} from './complete-object-art.mjs?v=27.1.3';
-import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.3';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.3';
-import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=27.1.3';
-import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=27.1.3';
-import {drawGardenPathDetails} from './garden-path-details.mjs?v=27.1.3';
-import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=27.1.3';
-import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=27.1.3';
-import {PUMPKIN_ARCH_EAVES,PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_FILES,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=27.1.3';
-import {ORCHARD_ARCH_EAVES,drawOrchardSanctuaryGround,orchardSanctuaryObjects,drawOrchardTreeFx} from './garden-orchard-sanctuary.mjs?v=27.1.3';
-import {groundStore} from './ground-store.mjs?v=27.1.3';
-import {FESTIVAL_FILES,festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawArchWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=27.1.3';
-import {drawV24Ground} from './garden-v24-scenery.mjs?v=27.1.3';
-import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=27.1.3';
-import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=27.1.3';
-import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=27.1.3';
-import {drawToyEffects} from './garden-toys.mjs?v=27.1.3';
-import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=27.1.3';
-import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=27.1.3';
-import {elfObjects,elfFiles,elfWorkFiles,norbertFiles,norbertObject,CHEER_MS} from './garden-elves.mjs?v=27.1.3';
-import {backdropTints,drawAtmosphereOverlay,hagridSpeechFor,drawHagridSpeechBubble,drawCreatureBubble} from './garden-atmosphere.mjs?v=27.1.3';
-import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=27.1.3';
-import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=27.1.3';
-import {drawNaturalMeadow} from './meadow-ground.mjs?v=27.1.3';
-import {insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=27.1.3';
-import {EDGE_LAYOUT,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,inPumpkinYard,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.3';
-import {earnedDecorArt,earnedDecorFiles,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=27.1.3';
-import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=27.1.3';
-import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=27.1.3';
-import {EDGE_SCENERY} from './edge-art.mjs?v=27.1.3';
-import {SUBMERGED_CREATURE_FILES,submergedCreatureFrame} from './pond-creature-art.mjs?v=27.1.3';
-import {MER_FAIRY_SCENERY} from './mer-fairy-art.mjs?v=27.1.3';
-import {MER_FAIRY_SCENE_FILES,MERFOLK_ROCK_SPOT,KELP_SPOT,ROCK_SEAT_LIFT,merfolkInWater,merfolkSwim,fairyRoute,fairyAt} from './mer-fairy-scene.mjs?v=27.1.3';
-import {POND_SCENERY, pondScenery, pondTier, tierScale, tierFootprint} from './garden-pond-ui.mjs?v=27.1.3';
-import {drawIcon} from './pixel-icons.mjs?v=27.1.3';
+import {creatureRest,drawSleepSigns} from './creature-sleep.mjs?v=27.1.4';
+import {drawDecorIllumination,drawCreatureEmber} from './decor-lights.mjs?v=27.1.4';
+import {clipToScenicStage as clipToStage,pondMeadowOutline,pondMeadowMap,pondMeadowTrees} from './pond-meadow.mjs?v=27.1.4';
+import {HD_ART} from './hd-art-all.mjs?v=27.1.4';
+import {createResolution,tagArt,ART_SOURCE,clientToWorld} from './render-resolution.mjs?v=27.1.4';
+export {clientToWorld} from './render-resolution.mjs?v=27.1.4';
+import {pondWoodlandObjects} from './pond-woodland.mjs?v=27.1.4';
+import {drawPlacementGrid} from './placement-grid.mjs?v=27.1.4';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,defaultDecorFootprint,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.4';
+import {gardenObjectMetrics,decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.4';
+import {RESERVED_ZONES} from './garden-spatial-registry.mjs?v=27.1.4';
+import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.4';
+export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.4';
+import {creatureView} from './creature-view.mjs?v=27.1.4';
+import {COMPLETE_SCENERY,KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.4';
+import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.4';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.4';
+import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=27.1.4';
+import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=27.1.4';
+import {drawGardenPathDetails} from './garden-path-details.mjs?v=27.1.4';
+import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=27.1.4';
+import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=27.1.4';
+import {PUMPKIN_ARCH_EAVES,PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=27.1.4';
+import {ORCHARD_ARCH_EAVES,drawOrchardSanctuaryGround,orchardSanctuaryObjects,drawOrchardTreeFx} from './garden-orchard-sanctuary.mjs?v=27.1.4';
+import {groundStore} from './ground-store.mjs?v=27.1.4';
+import {festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawArchWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=27.1.4';
+import {drawV24Ground} from './garden-v24-scenery.mjs?v=27.1.4';
+import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=27.1.4';
+import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=27.1.4';
+import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=27.1.4';
+import {drawToyEffects} from './garden-toys.mjs?v=27.1.4';
+import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=27.1.4';
+import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=27.1.4';
+import {elfObjects,norbertObject,CHEER_MS} from './garden-elves.mjs?v=27.1.4';
+import {backdropTints,drawAtmosphereOverlay,hagridSpeechFor,drawHagridSpeechBubble,drawCreatureBubble} from './garden-atmosphere.mjs?v=27.1.4';
+import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=27.1.4';
+import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=27.1.4';
+import {drawNaturalMeadow} from './meadow-ground.mjs?v=27.1.4';
+import {insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=27.1.4';
+import {EDGE_LAYOUT,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,inPumpkinYard,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.4';
+import {earnedDecorArt,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=27.1.4';
+import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=27.1.4';
+import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=27.1.4';
+import {EDGE_SCENERY} from './edge-art.mjs?v=27.1.4';
+import {submergedCreatureFrame} from './pond-creature-art.mjs?v=27.1.4';
+import {MER_FAIRY_SCENERY} from './mer-fairy-art.mjs?v=27.1.4';
+import {MERFOLK_ROCK_SPOT,KELP_SPOT,ROCK_SEAT_LIFT,merfolkInWater,merfolkSwim,fairyRoute,fairyAt} from './mer-fairy-scene.mjs?v=27.1.4';
+import {POND_SCENERY, pondScenery, pondTier, tierScale, tierFootprint} from './garden-pond-ui.mjs?v=27.1.4';
+import {drawIcon} from './pixel-icons.mjs?v=27.1.4';
 import {
   animationFrameAt,
   idleFrameAt,
@@ -59,12 +59,12 @@ import {
   harvestPop,
   selectAnimation,
   stableHash,
-} from './scene-animation.mjs?v=27.1.3';
+} from './scene-animation.mjs?v=27.1.4';
 import {
   FOREST_ASSETS,
   FOREST_ASSET_FILES,
   createForestSurround,
-} from './forest-surround.mjs?v=27.1.3';
+} from './forest-surround.mjs?v=27.1.4';
 
 const root = typeof window === 'undefined' ? globalThis : window;
 const map = root.FARM_SCENE;
@@ -217,19 +217,13 @@ function frameFile(frame) {
   return typeof frame === 'string' ? frame : frame?.file;
 }
 
-function decorFiles(asset) {
-  return [asset.file, ...(asset.frames ?? []), asset.rightFile, ...(asset.rightFrames ?? [])].filter(Boolean);
-}
-
-function collectFiles() {
-  const files = [];
-  files.push(...FOREST_ASSET_FILES);
+function groundFiles() {
+  const files = [...FOREST_ASSET_FILES, FARM_SIGN_ART.file];
   for (const tile of map.tiles ?? []) if (tile?.file) files.push(tile.file);
   for (const prop of map.props ?? []) if (prop?.file) files.push(prop.file);
-  for (const item of motion.items ?? []) {
-    for (const frame of creatureViewFrames(item)) if (frameFile(frame)) files.push(frameFile(frame));
-  }
-  return [...new Set(files)];
+  // drawMeadowDetails bakes clover/daisy frame 3 into the ground cache.
+  for (const item of motion.items ?? []) if (item.id === 'clover' || item.id === 'daisy') files.push(frameFile(item.frames?.[3]));
+  return new Set(files.filter(Boolean));
 }
 
 function makeCanvas(sourceCanvas, width, height) {
@@ -308,7 +302,7 @@ function penAliases(pen) {
   return [String(pen.id)];
 }
 
-export {DECORATION_LAYOUT, DECORATION_IDS, decorationPlacements} from './default-decor.mjs?v=27.1.3';
+export {DECORATION_LAYOUT, DECORATION_IDS, decorationPlacements} from './default-decor.mjs?v=27.1.4';
 
 /** Keepsakes are displayed as small labelled tokens in the final south plaza. */
 export function keepsakePlacements(scene = map) {
@@ -715,19 +709,10 @@ export async function createGarden(canvas, options = {}) {
   const allowMissingAssets = options.allowMissingAssets === true || root.FARM_DEV_KNOWN_NEW_ASSETS_NOT_READY === true;
   const decorAssets = new Map([...(options.decorAssets ?? []),...COMPLETE_SCENERY].map(a=>[a.id,a]));
   withDecorCopies(decorAssets); // copies `<id>~<n>` (a second purchase, contest pieces) draw as their base piece
-  // Festival art (heroes, 'festival' store pieces) is not awaited before the first frame: it loads the first
-  // time it is drawn, i.e. while its season is open or once a member has placed the piece (25.0 budget).
-  // Same for event pieces (statues, Lều gia tinh, Góc bếp: drawn only once placed) and Dobby's work poses.
-  const deferredFiles = new Set(CREATURE_SLEEP_FILES.concat(Object.keys(POND_SCENERY).map(pondScenery).filter(Boolean).map((spec) => spec.file).concat([...WOODLAND_FILES, ...SUBMERGED_CREATURE_FILES, ...MER_FAIRY_SCENE_FILES, ...Object.values(EDGE_SCENERY).map((spec) => spec.file), ...Object.values(BUBBLE_FILES), ...FESTIVAL_FILES, ...elfWorkFiles(), ...norbertFiles(), ...[...decorAssets.values()].filter((a) => a.collection === 'festival' || a.collection === 'event').flatMap(decorFiles)])));
-  const assetFiles = [...new Set([
-    ...collectFiles(),
-    ...completeObjectFiles(),
-    ...earnedDecorFiles(),
-    FARM_SIGN_ART.file,
-    ...[...decorAssets.values()].flatMap(decorFiles),
-    ...elfFiles(),
-    ...norbertFiles(),
-  ])].filter((file) => !deferredFiles.has(file));
+  // Tải nhẹ (07/12/2026): only the ground waits for the first frame (forest, tiles, props, the sign, the meadow flowers
+  // baked into it: that cache is not rebuilt when art lands). Every other sprite loads the first time it is drawn and
+  // the frame loop draws it once in, so a garden fetches what it shows instead of the ~580 sprites of every garden.
+  const eagerFiles = groundFiles();
   // The six movable pens only: applyLayout appends the fixed «Chuồng mở rộng» to the shared FARM_SCENE after each layout.
   const extensionIds = new Set(EXTENSION_PENS.map((pen) => pen.id));
   const authoredSlots = authoredLayoutScene({...map, pens: asArray(map.pens).filter((pen) => !extensionIds.has(pen.id))});
@@ -740,22 +725,30 @@ export async function createGarden(canvas, options = {}) {
   const ImageCtor = canvas.ownerDocument?.defaultView?.Image ?? root.Image;
   if (typeof ImageCtor !== 'function') throw new Error('Không có Image loader cho asset Khu vườn Hagrid.');
 
-  const loadImage = (file) => new Promise((resolve, reject) => {
+  let loading = 0, groundAt = null;
+  const IMAGE_TIMEOUT_MS = 15000, ART_WAIT_MS = 4000, RETRY_WAITS = allowMissingAssets ? [0] : [0, 1000, 3000];
+  const fetchImage = (file) => new Promise((resolve) => {
     const image = new ImageCtor();
+    const timer = setTimeout(() => resolve(false), IMAGE_TIMEOUT_MS); // a hung image counts as lost; if it lands later it is kept
     // In HPVN's opaque sandbox every asset is cross-origin; CORS keeps the canvas readable (toBlob).
     image.crossOrigin = 'anonymous';
-    image.onload = () => {
-      images.set(file, tagArt(image,file));
-      resolve();
-    };
-    image.onerror = () => {
-      missing.add(file);
-      if (allowMissingAssets) resolve();
-      else reject(new Error(`Không tải được asset Khu vườn Hagrid: ${file}`));
-    };
+    image.onload = () => { clearTimeout(timer); images.set(file, tagArt(image,file)); missing.delete(file); resolve(true); };
+    image.onerror = () => { clearTimeout(timer); resolve(false); };
     image.src = runtimeImageUrl(file);
   });
-  await Promise.all(assetFiles.map(loadImage));
+  // Never rejects: one lost image must not stop the garden (it threw «Không mở được cảnh vườn» before). It is tried again,
+  // then simply not drawn; imageFor asks for it again on a later frame.
+  async function loadImage(file, waits = RETRY_WAITS) {
+    loading += 1;
+    try {
+      for (const wait of waits) {
+        if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+        if (await fetchImage(file)) return;
+      }
+      missing.add(file);
+    } finally { loading -= 1; }
+  }
+  await Promise.all([...eagerFiles].map((file) => loadImage(file)));
 
   const items = new Map(motion.items.map((item) => [item.id, item]));
   const props = new Map((map.props ?? []).map((item) => [item.id, item]));
@@ -874,16 +867,12 @@ export async function createGarden(canvas, options = {}) {
   }
   function imageFor(file) {
     if (images.has(file)) return images.get(file);
-    if (deferredFiles.has(file)) {
-      if (!requestedFiles.has(file)) {
-        requestedFiles.add(file);
-        // A dropped fetch must not leave the art missing until reload: a later frame asks again.
-        loadImage(file).catch(() => {}).then(() => { if (!images.has(file)) setTimeout(() => requestedFiles.delete(file), DEFERRED_RETRY_MS); });
-      }
-      return null;
+    if (!requestedFiles.has(file)) {
+      requestedFiles.add(file);
+      // A dropped fetch must not leave the art missing until reload: a later frame asks again.
+      loadImage(file, [0]).then(() => { if (!images.has(file)) setTimeout(() => requestedFiles.delete(file), DEFERRED_RETRY_MS); });
     }
-    if (missing.has(file) && allowMissingAssets) return null;
-    throw new Error(`Thiếu asset đã nạp: ${file}`);
+    return null;
   }
 
   // Reuse the exact scenic ground beyond the canvas so pan/zoom never reveals
@@ -953,7 +942,8 @@ export async function createGarden(canvas, options = {}) {
     target.save();target.translate(rect.left+(flip?w:0),rect.top);if(flip)target.scale(-1,1);
     target.drawImage(img,0,0,w,h);target.restore();
   }
-  let backdropRevision=0,backdropUrls=[],backdropLightKey='';
+  let backdropRevision=0,backdropUrls=[],backdropLightKey='',firstFrameDrawn;
+  const afterFirstFrame=new Promise(resolve=>{firstFrameDrawn=resolve;});
   function syncBackdropLighting(atmosphere,weather,event,winter){
     const surface=canvas.parentElement,key=[atmosphere,weather,event,winter].join(':');if(!surface?.style||key===backdropLightKey)return;
     backdropLightKey=key;
@@ -970,11 +960,15 @@ export async function createGarden(canvas, options = {}) {
     surface.style.backgroundPosition=`0 0,0 0,0 0,0 0,calc(var(--forest-x,0px) - ${map.width}px * var(--forest-scale,1)) var(--forest-y,0px), var(--forest-x,0px) var(--forest-y,0px)`;
     if(typeof forestBackdrop.toBlob!=='function')return;
     const toUrl=source=>new Promise(resolve=>source.toBlob(blob=>resolve(blob?URL.createObjectURL(blob):null),'image/webp',.9));
-    Promise.all([toUrl(westBackdrop),toUrl(forestBackdrop)]).then(urls=>{
+    // Two 2560×1440 WebP encodes: after the first frame is on screen, not before it (tải nhẹ 07/12/2026).
+    afterFirstFrame.then(()=>new Promise(resolve=>setTimeout(resolve,0))).then(()=>revision===backdropRevision?Promise.all([toUrl(westBackdrop),toUrl(forestBackdrop)]):null).then(urls=>{
+      if(!urls)return;
       if(revision!==backdropRevision){urls.filter(Boolean).forEach(url=>URL.revokeObjectURL(url));return;}
       if(urls.every(Boolean)){
         surface.style.setProperty('--scenic-ground',urls.map(url=>`url("${url}")`).join(', '));
         backdropUrls.forEach(url=>URL.revokeObjectURL(url));backdropUrls=urls;
+        // The page shows the encoded copies: free the two world-size canvases (~29 MB) until the weather redraws them.
+        for(const copy of [westBackdrop,forestBackdrop])copy.width=copy.height=0;
       }else urls.filter(Boolean).forEach(url=>URL.revokeObjectURL(url));
     });
   }
@@ -990,6 +984,7 @@ export async function createGarden(canvas, options = {}) {
       paintForest(forestImages.get(asset.id),source,weather==='clear'?'rgba(9,29,31,.24)':null);
     }
     for(const tree of wallpaper)tree.img=forestImages.get(tree.id);
+    for(const [copy,brush] of [[forestBackdrop,back],[westBackdrop,westBack]])if(copy.width!==map.width){copy.width=map.width;copy.height=map.height;brush.imageSmoothingEnabled=false;}
     back.clearRect(0,0,map.width,map.height);back.drawImage(scenicBackdrop,0,0);
     weatherizeCanvas(forestBackdrop,'ground',weather,depth,kit);
     westBack.clearRect(0,0,map.width,map.height);westBack.drawImage(forestBackdrop,0,0);
@@ -1042,8 +1037,8 @@ export async function createGarden(canvas, options = {}) {
       target.drawImage(image, left + offsetX, top + offsetY);
       return;
     }
-    if (deferredFiles.has(file)) return; // festival art still loading: the next frame draws it
-    // Explicit development diagnostic. It is never reached in a normal load.
+    if (!allowMissingAssets || !missing.has(file)) return; // still loading: the next frame draws it
+    // Development diagnostic (allowMissingAssets): art the data names but the folder lacks.
     target.save?.();
     target.strokeStyle = '#e07a9e';
     target.setLineDash?.([4, 3]);
@@ -1328,8 +1323,6 @@ export async function createGarden(canvas, options = {}) {
     if (!imageFor(frameFile(asset))) kit.drawShelfFallback(context, x, y, facing);
     for (const place of kit.slotPlaces(shelfNow.view, x, y, facing, (id) => decorAssets.get(id))) {
       const art = place.art;
-      // Kỷ vật truyện / ấn kỷ vật are not in the first-frame pack: load on first draw (threw «Thiếu asset đã nạp: …story-keepsakes/s01.png», 28/11/2026).
-      if (art?.file) deferredFiles.add(art.file);
       const image = art && imageFor(art.file);
       if (!image) { kit.drawSlotFallback(context, place); continue; }
       const b = art.bounds ?? {x: 0, y: 0, w: art.width, h: art.height}, kx = image.width / art.width, ky = image.height / art.height, w = b.w * place.scale, h = b.h * place.scale;
@@ -1967,6 +1960,7 @@ export async function createGarden(canvas, options = {}) {
   }
 
   function render(state = {}, options = {}) {
+    firstFrameDrawn(); // the backdrop encode waits for this frame (its callbacks run after it)
     const now = finite(options.now, Date.now());
     const clock = finite(options.clock, 0);
     const animationClock = finite(options.animationClock, clock);
@@ -1985,9 +1979,9 @@ export async function createGarden(canvas, options = {}) {
     const weatherMode = options.weatherMode || 'clear';
     const eventMode = options.eventMode || 'none';
     // Winter: snow lies even under a clear sky; its scenery is requested only while winter is on.
-    if (options.friendsKit && !friends) for (const file of (friends = options.friendsKit).FRIEND_FILES) deferredFiles.add(file);
-    if (options.xmasKit && !xmasKit) for (const file of (xmasKit = options.xmasKit).XMAS_FILES) deferredFiles.add(file);
-    if (options.winterKit && !kit) { kit = options.winterKit; for (const file of [...kit.WINTER_FILES, ...kit.STATUE_GLOW_FILES]) deferredFiles.add(file); if (activeWeather === 'snow') seasonalImages.clear(); }
+    if (options.friendsKit && !friends) friends = options.friendsKit;
+    if (options.xmasKit && !xmasKit) xmasKit = options.xmasKit;
+    if (options.winterKit && !kit) { kit = options.winterKit; if (activeWeather === 'snow') seasonalImages.clear(); }
     activeWinter = kit && options.winter?.active ? options.winter : null;
     const groundWeather = activeWinter && weatherMode === 'clear' ? 'snow' : weatherMode;
     prepareWeather(groundWeather, activeWinter && groundWeather === 'snow' ? activeWinter.depth : 1, Boolean(kit) && (Boolean(activeWinter) || groundWeather === 'snow'));syncBackdropLighting(atmosphereMode,weatherMode,eventMode,Boolean(activeWinter));activeEvent=eventMode;
@@ -2036,24 +2030,15 @@ export async function createGarden(canvas, options = {}) {
     duty = options.duty || null; // its art module (kit) is imported by the game only once the duty tier is on
     tiredPlots = options.tiredPlots instanceof Set ? options.tiredPlots : new Set(); // level-160 luân canh: plot indexes
     skillMarks = options.skillMarks ?? null;
-    for (const file of duty?.kit.GNOME_FILES ?? []) deferredFiles.add(file);
     // mở rộng 2 B: {kit: garden-pumpkin, kg, cracked, gnome, place}; `place` finds this garden's free 2×2 (plots, pens and
     // decorations stay off it) on the layout just applied, so the patch never lands on a plot (owner 20/11/2026).
     const pumpkin = lastPumpkin = options.pumpkin ? {...options.pumpkin, patch: options.pumpkin.place?.(map, currentStage, state, options.decorations) ?? options.pumpkin.kit.PUMPKIN_PATCH} : null;
     const gnomes = options.gnomes || null; // mở rộng 2 A: {kit: garden-gnome, spots: [{key, id, seed}], sprites: [{file, xy, flip}]}
-    for (const file of gnomes?.kit.GNOME_FILES ?? []) deferredFiles.add(file);
-    if (gnomes) deferredFiles.add(gnomes.kit.DUTY_FLY_FILE);
-    for (const file of options.pumpkin?.kit.PUMPKIN_FILES ?? []) deferredFiles.add(file); // art loads late; code draws meanwhile
-    if (propsVisible) for (const file of PUMPKIN_YARD_FILES) deferredFiles.add(file);
     // Section 4 «Công trình chung»: {kit: garden-works, files: the week's finished parts, place → their 2×2 spots by the hut}.
     const works = lastWorks = options.works?.files?.length ? {...options.works, spots: options.works.place?.(map, currentStage, state, options.decorations) ?? []} : null;
-    for (const file of works?.files ?? []) deferredFiles.add(file);
     // Section 5 «Khách quý»: {file, frame, spot: place() → {col,row}} while today's visitor is in this garden.
     const guest = lastGuest = options.guest?.file ? {...options.guest, spot: options.guest.place?.(map, currentStage, state, options.decorations) ?? null} : null;
-    if (guest) deferredFiles.add(guest.file);
-    for (const file of options.nightPond?.kit.NIGHT_FILES ?? []) deferredFiles.add(file); // mở rộng 2 C, same
     shelfNow = options.shelf || null; // mở rộng 2 D: {kit: garden-shelf, view: snapshot.shelf or the host's}
-    for (const file of shelfNow?.kit.SHELF_FILES ?? []) deferredFiles.add(file);
     nightHits = []; merSwimNow = null;
     storedBuildings = new Set(asArray(options.decorations?.storedBuildings));
     const builtPlotCount = Math.min(map.plots.length, asArray(state.plots).length);
@@ -2520,7 +2505,7 @@ export async function createGarden(canvas, options = {}) {
       if(world.x>=left-5&&world.x<=left+bounds.w+5&&world.y>=top-5&&world.y<=top+bounds.h+5)return {kind:'creature',species:actor.species,...(actor.guest?{guest:true}:{})};
     }
     for(const elf of [...elfList].sort((a,b)=>b.xy[1]-a.xy[1])){
-      if(deferredFiles.has(elf.asset.file)&&!images.has(elf.asset.file))continue; // art still loading: nothing to tap yet
+      if(!images.has(elf.asset.file))continue; // art still loading: nothing to tap yet
       const {xy,asset,flip}=elf,b=asset.bounds,left=flip?xy[0]+asset.pivotX-b.x-b.w:xy[0]-asset.pivotX+b.x,top=xy[1]-asset.pivotY+b.y;
       if(world.x>=left-5&&world.x<=left+b.w+5&&world.y>=top-5&&world.y<=top+b.h+5)return {kind:'elf',id:elf.id,friend:elf.friend};
     }
@@ -2607,9 +2592,10 @@ export async function createGarden(canvas, options = {}) {
     fitBounds: (narrow) => fitBounds(map, currentStage, narrow),
     growthStage: () => currentStage,
     // A real ground is on screen (not the plain backdrop fill while the stored ground is looked up or built).
-    groundShown: () => shownTerrain !== null,
+    // The cover lifts once the ground is in and the sprites the first frames asked for have landed, at most ART_WAIT_MS.
+    groundShown: () => shownTerrain !== null && (loading === 0 || performance.now() - (groundAt ??= performance.now()) > ART_WAIT_MS),
     images,
-    loaded: assetFiles.length - missing.size,
+    loaded: images.size,
     missing: [...missing],
     map,
   };

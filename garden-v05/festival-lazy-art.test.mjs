@@ -135,7 +135,7 @@ test('25.0 budget: festival art waits until its season or a placed piece draws i
   const urlsOf = a => [a.file, ...(a.frames ?? []), a.rightFile, ...(a.rightFrames ?? [])].filter(Boolean).map(runtimeImageUrl);
   const {canvas, requested} = recordingCanvas();
   const garden = await createGarden(canvas, {decorAssets: manifest.items});
-  assert.ok(requested.size > 100, 'the rest of the scene still loads before the first frame');
+  assert.ok(requested.size > 0 && requested.size <= 30, 'only the ground loads before the first frame (tải nhẹ 07/12/2026)');
   for (const url of [...FESTIVAL_FILES.map(runtimeImageUrl), ...festival.flatMap(urlsOf)]) assert.ok(!requested.has(url), url + ' loaded out of season');
 
   const state = E.testProfile(100, 1_700_000_000_000);
@@ -272,6 +272,7 @@ test('complete pen plaques are drawn after rail and habitat images',async()=>{
  const {canvas,paintCalls}=recordingCanvas(),garden=await createGarden(canvas,{decorAssets:manifest.items});
  const now=1_700_000_000_000,state=E.testProfile(500,now);state.built=[...new Set([...state.built,...Array.from({length:6},(_,i)=>'pen_'+(i+1))])];
  state.creatures=E.DB.animals.filter(a=>a.habitat!=='pond').map(a=>({id:'creature-'+a.id,type:'creature',species:a.id,adoptedAt:now,mealsCompleted:a.mealsToAdult,meal:null,cyclesClaimed:0}));
+ garden.render(state,{now,clock:0,propsVisible:true});await new Promise(resolve=>setImmediate(resolve));paintCalls.length=0;
  garden.render(state,{now,clock:0,propsVisible:true});
  const signs=paintCalls.map((c,i)=>c.kind==='text'&&/^Chuồng \d/.test(c.text)?i:-1).filter(i=>i>=0);
  assert.ok(signs.length>=6,'full numbered plaques must be present');
@@ -289,6 +290,7 @@ test('pasture creatures draw cached snow variants at the same feet and restore c
  state.built=[...new Set([...state.built,'edge_1','edge_2'])];
  state.creatures=species.map(id=>({type:'creature',species:id,mealsCompleted:99,meal:null}));
  const options={now,clock:0,propsVisible:true,winterKit};
+ garden.render(state,{...options,weatherMode:'clear'});await new Promise(resolve=>setImmediate(resolve));drawCalls.length=0;
  garden.render(state,{...options,weatherMode:'clear'});
  const clear=species.map(id=>{const files=motion.items.find(i=>i.id===id).frames.map(f=>runtimeImageUrl(f.file||f));const call=drawCalls.find(c=>files.includes(c.file));assert.ok(call,id+' clear sprite');return call;});
  drawCalls.length=0;garden.render(state,{...options,weatherMode:'snow'});

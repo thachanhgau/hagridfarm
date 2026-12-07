@@ -1,8 +1,8 @@
 // Người cá on her bank rock, Nàng tiên along the north tree line (HPVNN docs/garden/merfolk-fairy-plan.md §3).
 // Geometry and motion items only: scene-renderer draws them.
-import {MER_FAIRY_CREATURES,MER_FAIRY_SCENERY} from './mer-fairy-art.mjs?v=27.1.3';
-import {SHORE_THICKETS} from './pond-woodland.mjs?v=27.1.3';
-import {EDGE_LAYOUT} from './garden-growth.mjs?v=27.1.3';
+import {MER_FAIRY_CREATURES,MER_FAIRY_SCENERY} from './mer-fairy-art.mjs?v=27.1.4';
+import {SHORE_THICKETS} from './pond-woodland.mjs?v=27.1.4';
+import {EDGE_LAYOUT} from './garden-growth.mjs?v=27.1.4';
 
 // FARM_MOTION items (build-creature-motion does not list the two): left frames by default, right as the authored view.
 // Atlas frames like every creature (single frames are not in the runtime WebP pack; hd-art-all maps the atlas to its

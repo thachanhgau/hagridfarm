@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {surfaceDensity,drawArguments,visibleDraw} from './render-resolution.mjs';
 test('Retina surface is bounded by pixel area and mobile memory, logical coordinates stay independent',()=>{
  assert.equal(surfaceDensity(2560,1440,2,false),2);
- assert.equal(surfaceDensity(2560,1440,3,true),1.5);
+ assert.equal(surfaceDensity(2560,1440,3,true),1.25); // tải nhẹ 07/12/2026: phone canvas 3200×1800 (was 3840×2160, ~33 MB)
  assert.ok(10000*10000*surfaceDensity(10000,10000,4,false)**2<=16_000_000);
 });
 test('HD source rectangles scale while destination and world anchors remain unchanged',()=>{
@@ -70,15 +70,15 @@ test('per-frame atlas records (atlasRects / rightAtlasRects, e.g. the Halloween 
 });
 test('shop, dock and bag <img> get a 2× srcset from HD_ART through el(); no HD, no srcset; placement thumb clears a stale one',async()=>{
  const {hdSrcset,artKey}=await import('./render-resolution.mjs');
- const {HD_ART}=await import('./hd-art.mjs?v=27.1.3');
- const {runtimeImageUrl}=await import('./runtime-image-url.mjs?v=27.1.3');
+ const {HD_ART}=await import('./hd-art.mjs?v=27.1.4');
+ const {runtimeImageUrl}=await import('./runtime-image-url.mjs?v=27.1.4');
  const file=Object.keys(HD_ART).find(k=>k.startsWith('decor-assets/native/')),record=HD_ART[file];
  for(const src of [file,'./'+file+'?v=24.0',runtimeImageUrl(file)])assert.equal(artKey(src),file);
  assert.equal(hdSrcset('./'+file,HD_ART,runtimeImageUrl),`${runtimeImageUrl('./'+file)} 1x, ${record.file} 2x`);
  assert.equal(hdSrcset('decor-assets/native/__none__.png',HD_ART,runtimeImageUrl),'');
  const made=[];globalThis.document={createElement:tag=>{const e={tag,attrs:{},style:{},setAttribute(k,v){this.attrs[k]=v;},append(){}};made.push(e);return e;},createTextNode:t=>t};
  try{
-  const {el}=await import('./ui-utils.mjs?v=27.1.3');
+  const {el}=await import('./ui-utils.mjs?v=27.1.4');
   const hd=el('img',{src:file,alt:'',width:40,height:40}),plain=el('img',{src:'decor-assets/native/__none__.png'});
   assert.equal(hd.attrs.src,runtimeImageUrl(file));assert.equal(hd.attrs.srcset,hdSrcset(file,HD_ART,runtimeImageUrl));
   assert.equal(hd.attrs.width,'40');assert.equal(plain.attrs.srcset,undefined);

@@ -38,9 +38,8 @@ test('frames, files and the receipt line', () => {
  assert.equal(nightReceiptText({kind: 'merperson', gift: {water: 2}, taken: 2}), 'Người cá tặng +2 nước tưới · đêm nay đã nhận 2/2 quà.');
 });
 
-test('night art is in the runtime WebP pack and deferred in the scene (code draws while it loads)', async () => {
+test('night art is in the runtime WebP pack (the scene loads it on first draw, code draws while it loads)', async () => {
  const {readFileSync} = await import('node:fs');
  const sources = new Set(JSON.parse(readFileSync(new URL('./runtime-webp-manifest.json', import.meta.url))).images.map(i => i.source));
  for (const file of NIGHT_FILES) assert.ok(sources.has(file), file);
- assert.match(readFileSync(new URL('./scene-renderer.mjs', import.meta.url), 'utf8'), /options\.nightPond\?\.kit\.NIGHT_FILES \?\? \[\]\) deferredFiles\.add/);
 });

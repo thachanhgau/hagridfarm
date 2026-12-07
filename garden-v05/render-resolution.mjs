@@ -1,7 +1,7 @@
 // Higher-density pixels never change world geometry or hit-test coordinates.
 export const ART_SOURCE=Symbol('garden art source');
 export function surfaceDensity(width,height,dpr=1,mobile=false){
- const wanted=Math.min(mobile?1.5:2,Math.max(1,Number(dpr)||1));
+ const wanted=Math.min(mobile?1.25:2,Math.max(1,Number(dpr)||1));
  return Math.floor(Math.min(wanted,Math.sqrt(16_000_000/(width*height)),8192/Math.max(width,height))*4096)/4096;
 }
 export function drawArguments(args,native,density){

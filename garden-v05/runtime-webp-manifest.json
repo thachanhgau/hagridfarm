@@ -34045,51 +34045,51 @@
     },
     {
       "file": "v24-art/event-halloween.webp",
-      "bytes": 82608,
-      "sha256": "93e244741518fccd7399fc428a66341beebf649bf34ef6e7ca736a074285bdd3"
+      "bytes": 16120,
+      "sha256": "6716cbd1891f62e492c311e3c26e3f9b0f5c08e4e129217d9892e00a85bfe41b"
     },
     {
       "file": "v24-art/event-herbology.webp",
-      "bytes": 110534,
-      "sha256": "8f715c06a743b157df8a294bd3db83425738ac7e38526a112e12c3c7fe3409f2"
+      "bytes": 22438,
+      "sha256": "17089ba9d99c1aeb3a857dd617b170fc79dc327828eee1ed2ca748e151ce8ca1"
     },
     {
       "file": "v24-art/event-quidditch.webp",
-      "bytes": 124748,
-      "sha256": "4470e9afc2f756e4aca66a9621ba37a2c1da660f1cdbcc0cbe0cd2c4bffebd2d"
+      "bytes": 22954,
+      "sha256": "a49464fb7e4dc3f9a9d60c60139c11bd9dd45a48c0d2d71b69b28d2cd4fed652"
     },
     {
       "file": "v24-art/event-yule.webp",
-      "bytes": 100308,
-      "sha256": "5f2c7d0ecb6050b38bb443d975dc91bbdc0b9095b5ce3b715a9f8c9d2afb77cf"
+      "bytes": 21692,
+      "sha256": "329fd5fbd426a4d9031ef9800e15be91b78cf997c67d2eb1612c8dd2b0a5e4b9"
     },
     {
       "file": "v24-art/weather-autumn.webp",
-      "bytes": 115796,
-      "sha256": "9f592ba1d6149e72a40cfa1c367dffc9fdb25f0e8ed5b07eaf109006ffe93d06"
+      "bytes": 52170,
+      "sha256": "1b25e6260558a637186b26de22f51bcd7d01e8b2f171390a019a306b12a203a9"
     },
     {
       "file": "v24-art/weather-clear.webp",
-      "bytes": 108450,
-      "sha256": "851f005b4b259f07afbfcf1606ab6de1c01d64904de006dec146d06000cc4e9f"
+      "bytes": 48388,
+      "sha256": "ea544e49198e9a9d255adea9c6ba8e015df5542053fd780692242b069deed477"
     },
     {
       "file": "v24-art/weather-rain.webp",
-      "bytes": 87566,
-      "sha256": "47b65f47a3c06b87b36a594633a21e2f6f12c410d430fcb2dab8290282a2cff7"
+      "bytes": 38818,
+      "sha256": "0127c8d4b0449bcef375069c7bf3e8a810e15a0c8997a76a07b735c7f86ce60a"
     },
     {
       "file": "v24-art/weather-snow.webp",
-      "bytes": 112356,
-      "sha256": "c775cb68559658478b2ce16bd451ffc8f589677bdd370e1ce8684334d02d1393"
+      "bytes": 54278,
+      "sha256": "db9ab4fc4846581d7faa7535de29a6c17a25e86dc7499b59a5bc7301da8d637b"
     }
   ],
   "totals": {
     "converted": 2411,
     "existingWebp": 1990,
-    "originalBytes": 38422675,
-    "webpBytes": 32797600,
+    "originalBytes": 37857167,
+    "webpBytes": 32232092,
     "savedBytes": 5625075,
-    "savedPercent": 14.64
+    "savedPercent": 14.86
   }
 }

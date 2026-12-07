@@ -5,11 +5,16 @@
   "style_reference": "/Users/thachanh/.codex/visualizations/2026/10/17/01a1480f-4d73-7520-ad5b-221575ca7c7b/motion-qa/scene-motion-final.png",
   "style_reference_role": "viewed loosely for dense isometric pixel garden composition and palette; never used as an edit target",
   "output_policy": {
-    "webp_width": 640,
+    "webp_width": {
+      "weather-*": 480,
+      "event-*": 320
+    },
     "webp_format": "webp",
     "max_webp_bytes": 200000,
     "master_format": "png",
-    "master_directory": "/Users/thachanh/.codex/visualizations/2026/10/17/01a1480f-4d73-7520-ad5b-221575ca7c7b/v24/art/artmasters"
+    "master_directory": "/Users/thachanh/.codex/visualizations/2026/10/17/01a1480f-4d73-7520-ad5b-221575ca7c7b/v24/art/artmasters",
+    "webp_quality": 75,
+    "note": "Tải nhẹ 07/12/2026: shown as 25px icons, ~110px-tall dock backgrounds and panel cards; 640px (80–125 KB each) was far above need. Re-encoded from the PNG masters."
   },
   "assets": [
     {
