@@ -1,11 +1,11 @@
 // «Nhiệm vụ bác Hagrid» (owner decision 19/10/2026): the server's mission chain
 // (snapshot.missions, action claimMission). One mission at a time; from level 20
 // a chapter of three steps. Only with a wallet: the server checks every step.
-import {$,el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.1';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.1';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.1';
-import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.1';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.1';
+import {$,el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.2';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.2';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.2';
+import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.2';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.2';
 
 // «Truyện vườn bác Hagrid» (section 2, 22/11/2026): a story chapter carries Hagrid's letter (the server text opens with
 // «Con thân mến!» and ends «— Hagrid»; the parchment draws both itself) and, once claimed, a closing scene with the keepsake.

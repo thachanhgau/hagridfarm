@@ -1,8 +1,8 @@
-import {$,el,button,visualItemIcon} from './ui-utils.mjs?v=27.1.1';
-import {pixelIcon,setAction} from './pixel-icons.mjs?v=27.1.1';
-import {decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=27.1.1';
-import {defaultDecorChoices,isDefaultDecorHidden} from './default-decor.mjs?v=27.1.1';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.1';
+import {$,el,button,visualItemIcon} from './ui-utils.mjs?v=27.1.2';
+import {pixelIcon,setAction} from './pixel-icons.mjs?v=27.1.2';
+import {decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=27.1.2';
+import {defaultDecorChoices,isDefaultDecorHidden} from './default-decor.mjs?v=27.1.2';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.2';
 
 export function ownedDecorChoices(decorations,assets) {
  return [...new Set(decorations?.owned||[])].filter(id=>assets.has(id)).map(id=>({
@@ -25,7 +25,7 @@ function rowIcon(items,row,assets) {
 
 // Construction keeps its existing grid and handlers inside buildPane; decor shares only the shell.
 // Contest garden (garden-contest.mjs): `addCopy(row)` adds «Thêm bản» for a bought piece, `submit` puts «Nộp bài dự thi»
-// where «Mua thêm» was (everything is owned there).
+// next to «Mua thêm» (pieces released after joining, paid in the contest's gals).
 export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,openDecorate,openDefault,openStore,run,showPanel,getState,getRotations=()=>({}),setDefaultVisible,focusDecor,addCopy=null,submit=null,getOverlaps=null,onResolveOverlaps=null}) {
  const root=$('buildDock'),buildPane=el('div',{id:'buildWorkPane',class:'work-dock'});
  const pane=el('div',{id:'decorWorkPane',class:'decor-work-pane',hidden:true});
@@ -79,7 +79,7 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  shop.append(pixelIcon('shop',1),el('span',{text:'Mua thêm'}));
  const send=submit&&button('',()=>submit(send),{id:'decorDockSubmit',class:'primary','aria-label':'Nộp bài dự thi'});
  send?.append(pixelIcon('trophy',1),el('span',{text:'Nộp bài'}));
- const footer=el('div',{class:'decor-dock-footer'},[collection,send||shop]);
+ const footer=el('div',{class:'decor-dock-footer'},[collection,...(send?[shop,send]:[shop])]);
  pane.append(conflictBar,tray,empty,detail,footer);
  root.classList.remove('work-dock');root.classList.add('build-decor-dock');
  root.setAttribute('aria-label','Xây dựng và trang trí');root.replaceChildren(tabs,buildPane,pane);

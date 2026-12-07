@@ -37,13 +37,13 @@
 }
 /* one line on a phone: «Dời chỗ» / «Đặt» beside a smaller icon */
 #playDock #decorDockPlace .action-label{white-space:nowrap}#playDock #decorDockPlace>.px-icon,#playDock #decorDockPlace>img{width:24px;height:24px;flex:none}
-/* Cuộc thi Trang Trí Vườn Giáng Sinh (?contest=xmas2026, garden-contest.mjs): decorating only, no wallet, prices,
-   market, duty or missions; the dock keeps «Công trình / Trang trí». */
-.contest-garden #galleonCounter,.contest-garden #suppliesButton,.contest-garden #magicCounter,.contest-garden #nextGoal,
+/* Cuộc thi Trang Trí Vườn Giáng Sinh (?contest=xmas2026, garden-contest.mjs): decorating only; the counter shows the
+   contest's own gals (owner 07/12/2026), no market, duty or missions; the dock keeps «Công trình / Trang trí». */
+.contest-garden #suppliesButton>.res:not(#galleonCounter),.contest-garden #magicCounter,.contest-garden #nextGoal,
 .contest-garden #shopButton,.contest-garden #inventoryButton,.contest-garden #missionButton,.contest-garden #owlMailButton,
 .contest-garden #harvestCount,.contest-garden .duty-chip,.contest-garden .hud-chips,.contest-garden #keeperTitleButton,
 .contest-garden #sowTool,.contest-garden #harvestTool,.contest-garden #creatureTool,.contest-garden #craftTool,
-.contest-garden #pondTool,.contest-garden #orchardTool,.contest-garden .emulator-badge{display:none!important}
+.contest-garden #pondTool,.contest-garden #orchardTool,.contest-garden .emulator-badge,.contest-garden .store-more-btn{display:none!important}
 #playDock #decorDockSubmit{background:#e6cd92;color:#192e24;border-color:#b2995e}
 .contest-submit{max-width:min(420px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin;scrollbar-color:#b2995e transparent;box-sizing:border-box;padding:16px;border:2px solid #b2995e;border-radius:8px;background:#142d24;color:#f8efd8;font:inherit}
 .contest-submit::backdrop{background:#04110cb3}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {contestQuery,createContestClient,contestReadOnly,contestVisit,withDecorCopies,baseDecorId,centeredFrame,coverSize,encodeCover} from './garden-contest.mjs';
+import {contestQuery,createContestClient,contestReadOnly,contestVisit,withPenCreaturesAway,withDecorCopies,baseDecorId,centeredFrame,coverSize,encodeCover} from './garden-contest.mjs';
 import {ownedDecorChoices} from './build-decor-dock.mjs';
 import {decorObjects} from './decor-runtime.mjs';
 import {decorFootprint} from './garden-object-metrics.mjs';
@@ -119,4 +119,27 @@ test('the cover blob steps down until it is under 2 MB: quality .7, then smaller
  assert.deepEqual(tries,[[1,.85],[1,.7],[.75,.7]]);
  tries.length=0;assert.equal(await encodeCover(async()=>null),null,'no blob at all (canvas refused) gives null');
  assert.equal(await encodeCover(async()=>({size:9e6})),null,'still too big after the smallest size');
+});
+
+test('contest gals (owner 07/12/2026): the purse shows the contest gals, «Mua thêm» buys through mode buy',async()=>{
+ const sent=[];
+ const garden={progression:{revision:3,creatures:[],built:[]},decorations:{owned:['decor_cauldron'],placements:[]}};
+ const reply=(gals,catalog)=>({contest:{id:'xmas2026',phase:'decorate',status:'draft',gals},garden,catalog,serverNow:1});
+ const client=createContestClient(async(name,data)=>{sent.push(data.mode);return data.mode==='buy'?reply(7_777_000,[]):reply(7_777_777,[{id:'nw_bell_sled',kind:'decoration',price:777}]);});
+ await client.read();
+ assert.equal(client.snapshot.wallet.spendable,7_777_777);
+ assert.deepEqual(client.snapshot.catalog.map(i=>i.id),['nw_bell_sled']);
+ await client.buy('nw_bell_sled',1);
+ assert.deepEqual(sent,['status','buy']);
+ assert.equal(client.snapshot.wallet.spendable,7_777_000);
+});
+
+test('a pen put away takes its creatures with it; the rest keep their spots (owner 07/12/2026)',()=>{
+ const creatures=['puffskein','niffler','crup','kneazle'].map(species=>({species}));
+ const garden={progression:{creatures,built:['pen_1','pen_2','pen_3']},decorations:{storedBuildings:['pen_1'],creatureHomes:{kneazle:5}}};
+ const out=withPenCreaturesAway(garden);
+ assert.deepEqual(out.progression.creatures.map(c=>c.species),['crup','kneazle'],'spots 0–1 are pen 1');
+ assert.deepEqual(out.decorations.creatureHomes,{crup:2,kneazle:5});
+ const plotOnly={...garden,decorations:{storedBuildings:['plot_1']}};
+ assert.equal(withPenCreaturesAway(plotOnly),plotOnly,'no pen put away: the garden as it is');
 });

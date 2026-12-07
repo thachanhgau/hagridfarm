@@ -1,10 +1,13 @@
-import {createGardenClient} from './garden-emulator-client.mjs?v=27.1.1';
-import {baseDecorId,withDecorCopies} from './decor-runtime.mjs?v=27.1.1';
-import {el,button} from './ui-utils.mjs?v=27.1.1';
+import {createGardenClient} from './garden-emulator-client.mjs?v=27.1.2';
+import {baseDecorId,withDecorCopies} from './decor-runtime.mjs?v=27.1.2';
+import {el,button} from './ui-utils.mjs?v=27.1.2';
+import {CREATURE} from './progression-engine.mjs?v=27.1.2';
+import {homeExpansion,resolveCreatureHomes} from './creature-homes.mjs?v=27.1.2';
 
 // Cuộc thi Trang Trí Vườn Hagrid · Giáng Sinh 2026 (owner 17/11/2026). ?contest=xmas2026 opens the member's contest
-// garden (HPVN callable hagridContest), never the real garden: no wallet, no prices, every decoration owned, copies of a
-// piece allowed. &entry=<uid> shows one submitted entry, read only.
+// garden (HPVN callable hagridContest), never the real garden: every decoration owned at join, copies of a piece allowed.
+// Owner 07/12/2026: the garden's own 7,777,777 gals (server contest.gals, never Gringotts) buy the store decorations it
+// lacks (released after joining); pens put away take their creatures with them. &entry=<uid> shows one entry, read only.
 export const CONTEST_ID='xmas2026';
 const UID=/^[A-Za-z0-9_-]{1,128}$/;
 export function contestQuery(search){
@@ -26,8 +29,19 @@ function closedText(contest){
  if(contest?.phase==='decorate'&&!contest.eligible)return 'Tài khoản cần tham gia HPVN ít nhất 7 ngày để dự thi.';
  return 'Phần trang trí của cuộc thi đã đóng.';
 }
-// The shape of a getHagridGarden answer, so the game draws it as it draws a real garden.
-const snapshotOf=(garden,extra)=>({...extra,garden:{supplies:NO_SUPPLIES,...garden},wallet:{spendable:0},catalog:[]});
+/** Creatures whose home is a pen put away leave with it; the rest keep their spots (saved as homes, so none shifts). */
+export function withPenCreaturesAway(garden){
+ const p=garden?.progression,stored=new Set(garden?.decorations?.storedBuildings||[]);
+ if(!p||![...stored].some(id=>id.startsWith('pen_')))return garden;
+ const land=(p.creatures||[]).filter(e=>!CREATURE[e?.species]?.habitat);
+ const built=new Set((p.built||[]).map(id=>String(typeof id==='object'?id?.id:id)));
+ const spots=resolveCreatureHomes(land,garden.decorations.creatureHomes,{built});
+ const away=new Set(land.filter((e,i)=>stored.has(homeExpansion(spots[i]))).map(e=>e.species));
+ const homes=Object.fromEntries(land.map((e,i)=>[e.species,spots[i]]).filter(([sp])=>!away.has(sp)));
+ return {...garden,progression:{...p,creatures:p.creatures.filter(e=>!away.has(e.species))},decorations:{...garden.decorations,creatureHomes:homes}};
+}
+// The shape of a getHagridGarden answer, so the game draws it as it draws a real garden; the wallet is the contest's gals.
+const snapshotOf=(garden,extra,{gals=0,catalog=[]}={})=>({...extra,garden:{supplies:NO_SUPPLIES,...withPenCreaturesAway(garden)},wallet:{spendable:gals},catalog});
 
 /**
  * The garden client over hagridContest: read = status (joins once while decorating), act = act, plus the contest's own
@@ -37,7 +51,7 @@ const snapshotOf=(garden,extra)=>({...extra,garden:{supplies:NO_SUPPLIES,...gard
 export function createContestClient(transport,{entry=null,demoCover=null}={}){
  let last=null;
  const ask=data=>transport('hagridContest',data);
- const own=reply=>last=snapshotOf(reply.garden,{contest:reply.contest,serverNow:reply.serverNow,copyId:reply.copyId,profile:{username:'Vườn dự thi Giáng Sinh'}});
+ const own=reply=>last=snapshotOf(reply.garden,{contest:reply.contest,serverNow:reply.serverNow,copyId:reply.copyId,profile:{username:'Vườn dự thi Giáng Sinh'}},{gals:reply.contest?.gals??0,catalog:reply.catalog??[]});
  const client=createGardenClient(async(name,data)=>{
   if(name==='getHagridGarden'){
    if(entry){
@@ -49,6 +63,8 @@ export function createContestClient(transport,{entry=null,demoCover=null}={}){
    if(!reply.garden)throw refusal(closedText(reply.contest),'contest-not-joined');
    return own(reply);
   }
+  // «Mua thêm»: a store decoration the garden lacks, paid in the contest's gals (server mode buy).
+  if(name==='buyHagridGardenSupplies'&&!entry)return own(await ask({mode:'buy',itemId:data.itemId,expectedTotal:data.expectedTotal}));
   if(name!=='performHagridGardenAction'||entry)throw refusal('Vườn dự thi không dùng thao tác này.','contest-action');
   const {catalogHash,...command}=data;
   if(LOCAL_ACTIONS.has(command.action))return last;
