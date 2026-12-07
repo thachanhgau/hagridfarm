@@ -1,9 +1,9 @@
 // Vườn Cây Cổ Thụ modals: «Rung cây hái lộc» (3-beat server-timed rhythm mini-game) and «Hầm ủ quả bác Hagrid»
 // (4 magical fruit brews: Rượu Táo Ấm, Mứt Lê Sương Mai, Siro Mận Tím, Rượu Tam Quả Hoàng Kim).
 // Every outcome is computed server-side by garden-orchard-core; this module only drives smooth visuals and commands.
-import {el, button, closeOnBackdrop, num, itemDisplayName, itemArtVisual} from './ui-utils.mjs?v=27.1.2';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.2';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.2';
+import {el, button, closeOnBackdrop, num, itemDisplayName, itemArtVisual} from './ui-utils.mjs?v=27.1.3';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.3';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.3';
 
 const art = (key, size, fallback = 'orchard') => itemArtVisual(key, size) || pixelIcon(fallback, size >= 32 ? 2 : 1);
 

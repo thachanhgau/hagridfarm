@@ -101,6 +101,8 @@ test('an entry opens read only in the visit view and refuses every write',async(
  const view=contestVisit(snap);
  assert.equal(view.tour.contest,true);assert.equal(view.tour.no,3);assert.equal(view.tour.title,'Đêm tuyết');
  assert.equal(view.atmosphereMode,'night');assert.equal(view.weatherMode,'snow');assert.equal(view.state,garden.progression);
+ // Owner 07/12/2026: an entry with no scene saved shows snow, not a clear sky.
+ assert.equal(contestVisit({...snap,garden:{...snap.garden,decorations:{...snap.garden.decorations,scene:undefined}}}).weatherMode,'snow');
  await assert.rejects(client.act({action:'placeDecoration',itemId:'one',at:null}),e=>e.definitive);
 });
 

@@ -1,8 +1,8 @@
-import {createGardenClient} from './garden-emulator-client.mjs?v=27.1.2';
-import {baseDecorId,withDecorCopies} from './decor-runtime.mjs?v=27.1.2';
-import {el,button} from './ui-utils.mjs?v=27.1.2';
-import {CREATURE} from './progression-engine.mjs?v=27.1.2';
-import {homeExpansion,resolveCreatureHomes} from './creature-homes.mjs?v=27.1.2';
+import {createGardenClient} from './garden-emulator-client.mjs?v=27.1.3';
+import {baseDecorId,withDecorCopies} from './decor-runtime.mjs?v=27.1.3';
+import {el,button} from './ui-utils.mjs?v=27.1.3';
+import {CREATURE} from './progression-engine.mjs?v=27.1.3';
+import {homeExpansion,resolveCreatureHomes} from './creature-homes.mjs?v=27.1.3';
 
 // Cuộc thi Trang Trí Vườn Hagrid · Giáng Sinh 2026 (owner 17/11/2026). ?contest=xmas2026 opens the member's contest
 // garden (HPVN callable hagridContest), never the real garden: every decoration owned at join, copies of a piece allowed.
@@ -89,7 +89,7 @@ export function contestVisit(snapshot){
   tour:{id:'contest:'+(e?.uid||'own'),contest:true,uid:e?.uid||'own',ownerName:owner,level:p.level,title:e?.title||owner,no,story:e?.story||''},
   visit:{uid:e?.uid||'own',username:owner,avatarUrl:e?.avatarUrl,progression:p,decorations:d},
   state:p,decorations:d,decorationRotations:p?.decorationRotations||{},creatureFacings:{},
-  atmosphereMode:scene?.atmosphere||'day',weatherMode:scene?.weather||'clear',eventMode:scene?.event||null,
+  atmosphereMode:scene?.atmosphere||'day',weatherMode:scene?.weather||'snow',eventMode:scene?.event||null,
  };
 }
 
@@ -152,16 +152,16 @@ export function frameCover(){
  });
 }
 
-export const TITLE_MAX=40,STORY_MAX=280;
+export const TITLE_MAX=40,STORY_MAX=5000;
 /**
- * «Nộp bài dự thi»: title ≤ 40, story ≤ 280, the cover (`capture(frame|null)` → canvas, see captureView) and a tick
+ * «Nộp bài dự thi»: title ≤ 40, story ≤ 5000 (owner 07/12/2026), the cover (`capture(frame|null)` → canvas, see captureView) and a tick
  * that the garden locks for good. `onSubmit({title,story,cover})` resolves when the server took it; a refusal stays in
  * the dialog so the member can try again.
  */
 export function openContestSubmit({onSubmit,capture,returnFocus=document.activeElement}){
  const dialog=el('dialog',{class:'contest-submit',id:'contestSubmit','aria-labelledby':'contestSubmitTitle'});
  const title=el('input',{id:'contestTitle',name:'title',maxlength:String(TITLE_MAX),required:'',autocomplete:'off',placeholder:'Ví dụ: Đêm tuyết bên lều bác Hagrid'});
- const story=el('textarea',{id:'contestStory',name:'story',maxlength:String(STORY_MAX),rows:'4',placeholder:'Kể ngắn về khu vườn của con (không bắt buộc)'});
+ const story=el('textarea',{id:'contestStory',name:'story',maxlength:String(STORY_MAX),rows:'6',placeholder:'Kể ngắn về khu vườn của con (không bắt buộc)'});
  const sure=el('input',{type:'checkbox',id:'contestSure',required:''});
  const count=(input,max)=>{const out=el('small',{class:'contest-count',text:`0/${max}`});input.addEventListener('input',()=>{out.textContent=`${[...input.value].length}/${max}`;});return out;};
  const status=el('p',{class:'contest-status',role:'status'});

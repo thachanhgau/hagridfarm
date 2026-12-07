@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planPlantAllClient, countOpenGardenPlots, SOW_ALL_LEVEL } from './garden-sow-all-ui.mjs?v=27.1.2';
-import { passTimeLeft } from './premium-products.mjs?v=27.1.2';
+import { planPlantAllClient, countOpenGardenPlots, SOW_ALL_LEVEL } from './garden-sow-all-ui.mjs?v=27.1.3';
+import { passTimeLeft } from './premium-products.mjs?v=27.1.3';
 
 function emptyState(plotCount = 18) {
  return {
