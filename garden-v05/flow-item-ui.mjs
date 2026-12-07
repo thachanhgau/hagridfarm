@@ -1,11 +1,11 @@
-import {CATALOG_ART} from './catalog-art.mjs?v=27.1.4';
-import { ITEM_ART } from "./item-art.mjs?v=27.1.4";
-import { FLOW_ITEM_ART } from "./flow-item-art.mjs?v=27.1.4";
-import { KEEPSAKE_ART } from "./complete-object-art.mjs?v=27.1.4";
-import { UI_AUDIT_ART } from "./ui-audit-art.mjs?v=27.1.4";
-import { POND_ART, POND_SCENERY } from "./pond-art.mjs?v=27.1.4";
-import { EDGE_ART } from "./edge-art.mjs?v=27.1.4";
-import { MER_FAIRY_ITEMS, MER_FAIRY_KEEPSAKES } from "./mer-fairy-art.mjs?v=27.1.4";
+import {CATALOG_ART} from './catalog-art.mjs?v=27.1.5';
+import { ITEM_ART } from "./item-art.mjs?v=27.1.5";
+import { FLOW_ITEM_ART } from "./flow-item-art.mjs?v=27.1.5";
+import { KEEPSAKE_ART } from "./complete-object-art.mjs?v=27.1.5";
+import { UI_AUDIT_ART } from "./ui-audit-art.mjs?v=27.1.5";
+import { POND_ART, POND_SCENERY } from "./pond-art.mjs?v=27.1.5";
+import { EDGE_ART } from "./edge-art.mjs?v=27.1.5";
+import { MER_FAIRY_ITEMS, MER_FAIRY_KEEPSAKES } from "./mer-fairy-art.mjs?v=27.1.5";
 // Level-250 weekly VIP pass sprites (owner 28/11/2026): Thẻ buôn bán cao cấp & Bùa chăm vườn huyền thoại.
 const VIP_PASS_ART = Object.freeze({
  premium_trade_pass: Object.freeze({ file: "native-items/premium_trade_pass.png", width: 64, height: 64, pivotX: 32, pivotY: 56, bounds: Object.freeze({ x: 4, y: 12, w: 56, h: 44 }) }),
