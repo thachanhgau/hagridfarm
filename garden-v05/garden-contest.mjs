@@ -1,8 +1,8 @@
-import {createGardenClient} from './garden-emulator-client.mjs?v=27.1.6';
-import {baseDecorId,withDecorCopies} from './decor-runtime.mjs?v=27.1.6';
-import {el,button} from './ui-utils.mjs?v=27.1.6';
-import {CREATURE} from './progression-engine.mjs?v=27.1.6';
-import {homeExpansion,resolveCreatureHomes} from './creature-homes.mjs?v=27.1.6';
+import {createGardenClient} from './garden-emulator-client.mjs?v=27.1.7';
+import {baseDecorId,withDecorCopies} from './decor-runtime.mjs?v=27.1.7';
+import {el,button} from './ui-utils.mjs?v=27.1.7';
+import {CREATURE} from './progression-engine.mjs?v=27.1.7';
+import {homeExpansion,resolveCreatureHomes} from './creature-homes.mjs?v=27.1.7';
 
 // Cuộc thi Trang Trí Vườn Hagrid · Giáng Sinh 2026 (owner 17/11/2026). ?contest=xmas2026 opens the member's contest
 // garden (HPVN callable hagridContest), never the real garden: every decoration owned at join, copies of a piece allowed.

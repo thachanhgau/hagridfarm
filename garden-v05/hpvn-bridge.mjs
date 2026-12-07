@@ -1,16 +1,17 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1.6';
-import {levelLabel} from './progression-engine.mjs?v=27.1.6';
-import { normalizeDecorFacing } from './decor-runtime.mjs?v=27.1.6';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.7';
+import {normalizeGraphics} from './graphics-quality.mjs?v=27.1.7';
+import {levelLabel} from './progression-engine.mjs?v=27.1.7';
+import { normalizeDecorFacing } from './decor-runtime.mjs?v=27.1.7';
 import {
   normalizeAtmosphereMode,
   atmosphereConfig,
   normalizeWeatherMode,
   weatherConfig,
-} from './garden-atmosphere.mjs?v=27.1.6';
+} from './garden-atmosphere.mjs?v=27.1.7';
 import {
   normalizeEventMode,
   eventConfig,
-} from './garden-events.mjs?v=27.1.6';
+} from './garden-events.mjs?v=27.1.7';
 
 export const VISUAL_PREFS_STORAGE_KEY = 'hpvn-garden-v20-visual-prefs';
 export const LEGACY_DECOR_STORAGE_KEY = 'hpvn-garden-v18-decor-layout';
@@ -48,6 +49,7 @@ export function loadVisualPrefs(storage = getGardenStorage()) {
     gardenName: true,
     plotNames: true,
     autoZoom: false,
+    graphics: 'auto',
   };
   if (!storage || typeof storage.getItem !== 'function') return defaults;
   try {
@@ -79,6 +81,7 @@ export function loadVisualPrefs(storage = getGardenStorage()) {
       gardenName: parsed.gardenName !== false,
       plotNames: parsed.plotNames !== false,
       autoZoom: parsed.autoZoom === true,
+      graphics: normalizeGraphics(parsed.graphics),
     };
   } catch {
     return defaults;
@@ -102,6 +105,7 @@ export function saveVisualPrefs(prefs = {}, storage = getGardenStorage()) {
     plotNames: prefs.plotNames !== false,
     // Camera glides to a creature or a placed piece when it is chosen: opt-in (owner 17/11/2026).
     autoZoom: prefs.autoZoom === true,
+    graphics: normalizeGraphics(prefs.graphics),
   };
   if (!storage || typeof storage.setItem !== 'function') return normalized;
   try {

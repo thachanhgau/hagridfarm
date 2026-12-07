@@ -52,6 +52,8 @@
 .setting-switch:after{content:'';position:absolute;left:2px;top:2px;width:10px;height:10px;background:#8b9e83;transition:transform .16s}
 .setting-card[aria-checked=true] .setting-switch{background:#73864f;border-color:#dbce91}.setting-card[aria-checked=true] .setting-switch:after{transform:translateX(12px);background:#fff1ba}
 .setting-card:disabled{opacity:.55;cursor:default}
+.settings-graphics{display:grid;gap:8px}.settings-graphics .v27-tabs{margin:0}
+.settings-graphics-head{display:flex;justify-content:space-between;align-items:baseline;font:500 12px/1.2 system-ui;color:#e6e2cf}.settings-graphics-head b{font-weight:600;color:#f2d18e}
 .settings-more summary,.v24-qa-tools>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:#c0c6b4;font:500 12px system-ui;list-style:none}
 .settings-more summary:before,.v24-qa-tools>summary:before{content:'+';font-size:20px;color:#e2c890}.settings-more[open] summary:before,.v24-qa-tools[open]>summary:before{content:'−'}
 .settings-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}

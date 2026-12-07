@@ -39,12 +39,12 @@
 #gameShell .level-celebration section{border:2px solid #D8A64D;border-image:none;border-radius:6px;background:linear-gradient(180deg,#1A3229 0%,#0E1B16 100%);box-shadow:0 20px 48px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,232,175,.24)}
 
 /* ---- Recessed segmented tabs shared by Elves V27, Quick Skills & Endgame 500+ ---- */
-#gameShell :is(#elfCare,#quickSkills,#endgamePanel).owl-letter .v27-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:0 0 12px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
-#gameShell :is(#elfCare,#quickSkills,#endgamePanel).owl-letter .v27-tabs button.v27-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;min-width:0;padding:5px 8px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12px/1.2 var(--gp-body);cursor:pointer;transition:background-color .14s ease,color .14s ease,border-color .14s ease,transform .08s ease}
-#gameShell :is(#elfCare,#quickSkills,#endgamePanel).owl-letter .v27-tabs button.v27-tab:active:not(:disabled){transform:scale(.98);box-shadow:none}
-#gameShell :is(#elfCare,#quickSkills,#endgamePanel).owl-letter .v27-tabs button.v27-tab[aria-pressed="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.35);color:#1C140A}
+#gameShell :is(:is(#elfCare,#quickSkills,#endgamePanel).owl-letter,.garden-settings) .v27-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:0 0 12px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+#gameShell :is(:is(#elfCare,#quickSkills,#endgamePanel).owl-letter,.garden-settings) .v27-tabs button.v27-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;min-width:0;padding:5px 8px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12px/1.2 var(--gp-body);cursor:pointer;transition:background-color .14s ease,color .14s ease,border-color .14s ease,transform .08s ease}
+#gameShell :is(:is(#elfCare,#quickSkills,#endgamePanel).owl-letter,.garden-settings) .v27-tabs button.v27-tab:active:not(:disabled){transform:scale(.98);box-shadow:none}
+#gameShell :is(:is(#elfCare,#quickSkills,#endgamePanel).owl-letter,.garden-settings) .v27-tabs button.v27-tab[aria-pressed="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.35);color:#1C140A}
 @media (hover:hover) and (pointer:fine){
- #gameShell :is(#elfCare,#quickSkills,#endgamePanel).owl-letter .v27-tabs button.v27-tab:hover:not([aria-pressed="true"]){background:#152A22;color:#F3E2B8}
+ #gameShell :is(:is(#elfCare,#quickSkills,#endgamePanel).owl-letter,.garden-settings) .v27-tabs button.v27-tab:hover:not([aria-pressed="true"]){background:#152A22;color:#F3E2B8}
 }
 
 /* ---- House-Elves V27 («Gia tinh trông vườn») — Sculpted Shift Desk & Offers ---- */

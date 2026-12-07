@@ -1,5 +1,6 @@
-import {el,button} from './ui-utils.mjs?v=27.1.6';
-import {V24_ART} from './v24-visuals.mjs?v=27.1.6';
+import {el,button} from './ui-utils.mjs?v=27.1.7';
+import {V24_ART} from './v24-visuals.mjs?v=27.1.7';
+import {QUALITY} from './graphics-quality.mjs?v=27.1.7';
 
 const SVG_ATTR='fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter"';
 const svg=body=>`<svg viewBox="0 0 24 24" ${SVG_ATTR} aria-hidden="true">${body}</svg>`;
@@ -82,6 +83,14 @@ export function renderGardenSettings(ctx={},options={}){
    grid.append(control);
   }
 
+  // «Đồ họa» (tải nhẹ Đợt 5): one segmented row; the head shows the level the garden draws at now.
+  const prefs=readPrefs(ctx),pref=prefs.graphics||'auto',level=QUALITY[prefs.graphicsLevel]?prefs.graphicsLevel:'high';
+  const graphicsTabs=el('div',{class:'v27-tabs',role:'group','aria-label':'Mức đồ họa'});
+  for(const [key,label] of [['auto','Tự động'],['low',QUALITY.low.label],['medium',QUALITY.medium.label],['high',QUALITY.high.label]]){
+   graphicsTabs.append(button(label,()=>{ctx.setGraphics?.(key);repaint();root.querySelector(`[data-graphics="${key}"]`)?.focus();},{class:'v27-tab','aria-pressed':String(pref===key),'data-graphics':key}));
+  }
+  const graphics=el('div',{class:'settings-graphics'},[
+   el('div',{class:'settings-graphics-head'},[el('span',{text:'Đồ họa'}),el('b',{text:QUALITY[level].label})]),graphicsTabs]);
   const fullscreen=button('',async()=>{
    try{await ctx.camera?.fullscreen?.();}
    catch(error){ctx.notify?.(error?.message||'Không thể mở toàn màn hình.');}
@@ -110,6 +119,7 @@ export function renderGardenSettings(ctx={},options={}){
   root.replaceChildren(
    scene,
    grid,
+   ...(ctx.setGraphics?[graphics]:[]),
    more,
    ...(motionNote?[motionNote]:[]),
    ...(saveProblem?[el('p',{class:'settings-status settings-status-error',role:'alert',text:sessionStatus(ctx)})]:[]),

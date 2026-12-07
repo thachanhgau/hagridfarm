@@ -1,4 +1,4 @@
-import { stableHash } from './scene-animation.mjs?v=27.1.6';
+import { stableHash } from './scene-animation.mjs?v=27.1.7';
 
 export const ATMOSPHERE_MODES = Object.freeze([
   Object.freeze({
@@ -302,7 +302,8 @@ export function drawWeatherOverlay(ctx, width, height, { weatherMode = 'clear', 
   return { weatherMode: cfg.id, particles: list.length };
 }
 
-export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weatherMode = 'clear', clock = 0, objects = [], stageBounds = null } = {}) {
+// effects false (graphics «Nhẹ»): the night tint only; no glows, fireflies or falling weather.
+export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weatherMode = 'clear', clock = 0, objects = [], stageBounds = null, effects = true } = {}) {
   const cfg = atmosphereConfig(mode);
   const wCfg = weatherConfig(weatherMode);
   let lightCount = 0;
@@ -315,7 +316,7 @@ export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weathe
       ctx.fillRect(0, 0, width, height);
     }
 
-    const lights = collectLightSources(objects);
+    const lights = effects ? collectLightSources(objects) : [];
     lightCount = lights.length;
     const pulse = clock > 0 ? 0.94 + 0.06 * Math.sin(clock / 520) : 1;
     // Pixel glows: stepped 2:1 iso diamonds on a 2 px grid (fillRect only), ~40% of the
@@ -337,7 +338,7 @@ export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weathe
       ctx.fillRect?.(cx - 2, cy - 2, 4, 4);
     }
 
-    const fireflies = computeFireflies(clock, stageBounds || { left: 180, top: 140, right: width - 180, bottom: height - 140 }, cfg.fireflyCount);
+    const fireflies = effects ? computeFireflies(clock, stageBounds || { left: 180, top: 140, right: width - 180, bottom: height - 140 }, cfg.fireflyCount) : [];
     fireflyCount = fireflies.length;
     for (const fly of fireflies) {
       ctx.fillStyle = fly.color === '#b7dee0'
@@ -351,7 +352,7 @@ export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weathe
   }
 
   let weatherParticles = 0;
-  if (ctx && wCfg.id !== 'clear') {
+  if (ctx && effects && wCfg.id !== 'clear') {
     const wRes = drawWeatherOverlay(ctx, width, height, { weatherMode: wCfg.id, clock, stageBounds });
     weatherParticles = wRes.particles;
   }

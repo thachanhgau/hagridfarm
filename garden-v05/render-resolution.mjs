@@ -1,7 +1,7 @@
 // Higher-density pixels never change world geometry or hit-test coordinates.
 export const ART_SOURCE=Symbol('garden art source');
-export function surfaceDensity(width,height,dpr=1,mobile=false){
- const wanted=Math.min(mobile?1.25:2,Math.max(1,Number(dpr)||1));
+export function surfaceDensity(width,height,dpr=1,mobile=false,maxDensity=2){
+ const wanted=Math.min(mobile?1.25:2,maxDensity,Math.max(1,Number(dpr)||1));
  return Math.floor(Math.min(wanted,Math.sqrt(16_000_000/(width*height)),8192/Math.max(width,height))*4096)/4096;
 }
 export function drawArguments(args,native,density){
@@ -21,14 +21,16 @@ export function artKey(file){return String(file).replace(/[?#].*$/,'').replace(/
 export function tagArt(image,file,effects={}){if(image)image[ART_SOURCE]={file:artKey(file),...effects};return image;}
 /** `srcset` for an HTML <img> (shop, dock, bag): the HD file as its density candidate, '' when none. CSS size is unchanged. */
 export function hdSrcset(file,art,imageUrl){const record=art[artKey(file)];return record?`${imageUrl(file)} 1x, ${imageUrl(record.file)} ${record.density}x`:'';}
-export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,effects={},imageUrl,onReady=()=>{}}={}){
+// maxDensity and hdMB come from the graphics level (graphics-quality.mjs); hdMB null keeps the device default.
+export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,effects={},imageUrl,onReady=()=>{},maxDensity=2,hdMB=null}={}){
  const view=canvas.ownerDocument?.defaultView||globalThis,mobile=(view.innerWidth||1280)<=820;
  const context=canvas.getContext('2d');
- let density=enabled&&context.setTransform?surfaceDensity(world.width,world.height,pixelRatio??view.devicePixelRatio??1,mobile):1;
+ const wantedDensity=()=>enabled&&context.setTransform?surfaceDensity(world.width,world.height,pixelRatio??view.devicePixelRatio??1,mobile,maxDensity):1;
+ let density=wantedDensity();
  canvas.width=Math.round(world.width*density);canvas.height=Math.round(world.height*density);
  if(canvas.style&&!canvas.style.width)canvas.style.width=world.width+'px';
  if(canvas.dataset){canvas.dataset.logicalWidth=world.width;canvas.dataset.logicalHeight=world.height;canvas.dataset.pixelDensity=density;}
- const original=context.drawImage.bind(context),cache=new Map(),pending=new Set(),failed=new Map(),budget=(mobile?24:48)*1024*1024;let bytes=0,peakBytes=0,requests=0,active=0,hits=0;
+ const original=context.drawImage.bind(context),cache=new Map(),pending=new Set(),failed=new Map(),hdBudget=()=>(hdMB??(mobile?24:48))*1024*1024;let budget=hdBudget(),bytes=0,peakBytes=0,requests=0,active=0,hits=0;
  const queue=[],budgetFallbacks=new Set();let viewKey='';
  function pump(){while(active<2&&queue.length){const job=queue.shift();active++;job().finally(()=>{active--;pump();});}}
  function request(key,source,record){
@@ -96,8 +98,9 @@ export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,ef
  }
  function begin(scope=''){const rect=canvas.getBoundingClientRect?.(),key=[Math.round((rect?.left||0)/64),Math.round((rect?.top||0)/64),rect?.width,density,scope].join(':');if(key!==viewKey){budgetFallbacks.clear();viewKey=key;}context.setTransform?.(density,0,0,density,0,0);context.imageSmoothingEnabled=false;}
  begin();
- function setEnabled(value){enabled=value;density=enabled&&context.setTransform?surfaceDensity(world.width,world.height,pixelRatio??view.devicePixelRatio??1,mobile):1;canvas.width=Math.round(world.width*density);canvas.height=Math.round(world.height*density);if(canvas.dataset)canvas.dataset.pixelDensity=density;begin();}
- return {context,begin,setEnabled,layer,adopt,side,layerPending:()=>layerWaiting.size,stats:()=>({density,logical:[world.width,world.height],backing:[canvas.width,canvas.height],budget,bytes,peakBytes,requests,hits,pending:pending.size,active,queued:queue.length,failed:failed.size,budgetFallbacks:budgetFallbacks.size})};
+ function setLimits(limits={}){({maxDensity=maxDensity,hdMB=hdMB}=limits);budget=hdBudget();trim(0);setEnabled(enabled);}
+ function setEnabled(value){enabled=value;density=wantedDensity();canvas.width=Math.round(world.width*density);canvas.height=Math.round(world.height*density);if(canvas.dataset)canvas.dataset.pixelDensity=density;begin();}
+ return {context,begin,setEnabled,setLimits,layer,adopt,side,layerPending:()=>layerWaiting.size,stats:()=>({density,logical:[world.width,world.height],backing:[canvas.width,canvas.height],budget,bytes,peakBytes,requests,hits,pending:pending.size,active,queued:queue.length,failed:failed.size,budgetFallbacks:budgetFallbacks.size})};
 }
 
 /** Pointer coordinates always resolve into the logical world, independently of backing density. */
