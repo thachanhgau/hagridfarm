@@ -1,4 +1,5 @@
 import {refreshPremiumControls} from './garden-premium-controls.mjs?v=27.1.4';
+import * as liveWallet from './garden-emulator-client.mjs?v=27.1.4';
 import {setupPetControls,renderPetCareButtons,petControlState,petIcon} from './pet-controls.mjs?v=27.1.4';
 import {openGardenLayout} from './garden-layout-ui.mjs?v=27.1.4';
 import {changeDefaultDecorationVisibility} from './default-decor-actions.mjs?v=27.1.4';
@@ -64,7 +65,7 @@ for(const type of ['contextmenu','selectstart','dragstart'])document.addEventLis
 // in-memory sample wallet; any other page with ?wallet=emulator talks to the local emulator.
 document.querySelectorAll('[data-px]').forEach(n=>n.replaceWith(pixelIcon(n.dataset.px,Number(n.dataset.scale)||2)));
 const fixtureWallet=document.documentElement.dataset.wallet==='fixture';
-const {createEmulatorClient,createHpvnClient,hpvnTicket}=await import(fixtureWallet?'../qa-v19/fixture-wallet.mjs?v=27.1.4':'./garden-emulator-client.mjs?v=27.1.4');
+const {createEmulatorClient,createHpvnClient,hpvnTicket}=fixtureWallet?await import('../qa-v19/fixture-wallet.mjs?v=27.1.4'):liveWallet;
 // In HPVN the shell's ticket connects the member's real garden and Gringotts wallet.
 const hpvnNonce=!fixtureWallet&&hpvnTicket?.()||null;
 // ?contest=xmas2026: the member's contest garden on hagridContest (garden-contest.mjs), loaded only then.
