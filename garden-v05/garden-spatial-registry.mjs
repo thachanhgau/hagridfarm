@@ -2,15 +2,15 @@
 // Every fixed landmark, update-added sanctuary/station, built plot/pen, placed bought decoration, earned default,
 // keepsake statue, and dynamic world entity resolves its ground rect through this single module so decorating and
 // future game updates never place one object on top of another.
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint,defaultDecorSpot,pondHome,pondFootprint,pondBedRects,pondBedCount,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.8';
-import {SHORE_THICKETS} from './pond-woodland.mjs?v=27.1.8';
-import {decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.8';
-import {GARDEN_STAGES,GREENHOUSE_BAY,PUMPKIN_YARD,inEdgeStrip,inPondLand,inPumpkinYard,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.8';
-import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,rectsOverlap,snapDecorSpot} from './decor-runtime.mjs?v=27.1.8';
-import {GARDEN_PATHS} from './garden-landscape.mjs?v=27.1.8';
-import {plotPhysicalBounds,GRID_STEP} from './garden-grid.mjs?v=27.1.8';
-import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=27.1.8';
-import {keepsakeObstacles,rectIntersects} from './decor-placement-geometry.mjs?v=27.1.8';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint,defaultDecorSpot,pondHome,pondFootprint,pondBedRects,pondBedCount,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.9';
+import {SHORE_THICKETS} from './pond-woodland.mjs?v=27.1.9';
+import {decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.9';
+import {GARDEN_STAGES,GREENHOUSE_BAY,PUMPKIN_YARD,inEdgeStrip,inPondLand,inPumpkinYard,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.9';
+import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,rectsOverlap,snapDecorSpot} from './decor-runtime.mjs?v=27.1.9';
+import {GARDEN_PATHS} from './garden-landscape.mjs?v=27.1.9';
+import {plotPhysicalBounds,GRID_STEP} from './garden-grid.mjs?v=27.1.9';
+import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=27.1.9';
+import {keepsakeObstacles,rectIntersects} from './decor-placement-geometry.mjs?v=27.1.9';
 
 export const FENCE_CLEARANCE = 0.9;
 export const SMALL_FENCE_CLEARANCE = 0.4;
