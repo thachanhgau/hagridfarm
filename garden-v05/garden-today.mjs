@@ -1,9 +1,9 @@
 // «Hôm nay» (La bàn bác Hagrid, section 1): a long-press on the goal chip lists today's dailies as cells,
 // n/m with a bar, done rows faded; a tap on a row goes where that daily is played.
-import {el} from './ui-utils.mjs?v=27.1.10';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.10';
-import {sheet} from './garden-visits-ui.mjs?v=27.1.10';
-import {todayRows} from './next-goal.mjs?v=27.1.10';
+import {el} from './ui-utils.mjs?v=27.1.11';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.11';
+import {sheet} from './garden-visits-ui.mjs?v=27.1.11';
+import {todayRows} from './next-goal.mjs?v=27.1.11';
 
 export function openToday({snapshot, now, follow}) {
  const rows = todayRows(snapshot, now);

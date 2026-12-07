@@ -1,9 +1,9 @@
-import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=27.1.10';
-import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.10';
-import {MER_FAIRY_KEEPSAKES} from './mer-fairy-art.mjs?v=27.1.10';
+import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=27.1.11';
+import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.11';
+import {MER_FAIRY_KEEPSAKES} from './mer-fairy-art.mjs?v=27.1.11';
 // Người cá / Nàng tiên statues join KEEPSAKE_ART (complete-object-art is generated; flow-item-ui does the same, idempotent).
 Object.assign(KEEPSAKE_ART, MER_FAIRY_KEEPSAKES);
-import {inEdgeStrip,inPondLand,stageContains} from './garden-growth.mjs?v=27.1.10';
+import {inEdgeStrip,inPondLand,stageContains} from './garden-growth.mjs?v=27.1.11';
 
 // The scene opens one half-tile beyond the old server adapter. Keep this small
 // contract in one client module so placement, rendering and tests do not each

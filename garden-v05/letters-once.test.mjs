@@ -17,3 +17,8 @@ test('the unread mail line is told only when the count grows, and the shell keep
   assert.match(src, /DEVICE_PREFS=\[[^\]]*MAIL_TOLD_KEY\]/);
   assert.match(src, /if\(mailTold\|\|n<=told\)return;/);
 });
+
+test('the contest garden (no guide marks kept) never opens the release or season letter', () => {
+  assert.match(src, /function seasonLetter\(\)\{\n if\(contest\|\|/);
+  assert.match(src, /if\(contest\|\|!connected\|\|!walletReady\|\|activeTourSnapshot\|\|\(state\?\.level\|\|1\)<5\|\|guideDoneSet\(\)\.has\(RELEASE_ID\)\)return;/);
+});

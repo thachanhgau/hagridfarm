@@ -1,9 +1,9 @@
 // «Gia tinh trông vườn» (V27 upgrade, server garden-elf-core + garden-elf-offers):
 // 3 tabs — Hộp công & Ca trực · Offer Gia tinh · Nhật ký ca.
 // Clear numbers everywhere (1 Vớ = 1 công, 1 Nón = 2 công, daily cap breakdown, exact Đưa → Nhận offers).
-import {$,el,button,num,visualItemIcon,closeOnBackdrop} from './ui-utils.mjs?v=27.1.10';
-import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.10';
-import {elfJobText,elfShiftText} from './garden-elves.mjs?v=27.1.10';
+import {$,el,button,num,visualItemIcon,closeOnBackdrop} from './ui-utils.mjs?v=27.1.11';
+import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.11';
+import {elfJobText,elfShiftText} from './garden-elves.mjs?v=27.1.11';
 
 const WAGES=Object.freeze([['elf_sock','Vớ len',1],['elf_hat','Nón len',2]]);
 const MODES=Object.freeze([['auto','Luôn trực'],['away','Chỉ khi vắng'],['paused','Tạm nghỉ']]);

@@ -3,8 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {GUEST_FILES, PAGE_COUNT, SETS, guestHere, guestReceiptText, guestSpot, guestSprite, pageLine} from './garden-guests.mjs?v=27.1.10';
-import {todayRows} from './next-goal.mjs?v=27.1.10';
+import {GUEST_FILES, PAGE_COUNT, SETS, guestHere, guestReceiptText, guestSpot, guestSprite, pageLine} from './garden-guests.mjs?v=27.1.11';
+import {todayRows} from './next-goal.mjs?v=27.1.11';
 
 test('six sets of four pages (server garden-guests-core PAGE_COUNT 24); every sprite file is on disk', () => {
  assert.equal(PAGE_COUNT, 24);

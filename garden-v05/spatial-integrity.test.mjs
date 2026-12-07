@@ -8,13 +8,13 @@ import motion from './motion-data.json' with {type: 'json'};
 globalThis.FARM_SCENE = structuredClone(scene);
 globalThis.FARM_MOTION = motion;
 
-const {GARDEN_STAGES} = await import('./garden-growth.mjs?v=27.1.10');
-const {EXTENSION_PENS, plotPhysicalBounds} = await import('./garden-grid.mjs?v=27.1.10');
-const {WIZARD_LAYOUT} = await import('./wizard-scenery.mjs?v=27.1.10');
-const {sceneryGroundRect} = await import('./garden-object-metrics.mjs?v=27.1.10');
-const {decorFootprintRect, rectsOverlap} = await import('./decor-runtime.mjs?v=27.1.10');
-const {KEEPSAKE_DISPLAY_LAYOUT, KEEPSAKE_ACCESS_PATHS, keepsakeGroundRect} = await import('./decor-placement-geometry.mjs?v=27.1.10');
-const {pondHome, pondFootprint, pondBedRects, POND_NOOK, POND_FACING} = await import('./default-decor.mjs?v=27.1.10');
+const {GARDEN_STAGES} = await import('./garden-growth.mjs?v=27.1.11');
+const {EXTENSION_PENS, plotPhysicalBounds} = await import('./garden-grid.mjs?v=27.1.11');
+const {WIZARD_LAYOUT} = await import('./wizard-scenery.mjs?v=27.1.11');
+const {sceneryGroundRect} = await import('./garden-object-metrics.mjs?v=27.1.11');
+const {decorFootprintRect, rectsOverlap} = await import('./decor-runtime.mjs?v=27.1.11');
+const {KEEPSAKE_DISPLAY_LAYOUT, KEEPSAKE_ACCESS_PATHS, keepsakeGroundRect} = await import('./decor-placement-geometry.mjs?v=27.1.11');
+const {pondHome, pondFootprint, pondBedRects, POND_NOOK, POND_FACING} = await import('./default-decor.mjs?v=27.1.11');
 const {
   RESERVED_ZONES,
   PUMPKIN_ARCH_GROUND,
@@ -24,9 +24,9 @@ const {
   blockingDecorOnGround,
   auditGardenOverlaps,
   planOverlapResolution,
-} = await import('./garden-spatial-registry.mjs?v=27.1.10');
-const {worksSpots} = await import('./garden-works.mjs?v=27.1.10');
-const {festivalObjects} = await import('./garden-seasonal-world.mjs?v=27.1.10');
+} = await import('./garden-spatial-registry.mjs?v=27.1.11');
+const {worksSpots} = await import('./garden-works.mjs?v=27.1.11');
+const {festivalObjects} = await import('./garden-seasonal-world.mjs?v=27.1.11');
 
 const stage = Object.freeze({...GARDEN_STAGES.at(-1), pond: true});
 
