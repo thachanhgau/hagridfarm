@@ -3,9 +3,9 @@
 // records the pages and owns every limit. The game draws the visitor near the hut, shows a small scene on a tap and sends
 // {action:'guest'} (own garden) or visitHagridGarden {hostUid, guest:true} (a friend's garden).
 // «Sổ khách quý»: one frame, one segmented row «Sổ khách» | «Hướng dẫn»; each set is a cream cell.
-import {el, closeOnBackdrop, num} from './ui-utils.mjs?v=27.1.9';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.9';
-import {GUEST_ART} from './guest-art.mjs?v=27.1.9';
+import {el, closeOnBackdrop, num} from './ui-utils.mjs?v=27.1.10';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.10';
+import {GUEST_ART} from './guest-art.mjs?v=27.1.10';
 
 export const PAGES_PER_SET = 4;
 export const FRIEND_SET = 5;

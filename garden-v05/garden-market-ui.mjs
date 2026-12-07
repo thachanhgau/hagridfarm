@@ -1,7 +1,7 @@
-import {el,button,num,visualItemIcon} from "./ui-utils.mjs?v=27.1.9";
-import {pixelIcon,iconButton} from "./pixel-icons.mjs?v=27.1.9";
-import {CROP,CREATURE} from "./balance-data.mjs?v=27.1.9";
-import {passTimeLeft} from "./premium-products.mjs?v=27.1.9";
+import {el,button,num,visualItemIcon} from "./ui-utils.mjs?v=27.1.10";
+import {pixelIcon,iconButton} from "./pixel-icons.mjs?v=27.1.10";
+import {CROP,CREATURE} from "./balance-data.mjs?v=27.1.10";
+import {passTimeLeft} from "./premium-products.mjs?v=27.1.10";
 
 // Quầy chợ bác Hagrid (owner 26/10/2026; rules on the HPVN server, functions/games/garden-market-core.js):
 // from level 25 Gringotts buys harvested crops, at most `perCropDaily` of a crop and `dailyCap` Galleons a

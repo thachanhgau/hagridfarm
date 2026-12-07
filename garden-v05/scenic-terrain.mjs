@@ -1,4 +1,4 @@
-import {FARM_BOUNDARY} from './garden-landscape.mjs?v=27.1.9';
+import {FARM_BOUNDARY} from './garden-landscape.mjs?v=27.1.10';
 
 export const SCENIC_TERRAIN_PALETTE = Object.freeze({
   grass: '#71934b',

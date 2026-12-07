@@ -1,8 +1,8 @@
 // «Tặng đồ» (owner 21/11/2026, server visitHagridGarden {hostUid, gift:{item, qty}, note} and {claimGift: seq}):
 // any Kho item goes to another member by owl; the server takes it from the sender's Kho and holds it until «Nhận».
 // From garden level 30 with a first harvest, both sides (the server checks; the game only hides the button below 30).
-import {el, button, closeOnBackdrop, visualItemIcon, itemDisplayName, num} from './ui-utils.mjs?v=27.1.9';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.9';
+import {el, button, closeOnBackdrop, visualItemIcon, itemDisplayName, num} from './ui-utils.mjs?v=27.1.10';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.10';
 
 export const GIFT_LEVEL = 30;
 const NOTE_MAX = 120;
