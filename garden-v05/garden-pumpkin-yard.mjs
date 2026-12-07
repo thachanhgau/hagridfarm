@@ -5,9 +5,9 @@
  * archway, harvest wheelbarrow, and brass prize-weighing scale) paired with subtle flagstone stepping
  * stones and warm floating golden motes so «Bí rợ bự chảng» feels like a true special feature.
  */
-import {densityOf, fillAt} from './device-pixels.mjs?v=27.1.7';
-import {PUMPKIN_YARD} from './garden-growth.mjs?v=27.1.7';
-import {PUMPKIN_YARD_ART, PUMPKIN_YARD_FILES} from './pumpkin-yard-art.mjs?v=27.1.7';
+import {densityOf, fillAt} from './device-pixels.mjs?v=27.1.8';
+import {PUMPKIN_YARD} from './garden-growth.mjs?v=27.1.8';
+import {PUMPKIN_YARD_ART, PUMPKIN_YARD_FILES} from './pumpkin-yard-art.mjs?v=27.1.8';
 
 export {PUMPKIN_YARD_ART, PUMPKIN_YARD_FILES};
 

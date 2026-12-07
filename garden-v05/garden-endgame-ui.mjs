@@ -1,8 +1,8 @@
 // V27 «Tận Sức 500+» (server garden-endgame-core + garden-alchemy-core + garden-story-endgame):
 // 3 tabs — Hợp đồng tuần · Lò Ủ Tinh Chất · Hồi 5 Truyện Tận Sức.
-import {$,el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.7';
-import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.7';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.7';
+import {$,el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.8';
+import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.8';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.8';
 
 const pad=n=>String(n).padStart(2,'0');
 const clockText=ms=>{const d=new Date(ms+7*3600000);return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;};

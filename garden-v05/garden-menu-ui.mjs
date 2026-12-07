@@ -1,7 +1,7 @@
-import {el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.7';
-import {V24_ART,navIcon} from './v24-visuals.mjs?v=27.1.7';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.7';
-import {GARDEN_STAGES} from './garden-growth.mjs?v=27.1.7';
+import {el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.8';
+import {V24_ART,navIcon} from './v24-visuals.mjs?v=27.1.8';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.8';
+import {GARDEN_STAGES} from './garden-growth.mjs?v=27.1.8';
 
 export const GARDEN_NAME_MAX = 36;
 const GARDEN_NAME_STRIP = /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF<>]/g;

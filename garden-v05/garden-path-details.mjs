@@ -1,5 +1,5 @@
-import {GARDEN_PATHS} from './garden-landscape.mjs?v=27.1.7';
-import {densityOf, fillAt} from './device-pixels.mjs?v=27.1.7';
+import {GARDEN_PATHS} from './garden-landscape.mjs?v=27.1.8';
+import {densityOf, fillAt} from './device-pixels.mjs?v=27.1.8';
 
 // Neutral ground colours: the terrain cache is weatherized after this layer.
 const COLORS = Object.freeze({
@@ -227,7 +227,7 @@ function paintSegment(ctx, map, start, end, routeIndex, segmentIndex, detail, d)
   // The HD outline and bed are one colour (or the world-anchored tile) a pass: the segment's stamps go in one Path2D
   // and fill once, the same device rows pathStamp would fill. A fillRect a row on the ground's CPU canvas was ~0.5 M
   // fills, the bed tile ~0.1 ms each: 5 s in Chrome, 15 s at 4× slower CPU (load plan Đợt 3, 07/12/2026; the sprite
-  // shortcut only takes a whole or half density, and phones run at 1.25 since V27.1.7).
+  // shortcut only takes a whole or half density, and phones run at 1.25 since V27.1.8).
   if ((detail === 'outline' || detail === 'bed') && typeof Path2D === 'function' && typeof ctx.fill === 'function') {
     const shape = new Path2D(), rows = {fillRect: (x, y, w, h) => shape.rect(x, y, w, h)};
     for (let index = 0; index <= steps; index += 1) {

@@ -1,11 +1,11 @@
 // Season 2 «Tài năng sinh vật» (26.0): the skill rows inside «Chăm bé» and the receipt line. garden-mood-ui imports it,
 // so it loads on the first «Chăm bé» tap; the startup part (marks, passive lines) is garden-skills-ui.
-import {el,button} from './ui-utils.mjs?v=27.1.7';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.7';
-import * as E from './progression-engine.mjs?v=27.1.7';
-import {skillOf,isReady,skillTargets,kneazleMarks,mooncalfOpen} from './garden-skills-ui.mjs?v=27.1.7';
-import {MER_FAIRY_SKILLS} from './mer-fairy-art.mjs?v=27.1.7';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.7';
+import {el,button} from './ui-utils.mjs?v=27.1.8';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.8';
+import * as E from './progression-engine.mjs?v=27.1.8';
+import {skillOf,isReady,skillTargets,kneazleMarks,mooncalfOpen} from './garden-skills-ui.mjs?v=27.1.8';
+import {MER_FAIRY_SKILLS} from './mer-fairy-art.mjs?v=27.1.8';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.8';
 
 // Atlas order = Codex brief docs/codex-briefs/skills-s2.md (balance order): 6 × 3 cells of 64 px.
 export const SKILL_ORDER=Object.freeze(['puffskein','bowtruckle','niffler','mooncalf','kneazle','diricawl','fwooper','hippogriff','thestral','unicorn','three-headed-dog','dragon','grindylow','crup','knarl','salamander','kappa','porlock']);
