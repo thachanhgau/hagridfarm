@@ -1747,7 +1747,9 @@ export async function createGarden(canvas, options = {}) {
       if (!isBuilt && !queued && (Number(state?.level) || 1) < Number(pen.requiredLevel || 1)) continue;
       // A compact wooden sign stands by the west gate, in the empty approach aisle.
       const [x,y]=iso(pen.col-.75,pen.row+pen.height*.5),px=Math.ceil(10*labelScale);
-      const text=construction&&!construction.ready?`Chuồng ${index+1} · ${Math.round(construction.progress*100)}%`:(isBuilt||queued)?`Chuồng ${index+1}`:`Lv ${pen.requiredLevel}`;
+      // Same name as Xây dựng › Bố trí (phiếu #6: «Chuồng 7/8» on the map were «Chuồng mở rộng 1/2» in the list).
+      const name=String(pen.id).startsWith('pen_ext_')?`Chuồng mở rộng ${String(pen.id).slice(8)}`:`Chuồng ${index+1}`;
+      const text=construction&&!construction.ready?`${name} · ${Math.round(construction.progress*100)}%`:(isBuilt||queued)?name:`Lv ${pen.requiredLevel}`;
       // Season 2: a star for a ready skill, Kneazle's meal-done and sick-soon marks, from the pen's residents.
       const marks=isBuilt&&skillMarks?.pens.size?[...new Set(habitatResidents(pen,landCreatures(state),creaturePoints,iso).flatMap(r=>skillMarks.pens.get(r.species)||[]))]:null;
       const boxes=plotSign(context,[[text,isBuilt||queued?'#f5d69a':'#a6b1ae']],Math.round(x),Math.round(y),px,null,marks);
