@@ -255,12 +255,12 @@ const EVENT_ROWS = [
   ['ev_week_phoenix', 'Khay tro của Fawkes', [1,1], 'Phượng hoàng non thò đầu ra khỏi tro, quà tuần «Phượng hoàng tới ngày Hỏa thiêu».'],
   ['ev_week_worldcup', 'Lều cổ động viên Quidditch', [1,1], 'Lều phủ kín cỏ ba lá, cắm cờ Ái Nhĩ Lan, quà tuần «Cúp Quidditch Thế giới».'],
   ['ev_week_burrow', 'Bàn ăn ngoài vườn Hang Sóc', [1,1], 'Đèn cầy sáng bên tô kem dâu, quà tuần «Bữa tối ngoài vườn Hang Sóc».'],
+  ['ev_week_buckbeak', 'Bàn hồ sơ của Buckbeak', [1,1], 'Bàn gỗ chất sách luật, giấy da với một cọng lông Bằng-Mã, quà tuần «Tìm chứng cứ cứu Buckbeak».'],
   // «Sổ Việc Rừng Cấm» (plan 24/12/2026 §4.5): one large piece a finished book; bound (no gift, no trade).
   ['ev_book_01', 'Bàn thay chậu của giáo sư Sprout', [2,2], 'Có đứa nhân sâm ngủ trong chậu, quà quyển «Nhà kính số ba».'],
   ['ev_book_02', 'Lồng đèn bí rợ ngồi lọt ba người', [2,2], 'Tối nào cũng sáng, quà quyển «Dãy bí rợ sau chòi».'],
   ['ev_book_03', 'Hàng rào cột Bằng-Mã', [2,2], 'Chỗ Bằng-Mã chờ học trò cúi chào, quà quyển «Lớp học của bác Hagrid».'],
   ['ev_book_04', 'Kệ lọ thuốc dưới hầm', [2,2], 'Nhãn chữ nghiêng, không một hột bụi, quà quyển «Tủ nguyên liệu của thầy Snape».'],
-  ['ev_week_buckbeak', 'Bàn hồ sơ của Buckbeak', [1,1], 'Bàn gỗ chất sách luật, giấy da với một cọng lông Bằng-Mã, quà tuần «Tìm chứng cứ cứu Buckbeak».'],
 ];
 export const EVENT_PRODUCTS = Object.freeze(EVENT_ROWS.map(([id, label, footprint, lore]) => Object.freeze({
   id, kind: 'decoration', collection: EVENT_COLLECTION, decorationId: id, icon: id, label, level: 1, price: 1, quantity: 1, dailyLimit: 1, // catalog shape only: `reward` refuses every purchase
