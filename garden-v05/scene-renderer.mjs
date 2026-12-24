@@ -9,7 +9,8 @@ import {pondWoodlandObjects} from './pond-woodland.mjs?v=27.1.16';
 import {drawPlacementGrid} from './placement-grid.mjs?v=27.1.16';
 import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,defaultDecorFootprint,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.16';
 import {gardenObjectMetrics,decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.16';
-import {RESERVED_ZONES} from './garden-spatial-registry.mjs?v=27.1.16';
+import {reservedZones} from './garden-spatial-registry.mjs?v=27.1.16';
+import {bedOf,lKeepsakeAt,mapIdOf,sceneOnMap} from './garden-maps.mjs?v=27.1.16';
 import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.16';
 export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.16';
 import {creatureView} from './creature-view.mjs?v=27.1.16';
@@ -38,7 +39,7 @@ import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=27.1.16';
 import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=27.1.16';
 import {drawNaturalMeadow} from './meadow-ground.mjs?v=27.1.16';
 import {insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=27.1.16';
-import {EDGE_LAYOUT,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,inPumpkinYard,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.16';
+import {EDGE_LAYOUT,EDGE_STRIP,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,inPumpkinYard,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.16';
 import {earnedDecorArt,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=27.1.16';
 import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=27.1.16';
 import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=27.1.16';
@@ -71,6 +72,7 @@ const root = typeof window === 'undefined' ? globalThis : window;
 const map = root.FARM_SCENE;
 const motion = root.FARM_MOTION;
 const layoutSnapshots = new WeakMap();
+const AUTHORED_OBJECTS = {objects: map?.objects}, EXTENSION_SCENE = {pens: EXTENSION_PENS}; // what sceneOnMap moves
 
 
 
@@ -308,7 +310,7 @@ export {DECORATION_LAYOUT, DECORATION_IDS, decorationPlacements} from './default
 /** Keepsakes are displayed as small labelled tokens in the final south plaza. */
 export function keepsakePlacements(scene = map) {
   return KEEPSAKE_DISPLAY_LAYOUT.map((spec) => {
-    const [x, y] = iso(...keepsakeAnchor(spec), scene);
+    const [x, y] = iso(...(scene?.layoutMap === 'l' ? lKeepsakeAt(spec.species) : keepsakeAnchor(spec)), scene);
     return {...spec, xy: [x, y]};
   });
 }
@@ -847,7 +849,7 @@ export async function createGarden(canvas, options = {}) {
     });
   }
 
-  const stageKey = (stage) => `${stage.id}${stage.pond ? ':pond' : ''}`; // the Bờ hồ land changes the ground and fence
+  const stageKey = (stage) => `${stage.id}${stage.pond ? ':pond' : ''}${stage.layoutMap ? ':' + stage.layoutMap : ''}`; // the Bờ hồ land and the map change the ground and fence
   function prepareStage(stage) {
     const nextLayoutKey = layoutCacheKey();
     if (terrainStageId !== stageKey(stage) || terrainLayoutKey !== nextLayoutKey) {
@@ -1148,8 +1150,8 @@ export async function createGarden(canvas, options = {}) {
     clipToStage(cachedContext, stage, map, () => {
       drawNaturalMeadow(cachedContext, pondMeadowMap(map,stage), {grid: withGrid, grassImage: imageFor(grassTile.file)});
       cachedContext.save();cachedContext.fillStyle='rgba(15,40,38,.14)';cachedContext.fillRect(0,0,map.width,map.height);cachedContext.restore();
-      drawGardenPathDetails(cachedContext,{...map,pondPath:Boolean(stage?.pond),edgePath:stage?.id===8});
-      if (withForest) drawMeadowDetails(cachedContext, map, [...map.plots.map(p=>plotPhysicalBounds(p)), ...decorationPlacements(map), ...keepsakePlacements(map)], (x,y,index) => {
+      drawGardenPathDetails(cachedContext,{...map,stageBottom:stage?.bottom,pondPath:Boolean(stage?.pond),edgePath:stage?.id===8});
+      if (withForest) drawMeadowDetails(cachedContext, {...map, stageBottom: stage?.bottom}, [...map.plots.map(p=>plotPhysicalBounds(p)), ...decorationPlacements(map), ...keepsakePlacements(map)], (x,y,index) => {
         const frame=items.get(index%2?'clover':'daisy')?.frames?.[3] ?? items.get('daisy')?.frames?.[3];
         const image=frame && imageFor(frame.file);
         if (!image) return;
@@ -1665,7 +1667,8 @@ export async function createGarden(canvas, options = {}) {
   }
   function drawBuiltPen(pen,state,clock){
     const residents=habitatResidents(pen,landCreatures(state),creaturePoints,iso);
-    const sharedEast=Math.abs(currentStage.right-(pen.col+pen.width))<0.001;
+    // The rail is shared with the garden's east fence, except where that fence opens onto the Bìa Rừng strip.
+    const sharedEast=Math.abs(currentStage.right-(pen.col+pen.width))<0.001&&!(currentStage.edgeRight&&pen.row<EDGE_STRIP.rowBottom&&pen.row+pen.height>EDGE_STRIP.rowTop);
     const enclosure=pen;
     const corners=penCorners(enclosure),key=activeWeather+'@'+resolution.layer()+':'+JSON.stringify([corners,residents]);
     let cached=penHabitatLayers.get(pen.id);
@@ -1974,11 +1977,14 @@ export async function createGarden(canvas, options = {}) {
   let lastPlotReady = [];
 
   function applyLayout(layout) {
-    const projected = mapLayoutToScene(authoredSlots, layout);
+    // «Bày gọn» (Đại tu Đợt 4): the save names its map; the shared scene carries it to every module that asks where things stand.
+    const mapId = mapIdOf(layout), projected = mapLayoutToScene(sceneOnMap(authoredSlots, mapId), layout), extensions = sceneOnMap(EXTENSION_SCENE, mapId).pens;
+    if (mapId === 'classic') delete map.layoutMap; else map.layoutMap = mapId;
+    map.objects = sceneOnMap(AUTHORED_OBJECTS, mapId).objects;
     map.plots = projected.plots;
     // «Chuồng mở rộng» (phase 2) stand on their own fixed ground after the six movable pens.
-    map.pens = [...projected.pens, ...EXTENSION_PENS];
-    map.creatureSpots = [...projected.creatureSpots, ...EXTENSION_PENS.flatMap((pen) => pen.spots)];
+    map.pens = [...projected.pens, ...extensions];
+    map.creatureSpots = [...projected.creatureSpots, ...extensions.flatMap((pen) => pen.spots)];
     if (canvas.dataset) canvas.dataset.creatureSpots = JSON.stringify(map.creatureSpots);
   }
 
@@ -2030,7 +2036,7 @@ export async function createGarden(canvas, options = {}) {
     // south aisle before that aisle was unlocked. Keep its horizontal cell in
     // the stage calculation without using authored row 25 to force expansion.
     const keepsakeSource = state?.keepsakes;
-    if (keepsakeSource && typeof keepsakeSource === 'object' && !Array.isArray(keepsakeSource)) {
+    if (!map.layoutMap && keepsakeSource && typeof keepsakeSource === 'object' && !Array.isArray(keepsakeSource)) {
       for (const placement of KEEPSAKE_LEGACY_LAYOUT) {
         const count = Number(keepsakeSource[placement.species]);
         if (Number.isFinite(count) && count > 0) occupiedPoints.push([placement.col + 0.5, 8]);
@@ -2263,7 +2269,7 @@ export async function createGarden(canvas, options = {}) {
     // the week's Công trình chung parts (a Hội Ma table stood on the fence stakes, 22/11).
     if(propsVisible){
       const festivalBlockedRects=[
-        ...RESERVED_ZONES.map(z=>z.rect),
+        ...reservedZones(map).map(z=>z.rect),
         ...storeDecorationObjects.map(groundOf),
         ...earnedDecorationObjects.map(groundOf),
         ...objects.filter(o=>o.kind==='pond'||o.kind==='pond-bed'||o.kind==='pond-paddy'||o.kind==='keepsake'||o.kind==='wizard-scenery'||o.id==='hut'||o.id==='pond'||o.id==='pond-nook').map(o=>o.ground||groundOf(o)),
@@ -2275,6 +2281,7 @@ export async function createGarden(canvas, options = {}) {
     // Each plot has a little wooden sign planted at its west corner (owner 05/11/2026), sorted with the sprites: whatever
     // stands in front of it covers it. Built plots say how they are doing: ripe count, or the time to the first ripe crop.
     // Settings «Tên thửa» (21/11/2026) hides these signs; the HUD still names the selected plot.
+    const beds = map.layoutMap === 'l' ? new Map() : null; // «Chữ L»: one sign for a bed of three; a field the member picked keeps its own
     for (let index = 0; options.plotNames !== false && index < map.plots.length; index += 1) {
       const plot = map.plots[index];
       if (!plotIsVisible(state, index, logicalNow)) continue;
@@ -2287,12 +2294,27 @@ export async function createGarden(canvas, options = {}) {
         const slots = (state.plots?.[index]?.slots ?? []).filter(Boolean);
         const ripe = slots.filter(entry => growthFor(entry, logicalNow).mature).length;
         const left = slots.length && !ripe ? Math.min(...slots.map(entry => entry.plantedAt + (entry.growMs ?? growthFor(entry, logicalNow).growMs) - logicalNow)) : 0;
+        if (beds && !selected) {
+          const n = bedOf(plot), bed = beds.get(n) ?? {ripe: 0, left: Infinity, planted: 0, plot, marks: [null, null]};
+          bed.ripe += ripe; bed.planted += slots.length;
+          if (left > 0) bed.left = Math.min(bed.left, left);
+          if (plot.col < bed.plot.col) bed.plot = plot;
+          bed.marks = [bed.marks[0] || tiredPlots.has(index) && 'tired', bed.marks[1] ?? skillMarks?.plots.get(index)];
+          beds.set(n, bed);
+          continue;
+        }
         parts = [[`Thửa ${index + 1}`, selected ? '#FFC36B' : '#F5D69A'], [ripe ? ` · chín ${ripe}` : slots.length ? ` · ${shortTime(left)}` : '', ripe ? '#FFC36B' : '#A6B1AE']];
         if (ripe) rule = '#FFC36B';
       }
       const built = plotIsBuilt(state, index, logicalNow);
       const mark = built ? [tiredPlots.has(index) && 'tired', skillMarks?.plots.get(index)] : null; // level 160+: the next harvest is cut; Kneazle: wilts soon
       objects.push({kind: 'sign', id: `sign:${index}`, xy: [x, y], draw: ctx => plotSign(ctx, parts, x, y, px, rule, mark)});
+    }
+    for (const [n, bed] of beds ?? []) {
+      if (bed.plot === map.plots[selectedPlot]) continue;
+      const px = Math.ceil(11 * labelScale), [x, y] = plotCorners(bed.plot)[3];
+      const parts = [[`Luống ${n}`, '#F5D69A'], [bed.ripe ? ` · chín ${bed.ripe}` : bed.planted ? ` · ${shortTime(bed.left)}` : '', bed.ripe ? '#FFC36B' : '#A6B1AE']];
+      objects.push({kind: 'sign', id: `sign:bed:${n}`, xy: [x, y], draw: ctx => plotSign(ctx, parts, x, y, px, bed.ripe ? '#FFC36B' : null, bed.marks)});
     }
     // 25.0 S5: ma lùm chewing in the weeds of their plot, in the depth-sorted pass so the night tint covers them.
     gnomeHits = [];

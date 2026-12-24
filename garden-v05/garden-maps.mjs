@@ -45,6 +45,18 @@ export const GARDEN_MAPS = deepFreeze({
     hearth: [6, 1], feast: [7, 3], snowman: [4, 0],
     future: {c0: 21.5, c1: 26.5, r0: 18.5, r1: 21.5}, // kept free for a building still to come
     homes: lHomes(),
+    // Who stands where: gia tinh and the visitors keep to the lawn between the cottage and the first bed.
+    stand: {
+      elves: {
+        dobby: {stops: [[2.5, 7.5, 'idle', 2600], [4, 7.5, 'water', 3200], [5.5, 7.5, 'sweep', 3600], [4, 7.5, 'carry', 0]], sleep: [2.5, 7.5]},
+        winky: {stops: [[6.8, 5.2, 'idle', 2400], [6.8, 6.8, 'water', 3200, true], [6.8, 6, 'carry', 0]], sleep: [6.8, 5.2]},
+        'kitchen-a': {stops: [[2.5, 5.2, 'sweep', 3600], [4, 5.2, 'idle', 2200], [4, 6, 'carry', 0], [2.5, 6, 'walk-1', 0]], sleep: [2.5, 5.2]},
+        'kitchen-b': {stops: [[5.5, 5.2, 'idle', 2400], [5.5, 6.3, 'water', 3000], [5.5, 5.8, 'sweep', 3200]], sleep: [5.5, 5.2]},
+      },
+      friends: [-5, 8], // added to every stop of garden-friends.mjs
+      works: [[18, 18], [18, 21], [15, 21]], heroes: [[10.5, 24.5], [19.5, 24.5], [4.5, 8.5]],
+      drifts: [[2.5, 10], [4.5, 10], [6.5, 10]], santa: [5.5, 8.8],
+    },
   },
 });
 
@@ -60,5 +72,28 @@ export function lPaths(bottom = 33.5) {
 export const L_POND_PATHS = deepFreeze([[[7, 0], [7, -5.5]], [[17.5, 14], [17.5, -3.5]]]);
 export const L_EDGE_PATH = deepFreeze([[28, 16], [44.5, 16]]);
 
+/** Which bed of three (1–6) a «Chữ L» field lies in. */
+export const bedOf = plot => Math.floor(GARDEN_MAPS.l.plots.findIndex(([c, r]) => c === plot.col && r === plot.row) / 3) + 1;
+
 export const plotGround = ([col, row]) => ({c0: col - 0.5, c1: col + 2.5, r0: row - 0.5, r1: row + 2.5});
 export const penGround = ([col, row]) => ({c0: col, c1: col + 5, r0: row, r1: row + 3});
+const onMap = new WeakMap();
+/** The authored scene with its fields, pens and small pond where map `id` has them (a classic garden is the scene itself). Pure, kept per scene. */
+export function sceneOnMap(scene, id) {
+  if (!scene || id === 'classic' || !Object.hasOwn(GARDEN_MAPS, id)) return scene;
+  const kept = onMap.get(scene) ?? new Map(), M = GARDEN_MAPS[id];
+  if (!kept.has(id)) kept.set(id, {...scene,
+    plots: (scene.plots ?? []).map((plot, i) => movedTo(plot, M.plots[i])),
+    pens: (scene.pens ?? []).map(pen => movedTo(pen, penSpot(M, pen.id))),
+    objects: (scene.objects ?? []).map(o => movedTo(o, M.homes['scene:' + o.id])),
+  });
+  onMap.set(scene, kept);
+  return kept.get(id);
+}
+const penSpot = (M, id) => (String(id).startsWith('pen_ext_') ? M.extensionPens[id.slice(8) - 1] : M.pens[id.slice(4) - 1]);
+function movedTo(o, to) {
+  if (!to) return o;
+  const dc = to[0] - o.col, dr = to[1] - o.row, go = ([c, r]) => [c + dc, r + dr];
+  return {...o, col: to[0], row: to[1], ...(o.spots && {spots: o.spots.map(go)}),
+    ...(o.positions && {positions: Object.fromEntries(Object.entries(o.positions).map(([k, at]) => [k, Array.isArray(at) ? go(at) : at]))})};
+}

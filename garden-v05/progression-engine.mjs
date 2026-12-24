@@ -13,6 +13,7 @@
  * award XP.
  */
 
+import { mapIdOf } from './garden-maps.mjs?v=27.1.16';
 import { DB, CROP, CREATURE, RECIPE, EXPANSION, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow, levelForXp } from './balance-data.mjs?v=27.1.16';
 
 export { DB, CROP, CREATURE, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow };
@@ -369,6 +370,7 @@ function normalizeLayout(raw) {
   return {
     plots: normalizePermutation(plots, LAYOUT_COUNTS.plots, 'plots'),
     pens: normalizePermutation(raw.pens, LAYOUT_COUNTS.pens, 'pens'),
+    ...(mapIdOf(raw) !== 'classic' && { map: raw.map }), // the garden's map (garden-maps.mjs)
   };
 }
 

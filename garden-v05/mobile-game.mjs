@@ -29,6 +29,7 @@ import {openGardenRenameDialog,cleanGardenName} from './garden-menu-ui.mjs?v=27.
 import {setupMainScreen,openLine,firstShown} from './main-screen-ui.mjs?v=27.1.16';
 import {framePostcardView,POSTCARD_VIEW_RATIO} from './garden-postcard.mjs?v=27.1.16';
 import {GARDEN_STAGES} from './garden-growth.mjs?v=27.1.16';
+import {mapIdOf,sceneOnMap} from './garden-maps.mjs?v=27.1.16';
 import {$,el,holdImages,releaseImages,closeOnBackdrop,icon,button,num,duration,hours,realHours,setServerGrowth,plantingAction,serverRefusal,levelUnlockVisual,visualItemIcon} from './ui-utils.mjs?v=27.1.16';
 import {WATER_CROPS} from './water-crop-art.mjs?v=27.1.16';
 import {atmosphereConfig,nextAtmosphereMode,weatherConfig,nextWeatherMode} from './garden-atmosphere.mjs?v=27.1.16';
@@ -90,7 +91,7 @@ const WALLET_TEXT=fixtureWallet
 // Contest garden: the first toast says what the garden is for and what its own gals buy.
 if(contest)WALLET_TEXT.ready=contest.entry?'':'🎄 Vườn dự thi Giáng Sinh: mọi món đã mở, thêm 7.777.777 gals chỉ dùng trong vườn này để mua món trang trí mới. Bày xong thì «Nộp bài dự thi».';
 const {DB,CROP,CREATURE}=E,map=window.FARM_SCENE,items=new Map(window.FARM_MOTION.items.map(i=>[i.id,i]));
-const layoutSlots={plots:[...map.plots],pens:[...map.pens]};
+const authoredSlots={plots:[...map.plots],pens:[...map.pens]},layoutSlots={get plots(){return sceneOnMap(authoredSlots,mapIdOf(state?.layout)).plots;},get pens(){return sceneOnMap(authoredSlots,mapIdOf(state?.layout)).pens;}};
 const connected=hpvnNonce!==null||new URLSearchParams(location.search).get('wallet')==='emulator',contestClient=contest?t=>contestKit.createContestClient(t,{entry:contest.entry,demoCover:hpvnNonce?null:'garden_contest/xmas2026/garden-demo-member/emulator-cover.webp'}):undefined,wallet=hpvnNonce?createHpvnClient(hpvnNonce,contestClient):connected?createEmulatorClient({client:contestClient,decorQA:new URLSearchParams(location.search).get('qa')==='1'&&new URLSearchParams(location.search).get('decorQA')==='1'}):null;let walletReady=false;setServerGrowth(connected);
 // Phase 4 switch: what the server owns once a wallet is connected. Owl quests, chest, streak,
 // free-action caps and festivals come from each response's `daily`/`festival`, bonding from

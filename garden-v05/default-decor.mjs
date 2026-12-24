@@ -2,6 +2,7 @@ import {DB} from './balance-data.mjs?v=27.1.16';
 import {iso} from './garden-grid.mjs?v=27.1.16';
 import {fixedGround} from './fixed-grounds.mjs?v=27.1.16';
 import {snapDecorSpot,footLift,orientedFootprint,decorFootprintRect} from './decor-runtime.mjs?v=27.1.16';
+import {activeMap} from './garden-maps.mjs?v=27.1.16';
 export const DEFAULT_DECOR_IDS = Object.freeze(['scene:pond', ...DB.decorations.map(d => d.id), ...DB.animals.map(a => 'keepsake:' + a.id)]);
 export const isDefaultDecorHidden = (decorations, id) => Array.isArray(decorations?.hiddenDefaults) && decorations.hiddenDefaults.includes(id);
 export function defaultDecorChoices(state) {
@@ -103,10 +104,12 @@ export function defaultDecorSpot(decorations, id, preview = null) {
  * its saved spot; a turned one steps half a cell when needed so it still covers whole cells.
  */
 export function decorationPlacements(scene = globalThis.FARM_SCENE, decorations = null, rotations = {}, preview = null) {
+  const {homes} = activeMap(scene);
   return DECORATION_IDS.map((id) => {
-    const spec = DECORATION_LAYOUT[id], footprint = defaultDecorFootprint(id);
+    const footprint = defaultDecorFootprint(id);
     const facing = preview?.itemId === id && preview.facing ? preview.facing : rotations?.[id] === 'right' ? 'right' : 'default';
-    const lift = footLift(orientedFootprint(footprint));
+    const lift = footLift(orientedFootprint(footprint)), home = homes[id], authored = DECORATION_LAYOUT[id];
+    const spec = home ? {...authored, col: home[0] - authored.width / 2 - lift, row: home[1] - authored.height / 2 - lift} : authored;
     const at = snapDecorSpot(defaultDecorSpot(decorations, id, preview) ?? [spec.col + spec.width / 2 + lift, spec.row + spec.height / 2 + lift], footprint, facing);
     return {id, label: DECORATION_LABELS[id], ...spec, footprint, facing, at, xy: iso(...at, scene)};
   });

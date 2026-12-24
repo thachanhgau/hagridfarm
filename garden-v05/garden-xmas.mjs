@@ -12,7 +12,8 @@
 import {el,num,button,closeOnBackdrop} from './ui-utils.mjs?v=27.1.16';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.16';
 import {fireworks} from './garden-friends.mjs?v=27.1.16';
-import {FEAST_GROUND, decorOnGround} from './decor-placement-ui.mjs?v=27.1.16';
+import {decorOnGround, zoneRect} from './decor-placement-ui.mjs?v=27.1.16';
+import {activeMap} from './garden-maps.mjs?v=27.1.16';
 import {iconButton} from './pixel-icons.mjs?v=27.1.16';
 import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.16';
 import {festWorldObjects, openCrackerModal, openSnowballMinigame, renderFestSections, stampNoelPostcard} from './garden-xmas-fest-ui.mjs?v=27.1.16';
@@ -49,7 +50,7 @@ const snowball = (from, to, k) => {
  * draws them after the night tint so they stay bright. */
 export function newYearFireworks(iso, view, {clock = 0, now = Date.now()} = {}) {
   if (!view?.newYear || view.hearth === false || clock <= 0 || new Date(now + 7 * 3600000).getUTCHours() < 18) return [];
-  const [x, y] = iso(...HEARTH_SPOT);
+  const [x, y] = iso(...activeMap().hearth);
   return [-90, 0, 90].map((dx, i) => fireworks([Math.round(x) + dx, Math.round(y) - 40 * (i % 2)], clock, i)).filter(Boolean);
 }
 
@@ -57,16 +58,16 @@ export function newYearFireworks(iso, view, {clock = 0, now = Date.now()} = {}) 
  * by date the Đêm Noel feast and carried tree and a thrown banh tuyết. */
 export function hearthObjects(iso, view, elves = [], {clock = 0, decorations = null, visitSnowman = null} = {}) {
   if (!view || view.hearth === false) return [];
-  const [x, y] = iso(...HEARTH_SPOT), xy = [Math.round(x), Math.round(y)];
+  const [x, y] = iso(...activeMap().hearth), xy = [Math.round(x), Math.round(y)];
   elves.push({kind: 'elf', id: 'xmas-hearth', still: true, xy, flip: false, asset: {...HEARTH, file: file('hearth')}});
   const socks = view.chapter?.socks ?? [];
   const step = (MANTEL.x1 - MANTEL.x0) / 9;
   const out = socks.map((s, i) => overlay(`xmas-sock-${s.n}`, xy, SOCK, s.opened ? 'sock-open' : 'sock', [Math.round(MANTEL.x0 + i * step), MANTEL.y + (i % 2) * 3]));
   if (view.egg && !view.egg.hatched) out.push(overlay('xmas-egg', xy, EGG, `egg-${view.egg.stage}`, FIREBOX));
   if (view.eve) {
-    const [fx, fy] = iso(...FEAST_SPOT), [gx, gy] = iso(...GARDENER);
+    const [fx, fy] = iso(...activeMap().feast), [gx, gy] = iso(...GARDENER);
     // A piece placed there before the ground was kept free wins: no feast drawn over it.
-    if (!decorOnGround(FEAST_GROUND, decorations)) out.push({kind: 'elf', id: 'xmas-feast', still: true, xy: [Math.round(fx), Math.round(fy)], flip: false, asset: {...FEAST, file: file('feast')}});
+    if (!decorOnGround(zoneRect('zone:feast'), decorations)) out.push({kind: 'elf', id: 'xmas-feast', still: true, xy: [Math.round(fx), Math.round(fy)], flip: false, asset: {...FEAST, file: file('feast')}});
     out.push({kind: 'elf', id: 'xmas-carried-tree', still: true, xy: [Math.round(gx), Math.round(gy) + 1], flip: false,
       asset: {...CARRIED, file: file('carried-tree'), pivotX: CARRIED.pivotX - HAND[0], pivotY: CARRIED.pivotY - HAND[1], bounds: {x: 0, y: 0, w: 0, h: 0}}});
   }

@@ -2,7 +2,8 @@
 // 5-stage Noel timeline, Snowman 4 Houses (world + panel + friend pats), 3 Snowdrifts,
 // Snowball Aiming Mini-Game, Wizard Cracker Pull Modal, Santa Gnome, 5 Wishes 2027, Noel 2026 Postcard.
 import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=27.1.16';
-import {SNOWMAN_GROUND, decorOnGround} from './decor-placement-ui.mjs?v=27.1.16';
+import {decorOnGround, zoneRect} from './decor-placement-ui.mjs?v=27.1.16';
+import {activeMap} from './garden-maps.mjs?v=27.1.16';
 import {iconButton} from './pixel-icons.mjs?v=27.1.16';
 
 export const SNOWMAN_SPOT = Object.freeze([19, 1]);
@@ -134,17 +135,17 @@ export function festWorldObjects(iso, view, elves = [], {clock = 0, decorations 
   const fest = view?.fest || null;
   const snowman = fest?.snowman || visitSnowman || null;
   if (!fest && !snowman) return [];
-  const out = [];
+  const out = [], M = activeMap(), snowmanGround = zoneRect('zone:snowman'), santa = M.stand?.santa ?? SANTA_GNOME_SPOT;
 
-  if (snowman && !decorOnGround(SNOWMAN_GROUND, decorations)) {
-    const [sx, sy] = iso(...SNOWMAN_SPOT).map(Math.round);
+  if (snowman && !decorOnGround(snowmanGround, decorations)) {
+    const [sx, sy] = iso(...M.snowman).map(Math.round);
     const entry = {
       kind: 'elf',
       id: 'xmas-snowman',
       still: true,
       xy: [sx, sy],
       flip: false,
-      ground: SNOWMAN_GROUND,
+      ground: snowmanGround,
       asset: {width: 44, height: 60, pivotX: 22, pivotY: 54, bounds: {x: 2, y: 2, w: 40, h: 54}, file: ''},
       draw: (ctx) => drawSnowmanSprite(ctx, sx, sy, {stage: snowman.stage, house: snowman.house, clock}),
     };
@@ -153,7 +154,7 @@ export function festWorldObjects(iso, view, elves = [], {clock = 0, decorations 
 
   if (fest?.drifts?.remainingSlots?.length) {
     for (const slot of fest.drifts.remainingSlots) {
-      const spot = SNOWDRIFT_SPOTS[slot];
+      const spot = (M.stand?.drifts ?? SNOWDRIFT_SPOTS)[slot];
       if (!spot) continue;
       const [dx, dy] = iso(...spot).map(Math.round);
       elves.push({
@@ -170,14 +171,14 @@ export function festWorldObjects(iso, view, elves = [], {clock = 0, decorations 
   }
 
   if (fest?.santaGnome?.open && !fest.santaGnome.caughtToday) {
-    const [gx, gy] = iso(...SANTA_GNOME_SPOT).map(Math.round);
+    const [gx, gy] = iso(...santa).map(Math.round);
     elves.push({
       kind: 'elf',
       id: 'xmas-santa-gnome',
       still: true,
       xy: [gx, gy],
       flip: false,
-      ground: {c0: SANTA_GNOME_SPOT[0] - 0.4, c1: SANTA_GNOME_SPOT[0] + 0.4, r0: SANTA_GNOME_SPOT[1] - 0.4, r1: SANTA_GNOME_SPOT[1] + 0.4},
+      ground: {c0: santa[0] - 0.4, c1: santa[0] + 0.4, r0: santa[1] - 0.4, r1: santa[1] + 0.4},
       asset: {width: 30, height: 38, pivotX: 15, pivotY: 34, bounds: {x: 0, y: 0, w: 30, h: 36}, file: ''},
       draw: (ctx) => drawSantaGnomeSprite(ctx, gx, gy, clock),
     });

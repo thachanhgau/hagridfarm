@@ -1,3 +1,4 @@
+import {lKeepsakeAt} from './garden-maps.mjs?v=27.1.16';
 import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=27.1.16';
 import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.16';
 import {MER_FAIRY_KEEPSAKES} from './mer-fairy-art.mjs?v=27.1.16';
@@ -83,6 +84,9 @@ export function decorationSpaceContains(col, row) {
     && row >= DECORATION_SPACE.minRow && row <= DECORATION_SPACE.maxRow;
 }
 
+/** The walk kept free through the statue plaza; «Chữ L» has its statue court beside the fence, with no walk through it. */
+const keepsakeAccess = stage => (isFinalKeepsakeStage(stage) && stage?.layoutMap !== 'l' ? KEEPSAKE_ACCESS_PATHS : []);
+
 function isFinalKeepsakeStage(stage) {
   if (!stage) return true;
   const level = Number(stage.level);
@@ -102,6 +106,7 @@ function isStageAnchorVisible(stage, [col, row]) {
 }
 
 export function keepsakeAnchor(placement, stage = null, anchorRow = null) {
+  if (stage?.layoutMap === 'l') return lKeepsakeAt(placement.species, stage.level).slice();
   const authoredCol = Number(placement?.col) + Number(placement?.width ?? 1) / 2;
   const col = isFinalKeepsakeStage(stage) ? authoredCol : legacyAnchorCol(placement, authoredCol);
   const authoredRow = Number(placement?.row) + Number(placement?.height ?? 1);
@@ -144,7 +149,7 @@ export function keepsakeSpriteRect(placement, iso, stage = null, anchorRow = nul
 export function keepsakeObstacles(state, stage, iso, anchorRow = null, decorations = null, skip = null) {
   const source = state?.keepsakes;
   if (!source || typeof source !== 'object' || Array.isArray(source)) {
-    return {placements: [], ground: [], screen: [], access: isFinalKeepsakeStage(stage) ? KEEPSAKE_ACCESS_PATHS : []};
+    return {placements: [], ground: [], screen: [], access: keepsakeAccess(stage)};
   }
   const placements = keepsakeDisplayPlacements(stage, anchorRow)
     .filter((placement) => Number(source[placement.species]) > 0 && 'keepsake:' + placement.species !== skip && !isDefaultDecorHidden(decorations, 'keepsake:' + placement.species))
@@ -153,7 +158,7 @@ export function keepsakeObstacles(state, stage, iso, anchorRow = null, decoratio
     placements,
     ground: placements.map((placement) => placement.moved ? {c0: placement.moved[0] - 0.5, c1: placement.moved[0] + 0.5, r0: placement.moved[1] - 0.5, r1: placement.moved[1] + 0.5} : keepsakeGroundRect(placement, stage, anchorRow)),
     screen: iso ? placements.map((placement) => keepsakeSpriteRect(placement, iso, stage, anchorRow)) : [],
-    access: isFinalKeepsakeStage(stage) ? KEEPSAKE_ACCESS_PATHS : [],
+    access: keepsakeAccess(stage),
   };
 }
 

@@ -4,6 +4,7 @@
 // One frame, one segmented row: «Công trình» | «Ghi công» | «Thẻ tem» | «Hướng dẫn».
 import {el, closeOnBackdrop, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.16';
 import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.16';
+import {activeMap} from './garden-maps.mjs?v=27.1.16';
 
 const DAY = 86_400_000;
 export const DAY_NAMES = Object.freeze(['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
@@ -18,7 +19,8 @@ export const worksFiles = (project, tier) => Array.from({length: Math.min(3, tie
  * Never falls back onto an occupied home over a player's decoration. */
 export function worksSpots(n, problemAt, taken = []) {
  const out = [], clash = (a, b) => a.col < b.col + b.cols && b.col < a.col + a.cols && a.row < b.row + b.rows && b.row < a.row + a.rows;
- for (const home of WORKS_HOMES.slice(0, n)) {
+ const homes = activeMap().stand?.works.map(([col, row]) => ({...WORKS_HOMES[0], col, row})) ?? WORKS_HOMES;
+ for (const home of homes.slice(0, n)) {
   let spot = null;
   for (let ring = 0; ring <= 12 && !spot; ring++) for (let dr = -ring; dr <= ring && !spot; dr++) for (let dc = -ring; dc <= ring && !spot; dc++) {
    if (Math.max(Math.abs(dc), Math.abs(dr)) !== ring) continue;

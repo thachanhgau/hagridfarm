@@ -1,4 +1,5 @@
-import {GARDEN_PATHS} from './garden-landscape.mjs?v=27.1.16';
+import {gardenPaths} from './garden-landscape.mjs?v=27.1.16';
+import {L_EDGE_PATH,L_POND_PATHS} from './garden-maps.mjs?v=27.1.16';
 import {densityOf, fillAt} from './device-pixels.mjs?v=27.1.16';
 
 // Neutral ground colours: the terrain cache is weatherized after this layer.
@@ -129,7 +130,8 @@ function tuft(ctx, x, y, width, height, base, light, d) {
 }
 
 function routeList(map) {
-  const routes = GARDEN_PATHS.slice();
+  const routes = gardenPaths(map).slice();
+  if (map?.layoutMap === 'l') return [...routes, ...(map.pondPath ? L_POND_PATHS : []), ...(map.edgePath ? [L_EDGE_PATH] : [])]; // the lane runs along the pens
   // Bờ hồ meadow: from the row-7 path through the north fence's openings, straight to the middle of the pond's bank
   // (col 20.5) and of the paddies' bank (col 7.5); both banks are on row −5.5 (default-decor pondHome, pondBedRects).
   if (map?.pondPath) routes.push([[20.5, 7], [20.5, -5.5]], [[7.5, 7], [7.5, -5.5]]);

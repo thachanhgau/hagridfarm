@@ -1,5 +1,6 @@
 import {PLOT_SCENERY_ART} from './plot-scenery-art.mjs?v=27.1.16';
 import {stageContains} from './garden-growth.mjs?v=27.1.16';
+import {activeMap} from './garden-maps.mjs?v=27.1.16';
 import {decorFootprintRect,rectsOverlap,snapDecorSpot} from './decor-runtime.mjs?v=27.1.16';
 import {FIXED_GROUNDS,fixedGround} from './fixed-grounds.mjs?v=27.1.16';
 import {densityOf,deviceLine,snapRects} from './device-pixels.mjs?v=27.1.16';
@@ -176,7 +177,7 @@ export function festivalObjects({eventMode='none',stage,map,iso,decorAssets,occu
  // Whole cells, and two rows off the north fence (row -0.5) so no rail is drawn across the hero.
  // A site is the centre of the hero's ground, where its picture stands too (24/12/2026: the picture stood half a cell off it).
  const [rows]=FIXED_GROUNDS[hero.id].size,half=rows%2?.5:0;
- const heroSite=[[8.5,1.5],[-3.5,4.5],[-3.5,1.5]].map(([c,r])=>[c,r-half]).find(([c,r])=>stageContains(stage,c,r)&&clearOfBuildings(c,r,map)&&!hitsRect(fixedGround(hero.id,c,r))&&!occupied.some(o=>Math.abs(o.xy[0]-iso(c,r)[0])<110&&Math.abs(o.xy[1]-iso(c,r)[1])<70));
+ const heroSite=(activeMap(map).stand?.heroes??[[8.5,1.5],[-3.5,4.5],[-3.5,1.5]]).map(([c,r])=>[c,r-half]).find(([c,r])=>stageContains(stage,c,r)&&clearOfBuildings(c,r,map)&&!hitsRect(fixedGround(hero.id,c,r))&&!occupied.some(o=>Math.abs(o.xy[0]-iso(c,r)[0])<110&&Math.abs(o.xy[1]-iso(c,r)[1])<70));
  const out=heroSite?[{kind:'festival',type:'festival',id:hero.id,asset:hero,xy:iso(...heroSite),col:heroSite[0],row:heroSite[1],ground:fixedGround(hero.id,...heroSite),hero:true}]:[];
  const ids=eventMode==='event_halloween'?['decor_pumpkin_lantern','decor_cauldron']:eventMode==='event_yule'?['decor_floating_candles']:['decor_mandrake_planter','decor_vine_arch'];
  let pocket=0;

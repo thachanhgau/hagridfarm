@@ -7,7 +7,8 @@ import {SHORE_THICKETS} from './pond-woodland.mjs?v=27.1.16';
 import {decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.16';
 import {GARDEN_STAGES,GREENHOUSE_BAY,PUMPKIN_YARD,inEdgeStrip,inPondLand,inPumpkinYard,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.16';
 import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,rectsOverlap,snapDecorSpot} from './decor-runtime.mjs?v=27.1.16';
-import {GARDEN_PATHS} from './garden-landscape.mjs?v=27.1.16';
+import {gardenPaths} from './garden-landscape.mjs?v=27.1.16';
+import {activeMap,L_POND_PATHS} from './garden-maps.mjs?v=27.1.16';
 import {plotPhysicalBounds,GRID_STEP} from './garden-grid.mjs?v=27.1.16';
 import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=27.1.16';
 import {fixedGround} from './fixed-grounds.mjs?v=27.1.16';
@@ -35,6 +36,23 @@ export const RESERVED_ZONES = Object.freeze([
   Object.freeze({id: 'zone:pumpkin-yard', layer: 1, kind: 'sanctuary', label: 'Vườn Bí Rợ', reason: 'Chỗ này là Vườn Bí Rợ.', rect: PUMPKIN_YARD_GROUND}),
   Object.freeze({id: 'zone:pumpkin-arch', layer: 1, kind: 'landmark', label: 'Cổng Vườn Bí Rợ', reason: 'Chỗ này vướng cảnh vật (Cổng Vườn Bí Rợ).', rect: PUMPKIN_ARCH_GROUND}),
 ]);
+
+const onMapZones = new Map();
+/** The reserved zones of the garden on screen: «Chữ L» stands its Noel props elsewhere and keeps one field free. */
+export function reservedZones(map = globalThis.FARM_SCENE) {
+  const M = activeMap(map);
+  if (!M.future) return RESERVED_ZONES;
+  if (!onMapZones.has(M)) {
+    const [sc, sr] = M.snowman, at = {
+      'zone:hearth': decorFootprintRect(...M.hearth, [2, 2]), 'zone:feast': decorFootprintRect(...M.feast, [2, 2]),
+      'zone:snowman': {c0: sc - 0.5, c1: sc + 0.5, r0: sr - 0.5, r1: sr + 0.5},
+    };
+    onMapZones.set(M, Object.freeze([...RESERVED_ZONES.map(z => (at[z.id] ? Object.freeze({...z, rect: Object.freeze(at[z.id])}) : z)),
+      Object.freeze({id: 'zone:future', layer: 1, kind: 'landmark', label: 'Đất để dành', reason: 'Chỗ này để dành cho công trình sau.', rect: M.future})]));
+  }
+  return onMapZones.get(M);
+}
+export const zoneRect = (id, map) => reservedZones(map).find(z => z.id === id)?.rect ?? null;
 
 const [[BAY_C0], [, BAY_R0], [BAY_C1]] = GREENHOUSE_BAY;
 export const bayOpen = decorations => Boolean(decorations?.storedBuildings?.includes?.('greenhouse'));
@@ -132,7 +150,7 @@ export function collectSpatialObstacles({map, stage, state, decorations, skipId 
   }
 
   // Layer 1: canonical reserved zones (hearth, feast, pumpkin yard & archway).
-  for (const z of RESERVED_ZONES) out.push(z);
+  for (const z of reservedZones(map)) out.push(z);
 
   // Layer 1: Wizard landmarks (Hagrid, Fang, Owl Post, Greenhouse unless stored).
   for (const w of Object.values(WIZARD_LAYOUT)) {
@@ -188,7 +206,7 @@ export function evaluateDecorSpot(col, row, {map, stage, state, decorations, ite
     }
     if (sides.size > 1) return {ok: false, rect, obstacle: null, reason: 'Không đặt vắt ngang rào Bờ hồ.'};
     if (sides.has(true) && big && !walksThrough(itemId)) {
-      if (POND_PATHS.some(([a, b]) => segmentRectDistance(a, b, rect) < PATH_CLEARANCE)) {
+      if ((map?.layoutMap === 'l' ? L_POND_PATHS : POND_PATHS).some(([a, b]) => segmentRectDistance(a, b, rect) < PATH_CLEARANCE)) {
         return {ok: false, rect, obstacle: null, reason: 'Món lớn không được chắn lối đi.'};
       }
     }
@@ -200,7 +218,7 @@ export function evaluateDecorSpot(col, row, {map, stage, state, decorations, ite
     }
   }
   if (big && !walksThrough(itemId)) {
-    for (const path of GARDEN_PATHS) {
+    for (const path of gardenPaths(map, stage?.bottom)) {
       for (let i = 1; i < path.length; i++) {
         if (segmentRectDistance(path[i - 1], path[i], rect) < PATH_CLEARANCE) {
           return {ok: false, rect, obstacle: null, reason: 'Món lớn không được chắn lối đi.'};

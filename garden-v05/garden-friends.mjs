@@ -4,6 +4,7 @@
 // frame; Harry and Ron hover behind the plots passing the Quaffle, Fred and George light fireworks.
 // Loaded 10 s after the first frame (mobile-game.mjs); its frames load the first time they are drawn.
 import {clearStops, elfPose} from './garden-elves.mjs?v=27.1.16';
+import {activeMap} from './garden-maps.mjs?v=27.1.16';
 
 const FRAME = {width: 80, height: 80, pivotX: 40, pivotY: 76, bounds: {x: 11, y: 8, w: 58, h: 69}};
 const HOUR = 3600000, VN_OFFSET = 7 * HOUR, FIRST_HOUR = 6, VISIT_HOURS = 3, VISITS_PER_DAY = 5;
@@ -67,14 +68,14 @@ export const FRIEND_FILES = [...new Set(Object.keys(FRIENDS).flatMap((id) => FRI
 
 // [col, row, pose, faces right?, lift px] of one visitor. Ginny throws snowballs only in winter and flies otherwise.
 export function friendPose(id, clock, {winter = false, blocked = []} = {}) {
-  const friend = FRIENDS[id];
+  const friend = FRIENDS[id], [dc, dr] = activeMap().stand?.friends ?? [0, 0];
   if (friend.fly) {
-    const [col, row, right] = friend.fly;
+    const col = friend.fly[0] + dc, row = friend.fly[1] + dr, right = friend.fly[2];
     const passes = clock > 0 ? Math.floor(clock / PASS_MS) : 0, mine = (passes % 2 === 0) === (id === 'harry');
     const bob = clock > 0 ? Math.round(Math.sin(clock / 420 + (id === 'ron' ? 2 : 0)) * 3) : 0;
     return [col, row, mine ? 'fly-throw' : 'fly-catch', right, LIFT + bob];
   }
-  const stops = clearStops(friend.stops, blocked);
+  const stops = clearStops(friend.stops.map(([c, r, ...rest]) => [c + dc, r + dr, ...rest]), blocked);
   if (!stops) return null;
   const [col, row, pose, right] = elfPose(id, clock, stops);
   if (pose === 'snowball' && !winter && friend.poses.includes('fly-throw')) return [col, row, 'fly-throw', right, LIFT];

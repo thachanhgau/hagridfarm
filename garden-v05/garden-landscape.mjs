@@ -1,3 +1,4 @@
+import {lPaths} from './garden-maps.mjs?v=27.1.16';
 import {densityOf,deviceLine,snapRects} from './device-pixels.mjs?v=27.1.16';
 // Presentation boundary is separate from scenic grass and fixed gameplay slots.
 // Owner 27/10/2026: fences run on cell lines and paths along cell centres, one cell wide.
@@ -14,6 +15,9 @@ export const GARDEN_PATHS = Object.freeze([
   ]),
 ]);
 
+/** This garden's paths; `bottom` is the south edge of its opened land. */
+export const gardenPaths=(map,bottom=map?.stageBottom)=>map?.layoutMap==='l'?lPaths(bottom):GARDEN_PATHS;
+
 const point=(map,col,row)=>[map.origin.x+(col-row)*map.tileWidth/2,map.origin.y+(col+row)*map.tileHeight/2];
 function pixelLine(ctx,a,b,color,width=2){
   const d=densityOf(ctx);if(d>1)return deviceLine(ctx,a,b,color,width,d);
@@ -26,7 +30,7 @@ function pathStamp(ctx,x,y,r,color){
   for(let dy=-r/2;dy<=r/2;dy+=2){const half=Math.max(1,r-Math.abs(dy)*2);ctx.fillRect(Math.round(x-half),Math.round(y+dy),Math.round(half*2),2);}
 }
 export function drawGardenPaths(ctx,map){
-  for(const path of GARDEN_PATHS) for(let i=1;i<path.length;i++){
+  for(const path of gardenPaths(map)) for(let i=1;i<path.length;i++){
     const a=point(map,...path[i-1]),b=point(map,...path[i]);
     const steps=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3);
     for(let j=0;j<=steps;j++){
@@ -122,7 +126,7 @@ export function drawMeadowDetails(ctx,map,reserved=[],drawCluster=null){
     ...(map.terrainExtensions??[]),
   ].filter(area=>Number.isFinite(area?.col)&&Number.isFinite(area?.row)&&Number(area.width)>0&&Number(area.height)>0);
   const inGrass=(col,row)=>grassAreas.some(area=>col>area.col-.5&&col<area.col+area.width+.5&&row>area.row-.5&&row<area.row+area.height+.5);
-  const onPath=(col,row)=>GARDEN_PATHS.some(path=>path.slice(1).some((b,index)=>{
+  const paths=gardenPaths(map),onPath=(col,row)=>paths.some(path=>path.slice(1).some((b,index)=>{
     const a=path[index];
     return col>=Math.min(a[0],b[0])-.95&&col<=Math.max(a[0],b[0])+.95
       &&row>=Math.min(a[1],b[1])-.95&&row<=Math.max(a[1],b[1])+.95;

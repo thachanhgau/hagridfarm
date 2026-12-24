@@ -1,3 +1,4 @@
+import {GARDEN_MAPS} from './garden-maps.mjs?v=27.1.16';
 // Visual land chapters only. Building prices, unlocks, saves and slots stay engine-owned.
 export const GARDEN_STAGES=Object.freeze([
  {id:1,level:1,name:'Sân nhỏ bên lều',right:20.5,bottom:9.5,description:'Lều Hagrid và ba thửa khởi đầu, nép trong rừng.'},
@@ -41,7 +42,7 @@ export const PUMPKIN_YARD=Object.freeze({col:-11.5,right:-5.5,rowTop:3.5,rowBott
 export const inPumpkinYard=(col,row)=>Number.isFinite(col)&&Number.isFinite(row)&&col>=PUMPKIN_YARD.col&&col<=PUMPKIN_YARD.right&&row>=PUMPKIN_YARD.rowTop&&row<=PUMPKIN_YARD.rowBottom;
 // The meadow (stage.pond) is ground, not fence: `fence` gives the line the rail runs on.
 export function stageBoundary(stage,{fence=false}={}){const outline=stageOutline(stage),[nw,...rest]=outline.slice(0,-1);return [nw,...(stage.pond&&!fence?POND_MEADOW:GREENHOUSE_BAY),...rest,...PUMPKIN_BAY];}
-export const fenceOpenings=stage=>stage.pond?POND_OPENINGS:[];
+export const fenceOpenings=stage=>stage.pond?stage.layoutMap?GARDEN_MAPS[stage.layoutMap].pondOpenings:POND_OPENINGS:[];
 function stageOutline(stage){
  // Every corner lies on a cell line (cells are centred on whole numbers).
  if(stage.id===8)return [[-5.5,-.5],[33.5,-.5],[33.5,5.5],[45.5,5.5],[45.5,25.5],[33.5,25.5],[33.5,33.5],[-.5,33.5],[-2.5,31.5],[-2.5,9.5],[-5.5,9.5]];
@@ -54,7 +55,8 @@ export function gardenStage(state={},scene={},occupiedPoints=[]){
  const level=Number(state.level)||1;
  const builtIds=(state.built??[]).map(b=>typeof b==='object'?b?.id:b);
  const stage=builtIds.includes('edge_1')?EDGE_STAGE:baseStage(state,scene,occupiedPoints,level);
- return builtIds.includes('pond_1')?Object.freeze({...stage,pond:true}):stage;
+ const pond=builtIds.includes('pond_1'),layoutMap=scene.layoutMap; // «Chữ L» (garden-maps): the stage carries its map to fences, statues and props
+ return pond||layoutMap?Object.freeze({...stage,...(pond&&{pond}),...(layoutMap&&{layoutMap})}):stage;
 }
 function baseStage(state,scene,occupiedPoints,level){
  let index=GARDEN_STAGES.findLastIndex(s=>s.level<=level);index=Math.max(0,index);

@@ -1,6 +1,7 @@
 // Gia tinh in the garden (25.0 S2): each elf walks a loop of stops and does a chore at each one, sleeps in the aisle at
 // night and cheers when tapped. Pure data + clock → scene objects; the renderer draws them like any pivoted asset.
 import {CREATURE} from './progression-engine.mjs?v=27.1.16';
+import {activeMap} from './garden-maps.mjs?v=27.1.16';
 
 const FRAME = {width: 80, height: 80, pivotX: 40, pivotY: 76, bounds: {x: 11, y: 14, w: 53, h: 63}};
 const CELL_MS = 900; // walking speed: one tile per 0.9 s
@@ -120,8 +121,9 @@ const WORK_POSES = Object.freeze({water: 'harvest', sweep: 'feed'});
 // work: the kinds of today's gia tinh jobs ('harvest', 'feed').
 // blocked: ground rects of the placed decorations (clearStops).
 export function elfObjects(iso, clock, {night = false, cheering = {}, work = [], blocked = []} = {}) {
-  return Object.entries(ELVES).flatMap(([id, elf]) => {
-    const stops = clearStops(elf.stops, blocked);
+  const {stand} = activeMap();
+  return Object.entries(ELVES).flatMap(([id, authored]) => {
+    const elf = {...authored, ...stand?.elves[id]}, stops = clearStops(elf.stops, blocked);
     if (!stops) return [];
     const bed = blocked.some((R) => inside(elf.sleep, R)) ? stops[0] : elf.sleep;
     let [col, row, pose, flip] = night ? [bed[0], bed[1], 'sleep', false] : elfPose(id, clock, stops);
