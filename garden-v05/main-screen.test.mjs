@@ -110,6 +110,15 @@ test('the main screen stays light at 375, 360 and 1280 px', {skip: !chromium && 
    for (const [tool, dock] of Object.entries(TRAYS)) {
     if (!await seen('#' + tool)) await page.click('#menuButton');
     await page.click('#' + tool); assert.ok(await seen('#' + dock) && !await seen('#mainBar'), `${width}: ${tool}`);
+    if (tool === 'creatureTool') {
+     // The two pet tabs once shrank to a few pixels behind the buttons beside them.
+     if (process.env.ANH) await page.screenshot({path: join(process.env.ANH, `${width}-nuoi.png`)});
+     assert.deepEqual(await page.evaluate(() => {
+      const top = document.querySelector('.pet-top').getBoundingClientRect(), boxes = [...document.querySelectorAll('.pet-top button, #petHousing')].filter(e => e.checkVisibility()).map(e => [e, e.getBoundingClientRect()]);
+      return boxes.filter(([e, r]) => r.width < 40 || e.scrollWidth > e.clientWidth + 1 && e.tagName === 'BUTTON' || r.left < top.left - 1 || r.right > top.right + 1
+       || boxes.some(([f, q]) => f !== e && r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1)).map(([e]) => e.textContent);
+     }), [], `${width}: hàng đầu khay Nuôi`);
+    }
     await page.click('#trayDone'); assert.ok(await seen('#mainBar') && !await seen('#playDock'), `${width}: Xong ${tool}`);
    }
    // Sow a plot row by row: the tray moves on by itself and folds when the plot is full; a tap on a growing row brings its care.
