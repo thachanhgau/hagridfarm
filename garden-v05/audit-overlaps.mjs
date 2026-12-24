@@ -22,7 +22,7 @@ const {sceneryGroundRect} = await import('./garden-object-metrics.mjs');
 const {createGarden} = await import('./scene-renderer.mjs');
 const E = await import('./progression-engine.mjs');
 const {rectsOverlap} = await import('./decor-runtime.mjs');
-const {RESERVED_ZONES, groundRect} = await import('./garden-spatial-registry.mjs');
+const {reservedZones, groundRect} = await import('./garden-spatial-registry.mjs');
 const {decorSpotProblem} = await import('./decor-placement-ui.mjs');
 const winterKit = await import('./garden-winter.mjs');
 const xmasKit = await import('./garden-xmas.mjs');
@@ -71,9 +71,10 @@ function fakeCanvas() {
 }
 
 const NOW = Date.UTC(2026, 11, 24, 5);
-/** Everything a member of this level can have standing in the garden, nothing moved. */
-export function fullState(level) {
+/** Everything a member of this level can have standing in the garden, nothing moved, on the old map or on «Chữ L» (`map` 'l'). */
+export function fullState(level, map) {
   const state = E.testProfile(level, NOW), all = E.DB.expansions.filter(e => e.level <= level);
+  if (map) state.layout = {...state.layout, map};
   state.built = all.map(e => e.id);
   while (state.plots.length < 3 + all.filter(e => e.kind === 'plot').length) state.plots.push(structuredClone(state.plots[0]));
   state.decorations = E.DB.decorations.filter(d => d.level <= level).map(d => d.id);
@@ -85,9 +86,9 @@ const FLAT = new Set(['pen-fence', 'sign', 'fx', 'gnome', 'boundary-fence']); //
 // Things whose object does not carry its own picture, or stands in a kept-free zone.
 const WIZARD = {gardener: 'gardener_friend', fang: 'fang', owl: 'owl_post', greenhouse: 'herbology_greenhouse'};
 const ZONE_OF = {'xmas-hearth': 'zone:hearth', 'xmas-feast': 'zone:feast', 'pumpkin-arch': 'zone:pumpkin-arch', 'pumpkin-wagon': 'zone:pumpkin-yard', 'pumpkin-scale': 'zone:pumpkin-yard', pumpkin: 'zone:pumpkin-yard'};
-const zones = new Map(RESERVED_ZONES.map(z => [z.id, z.rect]));
+const zonesOf = map => new Map(reservedZones(map).map(z => [z.id, z.rect]));
 const statues = {...KEEPSAKE_ART, ...MER_FAIRY_KEEPSAKES};
-function pictureOf(o, tier) {
+function pictureOf(o, tier, zones) {
   if (o.kind === 'wizard-scenery') return {asset: COMPLETE_SCENERY.find(a => a.id === WIZARD[o.id]), ground: sceneryGroundRect(WIZARD[o.id], WIZARD_LAYOUT[o.id].col, WIZARD_LAYOUT[o.id].row)};
   if (o.kind === 'keepsake') return {asset: statues[o.species]};
   if (o.kind === 'pond') return {asset: POND_SCENERY[`pond-${tier}`], flip: true};
@@ -96,9 +97,9 @@ function pictureOf(o, tier) {
 }
 let garden;
 /** Every standing thing of one garden: {id, ground (declared), at, asset}; plots, pens and kept-free zones carry no picture. */
-export async function gardenThings(level, season) {
+export async function gardenThings(level, season, mapId) {
   garden ??= await createGarden(fakeCanvas(), {decorAssets: JSON.parse(read('./decor-assets-manifest.json')).items, hd: false, winterFiles: () => winterKit.WINTER_FILES});
-  const state = fullState(level), decorations = {}, taken = [];
+  const state = fullState(level, mapId), decorations = {}, taken = [];
   const free = id => (map, stage, st, d) => (c, r) => decorSpotProblem(c, r, {map, stage, state: st, decorations: d, itemId: id, footprint: [2, 2]});
   const options = {
     now: NOW, clock: 0, propsVisible: true, decorations, winterKit, xmasKit, eventMode: season.eventMode, weatherMode: season.snow ? 'snow' : 'clear',
@@ -110,13 +111,13 @@ export async function gardenThings(level, season) {
   };
   garden.render(state, options); await new Promise(setImmediate); taken.length = 0;
   garden.render(state, options);
-  const map = garden.map, stage = garden.growthStage(), things = [];
+  const map = garden.map, stage = garden.growthStage(), zones = zonesOf(map), things = [];
   map.plots.slice(0, state.plots.length).forEach((p, i) => things.push({id: `plot_${i + 1}`, ground: groundRect('plot', p, map)}));
   map.pens.filter(p => state.built.includes(p.id)).forEach(p => things.push({id: p.id, ground: groundRect('pen', p, map)}));
   const tier = ['pond_1', 'pond_2', 'pond_3'].filter(id => state.built.includes(id)).length, drawn = new Set();
   for (const o of garden.standing()) {
     if (FLAT.has(o.kind) || o.kind === 'elf' && !ZONE_OF[o.id]) continue; // gia tinh walk round what stands
-    const {asset, ground = o.ground, flip = false, zone = null} = pictureOf(o, tier);
+    const {asset, ground = o.ground, flip = false, zone = null} = pictureOf(o, tier, zones);
     if (!asset?.file) {if (ground ?? o.rect) things.push({id: o.id, kind: o.kind, ground: ground ?? o.rect}); continue;}
     const file = season.snow && winterKit.WINTER_ART[asset.file] || asset.file;
     things.push({id: o.id, kind: o.kind, zone, ground, flip, at: o.at, asset: {...asset, file}});
@@ -128,8 +129,8 @@ export async function gardenThings(level, season) {
 }
 
 /** Real grounds, what sticks out of its declared ground, and every pair that touches. `grow` = {id: scale} enlarges a picture (tests). */
-export async function census(level, season, grow = {}) {
-  const things = await gardenThings(level, season), out = [], clashes = [];
+export async function census(level, season, grow = {}, mapId) {
+  const things = await gardenThings(level, season, mapId), out = [], clashes = [];
   for (const t of things) {
     t.real = t.ground;
     if (!t.asset || !t.ground) continue;
@@ -149,9 +150,9 @@ export async function census(level, season, grow = {}) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const seen = new Map(), outs = new Map(), bare = new Set();
-  for (const level of MILESTONES) for (const season of SEASONS) {
-    const {things, out, clashes, bare: none} = await census(level, season);
-    console.log(`Mốc ${level}, ${season.name}: ${things.length} vật, ${clashes.length} chỗ đè, ${out.length} hình rời nền`);
+  for (const mapId of [undefined, 'l']) for (const level of MILESTONES) for (const season of SEASONS) {
+    const {things, out, clashes, bare: none} = await census(level, season, {}, mapId);
+    console.log(`${mapId ? 'Chữ L, mốc' : 'Mốc'} ${level}, ${season.name}: ${things.length} vật, ${clashes.length} chỗ đè, ${out.length} hình rời nền`);
     for (const c of clashes) seen.set(c.pair, {...c, where: [...(seen.get(c.pair)?.where ?? []), `${level} ${season.name}`]});
     for (const o of out) outs.set(o.id, o);
     none.forEach(id => bare.add(id));

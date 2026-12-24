@@ -10,10 +10,10 @@ const PAST_ITS_GROUND = {
   pond: 'the bank, inside the one cell kept free round the lake',
 };
 
-test('no picture stands on another\'s ground, levels 1–500, every season', async () => {
+for (const map of [undefined, 'l']) test(`no picture stands on another's ground, levels 1–500, every season, ${map ? '«Chữ L»' : 'the old map'}`, async () => {
   const clashes = [], past = [], bare = [];
   for (const level of MILESTONES) for (const season of SEASONS) {
-    const c = await census(level, season), where = `level ${level}, ${season.name}`;
+    const c = await census(level, season, {}, map), where = `level ${level}, ${season.name}`;
     assert.ok(c.things.filter(t => t.asset).length >= 8, `${where}: the census sees the garden`);
     clashes.push(...c.clashes.map(x => `${where}: ${x.pair} ${x.cells.join('×')}`));
     past.push(...c.out.filter(o => !PAST_ITS_GROUND[o.id]).map(o => `${where}: ${o.id} ${o.cells.toFixed(2)}`));

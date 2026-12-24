@@ -89,3 +89,15 @@ test('«Chữ L»: every gift and statue has a home, on land open at the level t
     }
   }
 });
+
+// Owner 24/12/2026: «cái chòi bác Hagrid thì đảm bảo nó to hơn cái vườn nhé».
+test("Hagrid's cottage is wider and taller than a field, on both maps", async () => {
+  const {sceneryGroundRect} = await import('./garden-object-metrics.mjs');
+  const hut = scene.props.find(a => a.id === 'hut'), ground = sceneryGroundRect('hut', 0, 4);
+  for (const map of Object.values(GARDEN_MAPS)) for (const plot of map.plots) {
+    const f = plotGround(plot), wide = (f.c1 - f.c0 + f.r1 - f.r0) * scene.tileWidth / 2, tall = (f.c1 - f.c0 + f.r1 - f.r0) * scene.tileHeight / 2;
+    assert.ok(hut.width > wide && hut.height > tall, `${hut.width}×${hut.height} cạnh thửa ${wide}×${tall}`);
+    assert.ok(ground.c1 - ground.c0 > f.c1 - f.c0 && ground.r1 - ground.r0 > f.r1 - f.r0);
+    assert.ok(ground.c0 >= f.c1 || ground.c1 <= f.c0 || ground.r0 >= f.r1 || ground.r1 <= f.r0, 'no field reaches under the cottage');
+  }
+});
