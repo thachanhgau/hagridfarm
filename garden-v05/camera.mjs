@@ -9,7 +9,7 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   const visible=selector=>[...document.querySelectorAll(selector)].filter(e=>!e.hidden&&e.getClientRects().length).map(e=>e.getBoundingClientRect());
   // The visit card covers the map like the HUD on wide screens (top) and like a dock on phones (bottom).
   const top=Math.max(48,...visible(".hud button").map(r=>r.bottom-vr.top),...visible("#tourBanner").filter(r=>r.top-vr.top<vr.height/2).map(r=>r.bottom-vr.top));
-  const docks=visible("#playDock, #selectionHint, #tourBanner").filter(r=>r.top-vr.top>top);
+  const docks=visible("#mainBar, #playDock, #moreSheet, #selectionHint, #tourBanner").filter(r=>r.top-vr.top>top);
   const bottom=Math.max(top+60,Math.min(vr.height-8,...docks.map(r=>r.top-vr.top)));
   const left=0,right=vr.width;
   const bounds={left:b.left,right:b.right,top:b.top,bottom:b.bottom};
@@ -21,9 +21,6 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   const w=viewport.clientWidth,h=viewport.clientHeight;
   const {bounds:ob,left,right,top,bottom}=overviewFrame();
   camera.scale=clamp(camera.scale,fitScale,2.4);
-  // The side camera tools also cover the right edge, so the map may slide out from under them as well.
-  const side=[...document.querySelectorAll(".camera-tools")][0]?.getBoundingClientRect(),vr=viewport.getBoundingClientRect();
-  const edgeR=side?.width&&side.left-vr.left>w/2?Math.min(w,side.left-vr.left-8):w;
   const b=getRenderer()?.growthBounds?.()??{left:0,top:0,right:map.width,bottom:map.height};
   if(frameOverview||camera.scale<=fitScale+1e-4){
    camera.scale=fitScale;
@@ -32,12 +29,12 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   }else{
    const cx=(left+right)/2-(b.left+b.right)/2*camera.scale;
    const cy=(top+bottom)/2-(b.top+b.bottom)/2*camera.scale;
-   const minX=Math.min(cx,edgeR-b.right*camera.scale-24),maxX=Math.max(cx,24-b.left*camera.scale);
+   const minX=Math.min(cx,w-b.right*camera.scale-24),maxX=Math.max(cx,24-b.left*camera.scale);
    const minY=Math.min(cy,bottom-b.bottom*camera.scale-12),maxY=Math.max(cy,top-b.top*camera.scale+12);
    camera.x=clamp(camera.x,minX,maxX);
    camera.y=clamp(camera.y,minY,maxY);
   }
-  if(map.width*camera.scale>=w-1)camera.x=clamp(camera.x,edgeR-map.width*camera.scale,0);
+  if(map.width*camera.scale>=w-1)camera.x=clamp(camera.x,w-map.width*camera.scale,0);
   // Owner 13/11/2026: the map's edges may come out from under the HUD and the dock (pet dock, store tray), so a pen or
   // plot at the edge can always be dragged into the open part of the screen; past the map the forest backdrop shows.
   if(map.height*camera.scale>=(bottom-top)-1)camera.y=clamp(camera.y,bottom-map.height*camera.scale,top);
@@ -63,23 +60,21 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   const right=Math.max(hx-asset.pivotX+asset.width,...points.map(q=>q[0]));
   const top=Math.min(hy-asset.pivotY,...points.map(q=>q[1]));
   const bottom=Math.max(hy-asset.pivotY+asset.height,...points.map(q=>q[1]+24));
-  const {safeTop,safeBottom,safeLeft,safeRight}=safeArea({toolsInLandscape:false});
+  const {safeTop,safeBottom,safeLeft,safeRight}=safeArea();
   camera.scale=Math.min(maxScale,(safeRight-safeLeft)/(right-left),(safeBottom-safeTop)/(bottom-top));
   camera.x=(safeLeft+safeRight)/2-(left+right)/2*camera.scale;
   camera.y=(safeTop+safeBottom)/2-(top+bottom)/2*camera.scale;
   frameFirstPlot=true;apply();
  }
- // The part of the viewport not covered by the HUD, the dock/hint and the camera tool column.
- function safeArea({toolsInLandscape=true}={}){
+ // The part of the viewport not covered by the HUD and what sits at the bottom.
+ function safeArea(){
   const vr=viewport.getBoundingClientRect(),portrait=vr.height>vr.width;
   const visibleRect=selector=>{const e=document.querySelector(selector);return e&&!e.hidden&&e.getClientRects().length?e.getBoundingClientRect():null;};
   const hudBottom=Math.max(0,...[...document.querySelectorAll(".hud button")].map(e=>e.getBoundingClientRect().bottom-vr.top));
   const safeTop=Math.max(hudBottom+12,portrait?145:112);
-  const dock=visibleRect("#playDock"),hint=visibleRect("#selectionHint");
-  const safeBottom=Math.min(vr.height-12,...[dock,hint].filter(r=>r&&r.top>vr.top+safeTop).map(r=>r.top-vr.top-12));
-  const side=portrait||toolsInLandscape?visibleRect(".camera-tools"):null;
-  const safeLeft=12,safeRight=side?Math.min(vr.width-12,side.left-vr.left-12):vr.width-12;
-  return {safeTop,safeBottom:Math.max(safeTop+40,safeBottom),safeLeft,safeRight:Math.max(safeLeft+40,safeRight)};
+  const docks=["#mainBar","#playDock","#selectionHint"].map(visibleRect);
+  const safeBottom=Math.min(vr.height-12,...docks.filter(r=>r&&r.top>vr.top+safeTop).map(r=>r.top-vr.top-12));
+  return {safeTop,safeBottom:Math.max(safeTop+40,safeBottom),safeLeft:12,safeRight:Math.max(52,vr.width-12)};
  }
  /** Fit a world-space box inside the uncovered part of the screen (tutorial framing). */
  function frameWorld({left,right,top,bottom},maxScale=1.5){
@@ -111,7 +106,7 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
  document.getElementById("fullscreenButton").onclick=fullscreen;document.getElementById("rotateFullscreen").onclick=fullscreen;
  document.addEventListener("fullscreenchange",()=>{document.getElementById("fullscreenButton").setAttribute("aria-label",document.fullscreenElement?"Thoát toàn màn hình":"Bật toàn màn hình");apply();});
  new ResizeObserver(()=>{const next=[viewport.clientWidth,viewport.clientHeight];if(previousSize){if(frameOverview)overview();else if(frameFirstPlot)focusPlot(0);else{overviewFrame();camera.x+=(next[0]-previousSize[0])*.46;camera.y+=(next[1]-previousSize[1])*.43;apply();}}previousSize=next;}).observe(viewport);
- const dock=document.getElementById("playDock");if(dock)new ResizeObserver(()=>{if(frameOverview)overview();}).observe(dock);
+ const refit=new ResizeObserver(()=>{if(frameOverview)overview();});for(const id of ["mainBar","playDock"]){const e=document.getElementById(id);if(e)refit.observe(e);}
  // Run a framing move (focusPlot, overview…) as an eased glide instead of a jump.
  // Reduced motion, or any user drag meanwhile, just lands on the final frame.
  function glide(move,ms=1500){
@@ -121,5 +116,14 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   const step=t=>{if(pointers.size)return;const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;camera.x=from.x+(to.x-from.x)*e;camera.y=from.y+(to.y-from.y)*e;camera.scale=from.scale+(to.scale-from.scale)*e;apply();if(k<1)requestAnimationFrame(step);};
   camera.x=from.x;camera.y=from.y;camera.scale=from.scale;apply();requestAnimationFrame(step);
  }
- return {focusPlot,focusCreature,overview,centerAt,zoom,fullscreen,glide,frameWorld,scale:()=>camera.scale};
+ /** A tray just opened: lift the map until the chosen plot shows above it, or bring a plot that is off screen into view. */
+ function reveal(index){
+  const p=map.plots[index];if(!p||frameOverview)return;
+  const {safeTop,safeBottom,safeLeft,safeRight}=safeArea(),pts=plotCorners(p,map),xs=pts.map(q=>q[0]*camera.scale+camera.x),ys=pts.map(q=>q[1]*camera.scale+camera.y);
+  const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys),cx=(left+right)/2;
+  const dx=cx<safeLeft||cx>safeRight?(safeLeft+safeRight)/2-cx:0;
+  const dy=bottom>safeBottom?Math.min(0,Math.max(safeBottom-bottom,safeTop-top)):bottom<safeTop?safeTop-top:0;
+  if(dx||dy)glide(()=>{frameFirstPlot=false;camera.x+=dx;camera.y+=dy;apply();},260);
+ }
+ return {reveal,focusPlot,focusCreature,overview,centerAt,zoom,fullscreen,glide,frameWorld,scale:()=>camera.scale};
 }

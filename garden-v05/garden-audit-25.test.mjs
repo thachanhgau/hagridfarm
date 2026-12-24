@@ -71,11 +71,11 @@ test('level 12 names the Giỏ đan its recipes open with', () => {
   assert.equal(E.DB.levels[11].unlock, 'Thửa 4; Xà lách; Giỏ đan của Hermione');
 });
 
-test('the duty chip stays left of the icon rows and drops below an open row on phones', () => {
+test('the duty and weather chips sit under the HUD, right of HPVN\'s menu, and only on the bare garden', () => {
   const css = fs.readFileSync(new URL('./game-panels.css', import.meta.url), 'utf8');
-  // Level-160 F: the duty chip and the weather chip share the fixed .hud-chips row, under the next-goal card.
-  assert.match(css, /#gameShell \.hud-chips\{position:fixed;top:116px;left:/);
-  assert.match(css, /@media \(max-width:599px\)\{#gameShell \.hud-chips\{top:108px\}\}/);
+  assert.match(css, /#gameShell \.hud-chips\{position:fixed;top:calc\([^;]+ \+ 52px\);left:/);
+  assert.match(css, /body\.in-host #gameShell \.hud-chips\{margin-left:52px\}/);
+  assert.match(css, /body:not\(\[data-slot=garden\]\) #gameShell \.hud-chips/);
 });
 
 test('the week pumpkin draws by code while its art is missing, instead of throwing out of the frame', async () => {

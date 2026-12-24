@@ -1,7 +1,6 @@
 import {previewable} from "./art-preview.mjs?v=27.1.14";
 import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=27.1.14';
 import {edgeStepText} from './garden-orchard-ui.mjs?v=27.1.14';
-import {renderGardenMenu} from './garden-menu-ui.mjs?v=27.1.14';
 import {renderGardenSettings} from './garden-settings-ui.mjs?v=27.1.14';
 import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=27.1.14";
 import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=27.1.14";
@@ -20,7 +19,7 @@ export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
  let active=null,petBurst=null,previousFocus=null,profileTab="achievements",postcardNode=null,recipeFilter="all",batches=1,armedBuyCraftKey="",armedBuyCraftTimer=null,roadStart=1,roadFilter="all",invFilter="all",confirmUproot=false,confirmStoreAll=false,buildTab="build",affinitySpecies=null;
- const names={roadmap:"Lộ trình",profile:"Hồ sơ người giữ vườn",tour:"Thăm vườn",events:"Lễ hội",affinity:"Gắn kết",scenery:"Khung cảnh",settings:"Cài đặt",plots:"Thửa đất",crops:"Hạt giống",creatures:"Sinh vật",craft:"Chế biến",build:"Xây dựng",inventory:"Kho",layout:"Bố trí",collection:"Trang trí",menu:"Khu vườn",guide:"Sổ tay bác Hagrid"};
+ const names={roadmap:"Lộ trình",profile:"Hồ sơ người giữ vườn",tour:"Thăm vườn",events:"Lễ hội",affinity:"Gắn kết",scenery:"Khung cảnh",settings:"Cài đặt",plots:"Thửa đất",crops:"Hạt giống",creatures:"Sinh vật",craft:"Chế biến",build:"Xây dựng",inventory:"Kho",layout:"Bố trí",collection:"Trang trí",guide:"Sổ tay bác Hagrid"};
  const label=id=>labels[id]||id,now=()=>E.nowFor(getState(),Date.now()),paragraph=(text,cls="")=>el("p",{text,class:cls}),actions=(...children)=>el("div",{class:"actions"},children),toolbar=(...children)=>el("div",{class:"panel-toolbar"},children),keepsake=(px,text,label,fn)=>{const b=button("",fn,{"aria-label":label,title:label});b.append(pixelIcon(px,2),el("span",{text}));return b;},grid=()=>el("div",{class:"cards"});
  const detail=text=>el("details",{class:"v24-detail"},[el("summary",{text:"Chi tiết"}),paragraph(text)]);
  const navButton=(name,text,fn,attrs={})=>{const b=button(text,fn,attrs);b.prepend(navIcon(name));return b;};
@@ -875,14 +874,6 @@ export function createPanels(ctx){
    });
    draw();
    body.append(seg,list);
-  },
-  menu(){
-   body.append(renderGardenMenu(ctx,{
-    guide:()=>show("guide"),tour:()=>show("tour"),trade:ctx.openTrade||null,profile:()=>show("profile"),
-    postcard:()=>show("postcard"),rename:ctx.openRenameGarden||null,
-    elves:ctx.openElfCare||null,skills:ctx.openQuickSkills||null,endgame:ctx.openEndgame||null,
-    events:()=>show("events"),settings:()=>show("settings"),work:ctx.openHagridWork||null,acp:ctx.canSaleAcp?.()?ctx.openSaleAcp:null,
-   }));
   }
  };
  const profileViews={

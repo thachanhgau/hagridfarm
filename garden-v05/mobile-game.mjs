@@ -26,6 +26,7 @@ import {elfLine,elfShiftText} from './garden-elves.mjs?v=27.1.14';
 import {setupCamera} from './camera.mjs?v=27.1.14';
 import {createPanels} from './progression-panels.mjs?v=27.1.14';
 import {openGardenRenameDialog,cleanGardenName} from './garden-menu-ui.mjs?v=27.1.14';
+import {setupMainScreen,openLine,firstShown} from './main-screen-ui.mjs?v=27.1.14';
 import {framePostcardView,POSTCARD_VIEW_RATIO} from './garden-postcard.mjs?v=27.1.14';
 import {GARDEN_STAGES} from './garden-growth.mjs?v=27.1.14';
 import {$,el,holdImages,releaseImages,closeOnBackdrop,icon,button,num,duration,hours,realHours,setServerGrowth,plantingAction,serverRefusal,levelUnlockVisual,visualItemIcon} from './ui-utils.mjs?v=27.1.14';
@@ -42,7 +43,7 @@ import {QUALITY,pickQuality,lowerQuality,tooSlow,normalizeGraphics} from './grap
 import {HONOR_GARDENS,buildHonorGardenSnapshot,loadTourProgress,helpHonorGarden} from './garden-tour.mjs?v=27.1.14';
 import {evaluateAchievements,selectKeeperTitle,claimAchievementReward,useServerAchievements,ACHIEVEMENTS_STORAGE_KEY} from './garden-achievements.mjs?v=27.1.14';
 import {eventConfig,loadEventState,saveEventState,recordFestivalAction,claimEventMilestone,hasClaimableEventMilestone,useServerFestival,useServerBonding,festivalMilestone,evaluateCreatureAffinity,recordCreatureAffinity,claimAffinityGift} from './garden-events.mjs?v=27.1.14';
-import {iconButton,pixelIcon,lineIconUrl,setAction,tanSucMark} from './pixel-icons.mjs?v=27.1.14';
+import {iconButton,pixelIcon,setAction,tanSucMark} from './pixel-icons.mjs?v=27.1.14';
 import {weatherChip,weatherOwlText,tiredPlots,seedTiredTag,tiredLabel} from './garden-weather-ui.mjs?v=27.1.14';
 import {nextGoal} from './next-goal.mjs?v=27.1.14';
 import {openToday} from './garden-today.mjs?v=27.1.14';
@@ -97,7 +98,8 @@ const connected=hpvnNonce!==null||new URLSearchParams(location.search).get('wall
 // honour-garden help (frozen) has no server claim, so receiveReward refuses it with a wallet.
 const SERVER_OWNS=Object.freeze({daily:connected,bonding:connected,achievements:connected});
 const query=new URLSearchParams(location.search),qa=query.get('qa')==='1',prefix=qa?'hagrid-garden-v05-qa':'hagrid-garden-v05';
-let session=query.get('lab')==='1'?'lab':'play',key=prefix+'-'+session,state,saveAvailable=true,saveProblem='',selectedPlot=0,seed='pumpkin',species='puffskein',direction='horizontal',line=0,sowCount=3,mode='plant',renderer,loaded=false,propsVisible=true,grid=false,busy=false,toastTimer,panels,camera,wizard,workTrays,dockControls,petControls;
+let session=query.get('lab')==='1'?'lab':'play',key=prefix+'-'+session,state,saveAvailable=true,saveProblem='',selectedPlot=0,seed='pumpkin',species='puffskein',direction='horizontal',line=0,sowCount=3,mode=null,sowing=false,renderer,loaded=false,propsVisible=true,grid=false,busy=false,toastTimer,panels,camera,wizard,workTrays,dockControls,petControls,placeCare=()=>{};
+const mainScreen=setupMainScreen();
 let gardenStorage;
 function selectStorage(){gardenStorage=configureGardenStorage({scope:key,persistent:!connected,legacyKeys:[key,...(!qa&&session==='play'?['hpvn-garden-v23-events','hpvn-garden-v23-affinity','hpvn-garden-v21-owl-quests','hpvn-garden-v22-tour','hpvn-garden-v22-achievements','hpvn-garden-v20-visual-prefs','hpvn-garden-v18-decor-layout']:[])]});}
 selectStorage();
@@ -654,10 +656,12 @@ const gnomeDrag={
    if(g.key==='pumpkin'){message(`${line} · ${pumpkinKit?.pumpkinReceiptText(r.receipt?.pumpkin)||''}`);return;}
    message(line+gnomeKit.gnomeReceiptText(r.receipt?.gnome),null,{label:'Sổ ma lùm',run:()=>gnomeKit.openGnomeBook(currentGnome())});});},
 };
-function syncDuty(){syncWeather();const d=currentDuty(),now=Date.now();dutyChip.hidden=!d?.on;dutyPanel?.sync();if(!d?.on)return;
+function syncDuty(){syncWeather();const d=currentDuty(),now=Date.now(),tile=$('dutyButton');tile.hidden=!d?.on;dutyPanel?.sync();if(!d?.on){dutyChip.hidden=true;return;}
  const c=d.clocks||{},next=Math.min(...[c.wilt,c.dies,c.gnome,c.sick?.at,c.forest?.at,c.fire].filter(t=>t>now));
  const todo=(d.dead?.length?1:0)+(d.gnomes?.length||0)+(d.sick?.length||0)+(d.fled?.length||0),today=new Date(now+7*3600000).toISOString().slice(0,10);
+ dutyChip.hidden=d.leave||!todo&&!(next-now<24*3600000);
  dutyChip.classList.toggle('is-alert',todo>0&&!d.leave);
+ tile.querySelector('b').textContent=d.leave?'':todo?String(todo):Number.isFinite(next)?duration(next-now).split(' ')[0]:'';
  dutyChip.replaceChildren(pixelIcon(d.leave?'book':todo?'heart':'clock',1),el('span',{text:d.leave?'Bác Hagrid trông vườn':todo?`${todo} việc cần làm`:Number.isFinite(next)?duration(next-now):'Vườn yên ổn'}));
  const soon=todo>0||next-now<6*3600000;
  try{localStorage.setItem('hpvn.hagridDuty',String(d.leave?0:soon?now:Number.isFinite(next)?next-6*3600000:0));
@@ -812,6 +816,7 @@ function syncTourBanner(){
  const visitCard={collapsed:visitCollapsed,onToggle:toggleVisitCard,onFloo:flooDocked?visitFloo:null};
  queueMicrotask(placeToast);
  if(!activeTourSnapshot){tourBanner.hidden=true;return;}
+ if(mode)setMode(null);else mainScreen.foldMore();
  if(activeTourSnapshot.tour.contest){tourBanner.hidden=false;tourBanner.classList.add('is-member','is-contest');tourBanner.classList.remove('is-fire','is-collapsed');tourBanner.replaceChildren(...contestKit.contestBannerParts(activeTourSnapshot.tour,{locked:!contest.entry}));return;}
  if(activeTourSnapshot.tour.member){const t=activeTourSnapshot.tour,v=activeTourSnapshot.visit,left=activeTourSnapshot.helpsLeft??0;tourBanner.hidden=false;
   tourBanner.classList.add('is-member');tourBanner.classList.toggle('is-fire',Boolean(currentFire()));tourBanner.classList.toggle('is-collapsed',visitCollapsed);
@@ -836,7 +841,7 @@ document.body.classList.toggle('host-scene-controls',eventBtn.hidden);
 function syncHudV20Buttons(){
  const hasClaim=hasClaimableEventMilestone();
  eventBtn.classList.toggle('has-claimable',hasClaim);
- eventBtn.title=hasClaim?'Lễ hội · Có quà':'Lễ hội';$('hudToggle').classList.toggle('has-news',hasClaim);
+ eventBtn.title=hasClaim?'Lễ hội · Có quà':'Lễ hội';
  eventBtn.dataset.event=eventMode;
  sceneryBtn.dataset.weather=weatherMode;
  sceneryBtn.title=weatherConfig(weatherMode).shortLabel+' · '+atmosphereConfig(atmosphereMode).shortLabel;
@@ -850,14 +855,14 @@ let combo=null;
 function comboPlay(kind){combo=comboStep(combo,kind,performance.now());audio.play(kind,{pitch:combo.pitch});}
 const juiceLayer=el('div',{id:'juiceLayer','aria-hidden':'true'});document.body.append(juiceLayer);
 const juice=createJuice({layer:juiceLayer,items,reducedMotion:()=>document.body.classList.contains('motion-paused')});
-function worldToClient([x,y]){const c=$('world'),r=c.getBoundingClientRect();return [r.left+x*r.width/c.width,r.top+y*r.height/c.height];}
+function worldToClient([x,y]){const r=$('world').getBoundingClientRect();return [r.left+x*r.width/map.width,r.top+y*r.height/map.height];} // map units: a sharp screen draws the canvas with more pixels than the map has
 function eventPoint(ev){const scene=renderer?.map||map;if(!ev)return null;let p=null;if(ev.plot!==undefined&&scene.plots[ev.plot]){const cells=ev.cells?.length?ev.cells:[4];p=iso(...plotCellPosition(scene.plots[ev.plot],cells[Math.floor(cells.length/2)]));}else if(ev.creatureIndex!==undefined&&scene.creatureSpots[ev.creatureIndex])p=iso(...scene.creatureSpots[ev.creatureIndex]);if(!p)return null;const [x,y]=worldToClient(p);return [x,y-40];}
 // Rewards fly from where they happened: items to Kho, XP to the level badge.
 function showRewards(before,after,events=[]){
  if(!before||!after)return;
  const source=eventPoint(events.find(e=>e.kind==='harvest'||e.kind==='claim'))||eventPoint(events[0]);
  const size=1+(combo&&performance.now()-combo.at<COMBO_SHOW_MS?combo.step:0)*0.08;
- rewardDeltas(before,after).slice(0,3).forEach((r,i)=>juice.chip({amount:r.amount,id:r.id,from:source,target:$('inventoryButton'),delay:i*120,size}));
+ rewardDeltas(before,after).slice(0,3).forEach((r,i)=>juice.chip({amount:r.amount,id:r.id,from:source,target:firstShown('menuButton','suppliesButton'),delay:i*120,size}));
  const xp=after.xp-before.xp;if(xp>0)juice.chip({amount:xp,label:'XP',from:source,target:$('levelButton'),delay:200,size});
 }
 const COMBO_SHOW_MS=600;
@@ -928,7 +933,7 @@ async function run(action,text='Đã hoàn tất.',command=null){
 }
 function switchSession(next,level){if(connected)return;session=next;key=prefix+'-'+session;selectStorage();if(next==='lab'&&level!==undefined){state=E.testProfile(level,Date.now());saveAvailable=true;saveProblem='';checkSaveSupport();save();}else{loadSession();checkSaveSupport();}const url=new URL(location.href);if(next==='lab')url.searchParams.set('lab','1');else url.searchParams.delete('lab');history.replaceState(null,'',url);location.reload();}
 function exportSave(){const blob=new Blob([JSON.stringify(connected?{kind:'garden-emulator-recovery',capturedAt:new Date().toISOString(),snapshot:wallet.snapshot}:state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a',{href:url,download:'hagrid-v05-'+session+'-level-'+state.level+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function selectCrop(id){seed=id;setMode('plant');$('seedTray').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});}
+function selectCrop(id){seed=id;setMode('plant',true);$('seedTray').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});}
 // «Dời chuồng» (level 130): land creatures and the spot each stands on (creature-homes.mjs, same rule as the renderer).
 function creatureHomesView(){const land=state.creatures.filter(e=>!E.CREATURE[e.species]?.habitat),stored=storedSet(currentDecorations()),built=new Set((state.built||[]).map(id=>String(typeof id==='object'?id?.id:id)).filter(id=>!stored.has(id)));return {land,built,spots:resolveCreatureHomes(land,currentDecorations()?.creatureHomes,{built})};}
 const canArrangeHomes=()=>connected&&walletReady&&!activeTourSnapshot&&state.level>=CREATURE_HOMES_LEVEL&&creatureHomesView().land.length>0;
@@ -949,15 +954,29 @@ function openCreatureHome(sp=species){
  }});
 }
 function selectCreature(id){species=id;petControls?.select(id);setMode('creature');const v=creatureHomesView(),i=v.land.findIndex(e=>e.species===id);if(autoZoom&&i>=0)camera.focusCreature(spotPoint(map,v.spots[i]));$('creatureTray').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});}
-function focusPlot(index){selectedPlot=index;setMode('plant');camera.focusPlot(index);}
-function setMode(next){
- mode=next;$('playDock').classList.toggle('pet-mode',next==='creature');guideEvent('mode:'+next,false);
+function focusPlot(index){selectedPlot=index;setMode(null);camera.focusPlot(index);}
+// «Gieo»: the chosen row when it is free, else the first free row of this plot, else of the garden.
+function openSow(){
+ const now=logical(),stored=storedSet(currentDecorations()),rows=direction==='diagonal'?2:3,free=i=>stored.has('plot_'+(i+1))?-1:openLine(state.plots[i],direction,rows,sowCount,now,E,i===selectedPlot?line:0);
+ const at=[selectedPlot,...state.plots.keys()].find(i=>free(i)>=0),moved=at!==undefined&&at!==selectedPlot;
+ if(at!==undefined){line=free(at);selectedPlot=at;}
+ setMode('plant',true);if(moved)camera.focusPlot(at);else camera.reveal(selectedPlot);
+}
+// A row was sown: on to the next free row of the plot, or fold the tray when the plot is full.
+function afterSow(before){
+ if(mode!=='plant'||state.revision===before)return;
+ const next=openLine(state.plots[selectedPlot],direction,direction==='diagonal'?2:3,sowCount,logical(),E,line);
+ if(next<0||tutorial)setMode(null);else{line=next;sowing=true;refresh();}
+}
+// One thing at the bottom of the screen: the bar, a tray (`next`) or «Thêm» (main-screen-ui.mjs). null folds the tray.
+function setMode(next,sow=false){
+ mode=next;sowing=sow;$('playDock').classList.toggle('pet-mode',next==='creature');$('playDock').dataset.tray=next||'';if(next)guideEvent('mode:'+next,false);
+ mainScreen.show(next?'tray':'garden');$('trayDone').hidden=next==='plant';
  for(const [id,value] of Object.entries({plantDock:'plant',creatureDock:'creature',craftDock:'craft',buildDock:'build',pondDock:'pond',orchardDock:'orchard'}))$(id).hidden=next!==value;
- for(const [id,value] of Object.entries({sowTool:'plant',creatureTool:'creature',craftTool:'craft',buildTool:'build',pondTool:'pond',orchardTool:'orchard'}))$(id).setAttribute('aria-pressed',next===value);
- document.body.classList.remove('dock-collapsed');$('dockToggle').setAttribute('aria-expanded','true');$('dockToggle').setAttribute('aria-label','Thu gọn khay thao tác');refresh();
+ refresh();
  const trayId={plant:'seedTray',creature:'creatureTray',craft:'craftTray',build:'buildTray'}[next];$(trayId)?.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
-function makeTray(container,collection,select){for(const c of collection){const b=button('',()=>select(c.id),{'data-id':c.id,'aria-label':c.label});b.title=c.label;b.append(icon(items,c.id,3,40),el('span',{class:'lock',text:'Cấp '+c.level}),el('span',{class:'owned',text:'✓',hidden:true}));if(container.id==='seedTray')b.append(el('span',{class:'seed-tired',hidden:true,'aria-hidden':'true'}),el('span',{class:'seed-count',hidden:!connected,'aria-hidden':'true'}),el('span',{class:'chip-time','aria-hidden':'true'},[pixelIcon('clock',1),shortHours(c.hours)]));container.append(b);}}
+function makeTray(container,collection,select){for(const c of collection){const b=button('',()=>select(c.id),{'data-id':c.id,'aria-label':c.label});b.title=c.label;b.append(icon(items,c.id,3,40),el('span',{class:'lock',text:'Cấp '+c.level}),el('span',{class:'owned',text:'✓',hidden:true}));if(container.id==='seedTray')b.replaceChildren(icon(items,c.id,3,40),el('span',{class:'seed-label',text:c.label}),el('span',{class:'seed-tired',hidden:true,'aria-hidden':'true'}),el('span',{class:'seed-count',hidden:!connected,'aria-hidden':'true'}));container.append(b);}}
 // a seed tapped at 0 opens a small buy popup for that seed, not the whole store (owner 13/11/2026)
 const openSeedStore=ids=>openStore('seed',document.activeElement,[].concat(ids).map(id=>'seed_'+id)); // one seed, or the seeds a «Trồng nhanh» lacks
 makeTray($('seedTray'),DB.crops,id=>{selectCrop(id);if(connected&&wallet?.snapshot&&!(wallet.snapshot.garden?.supplies?.seeds?.[id]>0))openSeedStore(id);});
@@ -982,7 +1001,7 @@ for(const b of $('sowCountButtons').children)b.onclick=()=>{sowCount=Number(b.da
 // (Hồ sơ) walks the same lines on a timer, saves nothing and runs no game action.
 let tutorial=null,guestFed=false,tutorialTimer=0,replay=false,tutorialChecked=false;
 const tutorialSkip=button('Bỏ qua',()=>{if(!replay)playtest.track('tutorial_skip',{step:tutorial});finishTutorial(true);},{class:'tutorial-skip',hidden:true,'aria-label':'Bỏ qua hướng dẫn'});
-(document.querySelector('.camera-tools')||$('gameShell'))?.append(tutorialSkip);
+$('gameShell')?.append(tutorialSkip);
 // Runs once the scene is drawn and, with a wallet, once the server's garden has arrived.
 function setupTutorial(){
  if(tutorialChecked||session==='lab'||!loaded||(connected&&!walletReady))return false;
@@ -1003,10 +1022,10 @@ function enterTutorial(step){
  const short=matchMedia('(max-height:450px) and (orientation:landscape)').matches;document.body.classList.toggle('tutorial-compact',short);
  if(step==='letter')openHagridLetter('welcome');
  else if(step==='intro'){camera?.overview();camera?.glide?.(frameHagridAndPlot,1600);renderer?.greet?.();tutorialTimer=setTimeout(()=>enterTutorial('plant'),replay?REPLAY_STEP_MS:2600);}
- else if(step==='plant'){selectedPlot=TUTORIAL_PLOT;seed='pumpkin';line=0;setMode('plant');requestAnimationFrame(()=>{pulse('plantButton','contextAction');if(short)camera?.glide?.(frameHagridAndPlot,500);});}
+ else if(step==='plant'){selectedPlot=TUTORIAL_PLOT;seed='pumpkin';line=0;setMode('plant',true);requestAnimationFrame(()=>{pulse('plantButton','contextAction');if(short)camera?.glide?.(frameHagridAndPlot,500);});}
  else if(step==='grow'){if(replay)waterTutorialPlot();else tutorialTimer=setTimeout(rushTutorialCrops,900);}
  else if(step==='harvest'){selectedPlot=TUTORIAL_PLOT;line=0;setMode('plant');requestAnimationFrame(()=>{pulse('contextAction','plantButton');if(short)camera?.glide?.(frameHagridAndPlot,500);});}
- else if(step==='feed'){guestFed=false;if(short&&!document.body.classList.contains('dock-collapsed'))$('dockToggle')?.onclick?.();camera?.glide?.(()=>{const [x,y]=iso(TUTORIAL_GUEST.col,TUTORIAL_GUEST.row);frameHagridWith([[x-40,y-60],[x+40,y+20]]);},1100);}
+ else if(step==='feed'){guestFed=false;setMode(null);camera?.glide?.(()=>{const [x,y]=iso(TUTORIAL_GUEST.col,TUTORIAL_GUEST.row);frameHagridWith([[x-40,y-60],[x+40,y+20]]);},1100);}
  else if(step==='owl'){tutorialTimer=setTimeout(()=>{wizard?.openLetter?.('owl');finishTutorial();},1500);}
  // A replay moves on by itself; the real tutorial waits for the player's own plant, harvest and feed.
  const next=replay&&step!=='intro'&&REPLAY_STEPS[REPLAY_STEPS.indexOf(step)+1];
@@ -1022,7 +1041,7 @@ const tutorialBubble=el('div',{class:'tutorial-bubble',role:'status','aria-live'
 // Panels stay open to the player mid-tutorial; Hagrid's line and the skip chip step aside
 // while one covers the garden (they sit above the popover layer) and come back when it closes.
 const tutorialCovered=()=>!$('panel')?.hidden||Boolean(document.querySelector('.store-overlay,.level-celebration:not([hidden]),dialog[open]'));
-function placeTutorialBubble(){guideCard.hidden=!guideLesson||tutorialCovered()||Boolean(activeTourSnapshot);if(!guideCard.hidden){const dock=$('playDock')?.getBoundingClientRect(),top=dock&&dock.height?dock.top:innerHeight;guideCard.style.bottom=Math.max(8,innerHeight-top+8)+'px';}const covered=Boolean(tutorial)&&tutorialCovered();document.body.classList.toggle('tutorial-covered',covered);const line=tutorial&&!activeTourSnapshot&&!covered?TUTORIAL_LINES[tutorial]:null;if(!line){tutorialBubble.hidden=true;return;}if(tutorialBubble.textContent!==line)tutorialBubble.textContent=line;tutorialBubble.hidden=false;const [x,y]=worldToClient(iso(-2,8)),c=$('world'),k=c.getBoundingClientRect().width/c.width,b=tutorialBubble.getBoundingClientRect(),hud=Math.max(0,...[...document.querySelectorAll('.hud button')].map(e=>e.getBoundingClientRect().bottom));const left=Math.min(Math.max(8,x-22),innerWidth-b.width-8),top=Math.max(hud+6,y-118*k-b.height);tutorialBubble.style.transform=`translate(${Math.round(left)}px,${Math.round(top)}px)`;tutorialBubble.style.setProperty('--tail',Math.round(Math.min(Math.max(10,x-left-4),b.width-16))+'px');}
+function placeTutorialBubble(){guideCard.hidden=!guideLesson||tutorialCovered()||Boolean(activeTourSnapshot);if(!guideCard.hidden){const top=mainScreen.top();guideCard.style.bottom=Math.max(8,innerHeight-top+8)+'px';}const covered=Boolean(tutorial)&&tutorialCovered();document.body.classList.toggle('tutorial-covered',covered);const line=tutorial&&!activeTourSnapshot&&!covered?TUTORIAL_LINES[tutorial]:null;if(!line){tutorialBubble.hidden=true;return;}if(tutorialBubble.textContent!==line)tutorialBubble.textContent=line;tutorialBubble.hidden=false;const [x,y]=worldToClient(iso(-2,8)),c=$('world'),k=c.getBoundingClientRect().width/map.width,b=tutorialBubble.getBoundingClientRect(),hud=Math.max(0,...[...document.querySelectorAll('.hud button')].map(e=>e.getBoundingClientRect().bottom));const left=Math.min(Math.max(8,x-22),innerWidth-b.width-8),top=Math.max(hud+6,y-118*k-b.height);tutorialBubble.style.transform=`translate(${Math.round(left)}px,${Math.round(top)}px)`;tutorialBubble.style.setProperty('--tail',Math.round(Math.min(Math.max(10,x-left-4),b.width-16))+'px');}
 // «Sổ tay bác Hagrid» (garden-guide.mjs): after the tutorial, one lesson at a time up to level 20.
 // Finished ids: the server's garden.tutorial.guide with a wallet, this device's storage without.
 const guideEv=new Set(),guideLocal=new Set();let guideLesson=null;
@@ -1054,35 +1073,29 @@ function refresh(){
  if(tutorial)queueMicrotask(checkTutorial);
  queueMicrotask(syncGuide);
  selectedPlot=openPlot(state,currentDecorations(),Math.min(selectedPlot,state.plots.length-1));const now=logical(),slots=state.plots[selectedPlot].slots,c=CROP[seed],n=slots.filter(Boolean).length,types=new Set(slots.filter(Boolean).map(e=>e.species)),info=E.levelInfo(state);
- $('shopButton').disabled=connected&&!walletReady;
+ $('shopButton').disabled=connected&&!walletReady;$('acpButton').hidden=!(connected&&walletReady&&wallet.snapshot?.saleAdmin);
  // Until the wallet answers, `state` is the level-1 placeholder: hide its numbers rather than show a level-500 member «Cấp 1» (audit 19/11/2026).
  $('gameShell').classList.toggle('wallet-waiting',connected&&!walletReady);
  const tanSuc=state.level>E.TAN_SUC_LEVEL,top=state.level===E.MAX_LEVEL;$('levelValue').replaceChildren(...(tanSuc?tanSucMark(state.level-E.TAN_SUC_LEVEL):[String(state.level)]));$('levelValue').classList.toggle('is-tan-suc',tanSuc);$('xpText').textContent=top?'Đã đạt cấp '+E.MAX_LEVEL:num(info.xpInLevel)+' / '+num(info.xpToNext)+' XP';$('levelButton').style.setProperty('--xp',(top?100:Math.min(100,info.xpInLevel/info.xpToNext*100)).toFixed(1));$('levelButton').setAttribute('aria-label','Hồ sơ · '+E.levelLabel(state.level)+' · '+$('xpText').textContent);
  syncSupplies();syncGoal();
  $('levelButton').dataset.level=state.level;$('levelButton').dataset.xp=state.xp;$('levelButton').title=connected?(walletReady?WALLET_TEXT.title:WALLET_TEXT.connecting):(session==='lab'?'Phiên thử · ':'')+(saveAvailable?'Đã lưu trên thiết bị':'Chưa lưu được');
- $('plotLabel').textContent=(selectedPlot+1)+'/'+state.plots.length;$('plotCount').textContent=n+'/9';const plotTired=currentSoil()?.[selectedPlot]?.tired;$('plotsButton').setAttribute('aria-label','Thửa '+(selectedPlot+1)+' / '+state.plots.length+' · '+n+'/9 ô'+(plotTired<1?' · '+tiredLabel(plotTired):''));
- for(const b of $('seedTray').children){const locked=CROP[b.dataset.id].level>state.level;b.hidden=locked;b.classList.toggle('locked',locked);b.querySelector('.lock').hidden=!locked;b.setAttribute('aria-pressed',b.dataset.id===seed);const count=wallet?.snapshot?.garden.supplies.seeds[b.dataset.id]||0;b.querySelector('.seed-count').textContent=count;b.querySelector('.chip-time').lastChild.textContent=shortHours(realHours(CROP[b.dataset.id],state.level));const tag=seedTiredTag(currentSoil(),selectedPlot,b.dataset.id),tired=b.querySelector('.seed-tired');tired.hidden=!tag;tired.textContent=tag;b.setAttribute('aria-label',CROP[b.dataset.id].label+(connected?' · '+count+' hạt':'')+(tag?' · '+tiredLabel(currentSoil()[selectedPlot].seeds[b.dataset.id]):''));}
+ $('plotLabel').textContent=(selectedPlot+1)+'/'+state.plots.length;const plotTired=currentSoil()?.[selectedPlot]?.tired;$('plotsButton').setAttribute('aria-label','Thửa '+(selectedPlot+1)+' / '+state.plots.length+' · '+n+'/9 ô'+(plotTired<1?' · '+tiredLabel(plotTired):''));
+ for(const b of $('seedTray').querySelectorAll('[data-id]')){const locked=CROP[b.dataset.id].level>state.level;b.hidden=locked;b.classList.toggle('locked',locked);b.setAttribute('aria-pressed',b.dataset.id===seed);const count=wallet?.snapshot?.garden.supplies.seeds[b.dataset.id]||0;b.querySelector('.seed-count').textContent=count;b.querySelector('.seed-count').classList.toggle('is-none',!count);b.title=CROP[b.dataset.id].label+' · chín sau '+hours(realHours(CROP[b.dataset.id],state.level));const tag=seedTiredTag(currentSoil(),selectedPlot,b.dataset.id),tired=b.querySelector('.seed-tired');tired.hidden=!tag;tired.textContent=tag;b.setAttribute('aria-label',CROP[b.dataset.id].label+(connected?' · '+count+' hạt':'')+(tag?' · '+tiredLabel(currentSoil()[selectedPlot].seeds[b.dataset.id]):''));}
 
  [...$('directionButtons').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.direction===direction));[...$('lineButtons').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===line));[...$('sowCountButtons').children].forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.count)===sowCount));
- const lineUrl=lineIconUrl(chosen());if($('directionSummary').getAttribute('src')!==lineUrl){$('directionSummary').src=lineUrl;}
- $('seedOptionsButton').title=({horizontal:'Ngang',vertical:'Dọc',diagonal:'Chéo'})[direction]+' · Hàng '+(line+1);$('seedOptionsButton').setAttribute('aria-label','Tùy chọn gieo · '+$('seedOptionsButton').title);
- $('plantDock').classList.toggle('single-choice',DB.crops.filter(crop=>crop.level<=state.level).length===1);
- $('seedName').textContent=c.label;
- if(connected)stats($('seedTime'),[['seed',wallet.snapshot?.garden.supplies.seeds[seed]||0,'Hạt '+c.label],['water',wallet.snapshot?.garden.supplies.water||0,'Nước tưới']]);
- else if(c.level>state.level)$('seedTime').textContent='Mở cấp '+c.level;
- else stats($('seedTime'),[['clock',shortHours(realHours(c,state.level)),'Chín sau '+hours(realHours(c,state.level))],['xp',c.totalXP,c.totalXP+' XP mỗi ô']]);
+ $('seedOptionsButton').title='Cách gieo · '+({horizontal:'Ngang',vertical:'Dọc',diagonal:'Chéo'})[direction]+' · Hàng '+(line+1);$('seedOptionsButton').setAttribute('aria-label',$('seedOptionsButton').title);
  const sow=sowCells(),occupied=sow.length<sowCount||sow.some(i=>slots[i]),cooling=sow.some(i=>state.plots[selectedPlot].cooldowns[i]>now);
  const typeCap=types.size>=3&&!types.has(seed),seedsLeft=wallet?.snapshot?.garden.supplies.seeds[seed]||0,waterLeft=WATER_CROPS.includes(seed)?Infinity:wallet?.snapshot?.garden.supplies.water||0;
  const plantAction=plantingAction({loaded,connected,walletReady,unlocked:c.level<=state.level,occupied,cooling,typeCap,seedsLeft,waterLeft,count:sowCount});
  $('plantButton').dataset.restock=plantAction.restock;$('plantButton').disabled=plantAction.disabled;
- setAction($('plantButton'),{icon:plantAction.restock||'sow',label:plantAction.disabled?plantAction.text:plantAction.restock?'Mua':'Gieo',count:plantAction.disabled||plantAction.restock?'':'×'+sowCount,text:plantAction.title});
+ setAction($('plantButton'),{icon:plantAction.restock||'sow',label:plantAction.disabled?plantAction.text:plantAction.restock?'Mua':'Gieo ×'+sowCount,text:plantAction.title});
  // «Gieo cả thửa» (owner 13/11/2026, level 130+): every free cell of this plot with the chosen crop, line by line on the server.
  const fill=state.level>=FILL_PLOT_LEVEL&&c.level<=state.level?fillPlotPlan({state,plotIndex:selectedPlot,species:seed,supplies:fillSupplies(),now}):null;
  $('fillPlotButton').hidden=!fill?.free;
  $('fillPlotButton').disabled=!loaded||(connected&&!walletReady)||busy||Boolean(workTrays?.isRunning())||!fill?.steps.length;
  // Nothing to sow: say why on its face, in the plant button's order (kinds before seeds before water).
  const fillWhy=!fill?.free||fill.steps.length?'':typeCap?'Đủ 3 loại':fill.seeds[seed]?'Hết hạt':fill.water?'Hết nước':'';
- if(fill?.free)setAction($('fillPlotButton'),{icon:'sow',label:fillWhy||'Gieo cả thửa',text:`Gieo cả thửa ${selectedPlot+1} · ${fill.free} ô trống · ${c.label}${fillWhy?' · '+fillWhy:''}`});
+ if(fill?.free){const b=$('fillPlotButton');b.textContent=fillWhy||'Cả thửa';b.title=`Gieo cả thửa ${selectedPlot+1} · ${fill.free} ô trống · ${c.label}${fillWhy?' · '+fillWhy:''}`;b.setAttribute('aria-label',b.title);}
  // «Gieo cả vườn» (owner 28/11/2026, level 250+, Bùa chăm vườn huyền thoại): multi-crop even split across all open plots.
  const sowOpen=state.level>=SOW_ALL_LEVEL?countOpenGardenPlots(state,currentDecorations()?.storedBuildings,now):null;
  const sowUntil=Number(wallet?.snapshot?.garden?.premium?.passes?.sow_charm||0);
@@ -1093,18 +1106,12 @@ function refresh(){
   $('plantAllButton').disabled=!loaded||(connected&&!walletReady)||busy||Boolean(workTrays?.isRunning());
   $('plantAllButton').classList.toggle('is-vip-locked',!sowActive);
   if(showSowAll){
-   setAction($('plantAllButton'),{
-    icon:sowActive?'sow_charm':'sow_charm_locked',
-    sprite:visualItemIcon(items,'sow_charm',{size:22,kind:'pass'}),
-    label:'Gieo cả vườn',
-    text:sowActive?`Gieo cả vườn · ${sowOpen.openPlots} thửa (${sowOpen.freeCells} ô trống)`:'Gieo cả vườn · Cần Bùa chăm vườn huyền thoại (Cửa hàng › Cao cấp)',
-   });
+   const b=$('plantAllButton');b.textContent='Cả vườn';b.title=sowActive?`Gieo cả vườn · ${sowOpen.openPlots} thửa (${sowOpen.freeCells} ô trống)`:'Gieo cả vườn · Cần Bùa chăm vườn huyền thoại (Cửa hàng › Cao cấp)';b.setAttribute('aria-label',b.title);
    if(!sowActive&&!$('plantAllButton').querySelector('.vip-lock-pip')){
     const pip=pixelIcon('lock',1);pip.classList.add('vip-lock-pip');$('plantAllButton').append(pip);
    }
   }
  }
- if($('seedBatchActions'))$('seedBatchActions').hidden=$('fillPlotButton').hidden&&(!$('plantAllButton')||$('plantAllButton').hidden);
  $('cropCareButton').disabled=!loaded||!chosen().some(i=>slots[i]&&!E.growth(slots[i],now).mature)||(connected&&(!walletReady||busy||careLeft()<1));
  $('replantButton').disabled=!loaded||!state.plots[selectedPlot].patterns.length;
  const allReady=state.plots.reduce((sum,p)=>sum+p.slots.filter(e=>e&&E.growth(e,now).mature).length,0);$('readyCount').textContent=allReady;$('readyCount').hidden=!allReady;$('harvestTool').disabled=!loaded;$('harvestTool').classList.toggle('is-idle',!allReady);
@@ -1143,18 +1150,16 @@ function refresh(){
  $('creatureTool').hidden=state.level<DB.animals[0].level;
  const inventoryCount=khoCount();$('harvestCount').textContent=inventoryCount>=1000?Math.floor(inventoryCount/1000)+'k':num(inventoryCount);$('inventoryButton').setAttribute('aria-label','Mở kho · '+num(inventoryCount)+' vật phẩm');$('harvestCount').hidden=inventoryCount===0;
  const readyBuilds=state.construction.filter(j=>j.readyAt<=now).length;$('buildReady').hidden=!readyBuilds;$('buildReady').textContent=readyBuilds;
- if(connected&&$('boostButton')){$('boostButton').disabled=!walletReady||busy||(wallet.snapshot?.garden.supplies.boost||0)<1||chosen().some(i=>!slots[i]||E.growth(slots[i],now).mature||(wallet.snapshot?.garden.boostedCropIds||[]).includes(slots[i].id));$('dockBoost').hidden=$('boostButton').disabled;}
- if(connected&&$('springButton')){const n=wallet.snapshot?.garden.supplies.spring||0;$('springButton').textContent='Suối thần ×'+n;const uses=wallet.snapshot?.daily?.springUses;$('springButton').title='Nước suối thần: cả thửa chín và gặt luôn'+(uses?' · hôm nay còn '+Math.max(0,uses.cap-uses.used)+'/'+uses.cap+' chai':'');$('springButton').hidden=n<1&&state.level<30;$('springButton').disabled=!walletReady||busy||n<1||!slots.some(Boolean);}
- if(connected&&$('fertilizeButton')){const soil=currentSoil()?.[selectedPlot],bags=state.inventory?.produce_mooncalf||0,b=$('fertilizeButton');b.hidden=!(soil&&(soil.tired<1||Object.keys(soil.seeds||{}).length));b.textContent=soil?.fed?'Đã bón hôm nay':'Bón phân trăng ×'+num(bags);b.title='Phân bón trăng đóng gói: đất thửa '+(selectedPlot+1)+' bớt mệt một vụ · mỗi thửa một lần một ngày';b.disabled=!walletReady||busy||bags<1||Boolean(soil?.fed);}if($('soilGuideButton'))$('soilGuideButton').hidden=state.level<SOIL_GUIDE.level;
+ if(connected&&$('boostButton')){$('boostButton').disabled=!walletReady||busy||(wallet.snapshot?.garden.supplies.boost||0)<1||chosen().some(i=>!slots[i]||E.growth(slots[i],now).mature||(wallet.snapshot?.garden.boostedCropIds||[]).includes(slots[i].id));}
+ if(connected&&$('springButton')){const n=wallet.snapshot?.garden.supplies.spring||0;$('springButton').lastChild.textContent='Suối thần ×'+n;const uses=wallet.snapshot?.daily?.springUses;$('springButton').title='Nước suối thần: cả thửa chín và gặt luôn'+(uses?' · hôm nay còn '+Math.max(0,uses.cap-uses.used)+'/'+uses.cap+' chai':'');$('springButton').hidden=n<1&&state.level<30;$('springButton').disabled=!walletReady||busy||n<1||!slots.some(Boolean);}
+ if(connected&&$('fertilizeButton')){const soil=currentSoil()?.[selectedPlot],bags=state.inventory?.produce_mooncalf||0,b=$('fertilizeButton');b.hidden=!(soil&&(soil.tired<1||Object.keys(soil.seeds||{}).length));b.lastChild.textContent=soil?.fed?'Đã bón':'Bón phân ×'+num(bags);b.title='Phân bón trăng đóng gói: đất thửa '+(selectedPlot+1)+' bớt mệt một vụ · mỗi thửa một lần một ngày';b.disabled=!walletReady||busy||bags<1||Boolean(soil?.fed);}if($('soilGuideButton'))$('soilGuideButton').hidden=state.level<SOIL_GUIDE.level;
  if(connected&&$('mealBoostButton')){const meal=owned(species)?.meal;$('mealBoostButton').title='Nước phép'+(!meal||meal.readyAt<=now?' · chỉ dùng khi bé đang ăn':'');$('mealBoostButton').disabled=!walletReady||busy||(wallet.snapshot?.garden.supplies.boost||0)<1||!meal||meal.readyAt<=now||(wallet.snapshot?.garden.boostedCropIds||[]).includes(meal.id);}
  if(connected)refreshPremiumControls({snapshot:wallet.snapshot,state,species,now,ready:walletReady&&!busy,items});
  syncKeeperTitleBadge();
  syncHudV20Buttons();
  $('world').dataset.summary=JSON.stringify({level:state.level,xp:state.xp,plots:state.plots.length,creatures:state.creatures.length,readyCrops:allReady,beds:E.housingCapacity(state),session,revision:state.revision,atmosphere:atmosphereMode,weather:weatherMode,event:eventMode,keeperTitle:currentKeeperTitle().badge,totalAffinity:currentAffinitySummary().totalAffinityLevels,tourId:activeTourSnapshot?.tour?.id||null});
- syncPond();syncOrchard();workTrays?.refresh(mode);wizard?.refresh();dockControls?.refresh();tickTimers();draw();
+ syncPond();syncOrchard();workTrays?.refresh(mode);wizard?.refresh();placeCare($('plantDock').classList.contains('is-care'));dockControls?.refresh();tickTimers();draw();
 }
-// Small icon + number facts (growth time, XP, portions); the sentence stays in title/aria.
-function stats(node,list){node.replaceChildren(...list.map(([name,value,label])=>el('span',{class:'stat',title:label,'aria-label':label},[pixelIcon(name,1),String(value)])));}
 function careLeft(){const f=wallet?.snapshot?.daily?.freeActions?.care;return f?f.cap-f.used:0;}
 function shortHours(h){const m=Math.round(h*60),H=Math.floor(m/60),r=m%60;return !m?'0':m<60?m+'p':!r&&H>=24&&H%24===0?(H/24)+'n':H+'g'+(r?String(r).padStart(2,'0'):'');}
 // Four player resources (docs/economy-audit.md §5): Galleons, Nước tưới (+ nước phép), Kho, XP.
@@ -1173,7 +1178,7 @@ function goalSnapshot(){if(activeTourSnapshot||!connected||!walletReady)return n
 function syncGoal(){
  goal=activeTourSnapshot?null:nextGoal(E,state,goalSnapshot(),Date.now()+serverOffset,cupBoard);const chip=$('nextGoal');chip.hidden=!goal;if(!goal)return;
  const key=JSON.stringify(goal);if(key===goalKey)return;goalKey=key;
- const t=goal.target;chip.dataset.tier=goal.tier;chip.classList.toggle('goal-urgent',goal.tier==='urgent');
+ const t=goal.target;chip.dataset.tier=goal.tier;chip.classList.toggle('has-tally',Boolean(t.kind==='task'&&goal.count));chip.classList.toggle('goal-urgent',goal.tier==='urgent');
  if(t.kind==='task'){
   // A daily or a waiting thing: its icon, n/m when it has one, the label on wide screens.
   const count=goal.count?goal.count.n+'/'+goal.count.m:'';
@@ -1237,7 +1242,7 @@ function draw(clock=performance.now()){if(hpvnNonce&&!walletReady)return;const r
 const elfTaps={};
 // Knits (and so the wage box) open with Giỏ đan của Hermione.
 const ELF_CARE_LEVEL=DB.recipes.find(r=>r.id==='elf_sock').level;
-camera=setupCamera({viewport:$('cameraViewport'),canvas:$('world'),map,iso,plotCorners,getRenderer:()=>renderer,getSelectedPlot:()=>selectedPlot,notify:message,onTap:(x,y)=>{if(mapTap)return mapTap(x,y);if(!renderer?.pick?.(x,y))return tapSkyFirework(x,y);},getDragTarget:()=>mapTap?.drag||gnomeDrag,onPick:cell=>{playtest.track('tap',{kind:cell.kind||'plot'});if(cell.kind==='night-visitor'){nightTap(cell);return;}if(cell.kind==='guest'){guestTap();return;}if(cell.kind==='hidden'){weekAct({op:'find'});return;}if(cell.kind==='decoration'&&cell.itemId==='ev_keepsake_shelf'&&(activeTourSnapshot||mode!=='build')&&currentShelf()){openShelf();return;}if(activeTourSnapshot){if(cell.kind==='elf'&&cell.id==='xmas-snowman'&&activeTourSnapshot.tour?.member){tapFriendSnowman();return;}if(cell.kind==='pumpkin'){pumpkinVisitTap();return;}if(cell.kind==='works'){openWorksBox();return;}if(cell.kind==='creature'){audio.play('care');renderer?.animate('care',{species:cell.species});message(`🐾 Đang ghé thăm ${CREATURE[cell.species]?.label||cell.species} tại vườn của ${activeTourSnapshot.tour.ownerName}.`);return;}if(cell.kind==='keepsake'){audio.play('levelUp');message(`🏆 Đài kỷ vật ${CREATURE[cell.species]?.label||cell.species} (×${cell.count}) của ${activeTourSnapshot.tour.ownerName}.`);return;}message(`🧭 Đang tham quan ${activeTourSnapshot.tour.title} · Nhấn "Chăm giúp" trên thanh điều hướng để nhận quà!`);return;}if(cell.kind==='pumpkin'){openPumpkinBox();return;}if(cell.kind==='works'){openWorksBox();return;}if(cell.kind==='orchard'&&currentOrchard()){setMode('orchard');if(Number.isInteger(cell.spot))orchardDock?.selectPit?.(cell.spot);if(cell.open==='brew')orchardBrewModal?.open();else if(cell.open==='shake')orchardShakeModal?.open();return;}if(cell.kind==='pond'&&currentPond()?.tier){setMode('pond');if(cell.section)pondDock?.show?.(cell.section);return;}if(cell.kind==='decoration'&&mode!=='build'){const rx=triggerDecorToy(cell.itemId,cell.xy,decorAssets.get(cell.itemId)?.label||cell.itemId);audio.play(rx.sound);message(rx.text,null,{label:'Dời/Cất',run:()=>{setMode('build');workTrays.selectDecor(cell.itemId);}});return;}if(['decoration','earned-decoration','pond','keepsake'].includes(cell.kind)){setMode('build');workTrays.selectDecor(cell.itemId||'keepsake:'+cell.species);return;}if(cell.kind==='wizard'){audio.play('owl');wizard?.visit(cell.id);return;}if(cell.kind==='elf'&&cell.id==='xmas-hearth'){audio.play('owl');openXmas();return;}if(cell.kind==='elf'&&cell.id==='xmas-snowman'){tapOwnSnowman();return;}if(cell.kind==='elf'&&cell.id?.startsWith?.('xmas-drift-')){tapSnowdrift(Number(cell.id.slice(11)));return;}if(cell.kind==='elf'&&cell.id==='xmas-santa-gnome'){tapSantaGnome();return;}if(cell.kind==='elf'&&cell.id==='norbert'){audio.play('care');renderer?.cheerElf?.('norbert');setTimeout(()=>openMoodCare('norbert'),500);return;}if(cell.friend){audio.play('care');friendsKit.tapFriend(cell.id,elfTaps[cell.id]=(elfTaps[cell.id]||0)+1,{snapshot:connected&&walletReady&&wallet.snapshot,claim:serverClaim,say:message,line:renderer.say,cheer:renderer.cheerElf});return;}if(cell.kind==='elf'){audio.play('care');renderer?.cheerElf?.(cell.id);elfTaps[cell.id]=(elfTaps[cell.id]||0)+1;renderer?.say?.(cell.id,elfLine(cell.id,elfTaps[cell.id]-1));if(connected&&walletReady&&state.level>=ELF_CARE_LEVEL)setTimeout(openElfCare,700);return;}if(cell.kind==='creature'&&cell.guest){feedTutorialGuest();return;}if(cell.kind==='creature'){selectCreature(cell.species);handlePetCreature(cell.species);return;}if(dutyTap(cell.plot))return;selectedPlot=cell.plot;setMode('plant');if(direction==='horizontal')line=Math.floor(cell.index/3);else if(direction==='vertical')line=cell.index%3;else if([0,8].includes(cell.index))line=0;else if([2,6].includes(cell.index))line=1;else if(cell.index!==4)message('Ô này không nằm trên đường chéo.');refresh();}});
+camera=setupCamera({viewport:$('cameraViewport'),canvas:$('world'),map,iso,plotCorners,getRenderer:()=>renderer,getSelectedPlot:()=>selectedPlot,notify:message,onTap:(x,y)=>{if(mapTap)return mapTap(x,y);if(mainScreen.foldMore())return true;if(!renderer?.pick?.(x,y))return tapSkyFirework(x,y);},getDragTarget:()=>mapTap?.drag||gnomeDrag,onPick:cell=>{playtest.track('tap',{kind:cell.kind||'plot'});if(cell.kind==='night-visitor'){nightTap(cell);return;}if(cell.kind==='guest'){guestTap();return;}if(cell.kind==='hidden'){weekAct({op:'find'});return;}if(cell.kind==='decoration'&&cell.itemId==='ev_keepsake_shelf'&&(activeTourSnapshot||mode!=='build')&&currentShelf()){openShelf();return;}if(activeTourSnapshot){if(cell.kind==='elf'&&cell.id==='xmas-snowman'&&activeTourSnapshot.tour?.member){tapFriendSnowman();return;}if(cell.kind==='pumpkin'){pumpkinVisitTap();return;}if(cell.kind==='works'){openWorksBox();return;}if(cell.kind==='creature'){audio.play('care');renderer?.animate('care',{species:cell.species});message(`🐾 Đang ghé thăm ${CREATURE[cell.species]?.label||cell.species} tại vườn của ${activeTourSnapshot.tour.ownerName}.`);return;}if(cell.kind==='keepsake'){audio.play('levelUp');message(`🏆 Đài kỷ vật ${CREATURE[cell.species]?.label||cell.species} (×${cell.count}) của ${activeTourSnapshot.tour.ownerName}.`);return;}message(`🧭 Đang tham quan ${activeTourSnapshot.tour.title} · Nhấn "Chăm giúp" trên thanh điều hướng để nhận quà!`);return;}if(cell.kind==='pumpkin'){openPumpkinBox();return;}if(cell.kind==='works'){openWorksBox();return;}if(cell.kind==='orchard'&&currentOrchard()){setMode('orchard');if(Number.isInteger(cell.spot))orchardDock?.selectPit?.(cell.spot);if(cell.open==='brew')orchardBrewModal?.open();else if(cell.open==='shake')orchardShakeModal?.open();return;}if(cell.kind==='pond'&&currentPond()?.tier){setMode('pond');if(cell.section)pondDock?.show?.(cell.section);return;}if(cell.kind==='decoration'&&mode!=='build'){const rx=triggerDecorToy(cell.itemId,cell.xy,decorAssets.get(cell.itemId)?.label||cell.itemId);audio.play(rx.sound);message(rx.text,null,{label:'Dời/Cất',run:()=>{setMode('build');workTrays.selectDecor(cell.itemId);}});return;}if(['decoration','earned-decoration','pond','keepsake'].includes(cell.kind)){setMode('build');workTrays.selectDecor(cell.itemId||'keepsake:'+cell.species);return;}if(cell.kind==='wizard'){audio.play('owl');wizard?.visit(cell.id);return;}if(cell.kind==='elf'&&cell.id==='xmas-hearth'){audio.play('owl');openXmas();return;}if(cell.kind==='elf'&&cell.id==='xmas-snowman'){tapOwnSnowman();return;}if(cell.kind==='elf'&&cell.id?.startsWith?.('xmas-drift-')){tapSnowdrift(Number(cell.id.slice(11)));return;}if(cell.kind==='elf'&&cell.id==='xmas-santa-gnome'){tapSantaGnome();return;}if(cell.kind==='elf'&&cell.id==='norbert'){audio.play('care');renderer?.cheerElf?.('norbert');setTimeout(()=>openMoodCare('norbert'),500);return;}if(cell.friend){audio.play('care');friendsKit.tapFriend(cell.id,elfTaps[cell.id]=(elfTaps[cell.id]||0)+1,{snapshot:connected&&walletReady&&wallet.snapshot,claim:serverClaim,say:message,line:renderer.say,cheer:renderer.cheerElf});return;}if(cell.kind==='elf'){audio.play('care');renderer?.cheerElf?.(cell.id);elfTaps[cell.id]=(elfTaps[cell.id]||0)+1;renderer?.say?.(cell.id,elfLine(cell.id,elfTaps[cell.id]-1));if(connected&&walletReady&&state.level>=ELF_CARE_LEVEL)setTimeout(openElfCare,700);return;}if(cell.kind==='creature'&&cell.guest){feedTutorialGuest();return;}if(cell.kind==='creature'){selectCreature(cell.species);handlePetCreature(cell.species);return;}if(dutyTap(cell.plot))return;selectedPlot=cell.plot;if(direction==='horizontal')line=Math.floor(cell.index/3);else if(direction==='vertical')line=cell.index%3;else if([0,8].includes(cell.index))line=0;else if([2,6].includes(cell.index))line=1;else if(cell.index!==4)message('Ô này không nằm trên đường chéo.');setMode('plant');camera.reveal(cell.plot);}});
 function openVisualLayout(){
  return openGardenLayout({
   panels,E,layoutSlots,camera,iso,run,draw,
@@ -1246,7 +1251,7 @@ function openVisualLayout(){
   preview:val=>{previewLayout=val;draw();},
  });
 }
-panels=createPanels({storeAllDecor:connected?()=>storeAllDecor():null,getKeepsakes:keepsakeView,openGuide:openSoilGuide,setDefaultDecorVisibility,placeDefault:(id,label)=>{panels.close();openDefaultDecoration({id,label});},getGuide:guideState,E,items,labels,layoutSlots,decorAssets,getDecorations:currentDecorations,openDecorate:openDecoration,quickRotateDecor:async(itemId,facing)=>{const spot=decorSpot(currentDecorations(),itemId),blocked=spot&&decorSpotProblem(spot[0],spot[1],{map,stage:renderer?.growthStage?.(),state,decorations:currentDecorations(),itemId,facing,asset:decorAssets.get(itemId),iso,assetOf:id=>decorAssets.get(id)});if(blocked){message(`Không xoay tại chỗ được: ${blocked} Bấm «Đặt» để dời món sang chỗ khác.`);return;}const prior=structuredClone(currentDecorations()??{});localDecorRotations[itemId]=facing;persistPrefs();audio.play('rotate');recordFestivalAction('rotate');wizard?.recordQuestAction?.('rotate');const at=decorSpot(currentDecorations(),itemId);if(wallet&&at){try{const before=state;await wallet.act({action:'placeDecoration',...decorPlaceFields(prior,itemId,at,facing)});acceptWallet(before,'',false);}catch(e){showRefusal(e);return;}}syncHudV20Buttons();draw();const turned=`Đã xoay sang ${facing==='right'?'Góc nhìn qua phải ↗':'Góc hiện tại ↖'}.`;if(wallet&&at)offerDecorUndo(prior,itemId,turned);else message(turned);},getEarnedDecorRotations:()=>({...state?.decorationRotations,...earnedDecorRotations}),rotateEarnedDecoration,getCreatureFacings:currentCreatureFacings,rotateCreatureFacing,getAffinityMap:()=>currentAffinitySummary().bySpeciesMap,openVisualLayout,openDecorDock:()=>{panels.close();setMode('build');workTrays.selectDecor(null);},getPostcard:postcardOptions,getAtmosphere:()=>atmosphereConfig(atmosphereMode),cycleAtmosphere,onSetAtmosphere:setAtmosphere,getWeather:()=>weatherConfig(weatherMode),cycleWeather,onSetWeather:setWeather,getEvent:()=>eventConfig(eventMode),onApplyEventTheme:applyEventTheme,onClaimEventMilestone:handleClaimEventMilestone,onClaimDailyQuest:handleClaimDailyQuest,onClaimGrandChest:handleClaimGrandChest,onPetCreature:handlePetCreature,onClaimAffinityGift:handleClaimAffinityGift,getActiveTourId:()=>activeTourSnapshot?.tour?.id||null,startTour,stopTour,helpTour,memberVisits:connected?close=>renderMemberVisits({level:state.level,helpers:wallet?.snapshot?.helpers||[],mailUnread:wallet?.snapshot?.mailUnread||0,mailRecent:wallet?.snapshot?.mailRecent||[],giftsWaiting:wallet?.snapshot?.giftsWaiting||0,openMail:()=>{close();openMail();},asks:state.level>=GIFT_LEVEL?askTab:null,load:data=>wallet.visit(data),onVisit:(uid,queue)=>{close();startVisit(uid,queue);}}):null,getAchievementExtra,openHagridWork:connected?()=>{panels.close();hagridWork.open();guideEvent('panel:work');}:null,canArrangeHomes,openCreatureHomes:()=>{openCreatureHome(null);},getXmas:()=>(connected&&walletReady?wallet.snapshot?.xmas||null:null),openXmas:connected?()=>{panels.close();openXmas();}:null,openElfCare:connected?()=>{panels.close();openElfCare();}:null,openQuickSkills:connected?()=>{panels.close();openQuickSkills();}:null,openEndgame:connected?()=>{panels.close();openEndgame();}:null,openTrade:connected?()=>{panels.close();openTrade();}:null,canSaleAcp:()=>Boolean(connected&&walletReady&&wallet.snapshot?.saleAdmin),openSaleAcp:()=>{panels.close();saleAcp.open();},getGardenName:activeGardenName,openRenameGarden:()=>openRenameGarden(),onSelectTitle:handleSelectTitle,onClaimAchievement:handleClaimAchievement,getSoundEnabled:()=>audio.enabled,toggleAudio,shareToFloo,getState:()=>state,getGardenStage:()=>renderer?.growthStage?.(),run,notify:message,selectCrop,selectCreature,focusPlot,camera,getSelection:()=>({selectedPlot,cells:chosen(),seed,species}),getSession:()=>({session,qa,saveAvailable,saveProblem,connected,isPreview:!!wallet?.isPreview}),getSupplies:currentSupplies,getGalleons,openStore:f=>openStore(f),openProfile:connected?null:()=>{panels.close();profileUI.show();},openHagridLetter:()=>openHagridLetter('keepsake'),replayTutorial,switchSession,exportSave,getViewPreferences:()=>({motionEnabled,systemReducedMotion:motionMedia.matches,propsVisible,grid,gardenName,plotNames,autoZoom,graphics:graphicsPref,graphicsLevel}),setGraphics,toggleMotion:()=>{if(motionMedia.matches)return false;motionEnabled=!motionEnabled;persistPrefs();syncMotionPreference();draw();return motionEnabled;},toggleProps:()=>{propsVisible=!propsVisible;persistPrefs();draw();return propsVisible;},toggleGrid:()=>{grid=!grid;persistPrefs();draw();return grid;},toggleGardenName:()=>{gardenName=!gardenName;persistPrefs();draw();return gardenName;},togglePlotNames:()=>{plotNames=!plotNames;persistPrefs();draw();return plotNames;},toggleAutoZoom:()=>{autoZoom=!autoZoom;persistPrefs();return autoZoom;},tickTimers,exportPlaytest:playtest.enabled?exportPlaytest:null});
+panels=createPanels({storeAllDecor:connected?()=>storeAllDecor():null,getKeepsakes:keepsakeView,openGuide:openSoilGuide,setDefaultDecorVisibility,placeDefault:(id,label)=>{panels.close();openDefaultDecoration({id,label});},getGuide:guideState,E,items,labels,layoutSlots,decorAssets,getDecorations:currentDecorations,openDecorate:openDecoration,quickRotateDecor:async(itemId,facing)=>{const spot=decorSpot(currentDecorations(),itemId),blocked=spot&&decorSpotProblem(spot[0],spot[1],{map,stage:renderer?.growthStage?.(),state,decorations:currentDecorations(),itemId,facing,asset:decorAssets.get(itemId),iso,assetOf:id=>decorAssets.get(id)});if(blocked){message(`Không xoay tại chỗ được: ${blocked} Bấm «Đặt» để dời món sang chỗ khác.`);return;}const prior=structuredClone(currentDecorations()??{});localDecorRotations[itemId]=facing;persistPrefs();audio.play('rotate');recordFestivalAction('rotate');wizard?.recordQuestAction?.('rotate');const at=decorSpot(currentDecorations(),itemId);if(wallet&&at){try{const before=state;await wallet.act({action:'placeDecoration',...decorPlaceFields(prior,itemId,at,facing)});acceptWallet(before,'',false);}catch(e){showRefusal(e);return;}}syncHudV20Buttons();draw();const turned=`Đã xoay sang ${facing==='right'?'Góc nhìn qua phải ↗':'Góc hiện tại ↖'}.`;if(wallet&&at)offerDecorUndo(prior,itemId,turned);else message(turned);},getEarnedDecorRotations:()=>({...state?.decorationRotations,...earnedDecorRotations}),rotateEarnedDecoration,getCreatureFacings:currentCreatureFacings,rotateCreatureFacing,getAffinityMap:()=>currentAffinitySummary().bySpeciesMap,openVisualLayout,openDecorDock:()=>{panels.close();setMode('build');workTrays.selectDecor(null);},getPostcard:postcardOptions,getAtmosphere:()=>atmosphereConfig(atmosphereMode),cycleAtmosphere,onSetAtmosphere:setAtmosphere,getWeather:()=>weatherConfig(weatherMode),cycleWeather,onSetWeather:setWeather,getEvent:()=>eventConfig(eventMode),onApplyEventTheme:applyEventTheme,onClaimEventMilestone:handleClaimEventMilestone,onClaimDailyQuest:handleClaimDailyQuest,onClaimGrandChest:handleClaimGrandChest,onPetCreature:handlePetCreature,onClaimAffinityGift:handleClaimAffinityGift,getActiveTourId:()=>activeTourSnapshot?.tour?.id||null,startTour,stopTour,helpTour,memberVisits:connected?close=>renderMemberVisits({level:state.level,helpers:wallet?.snapshot?.helpers||[],mailUnread:wallet?.snapshot?.mailUnread||0,mailRecent:wallet?.snapshot?.mailRecent||[],giftsWaiting:wallet?.snapshot?.giftsWaiting||0,openMail:()=>{close();openMail();},asks:state.level>=GIFT_LEVEL?askTab:null,load:data=>wallet.visit(data),onVisit:(uid,queue)=>{close();startVisit(uid,queue);}}):null,getAchievementExtra,canArrangeHomes,openCreatureHomes:()=>{openCreatureHome(null);},getXmas:()=>(connected&&walletReady?wallet.snapshot?.xmas||null:null),openXmas:connected?()=>{panels.close();openXmas();}:null,openElfCare:connected?()=>{panels.close();openElfCare();}:null,getGardenName:activeGardenName,openRenameGarden:()=>openRenameGarden(),onSelectTitle:handleSelectTitle,onClaimAchievement:handleClaimAchievement,getSoundEnabled:()=>audio.enabled,toggleAudio,shareToFloo,getState:()=>state,getGardenStage:()=>renderer?.growthStage?.(),run,notify:message,selectCrop,selectCreature,focusPlot,camera,getSelection:()=>({selectedPlot,cells:chosen(),seed,species}),getSession:()=>({session,qa,saveAvailable,saveProblem,connected,isPreview:!!wallet?.isPreview}),getSupplies:currentSupplies,getGalleons,openStore:f=>openStore(f),openProfile:connected?null:()=>{panels.close();profileUI.show();},openHagridLetter:()=>openHagridLetter('keepsake'),replayTutorial,switchSession,exportSave,getViewPreferences:()=>({motionEnabled,systemReducedMotion:motionMedia.matches,propsVisible,grid,gardenName,plotNames,autoZoom,graphics:graphicsPref,graphicsLevel}),setGraphics,toggleMotion:()=>{if(motionMedia.matches)return false;motionEnabled=!motionEnabled;persistPrefs();syncMotionPreference();draw();return motionEnabled;},toggleProps:()=>{propsVisible=!propsVisible;persistPrefs();draw();return propsVisible;},toggleGrid:()=>{grid=!grid;persistPrefs();draw();return grid;},toggleGardenName:()=>{gardenName=!gardenName;persistPrefs();draw();return gardenName;},togglePlotNames:()=>{plotNames=!plotNames;persistPrefs();draw();return plotNames;},toggleAutoZoom:()=>{autoZoom=!autoZoom;persistPrefs();return autoZoom;},tickTimers,exportPlaytest:playtest.enabled?exportPlaytest:null});
 const hagridWork=createHagridWork({getSnapshot:()=>(connected&&walletReady?wallet.snapshot:null),deliver:orderId=>serverClaim({action:'deliverOrder',orderId}),challenge:fields=>serverClaim({action:'challenge',...fields}),setFrame:async frameKey=>{try{return await wallet.frame(frameKey);}catch(e){showRefusal(e);return {ok:false};}},items,notify:message});
 // Admin-only: the ACP module loads when an admin first opens it (25.0 speed budget).
 const saleAcp={open(){import('./garden-sale-acp-ui.mjs?v=27.1.14').then(m=>{saleAcp.open=m.createSaleAcp({call:data=>wallet.sales(data),notify:message}).open;saleAcp.open();}).catch(e=>message('Không mở được ACP: '+e.message));}};
@@ -1303,6 +1308,7 @@ const missions=createMissions({itemIcon:(id,size)=>items.has(id)?icon(items,id,3
 // While touring the visit card carries the Floo button instead (garden-visits-ui.mjs).
 // Docking resizes the frame (the shell drops its home-bar padding), which calls this again: it only
 // sends a change when the wanted state differs, so the resize settles instead of looping.
+let flooRail=0;
 async function syncFlooDock(){
  if(!wallet?.host)return;
  const touring=document.body.classList.contains('touring'),answer=await wallet.host('floo-dock',{on:flooDocked}),want=answer?.phone===true;
@@ -1312,8 +1318,9 @@ async function syncFlooDock(){
  if(!want)return;
  // full-screen Floo stops above the tool rail, so the Floo button stays on screen to close it
  await new Promise(requestAnimationFrame);
- const rail=(touring?tourBanner:document.querySelector('#playDock .dock-rail'))?.getBoundingClientRect();
- wallet.host('floo-dock',{on:true,height:rail?.height?Math.ceil(innerHeight-rail.top):0});
+ const rail=touring?tourBanner.getBoundingClientRect():$('mainBar').getBoundingClientRect();
+ if(rail.height)flooRail=Math.ceil(innerHeight-rail.top); // under an open tray the bar has no box: its last height still holds
+ wallet.host('floo-dock',{on:true,height:flooRail});
 }
 if(wallet?.host){
  let resizeTimer;
@@ -1322,24 +1329,25 @@ if(wallet?.host){
  new MutationObserver(()=>{if(document.body.classList.contains('touring')!==touring){touring=!touring;syncFlooDock();}}).observe(document.body,{attributes:true,attributeFilter:['class']});
  // the shell toggles: a second tap closes Floo; any other dock tool closes it too
  $('flooTool').onclick=()=>wallet.host('floo-open');
- $('playDock').addEventListener('click',e=>{if(!$('flooTool').hidden&&e.target.closest?.('.tool:not(#flooTool),.dock-toggle'))wallet.host('floo-close');},true);
+ $('mainBar').addEventListener('click',e=>{if(!$('flooTool').hidden&&e.target.closest?.('button:not(#flooTool)'))wallet.host('floo-close');},true);
  syncFlooDock();
  // HPVN's ☰ (owner 01/11/2026: it sat on the visit banner and every panel): the shell puts it under the
- // left HUD column (level, goal chip, duty/weather chips) and hides it while a panel, dialog, the store or decor placing covers the garden.
+ // HUD row, the duty/weather chips stand beside it, and it hides while a panel, dialog, the store or decor placing covers the garden.
+ document.body.classList.add('in-host');
  let navSent='',navFrame=0;
  const placeHostNav=()=>{navFrame=0;
-  const bottom=Math.max(0,...['levelButton','keeperTitleButton','nextGoal','dutyChip','weatherChip'].map($).filter(n=>n&&!n.hidden&&n.offsetParent).map(n=>n.getBoundingClientRect().bottom));
+  const bottom=Math.max(0,...['levelButton','suppliesButton'].map($).filter(n=>n&&!n.hidden&&n.offsetParent).map(n=>n.getBoundingClientRect().bottom));
   const nav={hidden:tutorialCovered()||document.body.classList.contains('placing-decor'),top:Math.round(bottom+8)},key=JSON.stringify(nav);
   if(key!==navSent){navSent=key;wallet.host('nav',nav);}};
  const soonHostNav=()=>{navFrame||=requestAnimationFrame(placeHostNav);};
  new MutationObserver(soonHostNav).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','open']});
  addEventListener('resize',soonHostNav);soonHostNav();
 }
-$('sowTool').onclick=()=>setMode('plant');$('creatureTool').onclick=()=>{setMode('creature');petControls.open();};
-$('plantButton').onclick=()=>{const restock=$('plantButton').dataset.restock;if(restock)return restock==='seed'?openSeedStore(seed):openStore(restock);const cells=sowCells();return run(s=>E.plant(s,selectedPlot,cells,seed,Date.now()),'Đã gieo '+cells.length+' hạt '+CROP[seed].label+'.',{action:'plant',plotIndex:selectedPlot,cells,species:seed});};
+$('sowTool').onclick=openSow;$('creatureTool').onclick=()=>{setMode('creature');petControls.open();};
+$('plantButton').onclick=async()=>{const restock=$('plantButton').dataset.restock;if(restock)return restock==='seed'?openSeedStore(seed):openStore(restock);const cells=sowCells(),before=state.revision;await run(s=>E.plant(s,selectedPlot,cells,seed,Date.now()),'Đã gieo '+cells.length+' hạt '+CROP[seed].label+'.',{action:'plant',plotIndex:selectedPlot,cells,species:seed});afterSow(before);};
 // var: refresh() may run before this line (then the button stays hidden until the next refresh).
 var FILL_PLOT_LEVEL=130,fillSupplies=()=>connected?wallet?.snapshot?.garden?.supplies:null;
-$('fillPlotButton').onclick=()=>workTrays.runPlan(()=>fillPlotPlan({state,plotIndex:selectedPlot,species:seed,supplies:fillSupplies(),now:logical()}));
+$('fillPlotButton').onclick=async()=>{const before=state.revision;await workTrays.runPlan(()=>fillPlotPlan({state,plotIndex:selectedPlot,species:seed,supplies:fillSupplies(),now:logical()}));afterSow(before);};
 if($('plantAllButton'))$('plantAllButton').onclick=()=>openSowAllDialog({
  state,getState:()=>state,items,wallet,connected,decorations:currentDecorations(),initialSeed:seed,now:logical(),busy:busy||Boolean(workTrays?.isRunning()),
  onBuyCharm:connected?()=>buyStoreItem('sow_charm',1):null,
@@ -1348,17 +1356,17 @@ if($('plantAllButton'))$('plantAllButton').onclick=()=>openSowAllDialog({
  onPlantAll:async(speciesList,plan)=>{
   const summary=[...plan.bySpecies.entries()].filter(([,v])=>v.cells>0).map(([sp,v])=>`${v.cells} ${CROP[sp]?.label||sp}`).join(', ');
   const msg=`Đã gieo toàn vườn ${plan.plannedCells} ô (${summary}).`;
-  return run(s=>plan.steps.reduce((cur,st)=>E.plant(cur,st.plotIndex,st.cells,st.species,Date.now()),s),msg,{action:'plantAll',species:speciesList});
+  const before=state.revision,done=await run(s=>plan.steps.reduce((cur,st)=>E.plant(cur,st.plotIndex,st.cells,st.species,Date.now()),s),msg,{action:'plantAll',species:speciesList});afterSow(before);return done;
  },
 });
-$('replantButton').onclick=()=>{$('seedOptions').close();return run(s=>E.replant(s,selectedPlot,Date.now()),'Đã gieo lại các hàng đủ điều kiện.',{action:'replant',plotIndex:selectedPlot});};
+$('replantButton').onclick=async()=>{const before=state.revision;await run(s=>E.replant(s,selectedPlot,Date.now()),'Đã gieo lại các hàng đủ điều kiện.',{action:'replant',plotIndex:selectedPlot});afterSow(before);};
 // Gặt: harvests every ripe crop and says what came in; with nothing ripe it shows the row that ripens first.
 $('harvestTool').onclick=()=>{
  const now=logical(),ripe={};let count=0,soon=null;
  state.plots.forEach((plot,index)=>plot.slots.forEach(e=>{if(!e)return;if(E.growth(e,now).mature){ripe[e.species]=(ripe[e.species]||0)+1;count++;return;}const left=e.plantedAt+e.growMs-now;if(!soon||left<soon.left)soon={left,index};}));
  if(!count){
   if(!soon){message('Chưa có cây nào đang lớn · chọn Gieo để trồng.');return;}
-  selectedPlot=soon.index;setMode('plant');camera?.focusPlot?.(soon.index);refresh();
+  selectedPlot=soon.index;camera?.focusPlot?.(soon.index);refresh();
   message(`Chưa có cây chín · Thửa ${soon.index+1} chín sau ${duration(soon.left)}.`);return;
  }
  return run(s=>E.harvest(s,null,null,Date.now()),`Đã gặt ${count} cây: `+Object.entries(ripe).map(([id,n])=>`${n} ${CROP[id].label}`).join(', ')+'.',{action:'harvest'});
@@ -1367,7 +1375,10 @@ $('adoptButton').onclick=()=>run(s=>E.adopt(s,species,Date.now()),CREATURE[speci
 // Nhím quậy (garden expansion phase 2) eats only «tận tay»: the same button sends hand:true, one tap a meal.
 $('feedButton').onclick=()=>{const hand=E.HAND_FEED_SPECIES?.has(species)===true;return run(s=>E.feed(s,species,Date.now(),hand),(hand?'Đã cho '+CREATURE[species].label+' ăn tận tay.':'Đã cho '+CREATURE[species].label+' ăn.'),{action:'feed',species,...(hand?{hand:true}:{})});};
 $('claimAnimalButton').onclick=()=>run(s=>E.claimAnimals(s,species,Date.now()),'Đã nhận kết quả chăm sóc '+CREATURE[species].label+'.',{action:'claimAnimals',species});
-for(const [id,name]of Object.entries({levelButton:'profile',plotsButton:'plots',inventoryButton:'inventory',menuButton:'menu'}))$(id).onclick=()=>panels.show(name);
+for(const [id,name]of Object.entries({levelButton:'profile',plotsButton:'plots',inventoryButton:'inventory',tourButton:'tour',postcardButton:'postcard',guideButton:'guide',settingsButton:'settings'}))$(id).onclick=()=>panels.show(name);
+// Tiles that need the member's wallet stay out of «Thêm» without one.
+for(const [id,open]of Object.entries({tradeButton:openTrade,elvesButton:()=>openElfCare(),skillsButton:()=>openQuickSkills(),workButton:()=>{hagridWork.open();guideEvent('panel:work');},endgameButton:()=>openEndgame()})){$(id).hidden=!connected;$(id).onclick=open;}
+$('dutyButton').onclick=()=>openDuty();$('renameButton').hidden=false;$('renameButton').onclick=()=>openRenameGarden();$('acpButton').onclick=()=>saleAcp.open();
 window.addEventListener('storage',e=>{if(connected)return;if(e.key!==gardenStorage.storageKey||!e.newValue||busy)return;try{const raw=gardenStorage.getItem(key);if(!raw)return;state=E.restoreChecked(raw,Date.now());refresh();panels.refresh();message('Đã cập nhật tiến độ từ tab còn lại.');}catch{message('Bản lưu ở tab khác không hợp lệ; giữ phiên đang mở.');}});
 petControls=setupPetControls({E,items,canMoveHome,getMood:sp=>moodOf(sp)?.mood,getFavourite:moodOf,getState:()=>state,getSpecies:()=>species,getNow:logical,getReady:()=>loaded&&(!connected||walletReady)&&!busy,onSelect:selectCreature,getFoodAction:view=>workTrays?.feedAction(view.config.feed,view.shortage),onHelp:(help,view)=>help==='food'?(workTrays.feedAction(view.config.feed,view.shortage).store?openStore('food',$('petHelp'),view.config.feed,view.shortage):workTrays.quickFeed(view.config.feed,view.shortage)):help==='build'?setMode('build'):help==='pond'?setMode(currentPond()?'pond':'build'):panels.show('roadmap')});
 workTrays=setupWorkTrays({E,items,labels,onBusy:()=>refresh(),getSupplies:()=>connected?wallet?.snapshot?.garden?.supplies:null,notify:(text,action)=>message(text,null,action),openSeedStore,openStore,getState:()=>state,getReady:()=>loaded&&(!connected||walletReady)&&!busy,run,showPanel:name=>panels.show(name),getGalleons,decor:{getDecorations:currentDecorations,getAssets:()=>decorAssets,openDecorate:openDecoration,openStore,getState:()=>state,getRotations:()=>({...state?.decorationRotations,...earnedDecorRotations}),setDefaultVisible:setDefaultDecorVisibility,openDefault:openDefaultDecoration,focusDecor,getOverlaps:currentOverlaps,onResolveOverlaps:connected?resolveGardenOverlaps:null,...(contest&&!contest.entry?{addCopy:addContestCopy,submit:openContestSubmit}:{})}});
@@ -1387,9 +1398,8 @@ castGame=createCastGame({host:$('gameShell')||document.body,items,serverNow:()=>
   try{const before=state;const snap=await wallet.act({action:'pond',kind:'castStart'});serverOffset=(snap.serverNow??Date.now())-Date.now();acceptWallet(before,'');return snap.receipt?.pond?.token||snap.pond?.cast?.token||null;}
   catch(e){if(e.reason==='cast-running'&&e.details?.token)return e.details.token;showRefusal(e);return null;}finally{busy=false;}},
  cast:async tapMs=>{const r=await pondCall({action:'pond',kind:'cast',tapMs});if(!r.ok)return null;audio.play('harvest');return r.receipt?.pond||{};}});
-$('pondTool').querySelector('.tool-glyph').replaceChildren(pondPx('pond','water',2));
 $('pondTool').onclick=()=>setMode('pond');
-function syncPond(){if(!pondDock)return;const pond=currentPond();$('pondTool').hidden=!pond;if(!pond){if(mode==='pond')setMode('plant');return;}
+function syncPond(){if(!pondDock)return;const pond=currentPond();$('pondTool').hidden=!pond;if(!pond){if(mode==='pond')setMode(null);return;}
  const now=Date.now()+serverOffset,ripe=(pond.lots||[]).filter(l=>l&&(l.ripe||l.readyAt<=now)).length;$('pondReady').hidden=!ripe;$('pondReady').textContent=ripe;
  if(mode!=='pond')return;
  const owned=[...new Set(state.creatures.filter(e=>E.POND_SPECIES.has(e.species)).map(e=>e.species))],creatures=(owned.length?owned:['grindylow']).filter(sp=>CREATURE[sp]).map(sp=>{const g=petControlState({E,state,species:sp,now:logical()}),cfg=CREATURE[sp];return{species:sp,label:cfg.label,feed:cfg.feed,have:g.have,badge:g.badge,locked:g.phase==='locked',readyAt:g.phase==='eating'?g.animal.meal.readyAt:null};});
@@ -1415,21 +1425,20 @@ orchardDock=createOrchardDock({
  onBrew:()=>orchardBrewModal.open(),
  act:(command,text)=>command.kind==='harvest'?serverClaim(command,null).then(r=>{if(r.ok){audio.play(r.receipt?.orchard?.golden?.length?'levelUp':'harvest');message(orchardHarvestSummary(r.receipt?.orchard)||orchardHarvestText(r.receipt?.orchard?.items)||text);}}):run(null,text,command),
 });
-$('orchardTool').querySelector('.tool-glyph').replaceChildren(pondPx('seed','sow',2));
 function edgeTodo(){return !activeTourSnapshot&&connected&&walletReady?edgeProgress(wallet.snapshot?.edge,state.level):null;}
 $('orchardTool').onclick=()=>{const todo=edgeTodo();if(!todo)return setMode('orchard');workTrays?.selectBuild(todo.next);setMode('build');};
-function syncOrchard(){if(!orchardDock)return;const orchard=currentOrchard(),todo=edgeTodo();$('orchardTool').hidden=!orchard&&!todo;if(!orchard){$('orchardReady').hidden=!todo;$('orchardReady').textContent=todo?.text||'';if(mode==='orchard')setMode('plant');return;}
+function syncOrchard(){if(!orchardDock)return;const orchard=currentOrchard(),todo=edgeTodo();$('orchardTool').hidden=!orchard&&!todo;if(!orchard){$('orchardReady').hidden=!todo;$('orchardReady').textContent=todo?.text||'';if(mode==='orchard')setMode(null);return;}
  const now=Date.now()+serverOffset,ripe=orchardRipeCount(orchard,now),shakeOpen=Boolean(orchard.shake?.available);
- $('orchardReady').hidden=!ripe&&!shakeOpen;$('orchardReady').textContent=ripe?ripe:'★';
+ $('orchardReady').classList.toggle('is-ripe',Boolean(ripe||shakeOpen));$('orchardReady').hidden=!ripe&&!shakeOpen;$('orchardReady').textContent=ripe?ripe:'★';
  if(mode==='orchard')orchardDock.render({orchard,now,inventory:state.inventory,catalog:wallet.snapshot?.catalog,galleons:getGalleons()});
  if(orchardBrewModal?.dialog?.open)orchardBrewModal.render();}
 // Native touch/trackpad scrolling; a mouse wheel moves only this overflowing tray.
-for(const tray of document.querySelectorAll('.item-tray'))tray.addEventListener('wheel',event=>{
+for(const tray of document.querySelectorAll('.item-tray,.sow-seeds'))tray.addEventListener('wheel',event=>{
  const tray=event.currentTarget;if(event.ctrlKey||event.shiftKey||Math.abs(event.deltaX)>=Math.abs(event.deltaY)||tray.scrollWidth<=tray.clientWidth)return;
  event.preventDefault();tray.scrollLeft+=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?tray.clientWidth:1);
 },{passive:false});
-wizard=setupWizardUI({E,items,getState:()=>state,getSelection:()=>({selectedPlot,cells:chosen(),seed,species,mode}),getRenderer:()=>renderer,getReady:()=>loaded&&(!connected||walletReady)&&!busy,run,message,panels,camera,setMode,focusPlot,onGrantOwlReward:grantOwlReward,onClaimDailyQuest:handleClaimDailyQuest,onClaimGrandChest:handleClaimGrandChest,onClaimBonusChest:handleClaimBonusChest,getLetterGift:reopen=>missions.letterGift(reopen),onCare:careCells});
-dockControls=setupGardenControls({items,onSettings:()=>panels.show('settings'),getWeather:()=>activeTourSnapshot?.weatherMode||weatherMode});
+wizard=setupWizardUI({E,items,getState:()=>state,getSelection:()=>({selectedPlot,cells:chosen(),seed,species,mode,sowing}),getRenderer:()=>renderer,getReady:()=>loaded&&(!connected||walletReady)&&!busy,run,message,panels,camera,setMode,focusPlot,onGrantOwlReward:grantOwlReward,onClaimDailyQuest:handleClaimDailyQuest,onClaimGrandChest:handleClaimGrandChest,onClaimBonusChest:handleClaimBonusChest,getLetterGift:reopen=>missions.letterGift(reopen)});
+dockControls=setupGardenControls({items,getWeather:()=>activeTourSnapshot?.weatherMode||weatherMode});
 dockControls.refresh();
 // Owner 16/11/2026: the garden opens close on Hagrid (the whole-garden view is the house button).
 refresh();frameHagrid();touchGardenDay();
@@ -1487,7 +1496,7 @@ renderPetCareButtons(items);
 $('seedOptionsButton').onclick=()=>$('seedOptions').showModal();
 $('closeSeedOptions').onclick=()=>$('seedOptions').close();
 closeOnBackdrop($('seedOptions'));
-$('dockToggle').onclick=()=>{const collapsed=document.body.classList.toggle('dock-collapsed');$('dockToggle').setAttribute('aria-expanded',String(!collapsed));$('dockToggle').setAttribute('aria-label',collapsed?'Mở khay thao tác':'Thu gọn khay thao tác');};
+for(const done of document.querySelectorAll('.tray-done'))done.onclick=()=>setMode(null);
 
 const profileUI=setupProfile(message,()=>{$('levelButton').focus();panels.show('profile');});$('avatarButton').onclick=()=>panels.show('profile');
 
@@ -1503,6 +1512,7 @@ function focusDecor(row){const decorations=currentDecorations(),spot=row.isDefau
 function openDecoration(item,returnFocus=document.activeElement){if(!connected||!walletReady)return;const fullItem={...(decorAssets.get(item.id)||{}),...item};showDecorationPlacement({item:fullItem,map,assetOf:id=>decorAssets.get(id),getState:()=>state,getStage:()=>renderer?.growthStage?.(),getDecorations:currentDecorations,getDynamicObstacles:activeDynamicObstacles,preview:value=>{previewDecoration=value;draw();},camera,iso,setTapHandler:fn=>{mapTap=fn;},toWorld:(x,y)=>{const c=$('world');return clientToWorld(x,y,c.getBoundingClientRect(),map.width,map.height);},onPlace:async(itemId,at,facing='default')=>{if(busy)throw Error('Đang xử lý thao tác khác.');busy=true;try{const before=state,prior=structuredClone(currentDecorations()??{});localDecorRotations[itemId]=facing;persistPrefs();audio.play('rotate');recordFestivalAction('rotate');wizard?.recordQuestAction?.('rotate');await wallet.act({action:'placeDecoration',...decorPlaceFields(prior,itemId,at,facing)});const angleLabel=facing==='right'?'Góc nhìn qua phải':'Góc hiện tại';acceptWallet(before,'');offerDecorUndo(prior,itemId,!at?'Đã cất '+fullItem.label+'.':`Đã đặt ${fullItem.label} · ${angleLabel}.`);}catch(e){if(e.definitive){try{await wallet.read();acceptWallet(state,'');}catch{}}throw e;}finally{busy=false;}},onClose:()=>{draw();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});}});}
 $('shopButton').onclick=()=>openStore();$('suppliesButton').onclick=()=>openStore();bindGoalPress($('nextGoal'));
 if(qa)window.__HAGRID_GARDEN_QA__={
+ rowPoint:(plot,cell=1)=>{const p=map.plots[plot];return worldToClient(iso(p.col+cell%3,p.row+Math.floor(cell/3)));}, // where to tap a plot's cell
  getWorldSnapshot:()=>({order:renderer?.order(),loaded:renderer?.loaded,missing:renderer?.missing,stage:renderer?.growthStage(),animations:renderer?.animations()}),
  getSnapshot:()=>({clock:lastClock,loaded,walletReady,atmosphereMode,weatherMode,eventMode,keeperTitle:currentKeeperTitle().badge,totalAffinity:currentAffinitySummary().totalAffinityLevels,activeTourId:activeTourSnapshot?.tour?.id||null,soundEnabled:audio.enabled,supplies:currentSupplies(),storageKey:gardenStorage.storageKey,state:{...state,decorations:currentDecorations(),decorationRotations:{...(state?.decorationRotations||{}),...earnedDecorRotations},creatureFacings:currentCreatureFacings(),creatureAffinities:currentCreatureAffinities()}}),
  openDecorPlacement:id=>{const item=decorAssets.get(id);if(item)openDecoration(item);},
@@ -1543,9 +1553,8 @@ if(qa)window.__HAGRID_GARDEN_QA__={
 };
 
 // Server «care»: each growing crop on the row ripens a quarter of its grow time sooner, 3 times a day.
-// Both «Chăm» buttons (crop context and the «Gieo & chăm» sheet) send this server «care».
 function careCells(cells){const growing=cells.filter(i=>state.plots[selectedPlot].slots[i]);renderer?.animate('care',{plot:selectedPlot,cells:growing});wizard?.recordQuestAction?.('care');if(!connected){audio.play('care');guideEvent('care');message('Đã chăm cây.');return;}if(careLeft()<1){message('Hôm nay đã chăm đủ 3 lượt; mai bác Hagrid lại nhờ nhé.');return;}return run(null,'Đã chăm cây · hàng này chín sớm hơn 1/4 thời gian (còn '+Math.max(0,careLeft()-1)+' lượt chăm hôm nay).',{action:'care',plotIndex:selectedPlot,cells});}
-$('cropCareButton').onclick=()=>{$('seedOptions').close();return careCells(chosen());};
+$('cropCareButton').onclick=()=>careCells(chosen());
 $('petButton').onclick=()=>{handlePetCreature(species);};
 
 // Cuộc thi Giáng Sinh: a submitted, closed or someone's entry garden is shown in the visit view (read only, no dock).
@@ -1563,17 +1572,22 @@ function saveGardenCache(){if(contest||!wallet?.host)return;clearTimeout(cacheTi
 function acceptWallet(before,text,showLevelChange=true){state=wallet.snapshot.garden.progression;const first=!walletReady;walletReady=true;if(first)adoptServerScene();syncGardenTitleReadout();syncDaily();syncFireNotice();syncDuty();syncXmas();syncSkills();if(walletFresh){syncHelpers(text);saveGardenCache();}const juiceEvents=renderer?.react?.(before,state)||[];refresh();if(showLevelChange)showRewards(before,state,juiceEvents);panels?.refresh();if(showLevelChange&&state.level>before.level)celebrate(before.level,state.level);$('walletValue').textContent=num(wallet.snapshot.wallet.spendable);$('galleonCounter').hidden=false;syncSupplies();const p=wallet.snapshot.profile;$('playerName').textContent=p.username||'Thành viên thử nghiệm';$('avatarButton').title=WALLET_TEXT.avatar;if(avatarSrc(p.avatarUrl)){$('avatarGlyph').replaceChildren(el('img',{src:avatarSrc(p.avatarUrl),onerror:e=>e.target.remove(),alt:'Avatar '+(p.username||'thành viên'),style:'width:28px;height:28px;border-radius:50%;object-fit:cover'}));}$('levelButton').title=WALLET_TEXT.title;missions.sync();hagridWork.sync();elfCare?.sync();quickSkills?.sync();endgamePanel?.sync();const readySkills=(wallet.snapshot?.skills?.creatures||[]).filter(c=>!c.passive&&!c.blocked&&c.left>0).length+(wallet.snapshot?.skills?.norbert&&!wallet.snapshot.skills.norbert.blocked&&wallet.snapshot.skills.norbert.left>0?1:0);if($('quickSkillsButton')){$('quickSkillsButton').hidden=false;$('quickSkillsButton').textContent=readySkills>0?`Nhờ thú (${readySkills})`:'Nhờ thú';}const elfText=elfShiftText(wallet.snapshot.receipt?.elfJobs);if(text||elfText)message([text,elfText].filter(Boolean).join(' · '));if(!tutorialChecked&&walletFresh)setupTutorial();if(contest)syncContest();}
 if(connected){
  const badge=el('div',{class:'emulator-badge',text:WALLET_TEXT.badge});badge.hidden=!WALLET_TEXT.badge;$('gameShell').append(badge);
- const boost=button('Nước phép',()=>{$('seedOptions').close();return run(null,'Đã tưới nước phép cho hàng đang chọn.',{action:'boost',plotIndex:selectedPlot,cells:chosen()});},{id:'boostButton',disabled:true});$('cropCareButton').after(boost);$('dockBoost').onclick=()=>boost.click();
+ const careTile=(icon,label,onclick,attrs)=>{const b=button('',onclick,attrs);b.append(pixelIcon(icon),el('span',{text:label}));return b;};
+ const boost=careTile('boost','Nước phép',()=>run(null,'Đã tưới nước phép cho hàng đang chọn.',{action:'boost',plotIndex:selectedPlot,cells:chosen()}),{id:'boostButton',disabled:true});
  // Nước suối thần: the whole selected plot ripens and is harvested in one go (server action `spring`).
- const spring=button('Suối thần',()=>{$('seedOptions').close();return run(null,'Nước suối thần: cả thửa chín và đã gặt.',{action:'spring',plotIndex:selectedPlot});},{id:'springButton',disabled:true});boost.after(spring);
+ const spring=careTile('water','Suối thần',()=>run(null,'Nước suối thần: cả thửa chín và đã gặt.',{action:'spring',plotIndex:selectedPlot}),{id:'springButton',disabled:true});
  // Owner 18/11/2026 (member idea): «Phân bón trăng đóng gói» on a tired plot takes one vụ off, once a plot a day (garden-soil-core).
- const fertilize=button('Bón phân trăng',()=>{$('seedOptions').close();return run(null,'Đã bón phân trăng: đất thửa bớt mệt.',{action:'fertilize',plotIndex:selectedPlot});},{id:'fertilizeButton',hidden:true});spring.after(fertilize);const soilGuide=button('Hướng dẫn đất mệt',()=>{$('seedOptions').close();openSoilGuide('soil',keepsakeView());},{id:'soilGuideButton',hidden:true});fertilize.after(soilGuide);
+ const fertilize=careTile('plot','Bón phân',()=>{$('seedOptions').close();return run(null,'Đã bón phân trăng: đất thửa bớt mệt.',{action:'fertilize',plotIndex:selectedPlot});},{id:'fertilizeButton',hidden:true});const soilGuide=careTile('book','Đất mệt',()=>{$('seedOptions').close();openSoilGuide('soil',keepsakeView());},{id:'soilGuideButton',hidden:true,title:'Hướng dẫn đất mệt'});
  // Level-500 P4 (wallet only): Mưa suối thần harvests the whole garden; Phúc Lạc Dược runs 2 hours.
- const premium=(id,label,done,extra=()=>({}),sheet='seedOptions')=>{const b=button(label,()=>{$(sheet)?.close();return run(null,done,{action:'usePremium',itemId:id,...extra()});},{id:'premium-'+id,disabled:true,'data-label':label});b.hidden=true;return b;};
- spring.after(premium('spring_rain','Mưa suối thần','Mưa suối thần: cả vườn chín và đã gặt.'),premium('felix_felicis','Phúc Lạc Dược','Đã uống Phúc Lạc Dược: XP ×1,5 trong 2 giờ.'));
+ const premium=(id,label,done,extra=()=>({}))=>{const b=button(label,()=>{$('seedOptions').close();return run(null,done,{action:'usePremium',itemId:id,...extra()});},{id:'premium-'+id,disabled:true,'data-label':label});b.hidden=true;return b;};
+ const rain=premium('spring_rain','Mưa thần','Mưa suối thần: cả vườn chín và đã gặt.'),felix=premium('felix_felicis','Phúc Lạc','Đã uống Phúc Lạc Dược: XP ×1,5 trong 2 giờ.');
+ for(const [b,art]of [[rain,'spring_rain'],[felix,'felix_felicis']])b.replaceChildren(visualItemIcon(items,art,{size:32}),el('span',{text:b.dataset.label}));
+ $('cropCareButton').after(boost,spring,rain,felix,fertilize,soilGuide);
+ // Not tied to a growing row: they follow into «Cách gieo» while seeds are being sown.
+ placeCare=care=>{const host=care?$('sowRow'):document.querySelector('#seedOptions .sheet-care');if(fertilize.parentNode!==host)host.append(rain,felix,fertilize,soilGuide);if(!care)spring.hidden=true;boost.hidden=$('cropCareButton').hidden;};
  // Nước phép on the meal the selected creature is eating (server boost {species}): a quarter sooner, once per meal.
  const mealBoost=button('Nước phép',()=>{return run(null,'Đã tưới nước phép: bữa ăn xong sớm hơn 1/4.',{action:'boost',species});},{id:'mealBoostButton',disabled:true});$('affinityButton').after(mealBoost);
- mealBoost.after(premium('prime_meal','Bữa thượng hạng','Bữa ăn xong ngay.',()=>({species}),null),premium('skele_gro','Mọc Xương','Thuốc Mọc Xương: thêm 3 bữa vào đường trưởng thành.',()=>({species}),null),premium('pen_feast','Tiệc chuồng','Tiệc chuồng: mọi sinh vật xong bữa.',()=>({}),null));
+ mealBoost.after(premium('prime_meal','Bữa thượng hạng','Bữa ăn xong ngay.',()=>({species})),premium('skele_gro','Mọc Xương','Thuốc Mọc Xương: thêm 3 bữa vào đường trưởng thành.',()=>({species})),premium('pen_feast','Tiệc chuồng','Tiệc chuồng: mọi sinh vật xong bữa.',()=>({})));
  const retryCard=el('div',{id:'walletRetryCard',class:'wallet-retry-card',role:'alert',hidden:true});
  $('gameShell').append(retryCard);
  const finishBoot=(note)=>{walletFresh=true;retryCard.hidden=true;badge.classList.remove('is-retry');badge.textContent=WALLET_TEXT.badge;badge.hidden=!WALLET_TEXT.badge;acceptWallet(state,note,false);if(contest&&!activeTourSnapshot){setMode('build');workTrays?.selectDecor(null);}applyInitialView();};
@@ -1606,17 +1620,3 @@ if(connected){
  // (queued first, so every action waits for it) brings the real one; letters and the tutorial wait for that one.
  if(!contest)wallet.host?.('garden-cache').then(c=>{const s=c?.snapshot;if(walletReady||c?.v!==GARDEN_CACHE_FORMAT||!Number.isFinite(c.savedAt)||!s)return;if(Number.isFinite(s.serverNow))s.serverNow+=Date.now()-c.savedAt;if(wallet.seed?.(s))acceptWallet(state,'',false);}).catch(()=>{});
 }
-
-// Compact HUD: Cửa hàng, Lễ hội, Cảnh and the camera column fold into one button.
-// Phones start folded and fold again after 12 s without a tap on those icons.
-const hudPhone=matchMedia('(max-width:599px),(max-height:450px) and (orientation:landscape)');let hudFoldTimer=0;
-function setHudCompact(on){document.body.classList.toggle('hud-compact',on);const t=$('hudToggle');t.setAttribute('aria-expanded',String(!on));t.setAttribute('aria-label',on?'Mở thêm biểu tượng':'Thu gọn biểu tượng');t.title=on?'Mở thêm':'Thu gọn';armHudFold();}
-function armHudFold(){clearTimeout(hudFoldTimer);if(hudPhone.matches&&!document.body.classList.contains('hud-compact'))hudFoldTimer=setTimeout(()=>setHudCompact(true),12000);}
-$('hudToggle').onclick=()=>{playtest.track('hud_toggle');setHudCompact(!document.body.classList.contains('hud-compact'));};
-for(const n of document.querySelectorAll('.hud-actions,.camera-tools'))n.addEventListener('pointerdown',armHudFold);
-hudPhone.addEventListener('change',()=>setHudCompact(hudPhone.matches));setHudCompact(hudPhone.matches);
-// Collapse on entry to short landscape, including phone rotation. The tray remains reopenable.
-const shortLandscape=matchMedia('(max-height:450px) and (orientation:landscape)');
-function fitLandscape(){if(shortLandscape.matches&&!document.body.classList.contains('dock-collapsed'))$('dockToggle').onclick();}
-shortLandscape.addEventListener('change',fitLandscape);
-fitLandscape();
