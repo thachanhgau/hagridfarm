@@ -1069,7 +1069,7 @@
 #gameShell .week-locked .works-stamp{grid-auto-flow:column;justify-content:center;align-items:center;gap:6px;padding:7px 0;opacity:.75}
 #gameShell .week-chests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #gameShell :is(#panel,.owl-letter) .week-chest{display:grid;grid-template-rows:44px 1fr auto;justify-items:center;align-items:center;gap:4px;min-width:0;padding:8px 4px;border:0;border-radius:12px;background:#2E5446;box-shadow:none;color:#E8F0ED;text-align:center;font:700 12px/1.2 var(--gp-body)}
-#gameShell .week-chest strong{color:#F5D69A;font-size:12px;line-height:1.25}#gameShell .week-chest small{color:#C9D6D0;font-size:12px}
+#gameShell .week-chest strong{color:#F5D69A;font-size:12px;line-height:1.25;text-wrap:balance}#gameShell .week-chest small{color:#C9D6D0;font-size:12px}
 #gameShell .week-chest-art{display:grid;place-items:center;height:44px}#gameShell .week-chest-art img{max-width:60px;height:44px;object-fit:contain;image-rendering:pixelated}
 #gameShell .week-chest.is-done{opacity:.6}
 #gameShell :is(#panel,.owl-letter) .week-chest.primary{background:#FFC36B;box-shadow:0 2px #231F2E;color:#231F2E}#gameShell .week-chest.primary :is(strong,small){color:#231F2E}#gameShell .week-chest.primary small{font-weight:900}

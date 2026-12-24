@@ -75,7 +75,7 @@ function ruleCell(view, ctx) {
  }
  if (view.rule === 'find') {
   const name = HIDDEN_NAMES[view.id];
-  return line([ctx.creature(view.id, 40)], `Đã bắt ${view.found} con ${name}`, view.spot === null ? 'Hôm nay xong rồi' : 'Hôm nay còn một con',
+  return line([ctx.creature(view.id, 40)], `Đã bắt ${view.found} con`, view.spot === null ? 'Hôm nay xong rồi' : 'Hôm nay còn một con',
    view.spot === null ? null : iconButton('map', `Đi tìm ${name}`, () => ctx.go('hidden'), {text: 'Đi tìm'}));
  }
  if (view.rule === 'crops') return line(view.crops.map(id => food(id, 36)), names(view.crops), 'Gặt được gấp đôi nông sản', iconButton('sow', 'Gieo hạt', () => ctx.go('plant', view.crops[0]), {text: 'Gieo'}));

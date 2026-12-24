@@ -1494,6 +1494,7 @@ if(qa)window.__HAGRID_GARDEN_QA__={
  getWorldSnapshot:()=>({order:renderer?.order(),loaded:renderer?.loaded,missing:renderer?.missing,stage:renderer?.growthStage(),animations:renderer?.animations()}),
  getSnapshot:()=>({clock:lastClock,loaded,walletReady,atmosphereMode,weatherMode,eventMode,keeperTitle:currentKeeperTitle().badge,totalAffinity:currentAffinitySummary().totalAffinityLevels,activeTourId:activeTourSnapshot?.tour?.id||null,soundEnabled:audio.enabled,supplies:currentSupplies(),storageKey:gardenStorage.storageKey,state:{...state,decorations:currentDecorations(),decorationRotations:{...(state?.decorationRotations||{}),...earnedDecorRotations},creatureFacings:currentCreatureFacings(),creatureAffinities:currentCreatureAffinities()}}),
  openDecorPlacement:id=>{const item=decorAssets.get(id);if(item)openDecoration(item);},
+ hiddenAt:()=>{if(!hiddenAt||!Number.isInteger(currentWeek()?.spot))return null;const [x,y]=iso(hiddenAt.col,hiddenAt.row),r=$('world').getBoundingClientRect();return [r.left+x*r.width/map.width,r.top+(y-14)*r.height/map.height];}, // «Săn tìm»: where the day's creature stands on screen
  openElfCare,
  openMoodCare, // Season 2 skill card (QA)
  openXmas:()=>{if(xmasKit)openXmas();}, // 25.0 S7 hearth panel (QA)
