@@ -24,6 +24,12 @@ Renderer đặt `pivotX, pivotY` của ảnh đúng vào điểm neo trên lư�
 
 **Chân đế phải đứng trên nền thật, đúng hướng.** Nền 1 × 3 là một dải chéo chạy theo hàng, không phải hình thoi vuông: vật dài (cổng, ghế, xe) phải vẽ dọc theo dải đó ở hướng trái và dọc theo cột ở hướng phải. Bộ kiểm lấy phần mực ở H/2 hàng dưới cùng (đế) và đòi ít nhất 70% nằm trong nền thật (dung sai 4 px).
 
+**Từ 24/12/2026 (Đợt 2 «Đúng lưới») máy tự đặt pivot.** `node garden-v05/audit-grid-fit.mjs --write` đo tâm đế từ hình
+(`ground-centre.mjs`) rồi ghi pivot sao cho tâm đế trùng tâm nền, nhưng dừng lại ở mức hình không thò quá 2 px khỏi cột W
+(luật bệ hạ 15/11/2026). Hướng phải có pivot riêng (`rightPivotX/Y`, đọc qua `facedDecorAsset`). Vòm hai trụ, xe trượt, vật có
+đuôi hay cần chìa một bên thì máy đo lạc: ghi tay vào `ground-centre-by-hand.json` kèm lý do, sau khi đã xem ảnh. Các hàng pivot
+trong bảng dưới là để dựng canvas lúc vẽ; số chạy thật là số máy ghi. Cây trồng không theo luật này: thân đứng ở tâm ô.
+
 `pivotX` luôn là **giữa** hình thoi nền: phần có màu phải cân hai bên quanh `pivotX`. Vật lệch dáng (ô nghiêng, cây cong) vẫn phải nằm trong cột W, không dời pivot ra mép để "đứng bằng gốc".
 
 ## 3. Bảng kích thước cho hình mới
@@ -87,9 +93,14 @@ Cách sửa theo loại lỗi trong [danh sách lệch](grid-fit-misfits.md):
 | Tràn ngang khỏi cột W | > 4 px một bên | vừa; > 12 px là nặng |
 | Quá cao | > min(2 W, 224) | vừa; vượt > 16 px là nặng |
 | Chân lơ lửng / lấn ô trước | đáy hình ngoài khoảng mục 2 | nặng |
-| Chân đế lệch nền (chỉ neo chân) | > 30% mực ở H/2 hàng dưới nằm ngoài nền | vừa; > 50% là nặng |
+| Tâm đế lệch tâm nền | > 3 px | nhẹ |
+| Chân đế lệch nền (neo chân, nền vuông) | > 30% mực ở H/2 hàng dưới nằm ngoài nền | vừa; > 50% là nặng |
+| Đế ngược hướng (nền dài) | đường nối hai điểm thấp nhất bên trái và bên phải dốc ngược dải ô, độ dốc > 0,3 | nặng |
 | Nhỏ so với nền | mực < 0,55 W (hình mới nhắm ≥ 0,6 W) | nhẹ |
 | Mực chạm mép canvas | 0 px trong suốt ở mép | nhẹ |
 | Mật độ ×2 | ≥ 90% khối 2×2 một màu | nặng |
+
+**Cổng:** `grid-fit.test.mjs`. Hình mới có lỗi nào ngoài `grid-fit-known.json` là hỏng; sửa xong một món thì phải gỡ nó khỏi danh
+sách. Danh sách chỉ được ngắn đi. Món vẽ ngược hướng sửa bằng `build-facing-fixes.mjs` (đổi hoặc lật hình có sẵn).
 
 Ngưỡng nằm trong `FIT` ở đầu `audit-grid-fit.mjs`. Muốn đổi thì sửa tài liệu này trước.
