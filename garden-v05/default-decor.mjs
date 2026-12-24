@@ -17,7 +17,7 @@ export function defaultDecorChoices(state) {
 // numbers); the sprite's foot stands just behind the ground's front corner (decorFootprintRect).
 // Shape names remain only for layout data compatibility; the authored raster views live in ITEM_ART.
 export const DECORATION_LAYOUT = Object.freeze({
-  'decoration-3': {col: -0.5, row: 6.5, width: 2, height: 1, shape: 'stone-border'}, // home [1, 7.5]; it stood on the cottage's ground (24/12/2026)
+  'decoration-3': {col: 1.5, row: 1.5, width: 2, height: 1, shape: 'stone-border'}, // home [3, 2.5]; it stood on the cottage's ground (24/12/2026)
   'decoration-7': {col: 5.5, row: 3.5, width: 2, height: 1, shape: 'pumpkin-garden'},
   'decoration-11': {col: 12.5, row: 3.5, width: 2, height: 1, shape: 'puffskein-nest'},
   'decoration-15': {col: 18.5, row: 3.5, width: 2, height: 1, shape: 'low-fence'},
@@ -87,7 +87,7 @@ export function pondBedRects(at, built = [], count = 0) {
 /** «Góc nghỉ» (owner 16/11/2026 «để ko che hết mấy cái hồ nhỏ», then «dời cái cây lên đây»): in the gap of the meadow's
  *  north-west treeline, behind the paddies, so its canopy overhangs none of them; no further north, or the scene's top
  *  edge (origin y 300) cuts the crown («cây bị cắt»; garden-pond-ui.test). */
-export const POND_NOOK = Object.freeze({at: Object.freeze([2.5, -7.5]), ground: Object.freeze(fixedGround('pond-nook', 2.5, -7.5))}); // cols −0.5–3.5 × rows −10.5…−6.5
+export const POND_NOOK = Object.freeze({at: Object.freeze([3, -8]), ground: Object.freeze(fixedGround('pond-nook', 3, -8))}); // cols 0–4 × rows −11…−7: off the seven paddies of «Hồ rong» too (24/12/2026)
 /** Pond beds by tier (server garden-pond-core): 4 at «Ao cá», 7 at «Hồ rong», 10 at «Hồ sâu». */
 export const pondBedCount = built => (built?.includes?.('pond_3') ? 10 : built?.includes?.('pond_2') ? 7 : built?.includes?.('pond_1') ? 4 : 0);
 

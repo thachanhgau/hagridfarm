@@ -180,9 +180,9 @@ test('Forbidden Lake is larger, stays on shore land, and clears beds, nook and i
   assert.deepEqual(size,[11,8]);assert.ok(size[0]*size[1]>=54*1.6,'at least 60% more ground');
   assert.ok(rect.c0>=L.col&&rect.c1<=L.right&&rect.r0>=L.rowTop&&rect.r1<=L.rowBottom);
   assert.equal((rect.c0+rect.c1)/2,20.5,'approach remains centred');assert.ok(L.rowBottom-rect.r1>=3,'front path stays clear');
-  assert.ok(disjoint(rect,decorFootprintRect(...POND_NOOK.at,POND_NOOK.footprint)),'nook must clear enlarged shore');
-  for(const b of pondBedRects(at,built,10)){assert.ok(disjoint(rect,b),'paddies must stay outside lake');assert.ok(disjoint(decorFootprintRect(...POND_NOOK.at,POND_NOOK.footprint),b),'nook stays off the paddies');}
-  assert.ok(rect.c0-decorFootprintRect(...POND_NOOK.at,POND_NOOK.footprint).c1>=2,'nook stands clear of the lake woodland');
+  assert.ok(disjoint(rect,POND_NOOK.ground),'nook must clear enlarged shore');
+  for(const b of pondBedRects(at,built,10)){assert.ok(disjoint(rect,b),'paddies must stay outside lake');assert.ok(disjoint(POND_NOOK.ground,b),'nook stays off the paddies');}
+  assert.ok(rect.c0-POND_NOOK.ground.c1>=2,'nook stands clear of the lake woodland');
   if(first)assert.deepEqual(rect,first,'upgrading does not move the lake');first=rect;
  }
 });
@@ -191,10 +191,11 @@ test('willow nook overhangs no paddy and keeps off the col-7.5 path (owner 16/11
  const {POND_NOOK,pondBedRects}=await import('./default-decor.mjs'),{decorFootprintRect}=await import('./decor-runtime.mjs');
  const {POND_SCENERY:POND_ART}=await import('./pond-art.mjs'),{inPondLand}=await import('./garden-growth.mjs');
  const art=POND_ART['pond-nook'],half=Math.max(art.pivotX,art.width-art.pivotX)/32,[c,r]=POND_NOOK.at; // 32 px per screen column
- for(const b of pondBedRects(null,['pond_3'],10))for(const bc of [b.c0,b.c1])for(const br of [b.r0,b.r1])assert.ok(Math.abs(bc-br-(c-r))>=half||bc+br>c+r||bc+br<c+r-art.pivotY/16,'canopy clears every paddy'); // 16 px per screen row
- const rect=decorFootprintRect(...POND_NOOK.at,POND_NOOK.footprint);
+ for(const n of [4,7,10])for(const b of pondBedRects(null,['pond_1','pond_2','pond_3'],n))for(const bc of [b.c0,b.c1])for(const br of [b.r0,b.r1])assert.ok(Math.abs(bc-br-(c-r))>=half||bc+br>c+r||bc+br<c+r-art.pivotY/16,'canopy clears every paddy'); // 16 px per screen row
+ const rect=POND_NOOK.ground;
  assert.ok(rect.c1<=7,'clear of the col-7.5 path');
- assert.ok(inPondLand(c,r)&&rect.r0>=-13.5,'foot on the shore meadow, behind the paddies');
+ assert.ok(inPondLand(rect.c1,rect.r1)&&rect.r0>=-13.5,'its front corner on the shore meadow, behind the paddies');
+ for(const n of [4,7,10])for(const b of pondBedRects(null,['pond_1','pond_2','pond_3'],n))assert.ok(b.c0>=rect.c1||b.r0>=rect.r1,'stands on no paddy');
  const scene=JSON.parse((await import('node:fs')).readFileSync(new URL('./scene-data.json',import.meta.url)));
  assert.ok(scene.origin.y+(c+r)*16-art.pivotY+art.bounds.y>=0,'crown inside the scene top (owner «cây bị cắt»)');
 });

@@ -65,11 +65,11 @@ test('large pieces: the whole footprint counts, turned with the facing, off path
   assert.equal(at(-4, 1), '');
   assert.match(at(-3, 1, {itemId: 'sp_buckbeak_pumpkins'}), /rào/);
   // A placed Knight Bus reaches back along the rows in its default view; turned right, it lies along the columns.
-  const bus = {owned: ['sp_knight_bus'], placements: ['sp_knight_bus'], positions: {sp_knight_bus: [-2, 4]}, rotations: {}};
+  const bus = {owned: ['sp_knight_bus'], placements: ['sp_knight_bus'], positions: {sp_knight_bus: [5, 24]}, rotations: {}};
   const near = (col, row, rotations) => decorSpotProblem(col, row, {map: scene, stage: last, state: {decorations: []}, decorations: {...bus, rotations}, itemId: 'decor_mandrake_planter'});
-  assert.match(near(-2, 2, {}), /Chồng/);
-  assert.equal(near(-2, 2, {sp_knight_bus: 'right'}), '');
-  assert.match(near(-3, 3, {sp_knight_bus: 'right'}), /Chồng/);
+  assert.match(near(5, 22, {}), /Chồng/);
+  assert.equal(near(5, 22, {sp_knight_bus: 'right'}), '');
+  assert.match(near(4, 23, {sp_knight_bus: 'right'}), /Chồng/);
 });
 
 test('every footprint snaps onto whole cells, in both views, for bought pieces and garden defaults', () => {
@@ -137,7 +137,7 @@ test('full garden: no footprint covers a plot, pen, scenery or another piece, an
   const full = {plots: Array(18).fill({}), built: scene.pens.map(p => p.id), decorations: []};
   const check = (id, col, row, decorations = {}) => decorSpotProblem(col, row, {map: scene, stage: last, state: full, decorations, itemId: id, asset: assetOf(id), iso, assetOf});
   assert.match(check('hw_caramel_apple_cart', 9, 11), /thửa/);
-  assert.match(check('sp_vanishing_cabinet', -2.5, 5), /lều/);
+  assert.match(check('sp_vanishing_cabinet', -2, 5), /Lều/);
   const placed = {owned: ['sp_sorting_hat'], placements: ['sp_sorting_hat'], positions: {sp_sorting_hat: [5, 23]}};
   assert.equal(check('sp_sorting_hat', 5, 23), '');
   // Footprints touch but do not overlap: allowed, the renderer draws the front piece over the back one.
@@ -164,7 +164,7 @@ test('Bờ hồ meadow takes decorations once the pond is dug, off the lake, pad
   assert.notEqual(on(13, -2, last), '', 'no meadow before the pond');
   assert.match(on(20, -8), /hồ/);
   assert.match(on(7, -10), /ruộng nước/);
-  assert.match(on(4.5, -9), /cảnh vật/);
+  assert.notEqual(on(4, -9), '', 'the willow nook at the forest edge');
   assert.match(on(13, -0.5), /rào/);
 });
 

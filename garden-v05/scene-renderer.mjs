@@ -1962,7 +1962,7 @@ export async function createGarden(canvas, options = {}) {
     }
   }
 
-  let lastOrder = [];
+  let lastOrder = [], lastObjects = [];
   let merSwimNow = null, shelfNow = null, gnomeHits = [], nightHits = [], lastPumpkin = null, lastWorks = null, lastGuest = null, lastHidden = null, interactiveDecor = [], interactiveEarnedDecor = [], interactiveKeepsakes = [], interactivePond = [], interactiveOrchard = [], interactiveActors = [], sceneryVisible=true, reactionUntil=0;
   let lastBuiltPlotCount = 0;
   // Owner 18/11/2026 (level 200): plots and pens put away (decorations.storedBuildings) are not drawn at all, so
@@ -2414,8 +2414,8 @@ export async function createGarden(canvas, options = {}) {
     interactivePond=objects.filter(o=>o.kind==='pond'||o.kind==='pond-paddy');
     interactiveOrchard=objects.filter(o=>o.type==='prop'&&String(o.id).startsWith('orchard-'));
     interactiveActors=objects.filter(o=>o.item?.kind==='creature'&&!o.hidden).map(o=>({species:o.species,xy:[o.xy[0]+(o.drift||0),o.xy[1]+(o.hop||0)],asset:o.asset,facing:o.facing,authoredFacing:o.authoredFacing,affinityLevel:o.affinityLevel,guest:o.guest===true}));
-    lastOrder = objects.map((object) => ({id: object.id ?? object.species, x: object.xy?.[0] ?? 0, y: object.xy?.[1] ?? 0, type: object.type, species: object.species,
-      kind: object.kind, ground: object.ground, facing: object.facing, asset: object.picture ?? (object.kind === 'decoration' ? earnedDecorArt(object.id, object.facing) : object.asset)})); // read by overlap.test.mjs
+    lastOrder = objects.map((object) => ({id: object.id ?? object.species, x: object.xy?.[0] ?? 0, y: object.xy?.[1] ?? 0, type: object.type, species: object.species}));
+    lastObjects = objects;
     // A decoration drawn over a creature standing behind it fades, so the creature stays visible (owner 17/11/2026:
     // «tượng che mất con vong mã»): sprite boxes from pivot + bounds, faded when it covers over 15 % of the creature.
     const spriteBox = (object) => {
@@ -2622,6 +2622,8 @@ export async function createGarden(canvas, options = {}) {
     react: (before, after, options = {}) => animation.react(before, after, options),
     animations: () => animation.events(),
     order: () => lastOrder,
+    // What stood on the last frame, in drawing order: ground, picture and grid point (audit-overlaps.mjs).
+    standing: () => lastObjects.map((o) => ({id: o.id ?? o.species, kind: o.kind, species: o.species, ground: o.ground, rect: o.rect, at: o.xy && worldToGrid(...o.xy, map), asset: o.picture ?? (o.kind === 'decoration' ? earnedDecorArt(o.id, o.facing) : o.asset)})),
     gridMetrics: () => gardenObjectMetrics(map,motion,[...decorAssets.values()],DECORATION_LAYOUT),
     growthBounds: () => stageWorldBounds(map, currentStage),
     fitBounds: (narrow) => fitBounds(map, currentStage, narrow),

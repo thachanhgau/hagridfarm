@@ -21,7 +21,6 @@ const {pondBedCount} = await import('./default-decor.mjs');
 const {sceneryGroundRect} = await import('./garden-object-metrics.mjs');
 const {createGarden} = await import('./scene-renderer.mjs');
 const E = await import('./progression-engine.mjs');
-const {worldToGrid} = await import('./garden-grid.mjs');
 const {rectsOverlap} = await import('./decor-runtime.mjs');
 const {RESERVED_ZONES, groundRect} = await import('./garden-spatial-registry.mjs');
 const {decorSpotProblem} = await import('./decor-placement-ui.mjs');
@@ -115,12 +114,12 @@ export async function gardenThings(level, season) {
   map.plots.slice(0, state.plots.length).forEach((p, i) => things.push({id: `plot_${i + 1}`, ground: groundRect('plot', p, map)}));
   map.pens.filter(p => state.built.includes(p.id)).forEach(p => things.push({id: p.id, ground: groundRect('pen', p, map)}));
   const tier = ['pond_1', 'pond_2', 'pond_3'].filter(id => state.built.includes(id)).length, drawn = new Set();
-  for (const o of garden.order()) {
+  for (const o of garden.standing()) {
     if (FLAT.has(o.kind) || o.kind === 'elf' && !ZONE_OF[o.id]) continue; // gia tinh walk round what stands
     const {asset, ground = o.ground, flip = false, zone = null} = pictureOf(o, tier);
     if (!asset?.file) {if (ground ?? o.rect) things.push({id: o.id, kind: o.kind, ground: ground ?? o.rect}); continue;}
     const file = season.snow && winterKit.WINTER_ART[asset.file] || asset.file;
-    things.push({id: o.id, kind: o.kind, zone, ground, flip, at: worldToGrid(o.x, o.y, map), asset: {...asset, file}});
+    things.push({id: o.id, kind: o.kind, zone, ground, flip, at: o.at, asset: {...asset, file}});
     drawn.add(zone);
   }
   // A zone kept free for one season holds nothing in the others; the pumpkin yard is always there.

@@ -22,8 +22,6 @@
  "decoration-67": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"},
  "decoration-83": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"},
  "decoration-91": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"},
- "pond": {"rules":["tâm-đế-lệch"],"why":"Đợt 3: bảng chân đế công trình"},
- "hut": {"rules":["tâm-đế-lệch","tràn-ngang"],"why":"Đợt 3: bảng chân đế công trình"},
  "gardener_friend": {"rules":["tràn-ngang"],"why":"Nhân vật, đứng một điểm; đèn cầm tay chìa ra"},
  "keepsake_bowtruckle": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"},
  "keepsake_crup": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"},
@@ -41,7 +39,6 @@
  "keepsake_unicorn": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"},
  "keepsake_merfolk": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"},
  "keepsake_fairy": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"},
- "hero-halloween": {"rules":["tâm-đế-lệch","tràn-ngang"],"why":"Đợt 3: cổng rộng hơn nền 2×2"},
  "silverkelp": {"rules":["chân-lơ-lửng"],"why":"Rong mọc từ mặt nước, chân ở mực nước"},
  "bubotuber": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"},
  "flitterbloom": {"rules":["nhỏ-so-với-nền"],"why":"Hình nhỏ hơn ô, đứng đúng giữa nền"}

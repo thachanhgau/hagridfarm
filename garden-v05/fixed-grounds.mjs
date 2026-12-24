@@ -1,7 +1,7 @@
 // The one table of ground under everything the garden itself puts down: cottage, greenhouse, ponds, festival gateways, the week's
 // works, visitors (Đại tu Đợt 3, 24/12/2026). Drawing order, placement, festival props and the audits all read it, so a size is
 // never written twice. Sizes are whole cells [rows, cols], the smallest that hold what the machine measured on the picture
-// (audit-overlaps.mjs, `measured`); overlap.test.mjs fails when a picture outgrows its row here.
+// (audit-overlaps.mjs); overlap.test.mjs fails when a picture outgrows its row here.
 // `lift`: cells the ground's centre lies up the screen from the point the thing is placed at (0 = placed by its centre).
 export const FIXED_GROUNDS = Object.freeze({
   hut: {size: [4, 4], lift: 0.5},

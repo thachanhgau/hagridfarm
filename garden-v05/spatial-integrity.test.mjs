@@ -50,7 +50,7 @@ test('update guard: zero pairwise overlap among all structural plots, pens, keep
   const built = ['pond_1', 'pond_2', 'pond_3'];
   fixed.push({id: 'pond:lake', rect: decorFootprintRect(...pondHome(null, built), pondFootprint(built), POND_FACING)});
   pondBedRects(null, built, 10).forEach((r, i) => fixed.push({id: `pond:bed:${i}`, rect: r}));
-  fixed.push({id: 'pond:nook', rect: decorFootprintRect(...POND_NOOK.at, POND_NOOK.footprint)});
+  fixed.push({id: 'pond:nook', rect: POND_NOOK.ground});
 
   const clashes = [];
   for (let i = 0; i < fixed.length; i++) {

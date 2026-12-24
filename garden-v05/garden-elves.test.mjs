@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {fixedGround} from './fixed-grounds.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {ELVES, NORBERT, elfFiles, elfPose, elfObjects, elfLine, elfShiftText} from './garden-elves.mjs';
@@ -75,7 +76,8 @@ test('elves walk the aisles: never on a plot or a fixed piece, and standing they
   const fixed = [
     ...Object.values(DECORATION_LAYOUT).map((d) => [d.col, d.row, d.col + d.width, d.row + d.height]),
     ...[1, 8].flatMap((r) => [6, 13, 19].map((c) => cell(c, r))), // festivalObjects spots in stage 1
-    cell(9, 2, 2, 1), cell(-2, 8), cell(1, 8), cell(2.5, -1, 2, 2), cell(0, 4, 3, 3), // hero, Hagrid, owl, greenhouse, hut
+    cell(-2, 8), cell(1, 8), cell(2.5, -1, 2, 2), // Hagrid, owl, greenhouse
+    ...[['hero-yule', 8.5, 1.5], ['hero-halloween', 8.5, 1], ['hut', 0, 4]].map((g) => fixedGround(...g)).map((g) => [g.c0, g.r0, g.c1, g.r1]),
   ];
   const inside = (c, r, [c0, r0, c1, r1], m) => c > c0 - m && c < c1 + m && r > r0 - m && r < r1 + m;
   const feetClear = (id, c, r) => {

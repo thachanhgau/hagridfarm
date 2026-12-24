@@ -19,7 +19,7 @@ test('no picture is off its cells outside the known list', () => {
 test('the known list only gets shorter', () => {
   const fixed = Object.entries(KNOWN).flatMap(([id, {rules}]) => rules.filter(rule => !found.get(id)?.has(rule)).map(rule => `${id}: ${rule}`));
   assert.deepEqual(fixed, [], 'fixed: take it out of grid-fit-known.json and lower the number below');
-  assert.ok(Object.keys(KNOWN).length <= 46, 'a new picture is drawn to fit, not added to the list');
+  assert.ok(Object.keys(KNOWN).length <= 43, 'a new picture is drawn to fit, not added to the list');
   for (const [id, {why}] of Object.entries(KNOWN)) assert.ok(why, id);
 });
 
