@@ -104,3 +104,14 @@ Cách sửa theo loại lỗi trong [danh sách lệch](grid-fit-misfits.md):
 sách. Danh sách chỉ được ngắn đi. Món vẽ ngược hướng sửa bằng `build-facing-fixes.mjs` (đổi hoặc lật hình có sẵn).
 
 Ngưỡng nằm trong `FIT` ở đầu `audit-grid-fit.mjs`. Muốn đổi thì sửa tài liệu này trước.
+
+## 7. Cảnh cố định: một bảng nền, đếm chỗ đè bằng hình thật (Đợt 3 «Hết chồng hình», 24/12/2026)
+
+- Nền của lều, nhà kính, bác Hagrid, Fang, trạm cú, ao, bụi rừng, góc nghỉ, cổng lễ hội, công trình và khách nằm ở **một chỗ**:
+  `garden-v05/fixed-grounds.mjs`. Vẽ, đặt đồ, đồ lễ hội và hai bộ kiểm đều đọc bảng này. Thêm cảnh cố định thì thêm một dòng ở đó.
+- `node garden-v05/audit-overlaps.mjs` (2 giây) dựng vườn bằng chính renderer ở cấp 1, 10, 24, 48, 72, 100, 110, 260, 500, năm mùa,
+  đo mực của ảnh thật rồi in từng cặp đè. **Nền thật** = nền khai báo, nới ra ở chỗ mực thò khỏi khối trên nền quá 0,25 ô.
+- **Cổng:** `overlap.test.mjs`. Hỏng khi có một cặp đè, khi một hình lớn hơn nền của nó, hoặc khi một loại vật mới đứng trong vườn
+  mà không khai nền. Chỉ bác Hagrid (cây đèn cầm tay) và bờ hồ (dải một ô chừa quanh hồ) được thò, có ghi lý do trong bài kiểm.
+- Sửa nền lều, nhà kính hay góc nghỉ thì sửa cả `functions/games/garden-spatial-zones.json` ở HPVNN;
+  `functions/test/garden-spatial-v27.test.js` so hai bên.

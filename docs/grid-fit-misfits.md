@@ -2,7 +2,7 @@
 
 Tạo bởi `node garden-v05/audit-grid-fit.mjs` theo [guideline khớp ô](grid-fit-guideline.md). Số đo là pixel thế giới ở zoom 1, đo từ phần có màu (alpha > 0) của file đang chạy trong game. Không sửa tay file này.
 
-Đã đo 375 món (689 hình, tính cả hai hướng xoay). Lệch: **46 món** — nặng 6, vừa 5, nhẹ 35. Đạt: 329.
+Đã đo 375 món (689 hình, tính cả hai hướng xoay). Lệch: **43 món** — nặng 4, vừa 5, nhẹ 34. Đạt: 332.
 
 Cột «Tạo lại»: canvas rộng × cao, pivot (x, y) = điểm chân, khung mực tối đa rộng × cao. Vẽ lại hoặc xuất lại từ master ở kích thước đó; không thu nhỏ ảnh đã xuất. «Hoặc nền» là nền nhỏ nhất vừa hình hiện tại, chỉ dùng khi chủ dự án muốn giữ nguyên hình (đổi catalog + server, không áp cho save cũ).
 
@@ -39,13 +39,11 @@ Cột «Tạo lại»: canvas rộng × cao, pivot (x, y) = điểm chân, khung
 | nhẹ | Tủ trưng bày đồ Đào mỏ nhặt `decoration-27` | 2×1 · 96×48 | 48×80 · 96×112 · (48,103) | chỉ phủ 50% bề ngang nền (hướng trái). Hình nhỏ hơn ô, đứng đúng giữa nền | vẽ to hơn (tuỳ chọn) | 96×128 · (48,112) · ≥ 58×97 | — |
 | nhẹ | Giàn dây leo cạnh ao `decoration-47` | 2×1 · 96×48 | 48×69 · 96×112 · (48,105) | chỉ phủ 50% bề ngang nền (hướng trái). Hình nhỏ hơn ô, đứng đúng giữa nền | vẽ to hơn (tuỳ chọn) | 96×112 · (48,96) · ≥ 58×83 | — |
 
-## Công trình và cảnh cố định — 3 món
+## Công trình và cảnh cố định — 1 món
 
 | Mức | Món | Nền (ô · px) | Hình hiện tại (mực · canvas · pivot) | Lỗi | Cách sửa | Tạo lại: canvas · pivot · khung mực | Hoặc nền |
 |---|---|---|---|---|---|---|---|
-| nặng | Lều Hagrid `hut` | 3×3 · 192×96 | 248×200 · 256×224 · (128,216) | tâm-đế-lệch 73; tràn trái 28, phải 28 px. Đợt 3: bảng chân đế công trình | vẽ nhỏ lại | 192×208 · (96,160) · ≤ 184×148 | — |
 | vừa | Bác Hagrid `gardener_friend` | 1×1 · 64×32 | 75×91 · 112×140 · (52,117) | tràn trái 6, phải 5 px. Nhân vật, đứng một điểm; đèn cầm tay chìa ra | vẽ nhỏ lại | 64×96 · (32,80) · ≤ 56×68 | 2×1 |
-| nhẹ | Ao trang trí `pond` | 2×3 · 160×80 | 152×96 · 160×100 · (80,99) | tâm-đế-lệch 5. Đợt 3: bảng chân đế công trình | nới canvas | 160×128 · (80,112) · giữ 152×96 | — |
 
 ## Tượng kỷ vật — 16 món
 
@@ -68,11 +66,9 @@ Cột «Tạo lại»: canvas rộng × cao, pivot (x, y) = điểm chân, khung
 | nhẹ | Tượng Bê trăng `keepsake_mooncalf` | 1×1 · 64×32 | 25×44 · 56×56 · (28,45) | chỉ phủ 39% bề ngang nền. Hình nhỏ hơn ô, đứng đúng giữa nền | vẽ to hơn (tuỳ chọn) | 64×96 · (32,80) · ≥ 39×69 | — |
 | nhẹ | Tượng Vong mã `keepsake_thestral` | 1×1 · 64×32 | 24×44 · 56×56 · (28,46) | chỉ phủ 38% bề ngang nền. Hình nhỏ hơn ô, đứng đúng giữa nền | vẽ to hơn (tuỳ chọn) | 64×96 · (32,80) · ≥ 39×72 | — |
 
-## Cổng lễ hội — 1 món
+## Cổng lễ hội
 
-| Mức | Món | Nền (ô · px) | Hình hiện tại (mực · canvas · pivot) | Lỗi | Cách sửa | Tạo lại: canvas · pivot · khung mực | Hoặc nền |
-|---|---|---|---|---|---|---|---|
-| nặng | Cổng bí ngô Halloween `hero-halloween` | 2×2 · 128×64 | 156×148 · 160×160 · (80,130) | tâm-đế-lệch 8; tràn trái 14, phải 14 px. Đợt 3: cổng rộng hơn nền 2×2 | vẽ nhỏ lại | 128×160 · (64,128) · ≤ 120×114 | 3×2 |
+Tất cả đạt.
 
 ## Cây trồng (giai đoạn chín) — 3 món
 

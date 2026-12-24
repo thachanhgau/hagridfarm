@@ -44811,8 +44811,8 @@
     100
    ],
    "pivot": [
-    80,
-    99
+    81,
+    104
    ],
    "ink": {
     "x": 4,
@@ -44822,18 +44822,18 @@
     "foot": 99
    },
    "allowed": {
-    "left": 0,
-    "right": 160,
-    "centreY": 67,
-    "frontY": 107
+    "left": 1,
+    "right": 161,
+    "centreY": 72,
+    "frontY": 112
    },
    "centre": [
     81,
     71.8
    ],
    "offCentre": [
-    1,
-    4.8
+    0,
+    -0.3
    ],
    "aim": [
     81,
@@ -44842,14 +44842,9 @@
    "byHand": false,
    "lift": 32,
    "flat2x2": 0.192,
-   "issues": [
-    {
-     "rule": "tâm-đế-lệch",
-     "px": 5
-    }
-   ],
-   "severity": "nhẹ",
-   "fix": "nới canvas",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      160,
@@ -44873,14 +44868,14 @@
    "label": "Lều Hagrid",
    "facing": "default",
    "file": "environment/layers/hut.png",
-   "anchor": "center",
+   "anchor": 0.5,
    "footprint": [
-    3,
-    3
+    4,
+    4
    ],
    "ground": {
-    "width": 192,
-    "height": 96
+    "width": 256,
+    "height": 128
    },
    "canvas": [
     256,
@@ -44898,54 +44893,43 @@
     "foot": 220
    },
    "allowed": {
-    "left": 32,
-    "right": 224,
-    "centreY": 216,
+    "left": 0,
+    "right": 256,
+    "centreY": 200,
     "frontY": 264
    },
    "centre": [
-    141.5,
-    144
+    128,
+    200
    ],
    "offCentre": [
-    13.5,
-    -72
+    0,
+    0
    ],
    "aim": [
     128,
-    170
+    200
    ],
-   "byHand": false,
-   "lift": 0,
+   "byHand": true,
+   "lift": 16,
    "flat2x2": 0.242,
-   "issues": [
-    {
-     "rule": "tâm-đế-lệch",
-     "px": 73
-    },
-    {
-     "rule": "tràn-ngang",
-     "px": 28,
-     "left": 28,
-     "right": 28
-    }
-   ],
-   "severity": "nặng",
-   "fix": "vẽ nhỏ lại",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
-     192,
-     208
+     256,
+     272
     ],
     "pivot": [
-     96,
-     160
+     128,
+     208
     ],
     "ink": [
-     184,
-     148
+     248,
+     200
     ],
-    "scale": 0.74
+    "scale": 1
    },
    "roomierFootprint": null
   },
@@ -46763,8 +46747,8 @@
     183
    ],
    "pivot": [
-    58,
-    154
+    64,
+    161
    ],
    "ink": {
     "x": 4,
@@ -46774,22 +46758,22 @@
     "foot": 181
    },
    "allowed": {
-    "left": -6,
-    "right": 122,
-    "centreY": 154,
-    "frontY": 186
+    "left": 0,
+    "right": 128,
+    "centreY": 161,
+    "frontY": 193
    },
    "centre": [
-    58,
-    154
+    64,
+    161
    ],
    "offCentre": [
     0,
     0
    ],
    "aim": [
-    58,
-    154
+    64,
+    161
    ],
    "byHand": true,
    "lift": 0,
@@ -46822,12 +46806,12 @@
    "file": "world-v241/hero-halloween.png",
    "anchor": "center",
    "footprint": [
-    2,
-    2
+    4,
+    1
    ],
    "ground": {
-    "width": 128,
-    "height": 64
+    "width": 160,
+    "height": 80
    },
    "canvas": [
     160,
@@ -46835,7 +46819,7 @@
    ],
    "pivot": [
     80,
-    130
+    129
    ],
    "ink": {
     "x": 2,
@@ -46845,59 +46829,45 @@
     "foot": 158
    },
    "allowed": {
-    "left": 16,
-    "right": 144,
-    "centreY": 130,
-    "frontY": 162
+    "left": 0,
+    "right": 160,
+    "centreY": 129,
+    "frontY": 169
    },
    "centre": [
-    72,
-    130
+    80,
+    129
    ],
    "offCentre": [
-    -8,
+    0,
     0
    ],
    "aim": [
     80,
-    130
+    129
    ],
    "byHand": true,
    "lift": 0,
    "flat2x2": 0.097,
-   "issues": [
-    {
-     "rule": "tâm-đế-lệch",
-     "px": 8
-    },
-    {
-     "rule": "tràn-ngang",
-     "px": 14,
-     "left": 14,
-     "right": 14
-    }
-   ],
-   "severity": "nặng",
-   "fix": "vẽ nhỏ lại",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
-     128,
-     160
+     160,
+     192
     ],
     "pivot": [
-     64,
-     128
+     80,
+     152
     ],
     "ink": [
-     120,
-     114
+     156,
+     148
     ],
-    "scale": 0.77
+    "scale": 1
    },
-   "roomierFootprint": [
-    3,
-    2
-   ]
+   "roomierFootprint": null
   },
   {
    "group": "festival",
@@ -46920,7 +46890,7 @@
    ],
    "pivot": [
     68,
-    126
+    130
    ],
    "ink": {
     "x": 9,
@@ -46932,12 +46902,12 @@
    "allowed": {
     "left": 4,
     "right": 132,
-    "centreY": 126,
-    "frontY": 158
+    "centreY": 130,
+    "frontY": 162
    },
    "centre": [
     68,
-    126
+    130
    ],
    "offCentre": [
     0,
@@ -46945,7 +46915,7 @@
    ],
    "aim": [
     68,
-    126
+    130
    ],
    "byHand": true,
    "lift": 0,
