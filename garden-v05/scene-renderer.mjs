@@ -15,7 +15,7 @@ export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plot
 import {creatureView} from './creature-view.mjs?v=27.1.16';
 import {COMPLETE_SCENERY,KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.16';
 import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.16';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.16';
+import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.16';
 import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=27.1.16';
 import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=27.1.16';
 import {drawGardenPathDetails} from './garden-path-details.mjs?v=27.1.16';
@@ -719,7 +719,7 @@ export async function createGarden(canvas, options = {}) {
   const authoredSlots = authoredLayoutScene({...map, pens: asArray(map.pens).filter((pen) => !extensionIds.has(pen.id))});
   if(canvas.dataset)canvas.dataset.creatureSpots=JSON.stringify(map.creatureSpots);
   let graphics=QUALITY[options.quality]||QUALITY.high;
-  const resolution=createResolution(canvas,map,{art:HD_ART,enabled:options.hd!==false,pixelRatio:options.pixelRatio,imageUrl:runtimeImageUrl,maxDensity:graphics.maxDensity,hdMB:graphics.hdMB,ready:()=>drawnOnce&&loading===0,
+  const resolution=createResolution(canvas,map,{art:HD_ART,enabled:options.hd!==false,pixelRatio:options.pixelRatio,imageUrl:runtimeImageUrl,imagePack:source=>imagePack(source,'hd'),maxDensity:graphics.maxDensity,hdMB:graphics.hdMB,ready:()=>drawnOnce&&loading===0,
     effects:{wither:(copy,mode)=>duty.kit.witherCanvas(copy,mode),coat:(copy,coat)=>kit.recolorCanvas(copy,coat),weather:(copy,season,density)=>weatherizeCanvas(copy,season.kind,season.weather,1,kit,density)}});
   const context=resolution.context;
   const images = new Map();
@@ -737,7 +737,8 @@ export async function createGarden(canvas, options = {}) {
     image.crossOrigin = 'anonymous';
     image.onload = () => { clearTimeout(timer); images.set(file, tagArt(image,file)); missing.delete(file); resolve(true); };
     image.onerror = () => { clearTimeout(timer); resolve(false); };
-    image.src = runtimeImageUrl(file);
+    const pack = imagePack(file), go = () => { image.src = runtimeImageUrl(file); };
+    if (pack) pack.then(go); else go();
   });
   // Never rejects: one lost image must not stop the garden (it threw «Không mở được cảnh vườn» before). It is tried again,
   // then simply not drawn; imageFor asks for it again on a later frame.
@@ -751,11 +752,12 @@ export async function createGarden(canvas, options = {}) {
       missing.add(file);
     } finally { if (counted) loading -= 1; }
   }
-  await Promise.all([...eagerFiles].map((file) => loadImage(file)));
-  // The snow ground is only built once the winter set is in: ask for it now, before the ~0.7 s of set-up below leaves the
-  // line idle (Tải nhanh, 24/12/2026).
   const requestedFiles = new Set(), outOfView = new Set(), DEFERRED_RETRY_MS = 5000;
+  const ground = Promise.all([...eagerFiles].map((file) => loadImage(file)));
+  // The snow ground is only built once the winter set is in: ask for it behind the ground's own pack, before the ~0.7 s of
+  // set-up below leaves the line idle (Tải nhanh, 24/12/2026).
   for (const file of options.winterFiles?.() ?? []) imageFor(file);
+  await ground;
 
   const items = new Map(motion.items.map((item) => [item.id, item]));
   const props = new Map((map.props ?? []).map((item) => [item.id, item]));

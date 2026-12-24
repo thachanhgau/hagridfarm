@@ -20,11 +20,12 @@ export function visibleDraw(ctx,canvas,args,native,viewport){
 export function artKey(file){return String(file).replace(/[?#].*$/,'').replace(/^\.\//,'').replace(/^runtime-webp\/(.+)\.webp$/,'$1.png');}
 export function tagArt(image,file,effects={}){if(image)image[ART_SOURCE]={file:artKey(file),...effects};return image;}
 /** `srcset` for an HTML <img> (shop, dock, bag): the HD file as its density candidate, '' when none. CSS size is unchanged. */
-export function hdSrcset(file,art,imageUrl){const record=art[artKey(file)];return record?`${imageUrl(file)} 1x, ${imageUrl(record.file)} ${record.density}x`:'';}
+// A `#x,y,w,h` cell (a tray still, runtime-image-url.mjs) stays on both.
+export function hdSrcset(file,art,imageUrl){const record=art[artKey(file)],cell=/#\d[\d,]*$/.exec(file)?.[0]??'';return record?`${imageUrl(file)} 1x, ${imageUrl(record.file+cell)} ${record.density}x`:'';}
 // `ready` says whether HD may use the line yet (Tải nhanh, 24/12/2026): the garden's own art goes first, so a request made
 // while it says no waits in the queue and starts on a later begin().
 // maxDensity and hdMB come from the graphics level (graphics-quality.mjs); hdMB null keeps the device default.
-export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,effects={},imageUrl,onReady=()=>{},ready=()=>true,maxDensity=2,hdMB=null}={}){
+export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,effects={},imageUrl,imagePack=()=>null,onReady=()=>{},ready=()=>true,maxDensity=2,hdMB=null}={}){
  const view=canvas.ownerDocument?.defaultView||globalThis,mobile=(view.innerWidth||1280)<=820;
  const context=canvas.getContext('2d');
  const wantedDensity=()=>enabled&&context.setTransform?surfaceDensity(world.width,world.height,pixelRatio??view.devicePixelRatio??1,mobile,maxDensity):1;
@@ -39,6 +40,7 @@ export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,ef
   if(budgetFallbacks.has(key)||queue.length>=64||pending.has(key)||(failed.has(key)&&Date.now()-failed.get(key)<5000)||record.width*record.height*record.density**2*4>budget)return;
   pending.add(key);queue.push(async()=>{
    try{
+    const pack=imagePack(source.file);if(pack)await pack;
     const image=new view.Image();image.crossOrigin='anonymous';await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=imageUrl(record.file);});requests++;if(image.width!==record.width*record.density||image.height!==record.height*record.density)throw Error('HD dimensions mismatch');
     let output=image;
     if(source.wither||source.coat||source.season||source.tint){
