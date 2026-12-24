@@ -1337,7 +1337,7 @@ export async function createGarden(canvas, options = {}) {
   // Mở rộng 2 D «Kệ kỷ vật»: each shown thing stands on its cubby floor, scaled into the cubby; the code shelf and
   // tokens cover art that is still loading.
   function drawShelfSlots(object, asset, facing) {
-    const kit = shelfNow.kit, [x, y] = object.xy;
+    const kit = shelfNow.kit, x = object.xy[0] - asset.pivotX + kit.SHELF_FOOT[0], y = object.xy[1] - asset.pivotY + kit.SHELF_FOOT[1];
     if (!imageFor(frameFile(asset))) kit.drawShelfFallback(context, x, y, facing);
     for (const place of kit.slotPlaces(shelfNow.view, x, y, facing, (id) => decorAssets.get(id))) {
       const art = place.art;
@@ -1851,6 +1851,7 @@ export async function createGarden(canvas, options = {}) {
       const asset = assetId && decorAssets.get(assetId);
       if (asset) {
         const greeting = object.id === 'gardener' && reactionUntil > performance.now();
+        const headFrom = object.xy[1] + 130 - asset.pivotY; // the bubble heights below were set when Hagrid's pivot was 130
         const activeFrames=object.id==='gardener'?asset.frames.slice(greeting?2:0,greeting?4:2):asset.frames;
         const frameInfo = decorFrameAt({...asset,frames:activeFrames}, clock, {
           facing: 'default',
@@ -1861,9 +1862,9 @@ export async function createGarden(canvas, options = {}) {
         const activeAsset = {...asset,...(frameInfo.file?{file:frameInfo.file}:{}),...(frameInfo.atlasRect?{atlasRect:frameInfo.atlasRect}:{}),...(object.id==='greenhouse'?{seasonalKind:'greenhouse-roof'}:{}),...(object.id==='gardener'?{noSnowCap:true}:{})};
         drawAsset(activeAsset, object.xy[0], object.xy[1]);
         if (object.id === 'gardener') breathOf(activeAsset, object.xy, false, false, 'hagrid', clock);
-        if (greeting) { const heart = imageFor(BUBBLE_FILES.heart); if (heart) context.drawImage(heart, Math.round(object.xy[0] - 9), Math.round(object.xy[1] - 136), 18, 16); else label(context, '♥', object.xy[0], object.xy[1] - 128, '#f5d69a', 'bold 16px sans-serif'); }
+        if (greeting) { const heart = imageFor(BUBBLE_FILES.heart); if (heart) context.drawImage(heart, Math.round(object.xy[0] - 9), Math.round(headFrom - 136), 18, 16); else label(context, '♥', object.xy[0], headFrom - 128, '#f5d69a', 'bold 16px sans-serif'); }
         if (object.id === 'gardener' && object.speechText) {
-          drawHagridSpeechBubble(context, object.xy[0], object.xy[1], object.speechText, {emphasized: greeting, scale: object.speechScale || 1, align: object.speechScale ? 'right' : 'center', lift: 128});
+          drawHagridSpeechBubble(context, object.xy[0], headFrom, object.speechText, {emphasized: greeting, scale: object.speechScale || 1, align: object.speechScale ? 'right' : 'center', lift: 128});
         }
       } else {
         object.draw(context);

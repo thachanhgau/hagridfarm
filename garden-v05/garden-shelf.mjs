@@ -17,6 +17,8 @@ export const FRAME_ICON = {file: 'decor-assets/native/shelf-frame-bi-ro.png', wi
 // top row first; `box` is the room an item has (px, native). The right view is the art flopped, so dx turns over.
 // Measured on ev_keepsake_shelf.png (128×96, pivot 64,88): cubbies about 22 px wide, 11 px high; the face rises a
 // little to the right.
+// CUBBIES are measured from this point of the shelf picture, not from its pivot (the pivot follows the measured base centre).
+export const SHELF_FOOT = Object.freeze([64, 88]);
 export const CUBBIES = Object.freeze([[-20, -22], [4, -22], [28, -23], [-20, -9], [4, -10], [28, -10]]);
 export const CUBBY_BOX = Object.freeze({w: 18, h: 12});
 export const SHELF_FILES = Object.freeze(['decor-assets/native/ev_keepsake_shelf.png', 'decor-assets/native/ev_keepsake_shelf_right.png', FRAME_ICON.file]);

@@ -1,8 +1,10 @@
 import {el,button} from './ui-utils.mjs?v=27.1.13';
 import {pixelIcon} from './pixel-icons.mjs?v=27.1.13';
 import {worldToGrid} from './garden-grid.mjs?v=27.1.13';
+import {facedDecorAsset} from './decor-runtime.mjs?v=27.1.13';
 export function previewHit(point,at,item,facing,project){
  if(!point||!at)return false;
+ item=facedDecorAsset(item,facing);
  const [x,y]=project(...at),b=(facing==='right'?item.rightBounds:null)||item.bounds||{x:0,y:0,w:item.width,h:item.height};
  const left=x-(item.pivotX??item.width/2)+b.x,top=y-(item.pivotY??item.height)+b.y;
  return point.x>=left-6&&point.x<=left+b.w+6&&point.y>=top-6&&point.y<=top+b.h+8;

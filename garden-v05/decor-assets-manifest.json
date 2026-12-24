@@ -84,8 +84,8 @@
       "master": "isometric-final-repairs/masters/decor_pumpkin_lantern.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 33,
+      "pivotY": 77,
       "bounds": {
         "x": 12,
         "y": 4,
@@ -152,7 +152,9 @@
         }
       ],
       "artRevision": "isometric-hd-20261115",
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 31,
+      "rightPivotY": 77
     },
     {
       "id": "decor_broom_rack",
@@ -193,7 +195,7 @@
       "width": 96,
       "height": 96,
       "pivotX": 48,
-      "pivotY": 80,
+      "pivotY": 86,
       "bounds": {
         "x": 19,
         "y": 4,
@@ -260,7 +262,9 @@
         }
       ],
       "artRevision": "isometric-hd-20261115",
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 50,
+      "rightPivotY": 86
     },
     {
       "id": "decor_cauldron",
@@ -301,7 +305,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 70,
       "bounds": {
         "x": 5,
         "y": 4,
@@ -314,7 +318,9 @@
       ],
       "sourceSha256": "b8e96e0635f982281b70b08292e226d5274ce20f459c3e4421e9b3de7b08a230",
       "nativeSha256": "2f36b5f84fe36ffe5d87110a822e78b5856bae165b1e88305642d15801cc3935",
-      "generationPromptId": "decor_cauldron"
+      "generationPromptId": "decor_cauldron",
+      "rightPivotX": 31,
+      "rightPivotY": 71
     },
     {
       "id": "decor_mandrake_planter",
@@ -355,7 +361,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 76,
       "bounds": {
         "x": 5,
         "y": 4,
@@ -422,7 +428,9 @@
         }
       ],
       "artRevision": "isometric-hd-20261115",
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 76
     },
     {
       "id": "decor_floating_candles",
@@ -462,8 +470,8 @@
       "master": "isometric-hd-assets/masters/decor_floating_candles-locked.png",
       "width": 80,
       "height": 104,
-      "pivotX": 40,
-      "pivotY": 88,
+      "pivotX": 41,
+      "pivotY": 85,
       "bounds": {
         "x": 28,
         "y": 2,
@@ -530,7 +538,9 @@
         }
       ],
       "artRevision": "isometric-hd-20261115",
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 41,
+      "rightPivotY": 85
     },
     {
       "id": "decor_vine_arch",
@@ -571,7 +581,7 @@
       "width": 128,
       "height": 128,
       "pivotX": 64,
-      "pivotY": 104,
+      "pivotY": 106,
       "bounds": {
         "x": 23,
         "y": 4,
@@ -638,7 +648,9 @@
         }
       ],
       "artRevision": "isometric-hd-20261115",
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 67,
+      "rightPivotY": 107
     },
     {
       "id": "gardener_friend",
@@ -792,7 +804,7 @@
       "width": 96,
       "height": 112,
       "pivotX": 48,
-      "pivotY": 96,
+      "pivotY": 98,
       "bounds": {
         "x": 13,
         "y": 8,
@@ -865,7 +877,9 @@
       ],
       "master": "isometric-refinements/masters/sp_hagrid_umbrella-refined.png",
       "sourceSha256": "a497a154c07db41a818f43cb6e774331a1a8d350244a5ff15c7e813e8669fcb5",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 47,
+      "rightPivotY": 97
     },
     {
       "id": "sp_norbert_egg",
@@ -907,8 +921,8 @@
       ],
       "width": 96,
       "height": 112,
-      "pivotX": 48,
-      "pivotY": 96,
+      "pivotX": 49,
+      "pivotY": 94,
       "bounds": {
         "x": 7,
         "y": 4,
@@ -981,7 +995,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_norbert_egg-locked.png",
       "sourceSha256": "b663d1559393027a78dd41fc2e33cf564c7861890899ba9720fa13d44bd7600e",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 48,
+      "rightPivotY": 94
     },
     {
       "id": "sp_sirius_motorbike",
@@ -1023,7 +1039,7 @@
       ],
       "width": 128,
       "height": 128,
-      "pivotX": 64,
+      "pivotX": 62,
       "pivotY": 112,
       "bounds": {
         "x": 14,
@@ -1042,7 +1058,9 @@
         "chapter": 1
       },
       "lore": "Chiếc xe máy của Sirius được Hagrid dùng đưa Harry tới đường Privet.",
-      "nativeSha256": "741124ae6b6116be10820128b1a4c35057934c9abb3bbf5ada0c8936d6d3782c"
+      "nativeSha256": "741124ae6b6116be10820128b1a4c35057934c9abb3bbf5ada0c8936d6d3782c",
+      "rightPivotX": 67,
+      "rightPivotY": 112
     },
     {
       "id": "sp_whomping_anglia",
@@ -1084,8 +1102,8 @@
       ],
       "width": 160,
       "height": 192,
-      "pivotX": 80,
-      "pivotY": 176,
+      "pivotX": 84,
+      "pivotY": 194,
       "bounds": {
         "x": 14,
         "y": 15,
@@ -1103,7 +1121,9 @@
         "chapter": 5
       },
       "lore": "Harry và Ron đâm xe vào cây Liễu Roi.",
-      "nativeSha256": "c34e2311657cc8e05a7d54bfd3178f1b533558a98a134c180dcaf5dbcd862ad9"
+      "nativeSha256": "c34e2311657cc8e05a7d54bfd3178f1b533558a98a134c180dcaf5dbcd862ad9",
+      "rightPivotX": 84,
+      "rightPivotY": 199
     },
     {
       "id": "sp_buckbeak_pumpkins",
@@ -1145,8 +1165,8 @@
       ],
       "width": 128,
       "height": 128,
-      "pivotX": 64,
-      "pivotY": 112,
+      "pivotX": 61,
+      "pivotY": 103,
       "bounds": {
         "x": 4,
         "y": 16,
@@ -1164,7 +1184,9 @@
         "chapter": 21
       },
       "lore": "Bằng-Mã được giải cứu ở khu vực nhà Hagrid trong đêm dùng Xoay Thời Gian.",
-      "nativeSha256": "43358021c31a0edea2159090e3b13cd133c5aa55eaaf73f2e8281ccb30a3d49f"
+      "nativeSha256": "43358021c31a0edea2159090e3b13cd133c5aa55eaaf73f2e8281ccb30a3d49f",
+      "rightPivotX": 69,
+      "rightPivotY": 102
     },
     {
       "id": "sp_aragog_hollow",
@@ -1206,8 +1228,8 @@
       ],
       "width": 128,
       "height": 144,
-      "pivotX": 64,
-      "pivotY": 128,
+      "pivotX": 73,
+      "pivotY": 108,
       "bounds": {
         "x": 4,
         "y": 39,
@@ -1225,7 +1247,9 @@
         "chapter": 15
       },
       "lore": "Aragog và bầy nhện trong Rừng Cấm.",
-      "nativeSha256": "1dac59499eea442cbb95d3a98c2bc146e00301f7e2f621b4ac4e7e39d5ff359b"
+      "nativeSha256": "1dac59499eea442cbb95d3a98c2bc146e00301f7e2f621b4ac4e7e39d5ff359b",
+      "rightPivotX": 65,
+      "rightPivotY": 116
     },
     {
       "id": "sp_mirror_erised",
@@ -1267,8 +1291,8 @@
       ],
       "width": 96,
       "height": 192,
-      "pivotX": 48,
-      "pivotY": 176,
+      "pivotX": 49,
+      "pivotY": 174,
       "bounds": {
         "x": 5,
         "y": 4,
@@ -1341,7 +1365,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_mirror_erised-locked.png",
       "sourceSha256": "6692b4b468cd7deeeae2ebc3a27a6716d6a506d865faec15880509933e0f87cb",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 49,
+      "rightPivotY": 174
     },
     {
       "id": "sp_sorting_hat",
@@ -1383,8 +1409,8 @@
       ],
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 31,
+      "pivotY": 71,
       "bounds": {
         "x": 6,
         "y": 4,
@@ -1457,7 +1483,9 @@
       ],
       "master": "isometric-refinements/masters/sp_sorting_hat-refined.png",
       "sourceSha256": "6a1cea15a714b0115e697a64f54b29a6adec1f35cd51af30501b6a57905b7b3c",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 34,
+      "rightPivotY": 72
     },
     {
       "id": "sp_goblet_fire",
@@ -1500,7 +1528,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 136,
       "bounds": {
         "x": 7,
         "y": 5,
@@ -1573,7 +1601,9 @@
       ],
       "master": "isometric-refinements/masters/sp_goblet_fire-refined.png",
       "sourceSha256": "d5f79df20c8a93d4a4016364e7e9a584e6cf744208a4bed2a380a4055ea4f1e6",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 32,
+      "rightPivotY": 139
     },
     {
       "id": "sp_pensieve",
@@ -1616,7 +1646,7 @@
       "width": 96,
       "height": 128,
       "pivotX": 48,
-      "pivotY": 112,
+      "pivotY": 124,
       "bounds": {
         "x": 11,
         "y": 4,
@@ -1689,7 +1719,9 @@
       ],
       "master": "isometric-ring-repairs/masters/sp_pensieve.png",
       "sourceSha256": "a82b65f70738e7a85e2df092c2ad3243251a0b0de60d49401e0ce2554d3efde0",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 49,
+      "rightPivotY": 124
     },
     {
       "id": "sp_fawkes_perch",
@@ -1731,8 +1763,8 @@
       ],
       "width": 64,
       "height": 144,
-      "pivotX": 32,
-      "pivotY": 128,
+      "pivotX": 31,
+      "pivotY": 124,
       "bounds": {
         "x": 10,
         "y": 16,
@@ -1750,7 +1782,9 @@
         "chapter": 12
       },
       "lore": "Phượng hoàng Fawkes trong văn phòng Dumbledore.",
-      "nativeSha256": "66eb1a249d03ea0b40b2a4a7470f7d260ca06724c6989efd6fe9bdd72c517601"
+      "nativeSha256": "66eb1a249d03ea0b40b2a4a7470f7d260ca06724c6989efd6fe9bdd72c517601",
+      "rightPivotX": 32,
+      "rightPivotY": 122
     },
     {
       "id": "sp_wizard_chess_knight",
@@ -1793,7 +1827,7 @@
       "width": 96,
       "height": 176,
       "pivotX": 48,
-      "pivotY": 160,
+      "pivotY": 155,
       "bounds": {
         "x": 4,
         "y": 30,
@@ -1866,7 +1900,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_wizard_chess_knight.png",
       "sourceSha256": "05606863e41be8efdc27199615a7a615c2191ce1cfd234c23eec4e619a97c4cd",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 48,
+      "rightPivotY": 155
     },
     {
       "id": "sp_riddle_diary",
@@ -1909,7 +1945,7 @@
       "width": 64,
       "height": 80,
       "pivotX": 32,
-      "pivotY": 64,
+      "pivotY": 57,
       "bounds": {
         "x": 13,
         "y": 4,
@@ -1982,7 +2018,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_riddle_diary-v3.png",
       "sourceSha256": "ba0765cdbe1f808d060c970c38253c49bb3ccf42321b21e670626a275ebf659a",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 32,
+      "rightPivotY": 57
     },
     {
       "id": "sp_slytherin_locket",
@@ -2025,7 +2063,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 70,
       "bounds": {
         "x": 6,
         "y": 4,
@@ -2098,7 +2136,9 @@
       ],
       "master": "isometric-refinements/masters/sp_slytherin_locket-refined.png",
       "sourceSha256": "ab2712363137d401d8a0573f453359c20c13a17a950ea9a9f3f5939b7ab46343",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 33,
+      "rightPivotY": 70
     },
     {
       "id": "sp_gaunt_ring",
@@ -2140,8 +2180,8 @@
       ],
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 28,
+      "pivotY": 70,
       "bounds": {
         "x": 6,
         "y": 4,
@@ -2214,7 +2254,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_gaunt_ring-locked.png",
       "sourceSha256": "f2da44edb1b1e11d25ee18de51cbde7fbf80130bf0e87fa2fb2f2c0790d71d80",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 28,
+      "rightPivotY": 74
     },
     {
       "id": "sp_hufflepuff_cup",
@@ -2257,7 +2299,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 73,
       "bounds": {
         "x": 4,
         "y": 26,
@@ -2330,7 +2372,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_hufflepuff_cup-locked.png",
       "sourceSha256": "92e7ec73f35eb4db5ab6e390bc6cf99bba3b2443990abee2f75bfa9a94956962",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 33,
+      "rightPivotY": 73
     },
     {
       "id": "sp_ravenclaw_diadem",
@@ -2372,8 +2416,8 @@
       ],
       "width": 64,
       "height": 64,
-      "pivotX": 32,
-      "pivotY": 48,
+      "pivotX": 33,
+      "pivotY": 39,
       "bounds": {
         "x": 8,
         "y": 4,
@@ -2446,7 +2490,9 @@
       ],
       "master": "isometric-refinements/masters/sp_ravenclaw_diadem-refined.png",
       "sourceSha256": "0950893c79fcbf20138d1a394d0d1013b72f195b27b4eb003943a15b2cdbfe00",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 33,
+      "rightPivotY": 39
     },
     {
       "id": "sp_vanishing_cabinet",
@@ -2488,8 +2534,8 @@
       ],
       "width": 96,
       "height": 192,
-      "pivotX": 48,
-      "pivotY": 176,
+      "pivotX": 49,
+      "pivotY": 172,
       "bounds": {
         "x": 4,
         "y": 17,
@@ -2562,7 +2608,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_vanishing_cabinet-v3.png",
       "sourceSha256": "86d7ce0803477df5b4bc2e1705ee8a3a981be00f5e3a4cb2c84887f721e6ebc3",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 48,
+      "rightPivotY": 171
     },
     {
       "id": "sp_hand_glory",
@@ -2604,8 +2652,8 @@
       ],
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 137,
       "bounds": {
         "x": 10,
         "y": 4,
@@ -2678,7 +2726,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_hand_glory-locked.png",
       "sourceSha256": "d2974c12739322d7015a5bc1baa5ca2f49081fe27bf57c14de2e2edf03eedb60",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 32,
+      "rightPivotY": 137
     },
     {
       "id": "sp_cursed_opal_necklace",
@@ -2720,8 +2770,8 @@
       ],
       "width": 64,
       "height": 112,
-      "pivotX": 32,
-      "pivotY": 96,
+      "pivotX": 33,
+      "pivotY": 87,
       "bounds": {
         "x": 7,
         "y": 4,
@@ -2794,7 +2844,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_cursed_opal_necklace-locked.png",
       "sourceSha256": "bcbff4e3b98a0028988aa6fe610bef8aa574d762dddc6a1db108aad736c0021b",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 33,
+      "rightPivotY": 87
     },
     {
       "id": "sp_chamber_serpent_door",
@@ -2837,7 +2889,7 @@
       "width": 128,
       "height": 128,
       "pivotX": 64,
-      "pivotY": 112,
+      "pivotY": 101,
       "bounds": {
         "x": 7,
         "y": 4,
@@ -2910,7 +2962,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_chamber_serpent_door-v3.png",
       "sourceSha256": "db0c838809d4f239202a7e062982f6891552fdd4c49d99d7b1518303b95ba550",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 64,
+      "rightPivotY": 101
     },
     {
       "id": "sp_department_veil",
@@ -2952,8 +3006,8 @@
       ],
       "width": 128,
       "height": 192,
-      "pivotX": 64,
-      "pivotY": 176,
+      "pivotX": 68,
+      "pivotY": 163,
       "bounds": {
         "x": 4,
         "y": 9,
@@ -3026,7 +3080,9 @@
       ],
       "master": "isometric-refinements/masters/sp_department_veil-refined.png",
       "sourceSha256": "598f5722663ef920d13c9106e0e00efa360d8e417d024eb92c759a495ed7d9fa",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 60,
+      "rightPivotY": 163
     },
     {
       "id": "sp_monster_book",
@@ -3069,7 +3125,7 @@
       "width": 64,
       "height": 80,
       "pivotX": 32,
-      "pivotY": 64,
+      "pivotY": 53,
       "bounds": {
         "x": 4,
         "y": 5,
@@ -3142,7 +3198,9 @@
       ],
       "master": "isometric-camera-repairs/masters/sp_monster_book.png",
       "sourceSha256": "8c780ba536e0320d3e1f39e56d56d3b9cdfa998ef92482412bbf97c75aeb5f4e",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 32,
+      "rightPivotY": 52
     },
     {
       "id": "sp_deathday_cake",
@@ -3185,7 +3243,7 @@
       "width": 96,
       "height": 128,
       "pivotX": 48,
-      "pivotY": 112,
+      "pivotY": 109,
       "bounds": {
         "x": 4,
         "y": 16,
@@ -3258,7 +3316,9 @@
       ],
       "master": "isometric-refinements/masters/sp_deathday_cake-refined.png",
       "sourceSha256": "f54ced6f9dcf3f3b15cccea33b2e6df72bb2f2f0e0df722ae5dfd890e5dba62f",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 48,
+      "rightPivotY": 109
     },
     {
       "id": "sp_marauders_map",
@@ -3301,7 +3361,7 @@
       "width": 96,
       "height": 96,
       "pivotX": 48,
-      "pivotY": 80,
+      "pivotY": 77,
       "bounds": {
         "x": 4,
         "y": 8,
@@ -3374,7 +3434,9 @@
       ],
       "master": "isometric-refinements/masters/sp_marauders_map-refined.png",
       "sourceSha256": "a06aaa962168d1a93b77bd72572b05e925f6f3fc3696e2761ab04fe16ef6725e",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 48,
+      "rightPivotY": 77
     },
     {
       "id": "sp_time_turner",
@@ -3416,8 +3478,8 @@
       ],
       "width": 64,
       "height": 112,
-      "pivotX": 32,
-      "pivotY": 96,
+      "pivotX": 45,
+      "pivotY": 78,
       "bounds": {
         "x": 6,
         "y": 4,
@@ -3490,7 +3552,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_time_turner-locked.png",
       "sourceSha256": "a65cfb199b26e33d7ad9b820ec9bc26af18527d3ac7df5f156fc498ea048c0d9",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 18,
+      "rightPivotY": 79
     },
     {
       "id": "sp_deluminator",
@@ -3533,7 +3597,7 @@
       "width": 64,
       "height": 112,
       "pivotX": 32,
-      "pivotY": 96,
+      "pivotY": 85,
       "bounds": {
         "x": 4,
         "y": 10,
@@ -3606,7 +3670,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_deluminator-locked.png",
       "sourceSha256": "4d5a66d3d409911c98399c4c20ed687d66cd9c56b6733ab5e98597c6d03279d6",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 32,
+      "rightPivotY": 85
     },
     {
       "id": "sp_snitch_resurrection_stone",
@@ -3648,8 +3714,8 @@
       ],
       "width": 96,
       "height": 80,
-      "pivotX": 48,
-      "pivotY": 64,
+      "pivotX": 46,
+      "pivotY": 66,
       "bounds": {
         "x": 12,
         "y": 5,
@@ -3722,7 +3788,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_snitch_resurrection_stone-locked.png",
       "sourceSha256": "78e7b21c43c38ab0657505c9092fabe0f00cbb2e5ff1aaad467f8bb3b7c21f90",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 45,
+      "rightPivotY": 66
     },
     {
       "id": "sp_sword_gryffindor",
@@ -3764,8 +3832,8 @@
       ],
       "width": 64,
       "height": 144,
-      "pivotX": 32,
-      "pivotY": 128,
+      "pivotX": 33,
+      "pivotY": 116,
       "bounds": {
         "x": 6,
         "y": 4,
@@ -3838,7 +3906,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_sword_gryffindor-locked.png",
       "sourceSha256": "4b6b958f30c33c3ee341394efd5bd76672d0f47278779aa60849222639d74d7e",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 33,
+      "rightPivotY": 116
     },
     {
       "id": "sp_knight_bus",
@@ -3881,7 +3951,7 @@
       "width": 128,
       "height": 160,
       "pivotX": 64,
-      "pivotY": 144,
+      "pivotY": 143,
       "bounds": {
         "x": 19,
         "y": 4,
@@ -3954,7 +4024,9 @@
       ],
       "master": "isometric-hd-assets/masters/sp_knight_bus-locked.png",
       "sourceSha256": "9fbeab9d2b8784d87050eccafd365dff951192264a3fa7abc226b3761437e5ec",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 64,
+      "rightPivotY": 143
     },
     {
       "id": "hw_pumpkin_stack",
@@ -4042,8 +4114,8 @@
       ],
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 31,
+      "pivotY": 69,
       "bounds": {
         "x": 4,
         "y": 14,
@@ -4062,7 +4134,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "7c1ecac04d2c8eec6eb525286391d68a9b8071015c9c8caec9012472db9614a0"
+      "nativeSha256": "7c1ecac04d2c8eec6eb525286391d68a9b8071015c9c8caec9012472db9614a0",
+      "rightPivotX": 33,
+      "rightPivotY": 72
     },
     {
       "id": "hw_monster_candy_barrel",
@@ -4104,8 +4178,8 @@
       ],
       "width": 96,
       "height": 104,
-      "pivotX": 48,
-      "pivotY": 100,
+      "pivotX": 49,
+      "pivotY": 89,
       "bounds": {
         "x": 14,
         "y": 5,
@@ -4118,7 +4192,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "922a41829da856ce2f9f65dc76c8d1be67c21c3953a99e0be30e8017e14be626"
+      "nativeSha256": "922a41829da856ce2f9f65dc76c8d1be67c21c3953a99e0be30e8017e14be626",
+      "rightPivotX": 49,
+      "rightPivotY": 90
     },
     {
       "id": "hw_wooden_black_cat",
@@ -4160,8 +4236,8 @@
       ],
       "width": 72,
       "height": 104,
-      "pivotX": 36,
-      "pivotY": 100,
+      "pivotX": 32,
+      "pivotY": 89,
       "bounds": {
         "x": 3,
         "y": 2,
@@ -4174,7 +4250,9 @@
       ],
       "motion": "blink",
       "framesIdentical": true,
-      "nativeSha256": "a8a6cdbce558c176032180741146bde3c958f25e7d77e02e5d4465966b7806ba"
+      "nativeSha256": "a8a6cdbce558c176032180741146bde3c958f25e7d77e02e5d4465966b7806ba",
+      "rightPivotX": 41,
+      "rightPivotY": 91
     },
     {
       "id": "hw_halloween_sign",
@@ -4262,8 +4340,8 @@
       ],
       "width": 64,
       "height": 112,
-      "pivotX": 32,
-      "pivotY": 96,
+      "pivotX": 34,
+      "pivotY": 86,
       "bounds": {
         "x": 4,
         "y": 11,
@@ -4285,7 +4363,9 @@
       "nativeSha256": "1247a516c5265533131ae63968626372f95df22fd66585417470e9abeb069355",
       "master": "isometric-final-repairs/masters/hw_halloween_sign.png",
       "sourceSha256": "e13aa290b67d96257671e40379395848c5bc6bfb8af2ca60f7e542a47cbfa508",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 28,
+      "rightPivotY": 94
     },
     {
       "id": "hw_cloth_ghost_lantern",
@@ -4373,8 +4453,8 @@
       ],
       "width": 64,
       "height": 112,
-      "pivotX": 32,
-      "pivotY": 96,
+      "pivotX": 38,
+      "pivotY": 88,
       "bounds": {
         "x": 9,
         "y": 4,
@@ -4396,7 +4476,9 @@
       "nativeSha256": "f467a976dcaa11870b3979dcd3a2238c287d7816ae179d6816b1414bae09c8a6",
       "master": "isometric-hd-assets/masters/hw_cloth_ghost_lantern-locked.png",
       "sourceSha256": "4f578efb63c1a3f662e191463937b39156f61c3f1bb96a38ed986615480fab7a",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 38,
+      "rightPivotY": 89
     },
     {
       "id": "hw_dead_bat_tree",
@@ -4484,8 +4566,8 @@
       ],
       "width": 96,
       "height": 128,
-      "pivotX": 48,
-      "pivotY": 112,
+      "pivotX": 43,
+      "pivotY": 114,
       "bounds": {
         "x": 4,
         "y": 5,
@@ -4504,7 +4586,9 @@
       ],
       "motion": "sway",
       "framesIdentical": true,
-      "nativeSha256": "2513446221adff241bf14ad95d8d3fa52b84c884bc3bce6930baaf15fcf50ad2"
+      "nativeSha256": "2513446221adff241bf14ad95d8d3fa52b84c884bc3bce6930baaf15fcf50ad2",
+      "rightPivotX": 51,
+      "rightPivotY": 115
     },
     {
       "id": "hw_bat_lantern",
@@ -4592,8 +4676,8 @@
       ],
       "width": 64,
       "height": 112,
-      "pivotX": 32,
-      "pivotY": 96,
+      "pivotX": 44,
+      "pivotY": 88,
       "bounds": {
         "x": 6,
         "y": 11,
@@ -4615,7 +4699,9 @@
       "nativeSha256": "02152011e984c6a69f6de4a5c879c848b077a520093e0aa2667f7dece002d50e",
       "master": "isometric-hd-assets/masters/hw_bat_lantern-locked.png",
       "sourceSha256": "d1b34c9c5ea1cc811fe91198a1450a306abdf42a7c9633f15c2d65c40358eee9",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 37,
+      "rightPivotY": 87
     },
     {
       "id": "hw_skull_lantern",
@@ -4704,7 +4790,7 @@
       "width": 64,
       "height": 112,
       "pivotX": 32,
-      "pivotY": 96,
+      "pivotY": 87,
       "bounds": {
         "x": 10,
         "y": 28,
@@ -4723,7 +4809,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "a2b8f607166aeb852c11df046b8299f747b74fc0c60d7d61d2e2d3cdf9e0b06c"
+      "nativeSha256": "a2b8f607166aeb852c11df046b8299f747b74fc0c60d7d61d2e2d3cdf9e0b06c",
+      "rightPivotX": 32,
+      "rightPivotY": 87
     },
     {
       "id": "hw_haunted_house_lantern",
@@ -4812,7 +4900,7 @@
       "width": 64,
       "height": 112,
       "pivotX": 32,
-      "pivotY": 96,
+      "pivotY": 84,
       "bounds": {
         "x": 4,
         "y": 23,
@@ -4834,7 +4922,9 @@
       "nativeSha256": "4dad2f99075576ec9f9e4d3b4cec8f5bc5caae7bf002c5dfcdf7f9fe6e0dadeb",
       "master": "isometric-hd-assets/masters/hw_haunted_house_lantern-locked.png",
       "sourceSha256": "b7a185dc4a4d673ffdd6d8db5c518d2ac6f85de3e89c7205a776d904593abced",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 32,
+      "rightPivotY": 84
     },
     {
       "id": "hw_ghost_orb",
@@ -4922,8 +5012,8 @@
       ],
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 31,
+      "pivotY": 72,
       "bounds": {
         "x": 8,
         "y": 19,
@@ -4942,7 +5032,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "6b9bd234045c28e1b4531c2f859651c136679cb0c39f11657a959e9c38a8d093"
+      "nativeSha256": "6b9bd234045c28e1b4531c2f859651c136679cb0c39f11657a959e9c38a8d093",
+      "rightPivotX": 36,
+      "rightPivotY": 69
     },
     {
       "id": "hw_spider_light_garland",
@@ -5031,7 +5123,7 @@
       "width": 96,
       "height": 80,
       "pivotX": 48,
-      "pivotY": 64,
+      "pivotY": 70,
       "bounds": {
         "x": 23,
         "y": 4,
@@ -5053,7 +5145,9 @@
       "nativeSha256": "acc736ce40eaa464216c897b11cddc208ec5d7c139fe359eef69a5d6c28a78a6",
       "master": "isometric-hd-assets/masters/hw_spider_light_garland-locked.png",
       "sourceSha256": "00cfbf61218ff82f88da50091f0e646bc40c9daaa1574f8d73ba2c0ce4bd9336",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 48,
+      "rightPivotY": 70
     },
     {
       "id": "hw_soul_bottle",
@@ -5142,7 +5236,7 @@
       "width": 80,
       "height": 112,
       "pivotX": 40,
-      "pivotY": 108,
+      "pivotY": 95,
       "bounds": {
         "x": 12,
         "y": 11,
@@ -5164,7 +5258,9 @@
       "nativeSha256": "6986d9ed7263d0541577ca27f2bad77f40d19488d9cd6ad4c083458ffe615c12",
       "master": "isometric-camera-repairs/masters/hw_soul_bottle.png",
       "sourceSha256": "ae1627f681f401137df251a9ec4420a705f27d396f6fdeb955f9400aaf43c611",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 41,
+      "rightPivotY": 96
     },
     {
       "id": "hw_candy_cauldron",
@@ -5253,7 +5349,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 71,
       "bounds": {
         "x": 4,
         "y": 14,
@@ -5272,7 +5368,9 @@
       ],
       "motion": "bubbles",
       "framesIdentical": false,
-      "nativeSha256": "894391319a66de7de21a892d8dae28e04bf85af0e8c0f899c53d2f1b0f3fa52d"
+      "nativeSha256": "894391319a66de7de21a892d8dae28e04bf85af0e8c0f899c53d2f1b0f3fa52d",
+      "rightPivotX": 33,
+      "rightPivotY": 71
     },
     {
       "id": "hw_halloween_potion_table",
@@ -5361,7 +5459,7 @@
       "width": 96,
       "height": 96,
       "pivotX": 48,
-      "pivotY": 80,
+      "pivotY": 77,
       "bounds": {
         "x": 4,
         "y": 12,
@@ -5383,7 +5481,9 @@
       "nativeSha256": "b29fdff8cc1107e21f3448b3a6b210bec1d25e1524b20fc50838b9410099eb0c",
       "master": "isometric-refinements/masters/hw_halloween_potion_table-refined.png",
       "sourceSha256": "b3a72a63836e6db99cf8b900510b1d1a96589ddc33895784b37be26ede0f8684",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 49,
+      "rightPivotY": 77
     },
     {
       "id": "hw_monster_bookcase",
@@ -5494,7 +5594,9 @@
       "nativeSha256": "e1425b060968e6954260b0058df7bf58fdab311498e1132c6071ec1444243ff6",
       "master": "isometric-hd-assets/masters/hw_monster_bookcase-locked.png",
       "sourceSha256": "2235ba786b77ae1d56ac58b4da11fc1b776c8ce362a719847c42ca5e44b54dc1",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 47,
+      "rightPivotY": 129
     },
     {
       "id": "hw_blinking_chest",
@@ -5582,8 +5684,8 @@
       ],
       "width": 96,
       "height": 112,
-      "pivotX": 48,
-      "pivotY": 96,
+      "pivotX": 49,
+      "pivotY": 94,
       "bounds": {
         "x": 4,
         "y": 8,
@@ -5605,7 +5707,9 @@
       "nativeSha256": "b8370cc2c30e519cd9fc71c4e526b1c1e0d3f4f92c46aeee3883bac9f10fab88",
       "master": "isometric-hd-assets/masters/hw_blinking_chest-locked.png",
       "sourceSha256": "b41c3c8e3ef10afed89e1e60dcad82c8917db132f911592a28e24062394237fd",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 49,
+      "rightPivotY": 93
     },
     {
       "id": "hw_witch_hat_rack",
@@ -5693,8 +5797,8 @@
       ],
       "width": 64,
       "height": 112,
-      "pivotX": 32,
-      "pivotY": 96,
+      "pivotX": 34,
+      "pivotY": 91,
       "bounds": {
         "x": 5,
         "y": 13,
@@ -5713,7 +5817,9 @@
       ],
       "motion": "sway",
       "framesIdentical": true,
-      "nativeSha256": "030f00583229ce1c982a9a987f6c04fc492f28c6aabb34f563b3d4d7df826c2f"
+      "nativeSha256": "030f00583229ce1c982a9a987f6c04fc492f28c6aabb34f563b3d4d7df826c2f",
+      "rightPivotX": 33,
+      "rightPivotY": 90
     },
     {
       "id": "hw_caramel_apple_cart",
@@ -5801,8 +5907,8 @@
       ],
       "width": 96,
       "height": 112,
-      "pivotX": 48,
-      "pivotY": 96,
+      "pivotX": 44,
+      "pivotY": 101,
       "bounds": {
         "x": 13,
         "y": 4,
@@ -5824,7 +5930,9 @@
       "nativeSha256": "214e0ca8300149ca05aeb509880d5b35a7ce5488a7d64f0563a3cfbffa12ef6c",
       "master": "isometric-hd-assets/masters/hw_caramel_apple_cart-locked.png",
       "sourceSha256": "9e9bea935632afa81d3f5a91c2f06a22add9ee7c0d064146f755dbb21b647989",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 53,
+      "rightPivotY": 101
     },
     {
       "id": "hw_grinning_stump",
@@ -5912,7 +6020,7 @@
       ],
       "width": 96,
       "height": 96,
-      "pivotX": 48,
+      "pivotX": 50,
       "pivotY": 80,
       "bounds": {
         "x": 5,
@@ -5932,7 +6040,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "9b4293b4b0c40109a2ebeca59f3b8363dc445b947876689ee828ec1e110946f4"
+      "nativeSha256": "9b4293b4b0c40109a2ebeca59f3b8363dc445b947876689ee828ec1e110946f4",
+      "rightPivotX": 55,
+      "rightPivotY": 86
     },
     {
       "id": "hw_skull_mushrooms",
@@ -6020,8 +6130,8 @@
       ],
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 23,
+      "pivotY": 68,
       "bounds": {
         "x": 4,
         "y": 17,
@@ -6040,7 +6150,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "5bcb45e15a2483bf7ef129650a1d8eb73bb64b9d97ffc1d7d033c68f31493786"
+      "nativeSha256": "5bcb45e15a2483bf7ef129650a1d8eb73bb64b9d97ffc1d7d033c68f31493786",
+      "rightPivotX": 37,
+      "rightPivotY": 73
     },
     {
       "id": "hw_eyeball_flowers",
@@ -6128,8 +6240,8 @@
       ],
       "width": 64,
       "height": 80,
-      "pivotX": 32,
-      "pivotY": 64,
+      "pivotX": 35,
+      "pivotY": 55,
       "bounds": {
         "x": 4,
         "y": 12,
@@ -6148,7 +6260,9 @@
       ],
       "motion": "blink",
       "framesIdentical": false,
-      "nativeSha256": "107f23a175fdea6b4c2ce6f498afe0f676d3e6536e9b8d55791310673f3fb5cc"
+      "nativeSha256": "107f23a175fdea6b4c2ce6f498afe0f676d3e6536e9b8d55791310673f3fb5cc",
+      "rightPivotX": 31,
+      "rightPivotY": 56
     },
     {
       "id": "hw_owl_tree_hollow",
@@ -6236,8 +6350,8 @@
       ],
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 31,
+      "pivotY": 70,
       "bounds": {
         "x": 8,
         "y": 10,
@@ -6256,7 +6370,9 @@
       ],
       "motion": "blink",
       "framesIdentical": true,
-      "nativeSha256": "9479d5fba4922ec4020ff281908c3d216baca878f2e23cca74cefbb0d18c23cd"
+      "nativeSha256": "9479d5fba4922ec4020ff281908c3d216baca878f2e23cca74cefbb0d18c23cd",
+      "rightPivotX": 31,
+      "rightPivotY": 72
     },
     {
       "id": "hw_dewy_cobweb_frame",
@@ -6344,8 +6460,8 @@
       ],
       "width": 96,
       "height": 128,
-      "pivotX": 48,
-      "pivotY": 112,
+      "pivotX": 43,
+      "pivotY": 115,
       "bounds": {
         "x": 8,
         "y": 23,
@@ -6367,7 +6483,9 @@
       "nativeSha256": "2c3e21573a3fae7bb676431a7659af3608e901c05f69e571182e5d5d7ff532cc",
       "master": "isometric-hd-assets/masters/hw_dewy_cobweb_frame-locked.png",
       "sourceSha256": "2bfedea536b21ebda36ebdfcc26bc9dbf3b6ae1909f5c87b5a8593c4c0a08cf7",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 42,
+      "rightPivotY": 114
     },
     {
       "id": "hw_pumpkin_spider_nest",
@@ -6455,8 +6573,8 @@
       ],
       "width": 64,
       "height": 80,
-      "pivotX": 32,
-      "pivotY": 64,
+      "pivotX": 29,
+      "pivotY": 52,
       "bounds": {
         "x": 4,
         "y": 18,
@@ -6475,7 +6593,9 @@
       ],
       "motion": "sway",
       "framesIdentical": true,
-      "nativeSha256": "c9c4773d279c89731aa0fd7b5a1a3e1d5b721f74681ea43ac6a3cec9e89eb571"
+      "nativeSha256": "c9c4773d279c89731aa0fd7b5a1a3e1d5b721f74681ea43ac6a3cec9e89eb571",
+      "rightPivotX": 33,
+      "rightPivotY": 54
     },
     {
       "id": "hw_root_halloween_gate",
@@ -6563,8 +6683,8 @@
       ],
       "width": 128,
       "height": 144,
-      "pivotX": 64,
-      "pivotY": 128,
+      "pivotX": 74,
+      "pivotY": 127,
       "bounds": {
         "x": 22,
         "y": 50,
@@ -6586,7 +6706,9 @@
       "nativeSha256": "543c2dd721889be3bec58223c721aa67eb46899b08c20f2f70aa4368497e2231",
       "master": "isometric-hd-assets/masters/hw_root_halloween_gate-locked.png",
       "sourceSha256": "90cfcabcaf71913fbe9b3d822db01157395337a190540dc2b228710944c22a66",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 65,
+      "rightPivotY": 133
     },
     {
       "id": "hw_crooked_witch_hut",
@@ -6674,8 +6796,8 @@
       ],
       "width": 128,
       "height": 176,
-      "pivotX": 64,
-      "pivotY": 160,
+      "pivotX": 65,
+      "pivotY": 151,
       "bounds": {
         "x": 4,
         "y": 6,
@@ -6697,7 +6819,9 @@
       "nativeSha256": "345db46b1db654834760ef97fb925d1101b33e2dbe92177f2f4917a67e6c59ed",
       "master": "isometric-hd-assets/masters/hw_crooked_witch_hut-locked.png",
       "sourceSha256": "7c959b98f971bf2b5266ebc3fa8f492522bafc285cb84ddad2aa89b87b7babae",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 62,
+      "rightPivotY": 151
     },
     {
       "id": "hw_mini_pumpkin_house",
@@ -6785,8 +6909,8 @@
       ],
       "width": 128,
       "height": 144,
-      "pivotX": 64,
-      "pivotY": 128,
+      "pivotX": 56,
+      "pivotY": 120,
       "bounds": {
         "x": 4,
         "y": 6,
@@ -6805,7 +6929,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "d787ddf3412db7988d37daab83bae528458c0a42ff7331db919b1a07bc01bd0b"
+      "nativeSha256": "d787ddf3412db7988d37daab83bae528458c0a42ff7331db919b1a07bc01bd0b",
+      "rightPivotX": 59,
+      "rightPivotY": 115
     },
     {
       "id": "hw_ghost_well",
@@ -6893,8 +7019,8 @@
       ],
       "width": 176,
       "height": 192,
-      "pivotX": 88,
-      "pivotY": 188,
+      "pivotX": 96,
+      "pivotY": 179,
       "bounds": {
         "x": 22,
         "y": 5,
@@ -6913,7 +7039,9 @@
       ],
       "motion": "sway",
       "framesIdentical": true,
-      "nativeSha256": "b60da5bebf0d0f61a53284aeec1a37e40e2c5bdaa56e947fdd1de79aff9900f0"
+      "nativeSha256": "b60da5bebf0d0f61a53284aeec1a37e40e2c5bdaa56e947fdd1de79aff9900f0",
+      "rightPivotX": 80,
+      "rightPivotY": 178
     },
     {
       "id": "hw_violet_mist_pond",
@@ -7001,8 +7129,8 @@
       ],
       "width": 160,
       "height": 144,
-      "pivotX": 80,
-      "pivotY": 128,
+      "pivotX": 79,
+      "pivotY": 133,
       "bounds": {
         "x": 4,
         "y": 22,
@@ -7021,7 +7149,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "8f2ffb5b2da2698948017a85ce96a4f5a7024939ed22597f794428f861b99005"
+      "nativeSha256": "8f2ffb5b2da2698948017a85ce96a4f5a7024939ed22597f794428f861b99005",
+      "rightPivotX": 79,
+      "rightPivotY": 133
     },
     {
       "id": "hw_lantern_ancient_tree",
@@ -7109,8 +7239,8 @@
       ],
       "width": 160,
       "height": 192,
-      "pivotX": 80,
-      "pivotY": 176,
+      "pivotX": 82,
+      "pivotY": 189,
       "bounds": {
         "x": 7,
         "y": 18,
@@ -7129,7 +7259,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "bedbb68347d9757722adb3b767a601f288ab3de5c768b72d568c9b805393044f"
+      "nativeSha256": "bedbb68347d9757722adb3b767a601f288ab3de5c768b72d568c9b805393044f",
+      "rightPivotX": 84,
+      "rightPivotY": 190
     },
     {
       "id": "ev_dobby_spring_rider",
@@ -7218,7 +7350,7 @@
       "width": 128,
       "height": 176,
       "pivotX": 64,
-      "pivotY": 160,
+      "pivotY": 149,
       "bounds": {
         "x": 8,
         "y": 7,
@@ -7240,7 +7372,9 @@
       "nativeSha256": "a701fd7f2e2e116002f3423dd4b852cd48f5b78f45f862ca7e54373e690d2f36",
       "master": "isometric-hd-assets/masters/ev_dobby_spring_rider-locked.png",
       "sourceSha256": "b65042c3a0c2b00e0149636d99838e6342384d7ffe54e16a5067ce42210206bb",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 64,
+      "rightPivotY": 149
     },
     {
       "id": "ev_dark_dobby_red",
@@ -7328,8 +7462,8 @@
       ],
       "width": 128,
       "height": 176,
-      "pivotX": 64,
-      "pivotY": 160,
+      "pivotX": 65,
+      "pivotY": 151,
       "bounds": {
         "x": 11,
         "y": 4,
@@ -7351,7 +7485,9 @@
       "nativeSha256": "c9273368b9e10cf8e5f09da5f0462fc96751f4c12c76e0d91e6ebefd98d2beff",
       "master": "isometric-hd-assets/masters/ev_dark_dobby_red-locked.png",
       "sourceSha256": "e6cf86b17dbc4a2784866baeba415dd48e9dd21b6e7435a93b91234402b4e4c4",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 65,
+      "rightPivotY": 150
     },
     {
       "id": "ev_elf_tent",
@@ -7439,8 +7575,8 @@
       ],
       "width": 128,
       "height": 176,
-      "pivotX": 64,
-      "pivotY": 160,
+      "pivotX": 71,
+      "pivotY": 155,
       "bounds": {
         "x": 11,
         "y": 46,
@@ -7462,7 +7598,9 @@
       "nativeSha256": "6191fad85be2eda08b38325c30115739caa1fde4d43d22b3874bbcfb482dbab4",
       "master": "isometric-hd-assets/masters/ev_elf_tent-locked.png",
       "sourceSha256": "fe7fc8277b6c6a49301ed5b70eb717d65bd54752bfd5ea656887df7c4a4a4a8f",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 58,
+      "rightPivotY": 147
     },
     {
       "id": "ev_kitchen_corner",
@@ -7550,8 +7688,8 @@
       ],
       "width": 96,
       "height": 112,
-      "pivotX": 48,
-      "pivotY": 96,
+      "pivotX": 51,
+      "pivotY": 95,
       "bounds": {
         "x": 4,
         "y": 29,
@@ -7573,7 +7711,9 @@
       "nativeSha256": "c9a6a6b554d8bc4faba24afebf55966f06319192627c68ce1eed7aa5e46f5e74",
       "master": "isometric-refinements/masters/ev_kitchen_corner-refined.png",
       "sourceSha256": "26367ae9779276f6ad99e1044c6299653b77dd7862d3df7aea2efc8f934898d7",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 46,
+      "rightPivotY": 95
     },
     {
       "id": "sp_xmas_firebolt",
@@ -7661,8 +7801,8 @@
       ],
       "width": 64,
       "height": 128,
-      "pivotX": 32,
-      "pivotY": 112,
+      "pivotX": 35,
+      "pivotY": 100,
       "bounds": {
         "x": 4,
         "y": 23,
@@ -7681,7 +7821,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "5a8d9a10186c281c7b683e6fa666e9b318418374de0f905327268dd5721dc753"
+      "nativeSha256": "5a8d9a10186c281c7b683e6fa666e9b318418374de0f905327268dd5721dc753",
+      "rightPivotX": 35,
+      "rightPivotY": 100
     },
     {
       "id": "sp_xmas_butterbeer",
@@ -7792,7 +7934,9 @@
       "nativeSha256": "97e79dff4fe6b0df9313f748b32689d293188c49646b6174abf46bea6e561a32",
       "master": "isometric-refinements/masters/sp_xmas_butterbeer-refined.png",
       "sourceSha256": "b30df0a5c57362024c25e7e0eda932d3892bd7925421fa48d6ab9a5dc40a4459",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 49,
+      "rightPivotY": 95
     },
     {
       "id": "sp_xmas_honeydukes",
@@ -7880,8 +8024,8 @@
       ],
       "width": 96,
       "height": 144,
-      "pivotX": 48,
-      "pivotY": 128,
+      "pivotX": 42,
+      "pivotY": 130,
       "bounds": {
         "x": 8,
         "y": 5,
@@ -7903,7 +8047,9 @@
       "nativeSha256": "b9ec2247b0bef66bdd4b4ed391f3f9a46ddab64576c45f891d9e91df5aff797f",
       "master": "isometric-refinements/masters/sp_xmas_honeydukes-refined.png",
       "sourceSha256": "b6d8ca73ef4ba88dd6ba384fd3567332afc73a2b03e7305414316e5daa05e402",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 34,
+      "rightPivotY": 138
     },
     {
       "id": "sp_xmas_invisibility_cloak",
@@ -7991,8 +8137,8 @@
       ],
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 35,
+      "pivotY": 69,
       "bounds": {
         "x": 7,
         "y": 17,
@@ -8014,7 +8160,9 @@
       "nativeSha256": "58e7992ab8786b4d241cfbcc61152914acc0f2629cbc05e0a2c47719722b3275",
       "master": "isometric-hd-assets/masters/sp_xmas_invisibility_cloak-locked.png",
       "sourceSha256": "75ecf7e6b9b459985cd158357a7e95aa7a3d7a1a60687618856740d2986fd841",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 28,
+      "rightPivotY": 67
     },
     {
       "id": "sp_xmas_weasley_tree",
@@ -8102,8 +8250,8 @@
       ],
       "width": 128,
       "height": 208,
-      "pivotX": 64,
-      "pivotY": 192,
+      "pivotX": 65,
+      "pivotY": 186,
       "bounds": {
         "x": 8,
         "y": 8,
@@ -8122,7 +8270,9 @@
       ],
       "motion": "glow",
       "framesIdentical": false,
-      "nativeSha256": "7c042120ecd7621636fec70c0d221f09d5817297c8817e3ff347a9c90b300ec9"
+      "nativeSha256": "7c042120ecd7621636fec70c0d221f09d5817297c8817e3ff347a9c90b300ec9",
+      "rightPivotX": 71,
+      "rightPivotY": 183
     },
     {
       "id": "sp_xmas_yule_roses",
@@ -8210,8 +8360,8 @@
       ],
       "width": 160,
       "height": 176,
-      "pivotX": 80,
-      "pivotY": 160,
+      "pivotX": 81,
+      "pivotY": 156,
       "bounds": {
         "x": 5,
         "y": 32,
@@ -8233,7 +8383,9 @@
       "nativeSha256": "24e50787ae65972dbe9e970491fb8fe6935d274c2f7053b5eb08eb6e59384b04",
       "master": "isometric-hd-assets/masters/sp_xmas_yule_roses-locked.png",
       "sourceSha256": "bb1fda9b64e79b369de40867268a40d3869c51d732a9125391e71208a79a680e",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 81,
+      "rightPivotY": 155
     },
     {
       "id": "ev_champion_tree",
@@ -8322,7 +8474,7 @@
       "width": 128,
       "height": 208,
       "pivotX": 64,
-      "pivotY": 192,
+      "pivotY": 179,
       "bounds": {
         "x": 4,
         "y": 5,
@@ -8344,7 +8496,9 @@
       "nativeSha256": "7199c4242327bdb1cfd907702c956c297f020f8f56ed9cbfea50b1191535df83",
       "master": "isometric-hd-assets/masters/ev_champion_tree-locked.png",
       "sourceSha256": "8cc078433defef18295564e628fc0176d1948ec1827338fb084e96066bed79e9",
-      "artRevision": "isometric-hd-20261115"
+      "artRevision": "isometric-hd-20261115",
+      "rightPivotX": 64,
+      "rightPivotY": 179
     },
     {
       "id": "nx_snitch_wreath",
@@ -8356,8 +8510,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 132,
       "file": "decor-assets/native/nx_snitch_wreath.png",
       "rightFile": "decor-assets/native/nx_snitch_wreath_right.png",
       "footprintTiles": [
@@ -8451,7 +8605,9 @@
         "w": 56,
         "h": 85
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 131
     },
     {
       "id": "nx_elf_yule_tent",
@@ -8463,8 +8619,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 65,
+      "pivotY": 228,
       "file": "decor-assets/native/nx_elf_yule_tent.png",
       "rightFile": "decor-assets/native/nx_elf_yule_tent_right.png",
       "footprintTiles": [
@@ -8558,7 +8714,9 @@
         "w": 120,
         "h": 117
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 64,
+      "rightPivotY": 227
     },
     {
       "id": "nx_owl_parcel_roost",
@@ -8570,8 +8728,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 46,
+      "pivotY": 204,
       "file": "decor-assets/native/nx_owl_parcel_roost.png",
       "rightFile": "decor-assets/native/nx_owl_parcel_roost_right.png",
       "footprintTiles": [
@@ -8665,7 +8823,9 @@
         "w": 87,
         "h": 192
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 204
     },
     {
       "id": "nx_hagrid_boot_planter",
@@ -8678,7 +8838,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 135,
       "file": "decor-assets/native/nx_hagrid_boot_planter.png",
       "rightFile": "decor-assets/native/nx_hagrid_boot_planter_right.png",
       "footprintTiles": [
@@ -8772,7 +8932,9 @@
         "w": 56,
         "h": 64
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 28,
+      "rightPivotY": 131
     },
     {
       "id": "nx_fang_biscuit_kennel",
@@ -8879,7 +9041,9 @@
         "w": 88,
         "h": 98
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 210
     },
     {
       "id": "nx_niffler_coin_snowglobe",
@@ -8891,8 +9055,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 132,
       "file": "decor-assets/native/nx_niffler_coin_snowglobe.png",
       "rightFile": "decor-assets/native/nx_niffler_coin_snowglobe_right.png",
       "footprintTiles": [
@@ -8986,7 +9150,9 @@
         "w": 56,
         "h": 73
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 132
     },
     {
       "id": "nx_bowtruckle_fir_perch",
@@ -8998,8 +9164,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 31,
+      "pivotY": 133,
       "file": "decor-assets/native/nx_bowtruckle_fir_perch.png",
       "rightFile": "decor-assets/native/nx_bowtruckle_fir_perch_right.png",
       "footprintTiles": [
@@ -9093,7 +9259,9 @@
         "w": 56,
         "h": 71
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 31,
+      "rightPivotY": 132
     },
     {
       "id": "nx_mooncalf_moon_lantern",
@@ -9106,7 +9274,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 132,
       "file": "decor-assets/native/nx_mooncalf_moon_lantern.png",
       "rightFile": "decor-assets/native/nx_mooncalf_moon_lantern_right.png",
       "footprintTiles": [
@@ -9200,7 +9368,9 @@
         "w": 56,
         "h": 80
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 132
     },
     {
       "id": "nx_puffskein_sock_basket",
@@ -9213,7 +9383,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 131,
       "file": "decor-assets/native/nx_puffskein_sock_basket.png",
       "rightFile": "decor-assets/native/nx_puffskein_sock_basket_right.png",
       "footprintTiles": [
@@ -9307,7 +9477,9 @@
         "w": 56,
         "h": 68
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 131
     },
     {
       "id": "nx_hippogriff_gift_sleigh",
@@ -9319,8 +9491,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 72,
+      "pivotY": 233,
       "file": "decor-assets/native/nx_hippogriff_gift_sleigh.png",
       "rightFile": "decor-assets/native/nx_hippogriff_gift_sleigh_right.png",
       "footprintTiles": [
@@ -9414,7 +9586,9 @@
         "w": 104,
         "h": 107
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 57,
+      "rightPivotY": 234
     },
     {
       "id": "nx_unicorn_ice_fountain",
@@ -9427,7 +9601,7 @@
       "width": 128,
       "height": 256,
       "pivotX": 64,
-      "pivotY": 240,
+      "pivotY": 227,
       "file": "decor-assets/native/nx_unicorn_ice_fountain.png",
       "rightFile": "decor-assets/native/nx_unicorn_ice_fountain_right.png",
       "footprintTiles": [
@@ -9521,7 +9695,9 @@
         "w": 120,
         "h": 119
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 64,
+      "rightPivotY": 227
     },
     {
       "id": "nx_thestral_silver_bell",
@@ -9534,7 +9710,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 132,
       "file": "decor-assets/native/nx_thestral_silver_bell.png",
       "rightFile": "decor-assets/native/nx_thestral_silver_bell_right.png",
       "footprintTiles": [
@@ -9628,7 +9804,9 @@
         "w": 56,
         "h": 85
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 132
     },
     {
       "id": "nx_fwooper_music_box",
@@ -9640,8 +9818,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 31,
+      "pivotY": 133,
       "file": "decor-assets/native/nx_fwooper_music_box.png",
       "rightFile": "decor-assets/native/nx_fwooper_music_box_right.png",
       "footprintTiles": [
@@ -9735,7 +9913,9 @@
         "w": 55,
         "h": 63
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 34,
+      "rightPivotY": 133
     },
     {
       "id": "nx_phoenix_candle_bough",
@@ -9748,7 +9928,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 203,
       "file": "decor-assets/native/nx_phoenix_candle_bough.png",
       "rightFile": "decor-assets/native/nx_phoenix_candle_bough_right.png",
       "footprintTiles": [
@@ -9842,7 +10022,9 @@
         "w": 88,
         "h": 113
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 203
     },
     {
       "id": "nx_norbert_egg_lantern",
@@ -9855,7 +10037,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 133,
       "file": "decor-assets/native/nx_norbert_egg_lantern.png",
       "rightFile": "decor-assets/native/nx_norbert_egg_lantern_right.png",
       "footprintTiles": [
@@ -9949,7 +10131,9 @@
         "w": 50,
         "h": 59
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 133
     },
     {
       "id": "nx_snowwizard_hat",
@@ -9961,8 +10145,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 131,
       "file": "decor-assets/native/nx_snowwizard_hat.png",
       "rightFile": "decor-assets/native/nx_snowwizard_hat_right.png",
       "footprintTiles": [
@@ -10056,7 +10240,9 @@
         "w": 56,
         "h": 68
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 131
     },
     {
       "id": "nx_snow_owl_sculpture",
@@ -10069,7 +10255,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 131,
       "file": "decor-assets/native/nx_snow_owl_sculpture.png",
       "rightFile": "decor-assets/native/nx_snow_owl_sculpture_right.png",
       "footprintTiles": [
@@ -10163,7 +10349,9 @@
         "w": 56,
         "h": 66
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 131
     },
     {
       "id": "nx_snow_dragon_sculpture",
@@ -10176,7 +10364,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 203,
       "file": "decor-assets/native/nx_snow_dragon_sculpture.png",
       "rightFile": "decor-assets/native/nx_snow_dragon_sculpture_right.png",
       "footprintTiles": [
@@ -10270,7 +10458,9 @@
         "w": 88,
         "h": 70
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 203
     },
     {
       "id": "nx_snow_hogwarts_castle",
@@ -10377,7 +10567,9 @@
         "w": 212,
         "h": 280
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 112,
+      "rightPivotY": 287
     },
     {
       "id": "nx_ice_wand_star",
@@ -10390,7 +10582,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 131,
       "file": "decor-assets/native/nx_ice_wand_star.png",
       "rightFile": "decor-assets/native/nx_ice_wand_star_right.png",
       "footprintTiles": [
@@ -10484,7 +10676,9 @@
         "w": 56,
         "h": 77
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 131
     },
     {
       "id": "nx_mistletoe_gate",
@@ -10496,8 +10690,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 78,
+      "pivotY": 239,
       "file": "decor-assets/native/nx_mistletoe_gate.png",
       "rightFile": "decor-assets/native/nx_mistletoe_gate_right.png",
       "footprintTiles": [
@@ -10591,7 +10785,9 @@
         "w": 88,
         "h": 96
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 47,
+      "rightPivotY": 242
     },
     {
       "id": "nx_holly_broom_fence",
@@ -10603,8 +10799,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 80,
+      "pivotY": 237,
       "file": "decor-assets/native/nx_holly_broom_fence.png",
       "rightFile": "decor-assets/native/nx_holly_broom_fence_right.png",
       "footprintTiles": [
@@ -10698,7 +10894,9 @@
         "w": 88,
         "h": 96
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 237
     },
     {
       "id": "nx_snitch_lamp_post",
@@ -10711,7 +10909,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 133,
       "file": "decor-assets/native/nx_snitch_lamp_post.png",
       "rightFile": "decor-assets/native/nx_snitch_lamp_post_right.png",
       "footprintTiles": [
@@ -10805,7 +11003,9 @@
         "w": 49,
         "h": 128
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 134
     },
     {
       "id": "nx_floo_chimney_mailbox",
@@ -10817,8 +11017,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 132,
       "file": "decor-assets/native/nx_floo_chimney_mailbox.png",
       "rightFile": "decor-assets/native/nx_floo_chimney_mailbox_right.png",
       "footprintTiles": [
@@ -10912,7 +11112,9 @@
         "w": 56,
         "h": 71
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 131
     },
     {
       "id": "nx_hogwarts_express_parcels",
@@ -10924,8 +11126,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 47,
+      "pivotY": 207,
       "file": "decor-assets/native/nx_hogwarts_express_parcels.png",
       "rightFile": "decor-assets/native/nx_hogwarts_express_parcels_right.png",
       "footprintTiles": [
@@ -11019,7 +11221,9 @@
         "w": 88,
         "h": 109
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 51,
+      "rightPivotY": 208
     },
     {
       "id": "nx_platform_clock",
@@ -11031,8 +11235,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 132,
       "file": "decor-assets/native/nx_platform_clock.png",
       "rightFile": "decor-assets/native/nx_platform_clock_right.png",
       "footprintTiles": [
@@ -11126,7 +11330,9 @@
         "w": 56,
         "h": 128
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 131
     },
     {
       "id": "nx_enchanted_cracker_table",
@@ -11138,8 +11344,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 47,
+      "pivotY": 205,
       "file": "decor-assets/native/nx_enchanted_cracker_table.png",
       "rightFile": "decor-assets/native/nx_enchanted_cracker_table_right.png",
       "footprintTiles": [
@@ -11233,7 +11439,9 @@
         "w": 88,
         "h": 97
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 205
     },
     {
       "id": "nx_wizard_chess_christmas",
@@ -11245,8 +11453,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 49,
+      "pivotY": 205,
       "file": "decor-assets/native/nx_wizard_chess_christmas.png",
       "rightFile": "decor-assets/native/nx_wizard_chess_christmas_right.png",
       "footprintTiles": [
@@ -11340,7 +11548,9 @@
         "w": 88,
         "h": 91
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 205
     },
     {
       "id": "nx_weasley_knit_rack",
@@ -11352,8 +11562,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 46,
+      "pivotY": 207,
       "file": "decor-assets/native/nx_weasley_knit_rack.png",
       "rightFile": "decor-assets/native/nx_weasley_knit_rack_right.png",
       "footprintTiles": [
@@ -11447,7 +11657,9 @@
         "w": 87,
         "h": 98
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 206
     },
     {
       "id": "nx_dobby_sock_tree",
@@ -11460,7 +11672,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 204,
       "file": "decor-assets/native/nx_dobby_sock_tree.png",
       "rightFile": "decor-assets/native/nx_dobby_sock_tree_right.png",
       "footprintTiles": [
@@ -11554,7 +11766,9 @@
         "w": 88,
         "h": 125
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 204
     },
     {
       "id": "nx_mince_pie_cart",
@@ -11566,8 +11780,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 49,
+      "pivotY": 206,
       "file": "decor-assets/native/nx_mince_pie_cart.png",
       "rightFile": "decor-assets/native/nx_mince_pie_cart_right.png",
       "footprintTiles": [
@@ -11661,7 +11875,9 @@
         "w": 88,
         "h": 133
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 205
     },
     {
       "id": "nx_plum_pudding_stand",
@@ -11674,7 +11890,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 131,
       "file": "decor-assets/native/nx_plum_pudding_stand.png",
       "rightFile": "decor-assets/native/nx_plum_pudding_stand_right.png",
       "footprintTiles": [
@@ -11768,7 +11984,9 @@
         "w": 56,
         "h": 74
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 131
     },
     {
       "id": "nx_chocolate_frog_tree",
@@ -11780,8 +11998,8 @@
       "rotatable": true,
       "width": 128,
       "height": 176,
-      "pivotX": 64,
-      "pivotY": 160,
+      "pivotX": 65,
+      "pivotY": 151,
       "file": "decor-assets/native/nx_chocolate_frog_tree.png",
       "rightFile": "decor-assets/native/nx_chocolate_frog_tree_right.png",
       "footprintTiles": [
@@ -11875,7 +12093,9 @@
         "w": 112,
         "h": 146
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 65,
+      "rightPivotY": 151
     },
     {
       "id": "nx_peppermint_cauldron",
@@ -11888,7 +12108,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 131,
       "file": "decor-assets/native/nx_peppermint_cauldron.png",
       "rightFile": "decor-assets/native/nx_peppermint_cauldron_right.png",
       "footprintTiles": [
@@ -11982,7 +12202,9 @@
         "w": 56,
         "h": 74
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 132
     },
     {
       "id": "nx_butterbeer_barrel_seat",
@@ -11995,7 +12217,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 131,
       "file": "decor-assets/native/nx_butterbeer_barrel_seat.png",
       "rightFile": "decor-assets/native/nx_butterbeer_barrel_seat_right.png",
       "footprintTiles": [
@@ -12089,7 +12311,9 @@
         "w": 56,
         "h": 51
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 131
     },
     {
       "id": "nx_gingerbread_hagrids_hut",
@@ -12102,7 +12326,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 204,
       "file": "decor-assets/native/nx_gingerbread_hagrids_hut.png",
       "rightFile": "decor-assets/native/nx_gingerbread_hagrids_hut_right.png",
       "footprintTiles": [
@@ -12196,7 +12420,9 @@
         "w": 87,
         "h": 106
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 50,
+      "rightPivotY": 204
     },
     {
       "id": "nx_gingerbread_greenhouse",
@@ -12208,8 +12434,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 49,
+      "pivotY": 207,
       "file": "decor-assets/native/nx_gingerbread_greenhouse.png",
       "rightFile": "decor-assets/native/nx_gingerbread_greenhouse_right.png",
       "footprintTiles": [
@@ -12303,7 +12529,9 @@
         "w": 88,
         "h": 111
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 207
     },
     {
       "id": "nx_mandrake_earmuff_planter",
@@ -12316,7 +12544,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 132,
       "file": "decor-assets/native/nx_mandrake_earmuff_planter.png",
       "rightFile": "decor-assets/native/nx_mandrake_earmuff_planter_right.png",
       "footprintTiles": [
@@ -12410,7 +12638,9 @@
         "w": 56,
         "h": 75
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 132
     },
     {
       "id": "nx_frosted_dittany_bed",
@@ -12423,7 +12653,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 204,
       "file": "decor-assets/native/nx_frosted_dittany_bed.png",
       "rightFile": "decor-assets/native/nx_frosted_dittany_bed_right.png",
       "footprintTiles": [
@@ -12517,7 +12747,9 @@
         "w": 86,
         "h": 71
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 205
     },
     {
       "id": "nx_glowing_mistletoe_pot",
@@ -12529,8 +12761,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 133,
       "file": "decor-assets/native/nx_glowing_mistletoe_pot.png",
       "rightFile": "decor-assets/native/nx_glowing_mistletoe_pot_right.png",
       "footprintTiles": [
@@ -12624,7 +12856,9 @@
         "w": 55,
         "h": 67
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 133
     },
     {
       "id": "nx_fairy_pine_log",
@@ -12637,7 +12871,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 206,
       "file": "decor-assets/native/nx_fairy_pine_log.png",
       "rightFile": "decor-assets/native/nx_fairy_pine_log_right.png",
       "footprintTiles": [
@@ -12731,7 +12965,9 @@
         "w": 88,
         "h": 102
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 50,
+      "rightPivotY": 205
     },
     {
       "id": "nx_icicle_harp",
@@ -12744,7 +12980,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 205,
       "file": "decor-assets/native/nx_icicle_harp.png",
       "rightFile": "decor-assets/native/nx_icicle_harp_right.png",
       "footprintTiles": [
@@ -12838,7 +13074,9 @@
         "w": 88,
         "h": 102
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 203
     },
     {
       "id": "nx_yule_dance_gazebo",
@@ -12850,8 +13088,8 @@
       "rotatable": true,
       "width": 160,
       "height": 256,
-      "pivotX": 80,
-      "pivotY": 240,
+      "pivotX": 81,
+      "pivotY": 237,
       "file": "decor-assets/native/nx_yule_dance_gazebo.png",
       "rightFile": "decor-assets/native/nx_yule_dance_gazebo_right.png",
       "footprintTiles": [
@@ -12945,7 +13183,9 @@
         "w": 152,
         "h": 207
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 81,
+      "rightPivotY": 237
     },
     {
       "id": "nx_enchanted_violin_stand",
@@ -12958,7 +13198,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 132,
       "file": "decor-assets/native/nx_enchanted_violin_stand.png",
       "rightFile": "decor-assets/native/nx_enchanted_violin_stand_right.png",
       "footprintTiles": [
@@ -13052,7 +13292,9 @@
         "w": 55,
         "h": 128
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 132
     },
     {
       "id": "nx_great_hall_candle_cluster",
@@ -13065,7 +13307,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 203,
       "file": "decor-assets/native/nx_great_hall_candle_cluster.png",
       "rightFile": "decor-assets/native/nx_great_hall_candle_cluster_right.png",
       "footprintTiles": [
@@ -13159,7 +13401,9 @@
         "w": 88,
         "h": 111
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 203
     },
     {
       "id": "nx_raven_ice_bench",
@@ -13172,7 +13416,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 206,
       "file": "decor-assets/native/nx_raven_ice_bench.png",
       "rightFile": "decor-assets/native/nx_raven_ice_bench_right.png",
       "footprintTiles": [
@@ -13266,7 +13510,9 @@
         "w": 84,
         "h": 113
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 206
     },
     {
       "id": "nx_lion_firewood_rack",
@@ -13373,7 +13619,9 @@
         "w": 88,
         "h": 104
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 207
     },
     {
       "id": "nx_badger_cookie_table",
@@ -13385,8 +13633,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 49,
+      "pivotY": 207,
       "file": "decor-assets/native/nx_badger_cookie_table.png",
       "rightFile": "decor-assets/native/nx_badger_cookie_table_right.png",
       "footprintTiles": [
@@ -13480,7 +13728,9 @@
         "w": 88,
         "h": 96
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 206
     },
     {
       "id": "nx_serpent_holly_urn",
@@ -13492,8 +13742,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 133,
       "file": "decor-assets/native/nx_serpent_holly_urn.png",
       "rightFile": "decor-assets/native/nx_serpent_holly_urn_right.png",
       "footprintTiles": [
@@ -13587,7 +13837,9 @@
         "w": 56,
         "h": 63
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 133
     },
     {
       "id": "nx_hagrid_gift_crate",
@@ -13599,8 +13851,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 49,
+      "pivotY": 204,
       "file": "decor-assets/native/nx_hagrid_gift_crate.png",
       "rightFile": "decor-assets/native/nx_hagrid_gift_crate_right.png",
       "footprintTiles": [
@@ -13694,7 +13946,9 @@
         "w": 88,
         "h": 99
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 204
     },
     {
       "id": "nh_gryffindor_lion_snow_guard",
@@ -13708,7 +13962,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 205,
       "file": "decor-assets/native/nh_gryffindor_lion_snow_guard.png",
       "rightFile": "decor-assets/native/nh_gryffindor_lion_snow_guard_right.png",
       "footprintTiles": [
@@ -13802,7 +14056,9 @@
         "w": 88,
         "h": 104
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 204
     },
     {
       "id": "nh_gryffindor_sword_holly_gate",
@@ -13815,8 +14071,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 79,
+      "pivotY": 238,
       "file": "decor-assets/native/nh_gryffindor_sword_holly_gate.png",
       "rightFile": "decor-assets/native/nh_gryffindor_sword_holly_gate_right.png",
       "footprintTiles": [
@@ -13910,7 +14166,9 @@
         "w": 88,
         "h": 119
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 238
     },
     {
       "id": "nh_gryffindor_commonroom_hearth",
@@ -13923,8 +14181,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 65,
+      "pivotY": 230,
       "file": "decor-assets/native/nh_gryffindor_commonroom_hearth.png",
       "rightFile": "decor-assets/native/nh_gryffindor_commonroom_hearth_right.png",
       "footprintTiles": [
@@ -14018,7 +14276,9 @@
         "w": 120,
         "h": 157
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 66,
+      "rightPivotY": 229
     },
     {
       "id": "nh_gryffindor_quidditch_crate",
@@ -14032,7 +14292,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 205,
       "file": "decor-assets/native/nh_gryffindor_quidditch_crate.png",
       "rightFile": "decor-assets/native/nh_gryffindor_quidditch_crate_right.png",
       "footprintTiles": [
@@ -14126,7 +14386,9 @@
         "w": 87,
         "h": 108
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 204
     },
     {
       "id": "nh_gryffindor_courage_watchtower",
@@ -14139,8 +14401,8 @@
       "rotatable": true,
       "width": 192,
       "height": 272,
-      "pivotX": 96,
-      "pivotY": 256,
+      "pivotX": 97,
+      "pivotY": 246,
       "file": "decor-assets/native/nh_gryffindor_courage_watchtower.png",
       "rightFile": "decor-assets/native/nh_gryffindor_courage_watchtower_right.png",
       "footprintTiles": [
@@ -14234,7 +14496,9 @@
         "w": 180,
         "h": 239
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 96,
+      "rightPivotY": 246
     },
     {
       "id": "nh_gryffindor_rocking_lion",
@@ -14248,7 +14512,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 205,
       "file": "decor-assets/native/nh_gryffindor_rocking_lion.png",
       "rightFile": "decor-assets/native/nh_gryffindor_rocking_lion_right.png",
       "footprintTiles": [
@@ -14342,7 +14606,9 @@
         "w": 88,
         "h": 96
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 205
     },
     {
       "id": "nh_gryffindor_scarlet_feast_table",
@@ -14356,7 +14622,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 206,
       "file": "decor-assets/native/nh_gryffindor_scarlet_feast_table.png",
       "rightFile": "decor-assets/native/nh_gryffindor_scarlet_feast_table_right.png",
       "footprintTiles": [
@@ -14450,7 +14716,9 @@
         "w": 88,
         "h": 94
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 204
     },
     {
       "id": "nh_gryffindor_flame_bell_stand",
@@ -14463,8 +14731,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 132,
       "file": "decor-assets/native/nh_gryffindor_flame_bell_stand.png",
       "rightFile": "decor-assets/native/nh_gryffindor_flame_bell_stand_right.png",
       "footprintTiles": [
@@ -14558,7 +14826,9 @@
         "w": 56,
         "h": 128
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 132
     },
     {
       "id": "nh_gryffindor_cracker_sled",
@@ -14571,8 +14841,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 73,
+      "pivotY": 233,
       "file": "decor-assets/native/nh_gryffindor_cracker_sled.png",
       "rightFile": "decor-assets/native/nh_gryffindor_cracker_sled_right.png",
       "footprintTiles": [
@@ -14666,7 +14936,9 @@
         "w": 104,
         "h": 115
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 56,
+      "rightPivotY": 232
     },
     {
       "id": "nh_gryffindor_lion_paw_brazier",
@@ -14680,7 +14952,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 131,
       "file": "decor-assets/native/nh_gryffindor_lion_paw_brazier.png",
       "rightFile": "decor-assets/native/nh_gryffindor_lion_paw_brazier_right.png",
       "footprintTiles": [
@@ -14774,7 +15046,9 @@
         "w": 56,
         "h": 60
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 131
     },
     {
       "id": "nh_slytherin_serpent_ice_arch",
@@ -14787,7 +15061,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
+      "pivotX": 78,
       "pivotY": 240,
       "file": "decor-assets/native/nh_slytherin_serpent_ice_arch.png",
       "rightFile": "decor-assets/native/nh_slytherin_serpent_ice_arch_right.png",
@@ -14882,7 +15156,9 @@
         "w": 88,
         "h": 110
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 241
     },
     {
       "id": "nh_slytherin_emerald_orangery",
@@ -14896,7 +15172,7 @@
       "width": 128,
       "height": 256,
       "pivotX": 64,
-      "pivotY": 240,
+      "pivotY": 228,
       "file": "decor-assets/native/nh_slytherin_emerald_orangery.png",
       "rightFile": "decor-assets/native/nh_slytherin_emerald_orangery_right.png",
       "footprintTiles": [
@@ -14990,7 +15266,9 @@
         "w": 120,
         "h": 168
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 64,
+      "rightPivotY": 228
     },
     {
       "id": "nh_slytherin_winter_potion_bar",
@@ -15004,7 +15282,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 206,
       "file": "decor-assets/native/nh_slytherin_winter_potion_bar.png",
       "rightFile": "decor-assets/native/nh_slytherin_winter_potion_bar_right.png",
       "footprintTiles": [
@@ -15098,7 +15376,9 @@
         "w": 88,
         "h": 101
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 205
     },
     {
       "id": "nh_slytherin_frozen_serpent_fountain",
@@ -15112,7 +15392,7 @@
       "width": 128,
       "height": 256,
       "pivotX": 64,
-      "pivotY": 240,
+      "pivotY": 227,
       "file": "decor-assets/native/nh_slytherin_frozen_serpent_fountain.png",
       "rightFile": "decor-assets/native/nh_slytherin_frozen_serpent_fountain_right.png",
       "footprintTiles": [
@@ -15206,7 +15486,9 @@
         "w": 120,
         "h": 131
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 64,
+      "rightPivotY": 227
     },
     {
       "id": "nh_slytherin_lake_lantern_buoy",
@@ -15220,7 +15502,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 133,
       "file": "decor-assets/native/nh_slytherin_lake_lantern_buoy.png",
       "rightFile": "decor-assets/native/nh_slytherin_lake_lantern_buoy_right.png",
       "footprintTiles": [
@@ -15314,7 +15596,9 @@
         "w": 52,
         "h": 128
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 133
     },
     {
       "id": "nh_slytherin_silver_chess_dais",
@@ -15328,7 +15612,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 206,
       "file": "decor-assets/native/nh_slytherin_silver_chess_dais.png",
       "rightFile": "decor-assets/native/nh_slytherin_silver_chess_dais_right.png",
       "footprintTiles": [
@@ -15422,7 +15706,9 @@
         "w": 88,
         "h": 96
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 205
     },
     {
       "id": "nh_slytherin_serpent_sleigh",
@@ -15435,8 +15721,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 72,
+      "pivotY": 235,
       "file": "decor-assets/native/nh_slytherin_serpent_sleigh.png",
       "rightFile": "decor-assets/native/nh_slytherin_serpent_sleigh_right.png",
       "footprintTiles": [
@@ -15530,7 +15816,9 @@
         "w": 104,
         "h": 115
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 56,
+      "rightPivotY": 235
     },
     {
       "id": "nh_slytherin_holly_obelisk",
@@ -15544,7 +15832,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 132,
       "file": "decor-assets/native/nh_slytherin_holly_obelisk.png",
       "rightFile": "decor-assets/native/nh_slytherin_holly_obelisk_right.png",
       "footprintTiles": [
@@ -15638,7 +15926,9 @@
         "w": 56,
         "h": 81
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 132
     },
     {
       "id": "nh_slytherin_strategy_desk",
@@ -15652,7 +15942,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 207,
       "file": "decor-assets/native/nh_slytherin_strategy_desk.png",
       "rightFile": "decor-assets/native/nh_slytherin_strategy_desk_right.png",
       "footprintTiles": [
@@ -15746,7 +16036,9 @@
         "w": 88,
         "h": 106
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 205
     },
     {
       "id": "nh_slytherin_emerald_mirror",
@@ -15760,7 +16052,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 204,
       "file": "decor-assets/native/nh_slytherin_emerald_mirror.png",
       "rightFile": "decor-assets/native/nh_slytherin_emerald_mirror_right.png",
       "footprintTiles": [
@@ -15854,7 +16146,9 @@
         "w": 88,
         "h": 110
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 204
     },
     {
       "id": "nh_hufflepuff_badger_cookie_bakery",
@@ -15868,7 +16162,7 @@
       "width": 128,
       "height": 256,
       "pivotX": 64,
-      "pivotY": 240,
+      "pivotY": 228,
       "file": "decor-assets/native/nh_hufflepuff_badger_cookie_bakery.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_badger_cookie_bakery_right.png",
       "footprintTiles": [
@@ -15962,7 +16256,9 @@
         "w": 119,
         "h": 152
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 65,
+      "rightPivotY": 228
     },
     {
       "id": "nh_hufflepuff_honeycomb_gift_cart",
@@ -15975,8 +16271,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 49,
+      "pivotY": 205,
       "file": "decor-assets/native/nh_hufflepuff_honeycomb_gift_cart.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_honeycomb_gift_cart_right.png",
       "footprintTiles": [
@@ -16070,7 +16366,9 @@
         "w": 88,
         "h": 103
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 204
     },
     {
       "id": "nh_hufflepuff_badger_log_cottage",
@@ -16083,8 +16381,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 65,
+      "pivotY": 228,
       "file": "decor-assets/native/nh_hufflepuff_badger_log_cottage.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_badger_log_cottage_right.png",
       "footprintTiles": [
@@ -16178,7 +16476,9 @@
         "w": 120,
         "h": 146
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 64,
+      "rightPivotY": 228
     },
     {
       "id": "nh_hufflepuff_beehive_cocoa_urn",
@@ -16192,7 +16492,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 132,
       "file": "decor-assets/native/nh_hufflepuff_beehive_cocoa_urn.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_beehive_cocoa_urn_right.png",
       "footprintTiles": [
@@ -16286,7 +16586,9 @@
         "w": 56,
         "h": 81
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 132
     },
     {
       "id": "nh_hufflepuff_knitting_bench",
@@ -16300,7 +16602,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 207,
       "file": "decor-assets/native/nh_hufflepuff_knitting_bench.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_knitting_bench_right.png",
       "footprintTiles": [
@@ -16394,7 +16696,9 @@
         "w": 88,
         "h": 107
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 47,
+      "rightPivotY": 206
     },
     {
       "id": "nh_hufflepuff_herb_wheelbarrow",
@@ -16407,8 +16711,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 44,
+      "pivotY": 211,
       "file": "decor-assets/native/nh_hufflepuff_herb_wheelbarrow.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_herb_wheelbarrow_right.png",
       "footprintTiles": [
@@ -16502,7 +16806,9 @@
         "w": 88,
         "h": 92
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 53,
+      "rightPivotY": 210
     },
     {
       "id": "nh_hufflepuff_badger_mail_hollow",
@@ -16515,8 +16821,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 131,
       "file": "decor-assets/native/nh_hufflepuff_badger_mail_hollow.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_badger_mail_hollow_right.png",
       "footprintTiles": [
@@ -16610,7 +16916,9 @@
         "w": 56,
         "h": 68
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 131
     },
     {
       "id": "nh_hufflepuff_sunflower_chimes",
@@ -16624,7 +16932,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 133,
       "file": "decor-assets/native/nh_hufflepuff_sunflower_chimes.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_sunflower_chimes_right.png",
       "footprintTiles": [
@@ -16718,7 +17026,9 @@
         "w": 56,
         "h": 117
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 35,
+      "rightPivotY": 133
     },
     {
       "id": "nh_hufflepuff_chestnut_stall",
@@ -16732,7 +17042,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 205,
       "file": "decor-assets/native/nh_hufflepuff_chestnut_stall.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_chestnut_stall_right.png",
       "footprintTiles": [
@@ -16826,7 +17136,9 @@
         "w": 88,
         "h": 128
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 205
     },
     {
       "id": "nh_hufflepuff_badger_picnic",
@@ -16840,7 +17152,7 @@
       "width": 128,
       "height": 256,
       "pivotX": 64,
-      "pivotY": 240,
+      "pivotY": 227,
       "file": "decor-assets/native/nh_hufflepuff_badger_picnic.png",
       "rightFile": "decor-assets/native/nh_hufflepuff_badger_picnic_right.png",
       "footprintTiles": [
@@ -16934,7 +17246,9 @@
         "w": 120,
         "h": 111
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 64,
+      "rightPivotY": 227
     },
     {
       "id": "nh_ravenclaw_bronze_astrolabe",
@@ -16947,8 +17261,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 132,
       "file": "decor-assets/native/nh_ravenclaw_bronze_astrolabe.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_bronze_astrolabe_right.png",
       "footprintTiles": [
@@ -17042,7 +17356,9 @@
         "w": 56,
         "h": 85
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 33,
+      "rightPivotY": 131
     },
     {
       "id": "nh_ravenclaw_winter_observatory",
@@ -17055,8 +17371,8 @@
       "rotatable": true,
       "width": 192,
       "height": 256,
-      "pivotX": 96,
-      "pivotY": 240,
+      "pivotX": 97,
+      "pivotY": 229,
       "file": "decor-assets/native/nh_ravenclaw_winter_observatory.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_winter_observatory_right.png",
       "footprintTiles": [
@@ -17150,7 +17466,9 @@
         "w": 180,
         "h": 213
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 97,
+      "rightPivotY": 229
     },
     {
       "id": "nh_ravenclaw_eagle_snow_perch",
@@ -17164,7 +17482,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 204,
       "file": "decor-assets/native/nh_ravenclaw_eagle_snow_perch.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_eagle_snow_perch_right.png",
       "footprintTiles": [
@@ -17258,7 +17576,9 @@
         "w": 88,
         "h": 109
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 204
     },
     {
       "id": "nh_ravenclaw_star_book_lectern",
@@ -17272,7 +17592,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 206,
       "file": "decor-assets/native/nh_ravenclaw_star_book_lectern.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_star_book_lectern_right.png",
       "footprintTiles": [
@@ -17366,7 +17686,9 @@
         "w": 88,
         "h": 104
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 50,
+      "rightPivotY": 205
     },
     {
       "id": "nh_ravenclaw_constellation_arch",
@@ -17379,7 +17701,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
+      "pivotX": 80,
       "pivotY": 240,
       "file": "decor-assets/native/nh_ravenclaw_constellation_arch.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_constellation_arch_right.png",
@@ -17474,7 +17796,9 @@
         "w": 88,
         "h": 107
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 239
     },
     {
       "id": "nh_ravenclaw_riddle_cabinet",
@@ -17487,8 +17811,8 @@
       "rotatable": true,
       "width": 96,
       "height": 224,
-      "pivotX": 48,
-      "pivotY": 208,
+      "pivotX": 49,
+      "pivotY": 205,
       "file": "decor-assets/native/nh_ravenclaw_riddle_cabinet.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_riddle_cabinet_right.png",
       "footprintTiles": [
@@ -17582,7 +17906,9 @@
         "w": 88,
         "h": 108
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 48,
+      "rightPivotY": 205
     },
     {
       "id": "nh_ravenclaw_eagle_courier_post",
@@ -17596,7 +17922,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 132,
       "file": "decor-assets/native/nh_ravenclaw_eagle_courier_post.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_eagle_courier_post_right.png",
       "footprintTiles": [
@@ -17690,7 +18016,9 @@
         "w": 56,
         "h": 127
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 132
     },
     {
       "id": "nh_ravenclaw_telescope_sled",
@@ -17703,8 +18031,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 72,
+      "pivotY": 234,
       "file": "decor-assets/native/nh_ravenclaw_telescope_sled.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_telescope_sled_right.png",
       "footprintTiles": [
@@ -17798,7 +18126,9 @@
         "w": 104,
         "h": 129
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 56,
+      "rightPivotY": 233
     },
     {
       "id": "nh_ravenclaw_eagle_music_harp",
@@ -17812,7 +18142,7 @@
       "width": 96,
       "height": 224,
       "pivotX": 48,
-      "pivotY": 208,
+      "pivotY": 205,
       "file": "decor-assets/native/nh_ravenclaw_eagle_music_harp.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_eagle_music_harp_right.png",
       "footprintTiles": [
@@ -17906,7 +18236,9 @@
         "w": 88,
         "h": 133
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 49,
+      "rightPivotY": 205
     },
     {
       "id": "nh_ravenclaw_celestial_globe",
@@ -17920,7 +18252,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 132,
       "file": "decor-assets/native/nh_ravenclaw_celestial_globe.png",
       "rightFile": "decor-assets/native/nh_ravenclaw_celestial_globe_right.png",
       "footprintTiles": [
@@ -18014,7 +18346,9 @@
         "w": 56,
         "h": 82
       },
-      "framesIdentical": false
+      "framesIdentical": false,
+      "rightPivotX": 32,
+      "rightPivotY": 132
     },
     {
       "id": "nw_gnome_lantern",
@@ -18026,8 +18360,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 140,
       "file": "decor-assets/native/nw_gnome_lantern.png",
       "rightFile": "decor-assets/native/nw_gnome_lantern_right.png",
       "footprintTiles": [
@@ -18121,7 +18455,9 @@
         "w": 56,
         "h": 70
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 140
     },
     {
       "id": "nw_gnome_mushroom",
@@ -18133,8 +18469,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_gnome_mushroom.png",
       "rightFile": "decor-assets/native/nw_gnome_mushroom_right.png",
       "footprintTiles": [
@@ -18228,7 +18564,9 @@
         "w": 56,
         "h": 49
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 134
     },
     {
       "id": "nw_gnome_bell",
@@ -18240,8 +18578,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 21,
+      "pivotY": 139,
       "file": "decor-assets/native/nw_gnome_bell.png",
       "rightFile": "decor-assets/native/nw_gnome_bell_right.png",
       "footprintTiles": [
@@ -18335,7 +18673,9 @@
         "w": 54,
         "h": 71
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 18,
+      "rightPivotY": 140
     },
     {
       "id": "nw_gnome_cocoa",
@@ -18347,8 +18687,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_gnome_cocoa.png",
       "rightFile": "decor-assets/native/nw_gnome_cocoa_right.png",
       "footprintTiles": [
@@ -18442,7 +18782,9 @@
         "w": 52,
         "h": 78
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 30,
+      "rightPivotY": 133
     },
     {
       "id": "nw_gnome_sock",
@@ -18454,8 +18796,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 30,
+      "pivotY": 135,
       "file": "decor-assets/native/nw_gnome_sock.png",
       "rightFile": "decor-assets/native/nw_gnome_sock_right.png",
       "footprintTiles": [
@@ -18549,7 +18891,9 @@
         "w": 56,
         "h": 68
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 35,
+      "rightPivotY": 131
     },
     {
       "id": "nw_gnome_fir",
@@ -18561,8 +18905,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 31,
+      "pivotY": 135,
       "file": "decor-assets/native/nw_gnome_fir.png",
       "rightFile": "decor-assets/native/nw_gnome_fir_right.png",
       "footprintTiles": [
@@ -18656,7 +19000,9 @@
         "w": 54,
         "h": 70
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 25,
+      "rightPivotY": 141
     },
     {
       "id": "nw_gnome_sack",
@@ -18668,8 +19014,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 31,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_gnome_sack.png",
       "rightFile": "decor-assets/native/nw_gnome_sack_right.png",
       "footprintTiles": [
@@ -18763,7 +19109,9 @@
         "w": 56,
         "h": 44
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 33,
+      "rightPivotY": 134
     },
     {
       "id": "nw_gnome_horn",
@@ -18775,8 +19123,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 25,
+      "pivotY": 138,
       "file": "decor-assets/native/nw_gnome_horn.png",
       "rightFile": "decor-assets/native/nw_gnome_horn_right.png",
       "footprintTiles": [
@@ -18870,7 +19218,9 @@
         "w": 56,
         "h": 69
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 40,
+      "rightPivotY": 137
     },
     {
       "id": "nw_gnome_sled",
@@ -18882,8 +19232,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 34,
+      "pivotY": 133,
       "file": "decor-assets/native/nw_gnome_sled.png",
       "rightFile": "decor-assets/native/nw_gnome_sled_right.png",
       "footprintTiles": [
@@ -18977,7 +19327,9 @@
         "w": 55,
         "h": 56
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 33,
+      "rightPivotY": 134
     },
     {
       "id": "nw_gnome_owl",
@@ -18989,8 +19341,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 30,
+      "pivotY": 135,
       "file": "decor-assets/native/nw_gnome_owl.png",
       "rightFile": "decor-assets/native/nw_gnome_owl_right.png",
       "footprintTiles": [
@@ -19084,7 +19436,9 @@
         "w": 54,
         "h": 77
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 33,
+      "rightPivotY": 133
     },
     {
       "id": "nw_santa_wave",
@@ -19096,8 +19450,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 29,
+      "pivotY": 136,
       "file": "decor-assets/native/nw_santa_wave.png",
       "rightFile": "decor-assets/native/nw_santa_wave_right.png",
       "footprintTiles": [
@@ -19191,7 +19545,9 @@
         "w": 50,
         "h": 74
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 41,
+      "rightPivotY": 135
     },
     {
       "id": "nw_santa_list",
@@ -19203,8 +19559,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 31,
+      "pivotY": 131,
       "file": "decor-assets/native/nw_santa_list.png",
       "rightFile": "decor-assets/native/nw_santa_list_right.png",
       "footprintTiles": [
@@ -19298,7 +19654,9 @@
         "w": 56,
         "h": 54
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 132
     },
     {
       "id": "nw_santa_sack",
@@ -19310,8 +19668,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 35,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_santa_sack.png",
       "rightFile": "decor-assets/native/nw_santa_sack_right.png",
       "footprintTiles": [
@@ -19405,7 +19763,9 @@
         "w": 56,
         "h": 73
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 26,
+      "rightPivotY": 134
     },
     {
       "id": "nw_santa_bell",
@@ -19417,8 +19777,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 23,
+      "pivotY": 138,
       "file": "decor-assets/native/nw_santa_bell.png",
       "rightFile": "decor-assets/native/nw_santa_bell_right.png",
       "footprintTiles": [
@@ -19512,7 +19872,9 @@
         "w": 56,
         "h": 61
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 40,
+      "rightPivotY": 137
     },
     {
       "id": "nw_santa_cocoa",
@@ -19524,8 +19886,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 30,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_santa_cocoa.png",
       "rightFile": "decor-assets/native/nw_santa_cocoa_right.png",
       "footprintTiles": [
@@ -19619,7 +19981,9 @@
         "w": 56,
         "h": 64
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 34,
+      "rightPivotY": 134
     },
     {
       "id": "nw_santa_sled",
@@ -19631,8 +19995,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 69,
+      "pivotY": 232,
       "file": "decor-assets/native/nw_santa_sled.png",
       "rightFile": "decor-assets/native/nw_santa_sled_right.png",
       "footprintTiles": [
@@ -19726,7 +20090,9 @@
         "w": 120,
         "h": 137
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 90,
+      "rightPivotY": 251
     },
     {
       "id": "nw_santa_reindeer",
@@ -19738,8 +20104,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 57,
+      "pivotY": 228,
       "file": "decor-assets/native/nw_santa_reindeer.png",
       "rightFile": "decor-assets/native/nw_santa_reindeer_right.png",
       "footprintTiles": [
@@ -19833,7 +20199,9 @@
         "w": 118,
         "h": 128
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 43,
+      "rightPivotY": 231
     },
     {
       "id": "nw_santa_boot",
@@ -19845,8 +20213,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 34,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_santa_boot.png",
       "rightFile": "decor-assets/native/nw_santa_boot_right.png",
       "footprintTiles": [
@@ -19940,7 +20308,9 @@
         "w": 53,
         "h": 65
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 28,
+      "rightPivotY": 131
     },
     {
       "id": "nw_santa_hat",
@@ -19952,8 +20322,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 35,
+      "pivotY": 131,
       "file": "decor-assets/native/nw_santa_hat.png",
       "rightFile": "decor-assets/native/nw_santa_hat_right.png",
       "footprintTiles": [
@@ -20047,7 +20417,9 @@
         "w": 50,
         "h": 50
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 28,
+      "rightPivotY": 133
     },
     {
       "id": "nw_santa_moon",
@@ -20059,8 +20431,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 30,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_santa_moon.png",
       "rightFile": "decor-assets/native/nw_santa_moon_right.png",
       "footprintTiles": [
@@ -20154,7 +20526,9 @@
         "w": 46,
         "h": 80
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 30,
+      "rightPivotY": 133
     },
     {
       "id": "nw_elf_sock",
@@ -20166,8 +20540,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 34,
+      "pivotY": 136,
       "file": "decor-assets/native/nw_elf_sock.png",
       "rightFile": "decor-assets/native/nw_elf_sock_right.png",
       "footprintTiles": [
@@ -20261,7 +20635,9 @@
         "w": 52,
         "h": 97
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 36,
+      "rightPivotY": 136
     },
     {
       "id": "nw_elf_knit",
@@ -20273,8 +20649,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 55,
+      "pivotY": 229,
       "file": "decor-assets/native/nw_elf_knit.png",
       "rightFile": "decor-assets/native/nw_elf_knit_right.png",
       "footprintTiles": [
@@ -20368,7 +20744,9 @@
         "w": 120,
         "h": 142
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 65,
+      "rightPivotY": 230
     },
     {
       "id": "nw_elf_cocoa",
@@ -20380,8 +20758,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 29,
+      "pivotY": 131,
       "file": "decor-assets/native/nw_elf_cocoa.png",
       "rightFile": "decor-assets/native/nw_elf_cocoa_right.png",
       "footprintTiles": [
@@ -20475,7 +20853,9 @@
         "w": 56,
         "h": 68
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 36,
+      "rightPivotY": 130
     },
     {
       "id": "nw_elf_pie",
@@ -20487,8 +20867,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_elf_pie.png",
       "rightFile": "decor-assets/native/nw_elf_pie_right.png",
       "footprintTiles": [
@@ -20582,7 +20962,9 @@
         "w": 56,
         "h": 66
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 37,
+      "rightPivotY": 135
     },
     {
       "id": "nw_elf_lantern",
@@ -20594,8 +20976,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 34,
+      "pivotY": 132,
       "file": "decor-assets/native/nw_elf_lantern.png",
       "rightFile": "decor-assets/native/nw_elf_lantern_right.png",
       "footprintTiles": [
@@ -20689,7 +21071,9 @@
         "w": 55,
         "h": 63
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 33,
+      "rightPivotY": 132
     },
     {
       "id": "nw_elf_bell",
@@ -20701,8 +21085,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 30,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_elf_bell.png",
       "rightFile": "decor-assets/native/nw_elf_bell_right.png",
       "footprintTiles": [
@@ -20796,7 +21180,9 @@
         "w": 48,
         "h": 108
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 30,
+      "rightPivotY": 135
     },
     {
       "id": "nw_elf_fir",
@@ -20808,8 +21194,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 30,
+      "pivotY": 133,
       "file": "decor-assets/native/nw_elf_fir.png",
       "rightFile": "decor-assets/native/nw_elf_fir_right.png",
       "footprintTiles": [
@@ -20903,7 +21289,9 @@
         "w": 55,
         "h": 58
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 37,
+      "rightPivotY": 131
     },
     {
       "id": "nw_elf_mail",
@@ -20915,8 +21303,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 37,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_elf_mail.png",
       "rightFile": "decor-assets/native/nw_elf_mail_right.png",
       "footprintTiles": [
@@ -21010,7 +21398,9 @@
         "w": 56,
         "h": 77
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 38,
+      "rightPivotY": 135
     },
     {
       "id": "nw_elf_sled",
@@ -21022,8 +21412,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 60,
+      "pivotY": 238,
       "file": "decor-assets/native/nw_elf_sled.png",
       "rightFile": "decor-assets/native/nw_elf_sled_right.png",
       "footprintTiles": [
@@ -21117,7 +21507,9 @@
         "w": 120,
         "h": 93
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 62,
+      "rightPivotY": 238
     },
     {
       "id": "nw_elf_boot",
@@ -21129,8 +21521,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 35,
+      "pivotY": 133,
       "file": "decor-assets/native/nw_elf_boot.png",
       "rightFile": "decor-assets/native/nw_elf_boot_right.png",
       "footprintTiles": [
@@ -21224,7 +21616,9 @@
         "w": 54,
         "h": 84
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 28,
+      "rightPivotY": 132
     },
     {
       "id": "nw_hogwarts_turret",
@@ -21236,8 +21630,8 @@
       "rotatable": true,
       "width": 128,
       "height": 272,
-      "pivotX": 64,
-      "pivotY": 256,
+      "pivotX": 72,
+      "pivotY": 250,
       "file": "decor-assets/native/nw_hogwarts_turret.png",
       "rightFile": "decor-assets/native/nw_hogwarts_turret_right.png",
       "footprintTiles": [
@@ -21331,7 +21725,9 @@
         "w": 107,
         "h": 232
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 65,
+      "rightPivotY": 252
     },
     {
       "id": "nw_hogwarts_owl",
@@ -21343,8 +21739,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 23,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_hogwarts_owl.png",
       "rightFile": "decor-assets/native/nw_hogwarts_owl_right.png",
       "footprintTiles": [
@@ -21438,7 +21834,9 @@
         "w": 45,
         "h": 74
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 39,
+      "rightPivotY": 137
     },
     {
       "id": "nw_hogwarts_hat",
@@ -21450,8 +21848,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 30,
+      "pivotY": 133,
       "file": "decor-assets/native/nw_hogwarts_hat.png",
       "rightFile": "decor-assets/native/nw_hogwarts_hat_right.png",
       "footprintTiles": [
@@ -21545,7 +21943,9 @@
         "w": 50,
         "h": 55
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 33,
+      "rightPivotY": 133
     },
     {
       "id": "nw_hogwarts_cauldron",
@@ -21557,8 +21957,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 24,
+      "pivotY": 133,
       "file": "decor-assets/native/nw_hogwarts_cauldron.png",
       "rightFile": "decor-assets/native/nw_hogwarts_cauldron_right.png",
       "footprintTiles": [
@@ -21652,7 +22052,9 @@
         "w": 50,
         "h": 61
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 33,
+      "rightPivotY": 139
     },
     {
       "id": "nw_hogwarts_candles",
@@ -21664,8 +22066,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_hogwarts_candles.png",
       "rightFile": "decor-assets/native/nw_hogwarts_candles_right.png",
       "footprintTiles": [
@@ -21759,7 +22161,9 @@
         "w": 48,
         "h": 76
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 32,
+      "rightPivotY": 137
     },
     {
       "id": "nw_hogwarts_broom",
@@ -21771,8 +22175,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 39,
+      "pivotY": 130,
       "file": "decor-assets/native/nw_hogwarts_broom.png",
       "rightFile": "decor-assets/native/nw_hogwarts_broom_right.png",
       "footprintTiles": [
@@ -21866,7 +22270,9 @@
         "w": 54,
         "h": 55
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 132
     },
     {
       "id": "nw_hogwarts_stag",
@@ -21878,8 +22284,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 73,
+      "pivotY": 226,
       "file": "decor-assets/native/nw_hogwarts_stag.png",
       "rightFile": "decor-assets/native/nw_hogwarts_stag_right.png",
       "footprintTiles": [
@@ -21973,7 +22379,9 @@
         "w": 118,
         "h": 137
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 58,
+      "rightPivotY": 224
     },
     {
       "id": "nw_hogwarts_book",
@@ -21985,8 +22393,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 28,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_hogwarts_book.png",
       "rightFile": "decor-assets/native/nw_hogwarts_book_right.png",
       "footprintTiles": [
@@ -22080,7 +22488,9 @@
         "w": 53,
         "h": 58
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 30,
+      "rightPivotY": 133
     },
     {
       "id": "nw_hogwarts_snitch",
@@ -22092,8 +22502,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 37,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_hogwarts_snitch.png",
       "rightFile": "decor-assets/native/nw_hogwarts_snitch_right.png",
       "footprintTiles": [
@@ -22187,7 +22597,9 @@
         "w": 47,
         "h": 97
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 31,
+      "rightPivotY": 137
     },
     {
       "id": "nw_hogwarts_gate",
@@ -22199,8 +22611,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 66,
+      "pivotY": 228,
       "file": "decor-assets/native/nw_hogwarts_gate.png",
       "rightFile": "decor-assets/native/nw_hogwarts_gate_right.png",
       "footprintTiles": [
@@ -22294,7 +22706,9 @@
         "w": 112,
         "h": 133
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 60,
+      "rightPivotY": 228
     },
     {
       "id": "nw_fir_spiral",
@@ -22306,8 +22720,8 @@
       "rotatable": true,
       "width": 192,
       "height": 288,
-      "pivotX": 96,
-      "pivotY": 272,
+      "pivotX": 93,
+      "pivotY": 275,
       "file": "decor-assets/native/nw_fir_spiral.png",
       "rightFile": "decor-assets/native/nw_fir_spiral_right.png",
       "footprintTiles": [
@@ -22401,7 +22815,9 @@
         "w": 155,
         "h": 251
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 102,
+      "rightPivotY": 282
     },
     {
       "id": "nw_fir_bells",
@@ -22413,8 +22829,8 @@
       "rotatable": true,
       "width": 192,
       "height": 256,
-      "pivotX": 96,
-      "pivotY": 240,
+      "pivotX": 73,
+      "pivotY": 247,
       "file": "decor-assets/native/nw_fir_bells.png",
       "rightFile": "decor-assets/native/nw_fir_bells_right.png",
       "footprintTiles": [
@@ -22508,7 +22924,9 @@
         "w": 153,
         "h": 216
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 73,
+      "rightPivotY": 253
     },
     {
       "id": "nw_fir_nest",
@@ -22520,8 +22938,8 @@
       "rotatable": true,
       "width": 192,
       "height": 256,
-      "pivotX": 96,
-      "pivotY": 240,
+      "pivotX": 118,
+      "pivotY": 225,
       "file": "decor-assets/native/nw_fir_nest.png",
       "rightFile": "decor-assets/native/nw_fir_nest_right.png",
       "footprintTiles": [
@@ -22615,7 +23033,9 @@
         "w": 160,
         "h": 194
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 103,
+      "rightPivotY": 227
     },
     {
       "id": "nw_fir_stars",
@@ -22627,8 +23047,8 @@
       "rotatable": true,
       "width": 192,
       "height": 304,
-      "pivotX": 96,
-      "pivotY": 288,
+      "pivotX": 91,
+      "pivotY": 289,
       "file": "decor-assets/native/nw_fir_stars.png",
       "rightFile": "decor-assets/native/nw_fir_stars_right.png",
       "footprintTiles": [
@@ -22722,7 +23142,9 @@
         "w": 171,
         "h": 277
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 83,
+      "rightPivotY": 294
     },
     {
       "id": "nw_holly_heart",
@@ -22735,7 +23157,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 138,
       "file": "decor-assets/native/nw_holly_heart.png",
       "rightFile": "decor-assets/native/nw_holly_heart_right.png",
       "footprintTiles": [
@@ -22829,7 +23251,9 @@
         "w": 46,
         "h": 56
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 141
     },
     {
       "id": "nw_mistletoe_bow",
@@ -22841,8 +23265,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 42,
+      "pivotY": 130,
       "file": "decor-assets/native/nw_mistletoe_bow.png",
       "rightFile": "decor-assets/native/nw_mistletoe_bow_right.png",
       "footprintTiles": [
@@ -22936,7 +23360,9 @@
         "w": 46,
         "h": 66
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 26,
+      "rightPivotY": 133
     },
     {
       "id": "nw_pinecone_lantern",
@@ -22948,8 +23374,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 26,
+      "pivotY": 138,
       "file": "decor-assets/native/nw_pinecone_lantern.png",
       "rightFile": "decor-assets/native/nw_pinecone_lantern_right.png",
       "footprintTiles": [
@@ -23043,7 +23469,9 @@
         "w": 47,
         "h": 76
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 24,
+      "rightPivotY": 138
     },
     {
       "id": "nw_winter_rose",
@@ -23055,8 +23483,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 37,
+      "pivotY": 132,
       "file": "decor-assets/native/nw_winter_rose.png",
       "rightFile": "decor-assets/native/nw_winter_rose_right.png",
       "footprintTiles": [
@@ -23150,7 +23578,9 @@
         "w": 48,
         "h": 52
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 34,
+      "rightPivotY": 136
     },
     {
       "id": "nw_winter_lily",
@@ -23163,7 +23593,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 136,
       "file": "decor-assets/native/nw_winter_lily.png",
       "rightFile": "decor-assets/native/nw_winter_lily_right.png",
       "footprintTiles": [
@@ -23257,7 +23687,9 @@
         "w": 51,
         "h": 72
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 137
     },
     {
       "id": "nw_fir_boot",
@@ -23269,8 +23701,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 31,
+      "pivotY": 135,
       "file": "decor-assets/native/nw_fir_boot.png",
       "rightFile": "decor-assets/native/nw_fir_boot_right.png",
       "footprintTiles": [
@@ -23364,7 +23796,9 @@
         "w": 48,
         "h": 85
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 138
     },
     {
       "id": "nw_snow_fox",
@@ -23376,8 +23810,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 74,
+      "pivotY": 233,
       "file": "decor-assets/native/nw_snow_fox.png",
       "rightFile": "decor-assets/native/nw_snow_fox_right.png",
       "footprintTiles": [
@@ -23471,7 +23905,9 @@
         "w": 120,
         "h": 145
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 67,
+      "rightPivotY": 234
     },
     {
       "id": "nw_snow_hare",
@@ -23483,8 +23919,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 51,
+      "pivotY": 225,
       "file": "decor-assets/native/nw_snow_hare.png",
       "rightFile": "decor-assets/native/nw_snow_hare_right.png",
       "footprintTiles": [
@@ -23578,7 +24014,9 @@
         "w": 117,
         "h": 211
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 59,
+      "rightPivotY": 226
     },
     {
       "id": "nw_snow_hedgehog",
@@ -23590,8 +24028,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 66,
+      "pivotY": 238,
       "file": "decor-assets/native/nw_snow_hedgehog.png",
       "rightFile": "decor-assets/native/nw_snow_hedgehog_right.png",
       "footprintTiles": [
@@ -23685,7 +24123,9 @@
         "w": 120,
         "h": 129
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 42,
+      "rightPivotY": 236
     },
     {
       "id": "nw_snow_otter",
@@ -23697,8 +24137,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 60,
+      "pivotY": 234,
       "file": "decor-assets/native/nw_snow_otter.png",
       "rightFile": "decor-assets/native/nw_snow_otter_right.png",
       "footprintTiles": [
@@ -23792,7 +24232,9 @@
         "w": 120,
         "h": 154
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 58,
+      "rightPivotY": 228
     },
     {
       "id": "nw_snow_penguin",
@@ -23804,8 +24246,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 70,
+      "pivotY": 228,
       "file": "decor-assets/native/nw_snow_penguin.png",
       "rightFile": "decor-assets/native/nw_snow_penguin_right.png",
       "footprintTiles": [
@@ -23899,7 +24341,9 @@
         "w": 110,
         "h": 164
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 53,
+      "rightPivotY": 232
     },
     {
       "id": "nw_snow_bear",
@@ -23912,7 +24356,7 @@
       "width": 128,
       "height": 256,
       "pivotX": 64,
-      "pivotY": 240,
+      "pivotY": 222,
       "file": "decor-assets/native/nw_snow_bear.png",
       "rightFile": "decor-assets/native/nw_snow_bear_right.png",
       "footprintTiles": [
@@ -24006,7 +24450,9 @@
         "w": 120,
         "h": 136
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 70,
+      "rightPivotY": 217
     },
     {
       "id": "nw_snow_owl",
@@ -24018,8 +24464,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 28,
+      "pivotY": 135,
       "file": "decor-assets/native/nw_snow_owl.png",
       "rightFile": "decor-assets/native/nw_snow_owl_right.png",
       "footprintTiles": [
@@ -24113,7 +24559,9 @@
         "w": 50,
         "h": 59
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 24,
+      "rightPivotY": 135
     },
     {
       "id": "nw_snow_swan",
@@ -24125,8 +24573,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 59,
+      "pivotY": 235,
       "file": "decor-assets/native/nw_snow_swan.png",
       "rightFile": "decor-assets/native/nw_snow_swan_right.png",
       "footprintTiles": [
@@ -24220,7 +24668,9 @@
         "w": 120,
         "h": 128
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 57,
+      "rightPivotY": 237
     },
     {
       "id": "nw_snow_robin",
@@ -24232,8 +24682,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 28,
+      "pivotY": 136,
       "file": "decor-assets/native/nw_snow_robin.png",
       "rightFile": "decor-assets/native/nw_snow_robin_right.png",
       "footprintTiles": [
@@ -24327,7 +24777,9 @@
         "w": 51,
         "h": 65
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 38,
+      "rightPivotY": 138
     },
     {
       "id": "nw_snow_dragon",
@@ -24339,8 +24791,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 71,
+      "pivotY": 236,
       "file": "decor-assets/native/nw_snow_dragon.png",
       "rightFile": "decor-assets/native/nw_snow_dragon_right.png",
       "footprintTiles": [
@@ -24434,7 +24886,9 @@
         "w": 118,
         "h": 132
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 61,
+      "rightPivotY": 237
     },
     {
       "id": "nw_snowman_cocoa",
@@ -24446,8 +24900,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 35,
+      "pivotY": 133,
       "file": "decor-assets/native/nw_snowman_cocoa.png",
       "rightFile": "decor-assets/native/nw_snowman_cocoa_right.png",
       "footprintTiles": [
@@ -24541,7 +24995,9 @@
         "w": 54,
         "h": 81
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 27,
+      "rightPivotY": 135
     },
     {
       "id": "nw_snowman_scarf",
@@ -24554,7 +25010,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 142,
       "file": "decor-assets/native/nw_snowman_scarf.png",
       "rightFile": "decor-assets/native/nw_snowman_scarf_right.png",
       "footprintTiles": [
@@ -24648,7 +25104,9 @@
         "w": 54,
         "h": 64
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 142
     },
     {
       "id": "nw_snowman_bird",
@@ -24661,7 +25119,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 136,
       "file": "decor-assets/native/nw_snowman_bird.png",
       "rightFile": "decor-assets/native/nw_snowman_bird_right.png",
       "footprintTiles": [
@@ -24755,7 +25213,9 @@
         "w": 50,
         "h": 70
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 33,
+      "rightPivotY": 135
     },
     {
       "id": "nw_mushroom_snow",
@@ -24767,8 +25227,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 34,
+      "pivotY": 136,
       "file": "decor-assets/native/nw_mushroom_snow.png",
       "rightFile": "decor-assets/native/nw_mushroom_snow_right.png",
       "footprintTiles": [
@@ -24862,7 +25322,9 @@
         "w": 56,
         "h": 69
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 32,
+      "rightPivotY": 137
     },
     {
       "id": "nw_mushroom_house",
@@ -24875,7 +25337,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_mushroom_house.png",
       "rightFile": "decor-assets/native/nw_mushroom_house_right.png",
       "footprintTiles": [
@@ -24969,7 +25431,9 @@
         "w": 55,
         "h": 66
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 26,
+      "rightPivotY": 136
     },
     {
       "id": "nw_igloo_polar",
@@ -24981,8 +25445,8 @@
       "rotatable": true,
       "width": 192,
       "height": 256,
-      "pivotX": 96,
-      "pivotY": 240,
+      "pivotX": 92,
+      "pivotY": 235,
       "file": "decor-assets/native/nw_igloo_polar.png",
       "rightFile": "decor-assets/native/nw_igloo_polar_right.png",
       "footprintTiles": [
@@ -25076,7 +25540,9 @@
         "w": 164,
         "h": 140
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 96,
+      "rightPivotY": 235
     },
     {
       "id": "nw_frozen_fountain",
@@ -25088,8 +25554,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 67,
+      "pivotY": 228,
       "file": "decor-assets/native/nw_frozen_fountain.png",
       "rightFile": "decor-assets/native/nw_frozen_fountain_right.png",
       "footprintTiles": [
@@ -25183,7 +25649,9 @@
         "w": 118,
         "h": 166
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 76,
+      "rightPivotY": 234
     },
     {
       "id": "nw_winter_willow",
@@ -25195,8 +25663,8 @@
       "rotatable": true,
       "width": 192,
       "height": 256,
-      "pivotX": 96,
-      "pivotY": 240,
+      "pivotX": 93,
+      "pivotY": 236,
       "file": "decor-assets/native/nw_winter_willow.png",
       "rightFile": "decor-assets/native/nw_winter_willow_right.png",
       "footprintTiles": [
@@ -25290,7 +25758,9 @@
         "w": 176,
         "h": 170
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 93,
+      "rightPivotY": 237
     },
     {
       "id": "nw_winter_log",
@@ -25302,8 +25772,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 70,
+      "pivotY": 226,
       "file": "decor-assets/native/nw_winter_log.png",
       "rightFile": "decor-assets/native/nw_winter_log_right.png",
       "footprintTiles": [
@@ -25397,7 +25867,9 @@
         "w": 120,
         "h": 89
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 56,
+      "rightPivotY": 225
     },
     {
       "id": "nw_winter_crystal",
@@ -25409,8 +25881,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 37,
+      "pivotY": 131,
       "file": "decor-assets/native/nw_winter_crystal.png",
       "rightFile": "decor-assets/native/nw_winter_crystal_right.png",
       "footprintTiles": [
@@ -25504,7 +25976,9 @@
         "w": 56,
         "h": 79
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 132
     },
     {
       "id": "nw_pudding_holly",
@@ -25516,8 +25990,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 28,
+      "pivotY": 135,
       "file": "decor-assets/native/nw_pudding_holly.png",
       "rightFile": "decor-assets/native/nw_pudding_holly_right.png",
       "footprintTiles": [
@@ -25611,7 +26085,9 @@
         "w": 56,
         "h": 55
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 36,
+      "rightPivotY": 133
     },
     {
       "id": "nw_gingerbread_man",
@@ -25623,8 +26099,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 31,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_gingerbread_man.png",
       "rightFile": "decor-assets/native/nw_gingerbread_man_right.png",
       "footprintTiles": [
@@ -25718,7 +26194,9 @@
         "w": 54,
         "h": 74
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 40,
+      "rightPivotY": 135
     },
     {
       "id": "nw_gingerbread_reindeer",
@@ -25730,8 +26208,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 78,
+      "pivotY": 222,
       "file": "decor-assets/native/nw_gingerbread_reindeer.png",
       "rightFile": "decor-assets/native/nw_gingerbread_reindeer_right.png",
       "footprintTiles": [
@@ -25825,7 +26303,9 @@
         "w": 120,
         "h": 157
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 50,
+      "rightPivotY": 222
     },
     {
       "id": "nw_candy_cane_bow",
@@ -25837,8 +26317,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 29,
+      "pivotY": 138,
       "file": "decor-assets/native/nw_candy_cane_bow.png",
       "rightFile": "decor-assets/native/nw_candy_cane_bow_right.png",
       "footprintTiles": [
@@ -25932,7 +26412,9 @@
         "w": 50,
         "h": 78
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 36,
+      "rightPivotY": 137
     },
     {
       "id": "nw_cocoa_marshmallow",
@@ -25945,7 +26427,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_cocoa_marshmallow.png",
       "rightFile": "decor-assets/native/nw_cocoa_marshmallow_right.png",
       "footprintTiles": [
@@ -26039,7 +26521,9 @@
         "w": 55,
         "h": 53
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 32,
+      "rightPivotY": 136
     },
     {
       "id": "nw_teapot_cookie",
@@ -26051,8 +26535,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 135,
       "file": "decor-assets/native/nw_teapot_cookie.png",
       "rightFile": "decor-assets/native/nw_teapot_cookie_right.png",
       "footprintTiles": [
@@ -26146,7 +26630,9 @@
         "w": 56,
         "h": 47
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 137
     },
     {
       "id": "nw_croissant_wreath",
@@ -26158,8 +26644,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 38,
+      "pivotY": 140,
       "file": "decor-assets/native/nw_croissant_wreath.png",
       "rightFile": "decor-assets/native/nw_croissant_wreath_right.png",
       "footprintTiles": [
@@ -26253,7 +26739,9 @@
         "w": 52,
         "h": 60
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 24,
+      "rightPivotY": 141
     },
     {
       "id": "nw_yule_log",
@@ -26265,8 +26753,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 55,
+      "pivotY": 236,
       "file": "decor-assets/native/nw_yule_log.png",
       "rightFile": "decor-assets/native/nw_yule_log_right.png",
       "footprintTiles": [
@@ -26360,7 +26848,9 @@
         "w": 120,
         "h": 88
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 67,
+      "rightPivotY": 233
     },
     {
       "id": "nw_candy_sleigh",
@@ -26372,8 +26862,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 69,
+      "pivotY": 229,
       "file": "decor-assets/native/nw_candy_sleigh.png",
       "rightFile": "decor-assets/native/nw_candy_sleigh_right.png",
       "footprintTiles": [
@@ -26467,7 +26957,9 @@
         "w": 120,
         "h": 113
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 60,
+      "rightPivotY": 229
     },
     {
       "id": "nw_candy_tree",
@@ -26479,8 +26971,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 61,
+      "pivotY": 217,
       "file": "decor-assets/native/nw_candy_tree.png",
       "rightFile": "decor-assets/native/nw_candy_tree_right.png",
       "footprintTiles": [
@@ -26574,7 +27066,9 @@
         "w": 120,
         "h": 143
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 64,
+      "rightPivotY": 220
     },
     {
       "id": "nw_moon_lantern",
@@ -26586,8 +27080,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 135,
       "file": "decor-assets/native/nw_moon_lantern.png",
       "rightFile": "decor-assets/native/nw_moon_lantern_right.png",
       "footprintTiles": [
@@ -26681,7 +27175,9 @@
         "w": 54,
         "h": 104
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 32,
+      "rightPivotY": 135
     },
     {
       "id": "nw_star_lantern",
@@ -26693,8 +27189,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 41,
+      "pivotY": 136,
       "file": "decor-assets/native/nw_star_lantern.png",
       "rightFile": "decor-assets/native/nw_star_lantern_right.png",
       "footprintTiles": [
@@ -26788,7 +27284,9 @@
         "w": 56,
         "h": 76
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 22,
+      "rightPivotY": 140
     },
     {
       "id": "nw_bell_bough",
@@ -26800,8 +27298,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 30,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_bell_bough.png",
       "rightFile": "decor-assets/native/nw_bell_bough_right.png",
       "footprintTiles": [
@@ -26895,7 +27393,9 @@
         "w": 44,
         "h": 33
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 37,
+      "rightPivotY": 133
     },
     {
       "id": "nw_harp_frost",
@@ -26907,7 +27407,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
+      "pivotX": 82,
       "pivotY": 240,
       "file": "decor-assets/native/nw_harp_frost.png",
       "rightFile": "decor-assets/native/nw_harp_frost_right.png",
@@ -27002,7 +27502,9 @@
         "w": 120,
         "h": 156
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 71,
+      "rightPivotY": 235
     },
     {
       "id": "nw_candle_wreath",
@@ -27014,8 +27516,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 29,
+      "pivotY": 134,
       "file": "decor-assets/native/nw_candle_wreath.png",
       "rightFile": "decor-assets/native/nw_candle_wreath_right.png",
       "footprintTiles": [
@@ -27109,7 +27611,9 @@
         "w": 55,
         "h": 48
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 37,
+      "rightPivotY": 130
     },
     {
       "id": "nw_owl_lantern",
@@ -27121,8 +27625,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 34,
+      "pivotY": 136,
       "file": "decor-assets/native/nw_owl_lantern.png",
       "rightFile": "decor-assets/native/nw_owl_lantern_right.png",
       "footprintTiles": [
@@ -27216,7 +27720,9 @@
         "w": 54,
         "h": 74
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 135
     },
     {
       "id": "nw_acorn_lantern",
@@ -27229,7 +27735,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_acorn_lantern.png",
       "rightFile": "decor-assets/native/nw_acorn_lantern_right.png",
       "footprintTiles": [
@@ -27323,7 +27829,9 @@
         "w": 52,
         "h": 81
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 29,
+      "rightPivotY": 138
     },
     {
       "id": "nw_snow_globe",
@@ -27335,8 +27843,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 40,
+      "pivotY": 131,
       "file": "decor-assets/native/nw_snow_globe.png",
       "rightFile": "decor-assets/native/nw_snow_globe_right.png",
       "footprintTiles": [
@@ -27430,7 +27938,9 @@
         "w": 44,
         "h": 60
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 37,
+      "rightPivotY": 133
     },
     {
       "id": "nw_music_mushroom",
@@ -27442,8 +27952,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 33,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_music_mushroom.png",
       "rightFile": "decor-assets/native/nw_music_mushroom_right.png",
       "footprintTiles": [
@@ -27537,7 +28047,9 @@
         "w": 56,
         "h": 59
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 31,
+      "rightPivotY": 136
     },
     {
       "id": "nw_gramophone_flower",
@@ -27549,8 +28061,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 26,
+      "pivotY": 132,
       "file": "decor-assets/native/nw_gramophone_flower.png",
       "rightFile": "decor-assets/native/nw_gramophone_flower_right.png",
       "footprintTiles": [
@@ -27644,7 +28156,9 @@
         "w": 52,
         "h": 79
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 38,
+      "rightPivotY": 131
     },
     {
       "id": "nw_holly_arch",
@@ -27656,8 +28170,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 55,
+      "pivotY": 236,
       "file": "decor-assets/native/nw_holly_arch.png",
       "rightFile": "decor-assets/native/nw_holly_arch_right.png",
       "footprintTiles": [
@@ -27751,7 +28265,9 @@
         "w": 108,
         "h": 103
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 71,
+      "rightPivotY": 235
     },
     {
       "id": "nw_candy_arch",
@@ -27763,8 +28279,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 62,
+      "pivotY": 241,
       "file": "decor-assets/native/nw_candy_arch.png",
       "rightFile": "decor-assets/native/nw_candy_arch_right.png",
       "footprintTiles": [
@@ -27858,7 +28374,9 @@
         "w": 120,
         "h": 126
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 58,
+      "rightPivotY": 240
     },
     {
       "id": "nw_elf_hammock",
@@ -27870,8 +28388,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 68,
+      "pivotY": 227,
       "file": "decor-assets/native/nw_elf_hammock.png",
       "rightFile": "decor-assets/native/nw_elf_hammock_right.png",
       "footprintTiles": [
@@ -27965,7 +28483,9 @@
         "w": 120,
         "h": 115
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 77,
+      "rightPivotY": 232
     },
     {
       "id": "nw_santa_bench",
@@ -27977,8 +28497,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 69,
+      "pivotY": 220,
       "file": "decor-assets/native/nw_santa_bench.png",
       "rightFile": "decor-assets/native/nw_santa_bench_right.png",
       "footprintTiles": [
@@ -28072,7 +28592,9 @@
         "w": 120,
         "h": 108
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 60,
+      "rightPivotY": 222
     },
     {
       "id": "nw_wool_basket",
@@ -28084,8 +28606,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 35,
+      "pivotY": 138,
       "file": "decor-assets/native/nw_wool_basket.png",
       "rightFile": "decor-assets/native/nw_wool_basket_right.png",
       "footprintTiles": [
@@ -28179,7 +28701,9 @@
         "w": 54,
         "h": 61
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 35,
+      "rightPivotY": 136
     },
     {
       "id": "nw_gift_sack",
@@ -28192,7 +28716,7 @@
       "width": 64,
       "height": 160,
       "pivotX": 32,
-      "pivotY": 144,
+      "pivotY": 133,
       "file": "decor-assets/native/nw_gift_sack.png",
       "rightFile": "decor-assets/native/nw_gift_sack_right.png",
       "footprintTiles": [
@@ -28286,7 +28810,9 @@
         "w": 56,
         "h": 65
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 37,
+      "rightPivotY": 133
     },
     {
       "id": "nw_mitten_mail",
@@ -28298,8 +28824,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 31,
+      "pivotY": 135,
       "file": "decor-assets/native/nw_mitten_mail.png",
       "rightFile": "decor-assets/native/nw_mitten_mail_right.png",
       "footprintTiles": [
@@ -28393,7 +28919,9 @@
         "w": 56,
         "h": 63
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 38,
+      "rightPivotY": 136
     },
     {
       "id": "nw_bell_sled",
@@ -28405,8 +28933,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 65,
+      "pivotY": 230,
       "file": "decor-assets/native/nw_bell_sled.png",
       "rightFile": "decor-assets/native/nw_bell_sled_right.png",
       "footprintTiles": [
@@ -28500,7 +29028,9 @@
         "w": 120,
         "h": 122
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 60,
+      "rightPivotY": 229
     },
     {
       "id": "nw_winter_teacup",
@@ -28512,8 +29042,8 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 32,
-      "pivotY": 144,
+      "pivotX": 27,
+      "pivotY": 137,
       "file": "decor-assets/native/nw_winter_teacup.png",
       "rightFile": "decor-assets/native/nw_winter_teacup_right.png",
       "footprintTiles": [
@@ -28607,7 +29137,9 @@
         "w": 53,
         "h": 49
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 34,
+      "rightPivotY": 139
     },
     {
       "id": "nw_gnome_gateway",
@@ -28619,8 +29151,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 64,
-      "pivotY": 240,
+      "pivotX": 56,
+      "pivotY": 236,
       "file": "decor-assets/native/nw_gnome_gateway.png",
       "rightFile": "decor-assets/native/nw_gnome_gateway_right.png",
       "footprintTiles": [
@@ -28714,7 +29246,9 @@
         "w": 113,
         "h": 119
       },
-      "framesIdentical": true
+      "framesIdentical": true,
+      "rightPivotX": 65,
+      "rightPivotY": 238
     },
     {
       "id": "ev_fish_tank",
@@ -28722,7 +29256,7 @@
       "width": 128,
       "height": 160,
       "pivotX": 64,
-      "pivotY": 144,
+      "pivotY": 130,
       "bounds": {
         "x": 3,
         "y": 19,
@@ -28822,15 +29356,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-rare-fish-20261117",
-      "master": "masters-items/rare-fish/ev_fish_tank.png"
+      "master": "masters-items/rare-fish/ev_fish_tank.png",
+      "rightPivotX": 64,
+      "rightPivotY": 131
     },
     {
       "id": "ev_gnome_statue",
       "file": "decor-assets/native/ev_gnome_statue.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 31,
+      "pivotY": 73,
       "bounds": {
         "x": 11,
         "y": 16,
@@ -28930,15 +29466,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-gnome-20261119",
-      "master": "masters-items/gnomes/ev_gnome_statue.png"
+      "master": "masters-items/gnomes/ev_gnome_statue.png",
+      "rightPivotX": 34,
+      "rightPivotY": 73
     },
     {
       "id": "ev_pumpkin_cup_gold",
       "file": "decor-assets/native/ev_pumpkin_cup_gold.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 33,
+      "pivotY": 77,
       "bounds": {
         "x": 7,
         "y": 25,
@@ -29038,15 +29576,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-pumpkin-20261119",
-      "master": "masters-items/pumpkin/cups-sheet.png"
+      "master": "masters-items/pumpkin/cups-sheet.png",
+      "rightPivotX": 32,
+      "rightPivotY": 77
     },
     {
       "id": "ev_pumpkin_cup_silver",
       "file": "decor-assets/native/ev_pumpkin_cup_silver.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 33,
+      "pivotY": 77,
       "bounds": {
         "x": 7,
         "y": 25,
@@ -29146,15 +29686,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-pumpkin-20261119",
-      "master": "masters-items/pumpkin/cups-sheet.png"
+      "master": "masters-items/pumpkin/cups-sheet.png",
+      "rightPivotX": 32,
+      "rightPivotY": 77
     },
     {
       "id": "ev_pumpkin_cup_bronze",
       "file": "decor-assets/native/ev_pumpkin_cup_bronze.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 33,
+      "pivotY": 77,
       "bounds": {
         "x": 7,
         "y": 25,
@@ -29254,15 +29796,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-pumpkin-20261119",
-      "master": "masters-items/pumpkin/cups-sheet.png"
+      "master": "masters-items/pumpkin/cups-sheet.png",
+      "rightPivotX": 32,
+      "rightPivotY": 77
     },
     {
       "id": "ev_keepsake_shelf",
       "file": "decor-assets/native/ev_keepsake_shelf.png",
       "width": 128,
       "height": 96,
-      "pivotX": 64,
-      "pivotY": 88,
+      "pivotX": 70,
+      "pivotY": 84,
       "bounds": {
         "x": 18,
         "y": 33,
@@ -29362,7 +29906,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-keepsake-shelf-20261120",
-      "master": "masters-items/keepsake-shelf/keepsake-shelf.png"
+      "master": "masters-items/keepsake-shelf/keepsake-shelf.png",
+      "rightPivotX": 59,
+      "rightPivotY": 84
     },
     {
       "id": "ev_works_hut",
@@ -29370,7 +29916,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 78,
       "bounds": {
         "x": 10,
         "y": 25,
@@ -29470,7 +30016,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-works-20261122-locked",
-      "master": "masters-items/works/works-hut.png"
+      "master": "masters-items/works/works-hut.png",
+      "rightPivotX": 33,
+      "rightPivotY": 78
     },
     {
       "id": "ev_works_buckbeak",
@@ -29478,7 +30026,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 81,
       "bounds": {
         "x": 18,
         "y": 20,
@@ -29578,7 +30126,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-works-20261122-locked",
-      "master": "masters-items/works/works-buckbeak.png"
+      "master": "masters-items/works/works-buckbeak.png",
+      "rightPivotX": 32,
+      "rightPivotY": 81
     },
     {
       "id": "ev_works_owl",
@@ -29686,14 +30236,16 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-works-20261122-locked",
-      "master": "masters-items/works/works-owl.png"
+      "master": "masters-items/works/works-owl.png",
+      "rightPivotX": 32,
+      "rightPivotY": 80
     },
     {
       "id": "ev_works_lantern",
       "file": "decor-assets/native/ev_works_lantern.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
+      "pivotX": 30,
       "pivotY": 80,
       "bounds": {
         "x": 20,
@@ -29794,15 +30346,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-works-20261122-locked",
-      "master": "masters-items/works/works-fence.png"
+      "master": "masters-items/works/works-fence.png",
+      "rightPivotX": 35,
+      "rightPivotY": 80
     },
     {
       "id": "ev_week_tet",
       "file": "decor-assets/native/ev_week_tet.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 29,
+      "pivotY": 82,
       "bounds": {
         "x": 0,
         "y": 2,
@@ -29902,7 +30456,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-tet.png"
+      "master": "masters-items/week/week-tet.png",
+      "rightPivotX": 36,
+      "rightPivotY": 82
     },
     {
       "id": "ev_week_buckbeak",
@@ -29910,7 +30466,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 81,
       "bounds": {
         "x": 8,
         "y": 11,
@@ -30010,7 +30566,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-appeal.png"
+      "master": "masters-items/week/week-appeal.png",
+      "rightPivotX": 32,
+      "rightPivotY": 81
     },
     {
       "id": "ev_week_flobber",
@@ -30018,7 +30576,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 81,
       "bounds": {
         "x": 9,
         "y": 35,
@@ -30118,7 +30676,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-pieces1.png"
+      "master": "masters-items/week/week-pieces1.png",
+      "rightPivotX": 32,
+      "rightPivotY": 81
     },
     {
       "id": "ev_week_niffler",
@@ -30126,7 +30686,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 81,
       "bounds": {
         "x": 5,
         "y": 40,
@@ -30226,14 +30786,16 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-pieces1.png"
+      "master": "masters-items/week/week-pieces1.png",
+      "rightPivotX": 32,
+      "rightPivotY": 81
     },
     {
       "id": "ev_week_sprout",
       "file": "decor-assets/native/ev_week_sprout.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
+      "pivotX": 36,
       "pivotY": 80,
       "bounds": {
         "x": 9,
@@ -30334,7 +30896,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-pieces1.png"
+      "master": "masters-items/week/week-pieces1.png",
+      "rightPivotX": 28,
+      "rightPivotY": 80
     },
     {
       "id": "ev_week_valentine",
@@ -30342,7 +30906,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 82,
       "bounds": {
         "x": 11,
         "y": 6,
@@ -30442,15 +31006,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-pieces1.png"
+      "master": "masters-items/week/week-pieces1.png",
+      "rightPivotX": 32,
+      "rightPivotY": 82
     },
     {
       "id": "ev_week_skrewt",
       "file": "decor-assets/native/ev_week_skrewt.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 35,
+      "pivotY": 81,
       "bounds": {
         "x": 9,
         "y": 41,
@@ -30550,15 +31116,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-pieces2.png"
+      "master": "masters-items/week/week-pieces2.png",
+      "rightPivotX": 30,
+      "rightPivotY": 81
     },
     {
       "id": "ev_week_bowtruckle",
       "file": "decor-assets/native/ev_week_bowtruckle.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 29,
+      "pivotY": 75,
       "bounds": {
         "x": 5,
         "y": 13,
@@ -30658,7 +31226,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-pieces2.png"
+      "master": "masters-items/week/week-pieces2.png",
+      "rightPivotX": 35,
+      "rightPivotY": 75
     }
   ]
 }

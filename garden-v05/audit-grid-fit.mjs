@@ -1,17 +1,25 @@
 // Measures every ground-standing sprite against its grid footprint (docs/grid-fit-guideline.md).
-//   node garden-v05/audit-grid-fit.mjs   → docs/grid-fit-audit.json + docs/grid-fit-misfits.md
-// Read-only on art. Rules and tolerances live in the guideline; change them there first.
+//   node garden-v05/audit-grid-fit.mjs           → docs/grid-fit-audit.json + docs/grid-fit-misfits.md
+//   node garden-v05/audit-grid-fit.mjs --write   first sets every pivot so the base centre stands on the footprint
+//                                                centre (run after any build that touches decoration art), then audits
+// Never changes a picture. Rules and tolerances live in the guideline; change them there first. Gate: grid-fit.test.mjs.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
 import {footprintPixels} from './garden-grid.mjs';
+import {groundCentre} from './ground-centre.mjs';
 
 const require = createRequire(import.meta.url);
 const sharp = require(process.env.SHARP_MODULE || '/Users/thachanh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
 const read = file => fs.readFileSync(new URL(file, import.meta.url), 'utf8');
 const box = {window: {}};
 vm.createContext(box);
-for (const [, file] of read('./index.html').matchAll(/<script src="([^"?]+\.js)(?:\?[^" ]*)?"/g)) vm.runInContext(read('./' + file), box, {filename: file});
+for (const [, file] of read('./index.html').matchAll(/<script src="([^"?]+\.js)(?:\?[^" ]*)?"/g)) {
+  // The page loads the decoration manifest as a script that only the HPVN sync writes; the source is the JSON.
+  if (file === 'decor-assets-manifest.js') box.window.FARM_DECOR_MANIFEST = JSON.parse(read('./decor-assets-manifest.json'));
+  else vm.runInContext(read('./' + file), box, {filename: file});
+}
 globalThis.FARM_SCENE = box.window.FARM_SCENE;
 globalThis.FARM_MOTION = box.window.FARM_MOTION;
 const scene = globalThis.FARM_SCENE, motion = globalThis.FARM_MOTION;
@@ -23,7 +31,12 @@ const {ITEM_ART} = await import('./item-art.mjs');
 const {FESTIVAL_HEROES} = await import('./garden-seasonal-world.mjs');
 const {STORE_CATALOG} = await import('./garden-store-catalog.mjs');
 const {DB} = await import('./balance-data.mjs');
+const {WATER_CROPS} = await import('./water-crop-art.mjs');
+const {facedDecorAsset} = await import('./decor-runtime.mjs');
 const manifest = JSON.parse(read('./decor-assets-manifest.json')).items;
+// Bases the pixels cannot tell (a thin arch, a hanging thing): [x, y] on the sprite, set by hand and seen by eye.
+export const BY_HAND = JSON.parse(read('./ground-centre-by-hand.json'));
+export const MAX_OFF = 3; // px between the base centre and the footprint centre
 
 // Guideline table (docs/grid-fit-guideline.md §3). World pixels at zoom 1.
 const FIT = Object.freeze({baseOff: 0.3, side: 4, footAbove: 4, footBelow: 2, minFill: 0.55, margin: 8, maxHeight: 224, upscaled: 0.9});
@@ -55,7 +68,7 @@ const add = (group, id, label, facing, asset, footprint, anchor) => asset?.file 
 const storeLabel = new Map(STORE_CATALOG.filter(i => i.kind === 'decoration').map(i => [i.id, i.label]));
 for (const a of manifest.filter(a => storeLabel.has(a.id))) {
   add('store-decoration', a.id, storeLabel.get(a.id), 'default', a, decorFootprint(a.id), 'foot');
-  if (a.rightFile) add('store-decoration', a.id, storeLabel.get(a.id), 'right', {...a, file: a.rightFile}, decorFootprint(a.id), 'foot');
+  if (a.rightFile) add('store-decoration', a.id, storeLabel.get(a.id), 'right', {...facedDecorAsset(a, 'right'), file: a.rightFile}, decorFootprint(a.id), 'foot');
 }
 const decorLabel = new Map(DB.decorations.map(d => [d.id, d.label]));
 for (const id of Object.keys(DECORATION_LAYOUT)) for (const facing of ['default', 'right']) {
@@ -75,28 +88,34 @@ for (const item of motion.items.filter(i => i.kind === 'crop')) {
   add('crop', item.id, item.label, 'mature', frames[Math.min(3, frames.length - 1)], [1, 1], 'center');
 }
 
-const rows = [];
-for (const s of subjects) {
-  const a = s.asset, m = await ink(a.file);
+// Fixed buildings wait for the footprint table of Đợt 3 (docs/plans/2026-12-24-hagrid-dai-tu.md in HPVNN); crops follow the stem rule.
+export const FIXED = ['hut', 'pond', 'herbology_greenhouse'];
+export const rows = [];
+const inks = await Promise.all(subjects.map(s => ink(s.asset.file)));
+for (const [n, s] of subjects.entries()) {
+  const a = s.asset, m = inks[n];
   const size = orientedFootprint(s.footprint, s.facing === 'right' ? 'right' : 'default');
   const ground = footprintPixels(size, scene), W = ground.width, half = {x: W / 2, y: ground.height / 2};
   const px = Number(a.pivotX ?? m.canvas[0] / 2), py = Number(a.pivotY ?? m.canvas[1]);
   const cy = s.anchor === 'foot' ? py - footLift(size) * 32 : py;
   const left = px - half.x, right = px + half.x, front = cy + half.y, foot = m.y1 + 1;
-  const issues = [];
+  const issues = [], measured = groundCentre(m.alpha, ...m.canvas, size);
+  // Owner 16/11/2026: a crop's stem stands on the cell centre (water crops: at the waterline, WATERLINE_LIFT in the renderer).
+  const root = s.group === 'crop' && [px, WATER_CROPS.includes(s.id) ? py : foot];
+  const centre = root || BY_HAND[a.file]?.at || measured, off = [centre[0] - px, centre[1] - cy].map(v => +v.toFixed(1));
+  if (Math.hypot(...off) > MAX_OFF) issues.push({rule: 'tâm-đế-lệch', px: Math.round(Math.hypot(...off))});
   const over = Math.max(left - m.x0, m.x1 + 1 - right);
   if (over > FIT.side) issues.push({rule: 'tràn-ngang', px: over, left: Math.max(0, left - m.x0), right: Math.max(0, m.x1 + 1 - right)});
   if (m.w < W * FIT.minFill) issues.push({rule: 'nhỏ-so-với-nền', fill: +(m.w / W).toFixed(2)});
   if (foot < cy - FIT.footAbove) issues.push({rule: 'chân-lơ-lửng', px: Math.round(cy - foot)});
   if (foot > front + FIT.footBelow) issues.push({rule: 'chân-lấn-ô-trước', px: Math.round(foot - front)});
-  if (s.anchor === 'foot' && Math.abs(foot - py) > 3) issues.push({rule: 'pivot-không-ở-chân', px: foot - py});
   // Base: ink in the lowest H/2 rows must stand on the real footprint (a slanted strip for 1×3), not just inside the column.
-  let base = 0, off = 0;
+  let base = 0, outside = 0;
   for (let y = Math.max(m.y0, foot - half.y); y < foot; y++) for (let x = m.x0; x <= m.x1; x++) if (m.alpha(x, y)) {
     const dx = (x + 0.5 - px) / 32, dy = (y + 0.5 - cy) / 16, dc = (dx + dy) / 2, dr = (dy - dx) / 2;
-    base++; if (Math.abs(dc) > size[0] / 2 + 0.125 || Math.abs(dr) > size[1] / 2 + 0.125) off++;
+    base++; if (Math.abs(dc) > size[0] / 2 + 0.125 || Math.abs(dr) > size[1] / 2 + 0.125) outside++;
   }
-  if (s.anchor === 'foot' && base && off / base > FIT.baseOff) issues.push({rule: 'chân-đế-lệch-nền', off: +(off / base).toFixed(2)});
+  if (s.anchor === 'foot' && base && outside / base > FIT.baseOff) issues.push({rule: 'chân-đế-lệch-nền', off: +(outside / base).toFixed(2)});
   if (m.h > heightCap(W)) issues.push({rule: 'quá-cao', px: m.h - heightCap(W)});
   if (m.flat2x2 >= FIT.upscaled) issues.push({rule: 'mật-độ-pixel-x2', flat2x2: m.flat2x2});
   if (m.x0 === 0 || m.y0 === 0 || m.x1 === m.canvas[0] - 1 || m.y1 === m.canvas[1] - 1) issues.push({rule: 'chạm-mép-canvas'});
@@ -114,9 +133,42 @@ for (const s of subjects) {
   const severity = !issues.length ? 'ok' : over > 12 || (tall && m.h - heightCap(W) > 16) || issues.some(i => i.rule === 'chân-lơ-lửng' || i.rule === 'chân-lấn-ô-trước' || i.rule === 'mật-độ-pixel-x2' || i.off > 0.5) ? 'nặng' : over > FIT.side || tall || issues.some(i => i.rule === 'chân-đế-lệch-nền') ? 'vừa' : 'nhẹ';
   rows.push({group: s.group, id: s.id, label: s.label, facing: s.facing, file: a.file, anchor: s.anchor,
     footprint: size, ground, canvas: m.canvas, pivot: [px, py], ink: {x: m.x0, y: m.y0, w: m.w, h: m.h, foot},
-    allowed: {left, right, centreY: cy, frontY: front}, flat2x2: m.flat2x2, issues, severity, fix, target,
+    allowed: {left, right, centreY: cy, frontY: front}, centre: centre.map(v => +v.toFixed(1)), offCentre: off, byHand: a.file in BY_HAND,
+    lift: s.anchor === 'foot' ? footLift(size) * 32 : 0, flat2x2: m.flat2x2, issues, severity, fix, target,
     roomierFootprint: roomy ?? null});
 }
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  if (process.argv.includes('--write')) writePivots(); else report();
+}
+
+function writePivots() {
+  const moved = rows.filter(r => r.group !== 'crop' && !FIXED.includes(r.id) && Math.hypot(...r.offCentre) > 0.75);
+  const files = ['decor-assets-manifest.json', 'item-art.mjs', 'complete-object-art.mjs', 'garden-seasonal-world.mjs'];
+  const text = new Map(files.map(f => [f, read('./' + f)])), store = JSON.parse(text.get(files[0]));
+  for (const r of moved) {
+    const [x, y] = [Math.round(r.centre[0]), Math.round(r.centre[1] + r.lift)];
+    if (r.group === 'store-decoration') {
+      const item = store.items.find(i => i.id === r.id);
+      Object.assign(item, r.facing === 'right' ? {rightPivotX: x, rightPivotY: y} : {pivotX: x, pivotY: y});
+      continue;
+    }
+    // The art modules hold {file, width, height, pivotX, pivotY…} records, one per picture.
+    const at = new RegExp(`(["']?file["']?:["']${r.file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^{}]*?pivotX["']?:)-?[\\d.]+(,["']?pivotY["']?:)-?[\\d.]+`, 'g');
+    let hits = 0;
+    for (const f of files.slice(1)) text.set(f, text.get(f).replace(at, (_, a, b) => (hits++, a + x + b + y)));
+    if (!hits) throw Error(`Không thấy bản ghi pivot của ${r.file}`);
+  }
+  // A right view measured on its centre already still needs its own pivot once the left one has moved.
+  for (const r of rows.filter(r => r.group === 'store-decoration' && r.facing === 'right')) {
+    const item = store.items.find(i => i.id === r.id);
+    item.rightPivotX ??= r.pivot[0]; item.rightPivotY ??= r.pivot[1];
+  }
+  text.set(files[0], JSON.stringify(store, null, 2) + '\n');
+  for (const [f, body] of text) fs.writeFileSync(new URL('./' + f, import.meta.url), body);
+  console.log(`${moved.length} hình được đặt lại tâm đế. Chạy lại không có --write để cập nhật báo cáo.`);
+}
+
+function report() {
 fs.writeFileSync(new URL('../docs/grid-fit-audit.json', import.meta.url), JSON.stringify({fit: FIT, rows}, null, 1) + '\n');
 
 // One line per item (both views merged, the worse view's numbers).
@@ -147,3 +199,4 @@ for (const [group, title] of Object.entries(groupTitle)) {
 }
 fs.writeFileSync(new URL('../docs/grid-fit-misfits.md', import.meta.url), md);
 console.log(`${items.size} items (${rows.length} sprites): ${bad.length} misfit — nặng ${count('nặng')}, vừa ${count('vừa')}, nhẹ ${count('nhẹ')}`);
+}

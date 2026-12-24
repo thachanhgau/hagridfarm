@@ -90,6 +90,17 @@ export function snapDecorSpot([col, row], footprint = [1, 1], facing = 'default'
   return [snap(col, size[0]), snap(row, size[1])];
 }
 
+/**
+ * The art of one view, its own pivot included: `rightPivotX/Y` is where the right view's base stands
+ * (audit-grid-fit.mjs --write). Draw, shadow, light, tap box, preview and garden photo all read the pivot from here.
+ */
+const rightViews = new WeakMap();
+export function facedDecorAsset(asset, facing) {
+  if (facing !== 'right' || !asset?.rightFile || !Number.isFinite(asset.rightPivotX)) return asset;
+  if (!rightViews.has(asset)) rightViews.set(asset, {...asset, pivotX: asset.rightPivotX, pivotY: asset.rightPivotY});
+  return rightViews.get(asset);
+}
+
 export const rectsOverlap = (a, b) => a.c0 < b.c1 && b.c0 < a.c1 && a.r0 < b.r1 && b.r0 < a.r1;
 
 /**
@@ -219,7 +230,7 @@ export function decorObjects(decorations, assets, iso, preview = null) {
       kind: 'store-decor',
       type: 'store-decor',
       id,
-      asset,
+      asset: facedDecorAsset(asset, facing),
       slot: index,
       col: spot[0],
       row: spot[1],
@@ -238,7 +249,7 @@ export function decorObjects(decorations, assets, iso, preview = null) {
         kind: 'store-decor',
         type: 'store-decor',
         id: preview.itemId,
-        asset,
+        asset: facedDecorAsset(asset, facing),
         col,
         row,
         facing,

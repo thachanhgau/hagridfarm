@@ -160,9 +160,9 @@ export function weatherizeCanvas(canvas,kind,weather,depth=1,kit=null,pixelDensi
 }
 export function worldPhase(clock=0,period=1680){return clock>0?Math.floor(clock/(period/4))%4:0;}
 export const FESTIVAL_HEROES=Object.freeze({
- event_yule:{id:'hero-yule',file:'world-v241/hero-yule.png',width:128,height:183,pivotX:64,pivotY:180},
- event_halloween:{id:'hero-halloween',file:'world-v241/hero-halloween.png',width:160,height:160,pivotX:80,pivotY:154},
- event_herbology_fair:{id:'hero-herbology',file:'world-v241/hero-herbology.png',width:136,height:158,pivotX:68,pivotY:156},
+ event_yule:{id:'hero-yule',file:'world-v241/hero-yule.png',width:128,height:183,pivotX:55,pivotY:154},
+ event_halloween:{id:'hero-halloween',file:'world-v241/hero-halloween.png',width:160,height:160,pivotX:72,pivotY:130},
+ event_herbology_fair:{id:'hero-herbology',file:'world-v241/hero-herbology.png',width:136,height:158,pivotX:68,pivotY:126},
 });
 export const FESTIVAL_FILES=Object.freeze([...Object.values(FESTIVAL_HEROES),...Object.values(PLOT_SCENERY_ART)].map(a=>a.file));
 const POCKET_ITEMS=['scene_potion_bench','scene_herb_rack','scene_explorer_chest','scene_mandrake_pot','decor_cauldron','scene_moon_lantern','scene_owl_mailbox','scene_rune_stones','scene_broom_rack','scene_crystal_planter','scene_mushroom_stump','scene_book_stand','scene_watering_station','scene_seed_cart','scene_hourglass'];
