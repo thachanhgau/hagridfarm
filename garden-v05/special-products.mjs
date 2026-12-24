@@ -1,4 +1,4 @@
-import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.11';
+import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.12';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -229,6 +229,15 @@ const EVENT_ROWS = [
   ['ev_works_buckbeak', 'Tượng Buckbeak nhỏ', [1,1], 'Tượng gỗ Buckbeak xếp cánh cúi chào, quà góp đủ phần cho công trình «Tiệc mừng Buckbeak».'],
   ['ev_works_owl', 'Chuồng cú nhỏ', [1,1], 'Chuồng cú gỗ trên cột, có ổ rơm, quà góp đủ phần cho công trình «Chuồng cú cho Hedwig».'],
   ['ev_works_lantern', 'Đèn lồng bác Hagrid', [1,1], 'Đèn lồng sắt treo trên cọc rào, quà góp đủ phần cho công trình «Sửa hàng rào bìa rừng».'],
+  // «Tuần lễ của bác Hagrid» (plan 24/12/2026 §11): the seventh task's chest of a themed week; bound (no gift, no trade).
+  ['ev_week_flobber', 'Thùng nhu trùng', [1,1], 'Thùng gỗ lót lá xà lách, nhu trùng nằm cuộn tròn bên trong, quà tuần «Nhu trùng ăn xà lách».'],
+  ['ev_week_niffler', 'Ụ đất của Đào mỏ', [1,1], 'Ụ đất mới đào lấp lánh mấy đồng vàng, có con Đào mỏ thò mõm lên, quà tuần «Đào mỏ đi tìm vàng».'],
+  ['ev_week_sprout', 'Giá mũ bịt tai', [1,1], 'Giá gỗ treo mũ bịt tai bên chậu Nhân sâm con, quà tuần «Đợt gieo đầu năm của giáo sư Sprout».'],
+  ['ev_week_tet', 'Chậu mai trước chòi', [1,1], 'Chậu mai vàng treo bao lì xì đỏ, quà tuần «Tết ở chòi bác Hagrid».'],
+  ['ev_week_valentine', 'Thùng thiệp Tình nhân', [1,1], 'Thùng thư hồng có đôi cánh nhỏ, thiệp nhét đầy, quà tuần «Thiệp Tình nhân của thầy Lockhart».'],
+  ['ev_week_skrewt', 'Hộp ngủ đông của Quái Tôm', [1,1], 'Hộp gỗ lót gối bông với mền, để dụ Quái Tôm Đuôi Nổ đi ngủ, quà tuần «Quái Tôm Đuôi Nổ ăn gì?».'],
+  ['ev_week_bowtruckle', 'Gốc cây Que Xạo', [1,1], 'Gốc cây già đâm chồi, có con Que Xạo đứng canh, quà tuần «Que Xạo canh cây».'],
+  ['ev_week_buckbeak', 'Bàn hồ sơ của Buckbeak', [1,1], 'Bàn gỗ chất sách luật, giấy da với một cọng lông Bằng-Mã, quà tuần «Tìm chứng cứ cứu Buckbeak».'],
 ];
 export const EVENT_PRODUCTS = Object.freeze(EVENT_ROWS.map(([id, label, footprint, lore]) => Object.freeze({
   id, kind: 'decoration', collection: EVENT_COLLECTION, decorationId: id, icon: id, label, level: 1, price: 1, quantity: 1, dailyLimit: 1, // catalog shape only: `reward` refuses every purchase

@@ -47,6 +47,38 @@ export const LOCKS = Object.freeze({
  ],
 });
 
+// «Tuần lễ của bác Hagrid» (plan 24/12/2026 §11): the two themed projects (three parts each) and the eight weekly pieces.
+export const WEEK_LOCKS = Object.freeze({
+ tet: [
+  ['Hoa chưng trước chòi', PART, [{box: [-0.7, -0.1, -0.3, 0.3, 0, 22], free: true}, {box: [-0.78, -0.02, -0.38, 0.38, 22, 74], free: true},
+   {box: [0.2, 0.68, -0.22, 0.28, 0, 16], free: true}, {box: [0.14, 0.74, -0.28, 0.34, 16, 42], free: true}]],
+  ['Nồi bánh luộc qua đêm', PART, [{box: [-0.5, 0.36, -0.5, 0.5, 0, 14], free: true}, {box: [-0.54, 0.4, -0.54, 0.54, 14, 60], free: true},
+   {box: [0.52, 0.8, -0.6, 0.6, 0, 16], measure: 'R'}]],
+  ['Mâm cỗ dài hết sân', PART, [{box: [-0.3, 0.3, -0.66, -0.56, 0, 24]}, {box: [-0.3, 0.3, 0.56, 0.66, 0, 24], measure: 'L'}, {box: [-0.36, 0.36, -0.8, 0.8, 24, 28]},
+   {box: [-0.32, 0.32, -0.74, 0.74, 28, 44], free: true}]],
+  ['Chậu mai trước chòi', DECOR, [{box: [-0.24, 0.24, -0.24, 0.24, 0, 18], free: true}, {box: [-0.4, 0.4, -0.4, 0.4, 18, 66], free: true}]],
+ ],
+ appeal: [
+  ['Chồng sách luật', PART, [{box: [-0.7, 0, -0.5, 0.3, 0, 14], measure: 'L'}, {box: [-0.66, -0.04, -0.46, 0.26, 14, 28]}, {box: [-0.62, -0.02, -0.48, 0.22, 28, 40]},
+   {box: [0.2, 0.72, -0.1, 0.56, 0, 12], measure: 'LR'}, {box: [0.24, 0.68, -0.06, 0.5, 12, 24]}]],
+  ['Cuộn giấy ghi chứng cứ', PART, [{box: [-0.52, 0.52, -0.42, 0.42, 0, 22], measure: 'LR'}, {box: [-0.46, 0.46, -0.36, 0.36, 22, 62], free: true}]],
+  ['Bài cãi trước Ủy ban', PART, [{box: [-0.34, 0.34, -0.34, 0.34, 0, 8], measure: 'LR'}, {box: [-0.14, 0.14, -0.14, 0.14, 8, 46]}, {box: [-0.44, 0.44, -0.34, 0.34, 46, 66], free: true}]],
+  ['Bàn hồ sơ của Buckbeak', DECOR, [{box: [-0.4, -0.32, -0.22, 0.22, 0, 20]}, {box: [0.32, 0.4, -0.22, 0.22, 0, 20]}, {box: [-0.43, 0.43, -0.27, 0.27, 20, 24]},
+   {box: [-0.38, 0.38, -0.22, 0.22, 24, 46], free: true}]],
+ ],
+ pieces1: [
+  ['Thùng nhu trùng', DECOR, [{box: [-0.36, 0.36, -0.36, 0.36, 0, 20], measure: 'LR'}, {box: [-0.34, 0.34, -0.34, 0.34, 20, 36], free: true}]],
+  ['Ụ đất của Đào mỏ', DECOR, [{box: [-0.42, 0.42, -0.42, 0.42, 0, 16], free: true}, {box: [-0.18, 0.18, -0.18, 0.18, 16, 42], free: true}]],
+  ['Giá mũ bịt tai', DECOR, [post(-0.36, -0.12, 0.05, 58), post(0.36, -0.12, 0.05, 58), {box: [-0.41, 0.41, -0.16, -0.08, 52, 58]}, {box: [-0.36, 0.36, -0.15, -0.09, 26, 30]},
+   {box: [-0.16, 0.18, 0.1, 0.42, 0, 32], free: true}]],
+  ['Thùng thiệp Tình nhân', DECOR, [post(0, 0, 0.07, 26), {box: [-0.28, 0.28, -0.2, 0.2, 26, 52]}, {box: [-0.34, 0.34, -0.26, 0.26, 52, 66], free: true}]],
+ ],
+ pieces2: [
+  ['Hộp ngủ đông của Quái Tôm', DECOR, [{box: [-0.42, 0.42, -0.3, 0.3, 0, 18], measure: 'LR'}, {box: [-0.4, 0.4, -0.28, 0.28, 18, 34], free: true}]],
+  ['Gốc cây Que Xạo', DECOR, [{box: [-0.32, 0.32, -0.32, 0.32, 0, 28], free: true}, {box: [-0.24, 0.24, -0.24, 0.24, 28, 62], free: true}]],
+ ],
+});
+
 /** Master-pixel point of (c, r) tiles from the footprint centre and h native px up, in a cell at (left, top). */
 export function project(spec, [left, top], c, r, h) {
  const {k, centre: [cx, cy]} = spec, hx = ISO_TILE.width / 2, hy = ISO_TILE.height / 2;

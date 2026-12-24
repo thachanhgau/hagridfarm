@@ -11,14 +11,15 @@
 // Outputs:
 //   - parts: environment/works/<project>-<n>.png (160 × 144, pivot 80,112 = centre of the 2 × 2 footprint);
 //   - decor: decor-assets/native/ev_works_<id>.png + right view + atlas + manifest row.
-// Only environment/works/* and the four ev_works_* records belong to this importer. Then run build-runtime-webp.mjs.
+// Only environment/works/* and the ev_works_* / ev_week_* records belong to this importer. Then run build-runtime-webp.mjs.
+// `node build-works-art.mjs week` imports the sheets of «Tuần lễ của bác Hagrid» (WEEK_LOCKS, masters-items/week) instead.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {SPRITE_PALETTE} from './palette.mjs';
-import {CELL, LOCKS, boxFaces, canvasRect, measuredEdges} from './works-locks.mjs';
+import {CELL, LOCKS, WEEK_LOCKS, boxFaces, canvasRect, measuredEdges} from './works-locks.mjs';
 import {pixelAxisError} from './audit-noel-native-axes.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
@@ -28,7 +29,12 @@ async function write(f,data){await fs.mkdir(path.dirname(path.join(root,f)),{rec
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const hdText=(await read('hd-art.mjs')).toString();
 const hd=JSON.parse(hdText.match(/export const HD_ART=(\{.*\});/)[1]);
-const DECOR_ID={hut:['ev_works_hut','Mô hình chòi bác Hagrid'],buckbeak:['ev_works_buckbeak','Tượng Buckbeak nhỏ'],owl:['ev_works_owl','Chuồng cú nhỏ'],fence:['ev_works_lantern','Đèn lồng bác Hagrid']};
+const WEEK=process.argv[2]==='week',SHEETS=WEEK?WEEK_LOCKS:LOCKS;
+// Which cell of a sheet is a 1×1 decoration; the others are the project's parts, in order.
+const DECOR_ID={hut:{3:'ev_works_hut'},buckbeak:{3:'ev_works_buckbeak'},owl:{3:'ev_works_owl'},fence:{3:'ev_works_lantern'},
+ tet:{3:'ev_week_tet'},appeal:{3:'ev_week_buckbeak'},pieces1:{0:'ev_week_flobber',1:'ev_week_niffler',2:'ev_week_sprout',3:'ev_week_valentine'},pieces2:{0:'ev_week_skrewt',1:'ev_week_bowtruckle'}};
+const SET=WEEK?{masters:'masters-items/week',prefix:'week',group:'Tuần lễ của bác Hagrid',revision:'authored-week-20261224-locked',preview:'week-01-preview.png'}
+ :{masters:process.env.WORKS_MASTERS||'masters-items/works',prefix:'works',group:'Công trình chung',revision:'authored-works-20261122-locked',preview:'works-02-preview.png'};
 // Measured 22/11 on environment/layers/hut.png, fenceNE/NW, hagrid-farm-sign, ev_kitchen_corner (HD, alpha > 200).
 const TONE={chroma:0.05,lightness:0.46};
 
@@ -112,8 +118,8 @@ async function exportCanvas(file,canvas,spec,boxes){
 const flopRaw=(d,w,h)=>{const o=Buffer.alloc(d.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++)d.copy(o,(y*w+(w-1-x))*4,(y*w+x)*4,(y*w+x)*4+4);return o;};
 
 const manifest=JSON.parse(await read('decor-assets-manifest.json')),receipt=[],masters=[];
-for(const [project,cells] of Object.entries(LOCKS)){
- const file=`${process.env.WORKS_MASTERS||'masters-items/works'}/works-${project}.png`,master=await read(file),meta=await sharp(master).metadata();
+for(const [project,cells] of Object.entries(SHEETS)){
+ const file=`${SET.masters}/${SET.prefix}-${project}.png`,master=await read(file),meta=await sharp(master).metadata();
  if(meta.width!==CELL*2||meta.height!==CELL*2)throw Error(`${file}: ${meta.width}×${meta.height}, the locks need ${CELL*2}×${CELL*2}`);
  masters.push({file,sha256:hash(master)});
  const canvases=[];
@@ -123,10 +129,11 @@ for(const [project,cells] of Object.entries(LOCKS)){
   keyMagenta(d,r.width,r.height);canvases.push(d);
  }
  const tone=toneOf(canvases);canvases.forEach(d=>applyTone(d,tone));
- for(let i=0;i<3;i++){const [label,spec,boxes]=cells[i];receipt.push({label,tone,...await exportCanvas(`environment/works/${project}-${i+1}.png`,canvases[i],spec,boxes)});}
- const [label,spec,boxes]=cells[3],[id]=DECOR_ID[project],K=spec.k;
- const a=await exportCanvas(`decor-assets/native/${id}.png`,canvases[3],spec,boxes);
- const b=await exportCanvas(`decor-assets/native/${id}_right.png`,flopRaw(canvases[3],spec.w*K,spec.h*K),spec,null);
+ for(const [i,[label,spec,boxes]] of cells.entries())if(!DECOR_ID[project][i])receipt.push({label,tone,...await exportCanvas(`environment/works/${project}-${i+1}.png`,canvases[i],spec,boxes)});
+ for(const [i,id] of Object.entries(DECOR_ID[project])){
+ const [label,spec,boxes]=cells[i],K=spec.k;
+ const a=await exportCanvas(`decor-assets/native/${id}.png`,canvases[i],spec,boxes);
+ const b=await exportCanvas(`decor-assets/native/${id}_right.png`,flopRaw(canvases[i],spec.w*K,spec.h*K),spec,null);
  receipt.push({label,tone,...a},{label:label+' (right)',...b});
  const atlas=`decor-assets/native/${id}_atlas.png`;
  await write(atlas,await sharp({create:{width:128,height:96,channels:4,background:'#00000000'}}).composite([{input:await read(a.file),left:0,top:0},{input:await read(b.file),left:64,top:0}]).png().toBuffer());
@@ -134,14 +141,15 @@ for(const [project,cells] of Object.entries(LOCKS)){
  const atlasHd=`decor-assets/hd/${hash(hdAtlas).slice(0,24)}-atlas.webp`;
  await write(atlasHd,hdAtlas);hd[atlas]={file:atlasHd,density:2,width:128,height:96};
  const row=({file,width,height,pivotX,pivotY,bounds})=>({file,width,height,pivotX,pivotY,bounds});
- const item={id,...row(a),kind:'decor',collection:'event',label:DECOR_ID[project][1],group:'Công trình chung',storeItem:false,rotatable:true,rightFile:b.file,rightBounds:b.bounds,footprintTiles:[1,1],angles:['default','right'],
+ const item={id,...row(a),kind:'decor',collection:'event',label,group:SET.group,storeItem:false,rotatable:true,rightFile:b.file,rightBounds:b.bounds,footprintTiles:[1,1],angles:['default','right'],
   frames:Array(4).fill(atlas),rightFrames:Array(4).fill(atlas),atlasRects:Array.from({length:4},()=>({x:0,y:0,w:64,h:96})),rightAtlasRects:Array.from({length:4},()=>({x:64,y:0,w:64,h:96})),
-  durations:[1000,1000,1000,1000],framesIdentical:true,artRevision:'authored-works-20261122-locked',master:file};
+  durations:[1000,1000,1000,1000],framesIdentical:true,artRevision:SET.revision,master:file};
  const index=manifest.items.findIndex(r=>r.id===id);
  if(index<0)manifest.items.push(item);else manifest.items[index]=item;
+ }
 }
 const failed=receipt.filter(r=>r.edges?.some(e=>!e.passed));
-await write('masters-items/works/export-receipt.json',JSON.stringify({method:'front base edges of the measured ground blocks, lowest opaque pixel per column, 4 px corner caps excluded: angle = residual to the exact ±0.5 line ≤ 1 native px; position = offset from the lock edge ≤ 2 native px',masters,frames:receipt},null,2)+'\n');
+await write(`${WEEK?SET.masters:'masters-items/works'}/export-receipt.json`,JSON.stringify({method:'front base edges of the measured ground blocks, lowest opaque pixel per column, 4 px corner caps excluded: angle = residual to the exact ±0.5 line ≤ 1 native px; position = offset from the lock edge ≤ 2 native px',masters,frames:receipt},null,2)+'\n');
 console.log(receipt.filter(r=>r.edges?.length).map(r=>`${r.label.padEnd(26)} ${r.edges.map(e=>`angle ${e.maxPixelError} offset ${e.offset}`).join(' | ')} ${r.edges.every(e=>e.passed)?'ok':'FAIL'}`).join('\n'));
 if(failed.length){console.error(`${failed.length} cut(s) miss the lock: nothing written to the manifest. Redraw those cells.`);process.exit(1);}
 await write('decor-assets-manifest.json',JSON.stringify(manifest,null,2)+'\n');
@@ -150,8 +158,8 @@ await write('hd-art.mjs',hdText.replace(/export const HD_ART=\{.*\};/,()=>`expor
 // Contact sheet: every cut at 3× nearest on grass, every solid lock block drawn over it in thin cyan (the visual axis
 // check for posts, rails and gates) and the measured edges in white.
 const cw=500,ch=460,layers=[];
-for(const [r,[project,cells]] of Object.entries(LOCKS).entries())for(const [c,[,spec,boxes]] of cells.entries()){
- const file=c<3?`environment/works/${project}-${c+1}.png`:`decor-assets/native/${DECOR_ID[project][0]}.png`,S=3,left=c*cw,top=r*ch,ox=left+Math.floor((cw-spec.w*S)/2),oy=top+8;
+for(const [r,[project,cells]] of Object.entries(SHEETS).entries())for(const [c,[,spec,boxes]] of cells.entries()){
+ const id=DECOR_ID[project][c],file=id?`decor-assets/native/${id}.png`:`environment/works/${project}-${c+1}.png`,S=3,left=c*cw,top=r*ch,ox=left+Math.floor((cw-spec.w*S)/2),oy=top+8;
  const rect=canvasRect(spec),nat=([x,y])=>`${(ox-left+(x-rect.left)/spec.k*S).toFixed(1)},${(oy-top+(y-rect.top)/spec.k*S).toFixed(1)}`,pt=p=>`${ox-left+p[0]*S},${oy-top+p[1]*S}`;
  const wire=boxes.filter(b=>!b.free).flatMap(b=>boxFaces(spec,[0,0],b.box)).map(f=>`<polygon points="${f.pts.map(nat).join(' ')}" fill="none" stroke="#7FE0F0" stroke-opacity=".55" stroke-width="1"/>`).join('');
  const edges=measuredEdges(spec,boxes).map(e=>`<line x1="${pt(e.a).split(',')[0]}" y1="${pt(e.a).split(',')[1]}" x2="${pt(e.b).split(',')[0]}" y2="${pt(e.b).split(',')[1]}" stroke="#fff" stroke-width="1.5"/>`).join('');
@@ -159,5 +167,5 @@ for(const [r,[project,cells]] of Object.entries(LOCKS).entries())for(const [c,[,
  layers.push({input:await sharp(await read(file)).resize(spec.w*S,spec.h*S,{kernel:'nearest'}).png().toBuffer(),left:ox,top:oy});
  layers.push({input:Buffer.from(`<svg width="${cw}" height="${ch}">${wire}${edges}</svg>`),left,top});
 }
-await write('../docs/codex-briefs/works-02-preview.png',await sharp({create:{width:cw*4,height:ch*4,channels:4,background:'#34443e'}}).composite(layers).png().toBuffer());
-console.log('Exported 12 project parts, 4 decor pieces (two facings + atlas), manifest rows, HD registrations, receipt and preview.');
+await write(`../docs/codex-briefs/${SET.preview}`,await sharp({create:{width:cw*4,height:ch*4,channels:4,background:'#34443e'}}).composite(layers).png().toBuffer());
+console.log(`Exported ${receipt.length} cuts from ${Object.keys(SHEETS).length} sheets, manifest rows, HD registrations, receipt and preview.`);

@@ -1,11 +1,11 @@
 // «Nhiệm vụ bác Hagrid» (owner decision 19/10/2026): the server's mission chain
 // (snapshot.missions, action claimMission). One mission at a time; from level 20
 // a chapter of three steps. Only with a wallet: the server checks every step.
-import {$,el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.11';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.11';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.11';
-import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.11';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.11';
+import {$,el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.12';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.12';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.12';
+import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.12';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.12';
 
 // «Truyện vườn bác Hagrid» (section 2, 22/11/2026): a story chapter carries Hagrid's letter (the server text opens with
 // «Con thân mến!» and ends «— Hagrid»; the parchment draws both itself) and, once claimed, a closing scene with the keepsake.
@@ -77,13 +77,14 @@ function rewardChips(r,itemIcon){
  return el('div',{class:'mission-gifts'},texts.map((t,i)=>el('span',{class:'mission-gift'},[marks[i],el('span',{text:t})])));
 }
 
-export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEvent,notify,itemIcon}){
+// `week`: {kit() → garden-week-ui once a week runs, ctx() → its context}: the tab «Tuần này» (plan 24/12/2026 §11).
+export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEvent,notify,itemIcon,week}){
  const button=$('missionButton');
  const body=el('div',{class:'mission-body'});
  // A story chapter adds «Hướng dẫn» beside the mission card: one segmented row, shown only then.
  let tab='mission',armedSkipId=null,armTimer=null,skipping=false;
  const clearArm=()=>{armedSkipId=null;if(armTimer){clearTimeout(armTimer);armTimer=null;}};
- const seg=el('div',{class:'soil-guide-seg',role:'tablist','aria-label':'Nhiệm vụ',hidden:true},[['mission','Nhiệm vụ'],['guide','Hướng dẫn']].map(([id,text])=>el('button',{type:'button',role:'tab','data-tab':id,text,onclick:()=>{tab=id;clearArm();render();}})));
+ const seg=el('div',{class:'soil-guide-seg',role:'tablist','aria-label':'Nhiệm vụ',hidden:true},[['mission','Nhiệm vụ'],['week','Tuần này'],['guide','Hướng dẫn']].map(([id,text])=>el('button',{type:'button',role:'tab','data-tab':id,text,onclick:()=>{tab=id;clearArm();render();}})));
  const dialog=el('dialog',{id:'missionLetter',class:'owl-letter mission-letter','aria-labelledby':'missionTitle'},[
   el('div',{class:'popover-heading'},[el('h2',{id:'missionTitle',text:'Nhiệm vụ'}),iconButton('close','Đóng',()=>dialog.close(),{class:'gp-close'})]),
   seg,body,
@@ -94,9 +95,12 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
 
  function render(){
   const ev=getSnapshot()?.dayEvent,story=Boolean(getSnapshot()?.missions?.current?.letter);
-  seg.hidden=!story;if(!story)tab='mission';
-  for(const b of seg.children)b.setAttribute('aria-selected',String(b.dataset.tab===tab));
-  if(tab==='guide'){body.replaceChildren(storyGuide());return;}
+  const wk=getSnapshot()?.week,kit=wk&&week?.kit();
+  seg.hidden=!story&&!kit;if(seg.hidden||(tab==='week'&&!kit))tab='mission';
+  for(const b of seg.children){b.hidden=b.dataset.tab==='week'&&!kit;b.setAttribute('aria-selected',String(b.dataset.tab===tab));}
+  if(tab==='guide'){body.replaceChildren(...(kit?[el('h3',{class:'works-guide-title',text:'Tuần này'}),guideRows(['Việc','Cách làm và kết quả'],kit.WEEK_GUIDE)]:[]),
+   ...(story?[...(kit?[el('h3',{class:'works-guide-title',text:'Truyện vườn'})]:[]),storyGuide()]:[]));return;}
+  if(tab==='week'){body.replaceChildren(...kit.weekTab(wk,week.ctx({act:actWeek,leave:()=>dialog.close()})));return;}
   renderChain();
   if(ev)body.prepend(eventSection(ev,claimEvent,notify,render,getSnapshot()?.serverNow??Date.now()));
  }
@@ -166,22 +170,24 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
   );
  }
 
+ const actWeek=async command=>{const res=await week.act(command);if(dialog.open)render();return res;};
+ const weekReady=()=>Boolean(week?.kit()?.weekReady(getSnapshot()?.week));
  let eventToldAt='';
  function sync(){
   const m=getSnapshot()?.missions?.current;
   const ev=getSnapshot()?.dayEvent;
   const evReady=Boolean(ev&&ev.endsAt>=(getSnapshot()?.serverNow??Date.now())&&(ev.tasks.some(t=>t.claimable)||ev.finale.ready));
   button.hidden=!getSnapshot();
-  button.classList.toggle('has-claimable',Boolean(m?.claimable)||evReady);
+  button.classList.toggle('has-claimable',Boolean(m?.claimable)||evReady||weekReady());
   // Once per session the event letter opens by itself for every player while the event is unfinished,
   // as soon as no other dialog is open and the first-day tutorial is over (checked every 3 s).
   if(ev&&ev.endsAt>=(getSnapshot()?.serverNow??Date.now())&&!ev.finale.claimed&&eventToldAt!==ev.id){eventToldAt=ev.id;showEventSoon();}
   // A story chapter's letter opens by itself once, the first time the chapter is open (remembered per device).
   if(m?.letter&&m.open&&letterToldAt!==m.id&&readSeen()!==m.id){letterToldAt=m.id;showLetterSoon(m.id);}
-  button.title=m?.claimable?'Nhiệm vụ · Có quà':'Nhiệm vụ';
+  button.title=m?.claimable||weekReady()?'Nhiệm vụ · Có quà':'Nhiệm vụ';
   if(dialog.open)render();
  }
- button.onclick=open;
+ button.onclick=()=>open();
  function showEventSoon(){
   setTimeout(()=>{
    const tutorial=document.body.dataset.tutorial;
@@ -200,7 +206,7 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
    showHagridLetter(storyLetter(m));
   },3000);
  }
- function open(){tab='mission';render();if(!dialog.open)dialog.showModal();}
+ function open(want){tab=want==='week'||(want!=='mission'&&weekReady()&&!getSnapshot()?.missions?.current?.claimable)?'week':'mission';render();if(!dialog.open)dialog.showModal();}
  // Owner 19/10/2026: a garden that joined the chain above level 1 gets every passed mission's gift once, by owl.
  // `reopen` null only asks whether there is one (mail badge).
  function letterGift(reopen){
