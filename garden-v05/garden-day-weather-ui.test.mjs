@@ -1,9 +1,9 @@
 // «Thời tiết trong ngày» on the page: the chip and the water price (server: HPVNN garden-soil-core, garden-day-weather.test.js).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dayWeatherChip} from './garden-weather-ui.mjs?v=27.1.19';
-import {setSowWater, waterPer} from './water-crop-art.mjs?v=27.1.19';
-import {fillPlotPlan} from './work-trays.mjs?v=27.1.19';
+import {dayWeatherChip} from './garden-weather-ui.mjs?v=27.1.20';
+import {setSowWater, waterPer} from './water-crop-art.mjs?v=27.1.20';
+import {fillPlotPlan} from './work-trays.mjs?v=27.1.20';
 
 test('the chip shows today first, then tomorrow, nothing on plain days', () => {
  const text = (today, tomorrow) => dayWeatherChip({today, tomorrow})?.text ?? null;

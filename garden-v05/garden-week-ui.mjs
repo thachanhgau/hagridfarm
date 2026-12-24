@@ -1,9 +1,9 @@
 // «Tuần lễ của bác Hagrid» (plan 24/12/2026 §11; server functions/games/garden-week-core.js): the tab «Tuần này» of the
 // mission dialog. The server owns the theme, every count, the answers and the chests; this draws snapshot.week and sends
 // {action:'week', op, week, index|chest|item}. Loaded on the first snapshot that carries a week.
-import {el, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.19';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.19';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.19';
+import {el, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.20';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.20';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.20';
 
 const DAY = 86_400_000;
 const DAY_NAMES = Object.freeze(['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);

@@ -1,13 +1,13 @@
 // «Đàn thú: tâm trạng và tương tác» (25.0 S4, server garden-mood-core): one creature's mood and this cycle's
 // interactions (action tendCreature), its tricks and its rare-coat grooming. The server keeps every number; this
 // panel only shows snapshot.mood. mobile-game imports it on the first «Chăm bé» tap or a tap on Norbert.
-import {$,el,icon,duration,closeOnBackdrop} from './ui-utils.mjs?v=27.1.19';
-import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.19';
-import {COAT_STEPS,groomLabel} from './garden-winter.mjs?v=27.1.19';
-import {skillCard,skillText,skillTitle,section} from './garden-skills-card.mjs?v=27.1.19';
-import {skillOf} from './garden-skills-ui.mjs?v=27.1.19';
-import {CROP} from './progression-engine.mjs?v=27.1.19';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.19';
+import {$,el,icon,duration,closeOnBackdrop} from './ui-utils.mjs?v=27.1.20';
+import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.20';
+import {COAT_STEPS,groomLabel} from './garden-winter.mjs?v=27.1.20';
+import {skillCard,skillText,skillTitle,section} from './garden-skills-card.mjs?v=27.1.20';
+import {skillOf} from './garden-skills-ui.mjs?v=27.1.20';
+import {CROP} from './progression-engine.mjs?v=27.1.20';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.20';
 
 export const NORBERT='norbert';
 // Play toys (roadmap §4: Đào mỏ – đồ lấp lánh, Kneazle – cuộn len, Chó ba đầu – thổi sáo cho ngủ, HP1).
@@ -52,7 +52,7 @@ export function moodTiles({species,entry,view,bondLevel=1,goldfish=0,now=Date.no
 
 export function tendText(tend,labelOf){
  const name=labelOf(tend.species);
- if(tend.kind==='roam')return tend.back?`${name} đi rông về${Object.values(tend.found||{})[0]?`, mang theo ${Object.values(tend.found)[0]} phần ăn`:''} · tâm trạng ${tend.mood}.`:`${name} đi rông tới ${clockText(tend.roamUntil)}.`;
+ if(tend.kind==='roam')return tend.back?`${name} đi rông về${Object.values(tend.found||{})[0]?`, mang theo ${Object.values(tend.found)[0]} phần ăn`:` · tâm trạng ${tend.mood}`}.`:`${name} đi rông tới ${clockText(tend.roamUntil)}.`;
  if(tend.cheered?.length)return `${name} chơi vui · tâm trạng ${tend.mood} · ${tend.cheered.length} bạn trong chuồng vui thêm +${tend.cheer}.`;
  const verb={play:'chơi vui',groom:'sạch sẽ, mượt mà',train:'học thêm một bài',ride:'chở con bay một vòng vườn',reclaim:'trả lại món đồ trang trí',goldfish:'ăn cá vàng'}[tend.kind]||'vui';
  return `${name} ${verb} · tâm trạng ${tend.mood}.`;

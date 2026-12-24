@@ -1,11 +1,11 @@
 // «Bày gọn» (Đại tu Đợt 4, 24/12/2026): what pressing the button moves, worked out before anything is sent. The page draws
 // this plan over the garden as the preview and sends its `moves`; server garden-tidy-core.js checks and applies the same list.
 // Rule: whatever the member placed stays where it is unless a field, pen, path or prop of the new map needs that ground.
-import {defaultDecorFootprint, defaultDecorSpot} from './default-decor.mjs?v=27.1.19';
-import {defaultDecorHome} from './decor-placement-ui.mjs?v=27.1.19';
-import {decorSpot} from './decor-runtime.mjs?v=27.1.19';
-import {button, el} from './ui-utils.mjs?v=27.1.19';
-import {auditGardenOverlaps, evaluateDecorSpot, planOverlapResolution} from './garden-spatial-registry.mjs?v=27.1.19';
+import {defaultDecorFootprint, defaultDecorSpot} from './default-decor.mjs?v=27.1.20';
+import {defaultDecorHome} from './decor-placement-ui.mjs?v=27.1.20';
+import {decorSpot} from './decor-runtime.mjs?v=27.1.20';
+import {button, el} from './ui-utils.mjs?v=27.1.20';
+import {auditGardenOverlaps, evaluateDecorSpot, planOverlapResolution} from './garden-spatial-registry.mjs?v=27.1.20';
 
 const builtIds = state => (state.built ?? []).map(b => (typeof b === 'object' ? b?.id : b));
 const ownedDefaults = state => [
