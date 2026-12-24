@@ -1,0 +1,543 @@
+{
+  "method": "front base edges of the measured ground blocks, lowest opaque pixel per column, 4 px corner caps excluded: angle = residual to the exact ±0.5 line ≤ 1 native px; position = offset from the lock edge ≤ 2 native px",
+  "masters": [
+    {
+      "file": "masters-items/week/week-tet.png",
+      "sha256": "e9d901a1d63e3dade371d036a53d4ebb81715643c1d69b30b3a11babac688d89"
+    },
+    {
+      "file": "masters-items/week/week-appeal.png",
+      "sha256": "ac380ad058c522cb6a086d08b794f95f52c3419ffd8b63db7712736add44a929"
+    },
+    {
+      "file": "masters-items/week/week-pieces1.png",
+      "sha256": "3e472f59ac63a0b69eb12e3fe0531a30232a28064de67ca388aec39c6fd9a809"
+    },
+    {
+      "file": "masters-items/week/week-pieces2.png",
+      "sha256": "4267de55bf0bca703acf4b9a3097dd042aabd1c52d73b8722c4e85c02efc0dcc"
+    }
+  ],
+  "frames": [
+    {
+      "label": "Hoa chưng trước chòi",
+      "tone": {
+        "scale": 0.6048116279903254,
+        "shift": -0.046884855367174405
+      },
+      "file": "environment/works/tet-1.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 35,
+        "y": 11,
+        "w": 80,
+        "h": 116
+      },
+      "sha256": "bdc85b49ec3a6a8eb3717f0165499d31bf11527509a18f553d642304f159073a",
+      "hd": "decor-assets/hd/f7655d543d95ad9b3440cc7b.webp",
+      "edges": []
+    },
+    {
+      "label": "Nồi bánh luộc qua đêm",
+      "tone": {
+        "scale": 0.6048116279903254,
+        "shift": -0.046884855367174405
+      },
+      "file": "environment/works/tet-2.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 31,
+        "y": 53,
+        "w": 95,
+        "h": 82
+      },
+      "sha256": "495b6b5bf6fe1df12e3c7ed788650d147bd274f0872063401478378d1f9f3dda",
+      "hd": "decor-assets/hd/d149ad362fc38e8e13e155a5.webp",
+      "edges": [
+        {
+          "side": "R",
+          "maxPixelError": 0.5,
+          "offset": 0.15,
+          "columns": 30,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Mâm cỗ dài hết sân",
+      "tone": {
+        "scale": 0.6048116279903254,
+        "shift": -0.046884855367174405
+      },
+      "file": "environment/works/tet-3.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 35,
+        "y": 36,
+        "w": 91,
+        "h": 91
+      },
+      "sha256": "b9c345bebf97dacc0948ba7ffb9c2df0d50672a4f2d23cd435f47ac7f49f53a1",
+      "hd": "decor-assets/hd/5aec73dd7df0fd0a3731102b.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.5,
+          "offset": 1.13,
+          "columns": 11,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Chậu mai trước chòi",
+      "tone": {
+        "scale": 0.6048116279903254,
+        "shift": -0.046884855367174405
+      },
+      "file": "decor-assets/native/ev_week_tet.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 0,
+        "y": 2,
+        "w": 62,
+        "h": 84
+      },
+      "sha256": "2d7b83a07fad7c9a3772501c677b06daab6802cac1f6c5098e0ecfaf910fb876",
+      "hd": "decor-assets/hd/ffabcb53df1e434c6062be9f.webp",
+      "edges": []
+    },
+    {
+      "label": "Chậu mai trước chòi (right)",
+      "file": "decor-assets/native/ev_week_tet_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 2,
+        "y": 2,
+        "w": 62,
+        "h": 84
+      },
+      "sha256": "b5e0e7570ee0cc8676312b3183c3f9a1f6929f9642ce7dae773ae71d4cd25a0b",
+      "hd": "decor-assets/hd/e9b329efd98b5e57b87b5240.webp"
+    },
+    {
+      "label": "Chồng sách luật",
+      "tone": {
+        "scale": 0.6588479410846827,
+        "shift": -0.0786874695170196
+      },
+      "file": "environment/works/appeal-1.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 48,
+        "y": 53,
+        "w": 59,
+        "h": 80
+      },
+      "sha256": "f67ad908d0a38031c1c142a1fd4d8ab39197cab337cef21a1d63f971aa757daa",
+      "hd": "decor-assets/hd/7f8a585bd96640b7be23fdac.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.5,
+          "offset": 0.15,
+          "columns": 15,
+          "passed": true
+        },
+        {
+          "side": "L",
+          "maxPixelError": 0.5,
+          "offset": 0.33,
+          "columns": 9,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.5,
+          "offset": 0.71,
+          "columns": 13,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Cuộn giấy ghi chứng cứ",
+      "tone": {
+        "scale": 0.6588479410846827,
+        "shift": -0.0786874695170196
+      },
+      "file": "environment/works/appeal-2.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 49,
+        "y": 37,
+        "w": 62,
+        "h": 91
+      },
+      "sha256": "439e0c30db8e554bab7f3fe9c39eb142947c5c9934262afcb1929ac5abbc1cec",
+      "hd": "decor-assets/hd/ee1c2167885084b1b01e6c74.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.75,
+          "offset": 0.56,
+          "columns": 26,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.75,
+          "offset": 0.86,
+          "columns": 19,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Bài cãi trước Ủy ban",
+      "tone": {
+        "scale": 0.6588479410846827,
+        "shift": -0.0786874695170196
+      },
+      "file": "environment/works/appeal-3.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 54,
+        "y": 19,
+        "w": 51,
+        "h": 105
+      },
+      "sha256": "c13baa41e6530cf7d119e39595f7664df2fe52d92910678e5b2eeec0357e5ba6",
+      "hd": "decor-assets/hd/5f5f5d2744c43131b54b12cb.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.5,
+          "offset": 0.87,
+          "columns": 14,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.25,
+          "offset": 0.62,
+          "columns": 14,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Bàn hồ sơ của Buckbeak",
+      "tone": {
+        "scale": 0.6588479410846827,
+        "shift": -0.0786874695170196
+      },
+      "file": "decor-assets/native/ev_week_buckbeak.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 8,
+        "y": 11,
+        "w": 47,
+        "h": 80
+      },
+      "sha256": "b443b1ba6292edf51443f8f10c994b744fa9ea5afcc37a2e91078cd464c2d265",
+      "hd": "decor-assets/hd/b7086a0140a62ab3343a39a1.webp",
+      "edges": []
+    },
+    {
+      "label": "Bàn hồ sơ của Buckbeak (right)",
+      "file": "decor-assets/native/ev_week_buckbeak_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 11,
+        "w": 47,
+        "h": 80
+      },
+      "sha256": "237405a9a2c0806f7afee021c079f46400372c9b14c6ffc89de5567abcb4baa7",
+      "hd": "decor-assets/hd/3168e4adbd5e0bcddeb4da08.webp"
+    },
+    {
+      "label": "Thùng nhu trùng",
+      "tone": {
+        "scale": 0.5542672618783726,
+        "shift": -0.05146099569106216
+      },
+      "file": "decor-assets/native/ev_week_flobber.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 35,
+        "w": 46,
+        "h": 57
+      },
+      "sha256": "b679916a649319a314f490e5df735b7443716cc8c907fd30e1d5eca5eb47e754",
+      "hd": "decor-assets/hd/dc1df53e92489496897c709b.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.25,
+          "offset": -0.02,
+          "columns": 16,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.25,
+          "offset": -0.02,
+          "columns": 16,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Thùng nhu trùng (right)",
+      "file": "decor-assets/native/ev_week_flobber_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 35,
+        "w": 46,
+        "h": 57
+      },
+      "sha256": "4b605f884c9dcc8c66dc24858d041b2bc1c41d676a401382f612b54b89ee33a5",
+      "hd": "decor-assets/hd/affda14e898daf7cc444ff13.webp"
+    },
+    {
+      "label": "Ụ đất của Đào mỏ",
+      "tone": {
+        "scale": 0.5542672618783726,
+        "shift": -0.05146099569106216
+      },
+      "file": "decor-assets/native/ev_week_niffler.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 40,
+        "w": 54,
+        "h": 54
+      },
+      "sha256": "5659ce2d542b4902885380cc815575a615b5fa1e693478f9a3f9f90fd0a4a4f7",
+      "hd": "decor-assets/hd/635520db93f58a9f429dc2d6.webp",
+      "edges": []
+    },
+    {
+      "label": "Ụ đất của Đào mỏ (right)",
+      "file": "decor-assets/native/ev_week_niffler_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 40,
+        "w": 54,
+        "h": 54
+      },
+      "sha256": "913997387eb05ca1616469b2fa99a5b6eb3ba2f1ae600c33429a11fba7ebb395",
+      "hd": "decor-assets/hd/a95e8412a69d6be6ae62e668.webp"
+    },
+    {
+      "label": "Giá mũ bịt tai",
+      "tone": {
+        "scale": 0.5542672618783726,
+        "shift": -0.05146099569106216
+      },
+      "file": "decor-assets/native/ev_week_sprout.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 12,
+        "w": 43,
+        "h": 77
+      },
+      "sha256": "3fbc190f5e69dcd3533b41fec4e34f1641c179662f797c62845a819eb7308ab2",
+      "hd": "decor-assets/hd/a5b189b098ec8eafb6ab7329.webp",
+      "edges": []
+    },
+    {
+      "label": "Giá mũ bịt tai (right)",
+      "file": "decor-assets/native/ev_week_sprout_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 12,
+        "y": 12,
+        "w": 43,
+        "h": 77
+      },
+      "sha256": "a02eb6379d9acecf1b7ea92ffd74eca180b386fad90fe483ee9d643150ddd72c",
+      "hd": "decor-assets/hd/2a3bf5dae806e8d737aef0fb.webp"
+    },
+    {
+      "label": "Thùng thiệp Tình nhân",
+      "tone": {
+        "scale": 0.5542672618783726,
+        "shift": -0.05146099569106216
+      },
+      "file": "decor-assets/native/ev_week_valentine.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 11,
+        "y": 6,
+        "w": 39,
+        "h": 77
+      },
+      "sha256": "4fe896124af2bafc46252f3017705ccee174c37588f33f6ef172d3b17eded2ab",
+      "hd": "decor-assets/hd/bd1a9014ba27812fccc52347.webp",
+      "edges": []
+    },
+    {
+      "label": "Thùng thiệp Tình nhân (right)",
+      "file": "decor-assets/native/ev_week_valentine_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 14,
+        "y": 6,
+        "w": 39,
+        "h": 77
+      },
+      "sha256": "e4ffe51c8d37908b2ba4835200e2c395988f8de72381de030d4ac907c0de8917",
+      "hd": "decor-assets/hd/8a356bc6f2ee9268fdb91157.webp"
+    },
+    {
+      "label": "Hộp ngủ đông của Quái Tôm",
+      "tone": {
+        "scale": 0.6740571637897711,
+        "shift": -0.05396210154736719
+      },
+      "file": "decor-assets/native/ev_week_skrewt.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 41,
+        "w": 51,
+        "h": 51
+      },
+      "sha256": "da3fcb9592227286d6c292e475355d3e94f75a81573b27d4501c4cdc855159ba",
+      "hd": "decor-assets/hd/2f8db83dda272b4ab09af901.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.5,
+          "offset": 0.15,
+          "columns": 19,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.5,
+          "offset": 0.31,
+          "columns": 12,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Hộp ngủ đông của Quái Tôm (right)",
+      "file": "decor-assets/native/ev_week_skrewt_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 4,
+        "y": 41,
+        "w": 51,
+        "h": 51
+      },
+      "sha256": "6b5a9d57a175141e16cb9f2966523e2ce6a96d36b6d13ae714346233dfb47909",
+      "hd": "decor-assets/hd/505d3eda8d4c9fd04baf6d54.webp"
+    },
+    {
+      "label": "Gốc cây Que Xạo",
+      "tone": {
+        "scale": 0.6740571637897711,
+        "shift": -0.05396210154736719
+      },
+      "file": "decor-assets/native/ev_week_bowtruckle.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 13,
+        "w": 48,
+        "h": 72
+      },
+      "sha256": "922ee179913d78799536f1680730b96802a9d3dcf42ab33cc0d09a34f77b8ca3",
+      "hd": "decor-assets/hd/3a0629ed82ba997bce5b9b39.webp",
+      "edges": []
+    },
+    {
+      "label": "Gốc cây Que Xạo (right)",
+      "file": "decor-assets/native/ev_week_bowtruckle_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 11,
+        "y": 13,
+        "w": 48,
+        "h": 72
+      },
+      "sha256": "46d580c3788359f9699850b50f684c0a61f2a08d66968c982fe6e5e66f5a204e",
+      "hd": "decor-assets/hd/589ea77aaf500059c3f4b5ea.webp"
+    }
+  ]
+}

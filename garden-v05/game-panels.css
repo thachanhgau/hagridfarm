@@ -1057,6 +1057,7 @@
 #gameShell .week-task>.today-bar{grid-column:1/-1;height:5px;margin-right:4px}
 #gameShell .week-task.is-ready{background:#3A6152}
 #gameShell .week-task.is-done .week-task-label{color:#A9BDB2}
+#gameShell .week-task.is-done{min-height:36px;padding-block:6px} /* no button left in it */
 #gameShell .week-task-done .px-icon{display:block;width:20px;height:20px}
 #gameShell .week-rule{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
 #gameShell .week-rule-art{display:flex;align-items:center;gap:4px}
