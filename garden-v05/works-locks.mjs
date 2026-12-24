@@ -12,6 +12,8 @@ import {ISO_TILE} from './garden-grid.mjs';
 export const CELL = 512;
 export const PART = Object.freeze({k: 3, tiles: 2, w: 160, h: 144, pivotX: 80, pivotY: 112, centre: [256, 380]});
 export const DECOR = Object.freeze({k: 4, tiles: 1, w: 64, h: 96, pivotX: 32, pivotY: 80, centre: [256, 380]});
+/** A thing lying in the garden for the «Săn tìm» weeks (garden-week-ui.mjs hiddenArt). */
+export const HIDDEN = Object.freeze({k: 4, tiles: 1, w: 64, h: 64, pivotX: 32, pivotY: 52, centre: [256, 380]});
 const post = (c, r, half, h1, h0 = 0) => ({box: [c - half, c + half, r - half, r + half, h0, h1]});
 
 // [label, spec, boxes]; a box is [c0, c1, r0, r1, h0, h1]. «free» marks shapes the artist may round over the block.
@@ -83,6 +85,40 @@ export const WEEK_LOCKS = Object.freeze({
  pieces2: [
   ['Hộp ngủ đông của Quái Tôm', DECOR, [{box: [-0.42, 0.42, -0.3, 0.3, 0, 18], measure: 'LR'}, {box: [-0.4, 0.4, -0.28, 0.28, 18, 34], free: true}]],
   ['Gốc cây Que Xạo', DECOR, [{box: [-0.32, 0.32, -0.32, 0.32, 0, 28], free: true}, {box: [-0.24, 0.24, -0.24, 0.24, 28, 62], free: true}]],
+ ],
+ // Weeks 10–26 (docs/codex-briefs/week-04.md), one 1 × 1 piece per week in calendar order, then the two hidden things.
+ w10: [
+  ['Chiếc ủng của ma lùm', DECOR, [{box: [-0.14, 0.4, -0.2, 0.2, 0, 14], free: true}, {box: [-0.24, 0.16, -0.2, 0.2, 14, 40], free: true}, {box: [-0.2, 0.12, -0.16, 0.16, 40, 62], free: true}]],
+  ['Ổ rơm của kỳ lân con', DECOR, [{box: [-0.44, 0.44, -0.44, 0.44, 0, 14], free: true}, {box: [-0.32, 0.32, -0.32, 0.32, 14, 44], free: true}]],
+  ['Chậu Bắp Cải Tàu có xích', DECOR, [{box: [-0.28, 0.28, -0.28, 0.28, 0, 24], free: true}, {box: [-0.38, 0.38, -0.38, 0.38, 24, 60], free: true}]],
+  ['Bàn thi Thảo Dược', DECOR, [{box: [-0.42, -0.34, -0.26, 0.26, 0, 18]}, {box: [0.34, 0.42, -0.26, 0.26, 0, 18], measure: 'R'}, {box: [-0.46, 0.46, -0.31, 0.31, 18, 22]},
+   {box: [-0.4, 0.4, -0.25, 0.25, 22, 50], free: true}]],
+ ],
+ w14: [
+  ['Đống lửa xem sao', DECOR, [{box: [-0.38, 0.38, -0.38, 0.38, 0, 10], free: true}, {box: [-0.22, 0.22, -0.22, 0.22, 10, 36], free: true}, {box: [-0.18, 0.18, -0.18, 0.18, 40, 68], free: true}]],
+  ['Gốc thông Grawp nhổ', DECOR, [{box: [-0.44, 0.44, -0.3, 0.3, 0, 26], free: true}, {box: [-0.16, 0.36, -0.2, 0.2, 26, 54], free: true}]],
+  ['Vạc Phúc Lạc Dược', DECOR, [{box: [-0.36, 0.36, -0.36, 0.36, 0, 38], free: true}, {box: [-0.26, 0.26, -0.26, 0.26, 38, 58], free: true}]],
+  ['Chồng báo Kẻ Lý Sự', DECOR, [{box: [-0.38, 0.38, -0.3, 0.3, 0, 12], measure: 'LR'}, {box: [-0.35, 0.35, -0.28, 0.28, 12, 22]}, {box: [-0.37, 0.37, -0.27, 0.27, 22, 30]},
+   {box: [-0.24, 0.24, -0.18, 0.18, 30, 50], free: true}]],
+ ],
+ w18: [
+  ['Khúc giậu có đèn', DECOR, [{box: [-0.46, 0.46, -0.16, 0.16, 0, 54], free: true}, {box: [0.02, 0.26, 0.16, 0.38, 20, 46], free: true}]],
+  ['Lồng sắt nhốt Quái Thư', DECOR, [{box: [-0.38, 0.38, -0.34, 0.34, 0, 6], measure: 'LR'}, {box: [-0.3, 0.3, -0.26, 0.26, 6, 40], free: true}, {box: [-0.38, 0.38, -0.34, 0.34, 44, 49]}]],
+  ['Bồn tắm quả trứng vàng', DECOR, [{box: [-0.42, 0.42, -0.42, 0.42, 0, 22], free: true}, {box: [-0.3, 0.3, -0.3, 0.3, 22, 50], free: true}]],
+  ['Bàn trà bánh đá', DECOR, [{box: [-0.24, 0.24, -0.4, -0.32, 0, 18]}, {box: [-0.24, 0.24, 0.32, 0.4, 0, 18], measure: 'L'}, {box: [-0.3, 0.3, -0.45, 0.45, 18, 22]},
+   {box: [-0.24, 0.24, -0.4, 0.4, 22, 46], free: true}]],
+ ],
+ w22: [
+  ['Gốc Bẫy-Lèo', DECOR, [{box: [-0.4, 0.24, -0.4, 0.24, 0, 30], free: true}, {box: [-0.34, 0.18, -0.34, 0.18, 30, 60], free: true}, {box: [0.16, 0.44, 0.16, 0.44, 0, 9], free: true}]],
+  ['Cổng hoa đám cưới', DECOR, [post(-0.38, 0, 0.05, 44), post(0.38, 0, 0.05, 44), {box: [-0.45, 0.45, -0.07, 0.07, 44, 50]}, {box: [-0.2, 0.2, -0.12, 0.12, 50, 66], free: true}]],
+  ['Khay tro của Fawkes', DECOR, [{box: [-0.36, 0.36, -0.36, 0.36, 0, 8], measure: 'LR'}, post(0, -0.28, 0.04, 58, 8), {box: [-0.26, 0.26, -0.32, -0.24, 54, 59]}, {box: [-0.22, 0.22, -0.12, 0.28, 8, 30], free: true}]],
+  ['Lều cổ động viên Quidditch', DECOR, [{box: [-0.4, 0.4, -0.38, 0.38, 0, 20], free: true}, {box: [-0.34, 0.34, -0.32, 0.32, 20, 48], free: true}, {box: [-0.04, 0.24, -0.04, 0.04, 48, 70], free: true}]],
+ ],
+ w26: [
+  ['Bàn ăn ngoài vườn Hang Sóc', DECOR, [{box: [-0.42, -0.34, -0.22, 0.22, 0, 18]}, {box: [0.34, 0.42, -0.22, 0.22, 0, 18], measure: 'R'}, {box: [-0.47, 0.47, -0.28, 0.28, 18, 22]},
+   {box: [-0.4, 0.4, -0.2, 0.2, 22, 48], free: true}]],
+  ['Tờ Kẻ Lý Sự cuộn lại', HIDDEN, [{box: [-0.42, 0.42, -0.14, 0.14, 0, 16], free: true}]],
+  ['Quái Thư đang bò', HIDDEN, [{box: [-0.36, 0.36, -0.26, 0.26, 0, 20], free: true}]],
  ],
 });
 

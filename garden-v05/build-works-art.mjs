@@ -29,11 +29,17 @@ async function write(f,data){await fs.mkdir(path.dirname(path.join(root,f)),{rec
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const hdText=(await read('hd-art.mjs')).toString();
 const hd=JSON.parse(hdText.match(/export const HD_ART=(\{.*\});/)[1]);
-const WEEK=process.argv[2]==='week',SHEETS=WEEK?WEEK_LOCKS:LOCKS;
+// Weeks 10–26 run alone: `node build-works-art.mjs week w10,w14,w18,w22,w26`. A full run would also rewrite the older rows, whose
+// pivots ground-centre.mjs has corrected since.
+const WEEK=process.argv[2]==='week',ONLY=process.argv[3]?.split(','),ALL=WEEK?WEEK_LOCKS:LOCKS,SHEETS=ONLY?Object.fromEntries(ONLY.map(k=>[k,ALL[k]])):ALL;
 // Which cell of a sheet is a 1×1 decoration; the others are the project's parts, in order.
 const DECOR_ID={hut:{3:'ev_works_hut'},buckbeak:{3:'ev_works_buckbeak'},owl:{3:'ev_works_owl'},fence:{3:'ev_works_lantern'},
- kitchen:{3:'ev_week_kitchen'},tet:{3:'ev_week_tet'},appeal:{3:'ev_week_buckbeak'},pieces1:{0:'ev_week_flobber',1:'ev_week_niffler',2:'ev_week_sprout',3:'ev_week_valentine'},pieces2:{0:'ev_week_skrewt',1:'ev_week_bowtruckle'}};
-const SET=WEEK?{masters:'masters-items/week',prefix:'week',group:'Tuần lễ của bác Hagrid',revision:'authored-week-20261224-locked',preview:'week-01-preview.png'}
+ kitchen:{3:'ev_week_kitchen'},tet:{3:'ev_week_tet'},appeal:{3:'ev_week_buckbeak'},pieces1:{0:'ev_week_flobber',1:'ev_week_niffler',2:'ev_week_sprout',3:'ev_week_valentine'},pieces2:{0:'ev_week_skrewt',1:'ev_week_bowtruckle'},
+ w10:{0:'ev_week_gnomes',1:'ev_week_foal',2:'ev_week_cabbage',3:'ev_week_exam'},w14:{0:'ev_week_centaur',1:'ev_week_grawp',2:'ev_week_felix',3:'ev_week_luna'},
+ w18:{0:'ev_week_maze',1:'ev_week_monsterbook',2:'ev_week_egg',3:'ev_week_rockcakes'},w22:{0:'ev_week_snargaluff',1:'ev_week_wedding',2:'ev_week_phoenix',3:'ev_week_worldcup'},w26:{0:'ev_week_burrow'}};
+// Things hidden in the garden (garden-week-ui.mjs hiddenArt): one 64 × 64 raster each, no catalogue row.
+const HIDDEN_FILE={w26:{1:'environment/week/hidden-luna.png',2:'environment/week/hidden-monsterbook.png'}};
+const SET=WEEK?{masters:'masters-items/week',prefix:'week',group:'Tuần lễ của bác Hagrid',revision:'authored-week-20261224-locked',preview:ONLY?'week-04-preview.png':'week-01-preview.png'}
  :{masters:process.env.WORKS_MASTERS||'masters-items/works',prefix:'works',group:'Công trình chung',revision:'authored-works-20261122-locked',preview:'works-02-preview.png'};
 // Measured 22/11 on environment/layers/hut.png, fenceNE/NW, hagrid-farm-sign, ev_kitchen_corner (HD, alpha > 200).
 const TONE={chroma:0.05,lightness:0.46};
@@ -65,6 +71,9 @@ function keyMagenta(data,w,h){
 function toneOf(pixels){
  const C=[],L=[];
  for(const d of pixels)for(let i=0;i<d.length;i+=4)if(d[i+3]>=128){const [l,a,b]=oklab(d[i],d[i+1],d[i+2]);C.push(Math.hypot(a,b));L.push(l);}
+ // Weeks 10–26 carry their meaning in colour (a pure gold foal, green shamrocks, white foam): a light touch only, or the snap below
+ // finds grey-blue and brown neighbours for washed-out greens and golds.
+ if(ONLY)return {scale:Math.max(0.85,Math.min(1,TONE.chroma/median(C))),shift:Math.max(-0.04,Math.min(0.04,TONE.lightness-median(L)))};
  return {scale:Math.min(1,TONE.chroma/median(C)),shift:TONE.lightness-median(L)};
 }
 function applyTone(d,{scale,shift}){
@@ -75,7 +84,7 @@ function applyTone(d,{scale,shift}){
 function snapPalette(d){
  const cache=new Map();
  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const k=(d[i]<<16)|(d[i+1]<<8)|d[i+2];
-  if(!cache.has(k)){const p=oklab(d[i],d[i+1],d[i+2]),cp=Math.hypot(p[1],p[2]);cache.set(k,PAL.reduce((best,q)=>{const e=(q.lab[0]-p[0])**2+(q.lab[1]-p[1])**2+(q.lab[2]-p[2])**2+3*(Math.hypot(q.lab[1],q.lab[2])-cp)**2;return e<best.e?{e,c:q.c}:best;},{e:Infinity}).c);}
+  if(!cache.has(k)){const p=oklab(d[i],d[i+1],d[i+2]),cp=Math.hypot(p[1],p[2]);cache.set(k,PAL.reduce((best,q)=>{const e=(q.lab[0]-p[0])**2+(q.lab[1]-p[1])**2+(q.lab[2]-p[2])**2+(ONLY?1:3)*(Math.hypot(q.lab[1],q.lab[2])-cp)**2;return e<best.e?{e,c:q.c}:best;},{e:Infinity}).c);}
   d.set(cache.get(k),i);}
 }
 // After the snap, a lone pixel whose 8 neighbours mostly (≥ 5) share one other colour takes that colour: neutral stone
@@ -117,6 +126,7 @@ async function exportCanvas(file,canvas,spec,boxes){
 }
 const flopRaw=(d,w,h)=>{const o=Buffer.alloc(d.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++)d.copy(o,(y*w+(w-1-x))*4,(y*w+x)*4,(y*w+x)*4+4);return o;};
 
+const partFile=(project,i)=>HIDDEN_FILE[project]?.[i]||`environment/works/${project}-${i+1}.png`;
 const manifest=JSON.parse(await read('decor-assets-manifest.json')),receipt=[],masters=[];
 for(const [project,cells] of Object.entries(SHEETS)){
  const file=`${SET.masters}/${SET.prefix}-${project}.png`,master=await read(file),meta=await sharp(master).metadata();
@@ -129,7 +139,7 @@ for(const [project,cells] of Object.entries(SHEETS)){
   keyMagenta(d,r.width,r.height);canvases.push(d);
  }
  const tone=toneOf(canvases);canvases.forEach(d=>applyTone(d,tone));
- for(const [i,[label,spec,boxes]] of cells.entries())if(!DECOR_ID[project][i])receipt.push({label,tone,...await exportCanvas(`environment/works/${project}-${i+1}.png`,canvases[i],spec,boxes)});
+ for(const [i,[label,spec,boxes]] of cells.entries())if(!DECOR_ID[project][i])receipt.push({label,tone,...await exportCanvas(partFile(project,i),canvases[i],spec,boxes)});
  for(const [i,id] of Object.entries(DECOR_ID[project])){
  const [label,spec,boxes]=cells[i],K=spec.k;
  const a=await exportCanvas(`decor-assets/native/${id}.png`,canvases[i],spec,boxes);
@@ -149,7 +159,7 @@ for(const [project,cells] of Object.entries(SHEETS)){
  }
 }
 const failed=receipt.filter(r=>r.edges?.some(e=>!e.passed));
-await write(`${WEEK?SET.masters:'masters-items/works'}/export-receipt.json`,JSON.stringify({method:'front base edges of the measured ground blocks, lowest opaque pixel per column, 4 px corner caps excluded: angle = residual to the exact ±0.5 line ≤ 1 native px; position = offset from the lock edge ≤ 2 native px',masters,frames:receipt},null,2)+'\n');
+await write(`${WEEK?SET.masters:'masters-items/works'}/export-receipt${ONLY?'-week-04':''}.json`,JSON.stringify({method:'front base edges of the measured ground blocks, lowest opaque pixel per column, 4 px corner caps excluded: angle = residual to the exact ±0.5 line ≤ 1 native px; position = offset from the lock edge ≤ 2 native px',masters,frames:receipt},null,2)+'\n');
 console.log(receipt.filter(r=>r.edges?.length).map(r=>`${r.label.padEnd(26)} ${r.edges.map(e=>`angle ${e.maxPixelError} offset ${e.offset}`).join(' | ')} ${r.edges.every(e=>e.passed)?'ok':'FAIL'}`).join('\n'));
 if(failed.length){console.error(`${failed.length} cut(s) miss the lock: nothing written to the manifest. Redraw those cells.`);process.exit(1);}
 await write('decor-assets-manifest.json',JSON.stringify(manifest,null,2)+'\n');
@@ -159,7 +169,7 @@ await write('hd-art.mjs',hdText.replace(/export const HD_ART=\{.*\};/,()=>`expor
 // check for posts, rails and gates) and the measured edges in white.
 const cw=500,ch=460,layers=[];
 for(const [r,[project,cells]] of Object.entries(SHEETS).entries())for(const [c,[,spec,boxes]] of cells.entries()){
- const id=DECOR_ID[project][c],file=id?`decor-assets/native/${id}.png`:`environment/works/${project}-${c+1}.png`,S=3,left=c*cw,top=r*ch,ox=left+Math.floor((cw-spec.w*S)/2),oy=top+8;
+ const id=DECOR_ID[project][c],file=id?`decor-assets/native/${id}.png`:partFile(project,c),S=3,left=c*cw,top=r*ch,ox=left+Math.floor((cw-spec.w*S)/2),oy=top+8;
  const rect=canvasRect(spec),nat=([x,y])=>`${(ox-left+(x-rect.left)/spec.k*S).toFixed(1)},${(oy-top+(y-rect.top)/spec.k*S).toFixed(1)}`,pt=p=>`${ox-left+p[0]*S},${oy-top+p[1]*S}`;
  const wire=boxes.filter(b=>!b.free).flatMap(b=>boxFaces(spec,[0,0],b.box)).map(f=>`<polygon points="${f.pts.map(nat).join(' ')}" fill="none" stroke="#7FE0F0" stroke-opacity=".55" stroke-width="1"/>`).join('');
  const edges=measuredEdges(spec,boxes).map(e=>`<line x1="${pt(e.a).split(',')[0]}" y1="${pt(e.a).split(',')[1]}" x2="${pt(e.b).split(',')[0]}" y2="${pt(e.b).split(',')[1]}" stroke="#fff" stroke-width="1.5"/>`).join('');
@@ -167,5 +177,5 @@ for(const [r,[project,cells]] of Object.entries(SHEETS).entries())for(const [c,[
  layers.push({input:await sharp(await read(file)).resize(spec.w*S,spec.h*S,{kernel:'nearest'}).png().toBuffer(),left:ox,top:oy});
  layers.push({input:Buffer.from(`<svg width="${cw}" height="${ch}">${wire}${edges}</svg>`),left,top});
 }
-await write(`../docs/codex-briefs/${SET.preview}`,await sharp({create:{width:cw*4,height:ch*4,channels:4,background:'#34443e'}}).composite(layers).png().toBuffer());
+await write(`../docs/codex-briefs/${SET.preview}`,await sharp({create:{width:cw*4,height:ch*Object.keys(SHEETS).length,channels:4,background:'#34443e'}}).composite(layers).png().toBuffer());
 console.log(`Exported ${receipt.length} cuts from ${Object.keys(SHEETS).length} sheets, manifest rows, HD registrations, receipt and preview.`);

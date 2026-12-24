@@ -17,6 +17,6 @@ for (const [project, cells] of Object.entries(SHEETS)) {
    for (const f of boxFaces(spec, cell, b.box)) shapes.push(poly(f.pts, (b.free ? FREE : TONE)[f.tone], b.free));
  });
  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CELL * 2}" height="${CELL * 2}"><rect width="100%" height="100%" fill="#FF00FF"/>${shapes.join('')}</svg>`;
- await fs.writeFile(new URL(`../docs/codex-briefs/${WEEK ? 'week-01' : 'works-02'}-lock-${project}.png`, import.meta.url), await sharp(Buffer.from(svg)).png().toBuffer());
+ await fs.writeFile(new URL(`../docs/codex-briefs/${!WEEK ? 'works-02' : /^w\d/.test(project) ? 'week-04' : 'week-01'}-lock-${project}.png`, import.meta.url), await sharp(Buffer.from(svg)).png().toBuffer());
 }
 console.log('Wrote', Object.keys(SHEETS).length, 'lock sheets');

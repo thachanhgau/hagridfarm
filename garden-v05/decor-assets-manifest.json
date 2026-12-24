@@ -31779,6 +31779,1842 @@
       "framesIdentical": true,
       "artRevision": "approved-book-20261224",
       "master": "masters-items/book/ke-lo-thuoc.webp"
+    },
+    {
+      "id": "ev_week_gnomes",
+      "file": "decor-assets/native/ev_week_gnomes.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 13,
+        "w": 50,
+        "h": 78
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Chiếc ủng của ma lùm",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_gnomes_right.png",
+      "rightBounds": {
+        "x": 7,
+        "y": 13,
+        "w": 50,
+        "h": 78
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_gnomes_atlas.png",
+        "decor-assets/native/ev_week_gnomes_atlas.png",
+        "decor-assets/native/ev_week_gnomes_atlas.png",
+        "decor-assets/native/ev_week_gnomes_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_gnomes_atlas.png",
+        "decor-assets/native/ev_week_gnomes_atlas.png",
+        "decor-assets/native/ev_week_gnomes_atlas.png",
+        "decor-assets/native/ev_week_gnomes_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w10.png"
+    },
+    {
+      "id": "ev_week_foal",
+      "file": "decor-assets/native/ev_week_foal.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 1,
+        "y": 35,
+        "w": 58,
+        "h": 55
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Ổ rơm của kỳ lân con",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_foal_right.png",
+      "rightBounds": {
+        "x": 5,
+        "y": 35,
+        "w": 58,
+        "h": 55
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_foal_atlas.png",
+        "decor-assets/native/ev_week_foal_atlas.png",
+        "decor-assets/native/ev_week_foal_atlas.png",
+        "decor-assets/native/ev_week_foal_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_foal_atlas.png",
+        "decor-assets/native/ev_week_foal_atlas.png",
+        "decor-assets/native/ev_week_foal_atlas.png",
+        "decor-assets/native/ev_week_foal_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w10.png"
+    },
+    {
+      "id": "ev_week_cabbage",
+      "file": "decor-assets/native/ev_week_cabbage.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 1,
+        "y": 7,
+        "w": 60,
+        "h": 80
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Chậu Bắp Cải Tàu có xích",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_cabbage_right.png",
+      "rightBounds": {
+        "x": 3,
+        "y": 7,
+        "w": 60,
+        "h": 80
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_cabbage_atlas.png",
+        "decor-assets/native/ev_week_cabbage_atlas.png",
+        "decor-assets/native/ev_week_cabbage_atlas.png",
+        "decor-assets/native/ev_week_cabbage_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_cabbage_atlas.png",
+        "decor-assets/native/ev_week_cabbage_atlas.png",
+        "decor-assets/native/ev_week_cabbage_atlas.png",
+        "decor-assets/native/ev_week_cabbage_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w10.png"
+    },
+    {
+      "id": "ev_week_exam",
+      "file": "decor-assets/native/ev_week_exam.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 3,
+        "y": 7,
+        "w": 55,
+        "h": 83
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Bàn thi Thảo Dược",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_exam_right.png",
+      "rightBounds": {
+        "x": 6,
+        "y": 7,
+        "w": 55,
+        "h": 83
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_exam_atlas.png",
+        "decor-assets/native/ev_week_exam_atlas.png",
+        "decor-assets/native/ev_week_exam_atlas.png",
+        "decor-assets/native/ev_week_exam_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_exam_atlas.png",
+        "decor-assets/native/ev_week_exam_atlas.png",
+        "decor-assets/native/ev_week_exam_atlas.png",
+        "decor-assets/native/ev_week_exam_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w10.png"
+    },
+    {
+      "id": "ev_week_centaur",
+      "file": "decor-assets/native/ev_week_centaur.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 10,
+        "w": 47,
+        "h": 76
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Đống lửa xem sao",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_centaur_right.png",
+      "rightBounds": {
+        "x": 8,
+        "y": 10,
+        "w": 47,
+        "h": 76
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_centaur_atlas.png",
+        "decor-assets/native/ev_week_centaur_atlas.png",
+        "decor-assets/native/ev_week_centaur_atlas.png",
+        "decor-assets/native/ev_week_centaur_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_centaur_atlas.png",
+        "decor-assets/native/ev_week_centaur_atlas.png",
+        "decor-assets/native/ev_week_centaur_atlas.png",
+        "decor-assets/native/ev_week_centaur_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w14.png"
+    },
+    {
+      "id": "ev_week_grawp",
+      "file": "decor-assets/native/ev_week_grawp.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 1,
+        "y": 22,
+        "w": 55,
+        "h": 67
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Gốc thông Grawp nhổ",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_grawp_right.png",
+      "rightBounds": {
+        "x": 8,
+        "y": 22,
+        "w": 55,
+        "h": 67
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_grawp_atlas.png",
+        "decor-assets/native/ev_week_grawp_atlas.png",
+        "decor-assets/native/ev_week_grawp_atlas.png",
+        "decor-assets/native/ev_week_grawp_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_grawp_atlas.png",
+        "decor-assets/native/ev_week_grawp_atlas.png",
+        "decor-assets/native/ev_week_grawp_atlas.png",
+        "decor-assets/native/ev_week_grawp_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w14.png"
+    },
+    {
+      "id": "ev_week_felix",
+      "file": "decor-assets/native/ev_week_felix.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 8,
+        "y": 16,
+        "w": 48,
+        "h": 69
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Vạc Phúc Lạc Dược",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_felix_right.png",
+      "rightBounds": {
+        "x": 8,
+        "y": 16,
+        "w": 48,
+        "h": 69
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_felix_atlas.png",
+        "decor-assets/native/ev_week_felix_atlas.png",
+        "decor-assets/native/ev_week_felix_atlas.png",
+        "decor-assets/native/ev_week_felix_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_felix_atlas.png",
+        "decor-assets/native/ev_week_felix_atlas.png",
+        "decor-assets/native/ev_week_felix_atlas.png",
+        "decor-assets/native/ev_week_felix_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w14.png"
+    },
+    {
+      "id": "ev_week_luna",
+      "file": "decor-assets/native/ev_week_luna.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 23,
+        "w": 46,
+        "h": 68
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Chồng báo Kẻ Lý Sự",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_luna_right.png",
+      "rightBounds": {
+        "x": 9,
+        "y": 23,
+        "w": 46,
+        "h": 68
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_luna_atlas.png",
+        "decor-assets/native/ev_week_luna_atlas.png",
+        "decor-assets/native/ev_week_luna_atlas.png",
+        "decor-assets/native/ev_week_luna_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_luna_atlas.png",
+        "decor-assets/native/ev_week_luna_atlas.png",
+        "decor-assets/native/ev_week_luna_atlas.png",
+        "decor-assets/native/ev_week_luna_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w14.png"
+    },
+    {
+      "id": "ev_week_maze",
+      "file": "decor-assets/native/ev_week_maze.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 10,
+        "y": 15,
+        "w": 45,
+        "h": 76
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Khúc giậu có đèn",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_maze_right.png",
+      "rightBounds": {
+        "x": 9,
+        "y": 15,
+        "w": 45,
+        "h": 76
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_maze_atlas.png",
+        "decor-assets/native/ev_week_maze_atlas.png",
+        "decor-assets/native/ev_week_maze_atlas.png",
+        "decor-assets/native/ev_week_maze_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_maze_atlas.png",
+        "decor-assets/native/ev_week_maze_atlas.png",
+        "decor-assets/native/ev_week_maze_atlas.png",
+        "decor-assets/native/ev_week_maze_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w18.png"
+    },
+    {
+      "id": "ev_week_monsterbook",
+      "file": "decor-assets/native/ev_week_monsterbook.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 8,
+        "y": 18,
+        "w": 48,
+        "h": 74
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Lồng sắt nhốt Quái Thư",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_monsterbook_right.png",
+      "rightBounds": {
+        "x": 8,
+        "y": 18,
+        "w": 48,
+        "h": 74
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_monsterbook_atlas.png",
+        "decor-assets/native/ev_week_monsterbook_atlas.png",
+        "decor-assets/native/ev_week_monsterbook_atlas.png",
+        "decor-assets/native/ev_week_monsterbook_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_monsterbook_atlas.png",
+        "decor-assets/native/ev_week_monsterbook_atlas.png",
+        "decor-assets/native/ev_week_monsterbook_atlas.png",
+        "decor-assets/native/ev_week_monsterbook_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w18.png"
+    },
+    {
+      "id": "ev_week_egg",
+      "file": "decor-assets/native/ev_week_egg.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 4,
+        "y": 27,
+        "w": 55,
+        "h": 55
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Bồn tắm quả trứng vàng",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_egg_right.png",
+      "rightBounds": {
+        "x": 5,
+        "y": 27,
+        "w": 55,
+        "h": 55
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_egg_atlas.png",
+        "decor-assets/native/ev_week_egg_atlas.png",
+        "decor-assets/native/ev_week_egg_atlas.png",
+        "decor-assets/native/ev_week_egg_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_egg_atlas.png",
+        "decor-assets/native/ev_week_egg_atlas.png",
+        "decor-assets/native/ev_week_egg_atlas.png",
+        "decor-assets/native/ev_week_egg_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w18.png"
+    },
+    {
+      "id": "ev_week_rockcakes",
+      "file": "decor-assets/native/ev_week_rockcakes.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 2,
+        "y": 11,
+        "w": 57,
+        "h": 80
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Bàn trà bánh đá",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_rockcakes_right.png",
+      "rightBounds": {
+        "x": 5,
+        "y": 11,
+        "w": 57,
+        "h": 80
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_rockcakes_atlas.png",
+        "decor-assets/native/ev_week_rockcakes_atlas.png",
+        "decor-assets/native/ev_week_rockcakes_atlas.png",
+        "decor-assets/native/ev_week_rockcakes_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_rockcakes_atlas.png",
+        "decor-assets/native/ev_week_rockcakes_atlas.png",
+        "decor-assets/native/ev_week_rockcakes_atlas.png",
+        "decor-assets/native/ev_week_rockcakes_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w18.png"
+    },
+    {
+      "id": "ev_week_snargaluff",
+      "file": "decor-assets/native/ev_week_snargaluff.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 5,
+        "w": 50,
+        "h": 88
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Gốc Bẫy-Lèo",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_snargaluff_right.png",
+      "rightBounds": {
+        "x": 9,
+        "y": 5,
+        "w": 50,
+        "h": 88
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_snargaluff_atlas.png",
+        "decor-assets/native/ev_week_snargaluff_atlas.png",
+        "decor-assets/native/ev_week_snargaluff_atlas.png",
+        "decor-assets/native/ev_week_snargaluff_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_snargaluff_atlas.png",
+        "decor-assets/native/ev_week_snargaluff_atlas.png",
+        "decor-assets/native/ev_week_snargaluff_atlas.png",
+        "decor-assets/native/ev_week_snargaluff_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w22.png"
+    },
+    {
+      "id": "ev_week_wedding",
+      "file": "decor-assets/native/ev_week_wedding.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 5,
+        "y": 7,
+        "w": 50,
+        "h": 84
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Cổng hoa đám cưới",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_wedding_right.png",
+      "rightBounds": {
+        "x": 9,
+        "y": 7,
+        "w": 50,
+        "h": 84
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_wedding_atlas.png",
+        "decor-assets/native/ev_week_wedding_atlas.png",
+        "decor-assets/native/ev_week_wedding_atlas.png",
+        "decor-assets/native/ev_week_wedding_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_wedding_atlas.png",
+        "decor-assets/native/ev_week_wedding_atlas.png",
+        "decor-assets/native/ev_week_wedding_atlas.png",
+        "decor-assets/native/ev_week_wedding_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w22.png"
+    },
+    {
+      "id": "ev_week_phoenix",
+      "file": "decor-assets/native/ev_week_phoenix.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 8,
+        "y": 12,
+        "w": 47,
+        "h": 79
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Khay tro của Fawkes",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_phoenix_right.png",
+      "rightBounds": {
+        "x": 9,
+        "y": 12,
+        "w": 47,
+        "h": 79
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_phoenix_atlas.png",
+        "decor-assets/native/ev_week_phoenix_atlas.png",
+        "decor-assets/native/ev_week_phoenix_atlas.png",
+        "decor-assets/native/ev_week_phoenix_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_phoenix_atlas.png",
+        "decor-assets/native/ev_week_phoenix_atlas.png",
+        "decor-assets/native/ev_week_phoenix_atlas.png",
+        "decor-assets/native/ev_week_phoenix_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w22.png"
+    },
+    {
+      "id": "ev_week_worldcup",
+      "file": "decor-assets/native/ev_week_worldcup.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 1,
+        "y": 10,
+        "w": 58,
+        "h": 82
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Lều cổ động viên Quidditch",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_worldcup_right.png",
+      "rightBounds": {
+        "x": 5,
+        "y": 10,
+        "w": 58,
+        "h": 82
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_worldcup_atlas.png",
+        "decor-assets/native/ev_week_worldcup_atlas.png",
+        "decor-assets/native/ev_week_worldcup_atlas.png",
+        "decor-assets/native/ev_week_worldcup_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_worldcup_atlas.png",
+        "decor-assets/native/ev_week_worldcup_atlas.png",
+        "decor-assets/native/ev_week_worldcup_atlas.png",
+        "decor-assets/native/ev_week_worldcup_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w22.png"
+    },
+    {
+      "id": "ev_week_burrow",
+      "file": "decor-assets/native/ev_week_burrow.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 7,
+        "y": 31,
+        "w": 50,
+        "h": 59
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Bàn ăn ngoài vườn Hang Sóc",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_burrow_right.png",
+      "rightBounds": {
+        "x": 7,
+        "y": 31,
+        "w": 50,
+        "h": 59
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_burrow_atlas.png",
+        "decor-assets/native/ev_week_burrow_atlas.png",
+        "decor-assets/native/ev_week_burrow_atlas.png",
+        "decor-assets/native/ev_week_burrow_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_burrow_atlas.png",
+        "decor-assets/native/ev_week_burrow_atlas.png",
+        "decor-assets/native/ev_week_burrow_atlas.png",
+        "decor-assets/native/ev_week_burrow_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-w26.png"
     }
   ]
 }
