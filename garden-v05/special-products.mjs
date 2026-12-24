@@ -239,10 +239,10 @@ const EVENT_ROWS = [
   ['ev_week_skrewt', 'Hộp ngủ đông của Quái Tôm', [1,1], 'Hộp gỗ lót gối bông với mền, để dụ Quái Tôm Đuôi Nổ đi ngủ, quà tuần «Quái Tôm Đuôi Nổ ăn gì?».'],
   ['ev_week_bowtruckle', 'Gốc cây Que Xạo', [1,1], 'Gốc cây già đâm chồi, có con Que Xạo đứng canh, quà tuần «Que Xạo canh cây».'],
   // «Sổ Việc Rừng Cấm» (plan 24/12/2026 §4.5): one large piece a finished book; bound (no gift, no trade).
-  ['ev_book_01', 'Bàn thay chậu của giáo sư Sprout', [2,2], 'Mặt bàn còn dính đất, bên cạnh có cây xẻng nhỏ và một đứa nhân sâm đang ngủ trong chậu, quà quyển «Nhà kính số ba».'],
-  ['ev_book_02', 'Lồng đèn bí rợ ngồi lọt ba người', [2,2], 'Trái bí rỗng ruột có mắt có miệng, tối nào cũng sáng và lúc nào cũng còn dư một chỗ, quà quyển «Dãy bí rợ sau chòi».'],
-  ['ev_book_03', 'Hàng rào cột Bằng-Mã', [2,2], 'Dãy cọc gỗ có vòng sắt, chỗ mấy con Bằng-Mã đứng chờ học trò tới cúi chào, quà quyển «Lớp học của bác Hagrid».'],
-  ['ev_book_04', 'Kệ lọ thuốc dưới hầm', [2,2], 'Mấy hàng hũ thủy tinh dán nhãn chữ nghiêng, thẳng tắp và không dính một hột bụi, quà quyển «Tủ nguyên liệu của thầy Snape».'],
+  ['ev_book_01', 'Bàn thay chậu của giáo sư Sprout', [2,2], 'Có đứa nhân sâm ngủ trong chậu, quà quyển «Nhà kính số ba».'],
+  ['ev_book_02', 'Lồng đèn bí rợ ngồi lọt ba người', [2,2], 'Tối nào cũng sáng, quà quyển «Dãy bí rợ sau chòi».'],
+  ['ev_book_03', 'Hàng rào cột Bằng-Mã', [2,2], 'Chỗ Bằng-Mã chờ học trò cúi chào, quà quyển «Lớp học của bác Hagrid».'],
+  ['ev_book_04', 'Kệ lọ thuốc dưới hầm', [2,2], 'Nhãn chữ nghiêng, không một hột bụi, quà quyển «Tủ nguyên liệu của thầy Snape».'],
   ['ev_week_buckbeak', 'Bàn hồ sơ của Buckbeak', [1,1], 'Bàn gỗ chất sách luật, giấy da với một cọng lông Bằng-Mã, quà tuần «Tìm chứng cứ cứu Buckbeak».'],
 ];
 export const EVENT_PRODUCTS = Object.freeze(EVENT_ROWS.map(([id, label, footprint, lore]) => Object.freeze({
