@@ -9,6 +9,7 @@ import {DEFAULT_DECOR_IDS, defaultDecorFootprint} from './default-decor.mjs?v=27
 import {decorFootprintRect} from './decor-runtime.mjs?v=27.1.23';
 import {DB} from './balance-data.mjs?v=27.1.23';
 import {FIXED_GROUNDS, fixedGround} from './fixed-grounds.mjs';
+import {freeLand} from './audit-free-land.mjs';
 
 const context = {window: {}}; vm.runInNewContext(readFileSync(new URL('./scene-data.js', import.meta.url), 'utf8'), context);
 const scene = context.window.FARM_SCENE, plain = value => JSON.parse(JSON.stringify(value));
@@ -99,5 +100,13 @@ test("Hagrid's cottage is wider and taller than a field, on both maps", async ()
     assert.ok(hut.width > wide && hut.height > tall, `${hut.width}×${hut.height} cạnh thửa ${wide}×${tall}`);
     assert.ok(ground.c1 - ground.c0 > f.c1 - f.c0 && ground.r1 - ground.r0 > f.r1 - f.r0);
     assert.ok(ground.c0 >= f.c1 || ground.c1 <= f.c0 || ground.r0 >= f.r1 || ground.r1 <= f.r0, 'no field reaches under the cottage');
+  }
+});
+
+// 25/12/2026: 18, 32 and 31 % against 49, 58 and 71 % on the old map. The rest is the aisles of the statue court and the strips by the cottage.
+test('«Chữ L» keeps its free ground whole: the crumbs do not grow back (node audit-free-land.mjs --map)', () => {
+  for (const [level, most] of [[48, 0.2], [110, 0.33], [330, 0.32]]) {
+    const {crumbs} = freeLand('l', level);
+    assert.ok(crumbs < most && crumbs < freeLand('classic', level).crumbs * 0.6, `cấp ${level}: ${crumbs}`);
   }
 });
