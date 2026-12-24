@@ -11,12 +11,12 @@ const flow = JSON.parse(fs.readFileSync(new URL('./decor-flow-manifest.json', im
 const flowItem = id => flow.items.find(item => item.id === id);
 const replacements = JSON.parse(fs.readFileSync(new URL('./isometric-hd-manifest.json', import.meta.url))).items;
 
-test('the 30 special products keep their ids, views, pivots, footprints and frame timing from the asset set', () => {
+test('the 30 special products keep their ids, views, sizes, footprints and frame timing from the asset set', () => {
   assert.equal(SPECIAL_PRODUCTS.length, 36); // 30 + the 25.0 S7 Noel set
   assert.deepEqual(special.map(item => item.id).sort(), source.items.map(item => item.id).sort());
   for (const item of source.items) {
     const entry = special.find(x => x.id === item.id), sale = SPECIAL_PRODUCTS.find(x => x.id === item.id);
-    assert.deepEqual([entry.pivotX, entry.pivotY, entry.width, entry.height], [item.pivot.x, item.pivot.y, item.width, item.height], item.id);
+    assert.deepEqual([entry.width, entry.height], [item.width, item.height], item.id); // the pivot is the ground centre: grid-fit.test.mjs
     assert.deepEqual(entry.footprintTiles, item.footprintTiles, item.id);
     assert.deepEqual([...sale.footprint], item.footprintTiles, item.id);
     assert.deepEqual(entry.durations, flowItem(item.id)?.runtime.durations ?? item.durationsMs, item.id);
@@ -24,7 +24,6 @@ test('the 30 special products keep their ids, views, pivots, footprints and fram
     assert.equal(entry.rightFrames.length, 4);
     // The right view is its own drawing, never the left one mirrored.
     assert.notEqual(entry.rightFile, entry.file);
-    assert.ok(entry.bounds.y + entry.bounds.h <= entry.pivotY + 4 && entry.bounds.y + entry.bounds.h >= entry.pivotY - 8, `${item.id} foot`);
   }
 });
 

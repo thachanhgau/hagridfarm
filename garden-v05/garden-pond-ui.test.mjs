@@ -157,8 +157,8 @@ test('orchard dock: a tree header with Chặt (two taps) and «Hái» waiting, a
  assert.equal(byId(dock,'orchardHarvest').disabled,true);assert.equal(byClass(dock,'orchard-pick').length,0);
  assert.equal(tray().length,6);assert.equal(tray()[0].getAttribute('aria-pressed'),'true');
  assert.match(byId(dock,'orchardHarvest').getAttribute('aria-label'),/chín sau 1g/);
- assert.equal(byClass(dock,'seed-caption')[0].children[0].textContent,'Cây táo');
- tray()[1].click();assert.equal(byClass(dock,'seed-caption')[0].children[0].textContent,'Cây lê');
+ assert.equal(byClass(dock,'seed-caption')[0].children[0].textContent,'Cây táoBậc 1 · Cây non'); // name, then its tier (orchard overhaul)
+ tray()[1].click();assert.match(byClass(dock,'seed-caption')[0].children[0].textContent,/^Cây lê/);
  tool().click();assert.equal(sent.length,0);assert.ok(tool()._classes.has('is-confirm'));
  tray()[0].click();assert.ok(!tool()._classes.has('is-confirm'),'another pick cancels Chặt');
  tool().click();tool().click();assert.deepEqual(sent.pop(),{action:'orchard',kind:'fell',spot:0});

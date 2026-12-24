@@ -64,7 +64,7 @@ test('decor flow exports six two-angle native atlases without altering unrelated
     assert.deepEqual(item.rightBounds, unionBounds(generated.frames.slice(4)), `${id}: right bounds union`);
 
     const target = generated.target;
-    assert.deepEqual({ width: item.width, height: item.height, pivotX: item.pivotX, pivotY: item.pivotY }, {width:target.width,height:target.height,pivotX:target.pivotX,pivotY:target.pivotY});
+    assert.deepEqual([item.width, item.height], [target.width, target.height]); // the pivot is the ground centre: grid-fit.test.mjs
     const atlas = await fs.readFile(resolveRoot(generated.atlas.file));
     const atlasInfo = await sharp(atlas).metadata();
     assert.equal(atlasInfo.width, generated.atlas.width, `${id}: atlas width`);

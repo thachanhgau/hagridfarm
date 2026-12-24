@@ -30,21 +30,21 @@ import {
   restoreChecked,
   testProfile,
   levelLabel,
-  MAX_LEVEL,
 } from './progression-engine.mjs';
 
 const NOW = 1_800_000_000_000;
 const HOUR = 60 * 60 * 1000;
 const day = (hours) => hours * HOUR;
+// balance-approved-20261013.json is the approved source, taken back from HPVNN 94f78f0cc (13/10/2026) after the untracked original was lost.
 // The approved source predates the Lý Lan name pass (V24.9.2); numbers must match exactly,
 // names are compared after the same renames the game applied.
 const LY_LAN_NAMES = [
-  ['"label": "Puffskein"', '"label": "Quái lùng nhùng"'], ['Puffskein', 'quái lùng nhùng'],
+  ['"station": "Ao cá"', '"station": "Bể ươm cá"'], ['"label": "Puffskein"', '"label": "Quái lùng nhùng"'], ['Puffskein', 'quái lùng nhùng'],
 ['Bằng Mã', 'Bằng-Mã'], ['Thestral', 'Vong mã'], ['Mandrake', 'Nhân sâm'], ['Bạch tiên', 'Bạch tiễn'], ['Bowtruckle', 'Que Xạo'], ['Niffler', 'Đào mỏ'], ['Sợi lông ba màu', 'Sợi lông trắng Chó ba đầu'], ['Cần mới', 'Có sprite'],
   // Owner 08/11/2026: every creature and plant has a Vietnamese name (Lý Lan where the books have one).
   ['Kneazle', 'Mèo đốm'], ['Puffapod', 'Đậu Phình'], ['Mimbulus mimbletonia', 'Xương rồng mụt nhớt'], ['Mooncalf', 'Bê trăng'], ['Diricawl', 'Chim ẩn hiện'], ['Fwooper', 'Chim lông rực']];
 const APPROVED = levelP1(JSON.parse(
-  LY_LAN_NAMES.reduce((text, [from, to]) => text.replaceAll(from, to), readFileSync(new URL('../outputs/hagrid-levels-20261013/balance-data.json', import.meta.url), 'utf8')),
+  LY_LAN_NAMES.reduce((text, [from, to]) => text.replaceAll(from, to), readFileSync(new URL('./balance-approved-20261013.json', import.meta.url), 'utf8')),
 ));
 
 // Level-500 roadmap P1 (docs/level-500-roadmap.md §4–6, owner 21/10/2026) on top of the approved source:
@@ -477,18 +477,15 @@ test('level-500 P2: levels 100–500 follow the roadmap curve and the simulator 
   const csv = readFileSync(new URL('../docs/level-500-sim/levels-500.csv', import.meta.url), 'utf8').trim().split('\n').slice(1)
     .map((line) => line.split(',')).map(([level, , xpToNext, totalXP]) => [Number(level), Number(xpToNext), Number(totalXP)]);
   assert.deepEqual(DB.levels.map((row) => [row.level, row.xpToNext, row.totalXP]), csv);
-  assert.equal(MAX_LEVEL, 500);
+  // Levels past 500, up to MAX_LEVEL: season-2-levels.test.mjs.
   assert.equal(DB.levels[99].unlock.includes('Tận Sức'), false); // nothing above 100 shows before 100 (§12)
   assert.equal(DB.levels[100].unlock, 'Bậc Tận Sức ★1');
   assert.equal(DB.levels[499].unlock, 'Bậc Tận Sức ★400; huy hiệu Cấp 500');
   assert.deepEqual([levelLabel(37), levelLabel(100), levelLabel(101), levelLabel(500)], ['Cấp 37/100', 'Cấp 100/100', 'Cấp 100 ★1', 'Cấp 100 ★400']);
-  // XP past level 100 now counts: a level-100 garden with 40.110 more XP is level 101; 500 is the ceiling.
-  const top = testProfile(500, NOW);
-  assert.equal(levelInfo(top).xpToNext, 0);
+  // XP past level 100 now counts: a level-100 garden with 40.110 more XP is level 101.
   const s100 = testProfile(100, NOW);
   assert.equal(restoreChecked(JSON.stringify({...s100, xp: s100.xp + 40_110, level: 101}), NOW).level, 101);
   codeOf(() => restoreChecked(JSON.stringify({...s100, level: 101}), NOW), 'INVALID_STATE');
-  codeOf(() => testProfile(501, NOW), 'INVALID_LEVEL');
 });
 
 test('every approved crop completes all lifecycle boundaries and harvests', () => {
