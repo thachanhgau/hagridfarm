@@ -1,9 +1,9 @@
 // «Tuần lễ của bác Hagrid» (plan 24/12/2026 §11; server functions/games/garden-week-core.js): the tab «Tuần này» of the
 // mission dialog. The server owns the theme, every count, the answers and the chests; this draws snapshot.week and sends
 // {action:'week', op, week, index|chest|item}. Loaded on the first snapshot that carries a week.
-import {el, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.15';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.15';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.15';
+import {el, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.16';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.16';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.16';
 
 const DAY = 86_400_000;
 const DAY_NAMES = Object.freeze(['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
@@ -112,7 +112,7 @@ export const WEEK_GUIDE = Object.freeze([
  ['Chọn món', 'Tuần chọn món: mỗi ngày cho ăn một trong ba món, mất 3 món đó trong Kho. Mỗi ngày có một món đúng. Chủ nhật cho ăn xong thì hiện đáp án cả tuần. Đúng từ 4 ngày được thêm 1 Nước phép.'],
  ['Đi tìm', 'Tuần đi tìm: mỗi ngày có một con trốn trong khu vườn. Bấm vào nó để bắt. Con chưa bắt trong ngày thì hôm sau đi chỗ khác.'],
  ['Cây của tuần', 'Tuần cây của giáo sư Sprout: hai cây được gọi tên cho gấp đôi nông sản. Trùng với thời tiết tốt thì vẫn chỉ gấp đôi. Điểm kinh nghiệm không đổi.'],
- ['Góp chung', 'Tuần góp chung: Công trình chung đổi sang công trình của chủ đề. Từ 20 giờ thứ Bảy, phần còn thiếu bác Hagrid bù cho đủ.'],
+ ['Góp chung', 'Tuần góp chung: Công trình chung đổi sang công trình của chủ đề. Từ 20 giờ thứ Bảy, phần còn thiếu bác Hagrid bù cho đủ. Riêng đơn của bếp Hogwarts thì không ai bù: sáng thứ Hai gia tinh gửi thư khen nếu đủ, thư chê nếu thiếu.'],
  ['Chăm giúp', 'Tuần chăm giúp: mỗi lượt chăm giúp tính hai. Mỗi vườn tính một lần, tối đa 3 vườn mỗi ngày.'],
  ['Việc khó', 'Từ cấp 500 có thêm ba việc khó, mở từ thứ Hai. Xong cả ba thì nhận một dấu sáp vàng, giữ mãi.'],
 ]);

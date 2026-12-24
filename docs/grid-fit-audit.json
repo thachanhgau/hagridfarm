@@ -40629,6 +40629,148 @@
    "roomierFootprint": null
   },
   {
+   "group": "store-decoration",
+   "id": "ev_week_kitchen",
+   "label": "Bàn trà của gia tinh",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_kitchen.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    31,
+    81
+   ],
+   "ink": {
+    "x": 9,
+    "y": 27,
+    "w": 45,
+    "h": 63,
+    "foot": 90
+   },
+   "allowed": {
+    "left": -1,
+    "right": 63,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    31,
+    81.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    31,
+    81.3
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.15,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     45,
+     63
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_kitchen",
+   "label": "Bàn trà của gia tinh",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_kitchen_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    33,
+    81
+   ],
+   "ink": {
+    "x": 10,
+    "y": 27,
+    "w": 45,
+    "h": 63,
+    "foot": 90
+   },
+   "allowed": {
+    "left": 1,
+    "right": 65,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    33,
+    81.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    33,
+    81.3
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.15,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     45,
+     63
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
    "group": "earned-decoration",
    "id": "decoration-3",
    "label": "Viền luống đá cuội",

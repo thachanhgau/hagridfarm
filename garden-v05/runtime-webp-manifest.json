@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "6818852d97a1",
+  "revision": "e1e0eafff17b",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -9820,6 +9820,36 @@
       "bytes": 858,
       "sourceSha256": "b679916a649319a314f490e5df735b7443716cc8c907fd30e1d5eca5eb47e754",
       "sha256": "da08962b71fa3bf5ee673012aa9797e00518c7ed094a3a45a01833321572dbd4"
+    },
+    {
+      "source": "decor-assets/native/ev_week_kitchen_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_kitchen_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2467,
+      "bytes": 1602,
+      "sourceSha256": "5567dcdf7c2f302c8edcd3f3ca850fff013cfa49498bee91534d108e868b4b44",
+      "sha256": "038127c0f15afe9d1c805579c3a370cf7380982922833e548e34039760cc552d"
+    },
+    {
+      "source": "decor-assets/native/ev_week_kitchen_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_kitchen_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1403,
+      "bytes": 908,
+      "sourceSha256": "df4b5ecb03f67de1f176025fed146abc522f4666a3b8cf5dbec55fa7d3502ff2",
+      "sha256": "c0e749723ecbf64e3113905483e9532dd45dcc4f0e5298c1a4784c6b15aac361"
+    },
+    {
+      "source": "decor-assets/native/ev_week_kitchen.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_kitchen.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1411,
+      "bytes": 910,
+      "sourceSha256": "ba87e9fafafc020b7ea75ca0b8f5c0f0072927842fbbab7d5f9201eb07389644",
+      "sha256": "e45a9b81eca1e7a938e95b5fa91fda36881bb6e4be03ebf39370340507ae1928"
     },
     {
       "source": "decor-assets/native/ev_week_niffler_atlas.png",
@@ -24202,6 +24232,36 @@
       "sha256": "653cb575ddae6e9dbe0f07c46bf0d1f3d583f235b8c06a4947c8ee71b5da55f0"
     },
     {
+      "source": "environment/works/kitchen-1.png",
+      "file": "runtime-webp/environment/works/kitchen-1.webp",
+      "width": 160,
+      "height": 144,
+      "sourceBytes": 2729,
+      "bytes": 1652,
+      "sourceSha256": "016418ec6c920061bebc0757cf3416f6b2fec62b52f19efbc40384bf69d3d58a",
+      "sha256": "4119b4adf4d5a5b988a24052eb4d545c2614c16d053a18c9506c4a1297c0b511"
+    },
+    {
+      "source": "environment/works/kitchen-2.png",
+      "file": "runtime-webp/environment/works/kitchen-2.webp",
+      "width": 160,
+      "height": 144,
+      "sourceBytes": 3132,
+      "bytes": 1900,
+      "sourceSha256": "1c558d689b143ed78aa2522119220db0263287e25ee8915edf3527b6dbcfebab",
+      "sha256": "9ee14762883a33f6c0e985d20a051851f7b719bc5c34bdcd07b10d922508342b"
+    },
+    {
+      "source": "environment/works/kitchen-3.png",
+      "file": "runtime-webp/environment/works/kitchen-3.webp",
+      "width": 160,
+      "height": 144,
+      "sourceBytes": 2789,
+      "bytes": 1710,
+      "sourceSha256": "1b1b3b6c7782276e7038281e35072e4b4742f0d3de4b307b05ffbfd4d00c5334",
+      "sha256": "c0f7728f3ed480ce3ee06eaaa739a794eee2d27bcb572bc18d07f42c070f77a1"
+    },
+    {
       "source": "environment/works/owl-1.png",
       "file": "runtime-webp/environment/works/owl-1.webp",
       "width": 160,
@@ -26172,6 +26232,11 @@
       "file": "decor-assets/hd/2ef22cdae99bf35c0e25fa29.webp",
       "bytes": 11900,
       "sha256": "2ef22cdae99bf35c0e25fa290c0279babd3fbf3698754534cce1f5a91e423ee8"
+    },
+    {
+      "file": "decor-assets/hd/2f6e1b10acff7fecd6e954f5.webp",
+      "bytes": 6442,
+      "sha256": "2f6e1b10acff7fecd6e954f526f12d65d30535219f10bb25f867f1aeeb86127e"
     },
     {
       "file": "decor-assets/hd/2f8a2200005af3378623bb00.webp",
@@ -28449,6 +28514,11 @@
       "sha256": "6b426a3b22230250dba4c06a0ddd34ae2760577087e2ddef156801d662e8a8ec"
     },
     {
+      "file": "decor-assets/hd/6b931692124ea2eaa32ec155-atlas.webp",
+      "bytes": 12032,
+      "sha256": "6b931692124ea2eaa32ec1550b919f83dbccafd0a9b81e3db27631eb20be90a4"
+    },
+    {
       "file": "decor-assets/hd/6bc2cdf51a3fe1d0816cca9d.webp",
       "bytes": 7004,
       "sha256": "6bc2cdf51a3fe1d0816cca9d417b33c89700152db4ddf1e6d628e7931292cea1"
@@ -29722,6 +29792,11 @@
       "file": "decor-assets/hd/8df51632f96c2abe3ec541b6-atlas.webp",
       "bytes": 39742,
       "sha256": "8df51632f96c2abe3ec541b6f27165738475c63550e2d3963f3e5cdf81e3907c"
+    },
+    {
+      "file": "decor-assets/hd/8df7bc2477736a0f9e6b64f0.webp",
+      "bytes": 10738,
+      "sha256": "8df7bc2477736a0f9e6b64f0ffb1b0dd56ed1208f77ae215b0c53583002cecc2"
     },
     {
       "file": "decor-assets/hd/8e465df5aa125924273e30b1.webp",
@@ -32154,6 +32229,11 @@
       "sha256": "caed01d085c81ef34e833cc27e781cfec5598f88f5f452c126ade339629931c8"
     },
     {
+      "file": "decor-assets/hd/caf6b60b4fef69775aa8bff6.webp",
+      "bytes": 13448,
+      "sha256": "caf6b60b4fef69775aa8bff6eb6b7db26ebeedc2ca7e15a528d9a49acbafa1fb"
+    },
+    {
       "file": "decor-assets/hd/cb2e0c8f1f1a19670254088f-atlas.webp",
       "bytes": 17604,
       "sha256": "cb2e0c8f1f1a19670254088f29f32db672eab00fb9dc63eda0c8d24578d9cd5c"
@@ -32769,6 +32849,11 @@
       "sha256": "d9d27f9a63f72fde33b4fdd9545aefc30ab3da4d365f8fe769554cd3053ffe07"
     },
     {
+      "file": "decor-assets/hd/d9f7af591c52483da72500a1.webp",
+      "bytes": 11998,
+      "sha256": "d9f7af591c52483da72500a190ab5058b1088317faea916e95fe23de257e42ec"
+    },
+    {
       "file": "decor-assets/hd/da09f74d4724210e704c5391.webp",
       "bytes": 6320,
       "sha256": "da09f74d4724210e704c53918817a59cfb0da9e9f5637a92cfd052b35e4954fa"
@@ -32847,6 +32932,11 @@
       "file": "decor-assets/hd/dbd7cb57ea54dadc862e4182-atlas.webp",
       "bytes": 19072,
       "sha256": "dbd7cb57ea54dadc862e4182c07fff3fa0f2035ca34f77073849b7d288b9a96c"
+    },
+    {
+      "file": "decor-assets/hd/dbf3b358868a4dbed7dedb31.webp",
+      "bytes": 6416,
+      "sha256": "dbf3b358868a4dbed7dedb315274a705018e5ff553c10e39a849b19fe393086e"
     },
     {
       "file": "decor-assets/hd/dc08e11b043731f150901db5.webp",
@@ -34580,11 +34670,11 @@
     }
   ],
   "totals": {
-    "converted": 2441,
-    "existingWebp": 2029,
-    "originalBytes": 38384362,
-    "webpBytes": 32746688,
-    "savedBytes": 5637674,
-    "savedPercent": 14.69
+    "converted": 2447,
+    "existingWebp": 2035,
+    "originalBytes": 38459367,
+    "webpBytes": 32816444,
+    "savedBytes": 5642923,
+    "savedPercent": 14.67
   }
 }

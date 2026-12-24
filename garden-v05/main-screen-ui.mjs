@@ -1,4 +1,4 @@
-import {$} from './ui-utils.mjs?v=27.1.14';
+import {$} from './ui-utils.mjs?v=27.1.16';
 
 // What wants a look inside «Thêm»: its button on the bar carries the red dot for all of them.
 const NEWS='#missionButton.has-claimable:not([hidden]),#eventButton.has-claimable,#owlMailButton:not(.mail-read),'

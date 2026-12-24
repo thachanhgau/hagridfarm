@@ -2,8 +2,8 @@
 // The server owns the week, the totals, every goal, the board and the chest; the game draws snapshot.works (on a read
 // and after a gift) and snapshot.stamps, and sends {action:'works', op:'give', item, qty} or {op:'chest'}.
 // One frame, one segmented row: «Công trình» | «Ghi công» | «Thẻ tem» | «Hướng dẫn».
-import {el, closeOnBackdrop, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.15';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.15';
+import {el, closeOnBackdrop, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.16';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.16';
 
 const DAY = 86_400_000;
 export const DAY_NAMES = Object.freeze(['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
@@ -171,6 +171,10 @@ export function openWorks(opts, tab = 'project') {
 }
 
 /** The week's letter for showHagridLetter (hagrid-letter-ui). */
+/** snapshot.lastWorks, the Monday after a project nobody makes up: the kitchen elves' praise, or a scolding that says what
+ * was missing. */
+export const elvesLetter = (last, nameOf = id => itemDisplayName(id, id)) => ({greeting: last.greeting, mode: 'gift', letter: {signature: last.signature,
+ paragraphs: [...last.paragraphs, ...(last.missing.length ? [`Còn thiếu: ${last.missing.map(({item, n}) => `${num(n)} ${nameOf(item)}`).join(', ')}.`] : [])]}});
 export const worksLetter = view => ({greeting: 'Con thân mến!', mode: 'gift',
  letter: {paragraphs: [view.project.letter.replace(/^Con thân mến!\s*/, '').replace(/\s*— Hagrid$/, '')], signature: 'Hagrid'}});
 

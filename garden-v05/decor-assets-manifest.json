@@ -31229,6 +31229,116 @@
       "master": "masters-items/week/week-pieces2.png",
       "rightPivotX": 35,
       "rightPivotY": 75
+    },
+    {
+      "id": "ev_week_kitchen",
+      "file": "decor-assets/native/ev_week_kitchen.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 31,
+      "pivotY": 81,
+      "bounds": {
+        "x": 9,
+        "y": 27,
+        "w": 45,
+        "h": 63
+      },
+      "kind": "decor",
+      "collection": "event",
+      "label": "Bàn trà của gia tinh",
+      "group": "Tuần lễ của bác Hagrid",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_week_kitchen_right.png",
+      "rightBounds": {
+        "x": 10,
+        "y": 27,
+        "w": 45,
+        "h": 63
+      },
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_week_kitchen_atlas.png",
+        "decor-assets/native/ev_week_kitchen_atlas.png",
+        "decor-assets/native/ev_week_kitchen_atlas.png",
+        "decor-assets/native/ev_week_kitchen_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_week_kitchen_atlas.png",
+        "decor-assets/native/ev_week_kitchen_atlas.png",
+        "decor-assets/native/ev_week_kitchen_atlas.png",
+        "decor-assets/native/ev_week_kitchen_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 96
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "authored-week-20261224-locked",
+      "master": "masters-items/week/week-kitchen.png",
+      "rightPivotX": 33,
+      "rightPivotY": 81
     }
   ]
 }

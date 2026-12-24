@@ -1,4 +1,4 @@
-import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.15';
+import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.16';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -230,6 +230,7 @@ const EVENT_ROWS = [
   ['ev_works_owl', 'Chuồng cú nhỏ', [1,1], 'Chuồng cú gỗ trên cột, có ổ rơm, quà góp đủ phần cho công trình «Chuồng cú cho Hedwig».'],
   ['ev_works_lantern', 'Đèn lồng bác Hagrid', [1,1], 'Đèn lồng sắt treo trên cọc rào, quà góp đủ phần cho công trình «Sửa hàng rào bìa rừng».'],
   // «Tuần lễ của bác Hagrid» (plan 24/12/2026 §11): the seventh task's chest of a themed week; bound (no gift, no trade).
+  ['ev_week_kitchen', 'Bàn trà của gia tinh', [1,1], 'Bàn gỗ nhỏ với khay bạc, ấm trà và dĩa bánh quy, quà tuần «Bếp Hogwarts gọi món».'],
   ['ev_week_flobber', 'Thùng nhu trùng', [1,1], 'Thùng gỗ lót lá xà lách, nhu trùng nằm cuộn tròn bên trong, quà tuần «Nhu trùng ăn xà lách».'],
   ['ev_week_niffler', 'Ụ đất của Đào mỏ', [1,1], 'Ụ đất mới đào lấp lánh mấy đồng vàng, có con Đào mỏ thò mõm lên, quà tuần «Đào mỏ đi tìm vàng».'],
   ['ev_week_sprout', 'Giá mũ bịt tai', [1,1], 'Giá gỗ treo mũ bịt tai bên chậu Nhân sâm con, quà tuần «Đợt gieo đầu năm của giáo sư Sprout».'],

@@ -10,6 +10,10 @@
       "sha256": "ac380ad058c522cb6a086d08b794f95f52c3419ffd8b63db7712736add44a929"
     },
     {
+      "file": "masters-items/week/week-kitchen.png",
+      "sha256": "1161d26bbb68306417666a8a80ca0fa58687e982ed0df743675451badcc3af42"
+    },
+    {
       "file": "masters-items/week/week-pieces1.png",
       "sha256": "3e472f59ac63a0b69eb12e3fe0531a30232a28064de67ca388aec39c6fd9a809"
     },
@@ -286,6 +290,159 @@
       },
       "sha256": "237405a9a2c0806f7afee021c079f46400372c9b14c6ffc89de5567abcb4baa7",
       "hd": "decor-assets/hd/3168e4adbd5e0bcddeb4da08.webp"
+    },
+    {
+      "label": "Rổ dâu làm bánh",
+      "tone": {
+        "scale": 0.7736002852381709,
+        "shift": -0.03932816248015658
+      },
+      "file": "environment/works/kitchen-1.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 47,
+        "y": 52,
+        "w": 67,
+        "h": 77
+      },
+      "sha256": "016418ec6c920061bebc0757cf3416f6b2fec62b52f19efbc40384bf69d3d58a",
+      "hd": "decor-assets/hd/8df7bc2477736a0f9e6b64f0.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.75,
+          "offset": -0.9,
+          "columns": 32,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.5,
+          "offset": -0.59,
+          "columns": 21,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Vạc cháo buổi sáng",
+      "tone": {
+        "scale": 0.7736002852381709,
+        "shift": -0.03932816248015658
+      },
+      "file": "environment/works/kitchen-2.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 44,
+        "y": 18,
+        "w": 72,
+        "h": 112
+      },
+      "sha256": "1c558d689b143ed78aa2522119220db0263287e25ee8915edf3527b6dbcfebab",
+      "hd": "decor-assets/hd/caf6b60b4fef69775aa8bff6.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.5,
+          "offset": -0.17,
+          "columns": 28,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.5,
+          "offset": -0.17,
+          "columns": 28,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Bàn bí và rau",
+      "tone": {
+        "scale": 0.7736002852381709,
+        "shift": -0.03932816248015658
+      },
+      "file": "environment/works/kitchen-3.png",
+      "width": 160,
+      "height": 144,
+      "pivotX": 80,
+      "pivotY": 112,
+      "bounds": {
+        "x": 43,
+        "y": 38,
+        "w": 75,
+        "h": 91
+      },
+      "sha256": "1b1b3b6c7782276e7038281e35072e4b4742f0d3de4b307b05ffbfd4d00c5334",
+      "hd": "decor-assets/hd/d9f7af591c52483da72500a1.webp",
+      "edges": [
+        {
+          "side": "R",
+          "maxPixelError": 0.5,
+          "offset": -0.15,
+          "columns": 12,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Bàn trà của gia tinh",
+      "tone": {
+        "scale": 0.7736002852381709,
+        "shift": -0.03932816248015658
+      },
+      "file": "decor-assets/native/ev_week_kitchen.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 9,
+        "y": 27,
+        "w": 45,
+        "h": 63
+      },
+      "sha256": "ba87e9fafafc020b7ea75ca0b8f5c0f0072927842fbbab7d5f9201eb07389644",
+      "hd": "decor-assets/hd/2f6e1b10acff7fecd6e954f5.webp",
+      "edges": [
+        {
+          "side": "L",
+          "maxPixelError": 0.5,
+          "offset": 0.15,
+          "columns": 12,
+          "passed": true
+        },
+        {
+          "side": "R",
+          "maxPixelError": 0.25,
+          "offset": -0.1,
+          "columns": 12,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "label": "Bàn trà của gia tinh (right)",
+      "file": "decor-assets/native/ev_week_kitchen_right.png",
+      "width": 64,
+      "height": 96,
+      "pivotX": 32,
+      "pivotY": 80,
+      "bounds": {
+        "x": 10,
+        "y": 27,
+        "w": 45,
+        "h": 63
+      },
+      "sha256": "df4b5ecb03f67de1f176025fed146abc522f4666a3b8cf5dbec55fa7d3502ff2",
+      "hd": "decor-assets/hd/dbf3b358868a4dbed7dedb31.webp"
     },
     {
       "label": "Thùng nhu trùng",

@@ -32,7 +32,7 @@ const hd=JSON.parse(hdText.match(/export const HD_ART=(\{.*\});/)[1]);
 const WEEK=process.argv[2]==='week',SHEETS=WEEK?WEEK_LOCKS:LOCKS;
 // Which cell of a sheet is a 1×1 decoration; the others are the project's parts, in order.
 const DECOR_ID={hut:{3:'ev_works_hut'},buckbeak:{3:'ev_works_buckbeak'},owl:{3:'ev_works_owl'},fence:{3:'ev_works_lantern'},
- tet:{3:'ev_week_tet'},appeal:{3:'ev_week_buckbeak'},pieces1:{0:'ev_week_flobber',1:'ev_week_niffler',2:'ev_week_sprout',3:'ev_week_valentine'},pieces2:{0:'ev_week_skrewt',1:'ev_week_bowtruckle'}};
+ kitchen:{3:'ev_week_kitchen'},tet:{3:'ev_week_tet'},appeal:{3:'ev_week_buckbeak'},pieces1:{0:'ev_week_flobber',1:'ev_week_niffler',2:'ev_week_sprout',3:'ev_week_valentine'},pieces2:{0:'ev_week_skrewt',1:'ev_week_bowtruckle'}};
 const SET=WEEK?{masters:'masters-items/week',prefix:'week',group:'Tuần lễ của bác Hagrid',revision:'authored-week-20261224-locked',preview:'week-01-preview.png'}
  :{masters:process.env.WORKS_MASTERS||'masters-items/works',prefix:'works',group:'Công trình chung',revision:'authored-works-20261122-locked',preview:'works-02-preview.png'};
 // Measured 22/11 on environment/layers/hut.png, fenceNE/NW, hagrid-farm-sign, ev_kitchen_corner (HD, alpha > 200).

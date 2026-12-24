@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createEmulatorClient} from './garden-emulator-client.mjs';
+import {createEmulatorClient, createGardenClient} from './garden-emulator-client.mjs';
 
 test('a lost purchase response retains its id for retry and blocks a different purchase',async()=>{
  const oldFetch=globalThis.fetch,oldLocation=globalThis.location;
@@ -27,4 +27,12 @@ test('a lost purchase response retains its id for retry and blocks a different p
 test('demo wallet refuses a non-local origin',()=>{
  const oldLocation=globalThis.location;globalThis.location={hostname:'hpvn-archive.net'};
  try{assert.throws(()=>createEmulatorClient(),/chỉ mở trên máy local/);}finally{globalThis.location=oldLocation;}
+});
+
+test("the kitchen elves' letter outlives an action's answer and goes with the next week's read",async()=>{
+ const garden={progression:{revision:0}},answers=[{garden,works:{week:'b'},lastWorks:{week:'a'}},{garden},{garden,works:{week:'c'}}];
+ const wallet=createGardenClient(async()=>answers.shift());
+ await wallet.read();await wallet.guide('x');
+ assert.deepEqual([wallet.snapshot.works.week,wallet.snapshot.lastWorks?.week],['b','a']);
+ await wallet.read();assert.equal(wallet.snapshot.lastWorks,undefined);
 });
