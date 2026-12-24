@@ -25,6 +25,7 @@ test('the badge lights for a finished task, a chest or a hard task, never for a 
  assert.equal(weekReady(view({tasks: [{done: true, claimed: true}]})), false);
  assert.equal(weekReady(view({tasks: [{done: true, claimed: false}]})), true);
  assert.equal(weekReady(view({chests: [{at: 3, ready: true}]})), true);
+ assert.deepEqual([[3, false], [4, false], [4, true]].map(([nights, paid]) => weekReady(view({night: {goal: 4, nights, paid}}))), [false, true, false]);
  assert.equal(weekReady(view({hard: [{done: true, claimed: false}]})), true);
 });
 
@@ -44,29 +45,32 @@ test('letter and receipts', () => {
 });
 
 test('receipts and guide rows of the later rules take their numbers and words from the view', () => {
- const grow = {name: 'Fawkes', perDay: 2, gap: 6 * 3_600_000, goal: 10, boost: 1};
- assert.equal(weekReceiptText({op: 'grow', item: 'oats', meals: 10, boost: 1}, {grow}), 'Fawkes lớn rồi. Con nhận 1 Nước phép.');
+ const grow = {name: 'Fawkes', perDay: 2, gap: 6 * 3_600_000, goal: 10}, gift = {boost: 5, spring: 2}, got = 'Con nhận 5 Nước phép, 2 Nước suối thần.';
+ assert.equal(weekReceiptText({op: 'grow', item: 'oats', meals: 10, gift}, {grow}), `Fawkes lớn rồi. ${got}`);
  assert.match(weekReceiptText({op: 'grow', item: 'oats', meals: 3}, {grow}), /^Fawkes đã ăn /);
  assert.equal(weekReceiptText({op: 'bed', best: false, happy: 3, plants: 5}), '3/5 cây chịu chỗ.');
- assert.equal(weekReceiptText({op: 'bed', best: true, happy: 5, plants: 5, boost: 1}), 'Khay Xuất sắc. Con nhận 1 Nước phép.');
+ assert.equal(weekReceiptText({op: 'bed', best: true, happy: 5, plants: 5, gift}), `Khay Xuất sắc. ${got}`);
+ assert.equal(weekReceiptText({op: 'night', gift}), `Đủ ca đêm. ${got}`);
+ assert.equal(weekReceiptText({op: 'pick', item: 'oats', result: {right: 4}, gift}), `Cả tuần đúng 4/7 ngày. ${got}`);
+ assert.equal(weekReceiptText({op: 'find', day: 3, gift}, {id: 'luna', found: 4}), `Đã lượm 4 món. ${got}`);
  assert.match(weekReceiptText({op: 'pick', item: 'oats'}, {id: 'felix'}), /^Đã chọn /);
  assert.match(weekReceiptText({op: 'pick', item: 'oats'}, {id: 'flobber'}), /^Đã cho ăn /);
  assert.equal(weekReceiptText({op: 'find', day: 1}, {id: 'luna', found: 2}), 'Đã lượm 2 món.');
  assert.deepEqual([hiddenName('niffler'), hiddenName('luna')], ['con Đào mỏ', 'món đồ của Luna']);
- const rows = (rule, extra) => weekGuide({rule, ...extra}).map(r => r.join(': '));
+ const rows = (rule, extra) => weekGuide({rule, gift, goal: 4, ...extra}).map(r => r.join(': '));
  assert.ok(rows('grow', {grow}).includes('Cho ăn: Mỗi ngày 2 bữa, cách nhau 6 giờ.'));
- assert.ok(rows('night', {night: {from: 19, to: 6}}).includes('Ca đêm: Từ 19:00 tới 6:00, việc của tuần tính gấp đôi.'));
- assert.ok(rows('race', {race: {perDay: 100, top: 3, min: 50, boost: 1}}).includes('Nhà thắng: Ai góp từ 50 điểm nhận 1 Nước phép.'));
- assert.ok(rows('bed', {bed: {goal: 4, boost: 1}}).includes('Quà: 4 khay Xuất sắc: 1 Nước phép.'));
- for (const rule of ['pick', 'find', 'crops', 'team', 'works']) assert.ok(weekGuide({rule, id: 'niffler'}).every(row => row.length === 2 && row.every(Boolean)), rule);
+ assert.ok(rows('night', {night: {from: 19, to: 6, goal: 4}}).includes('Quà: Làm vườn đủ 4 đêm: 5 Nước phép, 2 Nước suối thần.'));
+ assert.ok(rows('race', {race: {perDay: 100, top: 3, min: 50}}).includes('Nhà thắng: Ai góp từ 50 điểm: 5 Nước phép, 2 Nước suối thần.'));
+ assert.ok(rows('bed', {bed: {goal: 4}}).includes('Quà: 4 khay Xuất sắc: 5 Nước phép, 2 Nước suối thần.'));
+ for (const rule of ['pick', 'find', 'crops', 'team', 'works']) assert.ok(weekGuide({rule, id: 'niffler', gift, goal: 4}).every(row => row.length === 2 && row.every(Boolean)), rule);
 });
 
 test('the letter after a race: the winner, then what this member gave and got', () => {
  const board = [['ravenclaw', 'Ravenclaw'], ['slytherin', 'Slytherin']].map(([house, label]) => ({house, label, points: 80}));
  const lines = race => raceLetter({board, ...race}).letter.paragraphs;
- assert.deepEqual(lines({winners: ['ravenclaw'], house: 'ravenclaw', n: 80, boost: 1}), ['Nhà Ravenclaw thắng cuộc đua tuần rồi.', 'Con góp 80 điểm. Bác gởi con 1 Nước phép.']);
- assert.deepEqual(lines({winners: ['ravenclaw', 'slytherin'], house: 'slytherin', n: 20, boost: 0}), ['Nhà Ravenclaw và nhà Slytherin thắng cuộc đua tuần rồi.', 'Con góp 20 điểm.']);
- assert.equal(lines({winners: ['ravenclaw'], house: 'slytherin', n: 70, boost: 0})[1], 'Con góp 70 điểm cho nhà Slytherin. Lần sau ráng nghen.');
+ assert.deepEqual(lines({winners: ['ravenclaw'], house: 'ravenclaw', n: 80, gift: {boost: 5, spring: 2}}), ['Nhà Ravenclaw thắng cuộc đua tuần rồi.', 'Con góp 80 điểm. Bác gởi con 5 Nước phép, 2 Nước suối thần.']);
+ assert.deepEqual(lines({winners: ['ravenclaw', 'slytherin'], house: 'slytherin', n: 20, gift: null}), ['Nhà Ravenclaw và nhà Slytherin thắng cuộc đua tuần rồi.', 'Con góp 20 điểm.']);
+ assert.equal(lines({winners: ['ravenclaw'], house: 'slytherin', n: 70, gift: null})[1], 'Con góp 70 điểm cho nhà Slytherin. Lần sau ráng nghen.');
 });
 
 test("the kitchen elves' letter: praise as written, a scolding ends with what was missing", async () => {

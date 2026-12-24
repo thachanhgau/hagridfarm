@@ -28,8 +28,11 @@ export const weekLetter = view => ({greeting: 'Con thân mến!', mode: 'gift',
  letter: {paragraphs: [plain(view.letter), ...(view.closing ? [plain(view.closing)] : [])], signature: 'Hagrid'}});
 export const closingLetter = closing => ({greeting: '', mode: 'gift', letter: {paragraphs: [plain(closing)], signature: 'Hagrid'}});
 
-/** Something to take now: a finished task, a chest, a finished hard task. */
-export const weekReady = view => Boolean(view && ([...view.tasks, ...(view.hard || [])].some(t => t.done && !t.claimed) || view.chests.some(c => c.ready)));
+/** The one gift of a week's rule: {boost, spring}. */
+const giftText = g => `${g.boost} Nước phép, ${g.spring} Nước suối thần`;
+const nightReady = n => Boolean(n && !n.paid && n.nights >= n.goal);
+/** Something to take now: a finished task, a chest, a finished hard task, the gift of «Ca đêm». */
+export const weekReady = view => Boolean(view && ([...view.tasks, ...(view.hard || [])].some(t => t.done && !t.claimed) || view.chests.some(c => c.ready) || nightReady(view.night)));
 /** The view belongs to an earlier VN day than `now`: a task or a new hiding place is waiting on the server. */
 export const weekStale = (view, now) => Boolean(view && Math.floor((now - (view.endsAt - 7 * DAY)) / DAY) > view.day);
 
@@ -130,7 +133,7 @@ export function raceLetter(race) {
  const label = house => race.board.find(row => row.house === house)?.label || '', won = race.winners.includes(race.house);
  return {greeting: 'Con thân mến!', mode: 'gift', letter: {signature: 'Hagrid', paragraphs: [
   `Nhà ${race.winners.map(label).join(' và nhà ')} thắng cuộc đua tuần rồi.`,
-  race.boost ? `Con góp ${num(race.n)} điểm. Bác gởi con ${race.boost} Nước phép.` : won ? `Con góp ${num(race.n)} điểm.` : `Con góp ${num(race.n)} điểm cho nhà ${label(race.house)}. Lần sau ráng nghen.`]}};
+  race.gift ? `Con góp ${num(race.n)} điểm. Bác gởi con ${giftText(race.gift)}.` : won ? `Con góp ${num(race.n)} điểm.` : `Con góp ${num(race.n)} điểm cho nhà ${label(race.house)}. Lần sau ráng nghen.`]}};
 }
 
 /** The week's own rule: foods to choose, the creature to look for, the two crops, the shared project, the visits, or one of the
@@ -161,8 +164,9 @@ function ruleCell(view, ctx) {
  if (view.rule === 'bed') return bedCell(view, ctx, line);
  if (view.rule === 'race') return raceCell(view, ctx);
  if (view.rule === 'night') {
-  const {from, to} = view.night, hour = new Date(ctx.now + VN).getUTCHours(), on = hour >= from || hour < to;
-  return line([pixelIcon('clock', 2)], on ? 'Đang ca đêm' : `Ca đêm từ ${from}:00`, on ? `Tính gấp đôi tới ${to}:00` : 'Việc của tuần tính gấp đôi');
+  const {from, to, nights, goal, paid} = view.night, hour = new Date(ctx.now + VN).getUTCHours(), on = hour >= from || hour < to;
+  return line([pixelIcon('clock', 2)], on ? `Ca đêm tới ${to}:00` : `Ca đêm từ ${from}:00`, paid ? 'Đã nhận quà' : `Làm vườn ${Math.min(nights, goal)}/${goal} đêm`,
+   nightReady(view.night) ? iconButton('check', 'Nhận quà ca đêm', () => ctx.act({op: 'night'}), {text: 'Nhận', class: 'primary'}) : null);
  }
  const works = ctx.works();
  return line([pixelIcon('build', 2)], works?.project?.title || 'Công trình chung', works ? `Mốc ${Math.min(works.tier + 1, works.tiers.length)}/${works.tiers.length}` : '', iconButton('arrow', 'Góp cho công trình', () => ctx.go('works'), {text: 'Góp'}));
@@ -189,7 +193,7 @@ export function weekTab(view, ctx) {
 
 /** Rows for «Hướng dẫn»: short, and only this week's own rule (numbers from garden-week-core). */
 const RULE_GUIDE = Object.freeze({
- pick: ['Chọn món', 'Mỗi ngày cho ăn 3 món trong Kho. Đúng 4 ngày: thêm 1 Nước phép.'],
+ pick: ['Chọn món', 'Mỗi ngày cho ăn 3 món trong Kho.'],
  find: ['Đi tìm', 'Mỗi ngày một con trốn trong vườn. Bấm vào nó để bắt.'],
  crops: ['Cây của tuần', 'Hai cây này gặt được gấp đôi.'],
  team: ['Chăm giúp', 'Mỗi lượt tính hai, tối đa 3 vườn mỗi ngày.'],
@@ -197,17 +201,17 @@ const RULE_GUIDE = Object.freeze({
 });
 /** The later rules carry their numbers in the view. */
 const RULE_ROWS = Object.freeze({
- night: v => [['Ca đêm', `Từ ${v.night.from}:00 tới ${v.night.to}:00, việc của tuần tính gấp đôi.`]],
- grow: v => [['Cho ăn', `Mỗi ngày ${v.grow.perDay} bữa, cách nhau ${v.grow.gap / 3_600_000} giờ.`], ['Đổi món', 'Bữa sau phải khác bữa trước.'], ['Lớn đủ', `${v.grow.goal} bữa: ${v.grow.boost} Nước phép.`]],
- bed: v => [['Xếp khay', 'Mỗi ngày một khay, nộp một lần.'], ...Object.values(TRAITS).map(t => [`Cây ${t.name}`, `${t.rule}.`]), ['Xuất sắc', 'Cây nào cũng chịu chỗ, có 3 tính nết.'], ['Quà', `${v.bed.goal} khay Xuất sắc: ${v.bed.boost} Nước phép.`]],
- race: v => [['Điểm', `Mỗi ngày nhiều nhất ${v.race.perDay} điểm.`], ['Nhà', `Tính ${v.race.top} người cao điểm nhất.`], ['Nhà thắng', `Ai góp từ ${v.race.min} điểm nhận ${v.race.boost} Nước phép.`]],
- pick: v => [feeds(v.id) ? RULE_GUIDE.pick : ['Linh tính', 'Mỗi ngày chọn một món trong Kho. Đúng 4 ngày: thêm 1 Nước phép.']],
- find: v => [HIDDEN[v.id]?.icon ? ['Đi tìm', `Mỗi ngày một ${hiddenOf(v.id).unit} nằm trong vườn. Bấm vào để ${hiddenOf(v.id).did}.`] : RULE_GUIDE.find],
+ night: v => [['Ca đêm', `Từ ${v.night.from}:00 tới ${v.night.to}:00, việc của tuần tính gấp đôi.`], ['Quà', `Làm vườn đủ ${v.night.goal} đêm: ${giftText(v.gift)}.`]],
+ grow: v => [['Cho ăn', `Mỗi ngày ${v.grow.perDay} bữa, cách nhau ${v.grow.gap / 3_600_000} giờ.`], ['Đổi món', 'Bữa sau phải khác bữa trước.'], ['Lớn đủ', `${v.grow.goal} bữa: ${giftText(v.gift)}.`]],
+ bed: v => [['Xếp khay', 'Mỗi ngày một khay, nộp một lần.'], ...Object.values(TRAITS).map(t => [`Cây ${t.name}`, `${t.rule}.`]), ['Xuất sắc', 'Cây nào cũng chịu chỗ, có 3 tính nết.'], ['Quà', `${v.bed.goal} khay Xuất sắc: ${giftText(v.gift)}.`]],
+ race: v => [['Điểm', `Mỗi ngày nhiều nhất ${v.race.perDay} điểm.`], ['Nhà', `Tính ${v.race.top} người cao điểm nhất.`], ['Nhà thắng', `Ai góp từ ${v.race.min} điểm: ${giftText(v.gift)}.`]],
+ pick: v => [feeds(v.id) ? RULE_GUIDE.pick : ['Linh tính', 'Mỗi ngày chọn một món trong Kho.'], ['Quà', `Đúng ${v.goal} ngày: ${giftText(v.gift)}.`]],
+ find: v => [HIDDEN[v.id]?.icon ? ['Đi tìm', `Mỗi ngày một ${hiddenOf(v.id).unit} nằm trong vườn. Bấm vào để ${hiddenOf(v.id).did}.`] : RULE_GUIDE.find, ['Quà', `Tìm được ${v.goal} ngày: ${giftText(v.gift)}.`]],
 });
 export const weekGuide = view => [
  ['Bảy việc', 'Mỗi ngày mở một việc, làm tới hết Chủ nhật. Món giao lấy trong Kho.'],
  ...(RULE_ROWS[view.rule]?.(view) ?? [RULE_GUIDE[view.rule]]),
- ['Ba rương', '3 việc: 2 Nước phép. 5 việc: 6 hạt giống. 7 việc: món trang trí.'],
+ ['Ba rương', '3 việc: 5 Nước phép. 5 việc: 12 hạt giống. 7 việc: món trang trí, 2 Nước suối thần.'],
  ['Hết tuần', 'Rương chưa mở thì mất.'],
  ['Việc khó', 'Từ cấp 500. Xong cả ba: một dấu sáp vàng.'],
 ];
@@ -217,9 +221,10 @@ export function weekReceiptText(r, view) {
  if (!r) return '';
  if (r.op === 'claimChest') return `Mở rương: ${r.reward.label}`;
  if (r.op === 'claimHard') return r.seal ? 'Đủ ba việc khó. Con nhận một dấu sáp vàng.' : 'Xong một việc khó.';
- if (r.op === 'find') { const {name, unit, did, icon} = hiddenOf(view?.id), n = `Đã ${did} ${view?.found ?? 1} ${unit}.`; return icon ? n : `Bắt được con ${name || 'vật'} rồi. ${n}`; }
- if (r.op === 'grow') return r.boost ? `${view.grow.name} lớn rồi. Con nhận ${r.boost} Nước phép.` : `${view.grow.name} đã ăn ${itemDisplayName(r.item, r.item)}.`;
- if (r.op === 'bed') return !r.best ? `${r.happy}/${r.plants} cây chịu chỗ.` : r.boost ? `Khay Xuất sắc. Con nhận ${r.boost} Nước phép.` : 'Khay Xuất sắc.';
- if (r.op === 'pick') return r.result ? `Cả tuần đúng ${r.result.right}/7 ngày${r.boost ? ', nhận thêm 1 Nước phép' : ''}.` : `${feeds(view?.id) ? 'Đã cho ăn' : 'Đã chọn'} ${itemDisplayName(r.item, r.item)}.`;
+ if (r.op === 'find') { const {name, unit, did, icon} = hiddenOf(view?.id), n = `Đã ${did} ${view?.found ?? 1} ${unit}.`; return (icon ? n : `Bắt được con ${name || 'vật'} rồi. ${n}`) + (r.gift ? ` Con nhận ${giftText(r.gift)}.` : ''); }
+ if (r.op === 'night') return `Đủ ca đêm. Con nhận ${giftText(r.gift)}.`;
+ if (r.op === 'grow') return r.gift ? `${view.grow.name} lớn rồi. Con nhận ${giftText(r.gift)}.` : `${view.grow.name} đã ăn ${itemDisplayName(r.item, r.item)}.`;
+ if (r.op === 'bed') return !r.best ? `${r.happy}/${r.plants} cây chịu chỗ.` : r.gift ? `Khay Xuất sắc. Con nhận ${giftText(r.gift)}.` : 'Khay Xuất sắc.';
+ if (r.op === 'pick') return r.result ? `Cả tuần đúng ${r.result.right}/7 ngày${r.gift ? `. Con nhận ${giftText(r.gift)}` : ''}.` : `${feeds(view?.id) ? 'Đã cho ăn' : 'Đã chọn'} ${itemDisplayName(r.item, r.item)}.`;
  return `Xong việc thứ ${r.index + 1}. Đã xong ${r.tasks}/7 việc.`;
 }
