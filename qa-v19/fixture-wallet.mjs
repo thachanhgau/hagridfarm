@@ -1,4 +1,4 @@
-import {restoredDecorations,withMoves} from '../garden-v05/garden-tidy.mjs?v=27.1.22';
+import {restoredDecorations,withMoves} from '../garden-v05/garden-tidy.mjs?v=27.1.23';
 import {applyDefaultDecorationVisibility} from '../garden-v05/default-decor.mjs?v=24.9.81';
 import * as E from "../garden-v05/progression-engine.mjs?v=26.1";
 import {unlockedCatalog,CATALOG_VERSION,STORE_CATALOG} from "../garden-v05/garden-store-catalog.mjs?v=25.1.9";

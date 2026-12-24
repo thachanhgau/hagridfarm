@@ -1,9 +1,9 @@
-import {PLOT_SCENERY_ART} from './plot-scenery-art.mjs?v=27.1.22';
-import {stageContains} from './garden-growth.mjs?v=27.1.22';
-import {activeMap} from './garden-maps.mjs?v=27.1.22';
-import {decorFootprintRect,rectsOverlap,snapDecorSpot} from './decor-runtime.mjs?v=27.1.22';
-import {FIXED_GROUNDS,fixedGround} from './fixed-grounds.mjs?v=27.1.22';
-import {densityOf,deviceLine,snapRects} from './device-pixels.mjs?v=27.1.22';
+import {PLOT_SCENERY_ART} from './plot-scenery-art.mjs?v=27.1.23';
+import {stageContains} from './garden-growth.mjs?v=27.1.23';
+import {activeMap} from './garden-maps.mjs?v=27.1.23';
+import {decorFootprintRect,rectsOverlap,snapDecorSpot} from './decor-runtime.mjs?v=27.1.23';
+import {FIXED_GROUNDS,fixedGround} from './fixed-grounds.mjs?v=27.1.23';
+import {densityOf,deviceLine,snapRects} from './device-pixels.mjs?v=27.1.23';
 function insidePolygon(x,y,points){
  let inside=false;
  for(let i=0,j=points.length-1;i<points.length;j=i++){

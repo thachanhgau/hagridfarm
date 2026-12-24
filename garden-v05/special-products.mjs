@@ -1,4 +1,4 @@
-import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.22';
+import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.23';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -238,6 +238,23 @@ const EVENT_ROWS = [
   ['ev_week_valentine', 'Thùng thiệp Tình nhân', [1,1], 'Thùng thư hồng có đôi cánh nhỏ, thiệp nhét đầy, quà tuần «Thiệp Tình nhân của thầy Lockhart».'],
   ['ev_week_skrewt', 'Hộp ngủ đông của Quái Tôm', [1,1], 'Hộp gỗ lót gối bông với mền, để dụ Quái Tôm Đuôi Nổ đi ngủ, quà tuần «Quái Tôm Đuôi Nổ ăn gì?».'],
   ['ev_week_bowtruckle', 'Gốc cây Que Xạo', [1,1], 'Gốc cây già đâm chồi, có con Que Xạo đứng canh, quà tuần «Que Xạo canh cây».'],
+  ['ev_week_gnomes', 'Chiếc ủng của ma lùm', [1,1], 'Ma lùm thò đầu ra khỏi chiếc ủng cũ, quà tuần «Ngày dọn ma lùm ở Hang Sóc».'],
+  ['ev_week_foal', 'Ổ rơm của kỳ lân con', [1,1], 'Kỳ lân con vàng ròng nằm cuộn trong rơm, quà tuần «Chú kỳ lân con».'],
+  ['ev_week_cabbage', 'Chậu Bắp Cải Tàu có xích', [1,1], 'Cây bắp cải nhe răng nhai lá, chậu quấn xích, quà tuần «Bắp Cải Tàu Nhai Rau Ráu sổng chậu».'],
+  ['ev_week_exam', 'Bàn thi Thảo Dược', [1,1], 'Phong lữ có răng nanh, kéo tỉa và cuộn giấy da, quà tuần «Kỳ thi Thảo Dược».'],
+  ['ev_week_centaur', 'Đống lửa xem sao', [1,1], 'Khói lá thơm bay thành hình sao, quà tuần «Đêm xem sao của Nhân Mã».'],
+  ['ev_week_grawp', 'Gốc thông Grawp nhổ', [1,1], 'Gốc thông bật rễ, còn vướng dây thừng, quà tuần «Grawp học nói».'],
+  ['ev_week_felix', 'Vạc Phúc Lạc Dược', [1,1], 'Giọt thuốc vàng nhảy trên mặt vạc, quà tuần «Một ngày uống Phúc Lạc Dược».'],
+  ['ev_week_luna', 'Chồng báo Kẻ Lý Sự', [1,1], 'Trên chồng báo có đôi bông tai củ cải, quà tuần «Luna đi tìm Con Teo Sừng».'],
+  ['ev_week_maze', 'Khúc giậu có đèn', [1,1], 'Giậu xanh dày, treo một ngọn đèn lồng, quà tuần «Trồng mê cung cao sáu thước».'],
+  ['ev_week_monsterbook', 'Lồng sắt nhốt Quái Thư', [1,1], 'Hai cuốn Quái Thư táp nhau trong lồng, quà tuần «Quái Thư Về Quái Vật cắn lộn».'],
+  ['ev_week_egg', 'Bồn tắm quả trứng vàng', [1,1], 'Quả trứng vàng nằm giữa bọt xà phòng, quà tuần «Khúc hát trong quả trứng vàng».'],
+  ['ev_week_rockcakes', 'Bàn trà bánh đá', [1,1], 'Ấm trà to với dĩa bánh đá, quà tuần «Bữa trà bánh đá».'],
+  ['ev_week_snargaluff', 'Gốc Bẫy-Lèo', [1,1], 'Dây gai treo trái đậu, bên dưới là chén đậu, quà tuần «Thi vắt đậu Bẫy-Lèo».'],
+  ['ev_week_wedding', 'Cổng hoa đám cưới', [1,1], 'Hoa trắng, hoa vàng và chùm bong bóng, quà tuần «Xếp hoa cho đám cưới ở Hang Sóc».'],
+  ['ev_week_phoenix', 'Khay tro của Fawkes', [1,1], 'Phượng hoàng non thò đầu ra khỏi tro, quà tuần «Phượng hoàng tới ngày Hỏa thiêu».'],
+  ['ev_week_worldcup', 'Lều cổ động viên Quidditch', [1,1], 'Lều phủ kín cỏ ba lá, cắm cờ Ái Nhĩ Lan, quà tuần «Cúp Quidditch Thế giới».'],
+  ['ev_week_burrow', 'Bàn ăn ngoài vườn Hang Sóc', [1,1], 'Đèn cầy sáng bên tô kem dâu, quà tuần «Bữa tối ngoài vườn Hang Sóc».'],
   // «Sổ Việc Rừng Cấm» (plan 24/12/2026 §4.5): one large piece a finished book; bound (no gift, no trade).
   ['ev_book_01', 'Bàn thay chậu của giáo sư Sprout', [2,2], 'Có đứa nhân sâm ngủ trong chậu, quà quyển «Nhà kính số ba».'],
   ['ev_book_02', 'Lồng đèn bí rợ ngồi lọt ba người', [2,2], 'Tối nào cũng sáng, quà quyển «Dãy bí rợ sau chòi».'],

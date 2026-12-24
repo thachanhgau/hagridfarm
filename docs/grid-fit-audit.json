@@ -41339,6 +41339,2420 @@
    "roomierFootprint": null
   },
   {
+   "group": "store-decoration",
+   "id": "ev_week_gnomes",
+   "label": "Chiếc ủng của ma lùm",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_gnomes.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    38,
+    85
+   ],
+   "ink": {
+    "x": 7,
+    "y": 13,
+    "w": 50,
+    "h": 78,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 6,
+    "right": 70,
+    "centreY": 85,
+    "frontY": 101
+   },
+   "centre": [
+    38,
+    84.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    38,
+    84.8
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.189,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     50,
+     78
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_gnomes",
+   "label": "Chiếc ủng của ma lùm",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_gnomes_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    26,
+    85
+   ],
+   "ink": {
+    "x": 7,
+    "y": 13,
+    "w": 50,
+    "h": 78,
+    "foot": 91
+   },
+   "allowed": {
+    "left": -6,
+    "right": 58,
+    "centreY": 85,
+    "frontY": 101
+   },
+   "centre": [
+    26,
+    84.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    26,
+    84.8
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.189,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     50,
+     78
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_foal",
+   "label": "Ổ rơm của kỳ lân con",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_foal.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    30,
+    79
+   ],
+   "ink": {
+    "x": 1,
+    "y": 35,
+    "w": 58,
+    "h": 55,
+    "foot": 90
+   },
+   "allowed": {
+    "left": -2,
+    "right": 62,
+    "centreY": 79,
+    "frontY": 95
+   },
+   "centre": [
+    29.5,
+    79
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    29.5,
+    79
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.113,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     80
+    ],
+    "pivot": [
+     32,
+     64
+    ],
+    "ink": [
+     58,
+     55
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_foal",
+   "label": "Ổ rơm của kỳ lân con",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_foal_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    35,
+    79
+   ],
+   "ink": {
+    "x": 5,
+    "y": 35,
+    "w": 58,
+    "h": 55,
+    "foot": 90
+   },
+   "allowed": {
+    "left": 3,
+    "right": 67,
+    "centreY": 79,
+    "frontY": 95
+   },
+   "centre": [
+    34.5,
+    79
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    34.5,
+    79
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.113,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     80
+    ],
+    "pivot": [
+     32,
+     64
+    ],
+    "ink": [
+     58,
+     55
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_cabbage",
+   "label": "Chậu Bắp Cải Tàu có xích",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_cabbage.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    31,
+    82
+   ],
+   "ink": {
+    "x": 1,
+    "y": 7,
+    "w": 60,
+    "h": 80,
+    "foot": 87
+   },
+   "allowed": {
+    "left": -1,
+    "right": 63,
+    "centreY": 82,
+    "frontY": 98
+   },
+   "centre": [
+    30.5,
+    81.5
+   ],
+   "offCentre": [
+    -0.5,
+    -0.5
+   ],
+   "aim": [
+    30.5,
+    81.5
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.181,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     60,
+     80
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_cabbage",
+   "label": "Chậu Bắp Cải Tàu có xích",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_cabbage_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    34,
+    82
+   ],
+   "ink": {
+    "x": 3,
+    "y": 7,
+    "w": 60,
+    "h": 80,
+    "foot": 87
+   },
+   "allowed": {
+    "left": 2,
+    "right": 66,
+    "centreY": 82,
+    "frontY": 98
+   },
+   "centre": [
+    33.5,
+    81.5
+   ],
+   "offCentre": [
+    -0.5,
+    -0.5
+   ],
+   "aim": [
+    33.5,
+    81.5
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.181,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     60,
+     80
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_exam",
+   "label": "Bàn thi Thảo Dược",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_exam.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    31,
+    79
+   ],
+   "ink": {
+    "x": 3,
+    "y": 7,
+    "w": 55,
+    "h": 83,
+    "foot": 90
+   },
+   "allowed": {
+    "left": -1,
+    "right": 63,
+    "centreY": 79,
+    "frontY": 95
+   },
+   "centre": [
+    30.5,
+    79
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    30.5,
+    79
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.199,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     55,
+     83
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_exam",
+   "label": "Bàn thi Thảo Dược",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_exam_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    34,
+    79
+   ],
+   "ink": {
+    "x": 6,
+    "y": 7,
+    "w": 55,
+    "h": 83,
+    "foot": 90
+   },
+   "allowed": {
+    "left": 2,
+    "right": 66,
+    "centreY": 79,
+    "frontY": 95
+   },
+   "centre": [
+    33.5,
+    79
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    33.5,
+    79
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.199,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     55,
+     83
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_centaur",
+   "label": "Đống lửa xem sao",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_centaur.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    78
+   ],
+   "ink": {
+    "x": 9,
+    "y": 10,
+    "w": 47,
+    "h": 76,
+    "foot": 86
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 78,
+    "frontY": 94
+   },
+   "centre": [
+    32,
+    77.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    32,
+    77.8
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.143,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     47,
+     76
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_centaur",
+   "label": "Đống lửa xem sao",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_centaur_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    78
+   ],
+   "ink": {
+    "x": 8,
+    "y": 10,
+    "w": 47,
+    "h": 76,
+    "foot": 86
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 78,
+    "frontY": 94
+   },
+   "centre": [
+    32,
+    77.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    32,
+    77.8
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.143,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     47,
+     76
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_grawp",
+   "label": "Gốc thông Grawp nhổ",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_grawp.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    33,
+    78
+   ],
+   "ink": {
+    "x": 1,
+    "y": 22,
+    "w": 55,
+    "h": 67,
+    "foot": 89
+   },
+   "allowed": {
+    "left": 1,
+    "right": 65,
+    "centreY": 78,
+    "frontY": 94
+   },
+   "centre": [
+    33,
+    77.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    33,
+    77.8
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.107,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     55,
+     67
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_grawp",
+   "label": "Gốc thông Grawp nhổ",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_grawp_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    31,
+    78
+   ],
+   "ink": {
+    "x": 8,
+    "y": 22,
+    "w": 55,
+    "h": 67,
+    "foot": 89
+   },
+   "allowed": {
+    "left": -1,
+    "right": 63,
+    "centreY": 78,
+    "frontY": 94
+   },
+   "centre": [
+    31,
+    77.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    31,
+    77.8
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.107,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     55,
+     67
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_felix",
+   "label": "Vạc Phúc Lạc Dược",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_felix.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    76
+   ],
+   "ink": {
+    "x": 8,
+    "y": 16,
+    "w": 48,
+    "h": 69,
+    "foot": 85
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 76,
+    "frontY": 92
+   },
+   "centre": [
+    32,
+    76
+   ],
+   "offCentre": [
+    0,
+    0
+   ],
+   "aim": [
+    32,
+    76
+   ],
+   "byHand": true,
+   "lift": 0,
+   "flat2x2": 0.159,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     48,
+     69
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_felix",
+   "label": "Vạc Phúc Lạc Dược",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_felix_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    76
+   ],
+   "ink": {
+    "x": 8,
+    "y": 16,
+    "w": 48,
+    "h": 69,
+    "foot": 85
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 76,
+    "frontY": 92
+   },
+   "centre": [
+    32,
+    76
+   ],
+   "offCentre": [
+    0,
+    0
+   ],
+   "aim": [
+    32,
+    76
+   ],
+   "byHand": true,
+   "lift": 0,
+   "flat2x2": 0.159,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     48,
+     69
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_luna",
+   "label": "Chồng báo Kẻ Lý Sự",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_luna.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    81
+   ],
+   "ink": {
+    "x": 9,
+    "y": 23,
+    "w": 46,
+    "h": 68,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    32,
+    81.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    32,
+    81.3
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.123,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     46,
+     68
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_luna",
+   "label": "Chồng báo Kẻ Lý Sự",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_luna_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    81
+   ],
+   "ink": {
+    "x": 9,
+    "y": 23,
+    "w": 46,
+    "h": 68,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    32,
+    81.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    32,
+    81.3
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.123,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     46,
+     68
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_maze",
+   "label": "Khúc giậu có đèn",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_maze.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    33,
+    82
+   ],
+   "ink": {
+    "x": 10,
+    "y": 15,
+    "w": 45,
+    "h": 76,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 1,
+    "right": 65,
+    "centreY": 82,
+    "frontY": 98
+   },
+   "centre": [
+    32.5,
+    82
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    32.5,
+    82
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.213,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     45,
+     76
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_maze",
+   "label": "Khúc giậu có đèn",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_maze_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    82
+   ],
+   "ink": {
+    "x": 9,
+    "y": 15,
+    "w": 45,
+    "h": 76,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 82,
+    "frontY": 98
+   },
+   "centre": [
+    31.5,
+    82
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    31.5,
+    82
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.213,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     45,
+     76
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_monsterbook",
+   "label": "Lồng sắt nhốt Quái Thư",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_monsterbook.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    81
+   ],
+   "ink": {
+    "x": 8,
+    "y": 18,
+    "w": 48,
+    "h": 74,
+    "foot": 92
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    32,
+    81.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    32,
+    81.3
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.202,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     48,
+     74
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_monsterbook",
+   "label": "Lồng sắt nhốt Quái Thư",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_monsterbook_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    81
+   ],
+   "ink": {
+    "x": 8,
+    "y": 18,
+    "w": 48,
+    "h": 74,
+    "foot": 92
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    32,
+    81.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    32,
+    81.3
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.202,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     48,
+     74
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_egg",
+   "label": "Bồn tắm quả trứng vàng",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_egg.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    72
+   ],
+   "ink": {
+    "x": 4,
+    "y": 27,
+    "w": 55,
+    "h": 55,
+    "foot": 82
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 72,
+    "frontY": 88
+   },
+   "centre": [
+    31.5,
+    72
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    31.5,
+    72
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.397,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     80
+    ],
+    "pivot": [
+     32,
+     64
+    ],
+    "ink": [
+     55,
+     55
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_egg",
+   "label": "Bồn tắm quả trứng vàng",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_egg_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    33,
+    72
+   ],
+   "ink": {
+    "x": 5,
+    "y": 27,
+    "w": 55,
+    "h": 55,
+    "foot": 82
+   },
+   "allowed": {
+    "left": 1,
+    "right": 65,
+    "centreY": 72,
+    "frontY": 88
+   },
+   "centre": [
+    32.5,
+    72
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    32.5,
+    72
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.397,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     80
+    ],
+    "pivot": [
+     32,
+     64
+    ],
+    "ink": [
+     55,
+     55
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_rockcakes",
+   "label": "Bàn trà bánh đá",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_rockcakes.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    80
+   ],
+   "ink": {
+    "x": 2,
+    "y": 11,
+    "w": 57,
+    "h": 80,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 80,
+    "frontY": 96
+   },
+   "centre": [
+    32,
+    80.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    32,
+    80.3
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.203,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     57,
+     80
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_rockcakes",
+   "label": "Bàn trà bánh đá",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_rockcakes_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    80
+   ],
+   "ink": {
+    "x": 5,
+    "y": 11,
+    "w": 57,
+    "h": 80,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 80,
+    "frontY": 96
+   },
+   "centre": [
+    32,
+    80.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    32,
+    80.3
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.203,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     57,
+     80
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_snargaluff",
+   "label": "Gốc Bẫy-Lèo",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_snargaluff.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    31,
+    82
+   ],
+   "ink": {
+    "x": 5,
+    "y": 5,
+    "w": 50,
+    "h": 88,
+    "foot": 93
+   },
+   "allowed": {
+    "left": -1,
+    "right": 63,
+    "centreY": 82,
+    "frontY": 98
+   },
+   "centre": [
+    31,
+    82
+   ],
+   "offCentre": [
+    0,
+    0
+   ],
+   "aim": [
+    31,
+    82
+   ],
+   "byHand": true,
+   "lift": 0,
+   "flat2x2": 0.156,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     50,
+     88
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_snargaluff",
+   "label": "Gốc Bẫy-Lèo",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_snargaluff_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    33,
+    82
+   ],
+   "ink": {
+    "x": 9,
+    "y": 5,
+    "w": 50,
+    "h": 88,
+    "foot": 93
+   },
+   "allowed": {
+    "left": 1,
+    "right": 65,
+    "centreY": 82,
+    "frontY": 98
+   },
+   "centre": [
+    33,
+    82
+   ],
+   "offCentre": [
+    0,
+    0
+   ],
+   "aim": [
+    33,
+    82
+   ],
+   "byHand": true,
+   "lift": 0,
+   "flat2x2": 0.156,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     50,
+     88
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_wedding",
+   "label": "Cổng hoa đám cưới",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_wedding.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    30,
+    83
+   ],
+   "ink": {
+    "x": 5,
+    "y": 7,
+    "w": 50,
+    "h": 84,
+    "foot": 91
+   },
+   "allowed": {
+    "left": -2,
+    "right": 62,
+    "centreY": 83,
+    "frontY": 99
+   },
+   "centre": [
+    29.5,
+    83
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    29.5,
+    83
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.11,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     50,
+     84
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_wedding",
+   "label": "Cổng hoa đám cưới",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_wedding_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    35,
+    83
+   ],
+   "ink": {
+    "x": 9,
+    "y": 7,
+    "w": 50,
+    "h": 84,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 3,
+    "right": 67,
+    "centreY": 83,
+    "frontY": 99
+   },
+   "centre": [
+    34.5,
+    83
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    34.5,
+    83
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.11,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     50,
+     84
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_phoenix",
+   "label": "Khay tro của Fawkes",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_phoenix.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    81
+   ],
+   "ink": {
+    "x": 8,
+    "y": 12,
+    "w": 47,
+    "h": 79,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    31.5,
+    81
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    31.5,
+    81
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.176,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     47,
+     79
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_phoenix",
+   "label": "Khay tro của Fawkes",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_phoenix_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    33,
+    81
+   ],
+   "ink": {
+    "x": 9,
+    "y": 12,
+    "w": 47,
+    "h": 79,
+    "foot": 91
+   },
+   "allowed": {
+    "left": 1,
+    "right": 65,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    32.5,
+    81
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    32.5,
+    81
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.176,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     47,
+     79
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_worldcup",
+   "label": "Lều cổ động viên Quidditch",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_worldcup.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    31,
+    80
+   ],
+   "ink": {
+    "x": 1,
+    "y": 10,
+    "w": 58,
+    "h": 82,
+    "foot": 92
+   },
+   "allowed": {
+    "left": -1,
+    "right": 63,
+    "centreY": 80,
+    "frontY": 96
+   },
+   "centre": [
+    30.5,
+    80
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    30.5,
+    80
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.172,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     58,
+     82
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_worldcup",
+   "label": "Lều cổ động viên Quidditch",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_worldcup_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    34,
+    80
+   ],
+   "ink": {
+    "x": 5,
+    "y": 10,
+    "w": 58,
+    "h": 82,
+    "foot": 92
+   },
+   "allowed": {
+    "left": 2,
+    "right": 66,
+    "centreY": 80,
+    "frontY": 96
+   },
+   "centre": [
+    33.5,
+    80
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    33.5,
+    80
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.172,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     112
+    ],
+    "pivot": [
+     32,
+     96
+    ],
+    "ink": [
+     58,
+     82
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_burrow",
+   "label": "Bàn ăn ngoài vườn Hang Sóc",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_burrow.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    81
+   ],
+   "ink": {
+    "x": 7,
+    "y": 31,
+    "w": 50,
+    "h": 59,
+    "foot": 90
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    32,
+    80.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    32,
+    80.8
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.212,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     80
+    ],
+    "pivot": [
+     32,
+     64
+    ],
+    "ink": [
+     50,
+     59
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_burrow",
+   "label": "Bàn ăn ngoài vườn Hang Sóc",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_burrow_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    81
+   ],
+   "ink": {
+    "x": 7,
+    "y": 31,
+    "w": 50,
+    "h": 59,
+    "foot": 90
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 81,
+    "frontY": 97
+   },
+   "centre": [
+    32,
+    80.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    32,
+    80.8
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.212,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     64,
+     80
+    ],
+    "pivot": [
+     32,
+     64
+    ],
+    "ink": [
+     50,
+     59
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
    "group": "earned-decoration",
    "id": "decoration-3",
    "label": "Viền luống đá cuội",

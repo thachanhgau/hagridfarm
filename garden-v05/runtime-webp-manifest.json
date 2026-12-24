@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "bcd40928cfc1",
+  "revision": "73b320be2f03",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -9952,6 +9952,186 @@
       "sha256": "fc7138f4a03ed8cd5e8b1df0453dc9d69f85d1aab534c47e4c7435e326a485ad"
     },
     {
+      "source": "decor-assets/native/ev_week_burrow_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_burrow_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2433,
+      "bytes": 1594,
+      "sourceSha256": "cecc4acb9d21e0fc7a21d8927313841e0d1ded0267c35b5c7108c1205da4f64b",
+      "sha256": "98b1c51be61787a0f39e01ea3ba67b4b55096e5d93c4c5bbabaeaddfcf51831b"
+    },
+    {
+      "source": "decor-assets/native/ev_week_burrow_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_burrow_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1391,
+      "bytes": 916,
+      "sourceSha256": "dd60d0be1b7e91f696a70043d89f301bb23700aa03136d67b9dcd7be7aac0e03",
+      "sha256": "0a5309f8ae675b0cbd02740f245143ded808c17f36485d23c24ad1305627282f"
+    },
+    {
+      "source": "decor-assets/native/ev_week_burrow.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_burrow.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1390,
+      "bytes": 906,
+      "sourceSha256": "04f973db102ffab164d4671f3f7c7090aac78363d2a9c3c7058b12b43e7efda0",
+      "sha256": "dbbcde6ed375faa452c53284c077d0d6c61af403d69fca699a3143cf1b1b8964"
+    },
+    {
+      "source": "decor-assets/native/ev_week_cabbage_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_cabbage_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 4002,
+      "bytes": 2816,
+      "sourceSha256": "4c726cb45f0fbaa50aa0b43dcd32bca8ae85ba56ab674090f55b7a00107e40b9",
+      "sha256": "768c7f57466104582d7ea84ef4f8364be759a45553de4a3486ac0f48db1d62b8"
+    },
+    {
+      "source": "decor-assets/native/ev_week_cabbage_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_cabbage_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 2226,
+      "bytes": 1500,
+      "sourceSha256": "d1cc999f37d4471ae8be30da5bdfc62405dc6bf04b39cb4e2fdf3bc5a0d3cfb7",
+      "sha256": "43539ec0ed539f2dab9f14349c9c02ea3895f807987d7f05ca91756686654771"
+    },
+    {
+      "source": "decor-assets/native/ev_week_cabbage.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_cabbage.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 2235,
+      "bytes": 1506,
+      "sourceSha256": "be4466a800b033075eabf8dacea18eee727120faf75ef63f623e57cb9972f3de",
+      "sha256": "ec2de0d625361f482422a2debd0e83937a6f8aaeff2f09c6b5d4bab6ce7a0d98"
+    },
+    {
+      "source": "decor-assets/native/ev_week_centaur_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_centaur_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2825,
+      "bytes": 1932,
+      "sourceSha256": "7f1f83679d42a486fb169dde9323b5f6698f47e1ad94be0c646ba7b5db179382",
+      "sha256": "2a097c7100f9d4ec66ad9370ebaeccae48b2c224c1da254c5fcaea9cf274677f"
+    },
+    {
+      "source": "decor-assets/native/ev_week_centaur_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_centaur_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1618,
+      "bytes": 1060,
+      "sourceSha256": "2ff37b450c6263e4918fd79cad2154d83b82190349bd8b124d09204017a3feca",
+      "sha256": "852f9adf7ee9c5d47b20457cba8eb7c96804dcf345d8585122c9bb6b2692f1ab"
+    },
+    {
+      "source": "decor-assets/native/ev_week_centaur.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_centaur.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1619,
+      "bytes": 1062,
+      "sourceSha256": "3442d5c6d87182f6bfb8bf70d21aeafb1b594c41a161caef34a1acb966eea3e4",
+      "sha256": "1c205aa3239e5f6353766c0b08931f8077494cbc48832e1d1e49a55e4b85861f"
+    },
+    {
+      "source": "decor-assets/native/ev_week_egg_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_egg_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2150,
+      "bytes": 1312,
+      "sourceSha256": "061a86065db490105955274931909273dcad896c8567270dfd378dea3848fe14",
+      "sha256": "9d5a9dd5f3087e3ff6020425af760d0205a3c44b4aa31f59b77c6b805c556e89"
+    },
+    {
+      "source": "decor-assets/native/ev_week_egg_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_egg_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1246,
+      "bytes": 784,
+      "sourceSha256": "0a2b7b50ff0ba0dc1c7518aadf5bec85411104595d7d014fefbe29a0938c5fb0",
+      "sha256": "124ac4aa2a31d75d18c114b0ab2313e9ff164f3ff74a31f9b319170eab7996a4"
+    },
+    {
+      "source": "decor-assets/native/ev_week_egg.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_egg.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1250,
+      "bytes": 786,
+      "sourceSha256": "0d677a5fdd6e772643e85f5540b0912b28dd92ea8f788871a1e3e55cf94ebff7",
+      "sha256": "49925ce9567ada817551fe6d4a66ce32c2ad5d592c3e70e917e1105130e0a040"
+    },
+    {
+      "source": "decor-assets/native/ev_week_exam_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_exam_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3337,
+      "bytes": 2320,
+      "sourceSha256": "04eeb9c2c309ee4d3b774f94cda1ef6d0afa8b88e420df9e5f22a8be4b542ca5",
+      "sha256": "e9989b757996f50ae50d485b8db64fd9bfaf63b8d73199bbb6a788b24b5da04d"
+    },
+    {
+      "source": "decor-assets/native/ev_week_exam_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_exam_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1904,
+      "bytes": 1240,
+      "sourceSha256": "f6f0f22312262f7ac6139300d091f4c03f9705c156eb587a703a40219b0f474a",
+      "sha256": "deb150f0683e211cc8d273c3a47229b81d027b6c4374faaabdeab783bb026e01"
+    },
+    {
+      "source": "decor-assets/native/ev_week_exam.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_exam.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1896,
+      "bytes": 1256,
+      "sourceSha256": "6772e4c1982dbd22d7ecc497866605367d17a4a7d06f1bbfab57f63b12e7abeb",
+      "sha256": "dd53fc261410f5ec516f97dada8ea96bea4f5281c913746e57ae3802cd3bfbd8"
+    },
+    {
+      "source": "decor-assets/native/ev_week_felix_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_felix_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2786,
+      "bytes": 1840,
+      "sourceSha256": "7205d104962715cabe6aaf549a2ab879872d751efd4be6412ff5d9849ecdcacb",
+      "sha256": "b021c8c80443ca64e61fd9d55b58d32c6a11108f31d6defabe92ae037241027c"
+    },
+    {
+      "source": "decor-assets/native/ev_week_felix_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_felix_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1574,
+      "bytes": 1038,
+      "sourceSha256": "132f262ba8c7751fc83b32067ae21a19975d1ea86aad9c4edbbe33b04b8edbcd",
+      "sha256": "8b84fab4a6b416c70eac877c463b0f44e1c2fc0119d4fa367228ec438d37bf16"
+    },
+    {
+      "source": "decor-assets/native/ev_week_felix.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_felix.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1565,
+      "bytes": 1042,
+      "sourceSha256": "8f16e98ddf3afef411c91856a973e29ce44d280a124371a21290fd088bdebb6f",
+      "sha256": "53b3b9ee70bfd34ee9eff0d13e273e05a3f1c82c88b2da449757bdf71e2bf079"
+    },
+    {
       "source": "decor-assets/native/ev_week_flobber_atlas.png",
       "file": "runtime-webp/decor-assets/native/ev_week_flobber_atlas.webp",
       "width": 128,
@@ -9980,6 +10160,96 @@
       "bytes": 858,
       "sourceSha256": "b679916a649319a314f490e5df735b7443716cc8c907fd30e1d5eca5eb47e754",
       "sha256": "da08962b71fa3bf5ee673012aa9797e00518c7ed094a3a45a01833321572dbd4"
+    },
+    {
+      "source": "decor-assets/native/ev_week_foal_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_foal_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3007,
+      "bytes": 2070,
+      "sourceSha256": "1508f6dc4c3f3514118e1deac6aa9d39ca35e604e6bb28433c78886375e423e3",
+      "sha256": "1babd4e678a18a881cdaa59409f28a6ea69a709e22c3f357dfa7210f2c55e8b6"
+    },
+    {
+      "source": "decor-assets/native/ev_week_foal_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_foal_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1687,
+      "bytes": 1116,
+      "sourceSha256": "9a439356e82f60a85c005c8cc9a8eb40af60fea34fd3d4a45c401c7ecb6d093d",
+      "sha256": "7e7ae47af0939edcb5a73eba4a345ef6794f27399c69818d95bd60fb509671d4"
+    },
+    {
+      "source": "decor-assets/native/ev_week_foal.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_foal.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1696,
+      "bytes": 1116,
+      "sourceSha256": "2079d76e9b043d52a7ff2d3038553eaa2ea4c4c4277f208c5c2b3a3fabb09fdb",
+      "sha256": "3a0e964da4e58c14a43764175b6bccac5b235ee2d46596e09364e5185d79022c"
+    },
+    {
+      "source": "decor-assets/native/ev_week_gnomes_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_gnomes_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3221,
+      "bytes": 2178,
+      "sourceSha256": "98091265f986faadb890af9f62e14a168fddc6578c7d91f9903923bf049866f2",
+      "sha256": "b4ce18b160324c0bcaa8d4262cc7060c6052cd97d332f3aa35d6f380d251809f"
+    },
+    {
+      "source": "decor-assets/native/ev_week_gnomes_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_gnomes_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1835,
+      "bytes": 1186,
+      "sourceSha256": "d4461417590479573d1875449a69c9ea10ac38be2fd9c514e770c456408bba2c",
+      "sha256": "ecab5b704673bf713fadb6715071bde4c8c1bcf5ab223b18d4e5fd4913fc0c99"
+    },
+    {
+      "source": "decor-assets/native/ev_week_gnomes.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_gnomes.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1820,
+      "bytes": 1188,
+      "sourceSha256": "d5918fce3cb7689dfc5934dd31d5b69f647771f2a6d8f013684b76e137def11c",
+      "sha256": "23bb0ba080dedaa9f7767835ed567131b024a353c0f2f612ff247ab4ab7a3962"
+    },
+    {
+      "source": "decor-assets/native/ev_week_grawp_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_grawp_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3303,
+      "bytes": 2038,
+      "sourceSha256": "0975736432fd82ccd04f55b601fc5c83ca401d839be9d66d0ccb02b4fa3da72a",
+      "sha256": "ddec12152244af4200fbdf7e00f2b8c92f7a456cccae2e9977a627fcb42c9ef9"
+    },
+    {
+      "source": "decor-assets/native/ev_week_grawp_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_grawp_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1854,
+      "bytes": 1160,
+      "sourceSha256": "b37db2ebe9112cfcf6939001ded3747e0dfae875b5c36cf686d835d5820ec5cf",
+      "sha256": "999556c8ba3835da8eb40d9ade906339279ab0747d16bd46e5222c1b96066559"
+    },
+    {
+      "source": "decor-assets/native/ev_week_grawp.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_grawp.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1839,
+      "bytes": 1156,
+      "sourceSha256": "048268477a6c7a79ef84196d35fa193c2395cd96ee7e6a11ca5848de8e84fb90",
+      "sha256": "50670a25ca97f2cfc74f1a110747abdbb2d60e6de01d8c60ad289df089c20117"
     },
     {
       "source": "decor-assets/native/ev_week_kitchen_atlas.png",
@@ -10012,6 +10282,96 @@
       "sha256": "e45a9b81eca1e7a938e95b5fa91fda36881bb6e4be03ebf39370340507ae1928"
     },
     {
+      "source": "decor-assets/native/ev_week_luna_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_luna_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3256,
+      "bytes": 2230,
+      "sourceSha256": "b64101b2dac5ee84310fd441aa305eb46c5bfee8dd648f533b2f0cf8d0e05f08",
+      "sha256": "b4fa06ff0a03d58e16b917ea8126c19f2c00187990af090925914cc8317f0e4b"
+    },
+    {
+      "source": "decor-assets/native/ev_week_luna_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_luna_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1834,
+      "bytes": 1206,
+      "sourceSha256": "f13038f8a372672dcd96c244f7009a1269cbe38e6ab113ac12b6bf0977436e1a",
+      "sha256": "891b518e637a490c2be8829a6d9a4aea09d3055ac3e49e0fbbe5dac6ae9aee41"
+    },
+    {
+      "source": "decor-assets/native/ev_week_luna.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_luna.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1859,
+      "bytes": 1208,
+      "sourceSha256": "d786a18549be17cd9c0e372dae0a1e0480d7e3bcf341a1d448bfcebefb1246cc",
+      "sha256": "61ace98cac273696d859075039e1df4d6018caeb3052a3eabeb3e962f8875469"
+    },
+    {
+      "source": "decor-assets/native/ev_week_maze_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_maze_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3099,
+      "bytes": 2046,
+      "sourceSha256": "a21e5508b3964ee7426ae1f01f4fdefa00cee68ad7cce3c163bbf6244c176941",
+      "sha256": "da0dfb3e41d314c53240bce628d27d0077ebf32984311d574867d378e1d4f1d0"
+    },
+    {
+      "source": "decor-assets/native/ev_week_maze_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_maze_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1747,
+      "bytes": 1122,
+      "sourceSha256": "ea97d958ec01414a43c640a0925d545d8a7825812c804179df8e3bbdbb03d618",
+      "sha256": "323af687ad8e4d6b537bceb6e1b4bd54cfb5a25e8da38ac4f0b3dd826c2f5e8b"
+    },
+    {
+      "source": "decor-assets/native/ev_week_maze.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_maze.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1736,
+      "bytes": 1114,
+      "sourceSha256": "689b5e2fddc26cb1231ac6ff5ba172f7ea5286ee21096b63fcaa4a157b280267",
+      "sha256": "451f9d3c2bfd8db387a593739579a4ebada474bba26dd19a33564188e919af73"
+    },
+    {
+      "source": "decor-assets/native/ev_week_monsterbook_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_monsterbook_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3257,
+      "bytes": 2138,
+      "sourceSha256": "927077ff6fa788c14a9c938c727869edc1e7be9aec1aaa554faa64eb616631ec",
+      "sha256": "286b003ac78c1cfdd3b44860074636a305becddd2c1632921848d8899abf0ca2"
+    },
+    {
+      "source": "decor-assets/native/ev_week_monsterbook_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_monsterbook_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1810,
+      "bytes": 1146,
+      "sourceSha256": "61d96bba481eb3954f74c7dcb7c8f460e286732506932b4666d33fdc348b5603",
+      "sha256": "c0d36090ebc6249c45baaddf20cf957b4474cc007c00728c559b65f752363886"
+    },
+    {
+      "source": "decor-assets/native/ev_week_monsterbook.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_monsterbook.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1832,
+      "bytes": 1158,
+      "sourceSha256": "7fdf8c04f7c0bc3c60eefd7bb17e785ff5dfb0f693f2c6617f140a122aea7c70",
+      "sha256": "fde2f7db1c44efd6db178a702bcf4afae0094d3d2e3a531bd3653d1182015bdb"
+    },
+    {
       "source": "decor-assets/native/ev_week_niffler_atlas.png",
       "file": "runtime-webp/decor-assets/native/ev_week_niffler_atlas.webp",
       "width": 128,
@@ -10042,6 +10402,66 @@
       "sha256": "650ad6f112e92ebfef83399af93b7b24fcbcc1f6ab8012953f890e9dd5879e57"
     },
     {
+      "source": "decor-assets/native/ev_week_phoenix_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_phoenix_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 2121,
+      "bytes": 1384,
+      "sourceSha256": "6f27cf20007de6ebaedb11d7f32cabbfb09234b8e5b83a93bc286fe854b30d68",
+      "sha256": "fd95dd60201744bbab74513f944e0cfc17a320e894c36f4c1ea2d6c3347436b5"
+    },
+    {
+      "source": "decor-assets/native/ev_week_phoenix_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_phoenix_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1239,
+      "bytes": 776,
+      "sourceSha256": "b3ae654e4577a06050acfefa75fe06b9589543876917a7dd1842f44989071e33",
+      "sha256": "5d82b258b4d5cbc953cd755ffb7188b7f1674d2cd275f7d8e4aefa80c18a41ee"
+    },
+    {
+      "source": "decor-assets/native/ev_week_phoenix.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_phoenix.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1238,
+      "bytes": 774,
+      "sourceSha256": "831f1f592ecd9f35bb658dbf96d013d83ec3e8f0ace83d8606cbed35bc3e83fd",
+      "sha256": "7e0c18f1b8efb20977441a02a3a58e2fefcc4a2440049375479562bcd26417a5"
+    },
+    {
+      "source": "decor-assets/native/ev_week_rockcakes_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_rockcakes_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3544,
+      "bytes": 2384,
+      "sourceSha256": "b285d32380bc26ee1863da2363e9b27da2df1650a0f12d4cf0417851372ccab5",
+      "sha256": "6858d05d82850f2a6d1700da8e80d892eedd82312b18c6fc403001fb3d33c0a8"
+    },
+    {
+      "source": "decor-assets/native/ev_week_rockcakes_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_rockcakes_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1980,
+      "bytes": 1284,
+      "sourceSha256": "de17b24f40b5f33888a57647c60956d013f2286ef6943e1863ad880ae95d4b75",
+      "sha256": "01afa53332a35a7a7686831d669b15938f472de80d1041eab3a94f00466c19cc"
+    },
+    {
+      "source": "decor-assets/native/ev_week_rockcakes.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_rockcakes.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1978,
+      "bytes": 1274,
+      "sourceSha256": "aefa71181fc3d10a23ce602c47e51258b9fe47b4b1a64cf756c3d960303de4ad",
+      "sha256": "e3902899db9263460e7f1a5f3b73150f3ba8a6a850feb00acb6c7787d6ffed08"
+    },
+    {
       "source": "decor-assets/native/ev_week_skrewt_atlas.png",
       "file": "runtime-webp/decor-assets/native/ev_week_skrewt_atlas.webp",
       "width": 128,
@@ -10070,6 +10490,36 @@
       "bytes": 772,
       "sourceSha256": "da3fcb9592227286d6c292e475355d3e94f75a81573b27d4501c4cdc855159ba",
       "sha256": "1581bc238b067095fbba2e48de6a67a3264c0f60a1fc8b5727b1e293031fe290"
+    },
+    {
+      "source": "decor-assets/native/ev_week_snargaluff_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_snargaluff_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3684,
+      "bytes": 2404,
+      "sourceSha256": "3b2e0a8f9e1082ec9ab290c4c337e1ec4fad5e1454b85f3af8dbd089c2ad560e",
+      "sha256": "a48b93fed8feade46ef61b39ce268b1e7fa012d57b21c99d11f56ccd6b5def16"
+    },
+    {
+      "source": "decor-assets/native/ev_week_snargaluff_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_snargaluff_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 2035,
+      "bytes": 1280,
+      "sourceSha256": "250a4ccbda6eaf7c4ace2e903d0f45196e954bbdc353b8ac17739c0faa794e4b",
+      "sha256": "49c70734461fe3ab29c0d68abeffaa991d2029f398be4142ca81881ed42a2854"
+    },
+    {
+      "source": "decor-assets/native/ev_week_snargaluff.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_snargaluff.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 2017,
+      "bytes": 1280,
+      "sourceSha256": "dd5d45f8d682cba50e774e9ac48bd30aab87ead5d396ae2e0f7e40385c305189",
+      "sha256": "19feac3b285647961e4d48e4784a15d24daa95823bfca40fd663b7af4db89560"
     },
     {
       "source": "decor-assets/native/ev_week_sprout_atlas.png",
@@ -10160,6 +10610,66 @@
       "bytes": 722,
       "sourceSha256": "4fe896124af2bafc46252f3017705ccee174c37588f33f6ef172d3b17eded2ab",
       "sha256": "d74b6f400ab63108a99c34710699d2abf266ff3d136f919e0a806c09af0ae809"
+    },
+    {
+      "source": "decor-assets/native/ev_week_wedding_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_wedding_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3211,
+      "bytes": 2166,
+      "sourceSha256": "f5cf34a1e0cb44b4cbf8e00335999a56cebecf0eb4a2ddee703048514ae5dba0",
+      "sha256": "726f9e073bc532e03db8663d99cfb8e7e74616954152671d423bb3948f17ba95"
+    },
+    {
+      "source": "decor-assets/native/ev_week_wedding_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_wedding_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1857,
+      "bytes": 1186,
+      "sourceSha256": "3d3bc1d7116dd7c5d997307bb084a5da6599e3d0829c8a580f3cd5046f8e1103",
+      "sha256": "c2c44ac8b0d4aef9ed1e3c1e4ef6a4f80dc84d843d601f54216df1e5cb1e43d4"
+    },
+    {
+      "source": "decor-assets/native/ev_week_wedding.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_wedding.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1840,
+      "bytes": 1186,
+      "sourceSha256": "b1c1aa154787c4ef4397a8444433c1634c95b73fa54ed8032fac0d3a303526af",
+      "sha256": "675f55130efb4509a71a4bb905d287ea70d2d89e9242e36719ca1457d1e3e4fb"
+    },
+    {
+      "source": "decor-assets/native/ev_week_worldcup_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_worldcup_atlas.webp",
+      "width": 128,
+      "height": 96,
+      "sourceBytes": 3792,
+      "bytes": 2530,
+      "sourceSha256": "5b7051357ac29d15ae53dc9dfe8bbf4c8831b2a899a7d780530afa1797dc5b63",
+      "sha256": "b691bbd7eee7372191a6a248caf03ce5909f2abfac2b3097c0a715fad7a10c33"
+    },
+    {
+      "source": "decor-assets/native/ev_week_worldcup_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_worldcup_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 2103,
+      "bytes": 1354,
+      "sourceSha256": "70cb67a5bee923bbbedbecb87fbcf86f409c89426017c63c0d1d227a6ede3428",
+      "sha256": "404961e8249f1860167a5354aefb2a04c226e70c42d8a1aa819dcb11aee460de"
+    },
+    {
+      "source": "decor-assets/native/ev_week_worldcup.png",
+      "file": "runtime-webp/decor-assets/native/ev_week_worldcup.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 2114,
+      "bytes": 1354,
+      "sourceSha256": "e0b817e1ec5f808e8ee4dcc268f2ed59a4f415a9d0d061435a06dedf5caae8c3",
+      "sha256": "df3c9963572c0ee855d5a11b9c303a1500394758149f9b03d9d865b37ad3e46b"
     },
     {
       "source": "decor-assets/native/ev_works_buckbeak_atlas.png",
@@ -23882,6 +24392,26 @@
       "sha256": "e6da9af0b1c6bf90f1198f7c76cafa410bcffdf36991d83eaf279c7ad00eec5b"
     },
     {
+      "source": "environment/week/hidden-luna.png",
+      "file": "runtime-webp/environment/week/hidden-luna.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 913,
+      "bytes": 562,
+      "sourceSha256": "c0a9f798e5fb68b1747bae21ccff79513d1b039eb4a846c35812e54410d6e30e",
+      "sha256": "996fccc55cef6011cb4c32bae7511a3b5af0f6e22f62a777660986c951359f3a"
+    },
+    {
+      "source": "environment/week/hidden-monsterbook.png",
+      "file": "runtime-webp/environment/week/hidden-monsterbook.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 938,
+      "bytes": 578,
+      "sourceSha256": "a07626708fb813ff88ff398d1b75fbacbe9ab9ec73fa0b8aecac7dc85b72f34e",
+      "sha256": "22e0c55a7c27ac0a535a497b7e1b648d9bfeaef5c7515621b31d5e03e96c1ac7"
+    },
+    {
       "source": "environment/winter/grove.png",
       "file": "runtime-webp/environment/winter/grove.webp",
       "width": 190,
@@ -24829,6 +25359,11 @@
       "sha256": "02014acd44ff0017b4c6567cf3faf7630983ad7f73946c04be2691475960b5ab"
     },
     {
+      "file": "decor-assets/hd/0214d92a92ac136ecb98b52d.webp",
+      "bytes": 8720,
+      "sha256": "0214d92a92ac136ecb98b52da5671e01ffd85eb7fc577187781cf9ca78c6146c"
+    },
+    {
       "file": "decor-assets/hd/022517b86092fdcc8955753e.webp",
       "bytes": 3774,
       "sha256": "022517b86092fdcc8955753e95fd00753307e1ba8b5108fbd5f2c2b3a1e9c082"
@@ -24967,6 +25502,11 @@
       "file": "decor-assets/hd/05de9e38e4e24d41badc3a81.webp",
       "bytes": 1942,
       "sha256": "05de9e38e4e24d41badc3a81709aacad04a0b32ea7082d7496ce057302abc5cd"
+    },
+    {
+      "file": "decor-assets/hd/05fdf2c3829abca3755a0e5a-atlas.webp",
+      "bytes": 19958,
+      "sha256": "05fdf2c3829abca3755a0e5ae74ef6f74de4263639c1519a48888e2aa15c369b"
     },
     {
       "file": "decor-assets/hd/060e4bac81e943341f9ede3a.webp",
@@ -25112,6 +25652,11 @@
       "file": "decor-assets/hd/0b2777d836b5a878ab0a82fc.webp",
       "bytes": 1824,
       "sha256": "0b2777d836b5a878ab0a82fc5be859a15232d58f6619c305da614ab5d69454f8"
+    },
+    {
+      "file": "decor-assets/hd/0b27c2e9adca250047d7eab3.webp",
+      "bytes": 7840,
+      "sha256": "0b27c2e9adca250047d7eab3decbc97e267925317ad702c8fae2a9a6da3e8b1c"
     },
     {
       "file": "decor-assets/hd/0b3b246336a6a765ba1cbda1-atlas.webp",
@@ -25479,6 +26024,11 @@
       "sha256": "132d96fa90600d3bd34855122a41f380b9be5ecc47b47af480d86b26aad48865"
     },
     {
+      "file": "decor-assets/hd/132de2afebbdfa28d01b29c6.webp",
+      "bytes": 8008,
+      "sha256": "132de2afebbdfa28d01b29c66b73149f70d1da2128c91c9f2a6311c76a64fb7d"
+    },
+    {
       "file": "decor-assets/hd/1352bd55bbc6fb5bd050bd1b.webp",
       "bytes": 3058,
       "sha256": "1352bd55bbc6fb5bd050bd1b180b3e0477d4dd8b1678d055716e23c3edcd11cb"
@@ -25629,6 +26179,11 @@
       "sha256": "16ff11593ee1e50791182bd38aa27306fcdbaa8faacbcf8f766b1fba46e6339e"
     },
     {
+      "file": "decor-assets/hd/172ce3fc0a27d6458ef754b5.webp",
+      "bytes": 9940,
+      "sha256": "172ce3fc0a27d6458ef754b5d0e0ffbcdb13bff46ccabd789666c356ef9f8a2b"
+    },
+    {
       "file": "decor-assets/hd/174b640b89c37140e70ce18e.webp",
       "bytes": 10154,
       "sha256": "174b640b89c37140e70ce18e5a469ad1658f56e0fe15d504497c06e1ab512083"
@@ -25647,6 +26202,11 @@
       "file": "decor-assets/hd/17de1208108adaff161daea3.webp",
       "bytes": 1108,
       "sha256": "17de1208108adaff161daea3a0ac7e2a10975314315d60795ac2b8571d34f568"
+    },
+    {
+      "file": "decor-assets/hd/1808ff9007bc5773b096addb.webp",
+      "bytes": 4082,
+      "sha256": "1808ff9007bc5773b096addb04418aee9245d818a4bdb65eedc7411a6fc953bb"
     },
     {
       "file": "decor-assets/hd/18350b6ff8fa3c4159364c0f.webp",
@@ -25672,6 +26232,11 @@
       "file": "decor-assets/hd/189c1164e3fcbe1c4cdde3c3.webp",
       "bytes": 1676,
       "sha256": "189c1164e3fcbe1c4cdde3c3402fb2e4fec5f99a20a920500f86cd3953cbe748"
+    },
+    {
+      "file": "decor-assets/hd/18acb24d12c0d328d40ab4a0.webp",
+      "bytes": 8188,
+      "sha256": "18acb24d12c0d328d40ab4a0f5b4a5afc0a90228ccbff7e31a14c3b83969d0dd"
     },
     {
       "file": "decor-assets/hd/18c1fc960da8743ad90b7146.webp",
@@ -25869,6 +26434,11 @@
       "sha256": "1eb2cd7b1e9c38ccdf1b9b6f78807cda7d1fd098bb462426d351d70746d75b36"
     },
     {
+      "file": "decor-assets/hd/1eb5f82b91a0d19c0307019a.webp",
+      "bytes": 8440,
+      "sha256": "1eb5f82b91a0d19c0307019acbbe49b841c7b8ab012401e7188619aab3f258f5"
+    },
+    {
       "file": "decor-assets/hd/1ebf1958431f7a29d8872c7a.webp",
       "bytes": 3726,
       "sha256": "1ebf1958431f7a29d8872c7a6b4d32c11a2df0c8c6d046aeb0250a3cf5ec09f6"
@@ -25902,6 +26472,11 @@
       "file": "decor-assets/hd/1f533b67b453a15e37629333.webp",
       "bytes": 6616,
       "sha256": "1f533b67b453a15e37629333fc1a45e0234a7ee0e0f2e1c8aee9afe5c0a2a89b"
+    },
+    {
+      "file": "decor-assets/hd/1f7cc78f038e3c16dd6edf40-atlas.webp",
+      "bytes": 15756,
+      "sha256": "1f7cc78f038e3c16dd6edf4072925e1f01aeb8fa2f39d2327163daf6a2a97e0d"
     },
     {
       "file": "decor-assets/hd/1f7f4d5917805ca1f9e21944.webp",
@@ -26274,6 +26849,11 @@
       "sha256": "28d10b59108a9ed982c1e1976384fabe77ef78ed886c99b1e2d288e23b88191a"
     },
     {
+      "file": "decor-assets/hd/291dca3f609238702576e678.webp",
+      "bytes": 11338,
+      "sha256": "291dca3f609238702576e6786cc7ffc2758f8b19d1bdd923b12fc78d13e31cc2"
+    },
+    {
       "file": "decor-assets/hd/292b96f6a800e3a016c024b8.webp",
       "bytes": 1242,
       "sha256": "292b96f6a800e3a016c024b83c148fe403539faf2b2aebe1263211b18bb92f65"
@@ -26357,6 +26937,11 @@
       "file": "decor-assets/hd/2ae1db32d1284ecee93cc3b7.webp",
       "bytes": 2486,
       "sha256": "2ae1db32d1284ecee93cc3b72e615ab9e4fd1b3fe1dafc4123aade945494f828"
+    },
+    {
+      "file": "decor-assets/hd/2ae264dad82be2e8eccb93d7.webp",
+      "bytes": 6018,
+      "sha256": "2ae264dad82be2e8eccb93d7c9291adc9e47925b93bbbe80b4a39f66c10ac81f"
     },
     {
       "file": "decor-assets/hd/2aefedceaceb1508e4241b3a.webp",
@@ -26444,6 +27029,11 @@
       "sha256": "2d8aea199bcc0db2b24a76da47fdf5d84d66d6cd3c47cb2dead74c5a2d781105"
     },
     {
+      "file": "decor-assets/hd/2db7c08b9853fe41e64603c1-atlas.webp",
+      "bytes": 19524,
+      "sha256": "2db7c08b9853fe41e64603c1fc1f91eedfeb62952a3ee92c6cc0250d2c15ca56"
+    },
+    {
       "file": "decor-assets/hd/2dd490779e7c27943a89b202.webp",
       "bytes": 1484,
       "sha256": "2dd490779e7c27943a89b202945df353579168908d5c37b49cbc41d8cc74c474"
@@ -26519,6 +27109,11 @@
       "sha256": "2fb5e050f29ce7931989cfd9b0e9e705da0bbd9f70f16fa5b2f725dd06b45de0"
     },
     {
+      "file": "decor-assets/hd/2fd713aafbd6167417a74fd0.webp",
+      "bytes": 7904,
+      "sha256": "2fd713aafbd6167417a74fd0a98a4e58f5ca482184876277832c7bb9471d87cf"
+    },
+    {
       "file": "decor-assets/hd/2fdb9e2734cfd8da71592e60.webp",
       "bytes": 1828,
       "sha256": "2fdb9e2734cfd8da71592e60a4b5bee0361d1a117bfe1b3a1ffb16cabe35907b"
@@ -26562,6 +27157,11 @@
       "file": "decor-assets/hd/3122d6ad0d59e5fa1b0a8596-atlas.webp",
       "bytes": 23416,
       "sha256": "3122d6ad0d59e5fa1b0a85969d6cf530792adeb19dd62ef60df055d7d6e201cf"
+    },
+    {
+      "file": "decor-assets/hd/312b69d18083f6ff2f3ba4ee.webp",
+      "bytes": 8820,
+      "sha256": "312b69d18083f6ff2f3ba4ee31fec15210a8a93f0075c2a0cb75f21bff0075c2"
     },
     {
       "file": "decor-assets/hd/312c90c93f65a362e37c6970.webp",
@@ -26719,6 +27319,11 @@
       "sha256": "33743e97ac3648f0e95e0576758f92c50ea13564a4ed036f2b8c1f0ec17297cb"
     },
     {
+      "file": "decor-assets/hd/33ea138c134d4819679dd5b4.webp",
+      "bytes": 8580,
+      "sha256": "33ea138c134d4819679dd5b485736b47272760a23a4548955512ff192016e65e"
+    },
+    {
       "file": "decor-assets/hd/34002b76c9c60bb0f5566f86.webp",
       "bytes": 1184,
       "sha256": "34002b76c9c60bb0f5566f867e036d3ab9b99c6a8363e423676f16840e261d82"
@@ -26747,6 +27352,11 @@
       "file": "decor-assets/hd/3429410a446fa91a3404d836.webp",
       "bytes": 1896,
       "sha256": "3429410a446fa91a3404d8367672bf41a3fc83e8568660e47e69130e235583b2"
+    },
+    {
+      "file": "decor-assets/hd/3447cc31791d26ca033ea4de-atlas.webp",
+      "bytes": 16112,
+      "sha256": "3447cc31791d26ca033ea4dea89988051f5d62a2ed11915df9d4c0697e0a53a1"
     },
     {
       "file": "decor-assets/hd/3457518c0463cdff8504cfb6.webp",
@@ -26837,6 +27447,11 @@
       "file": "decor-assets/hd/35fe3f221274e41fd2668773.webp",
       "bytes": 716,
       "sha256": "35fe3f221274e41fd266877374fe860db7936cec3199685d9c0015d770b1f62b"
+    },
+    {
+      "file": "decor-assets/hd/36223cd10894e009462c3ce0.webp",
+      "bytes": 8560,
+      "sha256": "36223cd10894e009462c3ce01f7af69173b79dd11597e12b1f6c29e9a89763fd"
     },
     {
       "file": "decor-assets/hd/363601527754c4674af28549.webp",
@@ -26992,6 +27607,11 @@
       "file": "decor-assets/hd/39cc82c470414d587529fad9.webp",
       "bytes": 10054,
       "sha256": "39cc82c470414d587529fad944f0f1af6fb028d6807410c96c05351c9152f96f"
+    },
+    {
+      "file": "decor-assets/hd/39f90aa2563dab9de4fd77e0.webp",
+      "bytes": 9368,
+      "sha256": "39f90aa2563dab9de4fd77e0d04592b26a66ed4e59dacc96a3d86aa4032d8fa7"
     },
     {
       "file": "decor-assets/hd/3a015f55e3f71243db0beaa2.webp",
@@ -27317,6 +27937,11 @@
       "file": "decor-assets/hd/427f6021cb2600d64dfb7137.webp",
       "bytes": 6340,
       "sha256": "427f6021cb2600d64dfb713705ecfa9ea203616bc1cee22f796e7492cec19a86"
+    },
+    {
+      "file": "decor-assets/hd/42adb94bb2935a0e75771f42.webp",
+      "bytes": 10642,
+      "sha256": "42adb94bb2935a0e75771f42640b2b08dc1470264a1bc61ca2594309534a3a8c"
     },
     {
       "file": "decor-assets/hd/42eb06c5ec3aafee3c690671-atlas.webp",
@@ -27669,6 +28294,11 @@
       "sha256": "4dd52d9661d163dbc38d64df331db848843024ce465742bc28bb00ae0c574f44"
     },
     {
+      "file": "decor-assets/hd/4df9858088bd2d764a75daeb.webp",
+      "bytes": 10306,
+      "sha256": "4df9858088bd2d764a75daeb2da7af561eb2ecbe670168866e1b4016a7c9c9fb"
+    },
+    {
       "file": "decor-assets/hd/4e283a6ce65c13761601623b.webp",
       "bytes": 2710,
       "sha256": "4e283a6ce65c13761601623bdb7b6c0bf9ae3764d5b63f8bf0c993ff4c4084c3"
@@ -27729,6 +28359,11 @@
       "sha256": "4f013c6828198efbaa0bd25fcd10b2b8d42d163c98f1d2436774186cb9c2467f"
     },
     {
+      "file": "decor-assets/hd/4f04bb3117d76880714c73bd.webp",
+      "bytes": 3942,
+      "sha256": "4f04bb3117d76880714c73bdccb61cb56cc9bbfb8adb4d643c4797132e631a9a"
+    },
+    {
       "file": "decor-assets/hd/4f13e9c0ca6c4afc8ee93d13.webp",
       "bytes": 1448,
       "sha256": "4f13e9c0ca6c4afc8ee93d13a3353e98ac377765eeb4896fff001033897ce86f"
@@ -27767,6 +28402,11 @@
       "file": "decor-assets/hd/4fffa445ed1711cf40db2e78.webp",
       "bytes": 1528,
       "sha256": "4fffa445ed1711cf40db2e7826f11f72b2cb3283cf02d5d02082dc8d4e8714cb"
+    },
+    {
+      "file": "decor-assets/hd/50189b6532527eb5c8ece747.webp",
+      "bytes": 10434,
+      "sha256": "50189b6532527eb5c8ece74739d334781b2f848bc882625fe7d690d4cc11564f"
     },
     {
       "file": "decor-assets/hd/501b1753455784d6bea237a8.webp",
@@ -28339,9 +28979,19 @@
       "sha256": "5dc632ec73eac0622db5b08bbd27ee701d552ac230e431648c53c22d1354703d"
     },
     {
+      "file": "decor-assets/hd/5dc954d935792e0a98c38e47-atlas.webp",
+      "bytes": 19574,
+      "sha256": "5dc954d935792e0a98c38e478eb17d9b57f0a568d0bc47a7298f4feeee1e362f"
+    },
+    {
       "file": "decor-assets/hd/5e326f2eb1b0614e99316179.webp",
       "bytes": 8314,
       "sha256": "5e326f2eb1b0614e99316179bf9ce3bce3e7c1b7a9f9f02a2e426354acfaba58"
+    },
+    {
+      "file": "decor-assets/hd/5e49b3e083693980c94c786f.webp",
+      "bytes": 6418,
+      "sha256": "5e49b3e083693980c94c786f5fe7b6944bd1f9d9b3ca468b51edeec086352f04"
     },
     {
       "file": "decor-assets/hd/5e4f2fe44b6fe620e0cd5fa1-atlas.webp",
@@ -28659,6 +29309,11 @@
       "sha256": "67c7ace33e639e95d2603fd034210291075a2771508b84bbd6dd443fd419c525"
     },
     {
+      "file": "decor-assets/hd/680b054eb5548f1f3f60c137.webp",
+      "bytes": 7920,
+      "sha256": "680b054eb5548f1f3f60c137e2290cb6e7f21324c610e04bc8164e5c91b6332e"
+    },
+    {
       "file": "decor-assets/hd/68288e27355ab7a9659d5040.webp",
       "bytes": 3170,
       "sha256": "68288e27355ab7a9659d5040cd006e42cbe98376e6e2b559ac0bf211288ad25b"
@@ -28697,6 +29352,11 @@
       "file": "decor-assets/hd/6967a2014434c79507beb453.webp",
       "bytes": 1518,
       "sha256": "6967a2014434c79507beb45309a83a136b1af3dee53bee3ac8271d5af983612d"
+    },
+    {
+      "file": "decor-assets/hd/6985db499b3217c14729bfd4-atlas.webp",
+      "bytes": 21328,
+      "sha256": "6985db499b3217c14729bfd4ef7eb4ac6fef79013f30da77e7a2f885eb992adb"
     },
     {
       "file": "decor-assets/hd/699b5e3c1bddee76d88899df-atlas.webp",
@@ -29534,6 +30194,11 @@
       "sha256": "802ce9e9bac13ce72f80c02943fbe4be09fe4ca4edf3b69c6b11a20f1c06e8df"
     },
     {
+      "file": "decor-assets/hd/806e91723e4d66cecefff9d2.webp",
+      "bytes": 8788,
+      "sha256": "806e91723e4d66cecefff9d23eb1731f2e23bca623064962781e0a5a66113693"
+    },
+    {
       "file": "decor-assets/hd/809d41f4b329343e98878ab4-atlas.webp",
       "bytes": 15950,
       "sha256": "809d41f4b329343e98878ab4a5af792c6baa0d7c6813f75dc1c7cd6d2238261c"
@@ -29587,6 +30252,11 @@
       "file": "decor-assets/hd/824b8011c61ed0522d2a99dd.webp",
       "bytes": 3142,
       "sha256": "824b8011c61ed0522d2a99dd26a667a8d1f138999738f7c29b4f42897d7902f8"
+    },
+    {
+      "file": "decor-assets/hd/8258d625cbaa57866a222b0c.webp",
+      "bytes": 6400,
+      "sha256": "8258d625cbaa57866a222b0c08ffea4b593662c138e3d60a4269039e6e4918a5"
     },
     {
       "file": "decor-assets/hd/8282a056e47d084c11a104e9-atlas.webp",
@@ -29964,6 +30634,11 @@
       "sha256": "8b1a12b4388a64c407b5481ec44fccd709ca78e1a80bed5b1469db5b11702c5a"
     },
     {
+      "file": "decor-assets/hd/8b2617329aee9a6f02cef9e0.webp",
+      "bytes": 8222,
+      "sha256": "8b2617329aee9a6f02cef9e0bdf3d73129a62dd110f8f9c8bfe80bd55a8c02bd"
+    },
+    {
       "file": "decor-assets/hd/8b466b7f9d156cf38db02d03.webp",
       "bytes": 5436,
       "sha256": "8b466b7f9d156cf38db02d03f7159e78033933ae0eed9c89541c6b1070d2137b"
@@ -30254,6 +30929,11 @@
       "sha256": "92d922a479aa883a8fc5fb6d2954e3c3d61b7d399a9c37d2a0e1ec99afea589c"
     },
     {
+      "file": "decor-assets/hd/92dee169b0dae4170fec51cd.webp",
+      "bytes": 5930,
+      "sha256": "92dee169b0dae4170fec51cdc00cba93b1bda9d0ba6c1a2186ddc3a6020e01a4"
+    },
+    {
       "file": "decor-assets/hd/92f0c040e56e5d13734b9ff6-atlas.webp",
       "bytes": 3964,
       "sha256": "92f0c040e56e5d13734b9ff66f8c14fdfca39677f52a29df405de519f26f57cd"
@@ -30267,6 +30947,11 @@
       "file": "decor-assets/hd/93a407c01978afd40337c35b.webp",
       "bytes": 152030,
       "sha256": "93a407c01978afd40337c35b0994888ad89584630b04721c44f33b77251769fc"
+    },
+    {
+      "file": "decor-assets/hd/93ad00dbc966b7e36bd50691-atlas.webp",
+      "bytes": 17352,
+      "sha256": "93ad00dbc966b7e36bd50691397beabb7e4d6d3d0f544d9625bc23dbb1c4d7c9"
     },
     {
       "file": "decor-assets/hd/93b9686f05bfd56ee1c7b62c.webp",
@@ -30454,6 +31139,11 @@
       "sha256": "97e9081063199c8b27563c078f395cc804978588384d4b6e18f8c9df855bedbf"
     },
     {
+      "file": "decor-assets/hd/97fdc278965483a0fd60c478-atlas.webp",
+      "bytes": 15316,
+      "sha256": "97fdc278965483a0fd60c4782307805f7bfd51c2c08c6fd5ed608875bdd42bf8"
+    },
+    {
       "file": "decor-assets/hd/9836deb63f2a43f5d94c3634.webp",
       "bytes": 4610,
       "sha256": "9836deb63f2a43f5d94c36340fde3393410d1e23785e5367de6d1ff309d14fe6"
@@ -30472,6 +31162,11 @@
       "file": "decor-assets/hd/98b8fe628c56aabae672b668.webp",
       "bytes": 23358,
       "sha256": "98b8fe628c56aabae672b668983ef4a004530a81664f5444b53d7528ecd55f15"
+    },
+    {
+      "file": "decor-assets/hd/98ffdbc59211f3b9407bb0ef.webp",
+      "bytes": 7966,
+      "sha256": "98ffdbc59211f3b9407bb0efc1834aaabd51232b95ecf21e2d350c3accc7e615"
     },
     {
       "file": "decor-assets/hd/99025ff5a66d224508f72b3e.webp",
@@ -31174,6 +31869,11 @@
       "sha256": "ac36acee9ff2a32ec236b41318a299b847c3b412d561175164efbdca53029f4c"
     },
     {
+      "file": "decor-assets/hd/ac79bc5c6dabca36cab9be4c-atlas.webp",
+      "bytes": 11126,
+      "sha256": "ac79bc5c6dabca36cab9be4c219f31bb64332c1fc808214a529f9c2937b78f4e"
+    },
+    {
       "file": "decor-assets/hd/acb3c130fe120f3e6a79dcc6.webp",
       "bytes": 16804,
       "sha256": "acb3c130fe120f3e6a79dcc64d93c64c91a5a8378c37d6b45f671e3d3bfdeeac"
@@ -31242,6 +31942,16 @@
       "file": "decor-assets/hd/adc0a93f2874ca279406acff.webp",
       "bytes": 7062,
       "sha256": "adc0a93f2874ca279406acff98cd408a13683c94991d84a32f39eab5b1f43d15"
+    },
+    {
+      "file": "decor-assets/hd/adc3b7947d8be0806899b989.webp",
+      "bytes": 6052,
+      "sha256": "adc3b7947d8be0806899b989ff5db4f786b53bf8595828a8b13925b1b43151da"
+    },
+    {
+      "file": "decor-assets/hd/adcdf39eb9ff6bb10321acc9-atlas.webp",
+      "bytes": 14826,
+      "sha256": "adcdf39eb9ff6bb10321acc9793afeb2ef03bf604e88f5fb73cf7192db16dd86"
     },
     {
       "file": "decor-assets/hd/ae1e2f51fcd6fa13cce46d47.webp",
@@ -31619,6 +32329,11 @@
       "sha256": "b71e83f49f43e61bc796e402643f102f8e9a42a19ed15840c3f2f1a243a3a283"
     },
     {
+      "file": "decor-assets/hd/b7402b8394ca832ac501bd91-atlas.webp",
+      "bytes": 14676,
+      "sha256": "b7402b8394ca832ac501bd91c1d92621643ecfd535c368bb60e382920eb66ac1"
+    },
+    {
       "file": "decor-assets/hd/b756d99135652aeda0d243a0.webp",
       "bytes": 2734,
       "sha256": "b756d99135652aeda0d243a0783b3a34f188afa491fdd5f08f1209a35d22ca8f"
@@ -31974,6 +32689,11 @@
       "sha256": "bf2d4d192bd247c8683675424572894f431c8ebebae332a32b611c045627c8f8"
     },
     {
+      "file": "decor-assets/hd/bf376f6f46954da339b62e70-atlas.webp",
+      "bytes": 15610,
+      "sha256": "bf376f6f46954da339b62e7066b24232b28245ac3d7f77b02ca41b1fc64f6578"
+    },
+    {
       "file": "decor-assets/hd/bf6640b30e6015785a86ec9b-atlas.webp",
       "bytes": 18688,
       "sha256": "bf6640b30e6015785a86ec9b16f40db137891f29a5014e35226189692b2b2f1e"
@@ -32017,6 +32737,11 @@
       "file": "decor-assets/hd/c0629df31718a817a84f037c.webp",
       "bytes": 1370,
       "sha256": "c0629df31718a817a84f037ca243200c02f812cbf922da94e786b5327e16bd31"
+    },
+    {
+      "file": "decor-assets/hd/c09c3b44815bd531e6f56039-atlas.webp",
+      "bytes": 10924,
+      "sha256": "c09c3b44815bd531e6f56039be0310ba81eaedfebfdbbb61975391bbb91f5cb5"
     },
     {
       "file": "decor-assets/hd/c0a4f62b98bc427781e0e93b.webp",
@@ -32262,6 +32987,11 @@
       "file": "decor-assets/hd/c6a731deb3122343fef82904.webp",
       "bytes": 27862,
       "sha256": "c6a731deb3122343fef82904e19d4b14c02feb26122d0d59f110242f86d7df15"
+    },
+    {
+      "file": "decor-assets/hd/c7057d216115f9376dabc5b3-atlas.webp",
+      "bytes": 14620,
+      "sha256": "c7057d216115f9376dabc5b3aa1b67403502ea2d14a24c656960c1a2ae8ad45a"
     },
     {
       "file": "decor-assets/hd/c708981a87005b58ea9e03bb-atlas.webp",
@@ -32519,9 +33249,19 @@
       "sha256": "cb709a912b6979fb4e1f84ff6ec59bf00e2996462025816111c6437e21a9a080"
     },
     {
+      "file": "decor-assets/hd/cb756757144a5915e69a255c-atlas.webp",
+      "bytes": 16474,
+      "sha256": "cb756757144a5915e69a255c08aaaf96da2c2f68fc44b99876cde9e60d95630c"
+    },
+    {
       "file": "decor-assets/hd/cbb06bdd6b17d9fc7de00b68.webp",
       "bytes": 1226,
       "sha256": "cbb06bdd6b17d9fc7de00b68bb34b2063d8c2723900befff1d075c55efa088af"
+    },
+    {
+      "file": "decor-assets/hd/cbb81603e8a9fc601cd70974-atlas.webp",
+      "bytes": 18636,
+      "sha256": "cbb81603e8a9fc601cd70974f1e7735137e09ae541b64039f6cbd5834247bfdd"
     },
     {
       "file": "decor-assets/hd/cbbf2d094da2b1efe7ab7ae9-atlas.webp",
@@ -32799,6 +33539,11 @@
       "sha256": "d333a688c3b7d46d1ebeead879b0ca900e6c76a4db78e1397093c530969c2c59"
     },
     {
+      "file": "decor-assets/hd/d37d238923c2c0dec44a967e.webp",
+      "bytes": 8518,
+      "sha256": "d37d238923c2c0dec44a967e0361dcf2ad9ebf9a87b6dd2ffd88f65115c5dd93"
+    },
+    {
       "file": "decor-assets/hd/d39973eb7df3e180b8997fe9.webp",
       "bytes": 7488,
       "sha256": "d39973eb7df3e180b8997fe97abf76b77fbb2c014c3badc7867b9814bcf27bd1"
@@ -32882,6 +33627,11 @@
       "file": "decor-assets/hd/d4b609b3d9cd4889fa19e984.webp",
       "bytes": 230,
       "sha256": "d4b609b3d9cd4889fa19e984475fe03176622c49232bcb93fff27fcf10846ecf"
+    },
+    {
+      "file": "decor-assets/hd/d4b944c4c5310f35be2daa71.webp",
+      "bytes": 10382,
+      "sha256": "d4b944c4c5310f35be2daa71a37295034257d221bf92dd6b6e553a0cc40555a8"
     },
     {
       "file": "decor-assets/hd/d4e591a4a9e0ff587a5b2868.webp",
@@ -33009,6 +33759,11 @@
       "sha256": "d79c13068756c0df6ec7339427abbb71912711da3aee5d28d165f3aa18706538"
     },
     {
+      "file": "decor-assets/hd/d7a008282162cf7df6e7c5d7.webp",
+      "bytes": 8964,
+      "sha256": "d7a008282162cf7df6e7c5d7a5aa3976a714696246497b7eb9697e8a8d63098e"
+    },
+    {
       "file": "decor-assets/hd/d7a085b80334926f1a48f1db.webp",
       "bytes": 2068,
       "sha256": "d7a085b80334926f1a48f1dbc2523b8d994dd66444146d19b1af156d4f832a2e"
@@ -33067,6 +33822,11 @@
       "file": "decor-assets/hd/d923669ddb68fae759bb8a9b.webp",
       "bytes": 1770,
       "sha256": "d923669ddb68fae759bb8a9b91f1b6ba81b6d207924f742e5709703411efc929"
+    },
+    {
+      "file": "decor-assets/hd/d929e06ed38814ce919089a7.webp",
+      "bytes": 10110,
+      "sha256": "d929e06ed38814ce919089a76b1a8776e0a775858bf78bc6a4e41feb5cf6b196"
     },
     {
       "file": "decor-assets/hd/d950a1b350898a4cb845aaa1.webp",
@@ -33299,6 +34059,11 @@
       "sha256": "debf73df28ba8a3ba2b8b03e36d2f965258815a7db99d6558bb770e6da384b2a"
     },
     {
+      "file": "decor-assets/hd/ded26299c8ec330207c71ebe-atlas.webp",
+      "bytes": 11952,
+      "sha256": "ded26299c8ec330207c71ebeee52745d186ad70cfe7e7a714d3bb463080459d8"
+    },
+    {
       "file": "decor-assets/hd/dee5c86470ab3ead18516fad.webp",
       "bytes": 7460,
       "sha256": "dee5c86470ab3ead18516fad167537fe79470d23809c5558ec115a87836e259d"
@@ -33464,6 +34229,11 @@
       "sha256": "e2498e35cdc6f375f707d7ee737d38947f9805b8033f9eab018cca2fbc9c5e26"
     },
     {
+      "file": "decor-assets/hd/e256ffeb1146e52559f976e0.webp",
+      "bytes": 10658,
+      "sha256": "e256ffeb1146e52559f976e07cbd60c5bd0752168ca683ac7bee9627f80f7599"
+    },
+    {
       "file": "decor-assets/hd/e268e0b5201029830c9318d0.webp",
       "bytes": 10192,
       "sha256": "e268e0b5201029830c9318d037753db8d6d97ac4675e71828a71f5887f94f42f"
@@ -33574,6 +34344,11 @@
       "sha256": "e492f04ff5a35c995cf0ec8ade94899c6a5a1283d09592770667a28e0da81f2c"
     },
     {
+      "file": "decor-assets/hd/e4f60898a31eab33ae0458aa.webp",
+      "bytes": 9404,
+      "sha256": "e4f60898a31eab33ae0458aa7ce17ee424c569787767a5a0abb860ebece5445f"
+    },
+    {
       "file": "decor-assets/hd/e511ef932045f3b068df834f-atlas.webp",
       "bytes": 12010,
       "sha256": "e511ef932045f3b068df834f4e3050a6c8ebf9864e5a0618255d8648e8f9b454"
@@ -33667,6 +34442,11 @@
       "file": "decor-assets/hd/e76eddf14533ab0543fadf0d.webp",
       "bytes": 18380,
       "sha256": "e76eddf14533ab0543fadf0d6d08844cfc24271db42e835fe6fd9e5a2de0e748"
+    },
+    {
+      "file": "decor-assets/hd/e79131ee20e31d04147ed9f6.webp",
+      "bytes": 8074,
+      "sha256": "e79131ee20e31d04147ed9f6a11ace761b6d97f2dc6529fb35b5e79587c3ed27"
     },
     {
       "file": "decor-assets/hd/e7a076424bec7fcbee24384e.webp",
@@ -33862,6 +34642,11 @@
       "file": "decor-assets/hd/ebb05562a5b6f230b95e562b.webp",
       "bytes": 3708,
       "sha256": "ebb05562a5b6f230b95e562b37eb112eb8919f58e960d0e905d199410e43cf60"
+    },
+    {
+      "file": "decor-assets/hd/ebd6456e818fa05820247189.webp",
+      "bytes": 9822,
+      "sha256": "ebd6456e818fa058202471895e77604093bac601fae84fd67370a0148e7a7e6a"
     },
     {
       "file": "decor-assets/hd/ebecee954f5604a70f82efd7.webp",
@@ -34082,6 +34867,11 @@
       "file": "decor-assets/hd/f27feaa3cd92522223c28120.webp",
       "bytes": 1586,
       "sha256": "f27feaa3cd92522223c28120ee19450d3afdcdec6b84de18fccbdc07a56eeb1d"
+    },
+    {
+      "file": "decor-assets/hd/f2937682fd09a0f50e8dcaf0.webp",
+      "bytes": 5924,
+      "sha256": "f2937682fd09a0f50e8dcaf0d4edac0324772ac17ecc8efce6f1e3d684bf3b0c"
     },
     {
       "file": "decor-assets/hd/f2accff5a938cf2d5a41b90a.webp",
@@ -34487,6 +35277,11 @@
       "file": "decor-assets/hd/ff360b6cb7b22da270f7e8d0-atlas.webp",
       "bytes": 87362,
       "sha256": "ff360b6cb7b22da270f7e8d003b3e8633b71de3b6456d6115cffb6c2984e5923"
+    },
+    {
+      "file": "decor-assets/hd/ff5dfd73884efbfe1911f0fe.webp",
+      "bytes": 11278,
+      "sha256": "ff5dfd73884efbfe1911f0fe7c39d2baa8431b1ba0031baf982b047d351d1507"
     },
     {
       "file": "decor-assets/hd/ff787c3184fbfb3d874f1fe8.webp",
@@ -34930,11 +35725,11 @@
     }
   ],
   "totals": {
-    "converted": 2473,
-    "existingWebp": 2035,
-    "originalBytes": 38633087,
-    "webpBytes": 32906882,
-    "savedBytes": 5726205,
-    "savedPercent": 14.82
+    "converted": 2526,
+    "existingWebp": 2088,
+    "originalBytes": 39323554,
+    "webpBytes": 33557848,
+    "savedBytes": 5765706,
+    "savedPercent": 14.66
   }
 }

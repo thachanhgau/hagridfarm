@@ -31785,8 +31785,8 @@
       "file": "decor-assets/native/ev_week_gnomes.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 38,
+      "pivotY": 85,
       "bounds": {
         "x": 7,
         "y": 13,
@@ -31886,15 +31886,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w10.png"
+      "master": "masters-items/week/week-w10.png",
+      "rightPivotX": 26,
+      "rightPivotY": 85
     },
     {
       "id": "ev_week_foal",
       "file": "decor-assets/native/ev_week_foal.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 30,
+      "pivotY": 79,
       "bounds": {
         "x": 1,
         "y": 35,
@@ -31994,15 +31996,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w10.png"
+      "master": "masters-items/week/week-w10.png",
+      "rightPivotX": 35,
+      "rightPivotY": 79
     },
     {
       "id": "ev_week_cabbage",
       "file": "decor-assets/native/ev_week_cabbage.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 31,
+      "pivotY": 82,
       "bounds": {
         "x": 1,
         "y": 7,
@@ -32102,15 +32106,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w10.png"
+      "master": "masters-items/week/week-w10.png",
+      "rightPivotX": 34,
+      "rightPivotY": 82
     },
     {
       "id": "ev_week_exam",
       "file": "decor-assets/native/ev_week_exam.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 31,
+      "pivotY": 79,
       "bounds": {
         "x": 3,
         "y": 7,
@@ -32210,7 +32216,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w10.png"
+      "master": "masters-items/week/week-w10.png",
+      "rightPivotX": 34,
+      "rightPivotY": 79
     },
     {
       "id": "ev_week_centaur",
@@ -32218,7 +32226,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 78,
       "bounds": {
         "x": 9,
         "y": 10,
@@ -32318,15 +32326,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w14.png"
+      "master": "masters-items/week/week-w14.png",
+      "rightPivotX": 32,
+      "rightPivotY": 78
     },
     {
       "id": "ev_week_grawp",
       "file": "decor-assets/native/ev_week_grawp.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 33,
+      "pivotY": 78,
       "bounds": {
         "x": 1,
         "y": 22,
@@ -32426,7 +32436,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w14.png"
+      "master": "masters-items/week/week-w14.png",
+      "rightPivotX": 31,
+      "rightPivotY": 78
     },
     {
       "id": "ev_week_felix",
@@ -32434,7 +32446,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 76,
       "bounds": {
         "x": 8,
         "y": 16,
@@ -32534,7 +32546,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w14.png"
+      "master": "masters-items/week/week-w14.png",
+      "rightPivotX": 32,
+      "rightPivotY": 76
     },
     {
       "id": "ev_week_luna",
@@ -32542,7 +32556,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 81,
       "bounds": {
         "x": 9,
         "y": 23,
@@ -32642,15 +32656,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w14.png"
+      "master": "masters-items/week/week-w14.png",
+      "rightPivotX": 32,
+      "rightPivotY": 81
     },
     {
       "id": "ev_week_maze",
       "file": "decor-assets/native/ev_week_maze.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 33,
+      "pivotY": 82,
       "bounds": {
         "x": 10,
         "y": 15,
@@ -32750,7 +32766,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w18.png"
+      "master": "masters-items/week/week-w18.png",
+      "rightPivotX": 32,
+      "rightPivotY": 82
     },
     {
       "id": "ev_week_monsterbook",
@@ -32758,7 +32776,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 81,
       "bounds": {
         "x": 8,
         "y": 18,
@@ -32858,7 +32876,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w18.png"
+      "master": "masters-items/week/week-w18.png",
+      "rightPivotX": 32,
+      "rightPivotY": 81
     },
     {
       "id": "ev_week_egg",
@@ -32866,7 +32886,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 72,
       "bounds": {
         "x": 4,
         "y": 27,
@@ -32966,7 +32986,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w18.png"
+      "master": "masters-items/week/week-w18.png",
+      "rightPivotX": 33,
+      "rightPivotY": 72
     },
     {
       "id": "ev_week_rockcakes",
@@ -33074,15 +33096,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w18.png"
+      "master": "masters-items/week/week-w18.png",
+      "rightPivotX": 32,
+      "rightPivotY": 80
     },
     {
       "id": "ev_week_snargaluff",
       "file": "decor-assets/native/ev_week_snargaluff.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 31,
+      "pivotY": 82,
       "bounds": {
         "x": 5,
         "y": 5,
@@ -33182,15 +33206,17 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w22.png"
+      "master": "masters-items/week/week-w22.png",
+      "rightPivotX": 33,
+      "rightPivotY": 82
     },
     {
       "id": "ev_week_wedding",
       "file": "decor-assets/native/ev_week_wedding.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
-      "pivotY": 80,
+      "pivotX": 30,
+      "pivotY": 83,
       "bounds": {
         "x": 5,
         "y": 7,
@@ -33290,7 +33316,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w22.png"
+      "master": "masters-items/week/week-w22.png",
+      "rightPivotX": 35,
+      "rightPivotY": 83
     },
     {
       "id": "ev_week_phoenix",
@@ -33298,7 +33326,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 81,
       "bounds": {
         "x": 8,
         "y": 12,
@@ -33398,14 +33426,16 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w22.png"
+      "master": "masters-items/week/week-w22.png",
+      "rightPivotX": 33,
+      "rightPivotY": 81
     },
     {
       "id": "ev_week_worldcup",
       "file": "decor-assets/native/ev_week_worldcup.png",
       "width": 64,
       "height": 96,
-      "pivotX": 32,
+      "pivotX": 31,
       "pivotY": 80,
       "bounds": {
         "x": 1,
@@ -33506,7 +33536,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w22.png"
+      "master": "masters-items/week/week-w22.png",
+      "rightPivotX": 34,
+      "rightPivotY": 80
     },
     {
       "id": "ev_week_burrow",
@@ -33514,7 +33546,7 @@
       "width": 64,
       "height": 96,
       "pivotX": 32,
-      "pivotY": 80,
+      "pivotY": 81,
       "bounds": {
         "x": 7,
         "y": 31,
@@ -33614,7 +33646,9 @@
       ],
       "framesIdentical": true,
       "artRevision": "authored-week-20261224-locked",
-      "master": "masters-items/week/week-w26.png"
+      "master": "masters-items/week/week-w26.png",
+      "rightPivotX": 32,
+      "rightPivotY": 81
     }
   ]
 }

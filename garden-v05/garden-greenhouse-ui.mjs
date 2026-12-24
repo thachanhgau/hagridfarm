@@ -1,11 +1,11 @@
 // «Nhà kính số ba» (plan 24/12/2026 §3; server functions/games/garden-greenhouse-core.js): a room of its own, opened from the
 // greenhouse on the map. One canvas shows the whole room or one bed close up; under it the seed tray or the bed's state.
 // Reads snapshot.greenhouse, sends {action:'greenhouse', op, …}. Loaded on the first tap.
-import {closeOnBackdrop, duration, el, num} from './ui-utils.mjs?v=27.1.22';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.22';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.22';
-import {BOOK_ICONS, GREENHOUSE_ROOMS} from './book-art.mjs?v=27.1.22';
-import {CELLS, TRAITS, planState} from './greenhouse-rules.mjs?v=27.1.22';
+import {closeOnBackdrop, duration, el, num} from './ui-utils.mjs?v=27.1.23';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.23';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.23';
+import {BOOK_ICONS, GREENHOUSE_ROOMS} from './book-art.mjs?v=27.1.23';
+import {CELLS, TRAITS, planState} from './greenhouse-rules.mjs?v=27.1.23';
 
 const BEDS = 6, HOUR = 3_600_000;
 const low = text => text[0].toLowerCase() + text.slice(1);

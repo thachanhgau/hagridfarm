@@ -1,8 +1,8 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1.22';
-import {cropVisualKind, el, button, num, visualItemIcon} from './ui-utils.mjs?v=27.1.22';
-import {stableHash} from './scene-animation.mjs?v=27.1.22';
-import {dayKeyFor} from './garden-quests.mjs?v=27.1.22';
-import {pixelIcon, rewardChips} from './pixel-icons.mjs?v=27.1.22';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.23';
+import {cropVisualKind, el, button, num, visualItemIcon} from './ui-utils.mjs?v=27.1.23';
+import {stableHash} from './scene-animation.mjs?v=27.1.23';
+import {dayKeyFor} from './garden-quests.mjs?v=27.1.23';
+import {pixelIcon, rewardChips} from './pixel-icons.mjs?v=27.1.23';
 
 export const EVENT_STORAGE_KEY = 'hpvn-garden-v23-events';
 export const AFFINITY_STORAGE_KEY = 'hpvn-garden-v23-affinity';

@@ -1,4 +1,4 @@
-import {GARDEN_MAPS} from './garden-maps.mjs?v=27.1.22';
+import {GARDEN_MAPS} from './garden-maps.mjs?v=27.1.23';
 // Visual land chapters only. Building prices, unlocks, saves and slots stay engine-owned.
 export const GARDEN_STAGES=Object.freeze([
  {id:1,level:1,name:'Sân nhỏ bên lều',right:20.5,bottom:9.5,description:'Lều Hagrid và ba thửa khởi đầu, nép trong rừng.'},
