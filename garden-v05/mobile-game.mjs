@@ -721,7 +721,7 @@ const weekAct=command=>serverClaim({action:'week',week:currentWeek()?.week,...co
  const done=r.receipt?.week;message(weekKit.weekReceiptText(done,currentWeek()));if(done?.closing)showHagridLetter(weekKit.closingLetter(done.closing));draw();return r;});
 function weekGo(route,id){if(route==='contracts'){openEndgame('contracts');return;}
  if(route==='hidden'){camera?.overview();message(`Có một con ${weekKit.HIDDEN_NAMES[currentWeek()?.id]} đang trốn trong khu vườn.`);return;}followRoute(route,id);}
-const weekPanel={kit:loadWeekKit,act:weekAct,ctx:({act,leave})=>({items,act,letter:showHagridLetter,inventory:()=>state.inventory||{},works:currentWorks,level:state.level,now:Date.now()+serverOffset,
+const weekPanel={kit:loadWeekKit,act:weekAct,ctx:({act,leave})=>({items,act,letter:showHagridLetter,inventory:()=>state.inventory||{},works:currentWorks,level:state.level,now:wallet.snapshot?.serverNow??Date.now(),
  creature:(id,size)=>icon(items,id,3,size),go:(route,id)=>{leave();weekGo(route,id);}})};
 // Monday's letter: once a week per member, after the garden shows. In a themed week it is the theme's (one letter, not two).
 function syncWorksLetter(){const v=currentWorks();if(!v||!loaded||activeTourSnapshot||currentStamps()?.count>0||gardenStorage.getItem(WORKS_LETTER_KEY)===v.week)return;/* the first action of the week stamps it; after that the letter stays in the frame («Thư») */if(!loadWorksKit())return void setTimeout(syncWorksLetter,800);

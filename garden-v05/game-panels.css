@@ -1048,14 +1048,14 @@
 .frame-notice .frame-notice-bubble[data-frame="hagrid-bi-ro"]::before{top:-22px;width:36px;height:36px}
 /* «Tuần này» in the mission dialog (garden-week-ui.mjs): cells of «Công trình chung», three chests, one row of shortcuts. */
 #gameShell .week-card{display:grid;gap:8px}
-#gameShell .week-card .works-head{margin:0}#gameShell .week-card .works-head strong{flex:0 1 auto;font-size:18px;line-height:1.2}
+#gameShell .week-card .works-head{margin:0}#gameShell .week-card .works-head strong{flex:0 1 auto;font-size:18px;line-height:1.2;text-wrap:balance}
 #gameShell .week-card .works-head small{text-align:right;white-space:nowrap}
 #gameShell .week-card .works-list{gap:6px}
 #gameShell .week-task{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;min-height:44px;padding:6px 8px 6px 12px}
 #gameShell .week-task-label{font-size:13px;line-height:1.3}
 #gameShell .week-task b{padding-right:4px;color:#F5D69A;font-size:13px;font-variant-numeric:tabular-nums}
 #gameShell .week-task>.today-bar{grid-column:1/-1;height:5px;margin-right:4px}
-#gameShell .week-task.is-ready{background:#3A6152;box-shadow:inset 3px 0 #FFC36B}
+#gameShell .week-task.is-ready{background:#3A6152}
 #gameShell .week-task.is-done .week-task-label{color:#A9BDB2}
 #gameShell .week-task-done .px-icon{display:block;width:20px;height:20px}
 #gameShell .week-rule{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
@@ -1075,4 +1075,5 @@
 #gameShell :is(#panel,.owl-letter) .week-chest.primary{background:#FFC36B;box-shadow:0 2px #231F2E;color:#231F2E}#gameShell .week-chest.primary :is(strong,small){color:#231F2E}#gameShell .week-chest.primary small{font-weight:900}
 #gameShell .week-hard-head{margin:6px 2px 0}
 #gameShell .week-links{display:flex;gap:6px;margin-top:4px}#gameShell .week-links button{flex:1 1 auto;padding:0 6px;font-size:12px;white-space:nowrap}
-#gameShell #missionLetter .works-guide-title{margin:4px 0 0}
+#gameShell #missionLetter .works-guide-title{margin:4px 0 -6px}
+#gameShell #missionLetter .soil-guide-row>span:first-child{color:#F5D69A;font-weight:700}#gameShell #missionLetter .soil-guide-row>span+span::before{content:none} /* one long column: its head is not repeated on every row */
