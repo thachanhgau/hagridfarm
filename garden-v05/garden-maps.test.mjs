@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {GARDEN_MAPS, L_POND_PATHS, activeMap, lPaths, mapIdOf, penGround, plotGround} from './garden-maps.mjs';
+import {EXTENSION_PENS} from './garden-grid.mjs';
+import {GARDEN_STAGES, POND_OPENINGS, stageContains} from './garden-growth.mjs';
+import {FIXED_GROUNDS, fixedGround} from './fixed-grounds.mjs';
+
+const context = {window: {}}; vm.runInNewContext(readFileSync(new URL('./scene-data.js', import.meta.url), 'utf8'), context);
+const scene = context.window.FARM_SCENE, plain = value => JSON.parse(JSON.stringify(value));
+const hit = (a, b) => a.c0 < b.c1 && b.c0 < a.c1 && a.r0 < b.r1 && b.r0 < a.r1;
+const square = ([c, r], n) => (n === 2 ? {c0: c - 1.5, c1: c + 0.5, r0: r - 1.5, r1: r + 0.5} : {c0: c - 0.5, c1: c + 0.5, r0: r - 0.5, r1: r + 0.5});
+const alongPath = path => path.slice(1).map(([c, r], i) => ({c0: Math.min(c, path[i][0]) - 0.5, c1: Math.max(c, path[i][0]) + 0.5, r0: Math.min(r, path[i][1]) - 0.5, r1: Math.max(r, path[i][1]) + 0.5}));
+const buildings = map => [
+  ...map.plots.map((at, i) => ({id: `plot_${i + 1}`, level: scene.plots[i].requiredLevel, rect: plotGround(at)})),
+  ...map.pens.map((at, i) => ({id: `pen_${i + 1}`, level: scene.pens[i].requiredLevel, rect: penGround(at)})),
+  ...map.extensionPens.map((at, i) => ({id: `pen_ext_${i + 1}`, level: EXTENSION_PENS[i].requiredLevel, rect: penGround(at)})),
+];
+
+test('the classic table is the garden old saves already have', () => {
+  const {classic} = GARDEN_MAPS;
+  assert.deepEqual(plain(classic.plots), plain(scene.plots.map(p => [p.col, p.row])));
+  assert.deepEqual(plain(classic.pens), plain(scene.pens.map(p => [p.col, p.row])));
+  assert.deepEqual(plain(classic.extensionPens), EXTENSION_PENS.map(p => [p.col, p.row]));
+  assert.deepEqual(plain(classic.pondOpenings), plain(POND_OPENINGS));
+});
+
+test('a save that names no map, or one this build does not know, stays classic', () => {
+  for (const layout of [undefined, null, {}, {map: 'x'}, {map: 'toString'}, {map: 3}]) assert.equal(mapIdOf(layout), 'classic');
+  assert.equal(mapIdOf({map: 'l'}), 'l');
+  assert.equal(activeMap({layoutMap: 'l'}), GARDEN_MAPS.l);
+  assert.equal(activeMap({}), GARDEN_MAPS.classic);
+});
+
+test('«Chữ L»: six whole beds, two cells between them, nothing on anything else', () => {
+  const map = GARDEN_MAPS.l, all = buildings(map);
+  assert.equal(all.length, 27);
+  for (let bed = 0; bed < 6; bed++) {
+    const [a, b, c] = map.plots.slice(bed * 3, bed * 3 + 3).map(plotGround);
+    assert.ok(a.c1 === b.c0 && b.c1 === c.c0 && a.r0 === b.r0 && b.r0 === c.r0, `luống ${bed + 1}`);
+    for (const other of map.plots.slice(bed * 3 + 3).map(plotGround)) {
+      assert.ok(!hit({c0: a.c0 - 2, c1: c.c1 + 2, r0: a.r0 - 2, r1: a.r1 + 2}, other), `lối cạnh luống ${bed + 1}`);
+    }
+  }
+  const paths = [...lPaths(), ...L_POND_PATHS].flatMap(alongPath);
+  const fixed = [
+    ...all, {id: 'hearth', rect: square(map.hearth, 2)}, {id: 'feast', rect: square(map.feast, 2)}, {id: 'snowman', rect: square(map.snowman, 1)}, {id: 'future', rect: map.future},
+    {id: 'hut', rect: fixedGround('hut', 0, 4)}, {id: 'greenhouse', rect: fixedGround('herbology_greenhouse', 2.5, -1)}, {id: 'gift-3', rect: {c0: 1.5, c1: 3.5, r0: 1.5, r1: 2.5}},
+    {id: 'gardener', rect: fixedGround('gardener_friend', -2, 8)}, {id: 'fang', rect: fixedGround('fang', -3.5, 8.5)}, {id: 'owl', rect: fixedGround('owl_post', 1, 8)},
+  ];
+  fixed.forEach((a, i) => {
+    for (const b of fixed.slice(i + 1)) assert.ok(!hit(a.rect, b.rect), `${a.id} × ${b.id}`);
+    // The cottage's own path starts at its door, on its last row.
+    if (a.id !== 'hut') for (const p of paths) assert.ok(!hit(a.rect, p), `${a.id} × lối đi`);
+  });
+  // Six cells by six of open lawn beside the cottage, no path through it.
+  const lawn = {c0: 1.5, c1: 7.5, r0: 3.5, r1: 13.5};
+  for (const a of [...fixed.map(f => f.rect), ...paths]) assert.ok(!hit(lawn, a));
+  // The cottage stands on more ground than a field (owner 24/12/2026).
+  assert.ok(FIXED_GROUNDS.hut.size.every(n => n > 3));
+});
+
+test('«Chữ L»: every field and pen stands on land its own level has opened', () => {
+  for (const {id, level, rect} of buildings(GARDEN_MAPS.l)) {
+    const stage = GARDEN_STAGES.findLast(s => s.level <= level);
+    for (const c of [rect.c0, rect.c1]) for (const r of [rect.r0, rect.r1]) assert.ok(stageContains(stage, c, r), `${id} cấp ${level} ở (${c}, ${r})`);
+  }
+});
