@@ -110,7 +110,7 @@ function bedCell(view, ctx, line) {
     'aria-label': `Ô ${i + 1}: ${id ? plant(id).label : 'trống'}`, onclick: () => tap(i)}, id ? [art(id, 64)] : []))),
    el('p', {class: 'week-stage', role: 'status', text: say}),
    el('div', {class: 'greenhouse-tray', role: 'radiogroup', 'aria-label': 'Cây trong khay'}, b.tray.map(p => el('button', {type: 'button', role: 'radio', class: 'week-food greenhouse-seed', 'aria-checked': String(laid.pick === p.id), disabled: !left(p.id),
-    'aria-label': `${p.label}, còn ${left(p.id)} cây. ${TRAITS[p.trait].rule}`, onclick: () => { laid.pick = p.id; draw(); }}, [art(p.id, 48), el('strong', {text: p.label}), el('small', {text: `${TRAITS[p.trait].name} · ${left(p.id)} cây`})]))),
+    'aria-label': `${p.label}, còn ${left(p.id)} cây. ${TRAITS[p.trait].rule}`, onclick: () => { laid.pick = p.id; draw(); }}, [art(p.id, 48), el('strong', {text: p.label}), el('small', {text: `${TRAITS[p.trait].name} ×${left(p.id)}`})]))),
    el('div', {class: 'greenhouse-acts'}, [empty ? null : iconButton('replay', 'Xếp lại từ đầu', () => { laid.key = ''; box.replaceWith(bedCell(view, ctx, line)); }, {text: 'Xếp lại'}),
     rest ? null : iconButton('check', state.best ? 'Nộp khay Xuất sắc' : 'Nộp khay chưa Xuất sắc', () => ctx.act({op: 'bed', cells: [...laid.cells]}), {text: state.best ? 'Nộp khay' : 'Nộp luôn', class: state.best ? 'primary' : ''})]));
  };

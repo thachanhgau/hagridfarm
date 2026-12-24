@@ -136,7 +136,7 @@ export function openGreenhouse(opts, tab = 'beds') {
   return [
    el('div', {class: `works-cell greenhouse-line${state.best ? ' is-ready' : ''}`, role: 'status'}, [el('span', {text: !laid && cropOf(crop) ? `${TRAITS[cropOf(crop).trait].name}, ${cropOf(crop).hours} giờ. ${TRAITS[cropOf(crop).trait].rule}` : state.text})]),
    el('div', {class: 'greenhouse-tray', role: 'radiogroup', 'aria-label': 'Hạt giống'}, view.crops.map(row => el('button', {type: 'button', role: 'radio', class: 'week-food greenhouse-seed', 'aria-checked': String(crop === row.id), 'aria-label': `${row.label}, cây ${TRAITS[row.trait].name}, ${row.hours} giờ, còn ${view.seeds[row.id] || 0} hạt`, onclick: () => { crop = row.id; render(); }},
-    [plantImage(row, 48), el('strong', {text: row.label}), el('small', {text: `${TRAITS[row.trait].name} · ${num(view.seeds[row.id] || 0)} hạt`})]))),
+    [plantImage(row, 48), el('strong', {text: row.label}), el('small', {text: `${TRAITS[row.trait].name} ×${num(view.seeds[row.id] || 0)}`})]))),
    el('div', {class: 'greenhouse-acts'}, [back(),
     laid ? iconButton('close', 'Xóa hết cây đang đặt', () => { plan = Array(CELLS).fill(null); render(); }, {text: 'Xếp lại'}) : reuse ? iconButton('sow', 'Xếp như vụ trước', () => { plan = [...reuse]; render(); }, {text: 'Như vụ trước'}) : null,
     short ? iconButton('seed', `Mua ${short} hạt, ${num(cost)} Galleons`, poor ? null : buy, {text: poor ? `Thiếu G, cần ${num(cost)} G` : `Mua ${short} hạt, ${num(cost)} G`, class: 'primary', disabled: poor})
