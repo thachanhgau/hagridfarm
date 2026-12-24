@@ -1,23 +1,23 @@
-import {createPlacementInput} from './placement-input.mjs?v=27.1.18';
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint} from './default-decor.mjs?v=27.1.18';
-import {GRID_STEP,spriteGridMetrics,worldToGrid} from './garden-grid.mjs?v=27.1.18';
-import {decorFootprint} from './garden-object-metrics.mjs?v=27.1.18';
-export {decorFootprint} from './garden-object-metrics.mjs?v=27.1.18';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.18';
-import {hdSrcset} from './render-resolution.mjs?v=27.1.18';
-import {HD_ART} from './hd-art-all.mjs?v=27.1.18';
-import {GARDEN_STAGES,GREENHOUSE_BAY,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.18';
-import {el,button} from './ui-utils.mjs?v=27.1.18';
-import {iconButton} from './pixel-icons.mjs?v=27.1.18';
-import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,snapDecorSpot} from './decor-runtime.mjs?v=27.1.18';
-import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.18';
-import {earnedDecorArt} from './earned-decor-sprites.mjs?v=27.1.18';
-import {keepsakeDisplayPlacements,placementSuggestions} from './decor-placement-geometry.mjs?v=27.1.18';
+import {createPlacementInput} from './placement-input.mjs?v=27.1.19';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint} from './default-decor.mjs?v=27.1.19';
+import {GRID_STEP,spriteGridMetrics,worldToGrid} from './garden-grid.mjs?v=27.1.19';
+import {decorFootprint} from './garden-object-metrics.mjs?v=27.1.19';
+export {decorFootprint} from './garden-object-metrics.mjs?v=27.1.19';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.19';
+import {hdSrcset} from './render-resolution.mjs?v=27.1.19';
+import {HD_ART} from './hd-art-all.mjs?v=27.1.19';
+import {GARDEN_STAGES,GREENHOUSE_BAY,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.19';
+import {el,button} from './ui-utils.mjs?v=27.1.19';
+import {iconButton} from './pixel-icons.mjs?v=27.1.19';
+import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,snapDecorSpot} from './decor-runtime.mjs?v=27.1.19';
+import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.19';
+import {earnedDecorArt} from './earned-decor-sprites.mjs?v=27.1.19';
+import {keepsakeDisplayPlacements,placementSuggestions} from './decor-placement-geometry.mjs?v=27.1.19';
 import {
   HEARTH_GROUND,FEAST_GROUND,SNOWMAN_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,reservedZones,zoneRect,
   walksThrough,bayOpen,openLand,groundRect,
   collectSpatialObstacles,evaluateDecorSpot,blockingDecorOnGround,
-} from './garden-spatial-registry.mjs?v=27.1.18';
+} from './garden-spatial-registry.mjs?v=27.1.19';
 export {HEARTH_GROUND,FEAST_GROUND,SNOWMAN_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,reservedZones,zoneRect,walksThrough,groundRect,blockingDecorOnGround,collectSpatialObstacles,evaluateDecorSpot};
 
 const [,[,BAY_R0]]=GREENHOUSE_BAY;

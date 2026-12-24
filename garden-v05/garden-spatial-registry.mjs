@@ -2,17 +2,17 @@
 // Every fixed landmark, update-added sanctuary/station, built plot/pen, placed bought decoration, earned default,
 // keepsake statue, and dynamic world entity resolves its ground rect through this single module so decorating and
 // future game updates never place one object on top of another.
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint,defaultDecorSpot,pondHome,pondFootprint,pondBedRects,pondBedCount,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.18';
-import {SHORE_THICKETS} from './pond-woodland.mjs?v=27.1.18';
-import {decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.18';
-import {GARDEN_STAGES,GREENHOUSE_BAY,PUMPKIN_YARD,inEdgeStrip,inPondLand,inPumpkinYard,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.18';
-import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,rectsOverlap,snapDecorSpot} from './decor-runtime.mjs?v=27.1.18';
-import {gardenPaths} from './garden-landscape.mjs?v=27.1.18';
-import {activeMap,L_POND_PATHS} from './garden-maps.mjs?v=27.1.18';
-import {plotPhysicalBounds,GRID_STEP} from './garden-grid.mjs?v=27.1.18';
-import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=27.1.18';
-import {fixedGround} from './fixed-grounds.mjs?v=27.1.18';
-import {keepsakeObstacles,rectIntersects} from './decor-placement-geometry.mjs?v=27.1.18';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint,defaultDecorSpot,pondHome,pondFootprint,pondBedRects,pondBedCount,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.19';
+import {SHORE_THICKETS} from './pond-woodland.mjs?v=27.1.19';
+import {decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.19';
+import {GARDEN_STAGES,GREENHOUSE_BAY,PUMPKIN_YARD,inEdgeStrip,inPondLand,inPumpkinYard,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.19';
+import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,rectsOverlap,snapDecorSpot} from './decor-runtime.mjs?v=27.1.19';
+import {gardenPaths} from './garden-landscape.mjs?v=27.1.19';
+import {activeMap,L_POND_PATHS} from './garden-maps.mjs?v=27.1.19';
+import {plotPhysicalBounds,GRID_STEP} from './garden-grid.mjs?v=27.1.19';
+import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=27.1.19';
+import {fixedGround} from './fixed-grounds.mjs?v=27.1.19';
+import {keepsakeObstacles,rectIntersects} from './decor-placement-geometry.mjs?v=27.1.19';
 
 export const FENCE_CLEARANCE = 0.9;
 export const SMALL_FENCE_CLEARANCE = 0.4;

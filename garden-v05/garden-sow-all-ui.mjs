@@ -1,10 +1,10 @@
 // Bùa chăm vườn huyền thoại (level 250+, 7 days): «Gieo cả vườn» multi-crop even-split planner & dialog.
 // Pure planner mirrors HPVN functions/games/garden-plant-all-core.js planPlantAll so the preview matches the server.
-import { $, el, button, num, realHours, icon, visualItemIcon, closeOnBackdrop, packTotal } from "./ui-utils.mjs?v=27.1.18";
-import { pixelIcon, iconButton } from "./pixel-icons.mjs?v=27.1.18";
-import { DB, CROP } from "./balance-data.mjs?v=27.1.18";
-import { passTimeLeft } from "./premium-products.mjs?v=27.1.18";
-import { WATER_CROPS } from "./water-crop-art.mjs?v=27.1.18";
+import { $, el, button, num, realHours, icon, visualItemIcon, closeOnBackdrop, packTotal } from "./ui-utils.mjs?v=27.1.19";
+import { pixelIcon, iconButton } from "./pixel-icons.mjs?v=27.1.19";
+import { DB, CROP } from "./balance-data.mjs?v=27.1.19";
+import { passTimeLeft } from "./premium-products.mjs?v=27.1.19";
+import { waterPer } from "./water-crop-art.mjs?v=27.1.19";
 
 export const SOW_ALL_LEVEL = 250;
 const PLOT_ROWS = Object.freeze([[0, 1, 2], [3, 4, 5], [6, 7, 8]]);
@@ -46,7 +46,7 @@ export function planPlantAllClient({
  storedBuildings = [],
  speciesList = [],
  supplies = null,
- waterOf = sp => (WATER_CROPS.includes(sp) ? 0 : 1),
+ waterOf = waterPer,
  now = 0,
 }) {
  const stored = new Set(Array.isArray(storedBuildings) ? storedBuildings : []);

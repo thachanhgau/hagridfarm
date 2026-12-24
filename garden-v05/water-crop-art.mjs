@@ -1,8 +1,12 @@
-import {densityOf, deviceLine, fillAt} from './device-pixels.mjs?v=27.1.18';
+import {densityOf, deviceLine, fillAt} from './device-pixels.mjs?v=27.1.19';
 // «Cây nước» (owner 15/11/2026 «biến cái vườn thành nước»): the three water crops (server BED_CROPS, garden-pond-core.js)
 // grow straight out of water: a plot holding one draws a water bed, and Tảo bạc's authored tray is cut from its art.
 export const WATER_CROPS = Object.freeze(['silverkelp', 'gillyweed', 'fluxweed']);
 // Whole plot, not per cell: per-cell water diamonds would read as trays again; one bed is «cái vườn thành nước».
+/** Nước tưới a cell of `species` costs to sow now: the server's snapshot.sowWater (rain 0, drought 2), else 1. */
+let sowWater = {};
+export const setSowWater = map => { sowWater = map || {}; };
+export const waterPer = species => (WATER_CROPS.includes(species) ? 0 : sowWater[species] ?? 1);
 export const isWaterPlot = (slots) => (Array.isArray(slots) ? slots : []).some((slot) => WATER_CROPS.includes(slot?.species));
 // Where a grown stem meets the water, above the crop's foot: Tảo bạc's stems met its tray water 9 px up.
 export const WATERLINE_LIFT = Object.freeze({silverkelp: 9, gillyweed: 1, fluxweed: 1});

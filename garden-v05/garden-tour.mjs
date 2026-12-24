@@ -1,6 +1,6 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1.18';
-import {el} from './ui-utils.mjs?v=27.1.18';
-import {portalTile} from './garden-visits-ui.mjs?v=27.1.18';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.19';
+import {el} from './ui-utils.mjs?v=27.1.19';
+import {portalTile} from './garden-visits-ui.mjs?v=27.1.19';
 
 export const TOUR_STORAGE_KEY = 'hpvn-garden-v22-tour';
 

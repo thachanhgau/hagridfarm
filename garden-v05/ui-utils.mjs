@@ -1,10 +1,10 @@
-import { ITEM_ART } from "./item-art.mjs?v=27.1.18";
-import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=27.1.18";
-import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=27.1.18";
-import {saleTotal} from "./premium-products.mjs?v=27.1.18";
-import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.18';
-import {hdSrcset} from './render-resolution.mjs?v=27.1.18';
-import {HD_ART} from './hd-art-all.mjs?v=27.1.18';
+import { ITEM_ART } from "./item-art.mjs?v=27.1.19";
+import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=27.1.19";
+import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=27.1.19";
+import {saleTotal} from "./premium-products.mjs?v=27.1.19";
+import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.19';
+import {hdSrcset} from './render-resolution.mjs?v=27.1.19';
+import {HD_ART} from './hd-art-all.mjs?v=27.1.19';
 const SUPPLY_ART_KEYS = Object.freeze({
  water: "supply_water",
  boost: "supply_boost",

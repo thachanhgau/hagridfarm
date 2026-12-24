@@ -1,7 +1,7 @@
 // Level-160 challenges (docs/level-160-challenges.md §2E, §2F), from the server's snapshot only (HPVNN
 // garden-soil-core): snapshot.soil = [{tired, seeds: {species: mult}}] by plot from level 160, snapshot.weather =
 // {type, start, end, announced} from level 200 while the week is announced or running.
-import {duration} from './ui-utils.mjs?v=27.1.18';
+import {duration} from './ui-utils.mjs?v=27.1.19';
 
 export const WEATHER = Object.freeze({
  frost: {label: 'Sương giá Rừng Cấm', icon: 'frost', effects: 'Cây 8 giờ chậm ×1,5 · Củ u, Cỏ chút chít, Rong nước xiết ×2'},
@@ -18,6 +18,15 @@ export function weatherChip(weather, now) {
  if (!info || now >= weather.end || now < weather.announced) return null;
  const soon = now < weather.start, left = duration((soon ? weather.start : weather.end) - now);
  return {icon: info.icon, soon, text: left, aria: `${info.label} · ${soon ? 'bắt đầu sau' : 'còn'} ${left}`, title: `${info.label} · ${dayMonth(weather.start)}–${dayMonth(weather.end - 1)} · ${info.effects}`};
+}
+
+const DAY = Object.freeze({rain: {word: 'mưa', icon: 'rain', effect: 'Gieo không tốn nước'}, drought: {word: 'hạn', icon: 'sun', effect: 'Gieo tốn 2 nước một ô'}});
+/** Level 30+: the day's weather, else tomorrow's; null on plain days. `day` = snapshot.dayWeather {today, tomorrow}. */
+export function dayWeatherChip(day) {
+ const today = DAY[day?.today], info = today || DAY[day?.tomorrow];
+ if (!info) return null;
+ const text = `${today ? 'Hôm nay' : 'Mai'} ${info.word}`;
+ return {icon: info.icon, soon: !today, text, aria: `${text}. ${info.effect}`, title: info.effect};
 }
 
 /** The owl note once a week: name, dates, effects. */
