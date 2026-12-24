@@ -120,6 +120,11 @@ export const WEEK_LOCKS = Object.freeze({
   ['Tờ Kẻ Lý Sự cuộn lại', HIDDEN, [{box: [-0.42, 0.42, -0.14, 0.14, 0, 16], free: true}]],
   ['Quái Thư đang bò', HIDDEN, [{box: [-0.36, 0.36, -0.26, 0.26, 0, 20], free: true}]],
  ],
+ // «Cỏ sau mưa» and the duty gnome's weeds (docs/codex-briefs/grass.md): two shapes of one tuft.
+ grass: [
+  ['Bụi cỏ, dáng một', HIDDEN, [{box: [-0.3, 0.3, -0.2, 0.2, 0, 18], free: true}]],
+  ['Bụi cỏ, dáng hai', HIDDEN, [{box: [-0.34, 0.34, -0.2, 0.2, 0, 13], free: true}]],
+ ],
 });
 
 /** Master-pixel point of (c, r) tiles from the footprint centre and h native px up, in a cell at (left, top). */

@@ -36,10 +36,11 @@ const WEEK=process.argv[2]==='week',ONLY=process.argv[3]?.split(','),ALL=WEEK?WE
 const DECOR_ID={hut:{3:'ev_works_hut'},buckbeak:{3:'ev_works_buckbeak'},owl:{3:'ev_works_owl'},fence:{3:'ev_works_lantern'},
  kitchen:{3:'ev_week_kitchen'},tet:{3:'ev_week_tet'},appeal:{3:'ev_week_buckbeak'},pieces1:{0:'ev_week_flobber',1:'ev_week_niffler',2:'ev_week_sprout',3:'ev_week_valentine'},pieces2:{0:'ev_week_skrewt',1:'ev_week_bowtruckle'},
  w10:{0:'ev_week_gnomes',1:'ev_week_foal',2:'ev_week_cabbage',3:'ev_week_exam'},w14:{0:'ev_week_centaur',1:'ev_week_grawp',2:'ev_week_felix',3:'ev_week_luna'},
- w18:{0:'ev_week_maze',1:'ev_week_monsterbook',2:'ev_week_egg',3:'ev_week_rockcakes'},w22:{0:'ev_week_snargaluff',1:'ev_week_wedding',2:'ev_week_phoenix',3:'ev_week_worldcup'},w26:{0:'ev_week_burrow'}};
+ w18:{0:'ev_week_maze',1:'ev_week_monsterbook',2:'ev_week_egg',3:'ev_week_rockcakes'},w22:{0:'ev_week_snargaluff',1:'ev_week_wedding',2:'ev_week_phoenix',3:'ev_week_worldcup'},w26:{0:'ev_week_burrow'},grass:{}};
 // Things hidden in the garden (garden-week-ui.mjs hiddenArt): one 64 × 64 raster each, no catalogue row.
-const HIDDEN_FILE={w26:{1:'environment/week/hidden-luna.png',2:'environment/week/hidden-monsterbook.png'}};
-const SET=WEEK?{masters:'masters-items/week',prefix:'week',group:'Tuần lễ của bác Hagrid',revision:'authored-week-20261224-locked',preview:ONLY?'week-04-preview.png':'week-01-preview.png'}
+const HIDDEN_FILE={w26:{1:'environment/week/hidden-luna.png',2:'environment/week/hidden-monsterbook.png'},grass:{0:'environment/duty/grass-1.png',1:'environment/duty/grass-2.png'}};
+const RUN=process.argv[3]==='grass'?'grass':'week-04'; // names the receipt and the preview of a run with a third argument
+const SET=WEEK?{masters:'masters-items/week',prefix:'week',group:'Tuần lễ của bác Hagrid',revision:'authored-week-20261224-locked',preview:ONLY?`${RUN}-preview.png`:'week-01-preview.png'}
  :{masters:process.env.WORKS_MASTERS||'masters-items/works',prefix:'works',group:'Công trình chung',revision:'authored-works-20261122-locked',preview:'works-02-preview.png'};
 // Measured 22/11 on environment/layers/hut.png, fenceNE/NW, hagrid-farm-sign, ev_kitchen_corner (HD, alpha > 200).
 const TONE={chroma:0.05,lightness:0.46};
@@ -159,7 +160,7 @@ for(const [project,cells] of Object.entries(SHEETS)){
  }
 }
 const failed=receipt.filter(r=>r.edges?.some(e=>!e.passed));
-await write(`${WEEK?SET.masters:'masters-items/works'}/export-receipt${ONLY?'-week-04':''}.json`,JSON.stringify({method:'front base edges of the measured ground blocks, lowest opaque pixel per column, 4 px corner caps excluded: angle = residual to the exact ±0.5 line ≤ 1 native px; position = offset from the lock edge ≤ 2 native px',masters,frames:receipt},null,2)+'\n');
+await write(`${WEEK?SET.masters:'masters-items/works'}/export-receipt${ONLY?`-${RUN}`:''}.json`,JSON.stringify({method:'front base edges of the measured ground blocks, lowest opaque pixel per column, 4 px corner caps excluded: angle = residual to the exact ±0.5 line ≤ 1 native px; position = offset from the lock edge ≤ 2 native px',masters,frames:receipt},null,2)+'\n');
 console.log(receipt.filter(r=>r.edges?.length).map(r=>`${r.label.padEnd(26)} ${r.edges.map(e=>`angle ${e.maxPixelError} offset ${e.offset}`).join(' | ')} ${r.edges.every(e=>e.passed)?'ok':'FAIL'}`).join('\n'));
 if(failed.length){console.error(`${failed.length} cut(s) miss the lock: nothing written to the manifest. Redraw those cells.`);process.exit(1);}
 await write('decor-assets-manifest.json',JSON.stringify(manifest,null,2)+'\n');

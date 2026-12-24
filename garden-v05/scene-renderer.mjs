@@ -2354,7 +2354,11 @@ export async function createGarden(canvas, options = {}) {
       if (!plot || !plotIsVisible(state, plotIndex, logicalNow)) continue;
       const [cx, cy] = iso(...resolvedPlotPosition(plot)), x = Math.round(cx), y = Math.round(cy);
       objects.push({kind: 'fx', id: `grass:${plotIndex}`, xy: [x, y + 2], draw: (ctx) => {
-        for (const [dx, dy] of [[4, -13], [-20, -7], [22, -4], [-2, -3], [-28, 3], [12, 5], [-10, 8], [2, 14]]) options.grass.kit.drawWeeds(ctx, x + (plotIndex % 2 ? dx : -dx), y + dy, plotIndex * 3 + dx + 40);
+        const {grassTuft, drawWeeds} = options.grass.kit;
+        for (const [k, [dx, dy]] of [[6, -14], [-34, -2], [30, 1], [-4, 6], [8, 21]].entries()) { // back to front
+          const tuft = grassTuft(plotIndex + k), at = [x + (plotIndex % 2 ? dx : -dx), y + dy];
+          if (imageFor(tuft.file)) drawAsset(tuft, ...at); else drawWeeds(ctx, ...at, plotIndex * 3 + dx + 40);
+        }
       }});
     }
     // Mở rộng 2 A: toss gnomes wriggle half out of a visible plot (picked by the spot's seed, at a side corner so the

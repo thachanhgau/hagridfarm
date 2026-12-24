@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "73b320be2f03",
+  "revision": "911651824ecb",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -22252,6 +22252,26 @@
       "sha256": "2a91b7f1c6166a14a6b23b22cf9abfc2b5821932a79b08bdf15172692272ab94"
     },
     {
+      "source": "environment/duty/grass-1.png",
+      "file": "runtime-webp/environment/duty/grass-1.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 684,
+      "bytes": 414,
+      "sourceSha256": "e0f030516a4809a93958a5f2a1fcbf96ca181b7a10f13e50e9812e1b233e6ce1",
+      "sha256": "f8ab17c41df7836f8fbb390f52841ed4b71b0ca2247815791f0498129d5235a5"
+    },
+    {
+      "source": "environment/duty/grass-2.png",
+      "file": "runtime-webp/environment/duty/grass-2.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 621,
+      "bytes": 374,
+      "sourceSha256": "4122cea0e202d4b8c761cb31b399548ee8dbb56b27f6c27711d86c55ab253c28",
+      "sha256": "dae21be7421184a7c41b12b15acac207d44b6227e173766ac72c4800689777bf"
+    },
+    {
       "source": "environment/edge/orchard-arch.png",
       "file": "runtime-webp/environment/edge/orchard-arch.webp",
       "width": 124,
@@ -26514,6 +26534,11 @@
       "sha256": "204dd308cb6925f55f9a7246fdc6060ce2d157af6eef848a44e791a65ae55700"
     },
     {
+      "file": "decor-assets/hd/204f2e8439607fb78c189135.webp",
+      "bytes": 3546,
+      "sha256": "204f2e8439607fb78c1891351c0c242e5d44cb618ccbd14f9d3a05c856fe717e"
+    },
+    {
       "file": "decor-assets/hd/2052bc2a7b13f96db6c59e0e-atlas.webp",
       "bytes": 17374,
       "sha256": "2052bc2a7b13f96db6c59e0eacb1b650acc90abd0a0cf4e5cec4667e6f26fee9"
@@ -28442,6 +28467,11 @@
       "file": "decor-assets/hd/50a927e29eebc79cd967bc7c.webp",
       "bytes": 59706,
       "sha256": "50a927e29eebc79cd967bc7c1bba82ce070204ba42c969eb1ec60c52beb703fb"
+    },
+    {
+      "file": "decor-assets/hd/50b1434326c11573e0658e22.webp",
+      "bytes": 3026,
+      "sha256": "50b1434326c11573e0658e22c78dd2578062dfa1362606a48515b6607fcba22f"
     },
     {
       "file": "decor-assets/hd/50ba1bea07bc1c12dee08667.webp",
@@ -35725,11 +35755,11 @@
     }
   ],
   "totals": {
-    "converted": 2526,
-    "existingWebp": 2088,
-    "originalBytes": 39323554,
-    "webpBytes": 33557848,
-    "savedBytes": 5765706,
+    "converted": 2528,
+    "existingWebp": 2090,
+    "originalBytes": 39331431,
+    "webpBytes": 33565208,
+    "savedBytes": 5766223,
     "savedPercent": 14.66
   }
 }

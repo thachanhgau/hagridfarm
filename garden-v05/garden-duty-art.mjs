@@ -31,6 +31,9 @@ export function drawWeeds(ctx,x,y,seed=0){
  }
 }
 
+// «Cỏ sau mưa»: the drawn tuft (docs/codex-briefs/grass.md), two shapes; drawWeeds stands in until it has loaded.
+export const grassTuft=seed=>({file:`environment/duty/grass-${seed%2+1}.png`,width:64,height:64,pivotX:32,pivotY:52,noSnowCap:true});
+
 // The Codex ma lùm (build-elf-art.mjs 'ma-lum', 80 × 80 frames, feet at the pivot): deferred, so it loads the first
 // time a gnome shows; drawGnome stands in until it has.
 export const GNOME_FRAME={width:80,height:80,pivotX:40,pivotY:76,noSnowCap:true};

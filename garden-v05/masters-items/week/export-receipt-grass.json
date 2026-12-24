@@ -1,0 +1,53 @@
+{
+  "method": "front base edges of the measured ground blocks, lowest opaque pixel per column, 4 px corner caps excluded: angle = residual to the exact ±0.5 line ≤ 1 native px; position = offset from the lock edge ≤ 2 native px",
+  "masters": [
+    {
+      "file": "masters-items/week/week-grass.png",
+      "sha256": "cf6d118f6438c7db746059088651bfe8b0da77483f5420c2f305fcb7e6ffb3da"
+    }
+  ],
+  "frames": [
+    {
+      "label": "Bụi cỏ, dáng một",
+      "tone": {
+        "scale": 0.85,
+        "shift": -0.04
+      },
+      "file": "environment/duty/grass-1.png",
+      "width": 64,
+      "height": 64,
+      "pivotX": 32,
+      "pivotY": 52,
+      "bounds": {
+        "x": 14,
+        "y": 25,
+        "w": 35,
+        "h": 31
+      },
+      "sha256": "e0f030516a4809a93958a5f2a1fcbf96ca181b7a10f13e50e9812e1b233e6ce1",
+      "hd": "decor-assets/hd/204f2e8439607fb78c189135.webp",
+      "edges": []
+    },
+    {
+      "label": "Bụi cỏ, dáng hai",
+      "tone": {
+        "scale": 0.85,
+        "shift": -0.04
+      },
+      "file": "environment/duty/grass-2.png",
+      "width": 64,
+      "height": 64,
+      "pivotX": 32,
+      "pivotY": 52,
+      "bounds": {
+        "x": 12,
+        "y": 33,
+        "w": 38,
+        "h": 25
+      },
+      "sha256": "4122cea0e202d4b8c761cb31b399548ee8dbb56b27f6c27711d86c55ab253c28",
+      "hd": "decor-assets/hd/50b1434326c11573e0658e22.webp",
+      "edges": []
+    }
+  ]
+}
