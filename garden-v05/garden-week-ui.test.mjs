@@ -48,4 +48,5 @@ test("the kitchen elves' letter: praise as written, a scolding ends with what wa
  const last = {greeting: 'Thưa các cô các cậu,', signature: 'Gia tinh nhà bếp', paragraphs: ['Một.', 'Hai.'], missing: []};
  assert.deepEqual(elvesLetter(last, name).letter, {signature: 'Gia tinh nhà bếp', paragraphs: ['Một.', 'Hai.']});
  assert.equal(elvesLetter({...last, missing: [{item: 'oats', n: 199}, {item: 'lettuce', n: 40}]}, name).letter.paragraphs.at(-1), 'Còn thiếu: 199 Yến mạch, 40 Xà lách.');
+ assert.match(elvesLetter({...last, missing: [{item: 'oats', n: 5}]}).letter.paragraphs.at(-1), /^Còn thiếu: 5 /); // as the game calls it
 });

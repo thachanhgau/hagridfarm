@@ -732,13 +732,13 @@ function syncWorksLetter(){
  const own=!(currentStamps()?.count>0)&&gardenStorage.getItem(WORKS_LETTER_KEY)!==v.week;
  if(!elves&&!own)return;
  if(!loadWorksKit())return void setTimeout(syncWorksLetter,800);
- if(own)gardenStorage.setItem(WORKS_LETTER_KEY,v.week);
  loadWeekKit();if(worksLetterDue)return;worksLetterDue=true;
  const week=()=>own&&showHagridLetter(weekKit&&currentWeek()?weekKit.weekLetter(currentWeek()):worksKit.worksLetter(v));
  setTimeout(()=>{
-  worksLetterDue=false;if(document.querySelector('dialog[open]'))return; // the elves' letter waits for the next sync
+  worksLetterDue=false;if(document.querySelector('dialog[open]'))return; // another letter is open: wait for the next sync
+  if(own)gardenStorage.setItem(WORKS_LETTER_KEY,v.week);
   if(!elves)return week();
-  markGuide(mark);showHagridLetter({...worksKit.elvesLetter(last,id=>itemDisplayName(id,id)),onDone:week});
+  markGuide(mark);showHagridLetter({...worksKit.elvesLetter(last),onDone:week});
  },2400);
 }
 let worksLetterDue=false;
