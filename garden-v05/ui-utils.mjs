@@ -65,7 +65,7 @@ export function closeOnBackdrop(dialog,close=()=>dialog.close()){dialog.addEvent
 // Tải nhanh (đại tu Đợt 1, 24/12/2026): the trays build ~90 images before the garden's first frame, creature sheets of up
 // to 100 KB in a closed tray among them, and they took the line the ground was waiting on. mobile-game holds them until
 // that frame, then loads the shown ones, and the closed trays' once the garden's own art is in. An image built after
-// the first release loads at once, as always.
+// the first release loads at once, as always. The held ones come from the trays' pack (runtime-image-url.mjs).
 let heldImages=null,hiddenImages=[];
 export function holdImages(){heldImages=[];}
 export function releaseImages(shownOnly=false){
@@ -75,7 +75,7 @@ export function releaseImages(shownOnly=false){
   if(shownOnly&&!job.img.getClientRects().length)hiddenImages.push(job);else job.load();
  }
 }
-export function el(tag,attrs={},children=[]){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="text")e.textContent=v;else if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="disabled"||k==="hidden")e[k]=!!v;else if(tag==='img'&&k==='src'){const show=()=>{const set=hdSrcset(v,HD_ART,runtimeImageUrl);if(set)e.setAttribute('srcset',set);e.setAttribute(k,runtimeImageUrl(v));};const load=()=>{const pack=imagePack(v,globalThis.devicePixelRatio>1?'tray2':'tray1');if(pack)pack.then(()=>{if(!e.getAttribute('src'))show();});else show();};if(heldImages&&!String(v).startsWith('data:'))heldImages.push({img:e,load});else load();}else e.setAttribute(k,String(v));}for(const c of Array.isArray(children)?children:[children])if(c!==null&&c!==undefined)e.append(typeof c==="string"?document.createTextNode(c):c);return e;}
+export function el(tag,attrs={},children=[]){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="text")e.textContent=v;else if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="disabled"||k==="hidden")e[k]=!!v;else if(tag==='img'&&k==='src'){const show=()=>{const set=hdSrcset(v,HD_ART,runtimeImageUrl);if(set)e.setAttribute('srcset',set);e.setAttribute(k,runtimeImageUrl(v));};const load=()=>{const pack=imagePack(v,globalThis.devicePixelRatio>1?'tray2':'tray1');if(pack)pack.then(()=>{if(!e.getAttribute('src'))show();});else show();};if(heldImages&&!String(v).startsWith('data:'))heldImages.push({img:e,load});else show();}else e.setAttribute(k,String(v));}for(const c of Array.isArray(children)?children:[children])if(c!==null&&c!==undefined)e.append(typeof c==="string"?document.createTextNode(c):c);return e;}
 export const num=n=>{const v=Number(n);return Number.isFinite(v)?v.toLocaleString("vi-VN"):"0";};
 export function duration(ms){const seconds=Math.max(0,Math.ceil(ms/1000));if(!seconds)return"Sẵn sàng";const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60);return h>=24?`${Math.floor(h/24)}n ${h%24}g`:h?`${h}g ${String(m).padStart(2,"0")}p`:seconds>=600?`${m}p`:`${m}p ${String(seconds%60).padStart(2,"0")}s`;}
 // Server rule (functions/games/garden-action-core growthScale): faster below level 15, then half time for good
@@ -103,7 +103,7 @@ export function icon(items,id,stage=3,size=52){
  img.style.cssText=`width:${f.width*k}px;height:${f.height*k}px;left:${(size-b.w*k)/2-(a.x+b.x)*k}px;top:${(size-b.h*k)/2-(a.y+b.y)*k}px`;
  // A motion-atlas frame (a creature with no native-levels stills): its cell from the tray pack, else the whole sheet at
  // scale k, shifted to the frame.
- if(r){img.style.width=img.style.height='';img.style.maxWidth='none';img.onload=()=>{const cell=img.src.startsWith('data:');img.style.width=(cell?r.w:img.naturalWidth)*k+'px';img.style.height=(cell?r.h:img.naturalHeight)*k+'px';if(cell){img.style.left=(size-b.w*k)/2-b.x*k+'px';img.style.top=(size-b.h*k)/2-b.y*k+'px';}};}
+ if(r){img.style.width=img.style.height='';img.style.maxWidth='none';img.onload=()=>{const cell=(img.currentSrc||img.src).startsWith('data:');img.style.width=(cell?r.w:img.naturalWidth)*k+'px';img.style.height=(cell?r.h:img.naturalHeight)*k+'px';if(cell){img.style.left=(size-b.w*k)/2-b.x*k+'px';img.style.top=(size-b.h*k)/2-b.y*k+'px';}};}
  wrap.append(img);
  return wrap;
 }

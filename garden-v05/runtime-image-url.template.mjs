@@ -16,9 +16,9 @@ function start(file){
 }
 /** What to wait for before asking runtimeImageUrl for `source`: its pack (asked for on the first call), or null when it has
  * none or the pack is already in or lost. `kind`: 'scene' the garden's sprites, 'hd' their 2× files, 'tray1' and 'tray2'
- * the trays' icons for a 1× and a sharper screen. Never rejects. */
+ * the trays' icons for a 1× and a sharper screen. Never rejects. Without a page (tests, audits) there are no packs. */
 export function imagePack(source,kind='scene'){
- if(typeof source!=='string'||source.startsWith('data:'))return null;
+ if(typeof source!=='string'||source.startsWith('data:')||typeof document==='undefined')return null;
  const key=keyOf(source),row=rows.find(r=>r.kind===kind&&r.rule.test(key));if(!row)return null;
  const job=started.get(row.file)??start(row.file);
  return job.done?null:job.settled;
