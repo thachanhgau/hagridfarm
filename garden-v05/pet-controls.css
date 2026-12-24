@@ -110,3 +110,11 @@
 #gameShell #creatureHomes .home-cell.is-lifted{opacity:.35}
 #gameShell #creatureHomes .home-cell.is-drop{box-shadow:inset 0 0 0 3px #FFC36B}
 #gameShell #creatureHomes .home-ghost{position:fixed;left:0;top:0;z-index:10;pointer-events:none;transform:translate(-50%,-70%) scale(1.25);filter:drop-shadow(0 4px 0 #14262088)}
+/* Điện thoại dọc: hai tab một hàng riêng, số chỗ và ba nút xuống hàng dưới. Chung một hàng thì tab chỉ còn vài px. */
+@media (max-width:599px){
+ #playDock #creatureDock .pet-top{flex-wrap:wrap}
+ #playDock #creatureDock .pet-tabs{flex:1 1 100%}
+ #playDock #creatureDock .pet-tabs button{height:44px;min-height:44px}
+ #playDock #creatureDock .pet-top-end{flex:1 1 100%;margin:0}
+ #playDock #creatureDock .pet-top-end :is(button,#careAllButton){flex:1 1 auto;height:44px;min-height:44px;min-width:0;padding:0 4px;font-size:13px;white-space:nowrap}
+}

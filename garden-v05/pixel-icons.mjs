@@ -1277,19 +1277,6 @@ export function pixelIcon(name, scale = 2) {
  return el('img', {class: 'px-icon', src: iconUrl(name), alt: '', 'aria-hidden': 'true', width: size, height: size, 'data-icon': name, draggable: 'false'});
 }
 
-/** Which line of the plot is chosen, as a 3×3 mini plot (seed options button). */
-export function lineIconUrl(cells) {
- const on = new Set(cells), rows = Array.from({length: 16}, () => [...'................']);
- for (let i = 0; i < 9; i += 1) {
-  const x0 = 1 + (i % 3) * 5, y0 = 1 + Math.floor(i / 3) * 5;
-  for (let y = y0; y < y0 + 4; y += 1) for (let x = x0; x < x0 + 4; x += 1) {
-   const edge = x === x0 || y === y0 || x === x0 + 3 || y === y0 + 3;
-   rows[y][x] = on.has(i) ? (edge ? 'O' : 'Y') : (edge ? 'k' : 'b');
-  }
- }
- return 'data:image/svg+xml,' + encodeURIComponent(iconSvg(rows.map((r) => r.join(''))));
-}
-
 /**
  * Icon-first action button: [icon] short label, optional count badge (×3).
  * `text` stays the accessible name and tooltip, so the full sentence is never lost.

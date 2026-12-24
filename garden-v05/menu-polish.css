@@ -28,23 +28,6 @@ html,body{font-family:var(--gp-body)}
 
 /* ---- 1. Top HUD & Camera column: double-beveled engraved brass medallions & pills ---- */
 #gameShell .hud button{font-family:var(--gp-body)}
-#gameShell .hud-btn>.px-icon,#gameShell .camera-tools button:not(.tutorial-skip)>.px-icon{
- border:2px solid #B49A66;
- background:radial-gradient(circle at 32% 26%,#3F6A45 0%,#24483F 58%,#142620 100%);
- box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(245,214,154,.38),inset 0 -3px 0 #142620,0 3px 0 rgba(20,38,32,.92),0 6px 14px rgba(20,38,32,.55);
- transition:transform .08s cubic-bezier(0.2,0,0,1),border-color .14s cubic-bezier(0.2,0,0,1),box-shadow .14s cubic-bezier(0.2,0,0,1);
-}
-#gameShell #menuButton>.px-icon{border-color:#E7AE73}
-#gameShell .hud-btn:active>.px-icon,#gameShell .camera-tools button:not(.tutorial-skip):active>.px-icon{
- transform:translateY(2px);
- box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(245,214,154,.32),inset 0 -1px 0 #142620,0 1px 0 rgba(20,38,32,.92);
-}
-@media (hover:hover) and (pointer:fine){
- #gameShell .hud-btn:hover>.px-icon,#gameShell .camera-tools button:not(.tutorial-skip):hover>.px-icon{
-  border-color:#F5D69A;
-  box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(232,240,237,.46),inset 0 -3px 0 #142620,0 3px 0 rgba(20,38,32,.92),0 6px 16px rgba(20,38,32,.62);
- }
-}
 
 /* Precision Level Medallion with 12-o'clock brass pip jewel */
 #gameShell .hud .hud-level{
@@ -95,18 +78,10 @@ html,body{font-family:var(--gp-body)}
 }
 
 /* Ruby pixel notification dot & chamfered gold count tags */
-#gameShell .hud-dot{
- width:10px;height:10px;background:#C75B4B;border:2px solid #231F2E;
- box-shadow:inset 1px 1px 0 #FFC36B,0 0 0 1px #F5D69A,0 2px 0 #142620;
-}
-#gameShell .hud-count,#gameShell .goal-count{
+#gameShell .goal-count{
  flex:none;min-width:20px;height:18px;padding:0 4px;border:2px solid #231F2E;background:#FFC36B;color:#231F2E;
  box-shadow:inset 0 1px 0 #E8F0ED,0 2px 0 #142620;
  font-family:var(--gp-display);font-weight:700;font-variant-numeric:tabular-nums;line-height:14px;
-}
-#gameShell .hud-label{
- font-family:var(--gp-body);font-weight:700;color:#F5D69A;
- text-shadow:0 1px 0 #231F2E,0 2px 4px #142620;
 }
 #gameShell .duty-chip,#gameShell .weather-chip{
  font-family:var(--gp-body);
@@ -119,8 +94,7 @@ html,body{font-family:var(--gp-body)}
  #gameShell .hud .hud-res .res:first-of-type,#gameShell .hud .hud-res .res:last-of-type{padding:0}
  #gameShell .hud .hud-res .res:not([hidden]) ~ .res:not([hidden]){border-left:0;box-shadow:none}
  #gameShell .goal-count{min-width:18px;height:16px;padding:0 3px;border-width:1px;line-height:14px}
- /* Keep toasts clear of the right-hand camera medallion column on phones */
- #gameShell #toast{left:10px;right:60px;max-width:none;transform:none}
+ #gameShell #toast{left:10px;right:10px;max-width:none;transform:none}
 }
 @media (max-width:359px){
  #gameShell .hud .hud-res{gap:3px;padding:0 5px 0 4px}
@@ -129,7 +103,7 @@ html,body{font-family:var(--gp-body)}
 
 /* ---- 2. Floating Emerald Field-Kit Dock: double-beveled brass, corner rivets, clean scrim ---- */
 #gameShell #playDock{font-family:var(--gp-body)}
-#gameShell #playDock .dock,#gameShell #playDock .crop-context{
+#gameShell #playDock .dock{
  border:2px solid #B49A66;border-radius:4px;
  background:
   linear-gradient(#F5D69A,#B49A66) 4px 4px/4px 4px no-repeat,
@@ -139,12 +113,12 @@ html,body{font-family:var(--gp-body)}
   rgba(20,38,32,.96);
  box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(245,214,154,.24),inset 0 -3px 0 rgba(20,38,32,.98),0 4px 0 rgba(20,38,32,.92),0 12px 26px rgba(20,38,32,.62);
 }
-#gameShell #playDock .dock:before,#gameShell #playDock .crop-context:before{
+#gameShell #playDock .dock:before{
  inset:3px 3px auto;
  background:linear-gradient(90deg,rgba(20,38,32,.96) 0%,rgba(20,38,32,.84) 48%,rgba(20,38,32,.46) 100%),var(--dock-scene,url('./v24-art/weather-clear.webp')) center 55%/cover;
  opacity:.88;
 }
-#gameShell #playDock .dock:after,#gameShell #playDock .crop-context:after{
+#gameShell #playDock .dock:after{
  top:-5px;left:calc(50% - 4px);width:8px;height:8px;
  background:#FFC36B;border:2px solid #231F2E;
  box-shadow:inset 1px 1px 0 #E8F0ED;
@@ -156,15 +130,15 @@ html,body{font-family:var(--gp-body)}
  background:radial-gradient(ellipse at 50% 66%,rgba(176,189,103,.34),transparent 68%),linear-gradient(145deg,#24483F,#142620);
  box-shadow:inset 0 0 0 2px #231F2E,inset 0 3px 0 rgba(113,147,75,.36),0 3px 0 #142620;
 }
-#gameShell #playDock .seed-caption strong,#gameShell #playDock .context-copy strong,#gameShell #playDock .pet-heading strong,#gameShell #playDock .decor-dock-copy strong{
+#gameShell #playDock .seed-caption strong,#gameShell #playDock .pet-heading strong,#gameShell #playDock .decor-dock-copy strong{
  font-family:var(--gp-display);font-weight:700;color:#F5D69A;text-shadow:0 2px 0 #231F2E;
 }
-#gameShell #playDock .seed-caption>span,#gameShell #playDock .context-copy>span,#gameShell #playDock .stat{
+#gameShell #playDock .seed-caption>span,#gameShell #playDock .stat{
  font-family:var(--gp-body);color:#D6D8BF;font-variant-numeric:tabular-nums;
 }
 
 /* Brushed-gold tactile pixel CTA (replaces harsh 52%/53% plastic shine band) */
-#gameShell #playDock .primary,#gameShell #playDock #plantButton,#gameShell #playDock .work-controls .primary,#gameShell #playDock .work-jobs .work-claim,#gameShell #playDock #creatureDock .pet-actions .primary,#gameShell #playDock :is(#pondDock,#orchardDock) .pond-action.primary{
+#gameShell #playDock .primary,#gameShell #playDock .work-controls .primary,#gameShell #playDock .work-jobs .work-claim,#gameShell #playDock #creatureDock .pet-actions .primary,#gameShell #playDock :is(#pondDock,#orchardDock) .pond-action.primary{
  border:2px solid #231F2E;border-radius:3px;
  background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%);
  box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -3px 0 #C97952,0 3px 0 #231F2E,0 5px 12px rgba(20,38,32,.48);
@@ -193,18 +167,15 @@ html,body{font-family:var(--gp-body)}
 }
 
 /* Secondary dock keys (options grid, water boost, pond/orchard tools) */
-#gameShell #playDock #seedOptionsButton,#gameShell #playDock #creatureOptionsButton,#gameShell #playDock #dockBoost,#gameShell #playDock #contextOptions,#gameShell #playDock .work-controls button:not(.primary),#gameShell #playDock #pondDock .pond-tool,#gameShell #playDock #orchardDock .orchard-tool{
+#gameShell #playDock #creatureOptionsButton,#gameShell #playDock .work-controls button:not(.primary),#gameShell #playDock #pondDock .pond-tool,#gameShell #playDock #orchardDock .orchard-tool{
  border:2px solid #231F2E;border-radius:3px;
  background:linear-gradient(180deg,#24483F 0%,#142620 100%);
  box-shadow:inset 0 2px 0 rgba(180,154,102,.32),inset 0 -3px 0 #142620,0 2px 0 #231F2E;
  color:#F5D69A;
  transition:transform .08s cubic-bezier(0.2,0,0,1),background-color .12s cubic-bezier(0.2,0,0,1);
 }
-#gameShell #playDock #seedOptionsButton:active:not(:disabled),#gameShell #playDock #dockBoost:active:not(:disabled),#gameShell #playDock #contextOptions:active:not(:disabled){
- transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(180,154,102,.3),0 1px 0 #231F2E;
-}
 @media (hover:hover) and (pointer:fine){
- #gameShell #playDock #seedOptionsButton:hover:not(:disabled),#gameShell #playDock #dockBoost:hover:not(:disabled),#gameShell #playDock #contextOptions:hover:not(:disabled),#gameShell #playDock #pondDock .pond-tool:hover:not(:disabled),#gameShell #playDock #orchardDock .orchard-tool:hover:not(:disabled){
+ #gameShell #playDock #pondDock .pond-tool:hover:not(:disabled),#gameShell #playDock #orchardDock .orchard-tool:hover:not(:disabled){
   background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%);
  }
 }
@@ -234,7 +205,6 @@ html,body{font-family:var(--gp-body)}
   linear-gradient(#F5D69A,#F5D69A) 100% 100%/6px 2px no-repeat,
   linear-gradient(#F5D69A,#F5D69A) 100% 100%/2px 6px no-repeat;
 }
-#gameShell #playDock .chip-time{font-family:var(--gp-display);font-weight:700;font-variant-numeric:tabular-nums}
 
 /* Synchronize Nuôi, Hồ & Vườn cây with the same refined craft (keeping compact layouts intact) */
 #gameShell #playDock #creatureDock .pet-tabs{
@@ -268,146 +238,11 @@ html,body{font-family:var(--gp-body)}
 #gameShell #playDock #creatureDock #petProgress::-moz-progress-bar{background:#FFC36B}
 
 /* ---- 3. Bottom Diamond-Medallion Brass Tool Belt: crisp pixel SVG diamonds + brass clasp ---- */
-.dock-collapsed #gameShell #playDock{max-width:540px}
-#gameShell #playDock .dock-rail{
- width:min(100%,540px);
- border:2px solid #B49A66;border-radius:4px;
- background:
-  linear-gradient(#F5D69A,#B49A66) 4px 4px/4px 4px no-repeat,
-  linear-gradient(#F5D69A,#B49A66) calc(100% - 4px) 4px/4px 4px no-repeat,
-  linear-gradient(#B49A66,#735044) 4px calc(100% - 4px)/4px 4px no-repeat,
-  linear-gradient(#B49A66,#735044) calc(100% - 4px) calc(100% - 4px)/4px 4px no-repeat,
-  repeating-linear-gradient(0deg,rgba(245,214,154,.03) 0 1px,transparent 1px 4px),
-  linear-gradient(180deg,#24483F 0%,#142620 100%);
- box-shadow:0 0 0 2px #231F2E,inset 0 2px 0 rgba(245,214,154,.26),inset 0 -3px 0 #142620,0 4px 0 rgba(20,38,32,.92),0 10px 24px rgba(20,38,32,.6);
-}
-#gameShell #playDock .dock-rail:before,#gameShell #playDock .dock-rail:after{display:none}
-#gameShell #playDock .tools{padding:5px 10px 5px 8px;margin-right:54px;gap:4px}
-#gameShell #playDock .tool{font-family:var(--gp-body);flex:1 0 48px;min-width:48px}
-#gameShell #playDock .tool:before{
- top:3px;left:calc(50% - 20px);width:40px;height:40px;
- border:0;box-shadow:none;transform:none;
- background:var(--mp-dia-idle) center/contain no-repeat;
- image-rendering:pixelated;
- transition:transform .12s cubic-bezier(0.2,0,0,1);
-}
-@media (hover:hover) and (pointer:fine){
- #gameShell #playDock .tool:hover:not(:disabled):before{
-  background:var(--mp-dia-hover) center/contain no-repeat;
-  transform:translateY(-2px);
- }
-}
-#gameShell #playDock .tool:focus-visible:before{
- background:var(--mp-dia-hover) center/contain no-repeat;
-}
-#gameShell #playDock .tool[aria-pressed=true]:before{
- top:1px;
- background:var(--mp-dia-active) center/contain no-repeat;
- box-shadow:none;transform:translateY(-2px);
- filter:drop-shadow(0 3px 0 #142620);
-}
-#gameShell #playDock .tool .tool-glyph{
- filter:drop-shadow(0 2px 0 rgba(20,38,32,.85));
- transition:transform .12s cubic-bezier(0.2,0,0,1);
-}
-#gameShell #playDock .tool:not([aria-pressed=true]) .tool-glyph{transform:translateY(-5px)}
-#gameShell #playDock .tool[aria-pressed=true] .tool-glyph{transform:translateY(-7px)}
-#gameShell #playDock .tool>span:not(.tool-glyph){
- bottom:1px;font-family:var(--gp-body);font-size:10.5px;font-weight:700;white-space:nowrap;color:#D6D8BF;
- text-shadow:0 1px 0 #231F2E,0 2px 3px #142620;
-}
-#gameShell #playDock .tool[aria-pressed=true]>span:not(.tool-glyph){color:#FFC36B}
-#gameShell #playDock .tool b{
- top:-1px;right:1px;border:2px solid #231F2E;border-radius:0;
- background:#FFC36B;color:#231F2E;
- box-shadow:inset 0 1px 0 #E8F0ED,0 2px 0 #142620;
- font-family:var(--gp-display);font-weight:700;font-variant-numeric:tabular-nums;line-height:13px;
-}
 
 /* Tactile brass clasp toggle on the right end of the rail */
-#gameShell #playDock .dock-toggle{
- top:13px;right:6px;width:38px;min-width:38px;height:44px;min-height:44px;
- border:2px solid #231F2E;border-radius:3px;
- background:linear-gradient(180deg,#24483F 0%,#142620 100%);
- box-shadow:inset 0 2px 0 rgba(245,214,154,.28),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
- color:#F5D69A;
- transition:transform .08s cubic-bezier(0.2,0,0,1);
-}
-#gameShell #playDock .dock-toggle:focus-visible{outline:2px solid #F5D69A;outline-offset:1px}
-#gameShell #playDock .dock-toggle:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(245,214,154,.24),0 1px 0 #231F2E}
-
-@media (max-width:540px){
- #gameShell #playDock .tools:after{content:'';flex:0 0 8px}
-}
-@media (max-width:480px){
- #gameShell #playDock .tools{
-  padding:5px 8px;margin-right:52px;gap:3px;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 10px),transparent 100%);
-  mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 10px),transparent 100%);
- }
- #gameShell #playDock .tools .tool{min-width:46px;flex:0 0 46px;padding:0}
- #gameShell #playDock .tool:before{width:36px;height:36px;left:calc(50% - 18px);top:4px}
- #gameShell #playDock .tool[aria-pressed=true]:before{top:2px}
- #gameShell #playDock .tool>span:not(.tool-glyph){font-size:9.5px;letter-spacing:-.02em}
- #gameShell #playDock .dock-toggle{right:6px;width:38px;min-width:38px}
-}
-@media (max-height:450px) and (orientation:landscape){
- #gameShell #playDock .tool:before{width:34px;height:34px;left:calc(50% - 17px);top:3px;scale:1}
- #gameShell #playDock .dock-toggle{top:8px}
-}
 
 /* ---- 4. Fix & polish Menu «Khu vườn» ([data-view=menu]): restore floating pixel diamond medallions ---- */
-#gameShell #panel[data-view=menu] .garden-menu{
- gap:10px 6px;padding:12px 4px;
-}
-#gameShell #panel[data-view=menu] .garden-menu:before{
- border:1.5px dashed rgba(245,214,154,.3);
-}
-#gameShell #panel[data-view=menu] .garden-menu-art{
- transform:none;
- border:2px solid #B49A66;padding:5px;background:#142620;
- box-shadow:0 0 0 2px #231F2E,0 8px 20px rgba(20,38,32,.65);
-}
-#gameShell #panel[data-view=menu] .garden-menu-art:after{
- inset:5px;border:1px solid rgba(245,214,154,.35);
-}
-#gameShell #panel[data-view=menu] .garden-menu-seal{
- transform:none;border:2px solid #231F2E;background:#C75B4B;
- box-shadow:inset 0 2px 0 #ED8A45,inset 0 -3px 0 #874056,0 3px 0 #231F2E;
-}
 /* Override game-panels.css generic green button fill so medallions orbit cleanly around the garden art */
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node{
- border:0;border-radius:0;background:transparent;box-shadow:none;
- min-height:92px;padding:4px 2px;gap:8px;
- color:#F5D69A;font:700 12.5px/1.2 var(--gp-body);text-shadow:0 1px 0 #231F2E;
-}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node:active{
- transform:none;box-shadow:none;
-}
-#gameShell #panel[data-view=menu] .garden-menu-medal{
- width:58px;height:58px;border:0;box-shadow:none;transform:none;
- background:var(--mp-dia-idle) center/contain no-repeat;image-rendering:pixelated;
- transition:transform .12s cubic-bezier(0.2,0,0,1);
-}
-#gameShell #panel[data-view=menu] .garden-menu-medal svg,#gameShell #panel[data-view=menu] .garden-menu-medal .px-icon{
- transform:none;width:30px;height:30px;filter:drop-shadow(0 2px 0 rgba(20,38,32,.85));
-}
-@media (hover:hover) and (pointer:fine){
- #gameShell #panel[data-view=menu] .garden-menu-node:hover .garden-menu-medal{
-  background:var(--mp-dia-active) center/contain no-repeat;
-  box-shadow:none;transform:translateY(-2px);filter:drop-shadow(0 4px 0 #142620);
- }
-}
-#gameShell #panel[data-view=menu] .garden-menu-node:focus-visible .garden-menu-medal{
- background:var(--mp-dia-active) center/contain no-repeat;box-shadow:none;
-}
-#gameShell #panel[data-view=menu] .garden-menu-node:active .garden-menu-medal{
- transform:translateY(2px);
-}
-#gameShell #panel[data-view=menu] .garden-menu-label{
- padding:2px 8px;border:1px solid rgba(180,154,102,.35);background:rgba(20,38,32,.86);
- box-shadow:0 2px 0 rgba(35,31,46,.75);color:#F5D69A;
-}
 
 /* ---- 5. Panel Header Craft (shared across Cửa hàng, Lễ hội, Kho & game popovers) ---- */
 #gameShell :is(#panel,.store-popover,.owl-letter) .popover-heading{
@@ -426,7 +261,7 @@ html,body{font-family:var(--gp-body)}
  font:800 17px/1.15 var(--gp-display);
 }
 #gameShell :is(#panel,.store-popover,.owl-letter) .gp-close{
- width:40px;height:40px;min-width:40px;min-height:40px;border-radius:4px;
+ width:44px;height:44px;min-width:44px;min-height:44px;border-radius:4px;
  border:1.5px solid #D99B66;
  background:linear-gradient(180deg,#B94A3E 0%,#7B2F2C 100%);
  box-shadow:inset 0 1px 0 rgba(255,220,180,.28),0 2px 0 #1A0F10;
@@ -2173,7 +2008,7 @@ html,body{font-family:var(--gp-body)}
  #gameShell :is(#panel,.store-popover) .gp-stepper .gp-step{width:36px;min-width:36px}
  #gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action){min-height:40px;height:40px}
  #gameShell #panel .inv-card-action{min-height:40px !important;height:40px}
- #gameShell :is(#panel,.owl-letter) .creature-seg>button{min-height:38px;height:38px}
+ #gameShell :is(#panel,.owl-letter) .creature-seg>button{min-height:44px;height:44px}
  #gameShell #panel .decor-tiles .gp-tile-actions>button{min-height:38px;height:38px}
  #gameShell #panel .decor-tiles .gp-tile-actions>button.icon-btn:not(.has-text){flex:0 0 38px;width:38px;min-width:38px}
  #gameShell #panel .build-acts>button,#gameShell #panel .creature-cell>button:last-child{min-height:38px;height:38px}
@@ -2250,56 +2085,6 @@ html,body{font-family:var(--gp-body)}
 }
 
 /* Plant dock row-2 batch actions («Gieo cả thửa» + «Gieo cả vườn») */
-#gameShell #playDock .seed-batch-actions{
- padding:4px 0 6px 8px;
- border-left:1px solid rgba(180,154,102,.32);
-}
-#gameShell #playDock #fillPlotButton:after,#gameShell #playDock #plantAllButton:after{
- inset:2px;
-}
-#gameShell #playDock #plantAllButton{
- border-color:#231F2E;
- background:linear-gradient(180deg,#71934B 0%,#3F6A45 55%,#24483F 100%);
- color:#F5D69A;
- text-shadow:0 1px 0 #231F2E;
- box-shadow:inset 0 2px 0 #B0BD67,inset 0 -3px 0 #142620,0 3px 0 #231F2E,0 4px 10px rgba(20,38,32,.48);
-}
-#gameShell #playDock #plantAllButton:after{
- border-color:rgba(255,195,107,.44);
-}
-#gameShell #playDock #plantAllButton:active:not(:disabled){
- transform:translateY(2px);
- box-shadow:inset 0 1px 0 #B0BD67,inset 0 -1px 0 #142620,0 1px 0 #231F2E;
-}
-#gameShell #playDock #plantAllButton.is-vip-locked{
- background:linear-gradient(180deg,#735044 0%,#4A3C2C 100%);
- color:#F5D69A;
- box-shadow:inset 0 2px 0 rgba(245,214,154,.3),inset 0 -3px 0 #231F2E,0 3px 0 #231F2E,0 4px 10px rgba(20,38,32,.48);
-}
-#gameShell #playDock #plantAllButton.is-vip-locked:after{
- border-color:rgba(245,214,154,.24);
-}
-#gameShell #playDock #plantAllButton.is-vip-locked:active:not(:disabled){
- box-shadow:inset 0 1px 0 rgba(245,214,154,.28),inset 0 -1px 0 #231F2E,0 1px 0 #231F2E;
-}
-#gameShell #playDock #plantAllButton .visual-slot{
- background:none;border:0;box-shadow:none;border-radius:0;flex:none;pointer-events:none;margin:0;
-}
-#gameShell #playDock #plantAllButton.is-vip-locked .visual-slot{
- opacity:.92;
-}
-#gameShell #playDock #plantAllButton .vip-lock-pip{
- position:absolute;top:3px;right:3px;width:12px;height:12px;margin:0;z-index:2;
- filter:drop-shadow(0 1px 0 #231F2E);
-}
-@media(max-width:440px){
- #gameShell #playDock .seed-batch-actions{padding:4px 0 6px 6px}
- #gameShell #playDock #plantAllButton .visual-slot{width:20px!important;height:20px!important}
-}
-@media(max-height:450px) and (orientation:landscape){
- #gameShell #playDock .seed-batch-actions{padding-top:3px;padding-bottom:3px}
- #gameShell #playDock #plantAllButton .visual-slot{width:18px!important;height:18px!important}
-}
 
 /* «Gieo cả vườn» multi-crop dialog */
 #gameShell :is(#owlLetter,.owl-letter).sow-all-sheet{
@@ -2717,19 +2502,6 @@ dialog.orchard-brew-modal .brew-go:disabled{opacity:.48;filter:saturate(.4);curs
 @media (prefers-reduced-motion:reduce){
  dialog.orchard-shake-modal .shake-stage.is-shaking .shake-tree-img,
  dialog.orchard-shake-modal .shake-drop{animation:none}
- #gameShell .hud-btn>.px-icon,#gameShell .camera-tools button>.px-icon,#gameShell .hud .hud-level,
- #gameShell .hud .hud-res,#gameShell .hud .next-goal,#gameShell #playDock .primary,
- #gameShell #playDock .tool:before,#gameShell #playDock .tool .tool-glyph,#gameShell #playDock .dock-toggle,
- #gameShell #panel[data-view=menu] .garden-menu-medal,
- #gameShell :is(#panel,.store-popover) .store-card.gp-tile,
- #gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action),
- #gameShell #panel .inv-card,#gameShell #panel .decor-tiles>.gp-tile,
- #gameShell #owlLetter .owl-quest-card.gp-tile,#gameShell .trade-sheet .trade-cell,
- #gameShell :is(#panel,.owl-letter) .creature-seg>button{transition:none}
+ #gameShell .hud .hud-level,#gameShell .hud .hud-res,#gameShell .hud .next-goal,#gameShell #playDock .primary,#gameShell :is(#panel,.store-popover) .store-card.gp-tile,#gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action),#gameShell #panel .inv-card,#gameShell #panel .decor-tiles>.gp-tile,#gameShell #owlLetter .owl-quest-card.gp-tile,#gameShell .trade-sheet .trade-cell,#gameShell :is(#panel,.owl-letter) .creature-seg>button{transition:none}
 }
-.motion-paused #gameShell .hud-btn>.px-icon,.motion-paused #gameShell #playDock .tool:before,
-.motion-paused #gameShell #panel[data-view=menu] .garden-menu-medal,
-.motion-paused #gameShell :is(#panel,.store-popover) .store-card.gp-tile,
-.motion-paused #gameShell #panel .inv-card,#gameShell #panel .decor-tiles>.gp-tile,
-.motion-paused #gameShell #owlLetter .owl-quest-card.gp-tile,
-.motion-paused #gameShell .trade-sheet .trade-cell{transition:none}
+.motion-paused #gameShell :is(#panel,.store-popover) .store-card.gp-tile,.motion-paused #gameShell #panel .inv-card,#gameShell #panel .decor-tiles>.gp-tile,.motion-paused #gameShell #owlLetter .owl-quest-card.gp-tile,.motion-paused #gameShell .trade-sheet .trade-cell{transition:none}

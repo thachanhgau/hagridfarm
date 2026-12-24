@@ -18,7 +18,7 @@
 #gameShell .store-overlay .store-popover .popover-heading{position:static;flex:none;margin:0 -12px}
 @media (max-width:480px){#gameShell .store-overlay .store-popover .popover-heading{margin:0 -8px}}
 #gameShell :is(#panel,.store-popover,.owl-letter) .popover-heading:not(.mood-head) h2{padding:6px 14px;border:1.5px solid #C69A48;border-radius:3px;background:linear-gradient(180deg,#4D3728 0%,#2E2019 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.28),0 2px 0 #140F0C;color:#FBE3A6;font:800 17px/1.15 var(--gp-display);clip-path:none}
-#gameShell :is(#panel,.store-popover,.owl-letter) .gp-close{width:40px;height:40px;min-width:40px;min-height:40px;border:1.5px solid #D99B66;border-radius:4px;background:linear-gradient(180deg,#B94A3E 0%,#7B2F2C 100%);box-shadow:inset 0 1px 0 rgba(255,220,180,.28),0 2px 0 #1A0F10}
+#gameShell :is(#panel,.store-popover,.owl-letter) .gp-close{width:44px;height:44px;min-width:44px;min-height:44px;border:1.5px solid #D99B66;border-radius:4px;background:linear-gradient(180deg,#B94A3E 0%,#7B2F2C 100%);box-shadow:inset 0 1px 0 rgba(255,220,180,.28),0 2px 0 #1A0F10}
 #gameShell :is(#panel,.store-popover,.owl-letter) button:focus-visible{outline:2px solid #FFF0C2;outline-offset:2px}
 #gameShell :is(#panel,.store-popover,.owl-letter) button:disabled:not(.setting-card):not(.affinity-pet):not(.gnome-card){border:1px solid #284038;border-radius:4px;background:#101D19;box-shadow:none;color:#738E84;opacity:.82;cursor:default}
 #gameShell :is(#panel,.store-popover,.owl-letter) .gp-state{border:1px solid #35564A;border-radius:4px;background:#0E1D17;color:#A9C3B7;font:700 11.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
@@ -27,7 +27,7 @@
 #gameShell :is(#panel,.store-popover,.owl-letter) .gp-tab{border:1.5px solid #2B493E;border-radius:5px;background:#0F1F1A;box-shadow:none;color:#A8C2B7;transition:background-color .12s ease,border-color .12s ease,color .12s ease,transform .08s ease}
 #gameShell :is(#panel,.store-popover,.owl-letter) .gp-tab[aria-selected="true"],#gameShell :is(#panel,.store-popover,.owl-letter) .gp-tab[aria-pressed="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.3);color:#1C140A;transform:none}
 #gameShell :is(#panel,.owl-letter) :is(.soil-guide-seg,.creature-seg){gap:4px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
-#gameShell :is(#panel,.owl-letter) :is(.soil-guide-seg,.creature-seg)>button{min-height:36px;padding:5px 8px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12.5px/1.15 var(--gp-body);transition:background-color .14s ease,color .14s ease,transform .08s ease}
+#gameShell :is(#panel,.owl-letter) :is(.soil-guide-seg,.creature-seg)>button{min-height:44px;padding:5px 8px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12.5px/1.15 var(--gp-body);transition:background-color .14s ease,color .14s ease,transform .08s ease}
 #gameShell :is(#panel,.owl-letter) :is(.soil-guide-seg,.creature-seg)>button:active{transform:scale(.98);box-shadow:none}
 #gameShell :is(#panel,.owl-letter) :is(.soil-guide-seg,.creature-seg)>button[aria-selected="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.35);color:#1C140A}
 #gameShell :is(#panel,.owl-letter) :is(.journey-xp-bar,.gp-meter,.progress){height:6px;border:1px solid #264238;border-radius:999px;background:#0B1713}
@@ -375,48 +375,11 @@
 
 /* ---- Menu «Khu vườn» — Wizarding RPG Hub (Hero Panorama + Categorized Engraved Cards) ---- */
 #gameShell #panel[data-view=menu]{max-width:560px;background:linear-gradient(180deg,#182B24 0%,#0E1B16 100%)}
-#gameShell #panel[data-view=menu] .garden-menu{display:grid;grid-template-columns:1fr;grid-template-rows:auto;gap:12px;padding:4px 2px 10px}
-#gameShell #panel[data-view=menu] .garden-menu:before{display:none}
-#gameShell #panel[data-view=menu] .garden-menu-art{position:relative;grid-column:1;grid-row:auto;width:100%;height:132px;margin:0;padding:0;overflow:hidden;border:2px solid #C6A052;background:#101E19;box-shadow:0 0 0 2px #1C1724,0 10px 24px rgba(0,0,0,.55)}
-#gameShell #panel[data-view=menu] .garden-menu-art:after{inset:4px;border:1px solid rgba(245,214,154,.28);background:none;pointer-events:none}
-#gameShell #panel[data-view=menu] .garden-menu-art img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.92) contrast(1.04)}
-#gameShell #panel[data-view=menu] .garden-menu-hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,18,.08) 0%,rgba(12,22,18,.32) 48%,rgba(11,20,16,.94) 100%);pointer-events:none}
-#gameShell #panel[data-view=menu] .garden-menu-hero-bar{position:absolute;left:10px;right:10px;bottom:8px;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
-#gameShell #panel[data-view=menu] .garden-menu-seal{position:static;width:36px;height:36px;flex:none;display:grid;place-items:center;border:2px solid #1E1722;background:#B94A3E;box-shadow:inset 0 2px 0 #E8875A,inset 0 -3px 0 #752E37,0 2px 0 #141019}
-#gameShell #panel[data-view=menu] .garden-menu-hero-copy{display:grid;gap:1px;min-width:0}
-#gameShell #panel[data-view=menu] .garden-menu-hero-copy strong{color:#FFF1C9;font:700 14px/1.2 var(--gp-display);text-shadow:0 1px 0 #141019;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#gameShell #panel[data-view=menu] .garden-menu-hero-copy small{color:#C9B68E;font:600 11.5px/1.2 var(--gp-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#gameShell #panel[data-view=menu] .garden-menu-hero-lvl{padding:4px 10px;border:1.5px solid #D9B05B;background:#261E14;color:#FFE49E;font:700 12px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,240,194,.22),0 2px 0 #141019;white-space:nowrap}
-#gameShell #panel[data-view=menu] .garden-menu-section{display:grid;gap:6px}
-#gameShell #panel[data-view=menu] .garden-menu-sec-head{display:flex;align-items:center;gap:8px;padding:0 2px}
-#gameShell #panel[data-view=menu] .garden-menu-sec-head span{color:#C8AE7B;font:700 11px/1.2 var(--gp-body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-#gameShell #panel[data-view=menu] .garden-menu-sec-head:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(198,160,82,.42),rgba(198,160,82,.05))}
-#gameShell #panel[data-view=menu] .garden-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node{grid-column:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:92px;padding:9px 6px 8px;border:1.5px solid #35584B;border-radius:4px;background:linear-gradient(180deg,#1D382F 0%,#12241E 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14),0 3px 0 #0B1612;text-align:center;transition:background-color .14s ease,border-color .14s ease,transform .08s ease}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node.is-tone-warm{border-color:#6D5B3B;background:linear-gradient(180deg,#253328 0%,#16221C 100%)}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node.is-tone-gold{border-color:#C69A48;background:linear-gradient(180deg,#302717 0%,#1B1812 100%);box-shadow:inset 0 1px 0 rgba(255,229,158,.24),0 3px 0 #0E0B07}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node.is-tone-slate{border-color:#3A4F4D;background:linear-gradient(180deg,#1A2D2B 0%,#121F1E 100%)}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-node:active{transform:scale(.98);box-shadow:inset 0 1px 0 rgba(245,214,154,.1),0 1px 0 #0B1612}
-@media (hover:hover) and (pointer:fine){
- #gameShell #panel[data-view=menu] .garden-menu .garden-menu-node:hover{border-color:#DFB664;background:linear-gradient(180deg,#27483D 0%,#183028 100%)}
- #gameShell #panel[data-view=menu] .garden-menu .garden-menu-node.is-tone-gold:hover{border-color:#F5CF7E;background:linear-gradient(180deg,#3C311B 0%,#221D14 100%)}
- #gameShell #panel[data-view=menu] .garden-menu-node:hover .garden-menu-medal{transform:none;filter:none}
-}
-#gameShell #panel[data-view=menu] .garden-menu-medal{width:46px;height:46px;flex:none}
-#gameShell #panel[data-view=menu] .garden-menu-medal svg,#gameShell #panel[data-view=menu] .garden-menu-medal .px-icon{width:24px;height:24px}
-#gameShell #panel[data-view=menu] .garden-menu-copy{display:grid;gap:2px;width:100%}
-#gameShell #panel[data-view=menu] .garden-menu-label{padding:0;border:0;background:transparent;box-shadow:none;color:#F8E7BE;font:700 12.5px/1.2 var(--gp-body);text-shadow:0 1px 0 #141019;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gameShell #panel[data-view=menu] .garden-menu-sub{color:#9BB8AC;font:500 10.5px/1.2 var(--gp-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:460px){
- #gameShell #panel[data-view=menu] .garden-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #gameShell #panel[data-view=menu] .garden-menu .garden-menu-node{flex-direction:row;justify-content:flex-start;text-align:left;min-height:62px;padding:7px 9px;gap:9px}
- #gameShell #panel[data-view=menu] .garden-menu-art{height:114px}
-}
 
 /* ---- «Bí rợ bự chảng» — Hero, Pixel-Icon Feed Cards & Sculpted Championship Stage ---- */
 #gameShell :is(#panel,.owl-letter).pumpkin-guide{background:linear-gradient(180deg,#172B24 0%,#0E1B16 100%);border:2px solid #B59049;border-radius:4px}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .soil-guide-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:2px 0 10px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .soil-guide-seg>button{min-height:36px;padding:5px 8px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12.5px/1.15 var(--gp-body);transition:background-color .14s ease,color .14s ease,transform .08s ease}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .soil-guide-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:2px 0 10px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .soil-guide-seg>button{min-height:44px;padding:5px 4px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12.5px/1.15 var(--gp-body);transition:background-color .14s ease,color .14s ease,transform .08s ease}
 #gameShell :is(#panel,.owl-letter).pumpkin-guide .soil-guide-seg>button:active{transform:scale(.98);box-shadow:none}
 #gameShell :is(#panel,.owl-letter).pumpkin-guide .soil-guide-seg>button[aria-selected="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.35);color:#1C140A}
 @media (hover:hover) and (pointer:fine){
@@ -552,18 +515,12 @@
 #gameShell #seedOptions .seed-cfg-row :is(.direction-buttons,.line-buttons){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:0;padding:3px;border:1px solid #233D34;border-radius:4px;background:#0B1612}
 #gameShell #seedOptions.owl-letter .seed-cfg-row button{min-height:32px;padding:4px 6px;border:1px solid transparent;border-radius:3px;background:transparent;box-shadow:none;color:#BDD2C8;font:700 12px/1.1 var(--gp-body);font-variant-numeric:tabular-nums;transition:background-color .12s ease,color .12s ease,transform .08s ease}
 #gameShell #seedOptions.action-sheet.owl-letter .seed-cfg-row button[aria-pressed="true"],#gameShell #seedOptions.action-sheet.owl-letter .seed-cfg-row button.active{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);color:#1E150A;box-shadow:inset 0 1px 0 rgba(255,250,230,.55)}
-#gameShell #seedOptions .sheet-care-head{margin:0 0 6px;color:#C8AE7B;font:700 11px/1.2 var(--gp-body);letter-spacing:.06em;text-transform:uppercase}
 #gameShell #seedOptions .sheet-care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;padding:0;border:0}
-#gameShell #seedOptions .sheet-care button{min-height:40px;padding:6px 10px;border:1.5px solid #3A5E50;border-radius:4px;background:linear-gradient(180deg,#1F3D33 0%,#142821 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14),0 3px 0 #0B1612;color:#F5E6C4;font:700 12.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;transition:border-color .14s ease,transform .08s ease}
+#gameShell #seedOptions .sheet-care button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 8px;border:1.5px solid #3A5E50;border-radius:4px;background:linear-gradient(180deg,#1F3D33 0%,#142821 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14),0 3px 0 #0B1612;color:#F5E6C4;font:700 12.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;transition:border-color .14s ease,transform .08s ease}
 #gameShell #seedOptions .sheet-care button:active:not(:disabled){transform:scale(.98);box-shadow:0 1px 0 #0B1612}
 #gameShell #seedOptions .sheet-care button:disabled{opacity:.46;box-shadow:none}
-#gameShell #seedOptions .sheet-care :is(#boostButton,#springButton,#premium-spring_rain){border-color:#4B8FA8;background:linear-gradient(180deg,#193A46 0%,#102630 100%);color:#C7EEFF}
-#gameShell #seedOptions .sheet-care #premium-felix_felicis{border-color:#C99B44;background:linear-gradient(180deg,#362B16 0%,#211A0E 100%);color:#FFE69E}
-#gameShell #seedOptions .sheet-care #soilGuideButton{grid-column:1 / -1;min-height:34px;border:1px solid #314E44;background:#101F1A;box-shadow:none;color:#A8C3B8;font:600 12px/1.2 var(--gp-body)}
 @media (hover:hover) and (pointer:fine){
  #gameShell #seedOptions .sheet-care button:hover:not(:disabled){border-color:#E2B866}
- #gameShell #seedOptions .sheet-care :is(#boostButton,#springButton,#premium-spring_rain):hover:not(:disabled){border-color:#84D0EB}
- #gameShell #seedOptions .sheet-care #soilGuideButton:hover{border-color:#7E6A44;color:#F2DFB4}
 }
 
 /* ---- «ACP bác Hagrid» (#saleAcp) — Wizarding Brass & Deep-Pine HPH Console ---- */
@@ -679,7 +636,7 @@
 #gameShell :is(#panel,.owl-letter).gnome-guide .popover-heading{margin:0 -14px 12px;padding:10px 12px 10px 14px;background:linear-gradient(180deg,#12241D 0%,#0D1A15 100%);border-bottom:1.5px solid #4A402A;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 #gameShell :is(#panel,.owl-letter).gnome-guide .popover-heading h2{padding:6px 14px;border:1.5px solid #C69A48;border-radius:3px;background:linear-gradient(180deg,#4D3728 0%,#2E2019 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.28),0 2px 0 #140F0C;color:#FBE3A6;font:800 17px/1.15 var(--gp-display);clip-path:none}
 #gameShell :is(#panel,.owl-letter).gnome-guide .soil-guide-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 12px;padding:4px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
-#gameShell :is(#panel,.owl-letter).gnome-guide .soil-guide-seg>button{min-height:36px;padding:5px 10px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12.5px/1.15 var(--gp-body);transition:background-color .14s ease,color .14s ease,transform .08s ease}
+#gameShell :is(#panel,.owl-letter).gnome-guide .soil-guide-seg>button{min-height:44px;padding:5px 10px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12.5px/1.15 var(--gp-body);transition:background-color .14s ease,color .14s ease,transform .08s ease}
 #gameShell :is(#panel,.owl-letter).gnome-guide .soil-guide-seg>button:active{transform:scale(.98);box-shadow:none}
 #gameShell :is(#panel,.owl-letter).gnome-guide .soil-guide-seg>button[aria-selected="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 6px rgba(0,0,0,.35);color:#1C140A}
 @media (hover:hover) and (pointer:fine){
@@ -831,26 +788,11 @@
 #gameShell .guide-card .guide-title{color:#F6DA93;font:700 11px/1.2 var(--gp-body);letter-spacing:.06em;text-transform:uppercase;margin:0 0 3px}
 #gameShell .guide-card .guide-line{margin:0 0 9px;color:#E7F2EC;font:500 12.5px/1.42 var(--gp-body)}
 #gameShell .guide-card .guide-actions{display:flex;justify-content:flex-end;gap:7px}
-#gameShell .guide-card button{min-height:32px;padding:5px 12px;border:1.5px solid #416557;border-radius:5px;background:linear-gradient(180deg,#1F3D33 0%,#142821 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14);color:#F5E5BF;font:700 12px/1.1 var(--gp-body);cursor:pointer}
+#gameShell .guide-card button{min-height:44px;padding:5px 12px;border:1.5px solid #416557;border-radius:5px;background:linear-gradient(180deg,#1F3D33 0%,#142821 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.14);color:#F5E5BF;font:700 12px/1.1 var(--gp-body);cursor:pointer}
 #gameShell .guide-card button.primary{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
 #gameShell .guide-card button:active{transform:scale(.98)}
 
 /* ---- Menu Quick Showcase Bar («Khoe vườn» + «Đặt tên vườn») ---- */
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#gameShell #panel[data-view=menu] .garden-menu button.garden-menu-quick-btn{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 11px;border:1.5px solid #9D793B;border-radius:5px;background:linear-gradient(180deg,#25281B 0%,#151D17 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.18),0 3px 0 #0B1511;color:#FAF0D4;text-align:left;cursor:pointer;transition:border-color .14s ease,background-color .14s ease,transform .08s ease}
-#gameShell #panel[data-view=menu] .garden-menu button.garden-menu-quick-btn.is-showcase{border-color:#D8A64D;background:linear-gradient(135deg,#332A16 0%,#1A2D24 72%);box-shadow:inset 0 1px 0 rgba(255,235,178,.28),0 3px 0 #0D0B07}
-#gameShell #panel[data-view=menu] .garden-menu button.garden-menu-quick-btn:active{transform:scale(.98);box-shadow:0 1px 0 #0B1511}
-@media (hover:hover) and (pointer:fine){
- #gameShell #panel[data-view=menu] .garden-menu button.garden-menu-quick-btn:hover{border-color:#F0C564}
-}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-quick-ico{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1.5px solid #7C633A;border-radius:5px;background:#0F1E18}
-#gameShell #panel[data-view=menu] .garden-menu button.garden-menu-quick-btn.is-showcase .garden-menu-quick-ico{border-color:#E5B95C;background:#241D11}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-quick-copy{display:grid;gap:2px;min-width:0}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-quick-copy strong{color:#FFE5A4;font:700 13px/1.2 var(--gp-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gameShell #panel[data-view=menu] .garden-menu .garden-menu-quick-copy small{color:#A9C3B7;font:500 11px/1.2 var(--gp-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:460px){
- #gameShell #panel[data-view=menu] .garden-menu .garden-menu-quick{grid-template-columns:1fr}
-}
 
 /* ---- «Đặt tên khu vườn» Dialog (#gardenRenameDialog) ---- */
 #gameShell #gardenRenameDialog.owl-letter.rename-dialog{width:min(460px,calc(100vw - 18px));border:2px solid #B59049;border-radius:5px;background:linear-gradient(180deg,#172B24 0%,#0E1B16 100%);box-shadow:0 22px 54px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,232,175,.18);padding:0 14px 16px}

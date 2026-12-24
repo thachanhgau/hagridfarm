@@ -36,7 +36,7 @@ function compactOwlReward(reward={}){
  return parts.join(' · ')||'Quà';
 }
 
-export function setupWizardUI({E,items,getState,getSelection,getRenderer,getReady,run,message,panels,camera,setMode,focusPlot,onGrantOwlReward,onClaimDailyQuest,onClaimGrandChest,onClaimBonusChest,onCare,getLetterGift}) {
+export function setupWizardUI({E,items,getState,getSelection,getRenderer,getReady,run,message,panels,camera,setMode,focusPlot,onGrantOwlReward,onClaimDailyQuest,onClaimGrandChest,onClaimBonusChest,getLetterGift}) {
  let letterRoute=null,letterOpenedOnce=false;
  const letter=$('owlLetter');
 
@@ -59,7 +59,7 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
   else if(route==='tour'||route==='visit')panels.show('tour');
   else if(route==='postcard')panels.show('postcard');
   else if(route==='events')panels.show('events');
-  else{setMode('plant');camera.focusPlot();}
+  else{setMode(null);camera.focusPlot();}
  }
 
  const meter=(done,target,label)=>el('div',{class:'gp-meter',role:'progressbar','aria-label':label,'aria-valuemin':'0','aria-valuemax':String(target),'aria-valuenow':String(Math.min(done,target))},[el('span',{style:`width:${Math.min(100,Math.round(done/target*100))}%`})]);
@@ -188,7 +188,7 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
   }else if(isGardener){
    $('letterBody').replaceChildren(el('p',{text:'Hagrid: Ghé vườn nhé, những người bạn nhỏ đang chờ.'}));
    $('letterAction').textContent='Về vườn';
-   letterRoute=()=>{setMode('plant');camera.focusPlot();};
+   letterRoute=()=>{setMode(null);camera.focusPlot();};
   }else{
    // A one-time gift (mission back-pay) sits above the daily quests until it is taken.
    $('letterBody').replaceChildren(...[getLetterGift?.(()=>openLetter('owl')),renderOwlQuestsSection()].filter(Boolean));
@@ -205,23 +205,23 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
  $('contextAction').onclick=()=>{
   const state=getState(),selection=getSelection(),context=cropContext(state,selection,E,E.nowFor(state,Date.now()));
   if(!getReady())return;
-  if(context.ready.length){const cells=[...context.ready],plotIndex=selection.selectedPlot;return run(s=>E.harvest(s,plotIndex,cells,Date.now()),'Đã gặt cây chín trên hàng.',{action:'harvest',plotIndex,cells});}
-  // mobile-game careCells: the server «care» (records the owl-quest care action too).
-  return onCare?.(context.occupied);
+  const cells=[...context.ready],plotIndex=selection.selectedPlot;
+  return run(s=>E.harvest(s,plotIndex,cells,Date.now()),'Đã gặt cây chín trên hàng.',{action:'harvest',plotIndex,cells});
  };
  function refresh(){
   syncMailBadge();
   const state=getState(),selection=getSelection(),now=E.nowFor(state,Date.now()),context=cropContext(state,selection,E,now);
-  const showing=selection.mode==='plant'&&context.occupied.length>0;
-  // One plant dock: a planted row swaps only the caption and the main button, so the seed tray never jumps.
-  $('plantButton').hidden=showing;$('contextAction').hidden=!showing;
-  if(!showing){delete $('plantDock').dataset.crop;return;}
+  // One tray: free rows get the seeds; a planted row that was tapped gets its care (ripe: only «Gặt»).
+  const care=selection.mode==='plant'&&!selection.sowing&&context.occupied.length>0,ripe=care&&context.ready.length>0;
+  $('plantDock').classList.toggle('is-care',care);
+  for(const id of ['seedTray','seedOptionsButton','plantButton'])$(id).hidden=care;
+  if(care)$('fillPlotButton').hidden=$('plantAllButton').hidden=true;
+  $('rowNote').hidden=!care;$('contextAction').hidden=!ripe;$('cropCareButton').hidden=!care||ripe;
+  if(!care)return;
   const species=[...new Set(context.occupied.map(i=>state.plots[selection.selectedPlot].slots[i].species))];
-  $('plantDock').dataset.crop=context.first.species;
   $('seedName').textContent=species.map(id=>E.CROP[id].label).join(' · ');
-  const detail=context.ready.length?context.ready.length+' cây chín':'Đang lớn · còn '+duration(context.remaining);
-  $('seedTime').replaceChildren(el('span',{class:'stat',title:detail,'aria-label':detail},[pixelIcon(context.ready.length?'harvest':'clock',1),context.ready.length?String(context.ready.length):duration(context.remaining)]));
-  setAction($('contextAction'),context.ready.length?{icon:'harvest',label:'Gặt',count:'×'+context.ready.length,text:'Gặt ×'+context.ready.length+' cây chín'}:{icon:'care',label:'Chăm',text:'Chăm cây'});
+  $('seedTime').textContent='Thửa '+(selection.selectedPlot+1)+(ripe?' · '+context.ready.length+' cây chín':' · còn '+duration(context.remaining));
+  if(ripe)setAction($('contextAction'),{icon:'harvest',label:'Gặt ×'+context.ready.length,text:'Gặt '+context.ready.length+' cây chín'});
   $('contextAction').disabled=!getReady();
  }
  return {

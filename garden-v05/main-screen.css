@@ -1,0 +1,82 @@
+/* Màn chính: hàng trên, thanh dưới đáy, khay gieo, tấm «Thêm» (đại tu 24/12/2026, Đợt 5, phương án A).
+   Dưới đáy mỗi lúc chỉ có một thứ (main-screen-ui.mjs): thanh, một khay, hoặc tấm «Thêm». */
+#gameShell{--ms-ink:#231F2E;--ms-dark:#142620;--ms-leaf:#24483F;--ms-brass:#B49A66;--ms-cream:#F5D69A;--ms-gold:#FFC36B;--ms-tile:#0a171266;
+ --ms-side:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));--ms-bottom:max(10px,env(safe-area-inset-bottom))}
+#mainBar[hidden],#moreSheet[hidden],#playDock[hidden],#plantDock[hidden]{display:none}
+#mainBar,#moreSheet,#plantDock{border:2px solid var(--ms-brass);border-radius:6px;background:linear-gradient(var(--ms-leaf),var(--ms-dark));
+ box-shadow:0 0 0 2px var(--ms-ink),inset 0 2px #f5d69a42,inset 0 -3px var(--ms-dark),0 6px 18px #14262099}
+#mainBar,#moreSheet{position:absolute;z-index:5;left:var(--ms-side);right:var(--ms-side);bottom:var(--ms-bottom);margin:0 auto}
+#mainBar button,#moreSheet button,#plantDock button{position:relative;margin:0;border:0;background:none;box-shadow:none;color:var(--ms-cream);
+ font:700 11px/1.2 var(--gp-body,"Be Vietnam Pro",sans-serif);white-space:nowrap;text-shadow:none;transform:none;filter:none;animation:none}
+#mainBar button[hidden],#moreSheet button[hidden],#plantDock [hidden]{display:none}
+#mainBar button:focus-visible,#moreSheet button:focus-visible,#plantDock button:focus-visible{outline:2px solid #fff0c2;outline-offset:-2px}
+#mainBar .px-icon,#moreSheet .px-icon,#plantDock .px-icon{flex:none;image-rendering:pixelated}
+#mainBar b,#moreSheet b{position:absolute;top:3px;right:4px;padding:1px 4px;border-radius:0;background:var(--ms-gold);color:var(--ms-ink);font-size:10px;line-height:13px}
+#mainBar b[hidden],#moreSheet b:is([hidden],:empty){display:none}
+#gameShell .news-dot{display:none;position:absolute;top:5px;left:calc(50% + 10px);width:10px;height:10px;background:#C75B4B;border:2px solid var(--ms-ink);box-shadow:0 0 0 1px var(--ms-cream)}
+#gameShell :is(#menuButton.has-news,.has-claimable,#owlMailButton:not(.mail-read))>.news-dot{display:block}
+
+/* Thanh dưới đáy */
+#mainBar{display:flex;height:64px;max-width:520px}
+#mainBar button{flex:1 1 0;min-width:44px;height:100%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#mainBar button+button::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:#f5d69a1f}
+#mainBar .bar-art{display:grid;place-items:center;width:32px;height:32px}
+#mainBar .is-idle{color:#A6B1AE}
+#mainBar .is-idle .px-icon{opacity:.55}
+
+/* Khay gieo. Các khay khác giữ mặt của mình, chỉ thêm nút «Xong» ở góc. */
+#gameShell #playDock[data-tray=plant]{width:min(760px,calc(100% - 16px));max-width:none}
+#gameShell #playDock[data-tray=plant]:has(>.is-care){width:min(420px,calc(100% - 16px))}
+#gameShell #plantDock{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:6px}
+#seedTray{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+#seedTray::-webkit-scrollbar{display:none}
+#seedTray button{flex:none;width:64px;height:68px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:4px;background:var(--ms-tile);font-size:10px;font-weight:500}
+#seedTray button[aria-pressed=true]{background:#3F6A45;box-shadow:inset 0 0 0 2px var(--ms-gold);font-weight:700}
+#seedTray button:disabled{opacity:.5}
+#seedTray .seed-label{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#seedTray :is(.seed-count,.seed-tired){position:absolute;top:4px;right:4px;padding:1px 4px;background:var(--ms-gold);color:var(--ms-ink);font-weight:700;font-size:10px;line-height:13px}
+#seedTray .seed-tired{right:auto;left:4px;background:#C75B4B;color:#fff}
+#seedTray .seed-count.is-none{background:#41465C;color:#D6D8BF}
+#sowRow{display:flex;gap:6px;justify-content:center}
+#sowRow button{flex:none;height:48px;min-width:44px;padding:0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:4px;background:var(--ms-tile)}
+#sowRow button:disabled{opacity:.5}
+#sowRow .px-icon{width:24px;height:24px}
+#sowRow button.primary{flex:1;flex-direction:row;gap:4px;font-size:13px;color:var(--ms-ink);background:linear-gradient(var(--ms-cream),var(--ms-gold) 48%,#E7AE73);box-shadow:inset 0 2px #E8F0ED,inset 0 -3px #C97952}
+#sowRow button.primary:disabled{opacity:1;color:#D6D8BF;background:#41465C;box-shadow:none}
+#sowRow .vip-lock-pip{position:absolute;top:2px;right:2px;width:16px;height:16px}
+#plantDock.is-care #sowRow{flex-wrap:wrap}
+#plantDock.is-care #sowRow button{flex:1 1 72px}
+#plantDock.is-care #sowRow .primary{flex:2 1 150px}
+#rowNote{display:flex;gap:6px;margin:0;padding:2px 4px 0;color:var(--ms-cream);font:700 12px/1.3 var(--gp-body,"Be Vietnam Pro",sans-serif)}
+#rowNote #seedName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rowNote #seedTime{flex:none;font-weight:500}
+#trayDone{position:absolute;z-index:2;right:10px;bottom:100%;height:44px;min-width:72px;margin:0;padding:0 14px;border:2px solid var(--ms-brass);border-bottom:0;border-radius:6px 6px 0 0;
+ background:var(--ms-leaf);box-shadow:0 0 0 2px var(--ms-ink);color:var(--ms-cream);font:700 12px/1 var(--gp-body,"Be Vietnam Pro",sans-serif)}
+#trayDone[hidden]{display:none}
+
+/* Tấm «Thêm» */
+#moreSheet{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:560px;padding:8px}
+#moreSheet .more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#moreSheet .more-grid button{height:64px;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:4px;background:var(--ms-tile)}
+#moreSheet .more-grid button:disabled{opacity:.5}
+#moreSheet .more-grid b{top:4px}
+#moreSheet .news-dot{top:6px;left:calc(50% + 12px)}
+#moreSheet .more-row{display:flex;gap:6px}
+#moreSheet .more-row button{flex:1;height:44px;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:4px;background:var(--ms-tile)}
+#moreSheet .more-row .px-icon{width:24px;height:24px}
+#moreSheet .more-row button:disabled{opacity:.5}
+#moreSheet .more-row .more-close{flex:0 0 72px;background:#8B4A3F}
+
+@media (hover:hover){#mainBar button:hover,#moreSheet .more-grid button:hover,#moreSheet .more-row button:hover:not(.more-close,:disabled),#sowRow button:hover:not(.primary,:disabled),#seedTray button:hover:not([aria-pressed=true],:disabled){background-color:#f5d69a1f}}
+@media (max-width:370px){#sowRow button.primary .px-icon{display:none}#moreSheet .more-row button{padding:0 2px}#moreSheet .more-row .px-icon{width:16px;height:16px}#moreSheet .more-row .more-close{flex-basis:56px}}
+@media (min-width:600px){
+ #gameShell #playDock[data-tray=plant]:has(>.is-care){width:min(720px,calc(100% - 16px))}
+ #plantDock.is-care #sowRow{flex-wrap:nowrap}
+ #mainBar button,#moreSheet button,#plantDock button{font-size:12px}
+ #seedTray button{font-size:10px}
+ #mainBar button{min-width:72px}
+ #sowRow button{min-width:72px;padding:0 8px}
+ #sowRow button.primary{flex:0 0 150px}
+}
+/* Điện thoại nằm ngang: tấm «Thêm» trải ngang cho vừa bề cao. */
+@media (max-height:450px){#moreSheet{max-width:760px}#moreSheet .more-grid{grid-template-columns:repeat(7,minmax(0,1fr))}#moreSheet .more-grid button{height:56px}}

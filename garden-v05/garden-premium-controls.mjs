@@ -21,8 +21,8 @@ export function refreshPremiumControls({snapshot,state,species,now,ready,items})
   const used=usage&&(typeof usage.used==='object'?usage.used[species]||0:usage.used);
   control.hidden=count<1;
   control.disabled=!ready||count<1||!validTarget||(usage&&used>=usage.cap);
-  // Pet controls keep their icon/label nodes; crop controls keep the original text format.
-  if(!control.closest('#petCareTools'))control.textContent=control.dataset.label+' ×'+count;
+  // Pet controls keep their own count node; crop controls end with their label.
+  if(!control.closest('#petCareTools'))control.lastChild.textContent=control.dataset.label+' ×'+count;
   control.title=control.dataset.label+(['prime_meal','pen_feast'].includes(id)&&!validTarget?' · chỉ dùng khi bé đang ăn':'')+(usage?' · hôm nay '+used+'/'+usage.cap:'')
    +(id==='felix_felicis'&&felixUntil>Date.now()?' · đang có hiệu lực đến '+new Date(felixUntil).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'');
  }

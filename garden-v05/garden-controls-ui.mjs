@@ -1,22 +1,15 @@
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.15';
-import {$,button,el,icon,visualItemIcon} from './ui-utils.mjs?v=27.1.15';
-import {V24_ART} from './v24-visuals.mjs?v=27.1.15';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.15';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.14';
+import {$,el,icon,visualItemIcon} from './ui-utils.mjs?v=27.1.14';
+import {V24_ART} from './v24-visuals.mjs?v=27.1.14';
 
-export function setupGardenControls({items,onSettings,getWeather}){
+export function setupGardenControls({items,getWeather}){
  const labels={sowTool:'Gieo hạt',harvestTool:'Gặt tất cả cây chín',creatureTool:'Nuôi sinh vật',craftTool:'Chế biến',buildTool:'Xây dựng & Trang trí'};
  for(const [id,label] of Object.entries(labels)){
   const control=$(id);control.title=label;control.setAttribute('aria-label',label);
-  control.querySelector('.tool-glyph')?.setAttribute('aria-hidden','true');
  }
- for(const [id,species,stage] of [['creatureTool','puffskein',3]]){
-  $(id).querySelector('.tool-glyph').replaceChildren(icon(items,species,stage,28));
- }
- const settings=button('',onSettings,{id:'settingsButton','aria-label':'Cài đặt',title:'Cài đặt',class:'camera-settings'});
- settings.append(pixelIcon('settings'));
- document.querySelector('.camera-tools').append(settings);
+ $('creatureTool').querySelector('.bar-art').replaceChildren(icon(items,'puffskein',3,28));
 
- const portraits=['plant','craft','build'].map(kind=>{
+ const portraits=['craft','build'].map(kind=>{
   const dock=kind==='build'?$('buildWorkPane')||$('buildDock'):$(`${kind}Dock`);
   if(!dock)return null;
   const portrait=el('div',{class:'dock-portrait','aria-hidden':'true',hidden:true});
@@ -30,8 +23,7 @@ export function setupGardenControls({items,onSettings,getWeather}){
   if(weather!==lastWeather){$('playDock').style.setProperty('--dock-scene',`url("${runtimeImageUrl(V24_ART[weather]||V24_ART.clear)}")`);lastWeather=weather;}
   for(const entry of portraits){
    const selected=entry.dock.querySelector('.item-tray [aria-pressed="true"]');
-   // A planted row shows its crop in the same dock (wizard-ui sets data-crop).
-   const id=entry.dock.dataset.crop||selected?.getAttribute('data-id')||null;
+   const id=selected?.getAttribute('data-id')||null;
    if(!id){
     if(entry.lastId!==null||entry.portrait.childNodes.length)entry.portrait.replaceChildren();
     entry.lastId=null;
@@ -44,8 +36,7 @@ export function setupGardenControls({items,onSettings,getWeather}){
     continue;
    }
    const source=selected?.querySelector('.visual-slot, .sprite-icon, .tray-glyph');
-   const isLargeSprite=entry.kind==='plant'||entry.kind==='creature';
-   const preview=isLargeSprite?icon(items,id,3,64):entry.kind==='build'?visualItemIcon(items,id,{size:56}):source?.cloneNode(true);
+   const preview=entry.kind==='build'?visualItemIcon(items,id,{size:56}):source?.cloneNode(true);
    if(!preview){
     entry.lastId=id;
     entry.portrait.replaceChildren();
