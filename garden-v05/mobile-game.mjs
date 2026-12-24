@@ -724,8 +724,24 @@ function weekGo(route,id){if(route==='contracts'){openEndgame('contracts');retur
 const weekPanel={kit:loadWeekKit,act:weekAct,ctx:({act,leave})=>({items,act,letter:showHagridLetter,inventory:()=>state.inventory||{},works:currentWorks,level:state.level,now:wallet.snapshot?.serverNow??Date.now(),
  creature:(id,size)=>icon(items,id,3,size),go:(route,id)=>{leave();weekGo(route,id);}})};
 // Monday's letter: once a week per member, after the garden shows. In a themed week it is the theme's (one letter, not two).
-function syncWorksLetter(){const v=currentWorks();if(!v||!loaded||activeTourSnapshot||currentStamps()?.count>0||gardenStorage.getItem(WORKS_LETTER_KEY)===v.week)return;/* the first action of the week stamps it; after that the letter stays in the frame («Thư») */if(!loadWorksKit())return void setTimeout(syncWorksLetter,800);
- gardenStorage.setItem(WORKS_LETTER_KEY,v.week);loadWeekKit();setTimeout(()=>{if(!document.querySelector('dialog[open]'))showHagridLetter(weekKit&&currentWeek()?weekKit.weekLetter(currentWeek()):worksKit.worksLetter(v));},2400);}
+// The first action of the week stamps it; after that the letter stays in the frame («Thư»). The kitchen elves' letter about
+// last week (snapshot.lastWorks) comes before it, once an account: its seen mark is a guide mark, kept by the server.
+function syncWorksLetter(){
+ const v=currentWorks();if(!v||!loaded||activeTourSnapshot)return;
+ const last=wallet.snapshot?.lastWorks,mark=last&&`kitchen-${last.week}`,elves=Boolean(last)&&!guideDoneSet().has(mark);
+ const own=!(currentStamps()?.count>0)&&gardenStorage.getItem(WORKS_LETTER_KEY)!==v.week;
+ if(!elves&&!own)return;
+ if(!loadWorksKit())return void setTimeout(syncWorksLetter,800);
+ if(own)gardenStorage.setItem(WORKS_LETTER_KEY,v.week);
+ loadWeekKit();if(worksLetterDue)return;worksLetterDue=true;
+ const week=()=>own&&showHagridLetter(weekKit&&currentWeek()?weekKit.weekLetter(currentWeek()):worksKit.worksLetter(v));
+ setTimeout(()=>{
+  worksLetterDue=false;if(document.querySelector('dialog[open]'))return; // the elves' letter waits for the next sync
+  if(!elves)return week();
+  markGuide(mark);showHagridLetter({...worksKit.elvesLetter(last,id=>itemDisplayName(id,id)),onDone:week});
+ },2400);
+}
+let worksLetterDue=false;
 const pumpkinGnomeHint=()=>message('Giữ con ma lùm đang lảng vảng cạnh bồn bí, kéo tay quay một vòng rồi thả để đuổi nó.');
 // Khung Floo where it is won (Bí rợ box, Sổ khách quý): the same setHagridFlooFrame as the list in «Việc của bác Hagrid».
 const flooFrame={state:key=>{const v=wallet?.snapshot?.flooFrames,f=v?.frames?.find(x=>x.key===key);return f?{unlocked:!!f.unlocked,worn:v.worn===key,label:f.label}:null;},

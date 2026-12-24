@@ -42,3 +42,10 @@ test('letter and receipts', () => {
  assert.equal(weekReceiptText({op: 'claimChest', chest: 3, reward: {label: '2 Nước phép'}}), 'Mở rương: 2 Nước phép');
  assert.equal(weekReceiptText({op: 'claimTask', index: 2, tasks: 3}), 'Xong việc thứ 3. Đã xong 3/7 việc.');
 });
+
+test("the kitchen elves' letter: praise as written, a scolding ends with what was missing", async () => {
+ const {elvesLetter} = await import('./garden-works.mjs'), name = id => ({oats: 'Yến mạch', lettuce: 'Xà lách'})[id];
+ const last = {greeting: 'Thưa các cô các cậu,', signature: 'Gia tinh nhà bếp', paragraphs: ['Một.', 'Hai.'], missing: []};
+ assert.deepEqual(elvesLetter(last, name).letter, {signature: 'Gia tinh nhà bếp', paragraphs: ['Một.', 'Hai.']});
+ assert.equal(elvesLetter({...last, missing: [{item: 'oats', n: 199}, {item: 'lettuce', n: 40}]}, name).letter.paragraphs.at(-1), 'Còn thiếu: 199 Yến mạch, 40 Xà lách.');
+});

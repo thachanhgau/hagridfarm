@@ -32794,6 +32794,130 @@
    "roomierFootprint": null
   },
   {
+   "group": "store-decoration",
+   "id": "ev_week_kitchen",
+   "label": "Bàn trà của gia tinh",
+   "facing": "default",
+   "file": "decor-assets/native/ev_week_kitchen.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    80
+   ],
+   "ink": {
+    "x": 9,
+    "y": 27,
+    "w": 45,
+    "h": 63,
+    "foot": 90
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 80,
+    "frontY": 96
+   },
+   "flat2x2": 0.15,
+   "issues": [
+    {
+     "rule": "pivot-không-ở-chân",
+     "px": 10
+    }
+   ],
+   "severity": "nhẹ",
+   "fix": "nới canvas",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     45,
+     63
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_week_kitchen",
+   "label": "Bàn trà của gia tinh",
+   "facing": "right",
+   "file": "decor-assets/native/ev_week_kitchen_right.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    64,
+    96
+   ],
+   "pivot": [
+    32,
+    80
+   ],
+   "ink": {
+    "x": 10,
+    "y": 27,
+    "w": 45,
+    "h": 63,
+    "foot": 90
+   },
+   "allowed": {
+    "left": 0,
+    "right": 64,
+    "centreY": 80,
+    "frontY": 96
+   },
+   "flat2x2": 0.15,
+   "issues": [
+    {
+     "rule": "pivot-không-ở-chân",
+     "px": 10
+    }
+   ],
+   "severity": "nhẹ",
+   "fix": "nới canvas",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     45,
+     63
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
    "group": "earned-decoration",
    "id": "decoration-3",
    "label": "Viền luống đá cuội",

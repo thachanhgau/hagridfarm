@@ -2,11 +2,11 @@
 
 Tạo bởi `node garden-v05/audit-grid-fit.mjs` theo [guideline khớp ô](grid-fit-guideline.md). Số đo là pixel thế giới ở zoom 1, đo từ phần có màu (alpha > 0) của file đang chạy trong game. Không sửa tay file này.
 
-Đã đo 373 món (687 hình, tính cả hai hướng xoay). Lệch: **56 món** — nặng 6, vừa 12, nhẹ 38. Đạt: 317.
+Đã đo 374 món (689 hình, tính cả hai hướng xoay). Lệch: **57 món** — nặng 6, vừa 12, nhẹ 39. Đạt: 317.
 
 Cột «Tạo lại»: canvas rộng × cao, pivot (x, y) = điểm chân, khung mực tối đa rộng × cao. Vẽ lại hoặc xuất lại từ master ở kích thước đó; không thu nhỏ ảnh đã xuất. «Hoặc nền» là nền nhỏ nhất vừa hình hiện tại, chỉ dùng khi chủ dự án muốn giữ nguyên hình (đổi catalog + server, không áp cho save cũ).
 
-## Đồ trang trí cửa hàng (mua) — 29 món
+## Đồ trang trí cửa hàng (mua) — 30 món
 
 | Mức | Món | Nền (ô · px) | Hình hiện tại (mực · canvas · pivot) | Lỗi | Cách sửa | Tạo lại: canvas · pivot · khung mực | Hoặc nền |
 |---|---|---|---|---|---|---|---|
@@ -30,6 +30,7 @@ Cột «Tạo lại»: canvas rộng × cao, pivot (x, y) = điểm chân, khung
 | nhẹ | Gốc cây Que Xạo `ev_week_bowtruckle` | 1×1 · 64×32 | 48×72 · 64×96 · (32,80) | pivot-không-ở-chân 5 (hướng trái) | nới canvas | 64×96 · (32,80) · giữ 48×72 | — |
 | nhẹ | Bàn hồ sơ của Buckbeak `ev_week_buckbeak` | 1×1 · 64×32 | 47×80 · 64×96 · (32,80) | pivot-không-ở-chân 11 (hướng trái) | nới canvas | 64×112 · (32,96) · giữ 47×80 | — |
 | nhẹ | Thùng nhu trùng `ev_week_flobber` | 1×1 · 64×32 | 46×57 · 64×96 · (32,80) | pivot-không-ở-chân 12 (hướng trái) | nới canvas | 64×80 · (32,64) · giữ 46×57 | — |
+| nhẹ | Bàn trà của gia tinh `ev_week_kitchen` | 1×1 · 64×32 | 45×63 · 64×96 · (32,80) | pivot-không-ở-chân 10 (hướng trái) | nới canvas | 64×96 · (32,80) · giữ 45×63 | — |
 | nhẹ | Mô hình chòi bác Hagrid `ev_works_hut` | 1×1 · 64×32 | 44×59 · 64×96 · (32,80) | pivot-không-ở-chân 4 (hướng trái) | nới canvas | 64×80 · (32,64) · giữ 44×59 | — |
 | nhẹ | Giá mũ bịt tai `ev_week_sprout` | 1×1 · 64×32 | 43×77 · 64×96 · (32,80) | pivot-không-ở-chân 9 (hướng trái) | nới canvas | 64×112 · (32,96) · giữ 43×77 | — |
 | nhẹ | Biển gỗ Halloween `hw_halloween_sign` | 1×1 · 64×32 | 35×84 · 64×112 · (32,96) | chỉ phủ 55% bề ngang nền (hướng phải) | vẽ to hơn (tuỳ chọn) | 64×128 · (32,112) · ≥ 39×94 | — |

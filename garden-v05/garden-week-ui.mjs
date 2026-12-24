@@ -112,7 +112,7 @@ export const WEEK_GUIDE = Object.freeze([
  ['Chọn món', 'Tuần chọn món: mỗi ngày cho ăn một trong ba món, mất 3 món đó trong Kho. Mỗi ngày có một món đúng. Chủ nhật cho ăn xong thì hiện đáp án cả tuần. Đúng từ 4 ngày được thêm 1 Nước phép.'],
  ['Đi tìm', 'Tuần đi tìm: mỗi ngày có một con trốn trong khu vườn. Bấm vào nó để bắt. Con chưa bắt trong ngày thì hôm sau đi chỗ khác.'],
  ['Cây của tuần', 'Tuần cây của giáo sư Sprout: hai cây được gọi tên cho gấp đôi nông sản. Trùng với thời tiết tốt thì vẫn chỉ gấp đôi. Điểm kinh nghiệm không đổi.'],
- ['Góp chung', 'Tuần góp chung: Công trình chung đổi sang công trình của chủ đề. Từ 20 giờ thứ Bảy, phần còn thiếu bác Hagrid bù cho đủ.'],
+ ['Góp chung', 'Tuần góp chung: Công trình chung đổi sang công trình của chủ đề. Từ 20 giờ thứ Bảy, phần còn thiếu bác Hagrid bù cho đủ. Riêng đơn của bếp Hogwarts thì không ai bù: sáng thứ Hai gia tinh gửi thư khen nếu đủ, thư chê nếu thiếu.'],
  ['Chăm giúp', 'Tuần chăm giúp: mỗi lượt chăm giúp tính hai. Mỗi vườn tính một lần, tối đa 3 vườn mỗi ngày.'],
  ['Việc khó', 'Từ cấp 500 có thêm ba việc khó, mở từ thứ Hai. Xong cả ba thì nhận một dấu sáp vàng, giữ mãi.'],
 ]);

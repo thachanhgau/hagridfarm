@@ -171,6 +171,10 @@ export function openWorks(opts, tab = 'project') {
 }
 
 /** The week's letter for showHagridLetter (hagrid-letter-ui). */
+/** snapshot.lastWorks, the Monday after a project nobody makes up: the kitchen elves' praise, or a scolding that says what
+ * was missing (`nameOf(item)` → its name in the game). */
+export const elvesLetter = (last, nameOf) => ({greeting: last.greeting, mode: 'gift', letter: {signature: last.signature,
+ paragraphs: [...last.paragraphs, ...(last.missing.length ? [`Còn thiếu: ${last.missing.map(({item, n}) => `${num(n)} ${nameOf(item)}`).join(', ')}.`] : [])]}});
 export const worksLetter = view => ({greeting: 'Con thân mến!', mode: 'gift',
  letter: {paragraphs: [view.project.letter.replace(/^Con thân mến!\s*/, '').replace(/\s*— Hagrid$/, '')], signature: 'Hagrid'}});
 
