@@ -57,7 +57,7 @@ import {renderAskTab,openAskSheet,openHelpSheet,openAskGuide,askChoices,askLine,
 import {openTradeHall} from './garden-trade-ui.mjs?v=27.1.16';
 import {FIRE_BANNER,fireTimeLeft} from './garden-fire.mjs?v=27.1.16';
 import {createFireSheet,fireOutPrice} from './garden-fire-ui.mjs?v=27.1.16';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.16';
+import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.16';
 import {loadPanelStyles} from './panel-styles.mjs?v=27.1.16';
 import {loadOwlQuests,saveOwlQuests,setOwlQuestContext,syncQuestsWithGardenState,recordOwlQuestAction,claimOwlQuest,claimDailyGrandChest,hasClaimableQuest,useServerDaily,allDailyTasks,questAmounts as questAmountsFor} from './garden-quests.mjs?v=27.1.16';
 // Owner 21/11/2026: a long press on the garden or on text must not select it or open the browser menu (misclicks);
@@ -215,7 +215,8 @@ function callHerdWhistle(){if(activeTourSnapshot)return;audio.play('whistle');re
 function tapSkyFirework(clientX,clientY){if(activeTourSnapshot||!connected||!walletReady||!wallet.snapshot?.xmas?.newYear)return false;if(new Date(Date.now()+252e5).getUTCHours()<18)return false;const xy=renderer?.toWorld?.(clientX,clientY);if(!xy)return false;audio.play('cracker');spawnTapFirework(xy,wallet.snapshot?.xmas?.fest?.snowman?.house||wallet.snapshot?.houseCup?.house||'default');return true;}
 let winterKit=null;const loadWinterKit=()=>import('./garden-winter.mjs?v=27.1.16').then(m=>{winterKit=m;if(loaded)draw();}).catch(()=>{});
 // Snow or winter: imported now, beside the first server read, so the first frame already has it (a ground built without it was thrown away, 16/11/2026).
-const winterSoon=weatherMode==='snow'||Boolean(query.get('winterDate'))||new Date(Date.now()+252e5).getUTCMonth()%11<2;if(winterSoon)loadWinterKit();
+// Its pictures' pack is asked for with it, not a round trip later (gói ảnh, 24/12/2026).
+const winterSoon=weatherMode==='snow'||Boolean(query.get('winterDate'))||new Date(Date.now()+252e5).getUTCMonth()%11<2;if(winterSoon){loadWinterKit();imagePack('environment/winter/hut-snow.png');}
 // Owner 07/12/2026: the contest garden lies under full snow from day one, not the calendar's growing cover.
 const currentWinter=()=>{const w=winterKit?.winterFor(Date.now(),query.get('winterDate'))||null;return contest&&w?.active?{...w,depth:1}:w;};
 function currentCreatureCoats(){return activeTourSnapshot||!winterKit?{}:winterKit.wornCoats(creatureCoats,currentCreatureAffinities(),currentWinter());}

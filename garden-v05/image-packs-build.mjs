@@ -33,9 +33,9 @@ export async function buildImagePacks({root,sharp,manifest,check=false}){
   packs.push({kind,name,rule,images:await Promise.all(keys.map(async key=>[key,await read(published.get(key))]))});
  }
  // Tray icons: what icon(items,id,3) shows of every crop and creature, and the harvest. The items as the page has them.
- const load=async file=>JSON.parse(await read(file));
- globalThis.FARM_SCENE=await load('scene-data.json');globalThis.FARM_MOTION=await load('motion-data.json');
- vm.runInNewContext((await read('level-assets.js')).toString(),{window:{FARM_MOTION:globalThis.FARM_MOTION}});
+ const page=(await read('index.html')).toString(),window={};window.window=window;
+ for(const [,file] of page.matchAll(/<script src="([\w-]+\.js)/g))if(file!=='decor-assets-manifest.js')vm.runInNewContext((await read(file)).toString(),window);
+ globalThis.FARM_SCENE=window.FARM_SCENE;globalThis.FARM_MOTION=window.FARM_MOTION;
  await import('./scene-renderer.mjs');
  const one=[],two=[],rule=new RegExp(TRAY),harvest=sources.filter(file=>file.startsWith('native-items/harvest_'));
  const icons=globalThis.FARM_MOTION.items.map(item=>item.frames?.[3]).filter(Boolean).map(frame=>typeof frame==='string'?{file:frame}:frame);
