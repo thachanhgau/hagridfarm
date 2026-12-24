@@ -59,7 +59,7 @@ test('a tap finds the cell it lands on, in every bed, and nothing on the floor b
 test('a layout: what is wrong first, then what is missing, then «Xuất sắc»', () => {
  const nine = (...ids) => Array.from({length: 9}, (_, i) => ids[i] ?? null);
  assert.equal(planState(nine(), CROPS).text, 'Chọn hạt rồi chạm vào ô đất');
- assert.match(planState(nine('a'), CROPS).text, /^A: cần ít nhất 2 cây/);
+ assert.match(planState(nine('a'), CROPS).text, /^A: cần 2 cây/);
  assert.match(planState(nine('b'), CROPS).text, /^Thêm 2 tính nết/);
  // Plan §3.2: Kêu Hiền Hiền / Cắn Quấn Nảy / Quấn Quấn trống.
  const best = nine('d', 'e', 'e', 'c', 'a', 'b', 'a', 'a');
@@ -73,5 +73,5 @@ test('a layout: what is wrong first, then what is missing, then «Xuất sắc»
 test('a ripe bed is seen from its own time; receipts stay short', () => {
  assert.equal(greenhouseReady({beds: [null, {readyAt: 10}]}, 9), false);
  assert.equal(greenhouseReady({beds: [null, {readyAt: 10}]}, 10), true);
- assert.equal(greenhouseReceiptText({op: 'harvest', items: {a: 3}, xp: 645, fresh: ['a']}, {crops: CROPS}), 'Đã gặt 3 cây, +645 điểm kinh nghiệm, 1 mẫu mới.');
+ assert.equal(greenhouseReceiptText({op: 'harvest', items: {a: 3}, xp: 645, fresh: ['a']}, {crops: CROPS}), 'Gặt 3 cây, +645 kinh nghiệm, 1 mẫu mới');
 });

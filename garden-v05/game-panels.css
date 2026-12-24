@@ -1071,7 +1071,6 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 #gameShell :is(#panel,.owl-letter) .week-chest.primary{background:#FFC36B;box-shadow:0 2px #231F2E;color:#231F2E}#gameShell .week-chest.primary :is(strong,small){color:#231F2E}#gameShell .week-chest.primary small{font-weight:900}
 #gameShell .week-hard-head{margin:6px 2px 0}
 #gameShell .week-links{display:flex;gap:6px;margin-top:4px}#gameShell .week-links button{flex:1 1 auto;padding:0 6px;font-size:12px;white-space:nowrap}
-#gameShell #missionLetter .works-guide-title{margin:4px 0 -6px}
 #gameShell #missionLetter .soil-guide-row>span:first-child{color:#F5D69A;font-weight:700}#gameShell #missionLetter .soil-guide-row>span+span::before{content:none} /* one long column: its head is not repeated on every row */
 /* «Sổ Việc Rừng Cấm» (garden-book-ui.mjs): the week tab's cells, a task with its line, bars, gift and two small tools. */
 #gameShell .book-card .works-head .book-task-copy{flex:1 1 auto}#gameShell .book-card .works-head small{text-align:left;white-space:normal}

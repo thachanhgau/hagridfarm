@@ -44,7 +44,7 @@ function twice(key, label, ask, run, ctx, disabled = false) {
 
 function taskCell(task, view, ctx) {
  const act = command => ctx.act({...command, task: task.i}), active = task.state === 'active', full = view.active >= view.slots;
- const head = el('div', {class: 'book-task-copy'}, [el('strong', {text: task.title}), task.line && task.state !== 'done' ? el('small', {text: task.line}) : null]);
+ const head = el('div', {class: 'book-task-copy'}, [el('strong', {text: task.title}), task.line && task.state === 'active' ? el('small', {text: task.line}) : null]);
  if (task.state === 'done') return el('li', {class: 'works-cell book-task is-done'}, [head, el('span', {class: 'week-task-done', 'aria-label': 'Đã xong'}, [pixelIcon('check', 2)])]);
  const foot = el('div', {class: 'book-foot'}, [el('small', {class: 'book-size', text: SIZES[task.size] || ''}), ctx.gifts(task.reward)]);
  if (!active) return el('li', {class: 'works-cell book-task'}, [head,
@@ -64,7 +64,7 @@ function taskCell(task, view, ctx) {
 function goldCell(view, ctx) {
  const {gold, reward, tasks} = view.chapter, left = tasks.filter(t => t.state !== 'done').length, book = view.book, last = view.chapter.id.endsWith(`.${CHAPTERS}`);
  return el('section', {class: `works-cell book-gold${gold.ready ? ' is-ready' : ''}`}, [
-  el('div', {class: 'book-gold-head'}, [bookImage('gold', 48), el('div', {class: 'book-task-copy'}, [el('small', {text: left ? `Trang vàng, còn ${left} việc nữa` : 'Trang vàng'}), el('strong', {text: gold.title}), gold.line ? el('small', {text: gold.line}) : null])]),
+  el('div', {class: 'book-gold-head'}, [bookImage('gold', 48), el('div', {class: 'book-task-copy'}, [el('small', {text: left ? `Trang vàng, còn ${left} việc nữa` : 'Trang vàng'}), el('strong', {text: gold.title}), gold.line && !left ? el('small', {text: gold.line}) : null])]),
   ...stepsOf(gold.steps, ctx),
   el('div', {class: 'book-foot'}, [ctx.gifts({...reward, label: `${reward.label}, +20 điểm Cúp Nhà`}, true),
    last ? el('span', {class: 'mission-gift'}, [el('img', {src: runtimeImageUrl(`./decor-assets/native/${book.decor.id}.png`), alt: '', draggable: 'false'}), el('span', {text: book.decor.name})]) : null]),
@@ -108,12 +108,10 @@ export function bookReceiptText(r) {
 
 /** Rows for «Hướng dẫn» (full words; numbers from garden-book-core). */
 export const BOOK_GUIDE = Object.freeze([
- ['Khi nào có', 'Quyển 1 mở ở cấp 500. Cứ thêm 50 cấp thì mở thêm một quyển. Khu vườn đã vượt cấp vẫn bắt đầu từ quyển 1.'],
- ['Một chương', 'Mỗi quyển có 5 chương, mỗi chương có 9 việc và một trang vàng. Con chọn việc nào làm trước cũng được, giữ cùng lúc nhiều nhất 3 việc.'],
- ['Tính từ lúc nhận', 'Chỉ tính phần con làm sau khi bấm «Nhận». Việc giao hàng trừ nông sản trong Kho lúc bấm «Giao». Việc bày trí thì dời chỗ một món cũng tính.'],
- ['Bỏ việc', 'Bỏ việc thì mất tiến độ của việc đó. Lần đầu trong ngày miễn phí, từ lần thứ hai tốn 10.000 Galleons. Ngày tính theo giờ Việt Nam.'],
- ['Nhờ bác Hagrid', 'Mỗi ngày một lần, trả 50.000 Galleons thì bác Hagrid làm xong giúp một việc con đang giữ. Con vẫn nhận đủ quà. Trang vàng thì con phải tự làm.'],
- ['Trang vàng', 'Xong 9 việc thì trang vàng mở. Giao đủ món là xong chương và chương sau mở ngay. Quà là 1 Nước suối thần và 20 điểm Cúp Nhà.'],
- ['Xong một quyển', 'Con nhận thêm 3 Nước suối thần, một món trang trí lớn chỉ có ở quyển đó và một kỷ vật để bày lên Kệ kỷ vật.'],
- ['Đọc lại', 'Bấm vào quyển đã có chương xong để đọc lại thư và đoạn kết của từng chương.'],
+ ['Mở quyển', 'Quyển 1 ở cấp 500, thêm 50 cấp một quyển.'],
+ ['Một chương', '9 việc rồi tới trang vàng. Giữ tối đa 3 việc.'],
+ ['Tiến độ', 'Tính từ lúc bấm «Nhận». Món giao lấy trong Kho.'],
+ ['Bỏ việc', 'Mất tiến độ. Lần đầu mỗi ngày miễn phí, sau đó 10.000 Galleons.'],
+ ['Nhờ bác Hagrid', 'Mỗi ngày một việc, 50.000 Galleons. Trừ trang vàng.'],
+ ['Xong quyển', '3 Nước suối thần, một món trang trí, một kỷ vật.'],
 ]);

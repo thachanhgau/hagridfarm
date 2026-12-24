@@ -20,14 +20,12 @@ const guideRows=(head,list)=>el('div',{class:'soil-guide-table',role:'table',sty
 ]);
 // «Hướng dẫn» (player-guide rule 18/11/2026: full words, no abbreviations); numbers from garden-mission-core / garden-trade-core.
 const storyGuide=()=>guideRows(['Việc','Cách làm và kết quả'],[
- ['Thư của bác Hagrid','Từ cấp 30, mỗi chương Truyện vườn mở bằng một lá thư của bác Hagrid. Thư tự mở một lần khi chương bắt đầu; bấm nút «Thư» để đọc lại bất cứ lúc nào.'],
- ['Ba việc của chương','Mỗi chương có ba việc làm trong khu vườn. Mục tiêu gần ở đầu màn hình chỉ việc chưa xong và đưa con tới đúng chỗ để làm.'],
- ['Tặng quà','Mỗi bạn vườn chỉ được tính một lần trong ngày, và tối đa ba bạn mỗi ngày. Ngày tính theo giờ Việt Nam.'],
- ['Chăm giúp','Chỉ được tính khi vườn của bạn đã đạt cấp 30 và đã gặt vụ nông sản đầu tiên.'],
- ['Đổi đồ ở Thương hội','Được tính khi có người nhận món con treo, tối đa một lần mỗi ngày theo giờ Việt Nam.'],
- ['Quà của chương','Đủ ba việc thì bấm «Nhận quà»: 6 Nước phép, từ 3 tới 5 Nước suối thần theo cấp của chương, và 9 hạt giống. Quà không có Galleons và không có điểm kinh nghiệm.'],
- ['Kỷ vật','Xong chương, bác Hagrid để lại một kỷ vật. Kỷ vật bày được lên Kệ kỷ vật; không tặng được và không đổi được ở Thương hội.'],
- ['Khu vườn cấp cao','Khu vườn đã vượt cấp của các chương vẫn chơi đủ mọi chương, bắt đầu từ chương đầu tiên và lần lượt từng chương. Mỗi chương nhận quà và kỷ vật một lần.'],
+ ['Một chương','Ba việc trong khu vườn. Bấm «Thư» để đọc lại thư.'],
+ ['Tặng quà','Mỗi bạn một lần, tối đa ba bạn mỗi ngày.'],
+ ['Chăm giúp','Tính với vườn từ cấp 30, đã gặt vụ đầu tiên.'],
+ ['Thương hội','Tính khi có người nhận món con treo, mỗi ngày một lần.'],
+ ['Quà','6 Nước phép, 3 tới 5 Nước suối thần, 9 hạt giống.'],
+ ['Kỷ vật','Bày lên Kệ kỷ vật. Không tặng, không đổi được.'],
 ]);
 
 const meter=(done,target)=>el('div',{class:'gp-meter',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(target),'aria-valuenow':String(done)},[el('span',{style:`width:${Math.min(100,Math.round(done/target*100))}%`})]);
@@ -83,9 +81,9 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
  const button=$('missionButton');
  const body=el('div',{class:'mission-body'});
  // A story chapter adds «Hướng dẫn» beside the mission card: one segmented row, shown only then.
- let tab='mission',armedSkipId=null,armTimer=null,skipping=false;
+ let tab='mission',from='mission',armedSkipId=null,armTimer=null,skipping=false;
  const clearArm=()=>{armedSkipId=null;if(armTimer){clearTimeout(armTimer);armTimer=null;}};
- const seg=el('div',{class:'soil-guide-seg',role:'tablist','aria-label':'Nhiệm vụ',hidden:true},[['mission','Nhiệm vụ'],['week','Tuần này'],['book','Sổ Việc'],['guide','Hướng dẫn']].map(([id,text])=>el('button',{type:'button',role:'tab','data-tab':id,text,onclick:()=>{tab=id;clearArm();render();}})));
+ const seg=el('div',{class:'soil-guide-seg',role:'tablist','aria-label':'Nhiệm vụ',hidden:true},[['mission','Nhiệm vụ'],['week','Tuần này'],['book','Sổ Việc'],['guide','Hướng dẫn']].map(([id,text])=>el('button',{type:'button',role:'tab','data-tab':id,text,onclick:()=>{if(id==='guide'&&tab!=='guide')from=tab;tab=id;clearArm();render();}})));
  const dialog=el('dialog',{id:'missionLetter',class:'owl-letter mission-letter','aria-labelledby':'missionTitle'},[
   el('div',{class:'popover-heading'},[el('h2',{id:'missionTitle',text:'Nhiệm vụ'}),iconButton('close','Đóng',()=>dialog.close(),{class:'gp-close'})]),
   seg,body,
@@ -99,9 +97,9 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
   const wk=getSnapshot()?.week,kit=wk&&week?.kit(),bk=getSnapshot()?.book,bookKit=bk&&book?.kit();
   seg.hidden=!story&&!kit&&!bookKit;if(seg.hidden||(tab==='week'&&!kit)||(tab==='book'&&!bookKit))tab='mission';
   for(const b of seg.children){b.hidden=(b.dataset.tab==='week'&&!kit)||(b.dataset.tab==='book'&&!bookKit);b.setAttribute('aria-selected',String(b.dataset.tab===tab));}
-  if(tab==='guide'){body.replaceChildren(...(kit?[el('h3',{class:'works-guide-title',text:'Tuần này'}),guideRows(['Việc','Cách làm và kết quả'],kit.WEEK_GUIDE)]:[]),
-   ...(bookKit?[el('h3',{class:'works-guide-title',text:'Sổ Việc Rừng Cấm'}),guideRows(['Việc','Cách làm và kết quả'],bookKit.BOOK_GUIDE)]:[]),
-   ...(story?[...(kit||bookKit?[el('h3',{class:'works-guide-title',text:'Truyện vườn'})]:[]),storyGuide()]:[]));return;}
+  if(tab==='guide'){ // only the tab the player came from
+   const rows={week:kit&&(()=>guideRows(['Việc','Cách làm và kết quả'],kit.weekGuide(wk))),book:bookKit&&(()=>guideRows(['Việc','Cách làm và kết quả'],bookKit.BOOK_GUIDE)),mission:story&&storyGuide};
+   body.replaceChildren((rows[from]||rows.mission||rows.week||rows.book)());return;}
   if(tab==='week'){body.replaceChildren(...kit.weekTab(wk,week.ctx({act:actWeek,leave:()=>dialog.close()})));return;}
   if(tab==='book'){body.replaceChildren(...bookKit.bookTab(bk,book.ctx({act:actBook,gifts:(r,cup)=>rewardChips(r,itemIcon,cup),redraw:()=>{if(dialog.open)render();}})));return;}
   renderChain();

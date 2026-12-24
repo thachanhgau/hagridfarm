@@ -34,7 +34,7 @@ export function planState(plan, crops) {
  const byId = new Map(crops.map(crop => [crop.id, crop])), traits = plan.map(id => byId.get(id)?.trait ?? null), open = crops.map(crop => crop.trait);
  if (!traits.some(Boolean)) return {best: false, happy: happyCells(traits), text: 'Chọn hạt rồi chạm vào ô đất'};
  const happy = happyCells(traits), sad = happy.indexOf(false), short = traitsNeeded(open) - new Set(traits.filter(Boolean)).size;
- return {best: isBest(traits, open), happy, text: sad >= 0 ? `${byId.get(plan[sad]).label}: ${low(TRAITS[traits[sad]].rule)}` : short > 0 ? `Thêm ${short} tính nết nữa để đạt Xuất sắc` : 'Xuất sắc'};
+ return {best: isBest(traits, open), happy, text: sad >= 0 ? `${byId.get(plan[sad]).label}: ${low(TRAITS[traits[sad]].rule)}` : short > 0 ? `Thêm ${short} tính nết nữa` : 'Xuất sắc'};
 }
 const ripeAt = (bed, now) => Boolean(bed) && bed.readyAt <= now;
 /** Something to pick now. */
@@ -48,14 +48,13 @@ export const keyLetter = Object.freeze({greeting: 'Chào con,', mode: 'gift', le
  'Cô xới sẵn cho con luống đầu tiên rồi. Xếp chưa khéo thì con vẫn thu đủ cây, chỉ là chưa được điểm Xuất sắc.']}});
 
 export const GREENHOUSE_GUIDE = Object.freeze([
- ['Khi nào có', 'Nhà kính số ba mở ở cấp 500. Luống thứ hai mở ở cấp 550, luống thứ ba ở cấp 650.'],
- ['Gieo và gặt', 'Mỗi luống có 9 ô, gieo một lần cả luống và gặt một lần cả luống. Cây lớn trong 12 hoặc 24 giờ. Không cần tưới, cây chín đứng chờ con chứ không héo.'],
- ...Object.values(TRAITS).map(({name, rule}) => [`Cây ${name}`, `${rule}.`]),
- ['Đứng cạnh', 'Là ô ở trên, dưới, bên trái hoặc bên phải, trong cùng một luống.'],
- ['Xuất sắc', 'Mọi cây trong luống đều chịu chỗ và luống có từ 3 tính nết. Lúc con mới mở được cây của 2 tính nết thì chỉ cần 2. Hạng được chấm lúc gieo.'],
- ['Mẫu cây', 'Gặt luống Xuất sắc thì được thêm 1 mẫu của mỗi loài trong luống. Mẫu dán vào Sổ mẫu.'],
- ['Cây đã gặt', 'Cây nằm trong kho của nhà kính, để giao cho Sổ Việc Rừng Cấm. Không bán, không tặng và không đổi được.'],
- ['Điểm kinh nghiệm', 'Mỗi ngày nhà kính cho nhiều nhất 21.500 điểm kinh nghiệm. Quá số đó con vẫn gặt đủ cây.'],
+ ['Mở luống', 'Cấp 500, 550 và 650.'],
+ ['Gieo', 'Cả luống một lần, lớn 12 hoặc 24 giờ. Không cần tưới, không héo.'],
+ ['Kế bên', 'Ô trên, dưới, trái, phải.'],
+ ['Xuất sắc', 'Cây nào cũng chịu chỗ, có 3 tính nết. Mới mở thì 2.'],
+ ['Mẫu cây', 'Gặt luống Xuất sắc: 1 mẫu mỗi loài.'],
+ ['Cây đã gặt', 'Để giao cho Sổ Việc.'],
+ ['Kinh nghiệm', 'Nhiều nhất 21.500 điểm mỗi ngày.'],
 ]);
 
 /** receipt.greenhouse as a toast. */
@@ -63,7 +62,7 @@ export function greenhouseReceiptText(r, view) {
  const label = id => view?.crops?.find(crop => crop.id === id)?.label || id;
  if (r?.op === 'openBed') return `Đã mở luống ${r.bed + 1}.`;
  if (r?.op === 'sow') return r.best ? 'Đã gieo. Luống này đạt hạng Xuất sắc.' : 'Đã gieo cả luống.';
- if (r?.op === 'harvest') return `Đã gặt ${num(Object.values(r.items || {}).reduce((a, b) => a + b, 0))} cây, +${num(r.xp)} điểm kinh nghiệm${r.fresh?.length ? `, ${r.fresh.length} mẫu mới` : ''}.`;
+ if (r?.op === 'harvest') return `Gặt ${num(Object.values(r.items || {}).reduce((a, b) => a + b, 0))} cây, +${num(r.xp)} kinh nghiệm${r.fresh?.length ? `, ${r.fresh.length} mẫu mới` : ''}`;
  if (r?.op === 'buySeeds') return `Đã mua ${r.qty} hạt ${label(r.crop)}.`;
  return '';
 }
@@ -141,7 +140,7 @@ export function openGreenhouse(opts, tab = 'beds') {
   const buy = async () => { for (const [id, qty] of Object.entries(missing)) if (!(await send({op: 'buySeeds', crop: id, qty}))?.ok) break; };
   const sow = async () => { const cells = [...plan], at = bed, res = await send({op: 'sow', bed: at, cells}); if (res?.ok) { opts.memory.set(lastKey(at), cells); plan = Array(CELLS).fill(null); render(); } };
   return [
-   el('div', {class: `works-cell greenhouse-line${state.best ? ' is-ready' : ''}`, role: 'status'}, [el('span', {text: !laid && cropOf(crop) ? `Cây ${TRAITS[cropOf(crop).trait].name}, lớn trong ${cropOf(crop).hours} giờ. ${TRAITS[cropOf(crop).trait].rule}` : state.text})]),
+   el('div', {class: `works-cell greenhouse-line${state.best ? ' is-ready' : ''}`, role: 'status'}, [el('span', {text: !laid && cropOf(crop) ? `${TRAITS[cropOf(crop).trait].name}, ${cropOf(crop).hours} giờ. ${TRAITS[cropOf(crop).trait].rule}` : state.text})]),
    el('div', {class: 'greenhouse-tray', role: 'radiogroup', 'aria-label': 'Hạt giống'}, view.crops.map(row => el('button', {type: 'button', role: 'radio', class: 'week-food greenhouse-seed', 'aria-checked': String(crop === row.id), 'aria-label': `${row.label}, cây ${TRAITS[row.trait].name}, ${row.hours} giờ, còn ${view.seeds[row.id] || 0} hạt`, onclick: () => { crop = row.id; render(); }},
     [traitImage(row.trait, 40), el('strong', {text: row.label}), el('small', {text: `${num(view.seeds[row.id] || 0)} hạt`})]))),
    el('div', {class: 'greenhouse-acts'}, [back(),
@@ -152,7 +151,7 @@ export function openGreenhouse(opts, tab = 'beds') {
  }
  const album = view => el('ul', {class: 'works-list'}, [...(view.crops || []).map(row => el('li', {class: 'works-cell greenhouse-sample'}, [traitImage(row.trait, 48),
    el('div', {class: 'book-task-copy'}, [el('strong', {text: row.label}), el('small', {text: `${TRAITS[row.trait].name}: ${low(TRAITS[row.trait].rule)}`})]),
-   el('div', {class: 'greenhouse-counts'}, [el('span', {text: `Mẫu ${num(view.album[row.id] || 0)}`}), el('span', {text: `Trong kho ${num(view.stock[row.id] || 0)}`})])])),
+   el('div', {class: 'greenhouse-counts'}, [el('span', {text: `Mẫu ${num(view.album[row.id] || 0)}`}), el('span', {text: `Kho ${num(view.stock[row.id] || 0)}`})])])),
   ...(view.nextCrop ? [el('li', {class: 'works-cell greenhouse-sample is-locked'}, [pixelIcon('lock', 2), el('div', {class: 'book-task-copy'}, [el('strong', {text: view.nextCrop.label}), el('small', {text: `Mở ở cấp ${view.nextCrop.level}`})])])] : [])]);
  const guide = () => el('div', {class: 'soil-guide-table', role: 'table', style: '--cols:2'}, GREENHOUSE_GUIDE.map(cells => el('div', {class: 'soil-guide-row', role: 'row'}, cells.map(text => el('span', {role: 'cell', text})))));
 

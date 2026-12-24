@@ -103,19 +103,21 @@ export function weekTab(view, ctx) {
  ])];
 }
 
-/** Rows for «Hướng dẫn» (full words; numbers from garden-week-core). */
-export const WEEK_GUIDE = Object.freeze([
- ['Khi nào có', 'Từ cấp 30. Mỗi tuần từ 0 giờ thứ Hai tới 23 giờ 59 Chủ nhật giờ Việt Nam là một chủ đề của bác Hagrid.'],
- ['Bảy việc', 'Mỗi ngày mở thêm một việc. Việc đã mở làm được tới hết Chủ nhật. Chỉ tính phần con làm sau khi việc đó mở. Việc giao hàng trừ nông sản trong Kho lúc bấm «Giao».'],
- ['Ba rương', 'Xong 3 việc mở rương đầu: 2 Nước phép. Xong 5 việc mở rương thứ hai: 6 hạt giống cấp cao nhất con đã mở. Xong 7 việc mở rương thứ ba: món trang trí của tuần, nếu đã có thì nhận 2 Nước phép.'],
- ['Hết tuần', 'Rương chưa mở lúc 0 giờ thứ Hai thì mất. Tuần mới bắt đầu lại từ đầu.'],
- ['Chọn món', 'Tuần chọn món: mỗi ngày cho ăn một trong ba món, mất 3 món đó trong Kho. Mỗi ngày có một món đúng. Chủ nhật cho ăn xong thì hiện đáp án cả tuần. Đúng từ 4 ngày được thêm 1 Nước phép.'],
- ['Đi tìm', 'Tuần đi tìm: mỗi ngày có một con trốn trong khu vườn. Bấm vào nó để bắt. Con chưa bắt trong ngày thì hôm sau đi chỗ khác.'],
- ['Cây của tuần', 'Tuần cây của giáo sư Sprout: hai cây được gọi tên cho gấp đôi nông sản. Trùng với thời tiết tốt thì vẫn chỉ gấp đôi. Điểm kinh nghiệm không đổi.'],
- ['Góp chung', 'Tuần góp chung: Công trình chung đổi sang công trình của chủ đề. Từ 20 giờ thứ Bảy, phần còn thiếu bác Hagrid bù cho đủ. Riêng đơn của bếp Hogwarts thì không ai bù: sáng thứ Hai gia tinh gửi thư khen nếu đủ, thư chê nếu thiếu.'],
- ['Chăm giúp', 'Tuần chăm giúp: mỗi lượt chăm giúp tính hai. Mỗi vườn tính một lần, tối đa 3 vườn mỗi ngày.'],
- ['Việc khó', 'Từ cấp 500 có thêm ba việc khó, mở từ thứ Hai. Xong cả ba thì nhận một dấu sáp vàng, giữ mãi.'],
-]);
+/** Rows for «Hướng dẫn»: short, and only this week's own rule (numbers from garden-week-core). */
+const RULE_GUIDE = Object.freeze({
+ pick: ['Chọn món', 'Mỗi ngày cho ăn 3 món trong Kho. Đúng 4 ngày: thêm 1 Nước phép.'],
+ find: ['Đi tìm', 'Mỗi ngày một con trốn trong vườn. Bấm vào nó để bắt.'],
+ crops: ['Cây của tuần', 'Hai cây này gặt được gấp đôi.'],
+ team: ['Chăm giúp', 'Mỗi lượt tính hai, tối đa 3 vườn mỗi ngày.'],
+ works: ['Góp chung', 'Góp vào Công trình chung, tới hết Chủ nhật.'],
+});
+export const weekGuide = view => [
+ ['Bảy việc', 'Mỗi ngày mở một việc, làm tới hết Chủ nhật. Món giao lấy trong Kho.'],
+ RULE_GUIDE[view.rule],
+ ['Ba rương', '3 việc: 2 Nước phép. 5 việc: 6 hạt giống. 7 việc: món trang trí.'],
+ ['Hết tuần', 'Rương chưa mở thì mất.'],
+ ['Việc khó', 'Từ cấp 500. Xong cả ba: một dấu sáp vàng.'],
+];
 
 /** receipt.week as a toast. */
 export function weekReceiptText(r, view) {
