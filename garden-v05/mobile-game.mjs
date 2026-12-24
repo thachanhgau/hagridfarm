@@ -768,7 +768,9 @@ function openGreenhouse(){if(!currentGreenhouse()||activeTourSnapshot)return fal
    send:c=>serverClaim({action:'greenhouse',...c},c.op==='harvest'?'harvest':'care').then(r=>{if(r.ok)message(m.greenhouseReceiptText({...c,...r.receipt?.greenhouse},currentGreenhouse()));return r;})});
  }).catch(()=>message('Chưa mở được nhà kính. Con thử lại sau giây lát.'));return true;}
 function weekGo(route,id){if(route==='contracts'){openEndgame('contracts');return;}
- if(route==='hidden'){camera?.overview();message(`Có một ${weekKit.hiddenName(currentWeek()?.id)} đang trốn trong khu vườn.`);return;}followRoute(route,id);}
+ if(route==='hidden'){ // somewhere on this screen, off its middle: in the whole garden on a phone it is a few pixels under the signs
+  if(hiddenAt){const n=currentWeek().spot,[x,y]=iso(hiddenAt.col,hiddenAt.row);camera?.centerAt(x+(n%2?110:-110),y+(n%3-1)*70,1);}else camera?.overview();
+  message(`Có một ${weekKit.hiddenName(currentWeek()?.id)} đang trốn quanh đây.`);return;}followRoute(route,id);}
 const weekPanel={kit:loadWeekKit,act:weekAct,ctx:({act,leave})=>({items,act,letter:showHagridLetter,inventory:()=>state.inventory||{},works:currentWorks,race:()=>wallet.snapshot?.weekRace,house:()=>wallet.snapshot?.houseCup?.house,level:state.level,now:Date.now()+serverOffset,
  creature:(id,size)=>icon(items,id,3,size),go:(route,id)=>{leave();weekGo(route,id);}})};
 // Monday's letter: once a week per member, after the garden shows. In a themed week it is the theme's (one letter, not two).
