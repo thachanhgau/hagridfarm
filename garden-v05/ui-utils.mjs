@@ -1,10 +1,10 @@
-import { ITEM_ART } from "./item-art.mjs?v=27.1.12";
-import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=27.1.12";
-import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=27.1.12";
-import {saleTotal} from "./premium-products.mjs?v=27.1.12";
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.12';
-import {hdSrcset} from './render-resolution.mjs?v=27.1.12';
-import {HD_ART} from './hd-art-all.mjs?v=27.1.12';
+import { ITEM_ART } from "./item-art.mjs?v=27.1.13";
+import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=27.1.13";
+import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=27.1.13";
+import {saleTotal} from "./premium-products.mjs?v=27.1.13";
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.13';
+import {hdSrcset} from './render-resolution.mjs?v=27.1.13';
+import {HD_ART} from './hd-art-all.mjs?v=27.1.13';
 const SUPPLY_ART_KEYS = Object.freeze({
  water: "supply_water",
  boost: "supply_boost",
@@ -62,7 +62,20 @@ export function itemDisplayName(id, fallback = 'Thành phẩm') {
 export const $=id=>document.getElementById(id);
 /** Close a <dialog> on a tap outside its box only: its frame, padding and gaps also report the dialog as the target. */
 export function closeOnBackdrop(dialog,close=()=>dialog.close()){dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();});}
-export function el(tag,attrs={},children=[]){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="text")e.textContent=v;else if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="disabled"||k==="hidden")e[k]=!!v;else if(tag==='img'&&k==='src'){e.setAttribute(k,runtimeImageUrl(v));const set=hdSrcset(v,HD_ART,runtimeImageUrl);if(set)e.setAttribute('srcset',set);}else e.setAttribute(k,String(v));}for(const c of Array.isArray(children)?children:[children])if(c!==null&&c!==undefined)e.append(typeof c==="string"?document.createTextNode(c):c);return e;}
+// Tải nhanh (đại tu Đợt 1, 24/12/2026): the trays build ~90 images before the garden's first frame, creature sheets of up
+// to 100 KB in a closed tray among them, and they took the line the ground was waiting on. mobile-game holds them until
+// that frame, then loads the shown ones, and the closed trays' once the garden's own art is in. An image built after
+// the first release loads at once, as always.
+let heldImages=null,hiddenImages=[];
+export function holdImages(){heldImages=[];}
+export function releaseImages(shownOnly=false){
+ const held=[...heldImages||[],...hiddenImages];heldImages=null;hiddenImages=[];
+ for(const job of held){
+  if(job.img.getAttribute('src'))continue; // its owner gave it another picture meanwhile
+  if(shownOnly&&!job.img.getClientRects().length)hiddenImages.push(job);else job.load();
+ }
+}
+export function el(tag,attrs={},children=[]){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="text")e.textContent=v;else if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="disabled"||k==="hidden")e[k]=!!v;else if(tag==='img'&&k==='src'){const load=()=>{const set=hdSrcset(v,HD_ART,runtimeImageUrl);if(set)e.setAttribute('srcset',set);e.setAttribute(k,runtimeImageUrl(v));};if(heldImages&&!String(v).startsWith('data:'))heldImages.push({img:e,load});else load();}else e.setAttribute(k,String(v));}for(const c of Array.isArray(children)?children:[children])if(c!==null&&c!==undefined)e.append(typeof c==="string"?document.createTextNode(c):c);return e;}
 export const num=n=>{const v=Number(n);return Number.isFinite(v)?v.toLocaleString("vi-VN"):"0";};
 export function duration(ms){const seconds=Math.max(0,Math.ceil(ms/1000));if(!seconds)return"Sẵn sàng";const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60);return h>=24?`${Math.floor(h/24)}n ${h%24}g`:h?`${h}g ${String(m).padStart(2,"0")}p`:seconds>=600?`${m}p`:`${m}p ${String(seconds%60).padStart(2,"0")}s`;}
 // Server rule (functions/games/garden-action-core growthScale): faster below level 15, then half time for good

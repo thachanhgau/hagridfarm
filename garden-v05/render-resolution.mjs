@@ -21,8 +21,10 @@ export function artKey(file){return String(file).replace(/[?#].*$/,'').replace(/
 export function tagArt(image,file,effects={}){if(image)image[ART_SOURCE]={file:artKey(file),...effects};return image;}
 /** `srcset` for an HTML <img> (shop, dock, bag): the HD file as its density candidate, '' when none. CSS size is unchanged. */
 export function hdSrcset(file,art,imageUrl){const record=art[artKey(file)];return record?`${imageUrl(file)} 1x, ${imageUrl(record.file)} ${record.density}x`:'';}
+// `ready` says whether HD may use the line yet (Tải nhanh, 24/12/2026): the garden's own art goes first, so a request made
+// while it says no waits in the queue and starts on a later begin().
 // maxDensity and hdMB come from the graphics level (graphics-quality.mjs); hdMB null keeps the device default.
-export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,effects={},imageUrl,onReady=()=>{},maxDensity=2,hdMB=null}={}){
+export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,effects={},imageUrl,onReady=()=>{},ready=()=>true,maxDensity=2,hdMB=null}={}){
  const view=canvas.ownerDocument?.defaultView||globalThis,mobile=(view.innerWidth||1280)<=820;
  const context=canvas.getContext('2d');
  const wantedDensity=()=>enabled&&context.setTransform?surfaceDensity(world.width,world.height,pixelRatio??view.devicePixelRatio??1,mobile,maxDensity):1;
@@ -32,7 +34,7 @@ export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,ef
  if(canvas.dataset){canvas.dataset.logicalWidth=world.width;canvas.dataset.logicalHeight=world.height;canvas.dataset.pixelDensity=density;}
  const original=context.drawImage.bind(context),cache=new Map(),pending=new Set(),failed=new Map(),hdBudget=()=>(hdMB??(mobile?24:48))*1024*1024;let budget=hdBudget(),bytes=0,peakBytes=0,requests=0,active=0,hits=0;
  const queue=[],budgetFallbacks=new Set();let viewKey='';
- function pump(){while(active<2&&queue.length){const job=queue.shift();active++;job().finally(()=>{active--;pump();});}}
+ function pump(){while(active<2&&queue.length&&ready()){const job=queue.shift();active++;job().finally(()=>{active--;pump();});}}
  function request(key,source,record){
   if(budgetFallbacks.has(key)||queue.length>=64||pending.has(key)||(failed.has(key)&&Date.now()-failed.get(key)<5000)||record.width*record.height*record.density**2*4>budget)return;
   pending.add(key);queue.push(async()=>{
@@ -96,7 +98,7 @@ export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,ef
   sideContext.drawImage=function(image,...args){const source=image?.[ART_SOURCE];if(enabled&&density>1&&source&&art[source.file])waiting.add(JSON.stringify(source));return draw(own,image,args,always);};
   return ()=>{for(const key of waiting)if(cache.has(key)||!pending.has(key))waiting.delete(key);return waiting.size>0;};
  }
- function begin(scope=''){const rect=canvas.getBoundingClientRect?.(),key=[Math.round((rect?.left||0)/64),Math.round((rect?.top||0)/64),rect?.width,density,scope].join(':');if(key!==viewKey){budgetFallbacks.clear();viewKey=key;}context.setTransform?.(density,0,0,density,0,0);context.imageSmoothingEnabled=false;}
+ function begin(scope=''){const rect=canvas.getBoundingClientRect?.(),key=[Math.round((rect?.left||0)/64),Math.round((rect?.top||0)/64),rect?.width,density,scope].join(':');if(key!==viewKey){budgetFallbacks.clear();viewKey=key;}context.setTransform?.(density,0,0,density,0,0);context.imageSmoothingEnabled=false;pump();}
  begin();
  function setLimits(limits={}){({maxDensity=maxDensity,hdMB=hdMB}=limits);budget=hdBudget();trim(0);setEnabled(enabled);}
  function setEnabled(value){enabled=value;density=wantedDensity();canvas.width=Math.round(world.width*density);canvas.height=Math.round(world.height*density);if(canvas.dataset)canvas.dataset.pixelDensity=density;begin();}

@@ -52,3 +52,42 @@ test('one lost image still draws the garden (it used to stop it with «Không m�
   await settle();
   assert.doesNotThrow(() => garden.render(state, {now, clock: 0, propsVisible: true}));
 });
+
+// Đại tu Đợt 1 (24/12/2026): what is on screen first, HD after it, what is outside the screen last.
+test('sprites in view load first; those outside the screen and the HD files wait until they are in', async () => {
+  const pending = [], asked = [];
+  class Image { naturalWidth = 64; naturalHeight = 64; width = 128; height = 128; set src(value) { this.source = value; asked.push(value); if (this.held = asked.live) pending.push(this); else queueMicrotask(() => this.onload?.()); } }
+  const {canvas} = canvasWith(Image), context = canvas.getContext('2d');
+  context.getTransform = () => ({a: 1, b: 0, c: 0, d: 1, e: 0, f: 0});
+  let view = {left: 0, top: 0, width: 2560, height: 1440}; // the whole world on a 200 px screen: most of it is outside
+  canvas.getBoundingClientRect = () => view;
+  const make = canvas.ownerDocument.createElement; canvas.ownerDocument = {createElement: make, defaultView: {Image, innerWidth: 200, innerHeight: 200, devicePixelRatio: 2}};
+  const garden = await createGarden(canvas, {decorAssets: manifest.items});
+  const {now, state} = level500(), frame = () => garden.render(state, {now, clock: 0, propsVisible: true});
+  asked.length = 0; asked.live = true;
+  frame(); frame();
+  const first = [...asked];
+  assert.ok(!first.some((url) => url.includes('/hd')), 'no HD while the sprites in view are on their way');
+  assert.equal(garden.artSettled(), false);
+  asked.live = false;
+  for (const image of pending.splice(0)) image.onload();
+  await settle(); frame(); await settle(); frame();
+  assert.ok(asked.length - first.length > first.length, `${first.length} in view, then ${asked.length - first.length}`);
+});
+
+test('tray images wait for the first frame: shown ones, then the closed trays\'', async () => {
+  const {el, holdImages, releaseImages} = await import('./ui-utils.mjs');
+  globalThis.document = {createElement: (tag) => ({tag, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k] ?? null; }, getClientRects() { return this.shown ? [1] : []; }})};
+  try {
+    holdImages();
+    const shown = el('img', {src: 'a.png'}), hidden = el('img', {src: 'b.png'}), taken = el('img', {src: 'c.png'}), icon = el('img', {src: 'data:image/svg+xml,x'});
+    shown.shown = true;
+    assert.equal(shown.attrs.src, undefined); assert.ok(icon.attrs.src, 'an inline icon needs no line');
+    taken.setAttribute('src', 'other.png');
+    releaseImages(true);
+    assert.ok(shown.attrs.src); assert.equal(hidden.attrs.src, undefined);
+    assert.ok(el('img', {src: 'd.png'}).attrs.src, 'built after the first release: at once');
+    hidden.shown = true; releaseImages(true);
+    assert.ok(hidden.attrs.src, 'its tray opened'); assert.equal(taken.attrs.src, 'other.png');
+  } finally { delete globalThis.document; }
+});
