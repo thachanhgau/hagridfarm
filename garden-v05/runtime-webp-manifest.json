@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "64cef410b778",
+  "revision": "87b831bd0ff4",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -23732,6 +23732,16 @@
       "sha256": "2e7c6e666efc76c33135a44ba41d7ecba0d5a35f05d91b0a0ab3e27c8257d325"
     },
     {
+      "source": "environment/greenhouse/plants/cabbage.png",
+      "file": "runtime-webp/environment/greenhouse/plants/cabbage.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1929,
+      "bytes": 1672,
+      "sourceSha256": "cd40ae5e24eb7fc8cd92dbdb4f4922ab347aa181feb8d4444093d4d688b9216c",
+      "sha256": "f3d69480fddbc5fd9feaa2bc4b045258f08202ba4a94bbefd73097eba88936b5"
+    },
+    {
       "source": "environment/greenhouse/plants/daffodil.png",
       "file": "runtime-webp/environment/greenhouse/plants/daffodil.webp",
       "width": 320,
@@ -23742,6 +23752,26 @@
       "sha256": "62aab5ebc9a7476022ca89c9f4593f4ba10b29a37e47be4338b2c44cdf5bae8e"
     },
     {
+      "source": "environment/greenhouse/plants/dirigible.png",
+      "file": "runtime-webp/environment/greenhouse/plants/dirigible.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1425,
+      "bytes": 1200,
+      "sourceSha256": "a61360d04925bc749901b5e464d5515ad9f650c95d70c848d3a7e2c18291c900",
+      "sha256": "9ffd006e0edc42c2a493495f3fc3293b4ce70ba17e40a4281625be9cf44e1b82"
+    },
+    {
+      "source": "environment/greenhouse/plants/flutterby.png",
+      "file": "runtime-webp/environment/greenhouse/plants/flutterby.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1844,
+      "bytes": 1644,
+      "sourceSha256": "42470da66560fbd11357a92f8a28e03e2f5f789a4aea89ce1ee0332879bf5f50",
+      "sha256": "f6fd63c1c4858e1534c185f9a46e30b9361b90f2da975e0733d9983f0572380d"
+    },
+    {
       "source": "environment/greenhouse/plants/geranium.png",
       "file": "runtime-webp/environment/greenhouse/plants/geranium.webp",
       "width": 320,
@@ -23750,6 +23780,66 @@
       "bytes": 1276,
       "sourceSha256": "4f808bf4a2dd07d907a3621c5c33acdda361297aad500ceed59bd4657c694e0a",
       "sha256": "22cb9246bf912a5092aa5620106d6a3cf7be611041e39b221220f0c041bfd3e2"
+    },
+    {
+      "source": "environment/greenhouse/plants/gurdyroot.png",
+      "file": "runtime-webp/environment/greenhouse/plants/gurdyroot.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1902,
+      "bytes": 1538,
+      "sourceSha256": "fb9e18c3dc8aa9dbefbe09cc6566fdcfc21780b5371a8c58d8a235fb95dae1d6",
+      "sha256": "dc684824d45256b241131cd4f04862be7f01d58c3488277f46ac0dbce8a2a80b"
+    },
+    {
+      "source": "environment/greenhouse/plants/hellebore.png",
+      "file": "runtime-webp/environment/greenhouse/plants/hellebore.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1870,
+      "bytes": 1570,
+      "sourceSha256": "b86e385a483abc8db7fe9a5aac37bc3414fc88deec020a112c96a0aa40d736b9",
+      "sha256": "cfb45320f0c48cf9481c6a6a020f83cea13b81357d5f827c4c58fa6b0898a2bf"
+    },
+    {
+      "source": "environment/greenhouse/plants/mallowsweet.png",
+      "file": "runtime-webp/environment/greenhouse/plants/mallowsweet.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1944,
+      "bytes": 1640,
+      "sourceSha256": "de8dcff28c8e55cb3985c566ad1be0f6c1ff03abddee02bf519706298d063dd9",
+      "sha256": "f808e98e7909b2faebf51d76111275c64e7c8c8065c55bb070e8e7ba1e9fcc08"
+    },
+    {
+      "source": "environment/greenhouse/plants/snapper.png",
+      "file": "runtime-webp/environment/greenhouse/plants/snapper.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1873,
+      "bytes": 1690,
+      "sourceSha256": "a63c20cc72147d6a818bc72234c6d73f31412f5fc71155bae8a998b3242596e9",
+      "sha256": "eaf7dbcd55e19a6f4ae56f1f356d76eb19d0be0c3051a271fa2805ca12a6b26e"
+    },
+    {
+      "source": "environment/greenhouse/plants/snargaluff.png",
+      "file": "runtime-webp/environment/greenhouse/plants/snargaluff.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 2033,
+      "bytes": 1778,
+      "sourceSha256": "e0375f77dd9cd94e1a3898512b5e0506cef1efc69e26af8580ebd90f04df18db",
+      "sha256": "d055edecd7e7fb8eed88d93c7ff49dc259917340ba8b0a1adc6b0477d2cadd73"
+    },
+    {
+      "source": "environment/greenhouse/plants/sopophorous.png",
+      "file": "runtime-webp/environment/greenhouse/plants/sopophorous.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1978,
+      "bytes": 1680,
+      "sourceSha256": "424bf7a8513737c6ebf73038658c1a490bd032e3b999d01084a0b797f0a41b8d",
+      "sha256": "404e131756fe2b71773b52a45850df49a3f8555e8cdb4363456fbe460ad729e1"
     },
     {
       "source": "environment/greenhouse/plants/tentacula.png",
@@ -35825,11 +35915,11 @@
     }
   ],
   "totals": {
-    "converted": 2535,
+    "converted": 2544,
     "existingWebp": 2090,
-    "originalBytes": 39343155,
-    "webpBytes": 33575142,
-    "savedBytes": 5768013,
+    "originalBytes": 39359953,
+    "webpBytes": 33589554,
+    "savedBytes": 5770399,
     "savedPercent": 14.66
   }
 }

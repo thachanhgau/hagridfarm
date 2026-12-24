@@ -4,7 +4,7 @@
 import {closeOnBackdrop, duration, el, num} from './ui-utils.mjs?v=27.1.23';
 import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.23';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.23';
-import {BOOK_ICONS, GREENHOUSE_ROOMS} from './book-art.mjs?v=27.1.23';
+import {GREENHOUSE_ROOMS} from './book-art.mjs?v=27.1.23';
 import {CELLS, TRAITS, planState} from './greenhouse-rules.mjs?v=27.1.23';
 import {PLANT_FRAME, plantImage, plantStage, plantStrip} from './greenhouse-plants.mjs?v=27.1.23';
 
@@ -92,11 +92,10 @@ export function openGreenhouse(opts, tab = 'beds') {
    ids.forEach((id, n) => {
     const [x, y] = cellOf(i, n);
     if (!id) { if (planning) diamond(x, y, 0.92, null, crop ? '#F5D69A88' : '#F5D69A44'); return; }
-    const trait = cropOf(id)?.trait, strip = plantStrip(id), art = trait && picture(strip || BOOK_ICONS[trait], paint); if (!art) return;
-    const age = planning ? 1 : Math.min(1, (now - row.at) / Math.max(HOUR, row.cells[n].readyAt - row.at)), k = strip || age >= 1 ? 1 : age > 1 / 3 ? 0.75 : 0.5;
+    const art = cropOf(id) && picture(plantStrip(id), paint); if (!art) return;
+    const age = planning ? 1 : Math.min(1, (now - row.at) / Math.max(HOUR, row.cells[n].readyAt - row.at));
     g.save(); g.translate(x, y + 6); if (happy[n] === false) { g.globalAlpha = 0.75; g.rotate(0.35); g.scale(1, 0.72); } // a plant that dislikes its place droops
-    if (strip) g.drawImage(art, plantStage(age) * 64, 0, 64, 64, -32, -58, 64, 64); else { g.scale(k, k); g.drawImage(art, -32, -52); }
-    g.restore();
+    g.drawImage(art, plantStage(age) * 64, 0, 64, 64, -32, -58, 64, 64); g.restore();
    });
   }
  }

@@ -45,12 +45,11 @@ test('every picture of the book and the greenhouse is there, and the shelf shows
  assert.equal(slotLabel({kind: 'book', id: 'book:3', label: 'Quái Thư'}), 'Quái Thư');
 });
 
-test('the seven plants have a strip of five frames each; a later crop falls back to its trait; growth moves through the first four', () => {
- for (const id of ['gh_tentacula', 'gh_bulb', 'gh_geranium', 'gh_daffodil', 'gh_toadstool', 'gh_asphodel', 'gh_wormwood']) {
+test('all sixteen plants have a strip of five frames; growth moves through the first four', () => {
+ for (const id of ['tentacula', 'bulb', 'geranium', 'daffodil', 'toadstool', 'asphodel', 'wormwood', 'snargaluff', 'mallowsweet', 'snapper', 'flutterby', 'gurdyroot', 'dirigible', 'sopophorous', 'hellebore', 'cabbage'].map(name => `gh_${name}`)) {
   const png = fs.readFileSync(new URL(`./${plantStrip(id)}`, import.meta.url));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [320, 64], id);
  }
- assert.deepEqual([plantStrip('gh_snargaluff'), plantStrip(null)], [null, null]);
  assert.deepEqual([-1, 0, 0.3, 0.34, 0.67, 0.99, 1, 2].map(plantStage), [0, 0, 0, 1, 2, 2, 3, 3]);
 });
 
