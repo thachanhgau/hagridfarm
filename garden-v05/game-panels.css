@@ -1044,7 +1044,7 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 /* «Tuần này» in the mission dialog (garden-week-ui.mjs): cells of «Công trình chung», three chests, one row of shortcuts. */
 #gameShell .week-card{display:grid;gap:8px}
 #gameShell .week-card .works-head{margin:0}#gameShell .week-card .works-head strong{flex:0 1 auto;font-size:18px;line-height:1.2;text-wrap:balance}
-#gameShell .week-card .works-head small{text-align:right;white-space:nowrap}
+#gameShell .week-card .works-head small{text-align:right;white-space:nowrap}#gameShell .week-card .works-head>button{flex:none}
 #gameShell .week-card .works-list{gap:6px}
 #gameShell .week-task{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;min-height:44px;padding:6px 8px 6px 12px}
 #gameShell .week-task-label{font-size:13px;line-height:1.3}
@@ -1061,6 +1061,16 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 #gameShell :is(#panel,.owl-letter) .week-food{display:grid;justify-items:center;gap:2px;padding:6px 4px;border:0;border-radius:8px;background:#3F6A45;box-shadow:none;color:#F5D69A;font:700 12px/1.2 var(--gp-body)}
 #gameShell .week-food strong{font-size:13px}#gameShell .week-food small{color:#C9D6D0;font-size:12px;font-variant-numeric:tabular-nums}
 #gameShell .week-food:disabled{opacity:.55}
+#gameShell .week-stage{margin:0;color:#E8F0ED;font-size:14px;line-height:1.3}#gameShell .week-wait{color:#F5D69A;font-size:13px}
+#gameShell .week-bed-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;border-radius:12px;background:#4A3042}
+#gameShell :is(#panel,.owl-letter) .week-bed-cell{display:grid;place-items:center;height:72px;padding:0;border:0;border-radius:8px;background:#735044;box-shadow:inset 0 2px #4A3042}
+#gameShell .week-bed-cell img{image-rendering:pixelated}#gameShell .week-bed-cell.is-sad img{opacity:.75;transform:rotate(18deg) scaleY(.72)}
+#gameShell .week-houses{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+#gameShell .week-houses li{display:grid;grid-template-columns:88px minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:28px;padding:0 8px;border-radius:8px;background:#1F3B33;font-size:13px}
+#gameShell .week-houses .today-bar{grid-area:auto;height:8px}#gameShell .week-houses .today-bar>i{background:var(--house)}#gameShell .week-houses b{color:#F5D69A;text-align:right;font-variant-numeric:tabular-nums}
+#gameShell .week-houses .is-mine{background:#3A6152}#gameShell .week-houses .is-mine strong{color:#F5D69A}
+#gameShell .week-houses [data-house=gryffindor]{--house:#C75B4B}#gameShell .week-houses [data-house=hufflepuff]{--house:#FFC36B}#gameShell .week-houses [data-house=ravenclaw]{--house:#70A8B6}#gameShell .week-houses [data-house=slytherin]{--house:#71934B}
+#gameShell .week-worth{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}#gameShell .week-worth span{display:flex;justify-content:center;gap:6px;padding:6px 4px;border-radius:8px;background:#1F3B33}#gameShell .week-worth small{color:#C9D6D0;font-size:12px}#gameShell .week-worth b{color:#F5D69A;font-size:12px}
 #gameShell .week-card .works-stamps{margin:0}#gameShell .week-days .works-stamp{align-content:end;min-height:44px;padding:4px 0;background:#1F3B33}#gameShell .week-days .works-stamp.is-on{background:#4C6F3A}
 #gameShell .week-locked .works-stamp{grid-auto-flow:column;justify-content:center;align-items:center;gap:6px;padding:7px 0;opacity:.75}
 #gameShell .week-chests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}

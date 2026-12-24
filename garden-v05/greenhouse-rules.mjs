@@ -21,3 +21,12 @@ export const happyCells = traits => traits.map((trait, i) => trait && CONTENT[tr
 /** Traits «Xuất sắc» asks for: three, or all of them while the open crops have fewer. */
 export const traitsNeeded = open => Math.min(3, new Set(open).size);
 export const isBest = (traits, open) => !happyCells(traits).includes(false) && new Set(traits.filter(Boolean)).size >= traitsNeeded(open);
+
+const low = text => text[0].toLowerCase() + text.slice(1);
+/** One line about a layout: what is still wrong, or that it is «Xuất sắc». `crops` = view.crops. */
+export function planState(plan, crops) {
+ const byId = new Map(crops.map(crop => [crop.id, crop])), traits = plan.map(id => byId.get(id)?.trait ?? null), open = crops.map(crop => crop.trait);
+ if (!traits.some(Boolean)) return {best: false, happy: happyCells(traits), text: 'Chọn hạt rồi chạm vào ô đất'};
+ const happy = happyCells(traits), sad = happy.indexOf(false), short = traitsNeeded(open) - new Set(traits.filter(Boolean)).size;
+ return {best: isBest(traits, open), happy, text: sad >= 0 ? `${byId.get(plan[sad]).label}: ${low(TRAITS[traits[sad]].rule)}` : short > 0 ? `Thêm ${short} tính nết nữa` : 'Xuất sắc'};
+}

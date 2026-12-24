@@ -13,8 +13,8 @@
  * award XP.
  */
 
-import { mapIdOf } from './garden-maps.mjs?v=27.1.20';
-import { DB, CROP, CREATURE, RECIPE, EXPANSION, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow, levelForXp } from './balance-data.mjs?v=27.1.20';
+import { mapIdOf } from './garden-maps.mjs?v=27.1.21';
+import { DB, CROP, CREATURE, RECIPE, EXPANSION, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow, levelForXp } from './balance-data.mjs?v=27.1.21';
 
 export { DB, CROP, CREATURE, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow };
 

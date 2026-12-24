@@ -1,11 +1,11 @@
 // «Nhà kính số ba» (plan 24/12/2026 §3; server functions/games/garden-greenhouse-core.js): a room of its own, opened from the
 // greenhouse on the map. One canvas shows the whole room or one bed close up; under it the seed tray or the bed's state.
 // Reads snapshot.greenhouse, sends {action:'greenhouse', op, …}. Loaded on the first tap.
-import {closeOnBackdrop, duration, el, num} from './ui-utils.mjs?v=27.1.20';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.20';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.20';
-import {BOOK_ICONS, GREENHOUSE_ROOMS} from './book-art.mjs?v=27.1.20';
-import {CELLS, TRAITS, happyCells, isBest, traitsNeeded} from './greenhouse-rules.mjs?v=27.1.20';
+import {closeOnBackdrop, duration, el, num} from './ui-utils.mjs?v=27.1.21';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.21';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.21';
+import {BOOK_ICONS, GREENHOUSE_ROOMS} from './book-art.mjs?v=27.1.21';
+import {CELLS, TRAITS, planState} from './greenhouse-rules.mjs?v=27.1.21';
 
 const BEDS = 6, HOUR = 3_600_000;
 const low = text => text[0].toLowerCase() + text.slice(1);
@@ -28,13 +28,6 @@ export function missingSeeds(plan, seeds) {
  const need = {};
  for (const id of plan) if (id) need[id] = (need[id] || 0) + 1;
  return Object.fromEntries(Object.entries(need).map(([id, n]) => [id, n - (seeds[id] || 0)]).filter(([, n]) => n > 0));
-}
-/** One line about a layout: what is still wrong, or that it is «Xuất sắc». `crops` = view.crops. */
-export function planState(plan, crops) {
- const byId = new Map(crops.map(crop => [crop.id, crop])), traits = plan.map(id => byId.get(id)?.trait ?? null), open = crops.map(crop => crop.trait);
- if (!traits.some(Boolean)) return {best: false, happy: happyCells(traits), text: 'Chọn hạt rồi chạm vào ô đất'};
- const happy = happyCells(traits), sad = happy.indexOf(false), short = traitsNeeded(open) - new Set(traits.filter(Boolean)).size;
- return {best: isBest(traits, open), happy, text: sad >= 0 ? `${byId.get(plan[sad]).label}: ${low(TRAITS[traits[sad]].rule)}` : short > 0 ? `Thêm ${short} tính nết nữa` : 'Xuất sắc'};
 }
 const ripeAt = (bed, now) => Boolean(bed) && bed.readyAt <= now;
 /** Something to pick now. */
