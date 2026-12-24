@@ -1652,6 +1652,12 @@ html,body{font-family:var(--gp-body)}
  box-shadow:inset 0 1px 0 #E8F0ED,inset 0 -2px 0 #C97952;
  color:#231F2E;
 }
+#gameShell #playDock .build-decor-tabs #decorDockTidy:not([hidden]){
+ flex:0 0 auto;padding:0 12px;border:2px solid #231F2E;white-space:nowrap;color:#F5D69A;
+ background:linear-gradient(180deg,#24483F 0%,#142620 100%);
+ box-shadow:inset 0 1px 0 rgba(180,154,102,.32),inset 0 -2px 0 #142620;
+}
+@media (max-width:480px){#gameShell #playDock .build-decor-tabs #decorDockTidy:not([hidden]){padding:0 8px}#gameShell #playDock .build-decor-tabs #decorDockTidy .px-icon{display:none}}
 #gameShell #playDock #decorWorkPane:not([hidden]){
  display:grid;grid-template-columns:minmax(130px,1fr) auto auto auto auto;
  align-items:center;gap:6px;

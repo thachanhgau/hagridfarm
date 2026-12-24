@@ -377,7 +377,7 @@ export function planOverlapResolution({conflicts, map, stage, state, decorations
       itemId: c.id,
       footprint: c.footprint,
       preferFacing: c.facing,
-      allowRotate: !c.isDefault || (!c.id.startsWith('keepsake:') && c.id !== 'scene:pond'),
+      allowRotate: !c.isDefault, // the server keeps a garden default's facing apart from its moves
       assetOf,
     });
     if (found) {

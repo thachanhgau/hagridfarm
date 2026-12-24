@@ -22,3 +22,5 @@
 
 .decor-bar-hint.is-keyboard{white-space:nowrap;font-size:11px}
 @media(pointer:coarse){.decor-bar-hint.is-keyboard{display:none}}
+.tidy-bar .decor-bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.tidy-bar button{min-height:44px}

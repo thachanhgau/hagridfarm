@@ -1976,15 +1976,21 @@ export async function createGarden(canvas, options = {}) {
   const openBuiltIds = (state) => new Set(asArray(state?.built).map((id) => String(typeof id === 'object' ? id?.id : id)).filter((id) => !storedBuildings.has(id)));
   let lastPlotReady = [];
 
-  function applyLayout(layout) {
+  /** The garden as this layout sets it out, for «Bày gọn» to plan on before anything moves. */
+  function sceneFor(layout) {
     // «Bày gọn» (Đại tu Đợt 4): the save names its map; the shared scene carries it to every module that asks where things stand.
     const mapId = mapIdOf(layout), projected = mapLayoutToScene(sceneOnMap(authoredSlots, mapId), layout), extensions = sceneOnMap(EXTENSION_SCENE, mapId).pens;
-    if (mapId === 'classic') delete map.layoutMap; else map.layoutMap = mapId;
-    map.objects = sceneOnMap(AUTHORED_OBJECTS, mapId).objects;
-    map.plots = projected.plots;
-    // «Chuồng mở rộng» (phase 2) stand on their own fixed ground after the six movable pens.
-    map.pens = [...projected.pens, ...extensions];
-    map.creatureSpots = [...projected.creatureSpots, ...extensions.flatMap((pen) => pen.spots)];
+    return {
+      layoutMap: mapId === 'classic' ? undefined : mapId,
+      objects: sceneOnMap(AUTHORED_OBJECTS, mapId).objects,
+      plots: projected.plots,
+      // «Chuồng mở rộng» (phase 2) stand on their own fixed ground after the six movable pens.
+      pens: [...projected.pens, ...extensions],
+      creatureSpots: [...projected.creatureSpots, ...extensions.flatMap((pen) => pen.spots)],
+    };
+  }
+  function applyLayout(layout) {
+    Object.assign(map, sceneFor(layout));
     if (canvas.dataset) canvas.dataset.creatureSpots = JSON.stringify(map.creatureSpots);
   }
 
@@ -2652,6 +2658,7 @@ export async function createGarden(canvas, options = {}) {
     growthBounds: () => stageWorldBounds(map, currentStage),
     fitBounds: (narrow) => fitBounds(map, currentStage, narrow),
     growthStage: () => currentStage,
+    sceneFor: (layout) => ({...map, ...sceneFor(layout)}),
     // A real ground is on screen (not the plain backdrop fill while the stored ground is looked up or built).
     // The cover lifts once the ground is in and the sprites the first frames asked for have landed, at most ART_WAIT_MS
     // (4 s held the cover on a garden whose sprites were still revalidating, owner 07/12/2026 «load vẫn chậm»).

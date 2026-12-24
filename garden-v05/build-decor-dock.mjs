@@ -33,7 +33,7 @@ function rowPicture(items,row,assets) {
 // Construction keeps its existing grid and handlers inside buildPane; decor shares only the shell.
 // Contest garden (garden-contest.mjs): `addCopy(row)` adds «Thêm bản» for a bought piece, `submit` puts «Nộp bài dự thi»
 // next to «Mua thêm» (pieces released after joining, paid in the contest's gals).
-export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,openDecorate,openDefault,openStore,run,showPanel,getState,getRotations=()=>({}),setDefaultVisible,focusDecor,addCopy=null,submit=null,getOverlaps=null,onResolveOverlaps=null}) {
+export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,openDecorate,openDefault,openStore,run,showPanel,getState,getRotations=()=>({}),setDefaultVisible,focusDecor,addCopy=null,submit=null,getOverlaps=null,onResolveOverlaps=null,getTidy=null,openTidy=null}) {
  const root=$('buildDock'),buildPane=el('div',{id:'buildWorkPane',class:'work-dock'});
  const pane=el('div',{id:'decorWorkPane',class:'decor-work-pane',hidden:true});
  const tabs=el('div',{class:'build-decor-tabs',role:'group','aria-label':'Xây dựng và trang trí'});
@@ -86,6 +86,8 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  shop.append(pixelIcon('shop',1),el('span',{text:'Mua thêm'}));
  const send=submit&&button('',()=>submit(send),{id:'decorDockSubmit',class:'primary','aria-label':'Nộp bài dự thi'});
  send?.append(pixelIcon('trophy',1),el('span',{text:'Nộp bài'}));
+ const tidy=openTidy&&button('',()=>{if(getReady())openTidy();},{id:'decorDockTidy',hidden:true});
+ if(tidy)tabs.append(tidy); // the whole garden's button, beside the two halves of the tray
  const footer=el('div',{class:'decor-dock-footer'},[collection,...(send?[shop,send]:[shop])]);
  pane.append(conflictBar,tray,empty,detail,footer);
  root.classList.remove('work-dock');root.classList.add('build-decor-dock');
@@ -124,6 +126,8 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
    conflictText.textContent=overlaps.length===1?`1 món đang bị đè/vướng (${first.label}: ${first.reason})`:`Phát hiện ${overlaps.length} món bị đè/vướng sau khi sắp xếp hoặc cập nhật (vd: ${first.label}).`;
    conflictRelocate.disabled=conflictStash.disabled=!getReady();
   }
+  const op=getTidy?.();
+  if(tidy){tidy.hidden=!op;tidy.disabled=!getReady();if(op&&tidy.dataset.op!==op){tidy.dataset.op=op;const text=op==='tidy'?'Bày gọn':'Trả về như cũ';tidy.setAttribute('aria-label',op==='tidy'?'Bày gọn cả vườn, xem trước':'Trả vườn về như cũ, xem trước');tidy.replaceChildren(pixelIcon('scenery',1),el('span',{text}));}}
   const row=rows.find(r=>r.id===selected);
   tray.hidden=!rows.length;empty.hidden=!!rows.length;detail.hidden=!row;
   if(!row)return;

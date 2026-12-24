@@ -1,3 +1,4 @@
+import {restoredDecorations,withMoves} from '../garden-v05/garden-tidy.mjs?v=27.1.16';
 import {applyDefaultDecorationVisibility} from '../garden-v05/default-decor.mjs?v=24.9.81';
 import * as E from "../garden-v05/progression-engine.mjs?v=26.1";
 import {unlockedCatalog,CATALOG_VERSION,STORE_CATALOG} from "../garden-v05/garden-store-catalog.mjs?v=25.1.9";
@@ -643,6 +644,13 @@ export function createFixtureServer({level=100,scenario="empty",simulate=false,d
   }
   else if(c.action==="care"){if(!LINES.some(r=>c.cells?.length===3&&r.every(i=>c.cells.includes(i))))fail("invalid-action-input","Chăm cây cho một hàng, cột hoặc đường chéo đủ ba ô.");if((d.free.care||0)>=FREE_CAPS.care)fail("care-limit",`Hôm nay đã chăm đủ ${FREE_CAPS.care} lượt; mai bác Hagrid lại nhờ nhé.`);care(c,next);}
   else if(c.action==="placeDecoration")place(c,next);
+  // Server garden-tidy-core: old map ↔ «Chữ L», the old arrangement kept in layoutBackup.
+  else if(c.action==="tidyGarden"){
+   const p=next.progression;let decorations=next.decorations;
+   if(c.op==="tidy"){next.layoutBackup=clone({layout:p.layout,built:[...p.built,...p.plots.map((_,i)=>`plot_${i+1}`)],defaults:[...p.decorations,...Object.keys(p.keepsakes??{}).map(k=>`keepsake:${k}`),"scene:pond"],decorations});p.layout={plots:p.layout.plots.map((_,i)=>i),pens:p.layout.pens.map((_,i)=>i),map:"l"};}
+   else{decorations=restoredDecorations({state:p,decorations,backup:next.layoutBackup}).decorations;p.layout=next.layoutBackup.layout;next.layoutBackup=null;}
+   next.decorations=withMoves(decorations,c.moves);p.revision+=1;
+  }
   else if(c.action==="pond")pondAct(c,next,extra);
   else if(c.action==="skill")skillAct(c,next,d,extra);
   else if(c.action==="setDefaultDecorationVisibility"){const visible=applyDefaultDecorationVisibility(next,c);next.decorations=visible.decorations;next.progression=visible.progression;}
