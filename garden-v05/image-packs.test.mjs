@@ -60,3 +60,9 @@ test('a creature drawn from a motion sheet has its tray cell packed, and the ico
     assert.deepEqual([img.style.width, img.style.left], ['1536px', 'kept']);
   } finally { globalThis.document = {}; }
 });
+
+test('a decoration\'s tray picture waits until its tray is open (258 of them loaded behind a closed one, 24/12/2026)', async () => {
+  const {rowIcon} = await import('./build-decor-dock.mjs');
+  globalThis.document = {createElement: (tag) => ({tagName: tag.toUpperCase(), style: {}, setAttribute() {}, append() {}})};
+  try { assert.equal(rowIcon(new Map(), {id: 'scene:pond'}, null).loading, 'lazy'); } finally { globalThis.document = {}; }
+});
