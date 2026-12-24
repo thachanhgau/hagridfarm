@@ -25,6 +25,7 @@ globalThis.FARM_SCENE = box.window.FARM_SCENE;
 globalThis.FARM_MOTION = box.window.FARM_MOTION;
 const scene = globalThis.FARM_SCENE, motion = globalThis.FARM_MOTION;
 const {decorFootprint, SCENERY_FOOTPRINTS} = await import('./garden-object-metrics.mjs');
+const {FIXED_GROUNDS} = await import('./fixed-grounds.mjs');
 const {footLift, orientedFootprint} = await import('./decor-runtime.mjs');
 const {DECORATION_LAYOUT, defaultDecorFootprint} = await import('./default-decor.mjs');
 const {COMPLETE_SCENERY, KEEPSAKE_ART} = await import('./complete-object-art.mjs');
@@ -78,7 +79,7 @@ function lean(m) {
   return (low[1][1] - low[0][1]) / Math.max(1, low[1][0] - low[0][0]);
 }
 
-// anchor 'foot': pivot is the front foot, footprint lifted (decorFootprintRect). 'center': pivot is the ground centre.
+// anchor 'foot': pivot is the front foot, footprint lifted (decorFootprintRect). 'center': pivot is the ground centre. A number: lifted that many cells.
 const subjects = [];
 const add = (group, id, label, facing, asset, footprint, anchor) => asset?.file && subjects.push({group, id, label, facing, asset, footprint, anchor});
 const storeLabel = new Map(STORE_CATALOG.filter(i => i.kind === 'decoration').map(i => [i.id, i.label]));
@@ -93,20 +94,20 @@ for (const id of Object.keys(DECORATION_LAYOUT)) for (const facing of ['default'
 const props = new Map(scene.props.map(p => [p.id, p]));
 const sceneryLabel = {pond: 'Ao trang trí', hut: 'Lều Hagrid', gardener_friend: 'Bác Hagrid', fang: 'Fang', herbology_greenhouse: 'Nhà kính Thảo dược', owl_post: 'Trạm cú'};
 add('scenery', 'pond', sceneryLabel.pond, 'default', props.get('pond'), [3, 2], 'foot');
-add('scenery', 'hut', sceneryLabel.hut, 'default', props.get('hut'), SCENERY_FOOTPRINTS.hut, 'center');
+add('scenery', 'hut', sceneryLabel.hut, 'default', props.get('hut'), SCENERY_FOOTPRINTS.hut, FIXED_GROUNDS.hut.lift);
 for (const a of COMPLETE_SCENERY) add('scenery', a.id, sceneryLabel[a.id], 'default', a, SCENERY_FOOTPRINTS[a.id], 'center');
 Object.assign(KEEPSAKE_ART, MER_FAIRY_KEEPSAKES); // as the garden does (decor-placement-geometry.mjs)
 const animalLabel = new Map(DB.animals.map(a => [a.id, a.label]));
 for (const a of Object.values(KEEPSAKE_ART)) add('keepsake', a.id, 'Tượng ' + (animalLabel.get(a.id.replace('keepsake_', '')) ?? a.id), 'default', a, [1, 1], 'center');
 const heroLabel = {'hero-yule': 'Cổng lễ hội Giáng sinh', 'hero-halloween': 'Cổng bí ngô Halloween', 'hero-herbology': 'Cổng Hội chợ Thảo dược'};
-for (const a of Object.values(FESTIVAL_HEROES)) add('festival', a.id, heroLabel[a.id], 'default', a, [2, 2], 'center');
+for (const a of Object.values(FESTIVAL_HEROES)) add('festival', a.id, heroLabel[a.id], 'default', a, SCENERY_FOOTPRINTS[a.id], 'center');
 for (const item of motion.items.filter(i => i.kind === 'crop')) {
   const frames = item.frames.filter(f => typeof f === 'object');
   add('crop', item.id, item.label, 'mature', frames[Math.min(3, frames.length - 1)], [1, 1], 'center');
 }
 
-// Fixed buildings wait for the footprint table of Đợt 3 (docs/plans/2026-12-24-hagrid-dai-tu.md in HPVNN); crops follow the stem rule.
-export const FIXED = ['hut', 'pond', 'herbology_greenhouse'];
+// Pivots --write leaves alone: many parts of the game (camera, chimney smoke, door lights) are set from these two.
+export const FIXED = ['hut', 'herbology_greenhouse'];
 export const rows = [];
 const inks = await Promise.all(subjects.map(s => ink(s.asset.file)));
 for (const [n, s] of subjects.entries()) {
@@ -114,7 +115,7 @@ for (const [n, s] of subjects.entries()) {
   const size = orientedFootprint(s.footprint, s.facing === 'right' ? 'right' : 'default');
   const ground = footprintPixels(size, scene), W = ground.width, half = {x: W / 2, y: ground.height / 2};
   const px = Number(a.pivotX ?? m.canvas[0] / 2), py = Number(a.pivotY ?? m.canvas[1]);
-  const cy = s.anchor === 'foot' ? py - footLift(size) * 32 : py;
+  const lift = s.anchor === 'foot' ? footLift(size) * 32 : (Number(s.anchor) || 0) * 32, cy = py - lift;
   const left = px - half.x, right = px + half.x, front = cy + half.y, foot = m.y1 + 1;
   const issues = [], measured = groundCentre(m.alpha, ...m.canvas, size);
   // Owner 16/11/2026: a crop's stem stands on the cell centre (water crops: at the waterline, WATERLINE_LIFT in the renderer).
@@ -157,7 +158,7 @@ for (const [n, s] of subjects.entries()) {
   rows.push({group: s.group, id: s.id, label: s.label, facing: s.facing, file: a.file, anchor: s.anchor,
     footprint: size, ground, canvas: m.canvas, pivot: [px, py], ink: {x: m.x0, y: m.y0, w: m.w, h: m.h, foot},
     allowed: {left, right, centreY: cy, frontY: front}, centre: centre.map(v => +v.toFixed(1)), offCentre: off, aim: aim.map(v => +v.toFixed(1)), byHand: a.file in BY_HAND,
-    lift: s.anchor === 'foot' ? footLift(size) * 32 : 0, flat2x2: m.flat2x2, issues, severity, fix, target,
+    lift, flat2x2: m.flat2x2, issues, severity, fix, target,
     roomierFootprint: roomy ?? null});
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

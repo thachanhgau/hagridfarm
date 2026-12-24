@@ -1,6 +1,7 @@
 import {PLOT_SCENERY_ART} from './plot-scenery-art.mjs?v=27.1.14';
 import {stageContains} from './garden-growth.mjs?v=27.1.14';
-import {decorFootprintRect,rectsOverlap} from './decor-runtime.mjs?v=27.1.14';
+import {decorFootprintRect,rectsOverlap,snapDecorSpot} from './decor-runtime.mjs?v=27.1.14';
+import {FIXED_GROUNDS,fixedGround} from './fixed-grounds.mjs?v=27.1.14';
 import {densityOf,deviceLine,snapRects} from './device-pixels.mjs?v=27.1.14';
 function insidePolygon(x,y,points){
  let inside=false;
@@ -160,9 +161,9 @@ export function weatherizeCanvas(canvas,kind,weather,depth=1,kit=null,pixelDensi
 }
 export function worldPhase(clock=0,period=1680){return clock>0?Math.floor(clock/(period/4))%4:0;}
 export const FESTIVAL_HEROES=Object.freeze({
- event_yule:{id:'hero-yule',file:'world-v241/hero-yule.png',width:128,height:183,pivotX:58,pivotY:154},
- event_halloween:{id:'hero-halloween',file:'world-v241/hero-halloween.png',width:160,height:160,pivotX:80,pivotY:130},
- event_herbology_fair:{id:'hero-herbology',file:'world-v241/hero-herbology.png',width:136,height:158,pivotX:68,pivotY:126},
+ event_yule:{id:'hero-yule',file:'world-v241/hero-yule.png',width:128,height:183,pivotX:64,pivotY:161},
+ event_halloween:{id:'hero-halloween',file:'world-v241/hero-halloween.png',width:160,height:160,pivotX:80,pivotY:129},
+ event_herbology_fair:{id:'hero-herbology',file:'world-v241/hero-herbology.png',width:136,height:158,pivotX:68,pivotY:130},
 });
 export const FESTIVAL_FILES=Object.freeze([...Object.values(FESTIVAL_HEROES),...Object.values(PLOT_SCENERY_ART)].map(a=>a.file));
 const POCKET_ITEMS=['scene_potion_bench','scene_herb_rack','scene_explorer_chest','scene_mandrake_pot','decor_cauldron','scene_moon_lantern','scene_owl_mailbox','scene_rune_stones','scene_broom_rack','scene_crystal_planter','scene_mushroom_stump','scene_book_stand','scene_watering_station','scene_seed_cart','scene_hourglass'];
@@ -171,26 +172,26 @@ export function clearOfBuildings(col,row,map){
 }
 export function festivalObjects({eventMode='none',stage,map,iso,decorAssets,occupied=[],blockedRects=[]}){
  const hero=FESTIVAL_HEROES[eventMode];if(!hero)return [];
- const hitsRect=(col,row,fp)=>{
-  if(!blockedRects.length)return false;
-  const rect=decorFootprintRect(col,row,fp);
-  return blockedRects.some(b=>b&&rectsOverlap(rect,b));
- };
+ const hitsRect=rect=>blockedRects.some(b=>b&&rectsOverlap(rect,b));
  // Whole cells, and two rows off the north fence (row -0.5) so no rail is drawn across the hero.
- const heroSite=[[9,2],[-3,5],[-3,2]].find(([c,r])=>stageContains(stage,c,r)&&clearOfBuildings(c,r,map)&&!hitsRect(c,r,[2,2])&&!occupied.some(o=>Math.abs(o.xy[0]-iso(c,r)[0])<110&&Math.abs(o.xy[1]-iso(c,r)[1])<70));
- const out=heroSite?[{kind:'festival',type:'festival',id:hero.id,asset:hero,xy:iso(...heroSite),col:heroSite[0],row:heroSite[1],hero:true}]:[];
+ // A site is the centre of the hero's ground, where its picture stands too (24/12/2026: the picture stood half a cell off it).
+ const [rows]=FIXED_GROUNDS[hero.id].size,half=rows%2?.5:0;
+ const heroSite=[[8.5,1.5],[-3.5,4.5],[-3.5,1.5]].map(([c,r])=>[c,r-half]).find(([c,r])=>stageContains(stage,c,r)&&clearOfBuildings(c,r,map)&&!hitsRect(fixedGround(hero.id,c,r))&&!occupied.some(o=>Math.abs(o.xy[0]-iso(c,r)[0])<110&&Math.abs(o.xy[1]-iso(c,r)[1])<70));
+ const out=heroSite?[{kind:'festival',type:'festival',id:hero.id,asset:hero,xy:iso(...heroSite),col:heroSite[0],row:heroSite[1],ground:fixedGround(hero.id,...heroSite),hero:true}]:[];
  const ids=eventMode==='event_halloween'?['decor_pumpkin_lantern','decor_cauldron']:eventMode==='event_yule'?['decor_floating_candles']:['decor_mandrake_planter','decor_vine_arch'];
  let pocket=0;
- for(const sourceRow of [1,8,13,20,27])for(const col of [6,13,19]){
-  const row=eventMode==='event_halloween'&&sourceRow===1&&col===6?4:sourceRow; // Clear the gateway, so the workbench remains visible.
+ for(const sourceRow of [1,8,13,20,27])for(const sourceCol of [6,13,19]){
+  let col=sourceCol,row=eventMode==='event_halloween'&&sourceRow===1&&sourceCol===6?4:sourceRow; // Clear the gateway, so the workbench remains visible.
   const pocketId=POCKET_ITEMS[pocket++];
-  if(!stageContains(stage,col,row)||!clearOfBuildings(col,row,map)||hitsRect(col,row,[1,1]))continue;
-  const xy=iso(col,row);
+  if(!stageContains(stage,col,row)||!clearOfBuildings(col,row,map))continue;
+  let xy=iso(col,row);
   if(out.some(o=>o.hero&&Math.abs(o.xy[0]-xy[0])<135&&Math.abs(o.xy[1]-xy[1])<70)||occupied.some(o=>Math.abs(o.xy[0]-xy[0])<70&&Math.abs(o.xy[1]-xy[1])<45))continue;
   const index=out.length,id=eventMode==='event_herbology_fair'&&row>1?'decor_mandrake_planter':ids[index%ids.length],asset=eventMode==='event_halloween'?(PLOT_SCENERY_ART[pocketId]||decorAssets.get(pocketId)):decorAssets.get(id);if(!asset)continue;
   // Tall arches only at the north end, never across plant/creature targets.
   if(asset.id==='decor_vine_arch'&&row>1)continue;
-  out.push({kind:'festival',type:'festival',id:`festival:${row}:${col}`,asset,xy,col,row,hero:false});
+  const size=asset.footprintTiles??[1,1];[col,row]=snapDecorSpot([col,row],size);xy=iso(col,row);
+  const ground=decorFootprintRect(col,row,size);if(hitsRect(ground))continue;
+  out.push({kind:'festival',type:'festival',id:`festival:${sourceRow}:${sourceCol}`,asset,xy,col,row,ground,hero:false});
  }
  return out;
 }

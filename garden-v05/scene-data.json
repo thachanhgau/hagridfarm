@@ -604,8 +604,8 @@
       "file": "environment/layers/pond.png",
       "width": 160,
       "height": 100,
-      "pivotX": 80,
-      "pivotY": 99,
+      "pivotX": 81,
+      "pivotY": 104,
       "source": "environment/props-v03.png",
       "sourceRect": [
         880,

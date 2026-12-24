@@ -2156,7 +2156,7 @@ export async function createGarden(canvas, options = {}) {
       const pondProp = props.get('pond');
       if (pondTierNow) objects.push(...pondWoodlandObjects(iso));
       const nook = pondTierNow ? pondScenery('pond-nook') : null; // «Góc nghỉ» between the paddies and the pond
-      if (nook) objects.push({kind: 'asset', type: 'prop', id: 'pond-nook', species: 'pond-nook', asset: {file: nook.file, width: nook.width, height: nook.height, pivotX: nook.pivotX, pivotY: nook.pivotY, noSnowCap: true}, xy: iso(...POND_NOOK.at), ground: decorFootprintRect(...POND_NOOK.at, POND_NOOK.footprint)});
+      if (nook) objects.push({kind: 'asset', type: 'prop', id: 'pond-nook', species: 'pond-nook', asset: {file: nook.file, width: nook.width, height: nook.height, pivotX: nook.pivotX, pivotY: nook.pivotY, noSnowCap: true}, xy: iso(...POND_NOOK.at), ground: POND_NOOK.ground});
       if (pondTierNow && pondProp) objects.push(...pondObjects(pondProp, winterFile(pondProp.file), pondHome(map, POND_TIER_IDS.slice(0, pondTierNow)), pondTierNow, options.pond, asArray(state.creatures).filter((e) => POND_SPECIES.has(e?.species)), clock, logicalNow, creatureFacings));
       objects.push(...merFairyObjects(state, pondTierNow && pondProp ? pondHome(map, POND_TIER_IDS.slice(0, pondTierNow)) : null, pondTierNow, hasEdge && builtIds.has('edge_3'), logicalNow, clock, creatureFacings));
       if (pondTierNow && pondProp && options.nightPond?.visitors.length) objects.push(...nightVisitorObjects(options.nightPond, pondHome(map, POND_TIER_IDS.slice(0, pondTierNow)), pondTierNow, animationClock));
@@ -2264,7 +2264,7 @@ export async function createGarden(canvas, options = {}) {
         ...RESERVED_ZONES.map(z=>z.rect),
         ...storeDecorationObjects.map(groundOf),
         ...earnedDecorationObjects.map(groundOf),
-        ...objects.filter(o=>o.kind==='pond'||o.kind==='pond-bed'||o.kind==='pond-paddy'||o.kind==='keepsake'||o.kind==='wizard-scenery'||o.id==='hut'||o.id==='pond-nook').map(o=>o.ground||groundOf(o)),
+        ...objects.filter(o=>o.kind==='pond'||o.kind==='pond-bed'||o.kind==='pond-paddy'||o.kind==='keepsake'||o.kind==='wizard-scenery'||o.id==='hut'||o.id==='pond'||o.id==='pond-nook').map(o=>o.ground||groundOf(o)),
         ...(works?.spots.slice(0,works.files.length).map(P=>({c0:P.col-0.5,c1:P.col+P.cols-0.5,r0:P.row-0.5,r1:P.row+P.rows-0.5}))??[]),
         ...(guest?.spot?[{c0:guest.spot.col-0.5,c1:guest.spot.col+guest.spot.cols-0.5,r0:guest.spot.row-0.5,r1:guest.spot.row+guest.spot.rows-0.5}]:[]),
       ].filter(Boolean);
@@ -2342,6 +2342,7 @@ export async function createGarden(canvas, options = {}) {
         kind: 'pumpkin',
         id: 'pumpkin',
         xy: [x, y],
+        picture: {...pumpkin.kit.PUMPKIN_FRAME, file},
         cellA: [P.col - 0.5, P.row - 0.5],
         cellB: [P.col + P.cols - 0.5, P.row + P.rows - 0.5],
         draw: () => {
@@ -2388,13 +2389,13 @@ export async function createGarden(canvas, options = {}) {
     // Section 4: each finished part of the week's project on its own 2×2 beside the hut (nothing drawn until its art loads).
     works?.spots.forEach((P, i) => {
       const file = works.files[i], [x, y] = iso(P.col + (P.cols - 1) / 2, P.row + (P.rows - 1) / 2).map(Math.round);
-      if (file) objects.push({kind: 'works', id: 'works:' + i, xy: [x, y], cellA: [P.col, P.row], cellB: [P.col + 1, P.row + 1], draw: () => { if (imageFor(file)) drawAsset({...works.kit.WORKS_FRAME, file}, x, y); }});
+      if (file) objects.push({kind: 'works', id: 'works:' + i, xy: [x, y], picture: {...works.kit.WORKS_FRAME, file}, cellA: [P.col - 0.5, P.row - 0.5], cellB: [P.col + 1.5, P.row + 1.5], draw: () => { if (imageFor(file)) drawAsset({...works.kit.WORKS_FRAME, file}, x, y); }});
     });
     // Section 5: today's visitor stands in the middle of its free 2×2 near the hut (nothing drawn until its art loads).
     if (guest?.spot) {
       const P = guest.spot, [x, y] = iso(P.col + 0.5, P.row + 0.5).map(Math.round);
       guest.xy = [x, y];
-      objects.push({kind: 'guest', id: 'guest:' + guest.who, xy: [x, y], cellA: [P.col, P.row], cellB: [P.col + 1, P.row + 1], draw: () => { if (imageFor(guest.file)) drawAsset({...guest.frame, file: guest.file, noSnowCap: true}, x, y); }});
+      objects.push({kind: 'guest', id: 'guest:' + guest.who, xy: [x, y], picture: {...guest.frame, file: guest.file}, cellA: [P.col - 0.5, P.row - 0.5], cellB: [P.col + 1.5, P.row + 1.5], draw: () => { if (imageFor(guest.file)) drawAsset({...guest.frame, file: guest.file, noSnowCap: true}, x, y); }});
     }
     if (hidden) {
       const actor = actorObject({type: 'creature', species: hidden.species, mealsCompleted: CREATURE[hidden.species]?.mealsToAdult ?? 6, meal: null}, hidden.spot.col, hidden.spot.row, logicalNow, clock, {guest: true});
@@ -2413,7 +2414,8 @@ export async function createGarden(canvas, options = {}) {
     interactivePond=objects.filter(o=>o.kind==='pond'||o.kind==='pond-paddy');
     interactiveOrchard=objects.filter(o=>o.type==='prop'&&String(o.id).startsWith('orchard-'));
     interactiveActors=objects.filter(o=>o.item?.kind==='creature'&&!o.hidden).map(o=>({species:o.species,xy:[o.xy[0]+(o.drift||0),o.xy[1]+(o.hop||0)],asset:o.asset,facing:o.facing,authoredFacing:o.authoredFacing,affinityLevel:o.affinityLevel,guest:o.guest===true}));
-    lastOrder = objects.map((object) => ({id: object.id ?? object.species, x: object.xy?.[0] ?? 0, y: object.xy?.[1] ?? 0, type: object.type, species: object.species}));
+    lastOrder = objects.map((object) => ({id: object.id ?? object.species, x: object.xy?.[0] ?? 0, y: object.xy?.[1] ?? 0, type: object.type, species: object.species,
+      kind: object.kind, ground: object.ground, facing: object.facing, asset: object.picture ?? (object.kind === 'decoration' ? earnedDecorArt(object.id, object.facing) : object.asset)})); // read by overlap.test.mjs
     // A decoration drawn over a creature standing behind it fades, so the creature stays visible (owner 17/11/2026:
     // «tượng che mất con vong mã»): sprite boxes from pivot + bounds, faded when it covers over 15 % of the creature.
     const spriteBox = (object) => {
@@ -2487,7 +2489,6 @@ export async function createGarden(canvas, options = {}) {
     const point = ([col, row]) => ({c0: col, c1: col, r0: row, r1: row});
     if (object.kind === 'decoration') return decorFootprintRect(...object.at, object.footprint, object.facing);
     if (object.kind === 'store-decor') return decorFootprintRect(object.col, object.row, decorFootprint(object.id), object.facing);
-    if (object.kind === 'festival' && Number.isFinite(object.col) && Number.isFinite(object.row)) return decorFootprintRect(object.col, object.row, object.hero ? [2, 2] : [1, 1]);
     if (object.kind === 'wizard-scenery' && object.id === 'greenhouse') {
       const [col, row] = worldToGrid(object.xy[0], object.xy[1], map);
       return sceneryGroundRect('herbology_greenhouse', col, row);

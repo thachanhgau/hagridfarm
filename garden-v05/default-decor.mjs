@@ -1,5 +1,6 @@
 import {DB} from './balance-data.mjs?v=27.1.14';
 import {iso} from './garden-grid.mjs?v=27.1.14';
+import {fixedGround} from './fixed-grounds.mjs?v=27.1.14';
 import {snapDecorSpot,footLift,orientedFootprint,decorFootprintRect} from './decor-runtime.mjs?v=27.1.14';
 export const DEFAULT_DECOR_IDS = Object.freeze(['scene:pond', ...DB.decorations.map(d => d.id), ...DB.animals.map(a => 'keepsake:' + a.id)]);
 export const isDefaultDecorHidden = (decorations, id) => Array.isArray(decorations?.hiddenDefaults) && decorations.hiddenDefaults.includes(id);
@@ -16,7 +17,7 @@ export function defaultDecorChoices(state) {
 // numbers); the sprite's foot stands just behind the ground's front corner (decorFootprintRect).
 // Shape names remain only for layout data compatibility; the authored raster views live in ITEM_ART.
 export const DECORATION_LAYOUT = Object.freeze({
-  'decoration-3': {col: -0.5, row: 3.5, width: 2, height: 1, shape: 'stone-border'},
+  'decoration-3': {col: -0.5, row: 6.5, width: 2, height: 1, shape: 'stone-border'}, // home [1, 7.5]; it stood on the cottage's ground (24/12/2026)
   'decoration-7': {col: 5.5, row: 3.5, width: 2, height: 1, shape: 'pumpkin-garden'},
   'decoration-11': {col: 12.5, row: 3.5, width: 2, height: 1, shape: 'puffskein-nest'},
   'decoration-15': {col: 18.5, row: 3.5, width: 2, height: 1, shape: 'low-fence'},
@@ -86,7 +87,7 @@ export function pondBedRects(at, built = [], count = 0) {
 /** «Góc nghỉ» (owner 16/11/2026 «để ko che hết mấy cái hồ nhỏ», then «dời cái cây lên đây»): in the gap of the meadow's
  *  north-west treeline, behind the paddies, so its canopy overhangs none of them; no further north, or the scene's top
  *  edge (origin y 300) cuts the crown («cây bị cắt»; garden-pond-ui.test). */
-export const POND_NOOK = Object.freeze({at: [4, -9], footprint: [3, 3]}); // ground cols 1.5–4.5 × rows −11.5…−8.5
+export const POND_NOOK = Object.freeze({at: Object.freeze([2.5, -7.5]), ground: Object.freeze(fixedGround('pond-nook', 2.5, -7.5))}); // cols −0.5–3.5 × rows −10.5…−6.5
 /** Pond beds by tier (server garden-pond-core): 4 at «Ao cá», 7 at «Hồ rong», 10 at «Hồ sâu». */
 export const pondBedCount = built => (built?.includes?.('pond_3') ? 10 : built?.includes?.('pond_2') ? 7 : built?.includes?.('pond_1') ? 4 : 0);
 

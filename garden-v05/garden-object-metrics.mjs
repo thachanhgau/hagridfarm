@@ -5,18 +5,15 @@ import {STORE_CATALOG} from './garden-store-catalog.mjs?v=27.1.14';
 import {COMPLETE_SCENERY, HABITAT_ART, KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.14';
 import {ITEM_ART} from './item-art.mjs?v=27.1.14';
 import {baseDecorId} from './decor-runtime.mjs?v=27.1.14';
+import {FIXED_GROUNDS, fixedGround} from './fixed-grounds.mjs?v=27.1.14';
 
 // Ground dimensions; the canopy, roof or head can overhang this base. Native
 // raster bounds remain a separate screen-occlusion check during placement.
 export const SCENERY_FOOTPRINTS = Object.freeze({
-  hut: [3, 3], pond: [3, 2], oak: [2, 2], pine: [1, 1],
-  gardener_friend: [1, 1], fang: [1, 1], herbology_greenhouse: [3, 2], owl_post: [1, 1],
+  ...Object.fromEntries(Object.entries(FIXED_GROUNDS).map(([id, {size}]) => [id, size])), oak: [2, 2], pine: [1, 1],
   fenceNE: [2, 1], fenceNW: [2, 1], gate: [2, 1],
 });
-export function sceneryGroundRect(id, col, row) {
-  const [rows, cols] = SCENERY_FOOTPRINTS[id] ?? [1, 1];
-  return {c0: col - cols / 2, c1: col + cols / 2, r0: row - rows / 2, r1: row + rows / 2};
-}
+export const sceneryGroundRect = fixedGround;
 const storeFootprints = new Map(STORE_CATALOG.filter(item => item.kind === 'decoration').map(item => [item.id, item.footprint ?? [1, 1]]));
 export const decorFootprint = id => storeFootprints.get(baseDecorId(id)) ?? [1, 1];
 
@@ -28,7 +25,7 @@ function metric(id, kind, asset, footprint, facing = 'default') {
 export function gardenObjectMetrics(scene, motion, decorations = [], earned = {}) {
   const entries = [];
   for (const asset of FOREST_ASSETS) entries.push(metric(`forest:${asset.id}`, 'forest', asset, asset.id === 'pine' ? [1, 1] : [2, 2]));
-  for (const asset of Object.values(FESTIVAL_HEROES)) entries.push(metric(asset.id, 'festival', asset, [2, 2]));
+  for (const asset of Object.values(FESTIVAL_HEROES)) entries.push(metric(asset.id, 'festival', asset, FIXED_GROUNDS[asset.id].size));
   for (const asset of scene.tiles ?? []) entries.push(metric(asset.id, 'tile', asset, [1, 1]));
   for (const item of motion.items ?? []) {
     for (const facing of ['default', ...(item.rightCreatureMotion ? ['right'] : [])]) {

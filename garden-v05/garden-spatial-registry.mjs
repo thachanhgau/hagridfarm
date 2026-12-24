@@ -10,6 +10,7 @@ import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,rectsOverlap,s
 import {GARDEN_PATHS} from './garden-landscape.mjs?v=27.1.14';
 import {plotPhysicalBounds,GRID_STEP} from './garden-grid.mjs?v=27.1.14';
 import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=27.1.14';
+import {fixedGround} from './fixed-grounds.mjs?v=27.1.14';
 import {keepsakeObstacles,rectIntersects} from './decor-placement-geometry.mjs?v=27.1.14';
 
 export const FENCE_CLEARANCE = 0.9;
@@ -21,7 +22,6 @@ export const POND_PATHS = Object.freeze([[[7.5, -0.5], [7.5, -5.5]], [[20.5, -0.
 // Layer 1 immutable landmarks & update-reserved zones. Any future update that adds a landmark, seasonal prop,
 // or sanctuary gateway MUST register its ground footprint here so placement, server validation and spatial-integrity
 // tests all protect it automatically.
-export const COTTAGE_GROUND = Object.freeze({c0: -3.5, c1: -1.5, r0: 3.5, r1: 5.5});
 export const HEARTH_GROUND = Object.freeze(decorFootprintRect(16, 1.3, [2, 2]));
 export const FEAST_GROUND = Object.freeze(decorFootprintRect(12, 0.4, [2, 2]));
 export const SNOWMAN_GROUND = Object.freeze({c0: 18.5, c1: 19.5, r0: 0.5, r1: 1.5});
@@ -29,7 +29,6 @@ export const PUMPKIN_YARD_GROUND = Object.freeze({c0: PUMPKIN_YARD.col, c1: PUMP
 export const PUMPKIN_ARCH_GROUND = Object.freeze({c0: -5.5, c1: -4.5, r0: 6.0, r1: 8.5});
 
 export const RESERVED_ZONES = Object.freeze([
-  Object.freeze({id: 'zone:cottage', layer: 1, kind: 'landmark', label: 'Lều Hagrid', reason: 'Chỗ này vướng lều Hagrid.', rect: COTTAGE_GROUND}),
   Object.freeze({id: 'zone:hearth', layer: 1, kind: 'seasonal', label: 'Lò sưởi Giáng sinh', reason: 'Chỗ này là lò sưởi Giáng sinh.', rect: HEARTH_GROUND}),
   Object.freeze({id: 'zone:feast', layer: 1, kind: 'seasonal', label: 'Bàn tiệc Đêm Noel', reason: 'Chỗ này là bàn tiệc Đêm Noel.', rect: FEAST_GROUND}),
   Object.freeze({id: 'zone:snowman', layer: 1, kind: 'seasonal', label: 'Người Tuyết Giáng sinh', reason: 'Chỗ này là Người Tuyết Giáng sinh.', rect: SNOWMAN_GROUND}),
@@ -88,9 +87,9 @@ export function collectSpatialObstacles({map, stage, state, decorations, skipId 
     if (!contestGarden) pondBedRects(null, builtList, pondBedCount(builtList)).forEach((rect, i) => {
       out.push({id: `pond:bed:${i}`, layer: 1, kind: 'pond-bed', label: 'Ruộng nước', reason: 'Chỗ này là ruộng nước.', rect});
     });
-    out.push({id: 'pond:nook', layer: 1, kind: 'landmark', label: 'Góc nghỉ Bờ hồ', reason: 'Chỗ này vướng cảnh vật (Góc nghỉ Bờ hồ).', rect: decorFootprintRect(...POND_NOOK.at, POND_NOOK.footprint)});
+    out.push({id: 'pond:nook', layer: 1, kind: 'landmark', label: 'Góc nghỉ Bờ hồ', reason: 'Chỗ này vướng cảnh vật (Góc nghỉ Bờ hồ).', rect: POND_NOOK.ground});
     SHORE_THICKETS.forEach(([c, r], i) => {
-      out.push({id: `pond:thicket:${i}`, layer: 1, kind: 'landmark', label: 'Bụi cây Bờ hồ', reason: 'Chỗ này vướng cảnh vật.', rect: {c0: c - 1, c1: c + 1, r0: r - 1, r1: r + 1}});
+      out.push({id: `pond:thicket:${i}`, layer: 1, kind: 'landmark', label: 'Bụi cây Bờ hồ', reason: 'Chỗ này vướng cảnh vật.', rect: fixedGround('pond-thicket', c, r)});
     });
   }
 
@@ -132,7 +131,7 @@ export function collectSpatialObstacles({map, stage, state, decorations, skipId 
     out.push({id: `scene:${o.id}`, layer: isPond ? 3 : 1, kind: isPond ? 'default-decor' : 'scenery', label, reason: `Chỗ này vướng cảnh vật (${label}).`, rect});
   }
 
-  // Layer 1: canonical reserved zones (cottage, hearth, feast, pumpkin yard & archway).
+  // Layer 1: canonical reserved zones (hearth, feast, pumpkin yard & archway).
   for (const z of RESERVED_ZONES) out.push(z);
 
   // Layer 1: Wizard landmarks (Hagrid, Fang, Owl Post, Greenhouse unless stored).
