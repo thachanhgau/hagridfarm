@@ -20,13 +20,9 @@ test('scene resolves the same two authored decoration views as the UI map', () =
     assert.ok(base?.rightFile || right?.file, `missing right art for ${id}`);
     assert.equal(base.width, 96, `${id} default width`);
     assert.equal(base.height, 112, `${id} default height`);
-    assert.equal(base.pivotX, 48, `${id} default pivotX`);
-    assert.equal(base.pivotY, 96, `${id} default pivotY`);
     assert.deepEqual(earnedDecorArt(id, 'default'), base);
     const authoredRight = earnedDecorArt(id, 'right');
     assert.equal(authoredRight.file, base.rightFile ?? right.file, `${id} right file`);
-    assert.equal(authoredRight.pivotX, 48, `${id} right pivotX`);
-    assert.equal(authoredRight.pivotY, 96, `${id} right pivotY`);
     assert.notEqual(base.file, authoredRight.file, `${id} must have two authored views`);
     for (const [view, record] of [['default', base], ['right', authoredRight]]) {
       assert.ok(record.bounds?.w <= 84 && record.bounds?.h <= 80, `${id} ${view} bounds exceed target`);
@@ -40,15 +36,15 @@ test('scene resolves the same two authored decoration views as the UI map', () =
   assert.equal(new Set(earnedDecorFiles()).size, 58, 'scene preload must include both views');
 });
 
-test('scene sprite draw keeps both authored views on one fixed root pivot', () => {
+test('scene sprite draw puts each authored view on its own measured pivot', () => {
   const calls = [];
   const context = {drawImage: (...args) => calls.push(args)};
   const id = decorationIds[0];
   const image = {naturalWidth: 96, naturalHeight: 112};
   drawEarnedDecorSprite(context, image, earnedDecorArt(id, 'default'), 200, 300);
   drawEarnedDecorSprite(context, image, earnedDecorArt(id, 'right'), 200, 300);
-  assert.deepEqual(calls.map((args) => args.slice(1)), [
-    [152, 204, 96, 112],
-    [152, 204, 96, 112],
-  ]);
+  assert.deepEqual(calls.map((args) => args.slice(1)), ['default', 'right'].map((view) => {
+    const {pivotX, pivotY} = earnedDecorArt(id, view); // where they must be: grid-fit.test.mjs
+    return [200 - pivotX, 300 - pivotY, 96, 112];
+  }));
 });

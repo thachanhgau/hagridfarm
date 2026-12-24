@@ -79,7 +79,7 @@ test('icons, skill icons and keepsakes keep the shipped canvases', async () => {
       assert.deepEqual([m.w, m.h, hd.w, hd.h], [size, size, size * 2, size * 2], `${group} ${id}`);
       assert.ok(hd.flat2x2 < 0.9, e.hd + ' is an upscale');
       if (group === 'items') assert.ok(m.x1 - m.x0 < 41 && m.y1 - m.y0 < 41 && m.y1 === 55, `${id}: icon ink ≤ 40×40 on row 56`);
-      if (group === 'keepsakes') assert.deepEqual([e.pivotX, e.pivotY, m.y1 + 1], [keep.pivotX, keep.pivotY, keep.pivotY], id);
+      if (group === 'keepsakes') assert.equal(m.y1 + 1, keep.bounds.y + keep.bounds.h, id); // pivots: grid-fit.test.mjs
       webp(e.file);
     }
   }

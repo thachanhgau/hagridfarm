@@ -31,7 +31,7 @@ test('Direction 1: all 29 earned decorations have unique visual shapes and moveB
   for (const dec of E.DB.decorations) {
     const art = ITEM_ART[dec.id];
     assert.ok(art, `Missing artwork for ${dec.id}`);
-    assert.match(art.file, /^native-items\/decoration-\d+\.png$/);
+    assert.match(art.file, /^native-items\/decoration-\d+(_right)?\.png$/);
     assert.ok(fs.existsSync(new URL(art.file, import.meta.url)));
   }
   assert.equal(new Set(E.DB.decorations.map(dec => ITEM_ART[dec.id].file)).size, 29);

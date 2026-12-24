@@ -53,7 +53,7 @@ test('V21 Direction 1: drawKeepsake renders species statuettes and every earned 
     {image: fakeProduce, asset: KEEPSAKE_ART.puffskein},
   );
   assert.ok(ctxWithSprite.calls.some(([fn]) => fn === 'drawImage'), 'drawKeepsake should draw the authored statuette when provided');
-  assert.deepEqual(ctxWithSprite.calls.find(([fn]) => fn === 'drawImage')[1].slice(1), [472, 350]);
+  assert.deepEqual(ctxWithSprite.calls.find(([fn]) => fn === 'drawImage')[1].slice(1), [500 - KEEPSAKE_ART.puffskein.pivotX, 400 - KEEPSAKE_ART.puffskein.pivotY]);
   assert.ok(ctxWithSprite.calls.some(([fn, args]) => fn === 'fillText' && String(args[0]).includes('×3')), 'drawKeepsake should render count badge ×3');
 
   const ctxFallback = makeMockCtx();
@@ -84,19 +84,15 @@ test('V21 Direction 1: drawKeepsake renders species statuettes and every earned 
     assert.notEqual(defaultAsset.file, rightAsset.file, `${placement.id} must use two authored views`);
     assert.equal(defaultAsset.width, 96, `${placement.id} default width`);
     assert.equal(defaultAsset.height, 112, `${placement.id} default height`);
-    assert.equal(defaultAsset.pivotX, 48, `${placement.id} default pivotX`);
-    assert.equal(defaultAsset.pivotY, 96, `${placement.id} default pivotY`);
     assert.equal(rightAsset.width, 96, `${placement.id} right width`);
     assert.equal(rightAsset.height, 112, `${placement.id} right height`);
-    assert.equal(rightAsset.pivotX, 48, `${placement.id} right pivotX`);
-    assert.equal(rightAsset.pivotY, 96, `${placement.id} right pivotY`);
 
     for (const [facing, asset] of [['default', defaultAsset], ['right', rightAsset]]) {
       const context = makeMockCtx();
       assert.equal(drawDecoration(context, {...placement, facing}, 0, {asset, image: fakeDecorSprite}), true);
       const draw = context.calls.find(([fn]) => fn === 'drawImage');
       assert.ok(draw, `${placement.id} ${facing} should draw its authored sprite`);
-      assert.deepEqual(draw[1].slice(1), [Math.round(placement.xy[0] - 48), Math.round(placement.xy[1] - 96), 96, 112]);
+      assert.deepEqual(draw[1].slice(1), [Math.round(placement.xy[0] - asset.pivotX), Math.round(placement.xy[1] - asset.pivotY), 96, 112]);
       assert.ok(!context.calls.some(([fn]) => fn === 'scale'), `${placement.id} ${facing} must not mirror on canvas`);
     }
     const missingImageContext = makeMockCtx();

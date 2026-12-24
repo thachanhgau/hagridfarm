@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import scene from './scene-data.json' with {type: 'json'};
-import {depthSort, decorFootprintRect} from './decor-runtime.mjs';
+import {depthSort, decorFootprintRect, facedDecorAsset} from './decor-runtime.mjs';
 import {decorationPlacements} from './default-decor.mjs';
 import {ELVES, NORBERT, clearStops, elfPose} from './garden-elves.mjs';
 import {FRIENDS} from './garden-friends.mjs';
@@ -50,7 +50,7 @@ test('§2 every decoration sprite stays inside its footprint prism (≤ 2 px), b
   const {items} = JSON.parse(fs.readFileSync(new URL('./decor-assets-manifest.json', import.meta.url)));
   const over = new Set();
   for (const record of items) for (const facing of ['default', 'right']) {
-    const art = record.kind === 'scenery' ? drawn.get(record.id) : null, item = art ?? record, b = facing === 'right' ? item.rightBounds : item.bounds;
+    const art = record.kind === 'scenery' ? drawn.get(record.id) : null, item = art ?? facedDecorAsset(record, facing), b = facing === 'right' ? item.rightBounds : item.bounds;
     if (!b || !record.footprintTiles) continue;
     const R = art ? sceneryGroundRect(record.id, 0, 0) : decorFootprintRect(0, 0, record.footprintTiles, facing);
     const left = (R.c0 - R.r1) * 32 - (b.x - item.pivotX), right = b.x + b.w - item.pivotX - (R.c1 - R.r0) * 32;

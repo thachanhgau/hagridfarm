@@ -2860,12 +2860,12 @@
       "sha256": "edd395e7abedf8e24e9e8899b563e8b7c566636837c45236335b61a5da45a3c6"
     },
     "native-items/decoration-81_right.png": {
-      "file": "decor-assets/hd/8496ed664e7884e8acc42370.webp",
+      "file": "decor-assets/hd/c4eb84610d194e147e0abe26.webp",
       "density": 2,
       "width": 96,
       "height": 112,
-      "bytes": 2134,
-      "sha256": "8496ed664e7884e8acc423703f50a27fab33c377c12322a6745e2f1dd571d2a6"
+      "bytes": 3702,
+      "sha256": "c4eb84610d194e147e0abe264c0357777eb4c28de6605d17c9bf6ac78d898284"
     },
     "native-items/decoration-81.png": {
       "file": "decor-assets/hd/ebb05562a5b6f230b95e562b.webp",
@@ -2956,12 +2956,12 @@
       "sha256": "22e0e053dff0286b18b9d16b55f0715491ca0fde326e3ca15bce4037c01d19f1"
     },
     "native-items/decoration-99_right.png": {
-      "file": "decor-assets/hd/4b726cc829d89d52a64e585b.webp",
+      "file": "decor-assets/hd/28837ed597fc5550452fc236.webp",
       "density": 2,
       "width": 96,
       "height": 112,
-      "bytes": 3584,
-      "sha256": "4b726cc829d89d52a64e585b9bdddd6d0a28f0aaace4a3c43686f1618711834f"
+      "bytes": 3732,
+      "sha256": "28837ed597fc5550452fc2363b4462f822856a7d5f190d33eaab71505c85a534"
     },
     "native-items/decoration-99.png": {
       "file": "decor-assets/hd/af9cf842bd99e0b9a61aa31d.webp",
@@ -9092,12 +9092,12 @@
       "sha256": "c103e74acfbdaa39c8014d7cca9959476d91330861b57e6cba9cecd0f631d61d"
     },
     "decor-assets/native/sp_wizard_chess_knight_right.png": {
-      "file": "decor-assets/hd/361db237c8903b84dd2036e1.webp",
+      "file": "decor-assets/hd/6ea228e4db5cb01086fd0e4b.webp",
       "density": 2,
       "width": 96,
       "height": 176,
-      "bytes": 6730,
-      "sha256": "361db237c8903b84dd2036e1ce56df65548fbb8a12cad77e858e97079d696eba"
+      "bytes": 6586,
+      "sha256": "6ea228e4db5cb01086fd0e4b8b0d78e244bc42c68dfc426f502bc8fe6b7bd553"
     },
     "decor-assets/native/sp_wizard_chess_knight.png": {
       "file": "decor-assets/hd/86ac544665bef973641600f0.webp",
@@ -9140,12 +9140,12 @@
       "sha256": "27909521395d56f3710a88981e7b02e5a5383bf67e1aafb2c3b9d712cc66b3bb"
     },
     "decor-assets/native/sp_xmas_honeydukes_right.png": {
-      "file": "decor-assets/hd/7f478255ddec91b701bfe4fe.webp",
+      "file": "decor-assets/hd/1397edfa0d8e78bb45794671.webp",
       "density": 2,
       "width": 96,
       "height": 144,
-      "bytes": 6382,
-      "sha256": "7f478255ddec91b701bfe4fe13e995fbbb7892826a143926a6abadca57584e86"
+      "bytes": 8242,
+      "sha256": "1397edfa0d8e78bb457946716a4f99c421ece25ee174f65380f43fcd9501fd4f"
     },
     "decor-assets/native/sp_xmas_honeydukes.png": {
       "file": "decor-assets/hd/c1c74688e5c86c921e1beb70.webp",
@@ -9188,12 +9188,12 @@
       "sha256": "4eec2ec722d7c8cda1d7092f9b894ad02b58c2e6c6cda188a1a9ab6270078820"
     },
     "decor-assets/native/sp_xmas_yule_roses_right.png": {
-      "file": "decor-assets/hd/f3a081705ee0edab62259c86.webp",
+      "file": "decor-assets/hd/919bed052b9e6a3ed3dcbf8e.webp",
       "density": 2,
       "width": 160,
       "height": 176,
-      "bytes": 12740,
-      "sha256": "f3a081705ee0edab62259c865e06de4e8f7a1a221528b0a0ca315b8cf4ac0e04"
+      "bytes": 13056,
+      "sha256": "919bed052b9e6a3ed3dcbf8e039cf32096490e7d5c381ab58199c983e060a6fe"
     },
     "decor-assets/native/sp_xmas_yule_roses.png": {
       "file": "decor-assets/hd/ab52d0476dda24ffbc7d065b.webp",
@@ -12954,14 +12954,12 @@
       "totalFrames": 8
     },
     "decor-assets/native/sp_wizard_chess_knight_atlas.png": {
-      "file": "decor-assets/hd/9bb1bab086c1f7f53f19d2d3-atlas.webp",
+      "file": "decor-assets/hd/4f42274c7289aa54478630eb-atlas.webp",
       "density": 2,
       "width": 384,
       "height": 352,
-      "bytes": 13758,
-      "sha256": "9bb1bab086c1f7f53f19d2d3399cd4fdbd3b52d7024a34af3d58068e8b47b4dc",
-      "recoveredFrames": 8,
-      "totalFrames": 8
+      "bytes": 13702,
+      "sha256": "4f42274c7289aa54478630eb0e3ab304953490545ac737036165b40307efc8c2"
     },
     "decor-assets/native/sp_riddle_diary_atlas.png": {
       "file": "decor-assets/hd/4bf9c042b192f7aba49f2d7e-atlas.webp",
@@ -13454,14 +13452,12 @@
       "totalFrames": 8
     },
     "decor-assets/native/sp_xmas_honeydukes_atlas.png": {
-      "file": "decor-assets/hd/a2ffeb627289993e49cd8858-atlas.webp",
+      "file": "decor-assets/hd/3e200cb240a608e848015687-atlas.webp",
       "density": 2,
       "width": 384,
       "height": 288,
-      "bytes": 16384,
-      "sha256": "a2ffeb627289993e49cd8858538e561d8255e1920b3fdc276658ef43504e0624",
-      "recoveredFrames": 8,
-      "totalFrames": 8
+      "bytes": 19002,
+      "sha256": "3e200cb240a608e8480156871b501d591c21e96ac7f9845f12d39cf341862c0b"
     },
     "decor-assets/native/sp_xmas_invisibility_cloak_atlas.png": {
       "file": "decor-assets/hd/8b0d5670a99c7f286383a44c-atlas.webp",
@@ -13484,14 +13480,12 @@
       "totalFrames": 8
     },
     "decor-assets/native/sp_xmas_yule_roses_atlas.png": {
-      "file": "decor-assets/hd/bf4fc580d5d7457056ccd2f9-atlas.webp",
+      "file": "decor-assets/hd/b61d9f55171958d38af74724-atlas.webp",
       "density": 2,
       "width": 640,
       "height": 352,
-      "bytes": 26132,
-      "sha256": "bf4fc580d5d7457056ccd2f917a982248f4e98b6bef532a1bb4f23e535f1e7e0",
-      "recoveredFrames": 8,
-      "totalFrames": 8
+      "bytes": 26280,
+      "sha256": "b61d9f55171958d38af74724029fbbcb2e2de30b7377c1e1d63e2737ef8ccdc5"
     },
     "decor-assets/native/ev_champion_tree_atlas.png": {
       "file": "decor-assets/hd/dd2f77c93c23e67b688eaf50-atlas.webp",

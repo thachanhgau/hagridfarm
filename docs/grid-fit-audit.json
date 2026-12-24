@@ -7,7 +7,8 @@
   "minFill": 0.55,
   "margin": 8,
   "maxHeight": 224,
-  "upscaled": 0.9
+  "upscaled": 0.9,
+  "against": 0.3
  },
  "rows": [
   {
@@ -53,6 +54,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    33,
+    77.3
    ],
    "byHand": false,
    "lift": 0,
@@ -121,6 +126,10 @@
     0,
     0.3
    ],
+   "aim": [
+    31,
+    77.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.205,
@@ -187,6 +196,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    47.5,
+    69.5
    ],
    "byHand": false,
    "lift": 16,
@@ -255,6 +268,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    49.5,
+    69.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.107,
@@ -321,6 +338,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    70
    ],
    "byHand": true,
    "lift": 0,
@@ -389,6 +410,10 @@
     0,
     0
    ],
+   "aim": [
+    31,
+    71
+   ],
    "byHand": true,
    "lift": 0,
    "flat2x2": 0.398,
@@ -455,6 +480,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    31.5,
+    76
    ],
    "byHand": false,
    "lift": 0,
@@ -523,6 +552,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    76
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.196,
@@ -589,6 +622,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    40.5,
+    85
    ],
    "byHand": false,
    "lift": 0,
@@ -662,6 +699,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    40.5,
+    85
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.071,
@@ -734,6 +775,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    63.5,
+    90
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.075,
@@ -800,6 +845,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    66.5,
+    90.5
    ],
    "byHand": false,
    "lift": 16,
@@ -868,6 +917,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    81.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.089,
@@ -934,6 +987,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    47,
+    80.8
    ],
    "byHand": false,
    "lift": 16,
@@ -1002,6 +1059,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    48.5,
+    77.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.244,
@@ -1068,6 +1129,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    47.5,
+    77.5
    ],
    "byHand": false,
    "lift": 16,
@@ -1136,6 +1201,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    61.5,
+    96
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.163,
@@ -1202,6 +1271,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    66.5,
+    96
    ],
    "byHand": false,
    "lift": 16,
@@ -1270,6 +1343,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    84,
+    161.8
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0.107,
@@ -1336,6 +1413,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    83.5,
+    167
    ],
    "byHand": false,
    "lift": 32,
@@ -1404,6 +1485,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    60.5,
+    86.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.203,
@@ -1471,6 +1556,10 @@
     0,
     0.3
    ],
+   "aim": [
+    69,
+    86.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.208,
@@ -1514,8 +1603,8 @@
     144
    ],
    "pivot": [
-    73,
-    108
+    70,
+    110
    ],
    "ink": {
     "x": 4,
@@ -1525,36 +1614,29 @@
     "foot": 128
    },
    "allowed": {
-    "left": 9,
-    "right": 137,
-    "centreY": 92,
-    "frontY": 124
+    "left": 6,
+    "right": 134,
+    "centreY": 94,
+    "frontY": 126
    },
    "centre": [
-    73,
-    91.8
+    70,
+    94
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    70,
+    94
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0.194,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 5,
-     "right": 0
-    },
-    {
-     "rule": "chân-lấn-ô-trước",
-     "px": 4
-    }
-   ],
-   "severity": "nặng",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -1615,6 +1697,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    64.5,
+    99.5
    ],
    "byHand": false,
    "lift": 16,
@@ -1683,6 +1769,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    158
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.294,
@@ -1749,6 +1839,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    48.5,
+    158
    ],
    "byHand": false,
    "lift": 16,
@@ -1817,6 +1911,10 @@
     0,
     0.3
    ],
+   "aim": [
+    31,
+    71.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.178,
@@ -1884,6 +1982,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    33.5,
+    71.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.166,
@@ -1950,6 +2052,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    32,
+    135.8
    ],
    "byHand": false,
    "lift": 0,
@@ -2022,6 +2128,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    139.3
    ],
    "byHand": false,
    "lift": 0,
@@ -2099,6 +2209,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    47.5,
+    108
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.212,
@@ -2165,6 +2279,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    48.5,
+    108
    ],
    "byHand": false,
    "lift": 16,
@@ -2233,6 +2351,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    30.5,
+    123.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.068,
@@ -2299,6 +2421,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    31.5,
+    121.5
    ],
    "byHand": false,
    "lift": 0,
@@ -2367,6 +2493,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    139.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.201,
@@ -2415,9 +2545,9 @@
    ],
    "ink": {
     "x": 4,
-    "y": 29,
+    "y": 30,
     "w": 88,
-    "h": 131,
+    "h": 130,
     "foot": 160
    },
    "allowed": {
@@ -2434,9 +2564,13 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    139.3
+   ],
    "byHand": false,
    "lift": 16,
-   "flat2x2": 0.21,
+   "flat2x2": 0.201,
    "issues": [],
    "severity": "ok",
    "fix": "",
@@ -2451,7 +2585,7 @@
     ],
     "ink": [
      88,
-     131
+     130
     ],
     "scale": 1
    },
@@ -2500,6 +2634,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    32,
+    56.8
    ],
    "byHand": false,
    "lift": 0,
@@ -2568,6 +2706,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    56.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.187,
@@ -2634,6 +2776,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    32,
+    69.8
    ],
    "byHand": false,
    "lift": 0,
@@ -2702,6 +2848,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    32.5,
+    69.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.167,
@@ -2768,6 +2918,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    28,
+    70.3
    ],
    "byHand": false,
    "lift": 0,
@@ -2836,6 +2990,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    28,
+    73.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.171,
@@ -2902,6 +3060,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    31.5,
+    73
    ],
    "byHand": false,
    "lift": 0,
@@ -2970,6 +3132,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    73
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.211,
@@ -3036,6 +3202,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    39
    ],
    "byHand": false,
    "lift": 0,
@@ -3104,6 +3274,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    33,
+    38.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.085,
@@ -3170,6 +3344,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    48.5,
+    156
    ],
    "byHand": false,
    "lift": 16,
@@ -3238,6 +3416,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    155.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.237,
@@ -3304,6 +3486,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    33,
+    136.8
    ],
    "byHand": false,
    "lift": 0,
@@ -3377,6 +3563,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    136.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.12,
@@ -3449,6 +3639,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    87
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.402,
@@ -3515,6 +3709,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    87
    ],
    "byHand": false,
    "lift": 0,
@@ -3583,6 +3781,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    64,
+    84.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.397,
@@ -3649,6 +3851,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    64,
+    84.8
    ],
    "byHand": false,
    "lift": 16,
@@ -3717,6 +3923,10 @@
     0,
     0.3
    ],
+   "aim": [
+    68,
+    147.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.345,
@@ -3783,6 +3993,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    60,
+    147.3
    ],
    "byHand": false,
    "lift": 16,
@@ -3851,6 +4065,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    52.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.127,
@@ -3917,6 +4135,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    52.3
    ],
    "byHand": false,
    "lift": 0,
@@ -3985,6 +4207,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    92.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.23,
@@ -4051,6 +4277,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    48,
+    92.8
    ],
    "byHand": false,
    "lift": 16,
@@ -4119,6 +4349,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    60.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.176,
@@ -4186,6 +4420,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    47.5,
+    61
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.153,
@@ -4229,8 +4467,8 @@
     112
    ],
    "pivot": [
-    45,
-    78
+    31,
+    85
    ],
    "ink": {
     "x": 6,
@@ -4240,36 +4478,29 @@
     "foot": 96
    },
    "allowed": {
-    "left": 13,
-    "right": 77,
-    "centreY": 78,
-    "frontY": 94
+    "left": -1,
+    "right": 63,
+    "centreY": 85,
+    "frontY": 101
    },
    "centre": [
-    45,
-    78.3
+    31,
+    85
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    31,
+    85
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0.143,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 7,
-     "left": 7,
-     "right": 0
-    },
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.69
-    }
-   ],
-   "severity": "nặng",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -4307,8 +4538,8 @@
     112
    ],
    "pivot": [
-    18,
-    79
+    32,
+    85
    ],
    "ink": {
     "x": 7,
@@ -4318,36 +4549,29 @@
     "foot": 96
    },
    "allowed": {
-    "left": -14,
-    "right": 50,
-    "centreY": 79,
-    "frontY": 95
+    "left": 0,
+    "right": 64,
+    "centreY": 85,
+    "frontY": 101
    },
    "centre": [
-    18,
-    78.8
+    32,
+    85
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    32,
+    85
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0.175,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 8,
-     "left": 0,
-     "right": 8
-    },
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.72
-    }
-   ],
-   "severity": "nặng",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -4408,6 +4632,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    31.5,
+    85
    ],
    "byHand": false,
    "lift": 0,
@@ -4476,6 +4704,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    84.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.303,
@@ -4542,6 +4774,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    45.5,
+    50
    ],
    "byHand": false,
    "lift": 16,
@@ -4610,6 +4846,10 @@
     0,
     0.3
    ],
+   "aim": [
+    45,
+    50.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.16,
@@ -4676,6 +4916,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    32.5,
+    115.5
    ],
    "byHand": false,
    "lift": 0,
@@ -4744,6 +4988,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    116
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.383,
@@ -4810,6 +5058,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    64,
+    126.8
    ],
    "byHand": false,
    "lift": 16,
@@ -4878,6 +5130,10 @@
     0,
     0.3
    ],
+   "aim": [
+    64,
+    127.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.542,
@@ -4944,6 +5200,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    31,
+    68.8
    ],
    "byHand": false,
    "lift": 0,
@@ -5012,6 +5272,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    72
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.19,
@@ -5055,7 +5319,7 @@
     104
    ],
    "pivot": [
-    49,
+    48,
     89
    ],
    "ink": {
@@ -5066,8 +5330,8 @@
     "foot": 100
    },
    "allowed": {
-    "left": 17,
-    "right": 81,
+    "left": 16,
+    "right": 80,
     "centreY": 89,
     "frontY": 105
    },
@@ -5076,8 +5340,12 @@
     89
    ],
    "offCentre": [
-    -0.5,
+    0.5,
     0
+   ],
+   "aim": [
+    48,
+    89
    ],
    "byHand": false,
    "lift": 0,
@@ -5146,6 +5414,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    49,
+    89.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.25,
@@ -5189,7 +5461,7 @@
     104
    ],
    "pivot": [
-    32,
+    35,
     89
    ],
    "ink": {
@@ -5200,32 +5472,29 @@
     "foot": 100
    },
    "allowed": {
-    "left": 0,
-    "right": 64,
+    "left": 3,
+    "right": 67,
     "centreY": 89,
     "frontY": 105
    },
    "centre": [
-    32,
-    89.3
+    35,
+    89
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    35,
+    89
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0.251,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 0,
-     "right": 5
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      68,
@@ -5263,7 +5532,7 @@
     104
    ],
    "pivot": [
-    41,
+    39,
     91
    ],
    "ink": {
@@ -5274,8 +5543,8 @@
     "foot": 100
    },
    "allowed": {
-    "left": 9,
-    "right": 73,
+    "left": 7,
+    "right": 71,
     "centreY": 91,
     "frontY": 107
    },
@@ -5284,8 +5553,12 @@
     91.3
    ],
    "offCentre": [
-    0,
+    2,
     0.3
+   ],
+   "aim": [
+    39,
+    91.3
    ],
    "byHand": false,
    "lift": 0,
@@ -5354,6 +5627,10 @@
     0,
     0.3
    ],
+   "aim": [
+    34,
+    86.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.11,
@@ -5420,6 +5697,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    28,
+    94.3
    ],
    "byHand": false,
    "lift": 0,
@@ -5493,6 +5774,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    37.5,
+    88
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.321,
@@ -5559,6 +5844,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    37.5,
+    88.5
    ],
    "byHand": false,
    "lift": 0,
@@ -5627,6 +5916,10 @@
     0,
     0.3
    ],
+   "aim": [
+    43,
+    98.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.133,
@@ -5694,6 +5987,10 @@
     0,
     0.3
    ],
+   "aim": [
+    51,
+    99.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.148,
@@ -5737,7 +6034,7 @@
     112
    ],
    "pivot": [
-    44,
+    40,
     88
    ],
    "ink": {
@@ -5748,32 +6045,29 @@
     "foot": 96
    },
    "allowed": {
-    "left": 12,
-    "right": 76,
+    "left": 8,
+    "right": 72,
     "centreY": 88,
     "frontY": 104
    },
    "centre": [
-    44,
-    87.8
+    40,
+    88
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    40,
+    88
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0.121,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 6,
-     "left": 6,
-     "right": 0
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -5834,6 +6128,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    37,
+    87.3
    ],
    "byHand": false,
    "lift": 0,
@@ -5907,6 +6205,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    87.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.207,
@@ -5973,6 +6275,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    87.3
    ],
    "byHand": false,
    "lift": 0,
@@ -6041,6 +6347,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    84.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.236,
@@ -6107,6 +6417,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    31.5,
+    84
    ],
    "byHand": false,
    "lift": 0,
@@ -6175,6 +6489,10 @@
     0,
     0.3
    ],
+   "aim": [
+    31,
+    72.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.167,
@@ -6242,6 +6560,10 @@
     0,
     0.3
    ],
+   "aim": [
+    36,
+    69.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.184,
@@ -6308,6 +6630,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    54.3
    ],
    "byHand": false,
    "lift": 16,
@@ -6381,6 +6707,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    54.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.137,
@@ -6453,6 +6783,10 @@
     0,
     0.3
    ],
+   "aim": [
+    40,
+    95.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.267,
@@ -6519,6 +6853,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    40.5,
+    95.5
    ],
    "byHand": false,
    "lift": 0,
@@ -6587,6 +6925,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    31.5,
+    71
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.274,
@@ -6653,6 +6995,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    71
    ],
    "byHand": false,
    "lift": 0,
@@ -6721,6 +7067,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    47.5,
+    61
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.221,
@@ -6787,6 +7137,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    48.5,
+    61
    ],
    "byHand": false,
    "lift": 16,
@@ -6855,6 +7209,10 @@
     0.5,
     0.5
    ],
+   "aim": [
+    48.5,
+    112.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.433,
@@ -6921,6 +7279,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    47,
+    112.8
    ],
    "byHand": false,
    "lift": 16,
@@ -6989,6 +7351,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    49,
+    77.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.367,
@@ -7055,6 +7421,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    49,
+    76.8
    ],
    "byHand": false,
    "lift": 16,
@@ -7123,6 +7493,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    33.5,
+    90.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.164,
@@ -7189,6 +7563,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    33,
+    90.3
    ],
    "byHand": false,
    "lift": 0,
@@ -7257,6 +7635,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    44,
+    84.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.241,
@@ -7323,6 +7705,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    52.5,
+    85
    ],
    "byHand": false,
    "lift": 16,
@@ -7391,6 +7777,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    50,
+    63.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.203,
@@ -7458,6 +7848,10 @@
     0,
     0.3
    ],
+   "aim": [
+    55,
+    70.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.222,
@@ -7501,7 +7895,7 @@
     96
    ],
    "pivot": [
-    23,
+    26,
     68
    ],
    "ink": {
@@ -7512,32 +7906,29 @@
     "foot": 80
    },
    "allowed": {
-    "left": -9,
-    "right": 55,
+    "left": -6,
+    "right": 58,
     "centreY": 68,
     "frontY": 84
    },
    "centre": [
-    23,
-    68.3
+    26,
+    68
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    26,
+    68
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0.261,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 0,
-     "right": 5
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -7598,6 +7989,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    37,
+    72.8
    ],
    "byHand": false,
    "lift": 0,
@@ -7666,6 +8061,10 @@
     0,
     0.3
    ],
+   "aim": [
+    35,
+    55.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.08,
@@ -7732,6 +8131,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    30.5,
+    55.5
    ],
    "byHand": false,
    "lift": 0,
@@ -7800,6 +8203,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    31,
+    69.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.105,
@@ -7866,6 +8273,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    31,
+    71.8
    ],
    "byHand": false,
    "lift": 0,
@@ -7934,6 +8345,10 @@
     0,
     0
    ],
+   "aim": [
+    43,
+    99
+   ],
    "byHand": true,
    "lift": 16,
    "flat2x2": 0.097,
@@ -8000,6 +8415,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    42,
+    98
    ],
    "byHand": true,
    "lift": 16,
@@ -8068,6 +8487,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    29,
+    51.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.167,
@@ -8134,6 +8557,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    54
    ],
    "byHand": false,
    "lift": 0,
@@ -8202,6 +8629,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    73.5,
+    110.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.051,
@@ -8268,6 +8699,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    64.5,
+    117
    ],
    "byHand": false,
    "lift": 16,
@@ -8341,6 +8776,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    65,
+    134.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.285,
@@ -8408,6 +8847,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    61.5,
+    135
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.297,
@@ -8451,7 +8894,7 @@
     144
    ],
    "pivot": [
-    56,
+    58,
     120
    ],
    "ink": {
@@ -8462,8 +8905,8 @@
     "foot": 128
    },
    "allowed": {
-    "left": -8,
-    "right": 120,
+    "left": -6,
+    "right": 122,
     "centreY": 104,
     "frontY": 136
    },
@@ -8472,8 +8915,12 @@
     103.5
    ],
    "offCentre": [
-    -0.5,
+    -2.5,
     -0.5
+   ],
+   "aim": [
+    58,
+    103.5
    ],
    "byHand": false,
    "lift": 16,
@@ -8542,6 +8989,10 @@
     0,
     0.3
    ],
+   "aim": [
+    59,
+    99.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.398,
@@ -8585,7 +9036,7 @@
     192
    ],
    "pivot": [
-    96,
+    88,
     179
    ],
    "ink": {
@@ -8596,32 +9047,29 @@
     "foot": 188
    },
    "allowed": {
-    "left": 32,
-    "right": 160,
+    "left": 24,
+    "right": 152,
     "centreY": 163,
     "frontY": 195
    },
    "centre": [
-    95.5,
+    88,
     163
    ],
    "offCentre": [
-    -0.5,
+    0,
     0
    ],
-   "byHand": false,
+   "aim": [
+    88,
+    163
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0.334,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 10,
-     "left": 10,
-     "right": 0
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      134,
@@ -8659,7 +9107,7 @@
     192
    ],
    "pivot": [
-    80,
+    87,
     178
    ],
    "ink": {
@@ -8670,32 +9118,29 @@
     "foot": 188
    },
    "allowed": {
-    "left": 16,
-    "right": 144,
+    "left": 23,
+    "right": 151,
     "centreY": 162,
     "frontY": 194
    },
    "centre": [
-    80,
-    161.8
+    87,
+    162
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    87,
+    162
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0.344,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 9,
-     "left": 0,
-     "right": 9
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      132,
@@ -8756,6 +9201,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    79,
+    100.8
    ],
    "byHand": false,
    "lift": 32,
@@ -8824,6 +9273,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    79,
+    100.8
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0.418,
@@ -8890,6 +9343,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    82,
+    157.3
    ],
    "byHand": false,
    "lift": 32,
@@ -8958,6 +9415,10 @@
     0,
     0.3
    ],
+   "aim": [
+    84,
+    158.3
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0.172,
@@ -9024,6 +9485,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    64,
+    132.8
    ],
    "byHand": false,
    "lift": 16,
@@ -9092,6 +9557,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    64,
+    132.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.366,
@@ -9158,6 +9627,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    64.5,
+    134.5
    ],
    "byHand": false,
    "lift": 16,
@@ -9226,6 +9699,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    64.5,
+    134
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.307,
@@ -9292,6 +9769,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    71,
+    138.8
    ],
    "byHand": false,
    "lift": 16,
@@ -9360,6 +9841,10 @@
     0,
     0.3
    ],
+   "aim": [
+    58,
+    131.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.367,
@@ -9426,6 +9911,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    50.5,
+    78.5
    ],
    "byHand": false,
    "lift": 16,
@@ -9494,6 +9983,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    45.5,
+    78.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.135,
@@ -9560,6 +10053,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    35,
+    99.8
    ],
    "byHand": false,
    "lift": 0,
@@ -9628,6 +10125,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    35,
+    99.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.143,
@@ -9694,6 +10195,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    48,
+    79.8
    ],
    "byHand": false,
    "lift": 16,
@@ -9762,6 +10267,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    48.5,
+    78.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.147,
@@ -9829,6 +10338,10 @@
     0,
     0.3
    ],
+   "aim": [
+    42,
+    114.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.195,
@@ -9872,33 +10385,37 @@
     144
    ],
    "pivot": [
-    34,
-    138
+    54,
+    130
    ],
    "ink": {
-    "x": 14,
-    "y": 4,
-    "w": 68,
-    "h": 124,
+    "x": 8,
+    "y": 5,
+    "w": 80,
+    "h": 123,
     "foot": 128
    },
    "allowed": {
-    "left": -14,
-    "right": 82,
-    "centreY": 122,
-    "frontY": 146
+    "left": 6,
+    "right": 102,
+    "centreY": 114,
+    "frontY": 138
    },
    "centre": [
-    33.5,
-    122
+    54,
+    114.3
    ],
    "offCentre": [
-    -0.5,
-    0
+    0,
+    0.3
+   ],
+   "aim": [
+    54,
+    114.3
    ],
    "byHand": false,
    "lift": 16,
-   "flat2x2": 0.243,
+   "flat2x2": 0.195,
    "issues": [],
    "severity": "ok",
    "fix": "",
@@ -9912,8 +10429,8 @@
      128
     ],
     "ink": [
-     68,
-     124
+     80,
+     123
     ],
     "scale": 1
    },
@@ -9962,6 +10479,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    34.5,
+    69
    ],
    "byHand": false,
    "lift": 0,
@@ -10030,6 +10551,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    27.5,
+    66.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.314,
@@ -10096,6 +10621,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    65,
+    169.8
    ],
    "byHand": false,
    "lift": 16,
@@ -10164,6 +10693,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    71,
+    166.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.508,
@@ -10231,6 +10764,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    80.5,
+    123.5
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0.249,
@@ -10274,33 +10811,37 @@
     176
    ],
    "pivot": [
-    81,
-    155
+    80,
+    156
    ],
    "ink": {
     "x": 4,
-    "y": 31,
-    "w": 152,
-    "h": 129,
+    "y": 32,
+    "w": 151,
+    "h": 128,
     "foot": 160
    },
    "allowed": {
-    "left": 1,
-    "right": 161,
-    "centreY": 123,
-    "frontY": 163
+    "left": 0,
+    "right": 160,
+    "centreY": 124,
+    "frontY": 164
    },
    "centre": [
-    80.5,
-    123
+    79.5,
+    123.5
    ],
    "offCentre": [
     -0.5,
-    0
+    -0.5
+   ],
+   "aim": [
+    79.5,
+    123.5
    ],
    "byHand": false,
    "lift": 32,
-   "flat2x2": 0.258,
+   "flat2x2": 0.249,
    "issues": [],
    "severity": "ok",
    "fix": "",
@@ -10314,8 +10855,8 @@
      144
     ],
     "ink": [
-     152,
-     129
+     151,
+     128
     ],
     "scale": 1
    },
@@ -10364,6 +10905,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    64,
+    162.8
    ],
    "byHand": false,
    "lift": 16,
@@ -10432,6 +10977,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    64,
+    162.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.267,
@@ -10498,6 +11047,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    32.5,
+    131.5
    ],
    "byHand": false,
    "lift": 0,
@@ -10566,6 +11119,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    131
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.2,
@@ -10632,6 +11189,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    64.5,
+    212
    ],
    "byHand": false,
    "lift": 16,
@@ -10700,6 +11261,10 @@
     0,
     0.3
    ],
+   "aim": [
+    64,
+    211.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.321,
@@ -10766,6 +11331,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    46,
+    188.3
    ],
    "byHand": false,
    "lift": 16,
@@ -10834,6 +11403,10 @@
     0,
     0.3
    ],
+   "aim": [
+    49,
+    188.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.239,
@@ -10900,6 +11473,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    135.3
    ],
    "byHand": false,
    "lift": 0,
@@ -10968,6 +11545,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    27.5,
+    131
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.081,
@@ -11034,6 +11615,10 @@
    "offCentre": [
     -0.5,
     0.5
+   ],
+   "aim": [
+    47.5,
+    192.5
    ],
    "byHand": false,
    "lift": 16,
@@ -11102,6 +11687,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    49,
+    193.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.247,
@@ -11168,6 +11757,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    32.5,
+    131.5
    ],
    "byHand": false,
    "lift": 0,
@@ -11236,6 +11829,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    32.5,
+    131.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.132,
@@ -11302,6 +11899,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    30.5,
+    132.5
    ],
    "byHand": false,
    "lift": 0,
@@ -11370,6 +11971,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    30.5,
+    132
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.17,
@@ -11436,6 +12041,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    132.3
    ],
    "byHand": false,
    "lift": 0,
@@ -11504,6 +12113,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    131.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.122,
@@ -11570,6 +12183,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    32,
+    130.8
    ],
    "byHand": false,
    "lift": 0,
@@ -11638,6 +12255,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    131.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.182,
@@ -11704,6 +12325,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    72,
+    217.3
    ],
    "byHand": false,
    "lift": 16,
@@ -11772,6 +12397,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    56.5,
+    217.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.187,
@@ -11838,6 +12467,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    64,
+    210.8
    ],
    "byHand": false,
    "lift": 16,
@@ -11906,6 +12539,10 @@
     0,
     0.3
    ],
+   "aim": [
+    64,
+    211.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.248,
@@ -11972,6 +12609,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    31.5,
+    131.5
    ],
    "byHand": false,
    "lift": 0,
@@ -12040,6 +12681,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    31.5,
+    131.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.098,
@@ -12106,6 +12751,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    31,
+    132.8
    ],
    "byHand": false,
    "lift": 0,
@@ -12174,6 +12823,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    34,
+    132.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.097,
@@ -12240,6 +12893,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    187.3
    ],
    "byHand": false,
    "lift": 16,
@@ -12308,6 +12965,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    187.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.156,
@@ -12374,6 +13035,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    133.3
    ],
    "byHand": false,
    "lift": 0,
@@ -12442,6 +13107,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    132.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.143,
@@ -12508,6 +13177,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    131
    ],
    "byHand": false,
    "lift": 0,
@@ -12576,6 +13249,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    131
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.207,
@@ -12642,6 +13319,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    131.3
    ],
    "byHand": false,
    "lift": 0,
@@ -12710,6 +13391,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    130.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.306,
@@ -12776,6 +13461,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    187.3
    ],
    "byHand": false,
    "lift": 16,
@@ -12844,6 +13533,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    187.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.247,
@@ -12910,6 +13603,10 @@
    "offCentre": [
     0.5,
     -0.5
+   ],
+   "aim": [
+    112.5,
+    239.5
    ],
    "byHand": false,
    "lift": 48,
@@ -12983,6 +13680,10 @@
     0,
     0.3
    ],
+   "aim": [
+    112,
+    239.3
+   ],
    "byHand": false,
    "lift": 48,
    "flat2x2": 0.392,
@@ -13055,6 +13756,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    131.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.204,
@@ -13121,6 +13826,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    131.3
    ],
    "byHand": false,
    "lift": 0,
@@ -13189,17 +13898,16 @@
     0,
     -0.3
    ],
+   "aim": [
+    78,
+    222.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.106,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.33
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -13261,17 +13969,16 @@
     0,
     0
    ],
+   "aim": [
+    47,
+    226
+   ],
    "byHand": true,
    "lift": 16,
    "flat2x2": 0.131,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.49
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -13333,17 +14040,16 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    79.5,
+    220.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.122,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.35
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -13405,17 +14111,16 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    220.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.152,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.34
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -13476,6 +14181,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    133.3
    ],
    "byHand": false,
    "lift": 0,
@@ -13544,6 +14253,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    32.5,
+    133.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.12,
@@ -13610,6 +14323,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    32.5,
+    131.5
    ],
    "byHand": false,
    "lift": 0,
@@ -13678,6 +14395,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    131.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.202,
@@ -13744,6 +14465,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    46.5,
+    190.5
    ],
    "byHand": false,
    "lift": 16,
@@ -13812,6 +14537,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    50.5,
+    191.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.181,
@@ -13878,6 +14607,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    32.5,
+    131.5
    ],
    "byHand": false,
    "lift": 0,
@@ -13946,6 +14679,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    131.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.174,
@@ -14012,6 +14749,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    47,
+    189.3
    ],
    "byHand": false,
    "lift": 16,
@@ -14080,6 +14821,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    49,
+    188.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.228,
@@ -14146,6 +14891,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    48.5,
+    188.5
    ],
    "byHand": false,
    "lift": 16,
@@ -14214,6 +14963,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    48.5,
+    188.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.098,
@@ -14280,6 +15033,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    46,
+    191.3
    ],
    "byHand": false,
    "lift": 16,
@@ -14348,6 +15105,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    190.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.138,
@@ -14414,6 +15175,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    188.3
    ],
    "byHand": false,
    "lift": 16,
@@ -14482,6 +15247,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    188
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.204,
@@ -14548,6 +15317,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    48.5,
+    189.5
    ],
    "byHand": false,
    "lift": 16,
@@ -14616,6 +15389,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    48.5,
+    188.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.252,
@@ -14682,6 +15459,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    131.3
    ],
    "byHand": false,
    "lift": 0,
@@ -14750,6 +15531,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    131.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.242,
@@ -14816,6 +15601,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    64.5,
+    134.5
    ],
    "byHand": false,
    "lift": 16,
@@ -14884,6 +15673,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    64.5,
+    134.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.203,
@@ -14950,6 +15743,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    131.3
    ],
    "byHand": false,
    "lift": 0,
@@ -15018,6 +15815,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    32.5,
+    131.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.156,
@@ -15084,6 +15885,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    131.3
    ],
    "byHand": false,
    "lift": 0,
@@ -15152,6 +15957,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    131.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.204,
@@ -15218,6 +16027,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    48,
+    187.8
    ],
    "byHand": false,
    "lift": 16,
@@ -15286,6 +16099,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    49.5,
+    188
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.231,
@@ -15352,6 +16169,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    49,
+    191.3
    ],
    "byHand": false,
    "lift": 16,
@@ -15420,6 +16241,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    190.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.151,
@@ -15486,6 +16311,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    132.3
    ],
    "byHand": false,
    "lift": 0,
@@ -15554,6 +16383,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    132
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.131,
@@ -15620,6 +16453,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    188.3
    ],
    "byHand": false,
    "lift": 16,
@@ -15688,6 +16525,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    49,
+    188.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.099,
@@ -15754,6 +16595,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    133
    ],
    "byHand": false,
    "lift": 0,
@@ -15822,6 +16667,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    133
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.148,
@@ -15888,6 +16737,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    47.5,
+    189.5
    ],
    "byHand": false,
    "lift": 16,
@@ -15956,6 +16809,10 @@
     0,
     0.3
    ],
+   "aim": [
+    50,
+    189.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.161,
@@ -16022,6 +16879,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    47.5,
+    188.5
    ],
    "byHand": false,
    "lift": 16,
@@ -16090,6 +16951,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    187.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.136,
@@ -16156,6 +17021,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    80.5,
+    204.5
    ],
    "byHand": false,
    "lift": 32,
@@ -16224,6 +17093,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    80.5,
+    204.5
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0.44,
@@ -16290,6 +17163,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    32,
+    131.8
    ],
    "byHand": false,
    "lift": 0,
@@ -16358,6 +17235,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    131.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.148,
@@ -16424,6 +17305,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    187.3
    ],
    "byHand": false,
    "lift": 16,
@@ -16492,6 +17377,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    187.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.241,
@@ -16558,6 +17447,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    47.5,
+    189.5
    ],
    "byHand": false,
    "lift": 16,
@@ -16626,6 +17519,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    47.5,
+    190
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.179,
@@ -16692,6 +17589,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    192.3
    ],
    "byHand": false,
    "lift": 16,
@@ -16760,6 +17661,10 @@
     0,
     0.3
    ],
+   "aim": [
+    49,
+    191.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.14,
@@ -16826,6 +17731,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    48.5,
+    190.5
    ],
    "byHand": false,
    "lift": 16,
@@ -16894,6 +17803,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    48.5,
+    189.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.169,
@@ -16960,6 +17873,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    133
    ],
    "byHand": false,
    "lift": 0,
@@ -17028,6 +17945,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    132.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.076,
@@ -17094,6 +18015,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    48.5,
+    188
    ],
    "byHand": false,
    "lift": 16,
@@ -17162,6 +18087,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    187.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.136,
@@ -17228,6 +18157,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    47.5,
+    188.5
    ],
    "byHand": false,
    "lift": 16,
@@ -17296,6 +18229,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    47.5,
+    188
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.163,
@@ -17362,6 +18299,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    79,
+    222.3
    ],
    "byHand": false,
    "lift": 16,
@@ -17430,6 +18371,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    222
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.115,
@@ -17496,6 +18441,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    64.5,
+    213.5
    ],
    "byHand": false,
    "lift": 16,
@@ -17564,6 +18513,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    65.5,
+    213
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.326,
@@ -17630,6 +18583,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    47.5,
+    188.5
    ],
    "byHand": false,
    "lift": 16,
@@ -17698,6 +18655,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    188
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.27,
@@ -17764,6 +18725,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    96.5,
+    214
    ],
    "byHand": false,
    "lift": 32,
@@ -17837,6 +18802,10 @@
     0,
     0.3
    ],
+   "aim": [
+    96,
+    214.3
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0.295,
@@ -17909,6 +18878,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    188.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.213,
@@ -17975,6 +18948,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    48,
+    188.8
    ],
    "byHand": false,
    "lift": 16,
@@ -18043,6 +19020,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    47.5,
+    190
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.139,
@@ -18109,6 +19090,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    188.3
    ],
    "byHand": false,
    "lift": 16,
@@ -18177,6 +19162,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    132
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.149,
@@ -18243,6 +19232,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    132
    ],
    "byHand": false,
    "lift": 0,
@@ -18311,6 +19304,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    72.5,
+    217
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.224,
@@ -18377,6 +19374,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    56,
+    215.8
    ],
    "byHand": false,
    "lift": 16,
@@ -18445,6 +19446,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    131.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.117,
@@ -18511,6 +19516,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    131.3
    ],
    "byHand": false,
    "lift": 0,
@@ -18579,6 +19588,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    78,
+    223.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.095,
@@ -18645,6 +19658,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    48.5,
+    224.5
    ],
    "byHand": false,
    "lift": 16,
@@ -18713,6 +19730,10 @@
     0,
     0.3
    ],
+   "aim": [
+    64,
+    212.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.196,
@@ -18779,6 +19800,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    64,
+    212.3
    ],
    "byHand": false,
    "lift": 16,
@@ -18847,6 +19872,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    47.5,
+    189.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.154,
@@ -18913,6 +19942,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    49,
+    189.3
    ],
    "byHand": false,
    "lift": 16,
@@ -18981,6 +20014,10 @@
     0,
     0.3
    ],
+   "aim": [
+    64,
+    211.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.243,
@@ -19047,6 +20084,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    63.5,
+    211
    ],
    "byHand": false,
    "lift": 16,
@@ -19115,6 +20156,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    132.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.103,
@@ -19181,6 +20226,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    32,
+    132.8
    ],
    "byHand": false,
    "lift": 0,
@@ -19249,6 +20298,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    190.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.125,
@@ -19315,6 +20368,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    49,
+    188.8
    ],
    "byHand": false,
    "lift": 16,
@@ -19383,6 +20440,10 @@
     0,
     0.3
    ],
+   "aim": [
+    72,
+    219.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.179,
@@ -19449,6 +20510,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    56,
+    219.3
    ],
    "byHand": false,
    "lift": 16,
@@ -19517,6 +20582,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    31.5,
+    132
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.111,
@@ -19583,6 +20652,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    31.5,
+    132
    ],
    "byHand": false,
    "lift": 0,
@@ -19651,6 +20724,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    47.5,
+    191
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.14,
@@ -19717,6 +20794,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    189.3
    ],
    "byHand": false,
    "lift": 16,
@@ -19785,6 +20866,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    187.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.247,
@@ -19851,6 +20936,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    48,
+    187.8
    ],
    "byHand": false,
    "lift": 16,
@@ -19919,6 +21008,10 @@
     0,
     0.3
    ],
+   "aim": [
+    64,
+    212.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.391,
@@ -19985,6 +21078,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    65,
+    211.8
    ],
    "byHand": false,
    "lift": 16,
@@ -20053,6 +21150,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    48.5,
+    188.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.205,
@@ -20119,6 +21220,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    48.5,
+    188
    ],
    "byHand": false,
    "lift": 16,
@@ -20187,6 +21292,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    64.5,
+    211.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.286,
@@ -20253,6 +21362,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    64,
+    212.3
    ],
    "byHand": false,
    "lift": 16,
@@ -20321,6 +21434,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    132.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.123,
@@ -20387,6 +21504,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    132.3
    ],
    "byHand": false,
    "lift": 0,
@@ -20455,6 +21576,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    47.5,
+    191
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.146,
@@ -20521,6 +21646,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    47,
+    190.3
    ],
    "byHand": false,
    "lift": 16,
@@ -20589,6 +21718,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    43.5,
+    194.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.198,
@@ -20655,6 +21788,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    52.5,
+    194
    ],
    "byHand": false,
    "lift": 16,
@@ -20723,6 +21860,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    131
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.229,
@@ -20789,6 +21930,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    131.3
    ],
    "byHand": false,
    "lift": 0,
@@ -20857,6 +22002,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    31.5,
+    132.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.152,
@@ -20923,6 +22072,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    34.5,
+    132.5
    ],
    "byHand": false,
    "lift": 0,
@@ -20991,6 +22144,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    188.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.277,
@@ -21057,6 +22214,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    48.5,
+    188.5
    ],
    "byHand": false,
    "lift": 16,
@@ -21125,6 +22286,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    64,
+    210.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.175,
@@ -21191,6 +22356,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    64,
+    211.3
    ],
    "byHand": false,
    "lift": 16,
@@ -21259,6 +22428,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    32.5,
+    131.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.066,
@@ -21325,6 +22498,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    131
    ],
    "byHand": false,
    "lift": 0,
@@ -21393,6 +22570,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    96.5,
+    197
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0.334,
@@ -21459,6 +22640,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    96.5,
+    197
    ],
    "byHand": false,
    "lift": 32,
@@ -21527,6 +22712,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    188.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.157,
@@ -21593,6 +22782,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    188.3
    ],
    "byHand": false,
    "lift": 16,
@@ -21661,6 +22854,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    47.5,
+    190
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.16,
@@ -21727,6 +22924,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    49.5,
+    189
    ],
    "byHand": false,
    "lift": 16,
@@ -21795,17 +22996,16 @@
     0,
     -0.3
    ],
+   "aim": [
+    80,
+    223.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.112,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.36
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -21867,17 +23067,16 @@
     0,
     -0.3
    ],
+   "aim": [
+    49,
+    222.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.106,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.34
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -21938,6 +23137,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    48.5,
+    188.5
    ],
    "byHand": false,
    "lift": 16,
@@ -22006,6 +23209,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    47.5,
+    188.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.205,
@@ -22072,6 +23279,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    32,
+    131.8
    ],
    "byHand": false,
    "lift": 0,
@@ -22140,6 +23351,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    131.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.157,
@@ -22206,6 +23421,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    72,
+    217.8
    ],
    "byHand": false,
    "lift": 16,
@@ -22274,6 +23493,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    56,
+    216.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.134,
@@ -22340,6 +23563,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    47.5,
+    188.5
    ],
    "byHand": false,
    "lift": 16,
@@ -22408,6 +23635,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    48.5,
+    188.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.297,
@@ -22474,6 +23705,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    32,
+    131.8
    ],
    "byHand": false,
    "lift": 0,
@@ -22542,6 +23777,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    31.5,
+    131.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.095,
@@ -22608,6 +23847,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    33,
+    140.3
    ],
    "byHand": false,
    "lift": 0,
@@ -22676,6 +23919,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    28.5,
+    140
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -22742,6 +23989,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    33,
+    134.3
    ],
    "byHand": false,
    "lift": 0,
@@ -22810,6 +24061,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    29,
+    133.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -22853,7 +24108,7 @@
     160
    ],
    "pivot": [
-    21,
+    25,
     139
    ],
    "ink": {
@@ -22864,32 +24119,29 @@
     "foot": 144
    },
    "allowed": {
-    "left": -11,
-    "right": 53,
+    "left": -7,
+    "right": 57,
     "centreY": 139,
     "frontY": 155
    },
    "centre": [
-    20.5,
-    138.5
+    25,
+    139
    ],
    "offCentre": [
-    -0.5,
-    -0.5
+    0,
+    0
    ],
-   "byHand": false,
+   "aim": [
+    25,
+    139
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 6,
-     "left": 0,
-     "right": 6
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -22927,7 +24179,7 @@
     160
    ],
    "pivot": [
-    18,
+    25,
     140
    ],
    "ink": {
@@ -22938,32 +24190,29 @@
     "foot": 144
    },
    "allowed": {
-    "left": -14,
-    "right": 50,
+    "left": -7,
+    "right": 57,
     "centreY": 140,
     "frontY": 156
    },
    "centre": [
-    18,
-    140.3
+    25,
+    140
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    25,
+    140
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 9,
-     "left": 0,
-     "right": 9
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -23024,6 +24273,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    33,
+    134.3
    ],
    "byHand": false,
    "lift": 0,
@@ -23092,6 +24345,10 @@
     0,
     0.3
    ],
+   "aim": [
+    30,
+    133.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -23158,6 +24415,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    29.5,
+    134.5
    ],
    "byHand": false,
    "lift": 0,
@@ -23226,6 +24487,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    35,
+    130.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -23292,6 +24557,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    30.5,
+    135
    ],
    "byHand": false,
    "lift": 0,
@@ -23360,6 +24629,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    25,
+    140.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -23426,6 +24699,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    30.5,
+    134
    ],
    "byHand": false,
    "lift": 0,
@@ -23494,6 +24771,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    32.5,
+    133.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -23537,7 +24818,7 @@
     160
    ],
    "pivot": [
-    25,
+    26,
     138
    ],
    "ink": {
@@ -23548,8 +24829,8 @@
     "foot": 144
    },
    "allowed": {
-    "left": -7,
-    "right": 57,
+    "left": -6,
+    "right": 58,
     "centreY": 138,
     "frontY": 154
    },
@@ -23558,8 +24839,12 @@
     137.8
    ],
    "offCentre": [
-    0,
+    -1,
     -0.3
+   ],
+   "aim": [
+    26,
+    137.8
    ],
    "byHand": false,
    "lift": 0,
@@ -23604,7 +24889,7 @@
     160
    ],
    "pivot": [
-    40,
+    38,
     137
    ],
    "ink": {
@@ -23615,8 +24900,8 @@
     "foot": 144
    },
    "allowed": {
-    "left": 8,
-    "right": 72,
+    "left": 6,
+    "right": 70,
     "centreY": 137,
     "frontY": 153
    },
@@ -23625,8 +24910,12 @@
     136.8
    ],
    "offCentre": [
-    0,
+    2,
     -0.3
+   ],
+   "aim": [
+    38,
+    136.8
    ],
    "byHand": false,
    "lift": 0,
@@ -23695,6 +24984,10 @@
     0,
     0.3
    ],
+   "aim": [
+    34,
+    133.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -23761,6 +25054,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    33,
+    134.3
    ],
    "byHand": false,
    "lift": 0,
@@ -23829,6 +25126,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    29.5,
+    134.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.001,
@@ -23895,6 +25196,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    33,
+    133.3
    ],
    "byHand": false,
    "lift": 0,
@@ -23963,6 +25268,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    29,
+    135.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -24029,6 +25338,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    41,
+    134.8
    ],
    "byHand": false,
    "lift": 0,
@@ -24097,6 +25410,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    30.5,
+    131
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -24163,6 +25480,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    28.5,
+    132
    ],
    "byHand": false,
    "lift": 0,
@@ -24231,6 +25552,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    34.5,
+    134
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -24298,6 +25623,10 @@
     0,
     0.3
    ],
+   "aim": [
+    26,
+    134.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -24341,7 +25670,7 @@
     160
    ],
    "pivot": [
-    23,
+    26,
     138
    ],
    "ink": {
@@ -24352,32 +25681,29 @@
     "foot": 144
    },
    "allowed": {
-    "left": -9,
-    "right": 55,
+    "left": -6,
+    "right": 58,
     "centreY": 138,
     "frontY": 154
    },
    "centre": [
-    23,
-    138.3
+    26,
+    138
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    26,
+    138
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 0,
-     "right": 5
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -24415,7 +25741,7 @@
     160
    ],
    "pivot": [
-    40,
+    38,
     137
    ],
    "ink": {
@@ -24426,8 +25752,8 @@
     "foot": 144
    },
    "allowed": {
-    "left": 8,
-    "right": 72,
+    "left": 6,
+    "right": 70,
     "centreY": 137,
     "frontY": 153
    },
@@ -24436,8 +25762,12 @@
     136.5
    ],
    "offCentre": [
-    -0.5,
+    1.5,
     -0.5
+   ],
+   "aim": [
+    38,
+    136.5
    ],
    "byHand": false,
    "lift": 0,
@@ -24506,6 +25836,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    30,
+    133.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -24573,6 +25907,10 @@
     0,
     0.3
    ],
+   "aim": [
+    34,
+    134.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -24616,8 +25954,8 @@
     256
    ],
    "pivot": [
-    69,
-    232
+    60,
+    225
    ],
    "ink": {
     "x": 5,
@@ -24627,20 +25965,24 @@
     "foot": 240
    },
    "allowed": {
-    "left": 5,
-    "right": 133,
-    "centreY": 216,
-    "frontY": 248
+    "left": -4,
+    "right": 124,
+    "centreY": 209,
+    "frontY": 241
    },
    "centre": [
-    69,
-    215.8
+    60,
+    209
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    60,
+    209
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
    "issues": [],
@@ -24683,8 +26025,8 @@
     256
    ],
    "pivot": [
-    90,
-    251
+    66,
+    225
    ],
    "ink": {
     "x": 4,
@@ -24694,32 +26036,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": 26,
-    "right": 154,
-    "centreY": 235,
-    "frontY": 267
+    "left": 2,
+    "right": 130,
+    "centreY": 209,
+    "frontY": 241
    },
    "centre": [
-    90,
-    234.8
+    66,
+    209
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    66,
+    209
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 22,
-     "left": 22,
-     "right": 0
-    }
-   ],
-   "severity": "nặng",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -24757,7 +26096,7 @@
     256
    ],
    "pivot": [
-    57,
+    58,
     228
    ],
    "ink": {
@@ -24768,8 +26107,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": -7,
-    "right": 121,
+    "left": -6,
+    "right": 122,
     "centreY": 212,
     "frontY": 244
    },
@@ -24778,8 +26117,12 @@
     211.5
    ],
    "offCentre": [
-    -0.5,
+    -1.5,
     -0.5
+   ],
+   "aim": [
+    58,
+    211.5
    ],
    "byHand": false,
    "lift": 16,
@@ -24824,7 +26167,7 @@
     256
    ],
    "pivot": [
-    43,
+    57,
     231
    ],
    "ink": {
@@ -24835,32 +26178,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": -21,
-    "right": 107,
+    "left": -7,
+    "right": 121,
     "centreY": 215,
     "frontY": 247
    },
    "centre": [
-    43,
-    215.3
+    57,
+    215
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    57,
+    215
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 16,
-     "left": 0,
-     "right": 16
-    }
-   ],
-   "severity": "nặng",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -24921,6 +26261,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    33.5,
+    133.5
    ],
    "byHand": false,
    "lift": 0,
@@ -24989,6 +26333,10 @@
     0,
     0.3
    ],
+   "aim": [
+    28,
+    131.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -25055,6 +26403,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    34.5,
+    131
    ],
    "byHand": false,
    "lift": 0,
@@ -25123,6 +26475,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    27.5,
+    133
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -25189,6 +26545,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    29.5,
+    136.5
    ],
    "byHand": false,
    "lift": 0,
@@ -25257,6 +26617,10 @@
     0,
     0.3
    ],
+   "aim": [
+    30,
+    133.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -25323,6 +26687,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    34,
+    135.8
    ],
    "byHand": false,
    "lift": 0,
@@ -25391,6 +26759,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    35.5,
+    136
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -25434,7 +26806,7 @@
     256
    ],
    "pivot": [
-    55,
+    57,
     229
    ],
    "ink": {
@@ -25445,8 +26817,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": -9,
-    "right": 119,
+    "left": -7,
+    "right": 121,
     "centreY": 213,
     "frontY": 245
    },
@@ -25455,8 +26827,12 @@
     213.3
    ],
    "offCentre": [
-    0,
+    -2,
     0.3
+   ],
+   "aim": [
+    57,
+    213.3
    ],
    "byHand": false,
    "lift": 16,
@@ -25525,6 +26901,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    65,
+    213.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.001,
@@ -25591,6 +26971,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    29,
+    131.3
    ],
    "byHand": false,
    "lift": 0,
@@ -25659,6 +27043,10 @@
     0,
     0.3
    ],
+   "aim": [
+    36,
+    130.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -25725,6 +27113,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    33,
+    136.8
    ],
    "byHand": false,
    "lift": 0,
@@ -25793,6 +27185,10 @@
     0,
     0.3
    ],
+   "aim": [
+    37,
+    135.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -25859,6 +27255,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    33.5,
+    132
    ],
    "byHand": false,
    "lift": 0,
@@ -25927,6 +27327,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    33,
+    131.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -25993,6 +27397,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    29.5,
+    136.5
    ],
    "byHand": false,
    "lift": 0,
@@ -26061,6 +27469,10 @@
     0,
     0.3
    ],
+   "aim": [
+    30,
+    135.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -26127,6 +27539,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    29.5,
+    132.5
    ],
    "byHand": false,
    "lift": 0,
@@ -26195,6 +27611,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    36.5,
+    130.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -26261,6 +27681,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    37,
+    133.8
    ],
    "byHand": false,
    "lift": 0,
@@ -26329,6 +27753,10 @@
     0,
     0.3
    ],
+   "aim": [
+    38,
+    135.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -26395,6 +27823,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    60,
+    222
    ],
    "byHand": true,
    "lift": 16,
@@ -26463,6 +27895,10 @@
     0,
     0
    ],
+   "aim": [
+    62,
+    222
+   ],
    "byHand": true,
    "lift": 16,
    "flat2x2": 0,
@@ -26529,6 +27965,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    34.5,
+    133
    ],
    "byHand": false,
    "lift": 0,
@@ -26597,6 +28037,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    28,
+    131.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -26663,6 +28107,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    71.5,
+    233.5
    ],
    "byHand": false,
    "lift": 16,
@@ -26736,6 +28184,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    65,
+    235.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
@@ -26784,7 +28236,7 @@
     160
    ],
    "pivot": [
-    23,
+    26,
     137
    ],
    "ink": {
@@ -26795,32 +28247,29 @@
     "foot": 144
    },
    "allowed": {
-    "left": -9,
-    "right": 55,
+    "left": -6,
+    "right": 58,
     "centreY": 137,
     "frontY": 153
    },
    "centre": [
-    23,
-    137.3
+    26,
+    137
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    26,
+    137
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 0,
-     "right": 5
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -26881,6 +28330,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    39,
+    136.8
    ],
    "byHand": false,
    "lift": 0,
@@ -26949,6 +28402,10 @@
     0,
     0.3
    ],
+   "aim": [
+    30,
+    133.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -27016,6 +28473,10 @@
     0,
     0.3
    ],
+   "aim": [
+    33,
+    133.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -27059,7 +28520,7 @@
     160
    ],
    "pivot": [
-    24,
+    26,
     133
    ],
    "ink": {
@@ -27070,8 +28531,8 @@
     "foot": 144
    },
    "allowed": {
-    "left": -8,
-    "right": 56,
+    "left": -6,
+    "right": 58,
     "centreY": 133,
     "frontY": 149
    },
@@ -27080,8 +28541,12 @@
     133.3
    ],
    "offCentre": [
-    0,
+    -2,
     0.3
+   ],
+   "aim": [
+    26,
+    133.3
    ],
    "byHand": false,
    "lift": 0,
@@ -27150,6 +28615,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    32.5,
+    138.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -27216,6 +28685,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    32.5,
+    137
    ],
    "byHand": false,
    "lift": 0,
@@ -27284,6 +28757,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    31.5,
+    137
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -27350,6 +28827,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    39,
+    130.3
    ],
    "byHand": false,
    "lift": 0,
@@ -27418,6 +28899,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    29,
+    131.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -27461,7 +28946,7 @@
     256
    ],
    "pivot": [
-    73,
+    70,
     226
    ],
    "ink": {
@@ -27472,32 +28957,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": 9,
-    "right": 137,
+    "left": 6,
+    "right": 134,
     "centreY": 210,
     "frontY": 242
    },
    "centre": [
-    73,
-    209.8
+    70,
+    210
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    70,
+    210
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 5,
-     "right": 0
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -27536,40 +29018,39 @@
    ],
    "pivot": [
     58,
-    224
+    226
    ],
    "ink": {
-    "x": 5,
-    "y": 103,
-    "w": 118,
-    "h": 137,
+    "x": 4,
+    "y": 102,
+    "w": 120,
+    "h": 138,
     "foot": 240
    },
    "allowed": {
     "left": -6,
     "right": 122,
-    "centreY": 208,
-    "frontY": 240
+    "centreY": 210,
+    "frontY": 242
    },
    "centre": [
-    57.5,
-    207.5
+    58,
+    210
    ],
    "offCentre": [
-    -0.5,
-    -0.5
+    0,
+    0
    ],
-   "byHand": false,
+   "aim": [
+    58,
+    210
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.38
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -27580,8 +29061,8 @@
      144
     ],
     "ink": [
-     118,
-     137
+     120,
+     138
     ],
     "scale": 1
    },
@@ -27630,6 +29111,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    28,
+    134.3
    ],
    "byHand": false,
    "lift": 0,
@@ -27698,6 +29183,10 @@
     0,
     0.3
    ],
+   "aim": [
+    30,
+    133.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -27764,6 +29253,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    37,
+    137.3
    ],
    "byHand": false,
    "lift": 0,
@@ -27832,6 +29325,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    30.5,
+    136.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -27898,6 +29395,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    66,
+    212
    ],
    "byHand": true,
    "lift": 16,
@@ -27966,6 +29467,10 @@
     0,
     0
    ],
+   "aim": [
+    60,
+    212
+   ],
    "byHand": true,
    "lift": 16,
    "flat2x2": 0,
@@ -28032,6 +29537,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    93,
+    242.8
    ],
    "byHand": false,
    "lift": 32,
@@ -28105,6 +29614,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    101.5,
+    249.5
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0,
@@ -28153,7 +29666,7 @@
     256
    ],
    "pivot": [
-    73,
+    88,
     247
    ],
    "ink": {
@@ -28164,8 +29677,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": -23,
-    "right": 169,
+    "left": -8,
+    "right": 184,
     "centreY": 215,
     "frontY": 263
    },
@@ -28174,22 +29687,24 @@
     214.5
    ],
    "offCentre": [
-    -0.5,
+    -15.5,
     -0.5
+   ],
+   "aim": [
+    88,
+    214.5
    ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0,
    "issues": [
     {
-     "rule": "tràn-ngang",
-     "px": 17,
-     "left": 0,
-     "right": 17
+     "rule": "tâm-đế-lệch",
+     "px": 16
     }
    ],
-   "severity": "nặng",
-   "fix": "căn lại tâm",
+   "severity": "nhẹ",
+   "fix": "nới canvas",
    "target": {
     "canvas": [
      192,
@@ -28227,7 +29742,7 @@
     256
    ],
    "pivot": [
-    73,
+    75,
     253
    ],
    "ink": {
@@ -28238,8 +29753,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": -23,
-    "right": 169,
+    "left": -21,
+    "right": 171,
     "centreY": 221,
     "frontY": 269
    },
@@ -28248,8 +29763,12 @@
     220.8
    ],
    "offCentre": [
-    0,
+    -2,
     -0.3
+   ],
+   "aim": [
+    75,
+    220.8
    ],
    "byHand": false,
    "lift": 32,
@@ -28294,7 +29813,7 @@
     256
    ],
    "pivot": [
-    118,
+    104,
     225
    ],
    "ink": {
@@ -28305,8 +29824,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": 22,
-    "right": 214,
+    "left": 8,
+    "right": 200,
     "centreY": 193,
     "frontY": 241
    },
@@ -28315,22 +29834,24 @@
     192.5
    ],
    "offCentre": [
-    -0.5,
+    13.5,
     -0.5
+   ],
+   "aim": [
+    104,
+    192.5
    ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0,
    "issues": [
     {
-     "rule": "tràn-ngang",
-     "px": 16,
-     "left": 16,
-     "right": 0
+     "rule": "tâm-đế-lệch",
+     "px": 14
     }
    ],
-   "severity": "nặng",
-   "fix": "căn lại tâm",
+   "severity": "nhẹ",
+   "fix": "nới canvas",
    "target": {
     "canvas": [
      192,
@@ -28391,6 +29912,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    103,
+    195.3
    ],
    "byHand": false,
    "lift": 32,
@@ -28459,6 +29984,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    91,
+    256.8
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0,
@@ -28507,7 +30036,7 @@
     304
    ],
    "pivot": [
-    83,
+    84,
     294
    ],
    "ink": {
@@ -28518,8 +30047,8 @@
     "foot": 288
    },
    "allowed": {
-    "left": -13,
-    "right": 179,
+    "left": -12,
+    "right": 180,
     "centreY": 262,
     "frontY": 310
    },
@@ -28528,8 +30057,12 @@
     262
    ],
    "offCentre": [
-    -0.5,
+    -1.5,
     0
+   ],
+   "aim": [
+    84,
+    262
    ],
    "byHand": false,
    "lift": 32,
@@ -28603,6 +30136,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    31.5,
+    137.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -28670,6 +30207,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    29,
+    140.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -28713,7 +30254,7 @@
     160
    ],
    "pivot": [
-    42,
+    38,
     130
    ],
    "ink": {
@@ -28724,32 +30265,29 @@
     "foot": 144
    },
    "allowed": {
-    "left": 10,
-    "right": 74,
+    "left": 6,
+    "right": 70,
     "centreY": 130,
     "frontY": 146
    },
    "centre": [
-    42,
-    130.3
+    38,
+    130
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    38,
+    130
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 6,
-     "left": 6,
-     "right": 0
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -28810,6 +30348,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    26,
+    132.8
    ],
    "byHand": false,
    "lift": 0,
@@ -28878,6 +30420,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    26,
+    138
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -28944,6 +30490,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    23.5,
+    138
    ],
    "byHand": false,
    "lift": 0,
@@ -29012,6 +30562,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    36.5,
+    131.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -29078,6 +30632,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    34,
+    136.3
    ],
    "byHand": false,
    "lift": 0,
@@ -29146,6 +30704,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    136.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -29212,6 +30774,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    29,
+    137.3
    ],
    "byHand": false,
    "lift": 0,
@@ -29280,6 +30846,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    30.5,
+    135
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -29347,6 +30917,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    28.5,
+    137.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -29390,7 +30964,7 @@
     256
    ],
    "pivot": [
-    74,
+    71,
     233
    ],
    "ink": {
@@ -29401,8 +30975,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": 10,
-    "right": 138,
+    "left": 7,
+    "right": 135,
     "centreY": 217,
     "frontY": 249
    },
@@ -29411,22 +30985,19 @@
     216.5
    ],
    "offCentre": [
-    -0.5,
+    2.5,
     -0.5
+   ],
+   "aim": [
+    71,
+    216.5
    ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.001,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 5,
-     "right": 0
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -29488,6 +31059,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    66.5,
+    218
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.002,
@@ -29531,7 +31106,7 @@
     256
    ],
    "pivot": [
-    51,
+    58,
     225
    ],
    "ink": {
@@ -29542,32 +31117,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": -13,
-    "right": 115,
+    "left": -6,
+    "right": 122,
     "centreY": 209,
     "frontY": 241
    },
    "centre": [
-    51,
-    208.8
+    58,
+    209
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    58,
+    209
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 9,
-     "left": 0,
-     "right": 9
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -29628,6 +31200,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    58.5,
+    210
    ],
    "byHand": false,
    "lift": 16,
@@ -29696,6 +31272,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    65.5,
+    221.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.001,
@@ -29739,7 +31319,7 @@
     256
    ],
    "pivot": [
-    42,
+    58,
     236
    ],
    "ink": {
@@ -29750,32 +31330,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": -22,
-    "right": 106,
+    "left": -6,
+    "right": 122,
     "centreY": 220,
     "frontY": 252
    },
    "centre": [
-    42,
-    219.8
+    58,
+    220
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    58,
+    220
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 18,
-     "left": 0,
-     "right": 18
-    }
-   ],
-   "severity": "nặng",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -29836,6 +31413,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    59.5,
+    217.5
    ],
    "byHand": false,
    "lift": 16,
@@ -29904,6 +31485,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    58,
+    212
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
@@ -29970,6 +31555,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    69.5,
+    212
    ],
    "byHand": false,
    "lift": 16,
@@ -30038,6 +31627,10 @@
     0,
     0.3
    ],
+   "aim": [
+    53,
+    216.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.001,
@@ -30105,6 +31698,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    63.5,
+    206
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.002,
@@ -30149,7 +31746,7 @@
    ],
    "pivot": [
     70,
-    217
+    222
    ],
    "ink": {
     "x": 4,
@@ -30161,32 +31758,27 @@
    "allowed": {
     "left": 6,
     "right": 134,
-    "centreY": 201,
-    "frontY": 233
+    "centreY": 206,
+    "frontY": 238
    },
    "centre": [
-    69.5,
-    201
+    70,
+    206
    ],
    "offCentre": [
-    -0.5,
+    0,
     0
    ],
-   "byHand": false,
+   "aim": [
+    70,
+    206
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0.003,
-   "issues": [
-    {
-     "rule": "chân-lấn-ô-trước",
-     "px": 7
-    },
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.36
-    }
-   ],
-   "severity": "nặng",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -30247,6 +31839,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    28,
+    135.3
    ],
    "byHand": false,
    "lift": 0,
@@ -30315,6 +31911,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    23.5,
+    135
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -30382,6 +31982,10 @@
     0,
     0.3
    ],
+   "aim": [
+    59,
+    219.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.002,
@@ -30425,7 +32029,7 @@
     256
    ],
    "pivot": [
-    57,
+    58,
     237
    ],
    "ink": {
@@ -30436,8 +32040,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": -7,
-    "right": 121,
+    "left": -6,
+    "right": 122,
     "centreY": 221,
     "frontY": 253
    },
@@ -30446,8 +32050,12 @@
     221.3
    ],
    "offCentre": [
-    0,
+    -1,
     0.3
+   ],
+   "aim": [
+    58,
+    221.3
    ],
    "byHand": false,
    "lift": 16,
@@ -30516,6 +32124,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    27.5,
+    136
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -30583,6 +32195,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    37.5,
+    138
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -30626,7 +32242,7 @@
     256
    ],
    "pivot": [
-    71,
+    70,
     236
    ],
    "ink": {
@@ -30637,8 +32253,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": 7,
-    "right": 135,
+    "left": 6,
+    "right": 134,
     "centreY": 220,
     "frontY": 252
    },
@@ -30647,8 +32263,12 @@
     219.8
    ],
    "offCentre": [
-    0,
+    1,
     -0.3
+   ],
+   "aim": [
+    70,
+    219.8
    ],
    "byHand": false,
    "lift": 16,
@@ -30717,6 +32337,10 @@
     0,
     0.3
    ],
+   "aim": [
+    61,
+    221.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
@@ -30783,6 +32407,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    35,
+    133.3
    ],
    "byHand": false,
    "lift": 0,
@@ -30851,6 +32479,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    26.5,
+    134.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -30917,6 +32549,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    31.5,
+    142
    ],
    "byHand": false,
    "lift": 0,
@@ -30985,6 +32621,10 @@
     0,
     0.3
    ],
+   "aim": [
+    29,
+    142.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -31051,6 +32691,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    31.5,
+    136
    ],
    "byHand": false,
    "lift": 0,
@@ -31119,6 +32763,10 @@
     0,
     0.3
    ],
+   "aim": [
+    33,
+    135.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -31185,6 +32833,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    34,
+    136.3
    ],
    "byHand": false,
    "lift": 0,
@@ -31253,6 +32905,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    32,
+    136.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.002,
@@ -31319,6 +32975,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    32,
+    133.8
    ],
    "byHand": false,
    "lift": 0,
@@ -31387,6 +33047,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    26,
+    135.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.003,
@@ -31453,6 +33117,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    92,
+    203.3
    ],
    "byHand": false,
    "lift": 32,
@@ -31521,6 +33189,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    95.5,
+    202.5
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0,
@@ -31588,6 +33260,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    66.5,
+    212
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
@@ -31631,7 +33307,7 @@
     256
    ],
    "pivot": [
-    76,
+    71,
     234
    ],
    "ink": {
@@ -31642,32 +33318,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": 12,
-    "right": 140,
+    "left": 7,
+    "right": 135,
     "centreY": 218,
     "frontY": 250
    },
    "centre": [
-    76,
-    218.3
+    71,
+    218
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    71,
+    218
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 7,
-     "left": 7,
-     "right": 0
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -31728,6 +33401,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    93,
+    203.8
    ],
    "byHand": false,
    "lift": 32,
@@ -31796,6 +33473,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    93,
+    204.8
+   ],
    "byHand": false,
    "lift": 32,
    "flat2x2": 0,
@@ -31863,6 +33544,10 @@
     0,
     0.3
    ],
+   "aim": [
+    70,
+    210.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.003,
@@ -31906,7 +33591,7 @@
     256
    ],
    "pivot": [
-    56,
+    58,
     225
    ],
    "ink": {
@@ -31917,8 +33602,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": -8,
-    "right": 120,
+    "left": -6,
+    "right": 122,
     "centreY": 209,
     "frontY": 241
    },
@@ -31927,8 +33612,12 @@
     208.5
    ],
    "offCentre": [
-    -0.5,
+    -2.5,
     -0.5
+   ],
+   "aim": [
+    58,
+    208.5
    ],
    "byHand": false,
    "lift": 16,
@@ -31997,6 +33686,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    37,
+    130.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.001,
@@ -32063,6 +33756,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    28.5,
+    132
    ],
    "byHand": false,
    "lift": 0,
@@ -32131,6 +33828,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    27.5,
+    134.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -32197,6 +33898,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    35.5,
+    133
    ],
    "byHand": false,
    "lift": 0,
@@ -32265,6 +33970,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    30.5,
+    134
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -32308,7 +34017,7 @@
     160
    ],
    "pivot": [
-    40,
+    39,
     135
    ],
    "ink": {
@@ -32319,8 +34028,8 @@
     "foot": 144
    },
    "allowed": {
-    "left": 8,
-    "right": 72,
+    "left": 7,
+    "right": 71,
     "centreY": 135,
     "frontY": 151
    },
@@ -32329,8 +34038,12 @@
     135
    ],
    "offCentre": [
-    -0.5,
+    0.5,
     0
+   ],
+   "aim": [
+    39,
+    135
    ],
    "byHand": false,
    "lift": 0,
@@ -32375,7 +34088,7 @@
     256
    ],
    "pivot": [
-    78,
+    70,
     222
    ],
    "ink": {
@@ -32386,36 +34099,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": 14,
-    "right": 142,
+    "left": 6,
+    "right": 134,
     "centreY": 206,
     "frontY": 238
    },
    "centre": [
-    78,
-    205.8
+    70,
+    206
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    70,
+    206
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 10,
-     "left": 10,
-     "right": 0
-    },
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.32
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -32453,7 +34159,7 @@
     256
    ],
    "pivot": [
-    50,
+    58,
     222
    ],
    "ink": {
@@ -32464,36 +34170,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": -14,
-    "right": 114,
+    "left": -6,
+    "right": 122,
     "centreY": 206,
     "frontY": 238
    },
    "centre": [
-    49.5,
+    58,
     206
    ],
    "offCentre": [
-    -0.5,
+    0,
     0
    ],
-   "byHand": false,
+   "aim": [
+    58,
+    206
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 10,
-     "left": 0,
-     "right": 10
-    },
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.32
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -32554,6 +34253,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    28.5,
+    137.5
    ],
    "byHand": false,
    "lift": 0,
@@ -32622,6 +34325,10 @@
     0,
     0.3
    ],
+   "aim": [
+    36,
+    137.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -32688,6 +34395,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    31.5,
+    136.5
    ],
    "byHand": false,
    "lift": 0,
@@ -32756,6 +34467,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    31.5,
+    136
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -32822,6 +34537,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    33,
+    135.3
    ],
    "byHand": false,
    "lift": 0,
@@ -32890,6 +34609,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    29,
+    136.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -32956,6 +34679,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    38,
+    140.3
    ],
    "byHand": false,
    "lift": 0,
@@ -33024,6 +34751,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    24,
+    141
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -33067,7 +34798,7 @@
     256
    ],
    "pivot": [
-    55,
+    58,
     236
    ],
    "ink": {
@@ -33078,32 +34809,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": -9,
-    "right": 119,
+    "left": -6,
+    "right": 122,
     "centreY": 220,
     "frontY": 252
    },
    "centre": [
-    55,
-    220.3
+    58,
+    220
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    58,
+    220
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 0,
-     "right": 5
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -33164,6 +34892,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    67,
+    216.8
    ],
    "byHand": false,
    "lift": 16,
@@ -33232,6 +34964,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    68.5,
+    213
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
@@ -33299,6 +35035,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    59.5,
+    212.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
@@ -33343,7 +35083,7 @@
    ],
    "pivot": [
     61,
-    217
+    222
    ],
    "ink": {
     "x": 4,
@@ -33355,28 +35095,27 @@
    "allowed": {
     "left": -3,
     "right": 125,
-    "centreY": 201,
-    "frontY": 233
+    "centreY": 206,
+    "frontY": 238
    },
    "centre": [
     61,
-    200.8
+    206
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    61,
+    206
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-lấn-ô-trước",
-     "px": 7
-    }
-   ],
-   "severity": "nặng",
-   "fix": "nới canvas",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -33415,7 +35154,7 @@
    ],
    "pivot": [
     64,
-    220
+    222
    ],
    "ink": {
     "x": 4,
@@ -33427,8 +35166,8 @@
    "allowed": {
     "left": 0,
     "right": 128,
-    "centreY": 204,
-    "frontY": 236
+    "centreY": 206,
+    "frontY": 238
    },
    "centre": [
     64,
@@ -33436,19 +35175,18 @@
    ],
    "offCentre": [
     0,
-    0.3
+    -1.8
+   ],
+   "aim": [
+    64,
+    206
    ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-lấn-ô-trước",
-     "px": 4
-    }
-   ],
-   "severity": "nặng",
-   "fix": "nới canvas",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -33509,6 +35247,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    33,
+    134.8
    ],
    "byHand": false,
    "lift": 0,
@@ -33577,6 +35319,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    31.5,
+    134.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -33620,7 +35366,7 @@
     160
    ],
    "pivot": [
-    41,
+    38,
     136
    ],
    "ink": {
@@ -33631,8 +35377,8 @@
     "foot": 144
    },
    "allowed": {
-    "left": 9,
-    "right": 73,
+    "left": 6,
+    "right": 70,
     "centreY": 136,
     "frontY": 152
    },
@@ -33641,22 +35387,19 @@
     135.5
    ],
    "offCentre": [
-    -0.5,
+    2.5,
     -0.5
+   ],
+   "aim": [
+    38,
+    135.5
    ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 5,
-     "right": 0
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -33694,7 +35437,7 @@
     160
    ],
    "pivot": [
-    22,
+    26,
     140
    ],
    "ink": {
@@ -33705,32 +35448,29 @@
     "foot": 144
    },
    "allowed": {
-    "left": -10,
-    "right": 54,
+    "left": -6,
+    "right": 58,
     "centreY": 140,
     "frontY": 156
    },
    "centre": [
-    21.5,
-    139.5
+    26,
+    140
    ],
    "offCentre": [
-    -0.5,
-    -0.5
+    0,
+    0
    ],
-   "byHand": false,
+   "aim": [
+    26,
+    140
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 6,
-     "left": 0,
-     "right": 6
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      64,
@@ -33791,6 +35531,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    29.5,
+    134
    ],
    "byHand": false,
    "lift": 0,
@@ -33859,6 +35603,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    37,
+    132.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -33902,7 +35650,7 @@
     256
    ],
    "pivot": [
-    82,
+    71,
     240
    ],
    "ink": {
@@ -33913,32 +35661,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": 18,
-    "right": 146,
+    "left": 7,
+    "right": 135,
     "centreY": 224,
     "frontY": 256
    },
    "centre": [
-    81.5,
+    71,
     224
    ],
    "offCentre": [
-    -0.5,
+    0,
     0
    ],
-   "byHand": false,
+   "aim": [
+    71,
+    224
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 13,
-     "left": 13,
-     "right": 0
-    }
-   ],
-   "severity": "nặng",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -33976,7 +35721,7 @@
     256
    ],
    "pivot": [
-    71,
+    70,
     235
    ],
    "ink": {
@@ -33987,8 +35732,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": 7,
-    "right": 135,
+    "left": 6,
+    "right": 134,
     "centreY": 219,
     "frontY": 251
    },
@@ -33997,8 +35742,12 @@
     218.8
    ],
    "offCentre": [
-    0,
+    1,
     -0.3
+   ],
+   "aim": [
+    70,
+    218.8
    ],
    "byHand": false,
    "lift": 16,
@@ -34067,6 +35816,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    29,
+    133.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -34133,6 +35886,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    37,
+    129.8
    ],
    "byHand": false,
    "lift": 0,
@@ -34201,6 +35958,10 @@
     0,
     0.3
    ],
+   "aim": [
+    34,
+    136.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -34267,6 +36028,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    29,
+    135.3
    ],
    "byHand": false,
    "lift": 0,
@@ -34335,6 +36100,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    31.5,
+    137
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -34401,6 +36170,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    29,
+    137.8
    ],
    "byHand": false,
    "lift": 0,
@@ -34469,6 +36242,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    39.5,
+    131
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.004,
@@ -34535,6 +36312,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    37,
+    133.3
    ],
    "byHand": false,
    "lift": 0,
@@ -34603,6 +36384,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    33,
+    136.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -34669,6 +36454,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    30.5,
+    136
    ],
    "byHand": false,
    "lift": 0,
@@ -34737,6 +36526,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    26,
+    131.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -34803,6 +36596,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    38,
+    131.3
    ],
    "byHand": false,
    "lift": 0,
@@ -34871,17 +36668,16 @@
     0,
     0.3
    ],
+   "aim": [
+    55,
+    220.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.54
-    }
-   ],
-   "severity": "nặng",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -34943,17 +36739,16 @@
     0,
     -0.3
    ],
+   "aim": [
+    71,
+    218.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.45
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -35015,17 +36810,16 @@
     0,
     0
    ],
+   "aim": [
+    62,
+    225
+   ],
    "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.39
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -35087,17 +36881,16 @@
     0,
     0
    ],
+   "aim": [
+    58,
+    224
+   ],
    "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.51
-    }
-   ],
-   "severity": "nặng",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -35159,6 +36952,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    67.5,
+    210.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
@@ -35202,7 +36999,7 @@
     256
    ],
    "pivot": [
-    77,
+    70,
     232
    ],
    "ink": {
@@ -35213,32 +37010,29 @@
     "foot": 240
    },
    "allowed": {
-    "left": 13,
-    "right": 141,
+    "left": 6,
+    "right": 134,
     "centreY": 216,
     "frontY": 248
    },
    "centre": [
-    77,
-    216.3
+    70,
+    216
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    70,
+    216
+   ],
+   "byHand": true,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 9,
-     "left": 9,
-     "right": 0
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -35277,7 +37071,7 @@
    ],
    "pivot": [
     69,
-    220
+    222
    ],
    "ink": {
     "x": 5,
@@ -35289,8 +37083,8 @@
    "allowed": {
     "left": 5,
     "right": 133,
-    "centreY": 204,
-    "frontY": 236
+    "centreY": 206,
+    "frontY": 238
    },
    "centre": [
     69,
@@ -35298,23 +37092,18 @@
    ],
    "offCentre": [
     0,
-    -0.3
+    -2.3
+   ],
+   "aim": [
+    69,
+    206
    ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-lấn-ô-trước",
-     "px": 4
-    },
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.34
-    }
-   ],
-   "severity": "nặng",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -35375,6 +37164,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    60,
+    206.3
    ],
    "byHand": false,
    "lift": 16,
@@ -35443,6 +37236,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    35,
+    137.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -35509,6 +37306,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    34.5,
+    136
    ],
    "byHand": false,
    "lift": 0,
@@ -35577,6 +37378,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    133.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.002,
@@ -35643,6 +37448,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    36.5,
+    132.5
    ],
    "byHand": false,
    "lift": 0,
@@ -35711,6 +37520,10 @@
     0,
     0.3
    ],
+   "aim": [
+    31,
+    135.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -35777,6 +37590,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    37.5,
+    136
    ],
    "byHand": false,
    "lift": 0,
@@ -35845,6 +37662,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    64.5,
+    213.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
@@ -35911,6 +37732,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    60,
+    212.8
    ],
    "byHand": false,
    "lift": 16,
@@ -35979,6 +37804,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    27,
+    136.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -36046,6 +37875,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    33.5,
+    139
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -36089,7 +37922,7 @@
     256
    ],
    "pivot": [
-    56,
+    58,
     236
    ],
    "ink": {
@@ -36100,8 +37933,8 @@
     "foot": 240
    },
    "allowed": {
-    "left": -8,
-    "right": 120,
+    "left": -6,
+    "right": 122,
     "centreY": 220,
     "frontY": 252
    },
@@ -36110,20 +37943,19 @@
     220
    ],
    "offCentre": [
-    -0.5,
+    -2.5,
     0
+   ],
+   "aim": [
+    58,
+    220
    ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.34
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -36185,17 +38017,16 @@
     0,
     0.3
    ],
+   "aim": [
+    65,
+    222.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.31
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -36256,6 +38087,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    64,
+    114.3
    ],
    "byHand": false,
    "lift": 16,
@@ -36324,6 +38159,10 @@
     0,
     0.3
    ],
+   "aim": [
+    64,
+    115.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.003,
@@ -36390,6 +38229,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    30.5,
+    72.5
    ],
    "byHand": false,
    "lift": 0,
@@ -36458,6 +38301,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    33.5,
+    72.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0,
@@ -36524,6 +38371,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    32.5,
+    76.5
    ],
    "byHand": false,
    "lift": 0,
@@ -36592,6 +38443,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    31.5,
+    76.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.005,
@@ -36658,6 +38513,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    32.5,
+    76.5
    ],
    "byHand": false,
    "lift": 0,
@@ -36726,6 +38585,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    31.5,
+    76.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.005,
@@ -36792,6 +38655,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    32.5,
+    76.5
    ],
    "byHand": false,
    "lift": 0,
@@ -36860,6 +38727,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    31.5,
+    76.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.005,
@@ -36903,7 +38774,7 @@
     96
    ],
    "pivot": [
-    70,
+    68,
     84
    ],
    "ink": {
@@ -36914,8 +38785,8 @@
     "foot": 88
    },
    "allowed": {
-    "left": 22,
-    "right": 118,
+    "left": 20,
+    "right": 116,
     "centreY": 68,
     "frontY": 92
    },
@@ -36924,8 +38795,12 @@
     67.5
    ],
    "offCentre": [
-    -0.5,
+    1.5,
     -0.5
+   ],
+   "aim": [
+    68,
+    67.5
    ],
    "byHand": false,
    "lift": 16,
@@ -36970,7 +38845,7 @@
     96
    ],
    "pivot": [
-    59,
+    60,
     84
    ],
    "ink": {
@@ -36981,8 +38856,8 @@
     "foot": 88
    },
    "allowed": {
-    "left": 11,
-    "right": 107,
+    "left": 12,
+    "right": 108,
     "centreY": 68,
     "frontY": 92
    },
@@ -36991,8 +38866,12 @@
     67.5
    ],
    "offCentre": [
-    -0.5,
+    -1.5,
     -0.5
+   ],
+   "aim": [
+    60,
+    67.5
    ],
    "byHand": false,
    "lift": 16,
@@ -37061,6 +38940,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    31.5,
+    78
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.222,
@@ -37128,6 +39011,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    32.5,
+    78
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.222,
@@ -37194,6 +39081,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    81.3
    ],
    "byHand": false,
    "lift": 0,
@@ -37267,6 +39158,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    81.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.217,
@@ -37339,6 +39234,10 @@
     0.5,
     0
    ],
+   "aim": [
+    32.5,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.263,
@@ -37406,6 +39305,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    31.5,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.263,
@@ -37472,6 +39375,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    29.5,
+    79.5
    ],
    "byHand": false,
    "lift": 0,
@@ -37545,6 +39452,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    34.5,
+    79.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.225,
@@ -37617,6 +39528,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    28.5,
+    82
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.161,
@@ -37687,6 +39602,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    35.5,
+    82
    ],
    "byHand": false,
    "lift": 0,
@@ -37759,6 +39678,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    81.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.308,
@@ -37825,6 +39748,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    81.3
    ],
    "byHand": false,
    "lift": 0,
@@ -37893,6 +39820,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    81.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.214,
@@ -37959,6 +39890,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    81.3
    ],
    "byHand": false,
    "lift": 0,
@@ -38027,6 +39962,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    81.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.296,
@@ -38093,6 +40032,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    81.3
    ],
    "byHand": false,
    "lift": 0,
@@ -38161,6 +40104,10 @@
     0,
     0.3
    ],
+   "aim": [
+    36,
+    80.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.154,
@@ -38227,6 +40174,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    28,
+    80.3
    ],
    "byHand": false,
    "lift": 0,
@@ -38295,6 +40246,10 @@
     0,
     0.3
    ],
+   "aim": [
+    32,
+    82.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.285,
@@ -38361,6 +40316,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    32,
+    82.3
    ],
    "byHand": false,
    "lift": 0,
@@ -38429,6 +40388,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    34.5,
+    80.5
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.277,
@@ -38495,6 +40458,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    29.5,
+    80.5
    ],
    "byHand": false,
    "lift": 0,
@@ -38563,6 +40530,10 @@
     0,
     0.3
    ],
+   "aim": [
+    29,
+    75.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.238,
@@ -38629,6 +40600,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    35,
+    75.3
    ],
    "byHand": false,
    "lift": 0,
@@ -38697,6 +40672,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    49,
+    83.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.168,
@@ -38763,6 +40742,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    49,
+    83.8
    ],
    "byHand": false,
    "lift": 16,
@@ -38831,6 +40814,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    49,
+    84.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.135,
@@ -38897,6 +40884,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    48,
+    84.8
    ],
    "byHand": false,
    "lift": 16,
@@ -38965,6 +40956,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    83.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.064,
@@ -39032,6 +41027,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    84
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.064,
@@ -39060,7 +41059,7 @@
    "id": "decoration-15",
    "label": "Hàng rào gỗ thấp",
    "facing": "default",
-   "file": "native-items/decoration-15.png",
+   "file": "native-items/decoration-15_right.png",
    "anchor": "foot",
    "footprint": [
     2,
@@ -39099,72 +41098,9 @@
     0,
     -0.3
    ],
-   "byHand": false,
-   "lift": 16,
-   "flat2x2": 0.091,
-   "issues": [],
-   "severity": "ok",
-   "fix": "",
-   "target": {
-    "canvas": [
-     96,
-     80
-    ],
-    "pivot": [
-     48,
-     64
-    ],
-    "ink": [
-     60,
-     52
-    ],
-    "scale": 1
-   },
-   "roomierFootprint": null
-  },
-  {
-   "group": "earned-decoration",
-   "id": "decoration-15",
-   "label": "Hàng rào gỗ thấp",
-   "facing": "right",
-   "file": "native-items/decoration-15_right.png",
-   "anchor": "foot",
-   "footprint": [
-    1,
-    2
-   ],
-   "ground": {
-    "width": 96,
-    "height": 48
-   },
-   "canvas": [
-    96,
-    112
-   ],
-   "pivot": [
-    48,
-    99
-   ],
-   "ink": {
-    "x": 18,
-    "y": 44,
-    "w": 60,
-    "h": 52,
-    "foot": 96
-   },
-   "allowed": {
-    "left": 0,
-    "right": 96,
-    "centreY": 83,
-    "frontY": 107
-   },
-   "centre": [
+   "aim": [
     48,
     82.8
-   ],
-   "offCentre": [
-    0,
-    -0.3
    ],
    "byHand": false,
    "lift": 16,
@@ -39191,10 +41127,81 @@
   },
   {
    "group": "earned-decoration",
+   "id": "decoration-15",
+   "label": "Hàng rào gỗ thấp",
+   "facing": "right",
+   "file": "native-items/decoration-15.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    2
+   ],
+   "ground": {
+    "width": 96,
+    "height": 48
+   },
+   "canvas": [
+    96,
+    112
+   ],
+   "pivot": [
+    48,
+    99
+   ],
+   "ink": {
+    "x": 18,
+    "y": 44,
+    "w": 60,
+    "h": 52,
+    "foot": 96
+   },
+   "allowed": {
+    "left": 0,
+    "right": 96,
+    "centreY": 83,
+    "frontY": 107
+   },
+   "centre": [
+    48,
+    82.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    48,
+    82.8
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.091,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     96,
+     80
+    ],
+    "pivot": [
+     48,
+     64
+    ],
+    "ink": [
+     60,
+     52
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "earned-decoration",
    "id": "decoration-19",
    "label": "Giàn cành cho Que Xạo",
    "facing": "default",
-   "file": "native-items/decoration-19.png",
+   "file": "native-items/decoration-19_right.png",
    "anchor": "foot",
    "footprint": [
     2,
@@ -39213,78 +41220,6 @@
     104
    ],
    "ink": {
-    "x": 23,
-    "y": 19,
-    "w": 51,
-    "h": 77,
-    "foot": 96
-   },
-   "allowed": {
-    "left": -1,
-    "right": 95,
-    "centreY": 88,
-    "frontY": 112
-   },
-   "centre": [
-    47,
-    88.3
-   ],
-   "offCentre": [
-    0,
-    0.3
-   ],
-   "byHand": false,
-   "lift": 16,
-   "flat2x2": 0.05,
-   "issues": [
-    {
-     "rule": "nhỏ-so-với-nền",
-     "fill": 0.53
-    }
-   ],
-   "severity": "nhẹ",
-   "fix": "vẽ to hơn (tuỳ chọn)",
-   "target": {
-    "canvas": [
-     96,
-     112
-    ],
-    "pivot": [
-     48,
-     96
-    ],
-    "ink": [
-     58,
-     88
-    ],
-    "scale": 1.14
-   },
-   "roomierFootprint": null
-  },
-  {
-   "group": "earned-decoration",
-   "id": "decoration-19",
-   "label": "Giàn cành cho Que Xạo",
-   "facing": "right",
-   "file": "native-items/decoration-19_right.png",
-   "anchor": "foot",
-   "footprint": [
-    1,
-    2
-   ],
-   "ground": {
-    "width": 96,
-    "height": 48
-   },
-   "canvas": [
-    96,
-    112
-   ],
-   "pivot": [
-    47,
-    105
-   ],
-   "ink": {
     "x": 26,
     "y": 16,
     "w": 44,
@@ -39294,8 +41229,8 @@
    "allowed": {
     "left": -1,
     "right": 95,
-    "centreY": 89,
-    "frontY": 113
+    "centreY": 88,
+    "frontY": 112
    },
    "centre": [
     46.5,
@@ -39303,7 +41238,11 @@
    ],
    "offCentre": [
     -0.5,
-    -0.5
+    0.5
+   ],
+   "aim": [
+    46.5,
+    88.5
    ],
    "byHand": false,
    "lift": 16,
@@ -39330,6 +41269,82 @@
      105
     ],
     "scale": 1.32
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "earned-decoration",
+   "id": "decoration-19",
+   "label": "Giàn cành cho Que Xạo",
+   "facing": "right",
+   "file": "native-items/decoration-19.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    2
+   ],
+   "ground": {
+    "width": 96,
+    "height": 48
+   },
+   "canvas": [
+    96,
+    112
+   ],
+   "pivot": [
+    47,
+    105
+   ],
+   "ink": {
+    "x": 23,
+    "y": 19,
+    "w": 51,
+    "h": 77,
+    "foot": 96
+   },
+   "allowed": {
+    "left": -1,
+    "right": 95,
+    "centreY": 89,
+    "frontY": 113
+   },
+   "centre": [
+    47,
+    88.3
+   ],
+   "offCentre": [
+    0,
+    -0.8
+   ],
+   "aim": [
+    47,
+    88.3
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.05,
+   "issues": [
+    {
+     "rule": "nhỏ-so-với-nền",
+     "fill": 0.53
+    }
+   ],
+   "severity": "nhẹ",
+   "fix": "vẽ to hơn (tuỳ chọn)",
+   "target": {
+    "canvas": [
+     96,
+     112
+    ],
+    "pivot": [
+     48,
+     96
+    ],
+    "ink": [
+     58,
+     88
+    ],
+    "scale": 1.14
    },
    "roomierFootprint": null
   },
@@ -39376,6 +41391,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    48,
+    77.8
    ],
    "byHand": false,
    "lift": 16,
@@ -39444,6 +41463,10 @@
     0,
     0.3
    ],
+   "aim": [
+    48,
+    78.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.075,
@@ -39510,6 +41533,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    47.5,
+    86.5
    ],
    "byHand": false,
    "lift": 16,
@@ -39583,6 +41610,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    85.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.254,
@@ -39655,6 +41686,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    83
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.019,
@@ -39721,6 +41756,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    49.5,
+    82.5
    ],
    "byHand": false,
    "lift": 16,
@@ -39789,6 +41828,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    49,
+    82.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.206,
@@ -39855,6 +41898,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    47.5,
+    83
    ],
    "byHand": false,
    "lift": 16,
@@ -39923,6 +41970,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    55,
+    89.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.07,
@@ -39989,6 +42040,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    39,
+    91.3
    ],
    "byHand": false,
    "lift": 0,
@@ -40057,6 +42112,10 @@
     0,
     0.3
    ],
+   "aim": [
+    49,
+    83.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.094,
@@ -40123,6 +42182,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    50.5,
+    86.5
    ],
    "byHand": false,
    "lift": 16,
@@ -40191,6 +42254,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    77
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.13,
@@ -40257,6 +42324,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    48.5,
+    78
    ],
    "byHand": false,
    "lift": 16,
@@ -40325,6 +42396,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    80.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.201,
@@ -40392,6 +42467,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    44,
+    82.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.189,
@@ -40458,6 +42537,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    48,
+    88.8
    ],
    "byHand": false,
    "lift": 16,
@@ -40531,6 +42614,10 @@
     0,
     0.3
    ],
+   "aim": [
+    49,
+    90.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.112,
@@ -40603,6 +42690,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    47.5,
+    91.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.201,
@@ -40670,6 +42761,10 @@
     0,
     0.3
    ],
+   "aim": [
+    46,
+    91.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.249,
@@ -40698,7 +42793,7 @@
    "id": "decoration-55",
    "label": "Hàng rào bốn màu",
    "facing": "default",
-   "file": "native-items/decoration-55.png",
+   "file": "native-items/decoration-55_right.png",
    "anchor": "foot",
    "footprint": [
     2,
@@ -40737,72 +42832,9 @@
     -0.5,
     -0.5
    ],
-   "byHand": false,
-   "lift": 16,
-   "flat2x2": 0.109,
-   "issues": [],
-   "severity": "ok",
-   "fix": "",
-   "target": {
-    "canvas": [
-     96,
-     96
-    ],
-    "pivot": [
-     48,
-     80
-    ],
-    "ink": [
-     61,
-     68
-    ],
-    "scale": 1
-   },
-   "roomierFootprint": null
-  },
-  {
-   "group": "earned-decoration",
-   "id": "decoration-55",
-   "label": "Hàng rào bốn màu",
-   "facing": "right",
-   "file": "native-items/decoration-55_right.png",
-   "anchor": "foot",
-   "footprint": [
-    1,
-    2
-   ],
-   "ground": {
-    "width": 96,
-    "height": 48
-   },
-   "canvas": [
-    96,
-    112
-   ],
-   "pivot": [
-    49,
-    98
-   ],
-   "ink": {
-    "x": 18,
-    "y": 28,
-    "w": 61,
-    "h": 68,
-    "foot": 96
-   },
-   "allowed": {
-    "left": 1,
-    "right": 97,
-    "centreY": 82,
-    "frontY": 106
-   },
-   "centre": [
+   "aim": [
     48.5,
     81.5
-   ],
-   "offCentre": [
-    -0.5,
-    -0.5
    ],
    "byHand": false,
    "lift": 16,
@@ -40829,14 +42861,14 @@
   },
   {
    "group": "earned-decoration",
-   "id": "decoration-59",
-   "label": "Cầu đậu lông vũ bốn màu",
-   "facing": "default",
-   "file": "native-items/decoration-59.png",
+   "id": "decoration-55",
+   "label": "Hàng rào bốn màu",
+   "facing": "right",
+   "file": "native-items/decoration-55.png",
    "anchor": "foot",
    "footprint": [
-    2,
-    1
+    1,
+    2
    ],
    "ground": {
     "width": 96,
@@ -40847,33 +42879,37 @@
     112
    ],
    "pivot": [
-    45,
-    102
+    49,
+    98
    ],
    "ink": {
-    "x": 17,
-    "y": 26,
-    "w": 62,
-    "h": 70,
+    "x": 18,
+    "y": 28,
+    "w": 61,
+    "h": 68,
     "foot": 96
    },
    "allowed": {
-    "left": -3,
-    "right": 93,
-    "centreY": 86,
-    "frontY": 110
+    "left": 1,
+    "right": 97,
+    "centreY": 82,
+    "frontY": 106
    },
    "centre": [
-    45,
-    86.3
+    48.5,
+    81.5
    ],
    "offCentre": [
-    0,
-    0.3
+    -0.5,
+    -0.5
+   ],
+   "aim": [
+    48.5,
+    81.5
    ],
    "byHand": false,
    "lift": 16,
-   "flat2x2": 0.122,
+   "flat2x2": 0.109,
    "issues": [],
    "severity": "ok",
    "fix": "",
@@ -40887,8 +42923,8 @@
      80
     ],
     "ink": [
-     62,
-     70
+     61,
+     68
     ],
     "scale": 1
    },
@@ -40898,12 +42934,12 @@
    "group": "earned-decoration",
    "id": "decoration-59",
    "label": "Cầu đậu lông vũ bốn màu",
-   "facing": "right",
+   "facing": "default",
    "file": "native-items/decoration-59_right.png",
    "anchor": "foot",
    "footprint": [
-    1,
-    2
+    2,
+    1
    ],
    "ground": {
     "width": 96,
@@ -40938,6 +42974,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    50.5,
+    86.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.158,
@@ -40956,6 +42996,77 @@
     "ink": [
      58,
      71
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "earned-decoration",
+   "id": "decoration-59",
+   "label": "Cầu đậu lông vũ bốn màu",
+   "facing": "right",
+   "file": "native-items/decoration-59.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    2
+   ],
+   "ground": {
+    "width": 96,
+    "height": 48
+   },
+   "canvas": [
+    96,
+    112
+   ],
+   "pivot": [
+    45,
+    102
+   ],
+   "ink": {
+    "x": 17,
+    "y": 26,
+    "w": 62,
+    "h": 70,
+    "foot": 96
+   },
+   "allowed": {
+    "left": -3,
+    "right": 93,
+    "centreY": 86,
+    "frontY": 110
+   },
+   "centre": [
+    45,
+    86.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    45,
+    86.3
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.122,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     96,
+     96
+    ],
+    "pivot": [
+     48,
+     80
+    ],
+    "ink": [
+     62,
+     70
     ],
     "scale": 1
    },
@@ -41004,6 +43115,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    48,
+    76.8
    ],
    "byHand": false,
    "lift": 16,
@@ -41072,6 +43187,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    48.5,
+    76.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.152,
@@ -41100,83 +43219,11 @@
    "id": "decoration-67",
    "label": "Cầu đậu cánh lớn",
    "facing": "default",
-   "file": "native-items/decoration-67.png",
+   "file": "native-items/decoration-67_right.png",
    "anchor": "foot",
    "footprint": [
     2,
     1
-   ],
-   "ground": {
-    "width": 96,
-    "height": 48
-   },
-   "canvas": [
-    96,
-    112
-   ],
-   "pivot": [
-    59,
-    96
-   ],
-   "ink": {
-    "x": 17,
-    "y": 23,
-    "w": 62,
-    "h": 73,
-    "foot": 96
-   },
-   "allowed": {
-    "left": 11,
-    "right": 107,
-    "centreY": 80,
-    "frontY": 104
-   },
-   "centre": [
-    59,
-    80.3
-   ],
-   "offCentre": [
-    0,
-    0.3
-   ],
-   "byHand": false,
-   "lift": 16,
-   "flat2x2": 0.148,
-   "issues": [
-    {
-     "rule": "chân-đế-lệch-nền",
-     "off": 0.34
-    }
-   ],
-   "severity": "vừa",
-   "fix": "vẽ lại chân đế",
-   "target": {
-    "canvas": [
-     96,
-     96
-    ],
-    "pivot": [
-     48,
-     80
-    ],
-    "ink": [
-     62,
-     73
-    ],
-    "scale": 1
-   },
-   "roomierFootprint": null
-  },
-  {
-   "group": "earned-decoration",
-   "id": "decoration-67",
-   "label": "Cầu đậu cánh lớn",
-   "facing": "right",
-   "file": "native-items/decoration-67_right.png",
-   "anchor": "foot",
-   "footprint": [
-    1,
-    2
    ],
    "ground": {
     "width": 96,
@@ -41211,6 +43258,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    86
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.116,
@@ -41236,6 +43287,77 @@
      93
     ],
     "scale": 1.16
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "earned-decoration",
+   "id": "decoration-67",
+   "label": "Cầu đậu cánh lớn",
+   "facing": "right",
+   "file": "native-items/decoration-67.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    2
+   ],
+   "ground": {
+    "width": 96,
+    "height": 48
+   },
+   "canvas": [
+    96,
+    112
+   ],
+   "pivot": [
+    59,
+    96
+   ],
+   "ink": {
+    "x": 17,
+    "y": 23,
+    "w": 62,
+    "h": 73,
+    "foot": 96
+   },
+   "allowed": {
+    "left": 11,
+    "right": 107,
+    "centreY": 80,
+    "frontY": 104
+   },
+   "centre": [
+    59,
+    80.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    59,
+    80.3
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.148,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     96,
+     96
+    ],
+    "pivot": [
+     48,
+     80
+    ],
+    "ink": [
+     62,
+     73
+    ],
+    "scale": 1
    },
    "roomierFootprint": null
   },
@@ -41282,6 +43404,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    50,
+    89.8
    ],
    "byHand": false,
    "lift": 16,
@@ -41350,6 +43476,10 @@
     0,
     0.3
    ],
+   "aim": [
+    46,
+    88.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.194,
@@ -41378,11 +43508,82 @@
    "id": "decoration-75",
    "label": "Cầu đá dưới trăng",
    "facing": "default",
-   "file": "native-items/decoration-75.png",
+   "file": "native-items/decoration-75_right.png",
    "anchor": "foot",
    "footprint": [
     2,
     1
+   ],
+   "ground": {
+    "width": 96,
+    "height": 48
+   },
+   "canvas": [
+    96,
+    112
+   ],
+   "pivot": [
+    48,
+    96
+   ],
+   "ink": {
+    "x": 8,
+    "y": 38,
+    "w": 80,
+    "h": 58,
+    "foot": 96
+   },
+   "allowed": {
+    "left": 0,
+    "right": 96,
+    "centreY": 80,
+    "frontY": 104
+   },
+   "centre": [
+    48,
+    79.3
+   ],
+   "offCentre": [
+    0,
+    -0.8
+   ],
+   "aim": [
+    48,
+    79.3
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.169,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     96,
+     80
+    ],
+    "pivot": [
+     48,
+     64
+    ],
+    "ink": [
+     80,
+     58
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "earned-decoration",
+   "id": "decoration-75",
+   "label": "Cầu đá dưới trăng",
+   "facing": "right",
+   "file": "native-items/decoration-75.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    2
    ],
    "ground": {
     "width": 96,
@@ -41417,76 +43618,13 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    79.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.21,
-   "issues": [],
-   "severity": "ok",
-   "fix": "",
-   "target": {
-    "canvas": [
-     96,
-     80
-    ],
-    "pivot": [
-     48,
-     64
-    ],
-    "ink": [
-     80,
-     58
-    ],
-    "scale": 1
-   },
-   "roomierFootprint": null
-  },
-  {
-   "group": "earned-decoration",
-   "id": "decoration-75",
-   "label": "Cầu đá dưới trăng",
-   "facing": "right",
-   "file": "native-items/decoration-75_right.png",
-   "anchor": "foot",
-   "footprint": [
-    1,
-    2
-   ],
-   "ground": {
-    "width": 96,
-    "height": 48
-   },
-   "canvas": [
-    96,
-    112
-   ],
-   "pivot": [
-    48,
-    95
-   ],
-   "ink": {
-    "x": 8,
-    "y": 38,
-    "w": 80,
-    "h": 58,
-    "foot": 96
-   },
-   "allowed": {
-    "left": 0,
-    "right": 96,
-    "centreY": 79,
-    "frontY": 103
-   },
-   "centre": [
-    48,
-    79.3
-   ],
-   "offCentre": [
-    0,
-    0.3
-   ],
-   "byHand": false,
-   "lift": 16,
-   "flat2x2": 0.169,
    "issues": [],
    "severity": "ok",
    "fix": "",
@@ -41550,6 +43688,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    50.5,
+    84.5
    ],
    "byHand": false,
    "lift": 16,
@@ -41618,6 +43760,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    46.5,
+    84
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.076,
@@ -41646,11 +43792,82 @@
    "id": "decoration-81",
    "label": "Vòm cây cho Kỳ lân",
    "facing": "default",
-   "file": "native-items/decoration-81.png",
+   "file": "native-items/decoration-81_right.png",
    "anchor": "foot",
    "footprint": [
     2,
     1
+   ],
+   "ground": {
+    "width": 96,
+    "height": 48
+   },
+   "canvas": [
+    96,
+    112
+   ],
+   "pivot": [
+    36,
+    97
+   ],
+   "ink": {
+    "x": 19,
+    "y": 16,
+    "w": 57,
+    "h": 80,
+    "foot": 96
+   },
+   "allowed": {
+    "left": -12,
+    "right": 84,
+    "centreY": 81,
+    "frontY": 105
+   },
+   "centre": [
+    36,
+    81.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    36,
+    81.3
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.016,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     96,
+     112
+    ],
+    "pivot": [
+     48,
+     96
+    ],
+    "ink": [
+     57,
+     80
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "earned-decoration",
+   "id": "decoration-81",
+   "label": "Vòm cây cho Kỳ lân",
+   "facing": "right",
+   "file": "native-items/decoration-81.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    2
    ],
    "ground": {
     "width": 96,
@@ -41685,6 +43902,10 @@
     0,
     0.3
    ],
+   "aim": [
+    60,
+    81.3
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.016,
@@ -41705,78 +43926,6 @@
      80
     ],
     "scale": 1
-   },
-   "roomierFootprint": null
-  },
-  {
-   "group": "earned-decoration",
-   "id": "decoration-81",
-   "label": "Vòm cây cho Kỳ lân",
-   "facing": "right",
-   "file": "native-items/decoration-81_right.png",
-   "anchor": "foot",
-   "footprint": [
-    1,
-    2
-   ],
-   "ground": {
-    "width": 96,
-    "height": 48
-   },
-   "canvas": [
-    96,
-    112
-   ],
-   "pivot": [
-    49,
-    113
-   ],
-   "ink": {
-    "x": 36,
-    "y": 18,
-    "w": 24,
-    "h": 78,
-    "foot": 96
-   },
-   "allowed": {
-    "left": 1,
-    "right": 97,
-    "centreY": 97,
-    "frontY": 121
-   },
-   "centre": [
-    48.5,
-    96.5
-   ],
-   "offCentre": [
-    -0.5,
-    -0.5
-   ],
-   "byHand": false,
-   "lift": 16,
-   "flat2x2": 0.011,
-   "issues": [
-    {
-     "rule": "nhỏ-so-với-nền",
-     "fill": 0.25
-    }
-   ],
-   "severity": "nhẹ",
-   "fix": "vẽ to hơn (tuỳ chọn)",
-   "target": {
-    "canvas": [
-     96,
-     224
-    ],
-    "pivot": [
-     48,
-     208
-    ],
-    "ink": [
-     58,
-     189
-    ],
-    "scale": 2.42
    },
    "roomierFootprint": null
   },
@@ -41823,6 +43972,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    86.3
    ],
    "byHand": false,
    "lift": 16,
@@ -41891,6 +44044,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    91
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.156,
@@ -41924,78 +44081,11 @@
    "id": "decoration-87",
    "label": "Hàng rào khu sinh vật lớn",
    "facing": "default",
-   "file": "native-items/decoration-87.png",
+   "file": "native-items/decoration-87_right.png",
    "anchor": "foot",
    "footprint": [
     2,
     1
-   ],
-   "ground": {
-    "width": 96,
-    "height": 48
-   },
-   "canvas": [
-    96,
-    112
-   ],
-   "pivot": [
-    49,
-    100
-   ],
-   "ink": {
-    "x": 21,
-    "y": 16,
-    "w": 55,
-    "h": 80,
-    "foot": 96
-   },
-   "allowed": {
-    "left": 1,
-    "right": 97,
-    "centreY": 84,
-    "frontY": 108
-   },
-   "centre": [
-    48.5,
-    83.5
-   ],
-   "offCentre": [
-    -0.5,
-    -0.5
-   ],
-   "byHand": false,
-   "lift": 16,
-   "flat2x2": 0.146,
-   "issues": [],
-   "severity": "ok",
-   "fix": "",
-   "target": {
-    "canvas": [
-     96,
-     112
-    ],
-    "pivot": [
-     48,
-     96
-    ],
-    "ink": [
-     55,
-     80
-    ],
-    "scale": 1
-   },
-   "roomierFootprint": null
-  },
-  {
-   "group": "earned-decoration",
-   "id": "decoration-87",
-   "label": "Hàng rào khu sinh vật lớn",
-   "facing": "right",
-   "file": "native-items/decoration-87_right.png",
-   "anchor": "foot",
-   "footprint": [
-    1,
-    2
    ],
    "ground": {
     "width": 96,
@@ -42030,6 +44120,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    83.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.072,
@@ -42055,14 +44149,161 @@
   },
   {
    "group": "earned-decoration",
+   "id": "decoration-87",
+   "label": "Hàng rào khu sinh vật lớn",
+   "facing": "right",
+   "file": "native-items/decoration-87.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    2
+   ],
+   "ground": {
+    "width": 96,
+    "height": 48
+   },
+   "canvas": [
+    96,
+    112
+   ],
+   "pivot": [
+    48,
+    100
+   ],
+   "ink": {
+    "x": 21,
+    "y": 16,
+    "w": 55,
+    "h": 80,
+    "foot": 96
+   },
+   "allowed": {
+    "left": 0,
+    "right": 96,
+    "centreY": 84,
+    "frontY": 108
+   },
+   "centre": [
+    48.5,
+    83.5
+   ],
+   "offCentre": [
+    0.5,
+    -0.5
+   ],
+   "aim": [
+    48.5,
+    83.5
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.146,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     96,
+     112
+    ],
+    "pivot": [
+     48,
+     96
+    ],
+    "ink": [
+     55,
+     80
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "earned-decoration",
    "id": "decoration-91",
    "label": "Cổng ba vòm",
    "facing": "default",
-   "file": "native-items/decoration-91.png",
+   "file": "native-items/decoration-91_right.png",
    "anchor": "foot",
    "footprint": [
     2,
     1
+   ],
+   "ground": {
+    "width": 96,
+    "height": 48
+   },
+   "canvas": [
+    96,
+    112
+   ],
+   "pivot": [
+    48,
+    101
+   ],
+   "ink": {
+    "x": 22,
+    "y": 32,
+    "w": 52,
+    "h": 64,
+    "foot": 96
+   },
+   "allowed": {
+    "left": 0,
+    "right": 96,
+    "centreY": 85,
+    "frontY": 109
+   },
+   "centre": [
+    48.5,
+    84.5
+   ],
+   "offCentre": [
+    0.5,
+    -0.5
+   ],
+   "aim": [
+    48.5,
+    84.5
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.135,
+   "issues": [
+    {
+     "rule": "nhỏ-so-với-nền",
+     "fill": 0.54
+    }
+   ],
+   "severity": "nhẹ",
+   "fix": "vẽ to hơn (tuỳ chọn)",
+   "target": {
+    "canvas": [
+     96,
+     96
+    ],
+    "pivot": [
+     48,
+     80
+    ],
+    "ink": [
+     58,
+     71
+    ],
+    "scale": 1.12
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "earned-decoration",
+   "id": "decoration-91",
+   "label": "Cổng ba vòm",
+   "facing": "right",
+   "file": "native-items/decoration-91.png",
+   "anchor": "foot",
+   "footprint": [
+    1,
+    2
    ],
    "ground": {
     "width": 96,
@@ -42097,6 +44338,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    84.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.123,
@@ -42117,78 +44362,6 @@
      60
     ],
     "scale": 1
-   },
-   "roomierFootprint": null
-  },
-  {
-   "group": "earned-decoration",
-   "id": "decoration-91",
-   "label": "Cổng ba vòm",
-   "facing": "right",
-   "file": "native-items/decoration-91_right.png",
-   "anchor": "foot",
-   "footprint": [
-    1,
-    2
-   ],
-   "ground": {
-    "width": 96,
-    "height": 48
-   },
-   "canvas": [
-    96,
-    112
-   ],
-   "pivot": [
-    49,
-    101
-   ],
-   "ink": {
-    "x": 22,
-    "y": 32,
-    "w": 52,
-    "h": 64,
-    "foot": 96
-   },
-   "allowed": {
-    "left": 1,
-    "right": 97,
-    "centreY": 85,
-    "frontY": 109
-   },
-   "centre": [
-    48.5,
-    84.5
-   ],
-   "offCentre": [
-    -0.5,
-    -0.5
-   ],
-   "byHand": false,
-   "lift": 16,
-   "flat2x2": 0.135,
-   "issues": [
-    {
-     "rule": "nhỏ-so-với-nền",
-     "fill": 0.54
-    }
-   ],
-   "severity": "nhẹ",
-   "fix": "vẽ to hơn (tuỳ chọn)",
-   "target": {
-    "canvas": [
-     96,
-     96
-    ],
-    "pivot": [
-     48,
-     80
-    ],
-    "ink": [
-     58,
-     71
-    ],
-    "scale": 1.12
    },
    "roomierFootprint": null
   },
@@ -42235,6 +44408,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    48,
+    81.3
    ],
    "byHand": false,
    "lift": 16,
@@ -42303,6 +44480,10 @@
     -0.5,
     -0.5
    ],
+   "aim": [
+    48.5,
+    81.5
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.146,
@@ -42369,6 +44550,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    49,
+    83.8
    ],
    "byHand": false,
    "lift": 16,
@@ -42437,6 +44622,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    48,
+    83.8
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.149,
@@ -42504,6 +44693,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    48.5,
+    82
+   ],
    "byHand": false,
    "lift": 16,
    "flat2x2": 0.072,
@@ -42547,33 +44740,37 @@
     112
    ],
    "pivot": [
-    49,
+    48,
     98
    ],
    "ink": {
-    "x": 17,
-    "y": 27,
-    "w": 63,
-    "h": 69,
+    "x": 15,
+    "y": 26,
+    "w": 65,
+    "h": 70,
     "foot": 96
    },
    "allowed": {
-    "left": 1,
-    "right": 97,
+    "left": 0,
+    "right": 96,
     "centreY": 82,
     "frontY": 106
    },
    "centre": [
-    49,
-    82.3
+    47.5,
+    82
    ],
    "offCentre": [
-    0,
-    0.3
+    -0.5,
+    0
+   ],
+   "aim": [
+    47.5,
+    82
    ],
    "byHand": false,
    "lift": 16,
-   "flat2x2": 0.05,
+   "flat2x2": 0.072,
    "issues": [],
    "severity": "ok",
    "fix": "",
@@ -42587,8 +44784,8 @@
      80
     ],
     "ink": [
-     63,
-     69
+     65,
+     70
     ],
     "scale": 1
    },
@@ -42637,6 +44834,10 @@
    "offCentre": [
     1,
     4.8
+   ],
+   "aim": [
+    81,
+    71.8
    ],
    "byHand": false,
    "lift": 32,
@@ -42709,6 +44910,10 @@
    "offCentre": [
     13.5,
     -72
+   ],
+   "aim": [
+    128,
+    170
    ],
    "byHand": false,
    "lift": 0,
@@ -42788,6 +44993,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    38,
+    55.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.276,
@@ -42831,7 +45040,7 @@
     140
    ],
    "pivot": [
-    57,
+    52,
     117
    ],
    "ink": {
@@ -42842,28 +45051,32 @@
     "foot": 130
    },
    "allowed": {
-    "left": 25,
-    "right": 89,
+    "left": 20,
+    "right": 84,
     "centreY": 117,
     "frontY": 133
    },
    "centre": [
-    57,
-    117.3
+    52,
+    117
    ],
    "offCentre": [
     0,
-    0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    51.5,
+    117
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0.447,
    "issues": [
     {
      "rule": "tràn-ngang",
-     "px": 11,
-     "left": 11,
-     "right": 0
+     "px": 6,
+     "left": 6,
+     "right": 5
     }
    ],
    "severity": "vừa",
@@ -42932,6 +45145,10 @@
     0,
     1.3
    ],
+   "aim": [
+    78,
+    119.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.297,
@@ -42999,6 +45216,10 @@
     0,
     0.3
    ],
+   "aim": [
+    29,
+    70.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.262,
@@ -43065,6 +45286,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    29,
+    45.8
    ],
    "byHand": false,
    "lift": 0,
@@ -43138,6 +45363,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    28.5,
+    43
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.205,
@@ -43209,6 +45438,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    27.5,
+    44.5
    ],
    "byHand": false,
    "lift": 0,
@@ -43282,6 +45515,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    28,
+    43.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.127,
@@ -43353,6 +45590,10 @@
    "offCentre": [
     -0.5,
     0
+   ],
+   "aim": [
+    30.5,
+    44
    ],
    "byHand": false,
    "lift": 0,
@@ -43426,6 +45667,10 @@
     0,
     0.3
    ],
+   "aim": [
+    28,
+    44.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.077,
@@ -43497,6 +45742,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    28,
+    44.8
    ],
    "byHand": false,
    "lift": 0,
@@ -43570,6 +45819,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    28,
+    43.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.149,
@@ -43642,6 +45895,10 @@
     0,
     0.3
    ],
+   "aim": [
+    28,
+    41.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.165,
@@ -43708,6 +45965,10 @@
    "offCentre": [
     0,
     -0.3
+   ],
+   "aim": [
+    28,
+    44.8
    ],
    "byHand": false,
    "lift": 0,
@@ -43781,6 +46042,10 @@
     0,
     0.3
    ],
+   "aim": [
+    28,
+    45.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.116,
@@ -43853,6 +46118,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    28.5,
+    43
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.146,
@@ -43919,6 +46188,10 @@
    "offCentre": [
     0,
     0.3
+   ],
+   "aim": [
+    28,
+    44.3
    ],
    "byHand": false,
    "lift": 0,
@@ -43992,6 +46265,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    28,
+    42.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.214,
@@ -44059,6 +46336,10 @@
     0,
     0.3
    ],
+   "aim": [
+    28,
+    40.3
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.15,
@@ -44125,6 +46406,10 @@
    "offCentre": [
     -0.5,
     -0.5
+   ],
+   "aim": [
+    27.5,
+    45.5
    ],
    "byHand": false,
    "lift": 0,
@@ -44198,6 +46483,10 @@
     0,
     -0.3
    ],
+   "aim": [
+    28,
+    44.8
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.117,
@@ -44270,6 +46559,10 @@
     -0.5,
     0
    ],
+   "aim": [
+    27.5,
+    45
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.134,
@@ -44299,6 +46592,158 @@
    "roomierFootprint": null
   },
   {
+   "group": "keepsake",
+   "id": "keepsake_merfolk",
+   "label": "Tượng Người cá",
+   "facing": "default",
+   "file": "native-complete-objects/keepsake_merfolk/frame-01.png",
+   "anchor": "center",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    56,
+    56
+   ],
+   "pivot": [
+    27,
+    45
+   ],
+   "ink": {
+    "x": 14,
+    "y": 6,
+    "w": 28,
+    "h": 44,
+    "foot": 50
+   },
+   "allowed": {
+    "left": -5,
+    "right": 59,
+    "centreY": 45,
+    "frontY": 61
+   },
+   "centre": [
+    26.5,
+    45
+   ],
+   "offCentre": [
+    -0.5,
+    0
+   ],
+   "aim": [
+    26.5,
+    45
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.079,
+   "issues": [
+    {
+     "rule": "nhỏ-so-với-nền",
+     "fill": 0.44
+    }
+   ],
+   "severity": "nhẹ",
+   "fix": "vẽ to hơn (tuỳ chọn)",
+   "target": {
+    "canvas": [
+     64,
+     96
+    ],
+    "pivot": [
+     32,
+     80
+    ],
+    "ink": [
+     39,
+     61
+    ],
+    "scale": 1.39
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "keepsake",
+   "id": "keepsake_fairy",
+   "label": "Tượng Nàng tiên",
+   "facing": "default",
+   "file": "native-complete-objects/keepsake_fairy/frame-01.png",
+   "anchor": "center",
+   "footprint": [
+    1,
+    1
+   ],
+   "ground": {
+    "width": 64,
+    "height": 32
+   },
+   "canvas": [
+    56,
+    56
+   ],
+   "pivot": [
+    28,
+    48
+   ],
+   "ink": {
+    "x": 12,
+    "y": 6,
+    "w": 32,
+    "h": 44,
+    "foot": 50
+   },
+   "allowed": {
+    "left": -4,
+    "right": 60,
+    "centreY": 48,
+    "frontY": 64
+   },
+   "centre": [
+    28,
+    47.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    28,
+    47.8
+   ],
+   "byHand": false,
+   "lift": 0,
+   "flat2x2": 0.057,
+   "issues": [
+    {
+     "rule": "nhỏ-so-với-nền",
+     "fill": 0.5
+    }
+   ],
+   "severity": "nhẹ",
+   "fix": "vẽ to hơn (tuỳ chọn)",
+   "target": {
+    "canvas": [
+     64,
+     80
+    ],
+    "pivot": [
+     32,
+     64
+    ],
+    "ink": [
+     39,
+     54
+    ],
+    "scale": 1.22
+   },
+   "roomierFootprint": null
+  },
+  {
    "group": "festival",
    "id": "hero-yule",
    "label": "Cổng lễ hội Giáng sinh",
@@ -44318,7 +46763,7 @@
     183
    ],
    "pivot": [
-    55,
+    58,
     154
    ],
    "ink": {
@@ -44329,32 +46774,29 @@
     "foot": 181
    },
    "allowed": {
-    "left": -9,
-    "right": 119,
+    "left": -6,
+    "right": 122,
     "centreY": 154,
     "frontY": 186
    },
    "centre": [
-    55,
-    153.8
+    58,
+    154
    ],
    "offCentre": [
     0,
-    -0.3
+    0
    ],
-   "byHand": false,
+   "aim": [
+    58,
+    154
+   ],
+   "byHand": true,
    "lift": 0,
    "flat2x2": 0.247,
-   "issues": [
-    {
-     "rule": "tràn-ngang",
-     "px": 5,
-     "left": 0,
-     "right": 5
-    }
-   ],
-   "severity": "vừa",
-   "fix": "căn lại tâm",
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
    "target": {
     "canvas": [
      128,
@@ -44392,7 +46834,7 @@
     160
    ],
    "pivot": [
-    72,
+    80,
     130
    ],
    "ink": {
@@ -44403,8 +46845,8 @@
     "foot": 158
    },
    "allowed": {
-    "left": 8,
-    "right": 136,
+    "left": 16,
+    "right": 144,
     "centreY": 130,
     "frontY": 162
    },
@@ -44413,18 +46855,26 @@
     130
    ],
    "offCentre": [
-    0,
+    -8,
     0
+   ],
+   "aim": [
+    80,
+    130
    ],
    "byHand": true,
    "lift": 0,
    "flat2x2": 0.097,
    "issues": [
     {
+     "rule": "tâm-đế-lệch",
+     "px": 8
+    },
+    {
      "rule": "tràn-ngang",
-     "px": 22,
-     "left": 6,
-     "right": 22
+     "px": 14,
+     "left": 14,
+     "right": 14
     }
    ],
    "severity": "nặng",
@@ -44493,6 +46943,10 @@
     0,
     0
    ],
+   "aim": [
+    68,
+    126
+   ],
    "byHand": true,
    "lift": 0,
    "flat2x2": 0.302,
@@ -44559,6 +47013,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -44627,6 +47085,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.167,
@@ -44693,6 +47155,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -44761,6 +47227,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.093,
@@ -44827,6 +47297,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -44895,6 +47369,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.231,
@@ -44961,6 +47439,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -45029,6 +47511,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.061,
@@ -45095,6 +47581,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -45163,6 +47653,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.195,
@@ -45229,6 +47723,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -45297,6 +47795,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.115,
@@ -45363,6 +47865,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -45431,6 +47937,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.149,
@@ -45497,6 +48007,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -45565,6 +48079,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.118,
@@ -45632,6 +48150,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.153,
@@ -45698,6 +48220,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -45771,6 +48297,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.09,
@@ -45837,6 +48367,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -45905,6 +48439,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.132,
@@ -45971,6 +48509,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -46039,6 +48581,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.196,
@@ -46105,6 +48651,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -46173,6 +48723,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.116,
@@ -46239,6 +48793,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -46312,6 +48870,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.027,
@@ -46378,6 +48940,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -46446,6 +49012,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.02,
@@ -46513,6 +49083,10 @@
     0,
     0
    ],
+   "aim": [
+    32,
+    80
+   ],
    "byHand": false,
    "lift": 0,
    "flat2x2": 0.089,
@@ -46579,6 +49153,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,
@@ -46651,6 +49229,10 @@
    "offCentre": [
     0,
     0
+   ],
+   "aim": [
+    32,
+    80
    ],
    "byHand": false,
    "lift": 0,

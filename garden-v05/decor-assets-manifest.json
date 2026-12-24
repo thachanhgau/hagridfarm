@@ -1228,8 +1228,8 @@
       ],
       "width": 128,
       "height": 144,
-      "pivotX": 73,
-      "pivotY": 108,
+      "pivotX": 70,
+      "pivotY": 110,
       "bounds": {
         "x": 4,
         "y": 39,
@@ -1816,9 +1816,9 @@
       ],
       "rightBounds": {
         "x": 4,
-        "y": 29,
+        "y": 30,
         "w": 88,
-        "h": 131
+        "h": 130
       },
       "angles": [
         "default",
@@ -3478,8 +3478,8 @@
       ],
       "width": 64,
       "height": 112,
-      "pivotX": 45,
-      "pivotY": 78,
+      "pivotX": 31,
+      "pivotY": 85,
       "bounds": {
         "x": 6,
         "y": 4,
@@ -3553,8 +3553,8 @@
       "master": "isometric-hd-assets/masters/sp_time_turner-locked.png",
       "sourceSha256": "a65cfb199b26e33d7ad9b820ec9bc26af18527d3ac7df5f156fc498ea048c0d9",
       "artRevision": "isometric-hd-20261115",
-      "rightPivotX": 18,
-      "rightPivotY": 79
+      "rightPivotX": 32,
+      "rightPivotY": 85
     },
     {
       "id": "sp_deluminator",
@@ -4178,7 +4178,7 @@
       ],
       "width": 96,
       "height": 104,
-      "pivotX": 49,
+      "pivotX": 48,
       "pivotY": 89,
       "bounds": {
         "x": 14,
@@ -4236,7 +4236,7 @@
       ],
       "width": 72,
       "height": 104,
-      "pivotX": 32,
+      "pivotX": 35,
       "pivotY": 89,
       "bounds": {
         "x": 3,
@@ -4251,7 +4251,7 @@
       "motion": "blink",
       "framesIdentical": true,
       "nativeSha256": "a8a6cdbce558c176032180741146bde3c958f25e7d77e02e5d4465966b7806ba",
-      "rightPivotX": 41,
+      "rightPivotX": 39,
       "rightPivotY": 91
     },
     {
@@ -4676,7 +4676,7 @@
       ],
       "width": 64,
       "height": 112,
-      "pivotX": 44,
+      "pivotX": 40,
       "pivotY": 88,
       "bounds": {
         "x": 6,
@@ -6130,7 +6130,7 @@
       ],
       "width": 64,
       "height": 96,
-      "pivotX": 23,
+      "pivotX": 26,
       "pivotY": 68,
       "bounds": {
         "x": 4,
@@ -6909,7 +6909,7 @@
       ],
       "width": 128,
       "height": 144,
-      "pivotX": 56,
+      "pivotX": 58,
       "pivotY": 120,
       "bounds": {
         "x": 4,
@@ -7019,7 +7019,7 @@
       ],
       "width": 176,
       "height": 192,
-      "pivotX": 96,
+      "pivotX": 88,
       "pivotY": 179,
       "bounds": {
         "x": 22,
@@ -7040,7 +7040,7 @@
       "motion": "sway",
       "framesIdentical": true,
       "nativeSha256": "b60da5bebf0d0f61a53284aeec1a37e40e2c5bdaa56e947fdd1de79aff9900f0",
-      "rightPivotX": 80,
+      "rightPivotX": 87,
       "rightPivotY": 178
     },
     {
@@ -8033,10 +8033,10 @@
         "h": 123
       },
       "rightBounds": {
-        "x": 14,
-        "y": 4,
-        "w": 68,
-        "h": 124
+        "x": 8,
+        "y": 5,
+        "w": 80,
+        "h": 123
       },
       "footprintTiles": [
         2,
@@ -8048,8 +8048,8 @@
       "master": "isometric-refinements/masters/sp_xmas_honeydukes-refined.png",
       "sourceSha256": "b6d8ca73ef4ba88dd6ba384fd3567332afc73a2b03e7305414316e5daa05e402",
       "artRevision": "isometric-hd-20261115",
-      "rightPivotX": 34,
-      "rightPivotY": 138
+      "rightPivotX": 54,
+      "rightPivotY": 130
     },
     {
       "id": "sp_xmas_invisibility_cloak",
@@ -8370,9 +8370,9 @@
       },
       "rightBounds": {
         "x": 4,
-        "y": 31,
-        "w": 152,
-        "h": 129
+        "y": 32,
+        "w": 151,
+        "h": 128
       },
       "footprintTiles": [
         3,
@@ -8384,8 +8384,8 @@
       "master": "isometric-hd-assets/masters/sp_xmas_yule_roses-locked.png",
       "sourceSha256": "bb1fda9b64e79b369de40867268a40d3869c51d732a9125391e71208a79a680e",
       "artRevision": "isometric-hd-20261115",
-      "rightPivotX": 81,
-      "rightPivotY": 155
+      "rightPivotX": 80,
+      "rightPivotY": 156
     },
     {
       "id": "ev_champion_tree",
@@ -18578,7 +18578,7 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 21,
+      "pivotX": 25,
       "pivotY": 139,
       "file": "decor-assets/native/nw_gnome_bell.png",
       "rightFile": "decor-assets/native/nw_gnome_bell_right.png",
@@ -18674,7 +18674,7 @@
         "h": 71
       },
       "framesIdentical": true,
-      "rightPivotX": 18,
+      "rightPivotX": 25,
       "rightPivotY": 140
     },
     {
@@ -19123,7 +19123,7 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 25,
+      "pivotX": 26,
       "pivotY": 138,
       "file": "decor-assets/native/nw_gnome_horn.png",
       "rightFile": "decor-assets/native/nw_gnome_horn_right.png",
@@ -19219,7 +19219,7 @@
         "h": 69
       },
       "framesIdentical": true,
-      "rightPivotX": 40,
+      "rightPivotX": 38,
       "rightPivotY": 137
     },
     {
@@ -19777,7 +19777,7 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 23,
+      "pivotX": 26,
       "pivotY": 138,
       "file": "decor-assets/native/nw_santa_bell.png",
       "rightFile": "decor-assets/native/nw_santa_bell_right.png",
@@ -19873,7 +19873,7 @@
         "h": 61
       },
       "framesIdentical": true,
-      "rightPivotX": 40,
+      "rightPivotX": 38,
       "rightPivotY": 137
     },
     {
@@ -19995,8 +19995,8 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 69,
-      "pivotY": 232,
+      "pivotX": 60,
+      "pivotY": 225,
       "file": "decor-assets/native/nw_santa_sled.png",
       "rightFile": "decor-assets/native/nw_santa_sled_right.png",
       "footprintTiles": [
@@ -20091,8 +20091,8 @@
         "h": 137
       },
       "framesIdentical": true,
-      "rightPivotX": 90,
-      "rightPivotY": 251
+      "rightPivotX": 66,
+      "rightPivotY": 225
     },
     {
       "id": "nw_santa_reindeer",
@@ -20104,7 +20104,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 57,
+      "pivotX": 58,
       "pivotY": 228,
       "file": "decor-assets/native/nw_santa_reindeer.png",
       "rightFile": "decor-assets/native/nw_santa_reindeer_right.png",
@@ -20200,7 +20200,7 @@
         "h": 128
       },
       "framesIdentical": true,
-      "rightPivotX": 43,
+      "rightPivotX": 57,
       "rightPivotY": 231
     },
     {
@@ -20649,7 +20649,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 55,
+      "pivotX": 57,
       "pivotY": 229,
       "file": "decor-assets/native/nw_elf_knit.png",
       "rightFile": "decor-assets/native/nw_elf_knit_right.png",
@@ -21739,7 +21739,7 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 23,
+      "pivotX": 26,
       "pivotY": 137,
       "file": "decor-assets/native/nw_hogwarts_owl.png",
       "rightFile": "decor-assets/native/nw_hogwarts_owl_right.png",
@@ -21957,7 +21957,7 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 24,
+      "pivotX": 26,
       "pivotY": 133,
       "file": "decor-assets/native/nw_hogwarts_cauldron.png",
       "rightFile": "decor-assets/native/nw_hogwarts_cauldron_right.png",
@@ -22284,7 +22284,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 73,
+      "pivotX": 70,
       "pivotY": 226,
       "file": "decor-assets/native/nw_hogwarts_stag.png",
       "rightFile": "decor-assets/native/nw_hogwarts_stag_right.png",
@@ -22374,14 +22374,14 @@
         "h": 138
       },
       "rightBounds": {
-        "x": 5,
-        "y": 103,
-        "w": 118,
-        "h": 137
+        "x": 4,
+        "y": 102,
+        "w": 120,
+        "h": 138
       },
       "framesIdentical": true,
       "rightPivotX": 58,
-      "rightPivotY": 224
+      "rightPivotY": 226
     },
     {
       "id": "nw_hogwarts_book",
@@ -22829,7 +22829,7 @@
       "rotatable": true,
       "width": 192,
       "height": 256,
-      "pivotX": 73,
+      "pivotX": 88,
       "pivotY": 247,
       "file": "decor-assets/native/nw_fir_bells.png",
       "rightFile": "decor-assets/native/nw_fir_bells_right.png",
@@ -22925,7 +22925,7 @@
         "h": 216
       },
       "framesIdentical": true,
-      "rightPivotX": 73,
+      "rightPivotX": 75,
       "rightPivotY": 253
     },
     {
@@ -22938,7 +22938,7 @@
       "rotatable": true,
       "width": 192,
       "height": 256,
-      "pivotX": 118,
+      "pivotX": 104,
       "pivotY": 225,
       "file": "decor-assets/native/nw_fir_nest.png",
       "rightFile": "decor-assets/native/nw_fir_nest_right.png",
@@ -23143,7 +23143,7 @@
         "h": 277
       },
       "framesIdentical": true,
-      "rightPivotX": 83,
+      "rightPivotX": 84,
       "rightPivotY": 294
     },
     {
@@ -23265,7 +23265,7 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 42,
+      "pivotX": 38,
       "pivotY": 130,
       "file": "decor-assets/native/nw_mistletoe_bow.png",
       "rightFile": "decor-assets/native/nw_mistletoe_bow_right.png",
@@ -23810,7 +23810,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 74,
+      "pivotX": 71,
       "pivotY": 233,
       "file": "decor-assets/native/nw_snow_fox.png",
       "rightFile": "decor-assets/native/nw_snow_fox_right.png",
@@ -23919,7 +23919,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 51,
+      "pivotX": 58,
       "pivotY": 225,
       "file": "decor-assets/native/nw_snow_hare.png",
       "rightFile": "decor-assets/native/nw_snow_hare_right.png",
@@ -24124,7 +24124,7 @@
         "h": 129
       },
       "framesIdentical": true,
-      "rightPivotX": 42,
+      "rightPivotX": 58,
       "rightPivotY": 236
     },
     {
@@ -24452,7 +24452,7 @@
       },
       "framesIdentical": true,
       "rightPivotX": 70,
-      "rightPivotY": 217
+      "rightPivotY": 222
     },
     {
       "id": "nw_snow_owl",
@@ -24669,7 +24669,7 @@
         "h": 128
       },
       "framesIdentical": true,
-      "rightPivotX": 57,
+      "rightPivotX": 58,
       "rightPivotY": 237
     },
     {
@@ -24791,7 +24791,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 71,
+      "pivotX": 70,
       "pivotY": 236,
       "file": "decor-assets/native/nw_snow_dragon.png",
       "rightFile": "decor-assets/native/nw_snow_dragon_right.png",
@@ -25650,7 +25650,7 @@
         "h": 166
       },
       "framesIdentical": true,
-      "rightPivotX": 76,
+      "rightPivotX": 71,
       "rightPivotY": 234
     },
     {
@@ -25868,7 +25868,7 @@
         "h": 89
       },
       "framesIdentical": true,
-      "rightPivotX": 56,
+      "rightPivotX": 58,
       "rightPivotY": 225
     },
     {
@@ -26195,7 +26195,7 @@
         "h": 74
       },
       "framesIdentical": true,
-      "rightPivotX": 40,
+      "rightPivotX": 39,
       "rightPivotY": 135
     },
     {
@@ -26208,7 +26208,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 78,
+      "pivotX": 70,
       "pivotY": 222,
       "file": "decor-assets/native/nw_gingerbread_reindeer.png",
       "rightFile": "decor-assets/native/nw_gingerbread_reindeer_right.png",
@@ -26304,7 +26304,7 @@
         "h": 157
       },
       "framesIdentical": true,
-      "rightPivotX": 50,
+      "rightPivotX": 58,
       "rightPivotY": 222
     },
     {
@@ -26753,7 +26753,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 55,
+      "pivotX": 58,
       "pivotY": 236,
       "file": "decor-assets/native/nw_yule_log.png",
       "rightFile": "decor-assets/native/nw_yule_log_right.png",
@@ -26972,7 +26972,7 @@
       "width": 128,
       "height": 256,
       "pivotX": 61,
-      "pivotY": 217,
+      "pivotY": 222,
       "file": "decor-assets/native/nw_candy_tree.png",
       "rightFile": "decor-assets/native/nw_candy_tree_right.png",
       "footprintTiles": [
@@ -27068,7 +27068,7 @@
       },
       "framesIdentical": true,
       "rightPivotX": 64,
-      "rightPivotY": 220
+      "rightPivotY": 222
     },
     {
       "id": "nw_moon_lantern",
@@ -27189,7 +27189,7 @@
       "rotatable": true,
       "width": 64,
       "height": 160,
-      "pivotX": 41,
+      "pivotX": 38,
       "pivotY": 136,
       "file": "decor-assets/native/nw_star_lantern.png",
       "rightFile": "decor-assets/native/nw_star_lantern_right.png",
@@ -27285,7 +27285,7 @@
         "h": 76
       },
       "framesIdentical": true,
-      "rightPivotX": 22,
+      "rightPivotX": 26,
       "rightPivotY": 140
     },
     {
@@ -27407,7 +27407,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 82,
+      "pivotX": 71,
       "pivotY": 240,
       "file": "decor-assets/native/nw_harp_frost.png",
       "rightFile": "decor-assets/native/nw_harp_frost_right.png",
@@ -27503,7 +27503,7 @@
         "h": 156
       },
       "framesIdentical": true,
-      "rightPivotX": 71,
+      "rightPivotX": 70,
       "rightPivotY": 235
     },
     {
@@ -28484,7 +28484,7 @@
         "h": 115
       },
       "framesIdentical": true,
-      "rightPivotX": 77,
+      "rightPivotX": 70,
       "rightPivotY": 232
     },
     {
@@ -28498,7 +28498,7 @@
       "width": 128,
       "height": 256,
       "pivotX": 69,
-      "pivotY": 220,
+      "pivotY": 222,
       "file": "decor-assets/native/nw_santa_bench.png",
       "rightFile": "decor-assets/native/nw_santa_bench_right.png",
       "footprintTiles": [
@@ -29151,7 +29151,7 @@
       "rotatable": true,
       "width": 128,
       "height": 256,
-      "pivotX": 56,
+      "pivotX": 58,
       "pivotY": 236,
       "file": "decor-assets/native/nw_gnome_gateway.png",
       "rightFile": "decor-assets/native/nw_gnome_gateway_right.png",
@@ -29805,7 +29805,7 @@
       "file": "decor-assets/native/ev_keepsake_shelf.png",
       "width": 128,
       "height": 96,
-      "pivotX": 70,
+      "pivotX": 68,
       "pivotY": 84,
       "bounds": {
         "x": 18,
@@ -29907,7 +29907,7 @@
       "framesIdentical": true,
       "artRevision": "authored-keepsake-shelf-20261120",
       "master": "masters-items/keepsake-shelf/keepsake-shelf.png",
-      "rightPivotX": 59,
+      "rightPivotX": 60,
       "rightPivotY": 84
     },
     {

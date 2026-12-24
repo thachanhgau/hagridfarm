@@ -53,7 +53,7 @@ test('three event cup records match statue structure, atlas crops and HD atlas r
   const rows=items.filter(r=>r.id===`ev_pumpkin_cup_${metal}`);assert.equal(rows.length,1);const item=rows[0];
   assert.deepEqual(Object.keys(item).sort(),Object.keys(statue).sort());
   assert.equal(item.label,labels[i]);assert.equal(item.group,'Bí rợ bự chảng');assert.equal(item.artRevision,'authored-pumpkin-20261119');
-  for(const key of ['kind','collection','storeItem','rotatable','width','height','pivotX','pivotY','footprintTiles','angles','durations','framesIdentical'])assert.deepEqual(item[key],statue[key]);
+  for(const key of ['kind','collection','storeItem','rotatable','width','height','footprintTiles','angles','durations','framesIdentical'])assert.deepEqual(item[key],statue[key]);
   for(const [file,frames,rects]of [[item.file,item.frames,item.atlasRects],[item.rightFile,item.rightFrames,item.rightAtlasRects]]){
    assert.equal(frames.length,4);assert.equal(rects.length,4);
    for(let j=0;j<4;j++){

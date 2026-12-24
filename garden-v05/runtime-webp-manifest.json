@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "fa5074e3632d",
+  "revision": "6818852d97a1",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -4356,10 +4356,10 @@
       "file": "runtime-webp/native-items/decoration-81_right.webp",
       "width": 96,
       "height": 112,
-      "sourceBytes": 1524,
-      "bytes": 728,
-      "sourceSha256": "677e0952f1f52d8ee861925dcdb3939a92d2c2fbf495ae96779ee4573447e259",
-      "sha256": "053bca2873dcb172df289ded013b9baec0e61c8dde5b64d0d7851dd178f53636"
+      "sourceBytes": 2112,
+      "bytes": 1182,
+      "sourceSha256": "a3636b9013d514a446818efd28fa6efa9679a3138fa5ef61649f2ac206098848",
+      "sha256": "874404c337c465a2a5486b3a5677949445b9bce9b34d0a193a5c68f365f5e944"
     },
     {
       "source": "native-items/decoration-81.png",
@@ -4476,10 +4476,10 @@
       "file": "runtime-webp/native-items/decoration-99_right.webp",
       "width": 96,
       "height": 112,
-      "sourceBytes": 2056,
-      "bytes": 1204,
-      "sourceSha256": "e460d1a604dd3245455d3082b7a4f60737a201a694d120a4c0ebb76f6b79d0a0",
-      "sha256": "97a3632353ea6cacc9ed75fe57aa7343a89581fdbd8810c58caf1ee4069df430"
+      "sourceBytes": 2161,
+      "bytes": 1276,
+      "sourceSha256": "28340ff72601712a4ba06e941adfa6b72fce04057e432eb18f3f9a675922322a",
+      "sha256": "b60fb28b9e5fb642dd625983035034f31bcfb41431cd62ef7faf57924cb849b5"
     },
     {
       "source": "native-items/decoration-99.png",
@@ -14086,20 +14086,20 @@
       "file": "runtime-webp/decor-assets/native/nw_hogwarts_stag_atlas.webp",
       "width": 256,
       "height": 256,
-      "sourceBytes": 55260,
-      "bytes": 41916,
-      "sourceSha256": "ecfbbf162fc92d0d1d2107b8666030a89dc98ab9f6da2becf0bfa5c07f91c518",
-      "sha256": "be9d1e340834d7f1032ceaf410f09df6c29f30941b4ee29e3a03e1d70d2e5f8b"
+      "sourceBytes": 44522,
+      "bytes": 41510,
+      "sourceSha256": "b081bbf9035679230c2817720fabf27ff626802b4b145b6ff35accdb2797de92",
+      "sha256": "687c11e508f3aaf18b9c09433049ee3b30ae680e621e6f70eb0773dea398ce4c"
     },
     {
       "source": "decor-assets/native/nw_hogwarts_stag_right.png",
       "file": "runtime-webp/decor-assets/native/nw_hogwarts_stag_right.webp",
       "width": 128,
       "height": 256,
-      "sourceBytes": 27625,
-      "bytes": 20836,
-      "sourceSha256": "fc108e8faa47519cb2069c78c3bb715c165b7212796f2eb6f1ae204519392214",
-      "sha256": "0bbc7ea58304983643421838027b076b293fe1ead8d2e8d9d3165a39ae995788"
+      "sourceBytes": 28228,
+      "bytes": 21356,
+      "sourceSha256": "49a7a636736815c636492d04c45c1dca4a39164e3be0097dbdf345f05c6be485",
+      "sha256": "b0561b993b332759987335fd12e63c432b21a778964ffc481f1d74f5666c04c7"
     },
     {
       "source": "decor-assets/native/nw_hogwarts_stag.png",
@@ -20256,10 +20256,10 @@
       "file": "runtime-webp/decor-assets/native/sp_wizard_chess_knight_atlas.webp",
       "width": 384,
       "height": 352,
-      "sourceBytes": 10942,
-      "bytes": 4814,
-      "sourceSha256": "161642b7e050bc5cea35a42994210c57963ceb95246569f0e5e98795c88a0a9c",
-      "sha256": "ce35fb5f92cd08fde8e680318e5870766fc2adbd93543c0d97c10111095d74c5"
+      "sourceBytes": 10846,
+      "bytes": 4760,
+      "sourceSha256": "680891771bd35ea2bfb4e8ccdd4021418b9e932e6ac88c8057dc22897b520314",
+      "sha256": "decab0eec6ba49657b3e53ac57c89fb351a41a3e8f56d515090b96c7ea795737"
     },
     {
       "source": "decor-assets/native/sp_wizard_chess_knight_f0.png",
@@ -20346,10 +20346,10 @@
       "file": "runtime-webp/decor-assets/native/sp_wizard_chess_knight_right.webp",
       "width": 96,
       "height": 176,
-      "sourceBytes": 3955,
-      "bytes": 2356,
-      "sourceSha256": "6b6f1f16d3270e8076cfdf5017b7e3cb539b8a968dfff9bc3da0417e3d6b376f",
-      "sha256": "7362d6a5e70d377fbe366c59716981270460b148286b9b58e5f33aa717841bbc"
+      "sourceBytes": 3897,
+      "bytes": 2318,
+      "sourceSha256": "8173557a4990054564b4ad0f7ac41c3f858cf520c7b65ecd1bcf14685a5c1cf9",
+      "sha256": "50afbab4ded54ec02b1c71644bcdcf06d032f506909c138585f22c1c443b7045"
     },
     {
       "source": "decor-assets/native/sp_wizard_chess_knight.png",
@@ -20426,20 +20426,20 @@
       "file": "runtime-webp/decor-assets/native/sp_xmas_honeydukes_atlas.webp",
       "width": 384,
       "height": 288,
-      "sourceBytes": 11533,
-      "bytes": 5956,
-      "sourceSha256": "7c5d587989f86a0b287851c4c8b96348e4b4b86abd311aa47aaf0abee56b936e",
-      "sha256": "59cd0253852cfbb2be537a8b830cb55697e3d266f30cd22bc8f966e26cad46f5"
+      "sourceBytes": 12762,
+      "bytes": 6708,
+      "sourceSha256": "7f9f7db385bb58796986f22171b94e2c73f31e67610c1498979c42c86d658138",
+      "sha256": "048618fe5adde5941a4f5b594b3c6a6cdcbc05c68c5cd2a5b521888d26dfbab9"
     },
     {
       "source": "decor-assets/native/sp_xmas_honeydukes_right.png",
       "file": "runtime-webp/decor-assets/native/sp_xmas_honeydukes_right.webp",
       "width": 96,
       "height": 144,
-      "sourceBytes": 3487,
-      "bytes": 2206,
-      "sourceSha256": "0d9d207e686f5a5b8dc157716cd85fa56867cee7eb1d928ded11ab348b910089",
-      "sha256": "c040638cc8ff44ebe7a42a14efe0250006c1dba3070358e30c7c29d7254d632b"
+      "sourceBytes": 4142,
+      "bytes": 2646,
+      "sourceSha256": "23ea5b38637d69241482adbe2dfa0a9029ea5310a0505c58da03aea95a2feb5a",
+      "sha256": "b7f69a676c935b2c945f050a881785ea188fcba976e9a5278d9a98ffc27c8b38"
     },
     {
       "source": "decor-assets/native/sp_xmas_honeydukes.png",
@@ -20516,20 +20516,20 @@
       "file": "runtime-webp/decor-assets/native/sp_xmas_yule_roses_atlas.webp",
       "width": 640,
       "height": 352,
-      "sourceBytes": 18616,
-      "bytes": 8786,
-      "sourceSha256": "4bff9e803691b6c116594b86c830df7b6cccdd55d7c9aab0abc6db5121983a0a",
-      "sha256": "c84ed9545acb3bf725047cc3de76f6258f0c68338849b3fa5383e2a643b1d9d8"
+      "sourceBytes": 18581,
+      "bytes": 8832,
+      "sourceSha256": "67da9f45fa91194a1c413d7109d318636cd6385780543518e286d17061901a62",
+      "sha256": "3f186204c1e79d5a7c73ccfdada9cbcac4e159f1c9fdd1e110bf68198df14a2d"
     },
     {
       "source": "decor-assets/native/sp_xmas_yule_roses_right.png",
       "file": "runtime-webp/decor-assets/native/sp_xmas_yule_roses_right.webp",
       "width": 160,
       "height": 176,
-      "sourceBytes": 6638,
-      "bytes": 4388,
-      "sourceSha256": "4caf35daf9fec4dcf34cb57d25cc894d2f014d4f60f1cdb463e5420857ef69a8",
-      "sha256": "aa06db6b73758ff0c524aecad862a3decaf4a77e0101eb14748f6547b471de94"
+      "sourceBytes": 6607,
+      "bytes": 4170,
+      "sourceSha256": "ed2e5ba48b99f1c115bdf9444989d5e46d98a9ddce369c872b366a7474812935",
+      "sha256": "a06cfe26ee4048f762ca24929f0d4ce8b002ad3104832964bc1346a458a2ba97"
     },
     {
       "source": "decor-assets/native/sp_xmas_yule_roses.png",
@@ -25169,6 +25169,11 @@
       "sha256": "1386996dc1df293592543003f4d32399722ceb674f694be2edbb174baf6c9a50"
     },
     {
+      "file": "decor-assets/hd/1397edfa0d8e78bb45794671.webp",
+      "bytes": 8242,
+      "sha256": "1397edfa0d8e78bb457946716a4f99c421ece25ee174f65380f43fcd9501fd4f"
+    },
+    {
       "file": "decor-assets/hd/139c9c3e1ab98a4b114df26b.webp",
       "bytes": 9852,
       "sha256": "139c9c3e1ab98a4b114df26b467c060e6321c2f82f04b05f72f13c105f0184f0"
@@ -25929,6 +25934,11 @@
       "sha256": "2858b8463febf7981138ae362da304714a22c74771cd8edbb483e99eed838092"
     },
     {
+      "file": "decor-assets/hd/28837ed597fc5550452fc236.webp",
+      "bytes": 3732,
+      "sha256": "28837ed597fc5550452fc2363b4462f822856a7d5f190d33eaab71505c85a534"
+    },
+    {
       "file": "decor-assets/hd/28bcd8dddb69e10aea3b2f6e.webp",
       "bytes": 940,
       "sha256": "28bcd8dddb69e10aea3b2f6e877cb777434d55412b01647e2158e5acf7183b82"
@@ -26504,11 +26514,6 @@
       "sha256": "35fe3f221274e41fd266877374fe860db7936cec3199685d9c0015d770b1f62b"
     },
     {
-      "file": "decor-assets/hd/361db237c8903b84dd2036e1.webp",
-      "bytes": 6730,
-      "sha256": "361db237c8903b84dd2036e1ce56df65548fbb8a12cad77e858e97079d696eba"
-    },
-    {
       "file": "decor-assets/hd/363601527754c4674af28549.webp",
       "bytes": 5490,
       "sha256": "363601527754c4674af2854966af35c694254a4a82cb133b227cd169a9c294b2"
@@ -26769,11 +26774,6 @@
       "sha256": "3cddc782d9df412f3d9d02232f3a419d06dd0a4fe6b7d7285f20db4c6148cb75"
     },
     {
-      "file": "decor-assets/hd/3cfd71a02efdea7c05b8fa6f-atlas.webp",
-      "bytes": 61210,
-      "sha256": "3cfd71a02efdea7c05b8fa6f82f36429c4a685ede48996a73cf98dd12680e226"
-    },
-    {
       "file": "decor-assets/hd/3d0bbf106be31f84ef519a84-atlas.webp",
       "bytes": 85326,
       "sha256": "3d0bbf106be31f84ef519a84daf5749373350522cf4ec89080c75f3c4757ff9a"
@@ -26812,6 +26812,11 @@
       "file": "decor-assets/hd/3dfdf18445be831bbab26861-atlas.webp",
       "bytes": 96560,
       "sha256": "3dfdf18445be831bbab26861d025c49d3bdd332c5a70ffff80fd07e74ff5265f"
+    },
+    {
+      "file": "decor-assets/hd/3e200cb240a608e848015687-atlas.webp",
+      "bytes": 19002,
+      "sha256": "3e200cb240a608e8480156871b501d591c21e96ac7f9845f12d39cf341862c0b"
     },
     {
       "file": "decor-assets/hd/3e246daa371f56953998da8f-atlas.webp",
@@ -27234,11 +27239,6 @@
       "sha256": "4b5c499d48fe7eb591731add7bb3e74c612cdf2f3b6a65587a7f36235c7c0ea5"
     },
     {
-      "file": "decor-assets/hd/4b726cc829d89d52a64e585b.webp",
-      "bytes": 3584,
-      "sha256": "4b726cc829d89d52a64e585b9bdddd6d0a28f0aaace4a3c43686f1618711834f"
-    },
-    {
       "file": "decor-assets/hd/4b7b42fbb99ba2e2ba583bfd.webp",
       "bytes": 2852,
       "sha256": "4b7b42fbb99ba2e2ba583bfd5d2f4de3c4b185d56789a15695fb274bac377b47"
@@ -27417,6 +27417,11 @@
       "file": "decor-assets/hd/4f38e88251ed844e356a86f9.webp",
       "bytes": 3500,
       "sha256": "4f38e88251ed844e356a86f99857e93d591a05db36ad7078be42d87076385f96"
+    },
+    {
+      "file": "decor-assets/hd/4f42274c7289aa54478630eb-atlas.webp",
+      "bytes": 13702,
+      "sha256": "4f42274c7289aa54478630eb0e3ab304953490545ac737036165b40307efc8c2"
     },
     {
       "file": "decor-assets/hd/4f5951bd2fbef95fbfdf79d8.webp",
@@ -28504,6 +28509,11 @@
       "sha256": "6e8d694e8c0e357ce9fc0d54dae8408e17d5751600e2f1002d9ab8104a1ef8b9"
     },
     {
+      "file": "decor-assets/hd/6ea228e4db5cb01086fd0e4b.webp",
+      "bytes": 6586,
+      "sha256": "6ea228e4db5cb01086fd0e4b8b0d78e244bc42c68dfc426f502bc8fe6b7bd553"
+    },
+    {
       "file": "decor-assets/hd/6eb8fb9b97c7570328c8f22f.webp",
       "bytes": 8756,
       "sha256": "6eb8fb9b97c7570328c8f22f862e7faf725c682c89167464a82a6f5b424316df"
@@ -29144,11 +29154,6 @@
       "sha256": "7f4204e1b3fbdb5e2b9b785c15c3eb100af4bf2ec9edb8a3433d3b6e381ad8b5"
     },
     {
-      "file": "decor-assets/hd/7f478255ddec91b701bfe4fe.webp",
-      "bytes": 6382,
-      "sha256": "7f478255ddec91b701bfe4fe13e995fbbb7892826a143926a6abadca57584e86"
-    },
-    {
       "file": "decor-assets/hd/7f4f102cefb907da7f59d48f.webp",
       "bytes": 4554,
       "sha256": "7f4f102cefb907da7f59d48f8aa8b12a5799eb61363262bb124da6762dfb3ef2"
@@ -29327,11 +29332,6 @@
       "file": "decor-assets/hd/8494ef231b0e1af03fb92144.webp",
       "bytes": 1086,
       "sha256": "8494ef231b0e1af03fb921449e84c88951e971af3435e658f3110d516151b4eb"
-    },
-    {
-      "file": "decor-assets/hd/8496ed664e7884e8acc42370.webp",
-      "bytes": 2134,
-      "sha256": "8496ed664e7884e8acc423703f50a27fab33c377c12322a6745e2f1dd571d2a6"
     },
     {
       "file": "decor-assets/hd/84c75aba420558106ed11c50.webp",
@@ -29854,11 +29854,6 @@
       "sha256": "911e0e75e0d1741a61bf4619adc39336c1217466d932c22025b848c3ea4205a9"
     },
     {
-      "file": "decor-assets/hd/9121765c6c1f5ec8f636e014.webp",
-      "bytes": 30344,
-      "sha256": "9121765c6c1f5ec8f636e0146ad42a38eaee39b8db91ec50ff02ef5a6a4f18ac"
-    },
-    {
       "file": "decor-assets/hd/9154144e3441158c6f0be2db.webp",
       "bytes": 3664,
       "sha256": "9154144e3441158c6f0be2db504a7a162c3abd5a19b5d0a6233aaa9307ce1133"
@@ -29897,6 +29892,11 @@
       "file": "decor-assets/hd/919b2cdd56ca284e76685e62.webp",
       "bytes": 1740,
       "sha256": "919b2cdd56ca284e76685e620d5e93810f1e02ed46944387aa08bddddb51c0cc"
+    },
+    {
+      "file": "decor-assets/hd/919bed052b9e6a3ed3dcbf8e.webp",
+      "bytes": 13056,
+      "sha256": "919bed052b9e6a3ed3dcbf8e039cf32096490e7d5c381ab58199c983e060a6fe"
     },
     {
       "file": "decor-assets/hd/91c7e888000536b4803e0eac.webp",
@@ -30219,11 +30219,6 @@
       "sha256": "9ba26bf7f6db0ce6aada4600f7b716fca78a817ea35390195c2ee866fc26603c"
     },
     {
-      "file": "decor-assets/hd/9bb1bab086c1f7f53f19d2d3-atlas.webp",
-      "bytes": 13758,
-      "sha256": "9bb1bab086c1f7f53f19d2d3399cd4fdbd3b52d7024a34af3d58068e8b47b4dc"
-    },
-    {
       "file": "decor-assets/hd/9bbea9aaa78aa06863469669.webp",
       "bytes": 22994,
       "sha256": "9bbea9aaa78aa068634696691ab7bd8d80009c07afa941578038a80aea4a91d2"
@@ -30472,11 +30467,6 @@
       "file": "decor-assets/hd/a2e2c51dc841e8c0ea8cd9e6-atlas.webp",
       "bytes": 36508,
       "sha256": "a2e2c51dc841e8c0ea8cd9e6bf25be521a94ddf0f38ea2cfcd7e5477f9e4b1a8"
-    },
-    {
-      "file": "decor-assets/hd/a2ffeb627289993e49cd8858-atlas.webp",
-      "bytes": 16384,
-      "sha256": "a2ffeb627289993e49cd8858538e561d8255e1920b3fdc276658ef43504e0624"
     },
     {
       "file": "decor-assets/hd/a3194923d71a8eaa860eac50-atlas.webp",
@@ -31214,6 +31204,11 @@
       "sha256": "b618fbc92f326b68cb2247233b69d3a8ee244dd28f0ffe2f3f105184e4bcbb10"
     },
     {
+      "file": "decor-assets/hd/b61d9f55171958d38af74724-atlas.webp",
+      "bytes": 26280,
+      "sha256": "b61d9f55171958d38af74724029fbbcb2e2de30b7377c1e1d63e2737ef8ccdc5"
+    },
+    {
       "file": "decor-assets/hd/b64ac002a4b6f3dab6ee7f67.webp",
       "bytes": 2294,
       "sha256": "b64ac002a4b6f3dab6ee7f67640810f6cef6d6023d27f04707a98082ba268737"
@@ -31644,11 +31639,6 @@
       "sha256": "bf2d4d192bd247c8683675424572894f431c8ebebae332a32b611c045627c8f8"
     },
     {
-      "file": "decor-assets/hd/bf4fc580d5d7457056ccd2f9-atlas.webp",
-      "bytes": 26132,
-      "sha256": "bf4fc580d5d7457056ccd2f917a982248f4e98b6bef532a1bb4f23e535f1e7e0"
-    },
-    {
       "file": "decor-assets/hd/bf6640b30e6015785a86ec9b-atlas.webp",
       "bytes": 18688,
       "sha256": "bf6640b30e6015785a86ec9b16f40db137891f29a5014e35226189692b2b2f1e"
@@ -31857,6 +31847,11 @@
       "file": "decor-assets/hd/c4be2ac4e0fe1f03f6d80ebe.webp",
       "bytes": 1472,
       "sha256": "c4be2ac4e0fe1f03f6d80ebed243b10ca9c77b5ff5de49994ea23bf850592c6f"
+    },
+    {
+      "file": "decor-assets/hd/c4eb84610d194e147e0abe26.webp",
+      "bytes": 3702,
+      "sha256": "c4eb84610d194e147e0abe264c0357777eb4c28de6605d17c9bf6ac78d898284"
     },
     {
       "file": "decor-assets/hd/c5055744ec1a7bc565230ddc.webp",
@@ -33124,6 +33119,11 @@
       "sha256": "e268e0b5201029830c9318d037753db8d6d97ac4675e71828a71f5887f94f42f"
     },
     {
+      "file": "decor-assets/hd/e28910baeba8241adf52feba.webp",
+      "bytes": 35322,
+      "sha256": "e28910baeba8241adf52febaaf8de220ad480a503e00bf5b725a6ad9bba935f8"
+    },
+    {
       "file": "decor-assets/hd/e28f3582d16ad42214f15f9e.webp",
       "bytes": 1404,
       "sha256": "e28f3582d16ad42214f15f9e41736e13d8bce44abaaecb7ca5dc480ec83fd16f"
@@ -33519,6 +33519,11 @@
       "sha256": "ebecee954f5604a70f82efd762fe5186d0db0556dab76e42a5a831439626e650"
     },
     {
+      "file": "decor-assets/hd/ec3470868f437978c8c7c634-atlas.webp",
+      "bytes": 69936,
+      "sha256": "ec3470868f437978c8c7c6348bb08d585c504aa2f09c7e1030eb6fb483363882"
+    },
+    {
       "file": "decor-assets/hd/ec480174a066f00a33072147.webp",
       "bytes": 952,
       "sha256": "ec480174a066f00a3307214731080fee7e30ae975122a893eb5eaa147ea3896a"
@@ -33757,11 +33762,6 @@
       "file": "decor-assets/hd/f3442202c1ded70fd1437f91-atlas.webp",
       "bytes": 5610,
       "sha256": "f3442202c1ded70fd1437f91e33507cb7a662251fb62ed9a6b0ccac26f999323"
-    },
-    {
-      "file": "decor-assets/hd/f3a081705ee0edab62259c86.webp",
-      "bytes": 12740,
-      "sha256": "f3a081705ee0edab62259c865e06de4e8f7a1a221528b0a0ca315b8cf4ac0e04"
     },
     {
       "file": "decor-assets/hd/f3c88b99e41d79785a87251e.webp",
@@ -34582,9 +34582,9 @@
   "totals": {
     "converted": 2441,
     "existingWebp": 2029,
-    "originalBytes": 38371978,
-    "webpBytes": 32724958,
-    "savedBytes": 5647020,
-    "savedPercent": 14.72
+    "originalBytes": 38384362,
+    "webpBytes": 32746688,
+    "savedBytes": 5637674,
+    "savedPercent": 14.69
   }
 }

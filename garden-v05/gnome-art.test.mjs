@@ -44,7 +44,7 @@ test('statue is one rotatable event gift with correct atlas, pivot and footprint
  const item=rows[0];
  assert.equal(item.kind,'decor');assert.equal(item.collection,'event');assert.equal(item.label,'Tượng ma lùm');assert.equal(item.group,'Sổ ma lùm');
  assert.equal(item.storeItem,false);assert.equal(item.rotatable,true);assert.deepEqual(item.footprintTiles,[1,1]);assert.deepEqual(item.angles,['default','right']);
- assert.equal(item.width,64);assert.equal(item.height,96);assert.equal(item.pivotX,32);assert.equal(item.pivotY,80);assert.equal(item.artRevision,'authored-gnome-20261119');
+ assert.equal(item.width,64);assert.equal(item.height,96);assert.equal(item.artRevision,'authored-gnome-20261119');
  for(const [file,frames,rects]of [[item.file,item.frames,item.atlasRects],[item.rightFile,item.rightFrames,item.rightAtlasRects]]){
   assert.equal(frames.length,4);assert.equal(rects.length,4);
   for(let i=0;i<4;i++){
