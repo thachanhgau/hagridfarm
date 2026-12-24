@@ -4,7 +4,8 @@ import {contestQuery,createContestClient,contestReadOnly,contestVisit,withPenCre
 import {ownedDecorChoices} from './build-decor-dock.mjs';
 import {decorObjects} from './decor-runtime.mjs';
 import {decorFootprint} from './garden-object-metrics.mjs';
-import {nightDecorFrame} from './decor-lights.mjs';
+import {loadLightPoints,nightDecorFrame} from './decor-lights.mjs';
+await loadLightPoints();
 
 test('only ?contest=xmas2026 opens a contest garden; entry must look like a uid',()=>{
  assert.equal(contestQuery('?wallet=emulator'),null);

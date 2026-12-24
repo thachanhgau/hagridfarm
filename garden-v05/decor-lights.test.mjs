@@ -1,9 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import manifest from './decor-assets-manifest.json' with {type:'json'};
 import {DECOR_LIGHTS} from './decor-lights-spec.mjs';
-import {nightDecorFrame,drawDecorIllumination} from './decor-lights.mjs';
+import {nightDecorFrame,drawDecorIllumination,loadLightPoints} from './decor-lights.mjs';
 import {decorFrameAt} from './scene-animation.mjs';
+test('the bulbs\' places come with the first dark draw, not with the page; the piece lights up once they are in',async()=>{
+ const src=fs.readFileSync(new URL('./decor-lights.mjs',import.meta.url),'utf8');
+ assert.ok(!/^import[^;]*decor-light-points/m.test(src),'a static import puts 102 KB back in the startup code');
+ const asset=manifest.items.find(a=>a.id==='sp_xmas_weasley_tree'),obj={id:asset.id,kind:'store-decor',asset,xy:[400,500]};
+ assert.equal(nightDecorFrame(obj),null,'nothing to draw yet, and no throw');
+ await loadLightPoints();
+ assert.ok(nightDecorFrame(obj).points.length>0);
+});
 test('all catalog lamps/candles and decorated Christmas trees have explicit night lighting',()=>{
  for(const asset of manifest.items.filter(a=>/lantern|lamp|candle|light/.test(a.id)||['sp_xmas_weasley_tree','ev_champion_tree','nx_dobby_sock_tree','nx_chocolate_frog_tree','nx_hagrid_boot_planter','nx_bowtruckle_fir_perch'].includes(a.id)))assert.ok(DECOR_LIGHTS[asset.id],asset.id);
  assert.ok(!DECOR_LIGHTS.pine&&!DECOR_LIGHTS.hw_dead_bat_tree);

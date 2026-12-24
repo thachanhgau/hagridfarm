@@ -1,8 +1,8 @@
-import {DB} from './balance-data.mjs?v=27.1.21';
-import {iso} from './garden-grid.mjs?v=27.1.21';
-import {fixedGround} from './fixed-grounds.mjs?v=27.1.21';
-import {snapDecorSpot,footLift,orientedFootprint,decorFootprintRect} from './decor-runtime.mjs?v=27.1.21';
-import {activeMap} from './garden-maps.mjs?v=27.1.21';
+import {DB} from './balance-data.mjs?v=27.1.22';
+import {iso} from './garden-grid.mjs?v=27.1.22';
+import {fixedGround} from './fixed-grounds.mjs?v=27.1.22';
+import {snapDecorSpot,footLift,orientedFootprint,decorFootprintRect} from './decor-runtime.mjs?v=27.1.22';
+import {activeMap} from './garden-maps.mjs?v=27.1.22';
 export const DEFAULT_DECOR_IDS = Object.freeze(['scene:pond', ...DB.decorations.map(d => d.id), ...DB.animals.map(a => 'keepsake:' + a.id)]);
 export const isDefaultDecorHidden = (decorations, id) => Array.isArray(decorations?.hiddenDefaults) && decorations.hiddenDefaults.includes(id);
 export function defaultDecorChoices(state) {
