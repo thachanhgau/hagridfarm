@@ -211,7 +211,7 @@ const RULE_ROWS = Object.freeze({
 export const weekGuide = view => [
  ['Bảy việc', 'Mỗi ngày mở một việc, làm tới hết Chủ nhật. Món giao lấy trong Kho.'],
  ...(RULE_ROWS[view.rule]?.(view) ?? [RULE_GUIDE[view.rule]]),
- ['Ba rương', '3 việc: 5 Nước phép. 5 việc: 12 hạt giống. 7 việc: món trang trí, 2 Nước suối thần.'],
+ ['Ba rương', '3 việc: 10 Nước phép. 5 việc: 24 hạt giống. 7 việc: món trang trí, 4 Nước suối thần.'],
  ['Hết tuần', 'Rương chưa mở thì mất.'],
  ['Việc khó', 'Từ cấp 500. Xong cả ba: một dấu sáp vàng.'],
 ];
