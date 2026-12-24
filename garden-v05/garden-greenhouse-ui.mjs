@@ -134,7 +134,7 @@ export function openGreenhouse(opts, tab = 'beds') {
   const sow = async () => { const cells = [...plan], at = bed, res = await send({op: 'sow', bed: at, cells}); if (res?.ok) { opts.memory.set(lastKey(at), cells); plan = Array(CELLS).fill(null); render(); } };
   return [
    el('div', {class: `works-cell greenhouse-line${state.best ? ' is-ready' : ''}`, role: 'status'}, [el('span', {text: !laid && cropOf(crop) ? `${TRAITS[cropOf(crop).trait].name}, ${cropOf(crop).hours} giờ. ${TRAITS[cropOf(crop).trait].rule}` : state.text})]),
-   el('div', {class: 'greenhouse-tray', role: 'radiogroup', 'aria-label': 'Hạt giống'}, view.crops.map(row => el('button', {type: 'button', role: 'radio', class: 'week-food greenhouse-seed', 'aria-checked': String(crop === row.id), 'aria-label': `${row.label}, cây ${TRAITS[row.trait].name}, ${row.hours} giờ, còn ${view.seeds[row.id] || 0} hạt`, onclick: () => { crop = row.id; render(); }},
+   el('div', {class: `greenhouse-tray${view.crops.length > 8 ? ' is-long' : ''}`, role: 'radiogroup', 'aria-label': 'Hạt giống'}, view.crops.map(row => el('button', {type: 'button', role: 'radio', class: 'week-food greenhouse-seed', 'aria-checked': String(crop === row.id), 'aria-label': `${row.label}, cây ${TRAITS[row.trait].name}, ${row.hours} giờ, còn ${view.seeds[row.id] || 0} hạt`, onclick: () => { crop = row.id; render(); }},
     [plantImage(row, 48), el('strong', {text: row.label}), el('small', {text: `${TRAITS[row.trait].name} ×${num(view.seeds[row.id] || 0)}`})]))),
    el('div', {class: 'greenhouse-acts'}, [back(),
     laid ? iconButton('close', 'Xóa hết cây đang đặt', () => { plan = Array(CELLS).fill(null); render(); }, {text: 'Xếp lại'}) : reuse ? iconButton('sow', 'Xếp như vụ trước', () => { plan = [...reuse]; render(); }, {text: 'Như vụ trước'}) : null,
@@ -148,11 +148,17 @@ export function openGreenhouse(opts, tab = 'beds') {
   ...(view.nextCrop ? [el('li', {class: 'works-cell greenhouse-sample is-locked'}, [pixelIcon('lock', 2), el('div', {class: 'book-task-copy'}, [el('strong', {text: view.nextCrop.label}), el('small', {text: `Mở ở cấp ${view.nextCrop.level}`})])])] : [])]);
  const guide = () => el('div', {class: 'soil-guide-table', role: 'table', style: '--cols:2'}, GREENHOUSE_GUIDE.map(cells => el('div', {class: 'soil-guide-row', role: 'row'}, cells.map(text => el('span', {role: 'cell', text})))));
 
+ // A long tray stays where it was swiped; opened anew it shows the chosen plant.
+ const longTray = () => panel.isConnected ? panel.querySelector('.greenhouse-tray.is-long') : null;
+ function swipeTray(swiped) {
+  const tray = longTray(), chosen = tray?.querySelector('[aria-checked=true]');
+  if (tray) tray.scrollLeft = swiped ?? (chosen ? chosen.offsetLeft - tray.offsetLeft - chosen.offsetWidth : 0);
+ }
  function render() {
   const view = opts.view(); if (!view) return dialog.close();
   if (bed !== null && !(bed < (view.beds?.length ?? 0))) bed = null;
   for (const b of seg.children) { b.hidden = b.dataset.tab === 'album' && !view.beds?.length; b.setAttribute('aria-selected', String(b.dataset.tab === tab)); }
-  if (tab === 'beds') { panel.replaceChildren(...(bed === null ? roomPanel(view) : bedPanel(view)).filter(Boolean)); body.replaceChildren(canvas, panel); paint(); }
+  if (tab === 'beds') { const swiped = longTray()?.scrollLeft; panel.replaceChildren(...(bed === null ? roomPanel(view) : bedPanel(view)).filter(Boolean)); body.replaceChildren(canvas, panel); paint(); swipeTray(swiped); }
   else body.replaceChildren(tab === 'album' ? album(view) : guide());
  }
  canvas.addEventListener('click', e => {

@@ -1108,13 +1108,16 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 #gameShell #missionLetter .soil-guide-seg>button{flex:1 1 auto;padding:0 4px} /* four tabs on a phone: each as wide as its words */
 /* «Nhà kính số ba» (garden-greenhouse-ui.mjs): the room on top, the seed tray or the bed's state under it. */
 #gameShell .greenhouse-body,#gameShell .greenhouse-panel{display:grid;gap:8px}
-#gameShell .greenhouse-room{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:8px;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
+#gameShell .greenhouse-room{display:block;width:100%;max-height:48vh;object-fit:contain;border-radius:8px;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
 #gameShell .greenhouse-line{display:flex;align-items:center;gap:10px;min-height:44px}#gameShell .greenhouse-line strong{color:#F5D69A;font-size:14px}#gameShell .greenhouse-line small{color:#C9D6D0;font-size:13px}
 #gameShell .greenhouse-line>:last-child:not(:first-child){margin-left:auto}#gameShell .greenhouse-line b{color:#C9D6D0;font-size:13px}#gameShell .greenhouse-line b.is-best{color:#F5D69A}
 #gameShell .greenhouse-line.is-ready{background:#4C6F3A;color:#F5D69A;font-weight:700}
 #gameShell .greenhouse-beds>li{display:grid}#gameShell :is(#panel,.owl-letter) .greenhouse-beds button{width:100%;margin:0;padding:6px 12px;border:0;border-radius:12px;box-shadow:none;background:#2E5446;text-align:left}
-#gameShell .greenhouse-tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}#gameShell .greenhouse-seed strong{font-size:12px;line-height:1.2;text-wrap:balance}
+#gameShell .greenhouse-tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px}#gameShell .greenhouse-seed strong{font-size:12px;line-height:1.2;text-wrap:balance}
 #gameShell :is(#panel,.owl-letter) .greenhouse-seed{align-content:start;padding-inline:2px}#gameShell .greenhouse-seed small{white-space:nowrap}#gameShell .greenhouse-seed img{image-rendering:pixelated}#gameShell :is(#panel,.owl-letter) .greenhouse-seed[aria-checked=true]{background:#4C6F3A;box-shadow:inset 0 0 0 2px #F5D69A}
+/* Over 8 plants: two rows swiped sideways, the next plant peeping in, so the bed, the tray and the buttons share one screen. */
+#gameShell .greenhouse-tray.is-long{grid:repeat(2,auto)/auto-flow calc((100% - 21px)/3.6);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}#gameShell .greenhouse-tray.is-long::-webkit-scrollbar{display:none}#gameShell .is-long>.greenhouse-seed{scroll-snap-align:start}
+@media(min-width:641px){#gameShell .greenhouse-tray.is-long{grid:auto-flow/repeat(8,minmax(0,1fr));overflow:visible}#gameShell .greenhouse-body:has(.is-long)>.greenhouse-room{max-height:35vh}}
 #gameShell .greenhouse-acts{display:flex;flex-wrap:wrap;gap:6px}#gameShell .greenhouse-acts>button{flex:1 1 auto}
 #gameShell .greenhouse-sample{grid-template-columns:48px minmax(0,1fr) auto;align-items:center}#gameShell .greenhouse-sample img{image-rendering:pixelated}#gameShell .greenhouse-sample>.px-icon{justify-self:center}
 #gameShell .greenhouse-counts{display:grid;gap:2px;color:#F5D69A;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
