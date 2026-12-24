@@ -4,7 +4,7 @@
 import {el, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.23';
 import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.23';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.23';
-import {BOOK_ICONS} from './book-art.mjs?v=27.1.23';
+import {plantImage} from './greenhouse-plants.mjs?v=27.1.23';
 import {CELLS, TRAITS, planState} from './greenhouse-rules.mjs?v=27.1.23';
 
 const DAY = 86_400_000, VN = 7 * 3_600_000;
@@ -93,7 +93,7 @@ function growCell(view, ctx) {
 const laid = {key: '', cells: [], pick: null};
 function bedCell(view, ctx, line) {
  const b = view.bed, key = `${view.week}:${view.day}`, plant = id => b.tray.find(p => p.id === id);
- const art = (id, size) => el('img', {src: runtimeImageUrl(`./${BOOK_ICONS[plant(id).trait]}`), alt: '', width: size, height: size, draggable: 'false'});
+ const art = (id, size) => plantImage(plant(id), size);
  if (b.today !== null) return line([pixelIcon(b.today ? 'star' : 'check', 2)], b.today ? 'Khay hôm nay Xuất sắc' : 'Đã xếp khay hôm nay', `Xuất sắc ${b.best}/${b.goal}`);
  if (laid.key !== key) Object.assign(laid, {key, cells: Array(CELLS).fill(null), pick: b.tray[0].id});
  const box = el('div', {class: 'works-cell week-bed'}), left = id => plant(id).n - laid.cells.filter(x => x === id).length;
@@ -110,7 +110,7 @@ function bedCell(view, ctx, line) {
     'aria-label': `Ô ${i + 1}: ${id ? plant(id).label : 'trống'}`, onclick: () => tap(i)}, id ? [art(id, 64)] : []))),
    el('p', {class: 'week-stage', role: 'status', text: say}),
    el('div', {class: 'greenhouse-tray', role: 'radiogroup', 'aria-label': 'Cây trong khay'}, b.tray.map(p => el('button', {type: 'button', role: 'radio', class: 'week-food greenhouse-seed', 'aria-checked': String(laid.pick === p.id), disabled: !left(p.id),
-    'aria-label': `${p.label}, còn ${left(p.id)} cây. ${TRAITS[p.trait].rule}`, onclick: () => { laid.pick = p.id; draw(); }}, [art(p.id, 40), el('strong', {text: p.label}), el('small', {text: `${left(p.id)} cây`})]))),
+    'aria-label': `${p.label}, còn ${left(p.id)} cây. ${TRAITS[p.trait].rule}`, onclick: () => { laid.pick = p.id; draw(); }}, [art(p.id, 48), el('strong', {text: p.label}), el('small', {text: `${TRAITS[p.trait].name} · ${left(p.id)} cây`})]))),
    el('div', {class: 'greenhouse-acts'}, [empty ? null : iconButton('replay', 'Xếp lại từ đầu', () => { laid.key = ''; box.replaceWith(bedCell(view, ctx, line)); }, {text: 'Xếp lại'}),
     rest ? null : iconButton('check', state.best ? 'Nộp khay Xuất sắc' : 'Nộp khay chưa Xuất sắc', () => ctx.act({op: 'bed', cells: [...laid.cells]}), {text: state.best ? 'Nộp khay' : 'Nộp luôn', class: state.best ? 'primary' : ''})]));
  };

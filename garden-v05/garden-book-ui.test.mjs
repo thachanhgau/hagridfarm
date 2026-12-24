@@ -9,6 +9,7 @@ import {planState} from './greenhouse-rules.mjs';
 import {BOOK_ART, BOOK_ICONS, GREENHOUSE_ROOMS} from './book-art.mjs';
 import {TRAITS, happyCells, isBest} from './greenhouse-rules.mjs';
 import {slotArt, slotLabel} from './garden-shelf.mjs';
+import {plantStage, plantStrip} from './greenhouse-plants.mjs';
 
 const CROPS = [['a', 'cling'], ['b', 'hop'], ['c', 'bite'], ['d', 'wail'], ['e', 'shy']].map(([id, trait]) => ({id, trait, label: id.toUpperCase(), hours: 12}));
 
@@ -42,6 +43,15 @@ test('every picture of the book and the greenhouse is there, and the shelf shows
  for (const trait of Object.keys(TRAITS)) assert.ok(BOOK_ICONS[trait], trait);
  assert.deepEqual(slotArt({kind: "book", book: 3}), BOOK_ART[3]);
  assert.equal(slotLabel({kind: 'book', id: 'book:3', label: 'Quái Thư'}), 'Quái Thư');
+});
+
+test('the seven plants have a strip of five frames each; a later crop falls back to its trait; growth moves through the first four', () => {
+ for (const id of ['gh_tentacula', 'gh_bulb', 'gh_geranium', 'gh_daffodil', 'gh_toadstool', 'gh_asphodel', 'gh_wormwood']) {
+  const png = fs.readFileSync(new URL(`./${plantStrip(id)}`, import.meta.url));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [320, 64], id);
+ }
+ assert.deepEqual([plantStrip('gh_snargaluff'), plantStrip(null)], [null, null]);
+ assert.deepEqual([-1, 0, 0.3, 0.34, 0.67, 0.99, 1, 2].map(plantStage), [0, 0, 0, 1, 2, 2, 3, 3]);
 });
 
 test('a tap finds the cell it lands on, in every bed, and nothing on the floor between them', () => {

@@ -1064,7 +1064,7 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 #gameShell .week-stage{margin:0;color:#E8F0ED;font-size:14px;line-height:1.3}#gameShell .week-wait{color:#F5D69A;font-size:13px}
 #gameShell .week-bed-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;border-radius:12px;background:#4A3042}
 #gameShell :is(#panel,.owl-letter) .week-bed-cell{display:grid;place-items:center;height:72px;padding:0;border:0;border-radius:8px;background:#735044;box-shadow:inset 0 2px #4A3042}
-#gameShell .week-bed-cell img{image-rendering:pixelated}#gameShell .week-bed-cell.is-sad img{opacity:.75;transform:rotate(18deg) scaleY(.72)}
+#gameShell .greenhouse-plant{display:block;background-repeat:no-repeat;image-rendering:pixelated}#gameShell .week-bed-cell img{image-rendering:pixelated}#gameShell .week-bed-cell.is-sad :is(img,.greenhouse-plant){opacity:.75;transform:rotate(18deg) scaleY(.72)}
 #gameShell .week-houses{display:grid;gap:4px;margin:0;padding:0;list-style:none}
 #gameShell .week-houses li{display:grid;grid-template-columns:88px minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:28px;padding:0 8px;border-radius:8px;background:#1F3B33;font-size:13px}
 #gameShell .week-houses .today-bar{grid-area:auto;height:8px}#gameShell .week-houses .today-bar>i{background:var(--house)}#gameShell .week-houses b{color:#F5D69A;text-align:right;font-variant-numeric:tabular-nums}
@@ -1114,7 +1114,7 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 #gameShell .greenhouse-line.is-ready{background:#4C6F3A;color:#F5D69A;font-weight:700}
 #gameShell .greenhouse-beds>li{display:grid}#gameShell :is(#panel,.owl-letter) .greenhouse-beds button{width:100%;margin:0;padding:6px 12px;border:0;border-radius:12px;box-shadow:none;background:#2E5446;text-align:left}
 #gameShell .greenhouse-tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}#gameShell .greenhouse-seed strong{font-size:12px;line-height:1.2;text-wrap:balance}
-#gameShell .greenhouse-seed{align-content:start}#gameShell .greenhouse-seed img{image-rendering:pixelated}#gameShell :is(#panel,.owl-letter) .greenhouse-seed[aria-checked=true]{background:#4C6F3A;box-shadow:inset 0 0 0 2px #F5D69A}
+#gameShell :is(#panel,.owl-letter) .greenhouse-seed{align-content:start;padding-inline:2px}#gameShell .greenhouse-seed small{white-space:nowrap}#gameShell .greenhouse-seed img{image-rendering:pixelated}#gameShell :is(#panel,.owl-letter) .greenhouse-seed[aria-checked=true]{background:#4C6F3A;box-shadow:inset 0 0 0 2px #F5D69A}
 #gameShell .greenhouse-acts{display:flex;flex-wrap:wrap;gap:6px}#gameShell .greenhouse-acts>button{flex:1 1 auto}
 #gameShell .greenhouse-sample{grid-template-columns:48px minmax(0,1fr) auto;align-items:center}#gameShell .greenhouse-sample img{image-rendering:pixelated}#gameShell .greenhouse-sample>.px-icon{justify-self:center}
 #gameShell .greenhouse-counts{display:grid;gap:2px;color:#F5D69A;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}

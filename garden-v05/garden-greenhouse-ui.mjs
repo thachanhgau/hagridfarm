@@ -6,6 +6,7 @@ import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.23';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.23';
 import {BOOK_ICONS, GREENHOUSE_ROOMS} from './book-art.mjs?v=27.1.23';
 import {CELLS, TRAITS, planState} from './greenhouse-rules.mjs?v=27.1.23';
+import {PLANT_FRAME, plantImage, plantStage, plantStrip} from './greenhouse-plants.mjs?v=27.1.23';
 
 const BEDS = 6, HOUR = 3_600_000;
 const low = text => text[0].toLowerCase() + text.slice(1);
@@ -67,7 +68,6 @@ function picture(file, done) {
  if (!image.complete) image.addEventListener('load', done, {once: true});
  return image.complete && image.naturalWidth ? image : null;
 }
-const traitImage = (trait, size) => el('img', {src: runtimeImageUrl(`./${BOOK_ICONS[trait]}`), alt: '', width: size, height: size, draggable: 'false'});
 
 /** opts: {view() → snapshot.greenhouse, now(), night(), spendable(), send(command) → Promise<{ok, receipt}>, letter(options), memory: {get(key), set(key, value)}}. */
 export function openGreenhouse(opts, tab = 'beds') {
@@ -92,10 +92,11 @@ export function openGreenhouse(opts, tab = 'beds') {
    ids.forEach((id, n) => {
     const [x, y] = cellOf(i, n);
     if (!id) { if (planning) diamond(x, y, 0.92, null, crop ? '#F5D69A88' : '#F5D69A44'); return; }
-    const trait = cropOf(id)?.trait, art = trait && picture(BOOK_ICONS[trait], paint); if (!art) return;
-    const age = planning ? 1 : Math.min(1, (now - row.at) / Math.max(HOUR, row.cells[n].readyAt - row.at)), k = age >= 1 ? 1 : age > 1 / 3 ? 0.75 : 0.5;
+    const trait = cropOf(id)?.trait, strip = plantStrip(id), art = trait && picture(strip || BOOK_ICONS[trait], paint); if (!art) return;
+    const age = planning ? 1 : Math.min(1, (now - row.at) / Math.max(HOUR, row.cells[n].readyAt - row.at)), k = strip || age >= 1 ? 1 : age > 1 / 3 ? 0.75 : 0.5;
     g.save(); g.translate(x, y + 6); if (happy[n] === false) { g.globalAlpha = 0.75; g.rotate(0.35); g.scale(1, 0.72); } // a plant that dislikes its place droops
-    g.scale(k, k); g.drawImage(art, -32, -52); g.restore();
+    if (strip) g.drawImage(art, plantStage(age) * 64, 0, 64, 64, -32, -58, 64, 64); else { g.scale(k, k); g.drawImage(art, -32, -52); }
+    g.restore();
    });
   }
  }
@@ -135,14 +136,14 @@ export function openGreenhouse(opts, tab = 'beds') {
   return [
    el('div', {class: `works-cell greenhouse-line${state.best ? ' is-ready' : ''}`, role: 'status'}, [el('span', {text: !laid && cropOf(crop) ? `${TRAITS[cropOf(crop).trait].name}, ${cropOf(crop).hours} giờ. ${TRAITS[cropOf(crop).trait].rule}` : state.text})]),
    el('div', {class: 'greenhouse-tray', role: 'radiogroup', 'aria-label': 'Hạt giống'}, view.crops.map(row => el('button', {type: 'button', role: 'radio', class: 'week-food greenhouse-seed', 'aria-checked': String(crop === row.id), 'aria-label': `${row.label}, cây ${TRAITS[row.trait].name}, ${row.hours} giờ, còn ${view.seeds[row.id] || 0} hạt`, onclick: () => { crop = row.id; render(); }},
-    [traitImage(row.trait, 40), el('strong', {text: row.label}), el('small', {text: `${num(view.seeds[row.id] || 0)} hạt`})]))),
+    [plantImage(row, 48), el('strong', {text: row.label}), el('small', {text: `${TRAITS[row.trait].name} · ${num(view.seeds[row.id] || 0)} hạt`})]))),
    el('div', {class: 'greenhouse-acts'}, [back(),
     laid ? iconButton('close', 'Xóa hết cây đang đặt', () => { plan = Array(CELLS).fill(null); render(); }, {text: 'Xếp lại'}) : reuse ? iconButton('sow', 'Xếp như vụ trước', () => { plan = [...reuse]; render(); }, {text: 'Như vụ trước'}) : null,
     short ? iconButton('seed', `Mua ${short} hạt, ${num(cost)} Galleons`, poor ? null : buy, {text: poor ? `Thiếu G, cần ${num(cost)} G` : `Mua ${short} hạt, ${num(cost)} G`, class: 'primary', disabled: poor})
      : laid ? iconButton('sow', 'Gieo cả luống', sow, {text: 'Gieo', class: 'primary'}) : null]),
   ];
  }
- const album = view => el('ul', {class: 'works-list'}, [...(view.crops || []).map(row => el('li', {class: 'works-cell greenhouse-sample'}, [traitImage(row.trait, 48),
+ const album = view => el('ul', {class: 'works-list'}, [...(view.crops || []).map(row => el('li', {class: 'works-cell greenhouse-sample'}, [plantImage(row, 48, PLANT_FRAME.harvest),
    el('div', {class: 'book-task-copy'}, [el('strong', {text: row.label}), el('small', {text: `${TRAITS[row.trait].name}: ${low(TRAITS[row.trait].rule)}`})]),
    el('div', {class: 'greenhouse-counts'}, [el('span', {text: `Mẫu ${num(view.album[row.id] || 0)}`}), el('span', {text: `Kho ${num(view.stock[row.id] || 0)}`})])])),
   ...(view.nextCrop ? [el('li', {class: 'works-cell greenhouse-sample is-locked'}, [pixelIcon('lock', 2), el('div', {class: 'book-task-copy'}, [el('strong', {text: view.nextCrop.label}), el('small', {text: `Mở ở cấp ${view.nextCrop.level}`})])])] : [])]);

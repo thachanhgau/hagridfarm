@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "911651824ecb",
+  "revision": "64cef410b778",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -23712,6 +23712,76 @@
       "sha256": "fa232b0ff474a85cf264dbcbfbb3b2bbf384388efb730d589c741adfb5c92416"
     },
     {
+      "source": "environment/greenhouse/plants/asphodel.png",
+      "file": "runtime-webp/environment/greenhouse/plants/asphodel.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1645,
+      "bytes": 1370,
+      "sourceSha256": "69377c2172039a7f5408bf1bb3b164db6a81bb4ff8f7d7f0538a987508bd9bee",
+      "sha256": "6d33d8e50e2a40a27becaeec50f7e56262b3afd599cd9a4be8e8aa22fa28bff2"
+    },
+    {
+      "source": "environment/greenhouse/plants/bulb.png",
+      "file": "runtime-webp/environment/greenhouse/plants/bulb.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1478,
+      "bytes": 1258,
+      "sourceSha256": "0326befd9a8ef81f79378d484de24bcc939ada67af9a7b8e27e4426747b3a002",
+      "sha256": "2e7c6e666efc76c33135a44ba41d7ecba0d5a35f05d91b0a0ab3e27c8257d325"
+    },
+    {
+      "source": "environment/greenhouse/plants/daffodil.png",
+      "file": "runtime-webp/environment/greenhouse/plants/daffodil.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1757,
+      "bytes": 1542,
+      "sourceSha256": "7b89ffd4263a3b5929dc9b95b7640153f856f56ff61c66abd2bb97afa825faa8",
+      "sha256": "62aab5ebc9a7476022ca89c9f4593f4ba10b29a37e47be4338b2c44cdf5bae8e"
+    },
+    {
+      "source": "environment/greenhouse/plants/geranium.png",
+      "file": "runtime-webp/environment/greenhouse/plants/geranium.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1506,
+      "bytes": 1276,
+      "sourceSha256": "4f808bf4a2dd07d907a3621c5c33acdda361297aad500ceed59bd4657c694e0a",
+      "sha256": "22cb9246bf912a5092aa5620106d6a3cf7be611041e39b221220f0c041bfd3e2"
+    },
+    {
+      "source": "environment/greenhouse/plants/tentacula.png",
+      "file": "runtime-webp/environment/greenhouse/plants/tentacula.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1938,
+      "bytes": 1588,
+      "sourceSha256": "2dcbf877acd0b245585d2c63c3bb38d6ee4294932c8fc9460ef69607fa9d5e01",
+      "sha256": "680810b71e2d82b215c71ae3127a4d9933eb1da87e16268ea43a42a4be845b42"
+    },
+    {
+      "source": "environment/greenhouse/plants/toadstool.png",
+      "file": "runtime-webp/environment/greenhouse/plants/toadstool.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1511,
+      "bytes": 1312,
+      "sourceSha256": "e4ca8eafa992edb9f7031612b619603c9fe2ccc210a5e15b23ad04079c4fc14a",
+      "sha256": "e332ceba1e8ca5108f3b7b4aabef34841f9a0795617cae1ef2bd6a6b875ed98d"
+    },
+    {
+      "source": "environment/greenhouse/plants/wormwood.png",
+      "file": "runtime-webp/environment/greenhouse/plants/wormwood.webp",
+      "width": 320,
+      "height": 64,
+      "sourceBytes": 1889,
+      "bytes": 1588,
+      "sourceSha256": "d28ab88c817a23e996a14c383ca386c290887cb37d8362e112900d081c28fde3",
+      "sha256": "69d871a4b7b3d5caac335c09ed5f3009a095b1243226d5d60c1b039c0cda8241"
+    },
+    {
       "source": "environment/guests/book.png",
       "file": "runtime-webp/environment/guests/book.webp",
       "width": 64,
@@ -35755,11 +35825,11 @@
     }
   ],
   "totals": {
-    "converted": 2528,
+    "converted": 2535,
     "existingWebp": 2090,
-    "originalBytes": 39331431,
-    "webpBytes": 33565208,
-    "savedBytes": 5766223,
+    "originalBytes": 39343155,
+    "webpBytes": 33575142,
+    "savedBytes": 5768013,
     "savedPercent": 14.66
   }
 }
