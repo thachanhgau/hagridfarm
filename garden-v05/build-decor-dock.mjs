@@ -16,8 +16,15 @@ export function defaultDecorRows(progression,decorations,rotations={}) {
  return defaultDecorChoices(progression).map(d=>({...d,isDefault:true,placed:!isDefaultDecorHidden(decorations,d.id),facing:rotations[d.id]==='right'?'right':'default'}));
 }
 
+// Owner 24/12/2026: a piece's picture loads when its tray shows it. A garden with the whole store fetched 258 of them
+// (3.4 MB) behind a closed tray.
+export function rowIcon(items,row,assets) {
+ const art=rowPicture(items,row,assets);
+ for(const img of art.tagName==='IMG'?[art]:art.querySelectorAll?.('img')??[])img.loading='lazy';
+ return art;
+}
 // Owner 18/11/2026 «hình rất nhỏ»: the picture fills the 64 px choice.
-function rowIcon(items,row,assets) {
+function rowPicture(items,row,assets) {
  if(row.id==='scene:pond')return el('img',{src:runtimeImageUrl('environment/layers/pond.png'),alt:'',width:56,height:36,class:'decor-choice-pond'});
  if(row.id.startsWith('keepsake:'))return visualItemIcon(items,'keepsake_'+row.id.slice(9),{size:52,kind:'keepsake'});
  return visualItemIcon(items,row.id,{size:52,kind:'decoration',decorAssets:row.isDefault?null:assets,facing:row.facing});
