@@ -1,11 +1,11 @@
 // «Nhiệm vụ bác Hagrid» (owner decision 19/10/2026): the server's mission chain
 // (snapshot.missions, action claimMission). One mission at a time; from level 20
 // a chapter of three steps. Only with a wallet: the server checks every step.
-import {$,el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.17';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.17';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.17';
-import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.17';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.17';
+import {$,el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.18';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.18';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.18';
+import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.18';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.18';
 
 // «Truyện vườn bác Hagrid» (section 2, 22/11/2026): a story chapter carries Hagrid's letter (the server text opens with
 // «Con thân mến!» and ends «— Hagrid»; the parchment draws both itself) and, once claimed, a closing scene with the keepsake.
@@ -67,24 +67,25 @@ function eventSection(ev,claimEvent,notify,rerender,serverNow){
 
 // A gift as chips: icon + text, in rewardLabel's order (spring, boost, water, seeds, items, decor). `itemIcon(id,size)` is the
 // garden's sprite for a crop or dish (null when it has none). If the label and the reward ever disagree, the plain label shows.
-function rewardChips(r,itemIcon){
+function rewardChips(r,itemIcon,cup=false){
  const art=(id,fallback)=>itemIcon?.(id,22)||pixelIcon(fallback,1);
  const marks=[r.spring&&pixelIcon('rain',1),r.boost&&pixelIcon('boost',1),r.water&&pixelIcon('water',1),
-  ...Object.keys(r.seeds||{}).map(id=>art(id,'seed')),...Object.keys(r.items||{}).map(id=>art(id,'feed')),
-  ...[].concat(r.decor||[]).map(id=>el('img',{src:runtimeImageUrl(`./decor-assets/native/${id}.png`),alt:'',width:22,height:22,draggable:'false'}))].filter(Boolean);
+  ...Object.keys(r.seeds||{}).map(id=>art(id,'seed')),...Object.keys(r.ghSeeds||{}).map(()=>pixelIcon('seed',1)),...Object.keys(r.items||{}).map(id=>art(id,'feed')),
+  ...[].concat(r.decor||[]).map(id=>el('img',{src:runtimeImageUrl(`./decor-assets/native/${id}.png`),alt:'',width:22,height:22,draggable:'false'})),cup&&pixelIcon('star',1)].filter(Boolean);
  const texts=String(r.label||'').split(', ').filter(Boolean);
  if(marks.length!==texts.length)return el('div',{class:'mission-gifts'},[el('span',{class:'mission-gift',text:r.label})]);
  return el('div',{class:'mission-gifts'},texts.map((t,i)=>el('span',{class:'mission-gift'},[marks[i],el('span',{text:t})])));
 }
 
+// `book`: the same pair for garden-book-ui, the tab «Sổ Việc» (plan 24/12/2026 §4).
 // `week`: {kit() → garden-week-ui once a week runs, ctx() → its context}: the tab «Tuần này» (plan 24/12/2026 §11).
-export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEvent,notify,itemIcon,week}){
+export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEvent,notify,itemIcon,week,book}){
  const button=$('missionButton');
  const body=el('div',{class:'mission-body'});
  // A story chapter adds «Hướng dẫn» beside the mission card: one segmented row, shown only then.
  let tab='mission',armedSkipId=null,armTimer=null,skipping=false;
  const clearArm=()=>{armedSkipId=null;if(armTimer){clearTimeout(armTimer);armTimer=null;}};
- const seg=el('div',{class:'soil-guide-seg',role:'tablist','aria-label':'Nhiệm vụ',hidden:true},[['mission','Nhiệm vụ'],['week','Tuần này'],['guide','Hướng dẫn']].map(([id,text])=>el('button',{type:'button',role:'tab','data-tab':id,text,onclick:()=>{tab=id;clearArm();render();}})));
+ const seg=el('div',{class:'soil-guide-seg',role:'tablist','aria-label':'Nhiệm vụ',hidden:true},[['mission','Nhiệm vụ'],['week','Tuần này'],['book','Sổ Việc'],['guide','Hướng dẫn']].map(([id,text])=>el('button',{type:'button',role:'tab','data-tab':id,text,onclick:()=>{tab=id;clearArm();render();}})));
  const dialog=el('dialog',{id:'missionLetter',class:'owl-letter mission-letter','aria-labelledby':'missionTitle'},[
   el('div',{class:'popover-heading'},[el('h2',{id:'missionTitle',text:'Nhiệm vụ'}),iconButton('close','Đóng',()=>dialog.close(),{class:'gp-close'})]),
   seg,body,
@@ -95,12 +96,14 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
 
  function render(){
   const ev=getSnapshot()?.dayEvent,story=Boolean(getSnapshot()?.missions?.current?.letter);
-  const wk=getSnapshot()?.week,kit=wk&&week?.kit();
-  seg.hidden=!story&&!kit;if(seg.hidden||(tab==='week'&&!kit))tab='mission';
-  for(const b of seg.children){b.hidden=b.dataset.tab==='week'&&!kit;b.setAttribute('aria-selected',String(b.dataset.tab===tab));}
+  const wk=getSnapshot()?.week,kit=wk&&week?.kit(),bk=getSnapshot()?.book,bookKit=bk&&book?.kit();
+  seg.hidden=!story&&!kit&&!bookKit;if(seg.hidden||(tab==='week'&&!kit)||(tab==='book'&&!bookKit))tab='mission';
+  for(const b of seg.children){b.hidden=(b.dataset.tab==='week'&&!kit)||(b.dataset.tab==='book'&&!bookKit);b.setAttribute('aria-selected',String(b.dataset.tab===tab));}
   if(tab==='guide'){body.replaceChildren(...(kit?[el('h3',{class:'works-guide-title',text:'Tuần này'}),guideRows(['Việc','Cách làm và kết quả'],kit.WEEK_GUIDE)]:[]),
-   ...(story?[...(kit?[el('h3',{class:'works-guide-title',text:'Truyện vườn'})]:[]),storyGuide()]:[]));return;}
+   ...(bookKit?[el('h3',{class:'works-guide-title',text:'Sổ Việc Rừng Cấm'}),guideRows(['Việc','Cách làm và kết quả'],bookKit.BOOK_GUIDE)]:[]),
+   ...(story?[...(kit||bookKit?[el('h3',{class:'works-guide-title',text:'Truyện vườn'})]:[]),storyGuide()]:[]));return;}
   if(tab==='week'){body.replaceChildren(...kit.weekTab(wk,week.ctx({act:actWeek,leave:()=>dialog.close()})));return;}
+  if(tab==='book'){body.replaceChildren(...bookKit.bookTab(bk,book.ctx({act:actBook,gifts:(r,cup)=>rewardChips(r,itemIcon,cup),redraw:()=>{if(dialog.open)render();}})));return;}
   renderChain();
   if(ev)body.prepend(eventSection(ev,claimEvent,notify,render,getSnapshot()?.serverNow??Date.now()));
  }
@@ -171,6 +174,8 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
  }
 
  const actWeek=async command=>{const res=await week.act(command);if(dialog.open)render();return res;};
+ const actBook=async command=>{const res=await book.act(command);if(dialog.open)render();return res;};
+ const bookReady=()=>Boolean(book?.kit()?.bookReady(getSnapshot()?.book));
  const weekReady=()=>Boolean(week?.kit()?.weekReady(getSnapshot()?.week));
  let eventToldAt='';
  function sync(){
@@ -178,13 +183,13 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
   const ev=getSnapshot()?.dayEvent;
   const evReady=Boolean(ev&&ev.endsAt>=(getSnapshot()?.serverNow??Date.now())&&(ev.tasks.some(t=>t.claimable)||ev.finale.ready));
   button.hidden=!getSnapshot();
-  button.classList.toggle('has-claimable',Boolean(m?.claimable)||evReady||weekReady());
+  button.classList.toggle('has-claimable',Boolean(m?.claimable)||evReady||weekReady()||bookReady());
   // Once per session the event letter opens by itself for every player while the event is unfinished,
   // as soon as no other dialog is open and the first-day tutorial is over (checked every 3 s).
   if(ev&&ev.endsAt>=(getSnapshot()?.serverNow??Date.now())&&!ev.finale.claimed&&eventToldAt!==ev.id){eventToldAt=ev.id;showEventSoon();}
   // A story chapter's letter opens by itself once, the first time the chapter is open (remembered per device).
   if(m?.letter&&m.open&&letterToldAt!==m.id&&readSeen()!==m.id){letterToldAt=m.id;showLetterSoon(m.id);}
-  button.title=m?.claimable||weekReady()?'Nhiệm vụ · Có quà':'Nhiệm vụ';
+  button.title=m?.claimable||weekReady()||bookReady()?'Nhiệm vụ · Có quà':'Nhiệm vụ';
   if(dialog.open)render();
  }
  button.onclick=()=>open();
@@ -206,7 +211,7 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
    showHagridLetter(storyLetter(m));
   },3000);
  }
- function open(want){tab=want==='week'||(want!=='mission'&&weekReady()&&!getSnapshot()?.missions?.current?.claimable)?'week':'mission';render();if(!dialog.open)dialog.showModal();}
+ function open(want){const free=want!=='mission'&&!getSnapshot()?.missions?.current?.claimable;tab=want==='week'||want==='book'?want:free&&weekReady()?'week':free&&bookReady()?'book':'mission';render();if(!dialog.open)dialog.showModal();}
  // Owner 19/10/2026: a garden that joined the chain above level 1 gets every passed mission's gift once, by owl.
  // `reopen` null only asks whether there is one (mail badge).
  function letterGift(reopen){

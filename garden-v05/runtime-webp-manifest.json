@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "e1e0eafff17b",
+  "revision": "bcd40928cfc1",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -8752,6 +8752,46 @@
       "sha256": "f6a974621f1c04de434c54c39a686269b56e68164d732df6048061a0281b46d4"
     },
     {
+      "source": "decor-assets/native/book-keepsakes/1.png",
+      "file": "runtime-webp/decor-assets/native/book-keepsakes/1.webp",
+      "width": 56,
+      "height": 56,
+      "sourceBytes": 501,
+      "bytes": 296,
+      "sourceSha256": "7a2aa99687e84888aec7ac3b31af88729f5732418605587dcc9fd08c167cb249",
+      "sha256": "3a2358bb7945df6d0446a9e0ecaa2b449b8348a79ad54c35795cbbc86f1b513b"
+    },
+    {
+      "source": "decor-assets/native/book-keepsakes/2.png",
+      "file": "runtime-webp/decor-assets/native/book-keepsakes/2.webp",
+      "width": 56,
+      "height": 56,
+      "sourceBytes": 662,
+      "bytes": 430,
+      "sourceSha256": "ca3127591efce7245485438bffbab7c2de675d95396d46eb3f43c9a4d6526b74",
+      "sha256": "2c2d41d7d49947216a0f6ee3495bd5101d65e6a06d220360f04a20ac9ac69f3a"
+    },
+    {
+      "source": "decor-assets/native/book-keepsakes/3.png",
+      "file": "runtime-webp/decor-assets/native/book-keepsakes/3.webp",
+      "width": 56,
+      "height": 56,
+      "sourceBytes": 987,
+      "bytes": 666,
+      "sourceSha256": "c1531840d5cd8418a0995046452a598f47e2b1faa56aed3488911f0bd35098cc",
+      "sha256": "f144e8960ef9234082b2689e462030d72db0a0bf6e545e12b91b7e7f2b1eb387"
+    },
+    {
+      "source": "decor-assets/native/book-keepsakes/4.png",
+      "file": "runtime-webp/decor-assets/native/book-keepsakes/4.webp",
+      "width": 56,
+      "height": 56,
+      "sourceBytes": 825,
+      "bytes": 588,
+      "sourceSha256": "5c0b5f975ec7085c8a1f78449e8f7b56caa89636744d8a616c0b5565a7e9cb8c",
+      "sha256": "621d339090b38963c78520fc0f5ba80a403ce147734618b49d9f1fbe81eef332"
+    },
+    {
       "source": "decor-assets/native/decor_broom_rack_atlas.png",
       "file": "runtime-webp/decor-assets/native/decor_broom_rack_atlas.webp",
       "width": 384,
@@ -9400,6 +9440,126 @@
       "bytes": 1786,
       "sourceSha256": "a390125ae113fe0209b448c941f4d28bbd1d62e292879341346330bec34dc9ae",
       "sha256": "91fa31ad1515739922c732805992af6cb2b68c2f4ebc4af63b513eb76c212092"
+    },
+    {
+      "source": "decor-assets/native/ev_book_01_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_01_atlas.webp",
+      "width": 256,
+      "height": 160,
+      "sourceBytes": 5653,
+      "bytes": 3512,
+      "sourceSha256": "ecf7423ac6160574543ae222b5a16f054da37a090ffa04008155e67f5b825fa7",
+      "sha256": "d92c3ede5f92ebc0fc1b6011df6fcddbbba44d20a26481971f683b0803d4c1f0"
+    },
+    {
+      "source": "decor-assets/native/ev_book_01_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_01_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3029,
+      "bytes": 1988,
+      "sourceSha256": "89a8fa2005d7f676b8073ad323c3eee473b3a506e4bb8071090005e4f4e12fc2",
+      "sha256": "d3c551ce57ec0a7041a7a34dedf7de3dd54c238b28430d197065faf5f9f13148"
+    },
+    {
+      "source": "decor-assets/native/ev_book_01.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_01.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3098,
+      "bytes": 2012,
+      "sourceSha256": "85adee713192ab0c18c95204a2a07644d8d28772159870beeb46cd03ae0374ff",
+      "sha256": "596e8a19a8d62593e528b7b3123c3f1e41aab6017d2b3491ee814b183f8314a5"
+    },
+    {
+      "source": "decor-assets/native/ev_book_02_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_02_atlas.webp",
+      "width": 256,
+      "height": 160,
+      "sourceBytes": 5210,
+      "bytes": 3038,
+      "sourceSha256": "ec42e15687db759697aea06364c1a2b557f1c1270eca3bdd21814efb39387260",
+      "sha256": "ac9685dc22c5f712d28e7661cf1f38705f9dda979c1294a00a8aa538a28b867e"
+    },
+    {
+      "source": "decor-assets/native/ev_book_02_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_02_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 2861,
+      "bytes": 1616,
+      "sourceSha256": "c2b96110b0ab06ac975eeb50c24225bfda19fb4ba6fb7612e07a6016cc8d2197",
+      "sha256": "50c27a0c9973ef7b3c7ef2d69ecfbdd671f7e56285a9a541a27c8900e7dfb1cf"
+    },
+    {
+      "source": "decor-assets/native/ev_book_02.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_02.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 2819,
+      "bytes": 1586,
+      "sourceSha256": "35a12f1a9bc20eb19ea1482d884a1be930af358a12f53b85fd8220154e48b7ad",
+      "sha256": "69ae358746bb4cb433301dab79fa23d7f2ed61f4799d93ae702cdf9e3af5fc74"
+    },
+    {
+      "source": "decor-assets/native/ev_book_03_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_03_atlas.webp",
+      "width": 256,
+      "height": 160,
+      "sourceBytes": 5847,
+      "bytes": 3562,
+      "sourceSha256": "ed06187117869116481bb18667b01940093a654803fe297be36e7f95c802a064",
+      "sha256": "90237b2a1764f83ab0102ecfc19569c3f36ba815f4fe2b7ee7dc5677b0a939ce"
+    },
+    {
+      "source": "decor-assets/native/ev_book_03_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_03_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3023,
+      "bytes": 1864,
+      "sourceSha256": "606bec3e20505a72ebf032527727937d541beea300d920f365d6afac791252a8",
+      "sha256": "05592f58f429e32ff1b5a1c3bafc4c8fffce99996e32cb1c9cecb88b3ef0d4d9"
+    },
+    {
+      "source": "decor-assets/native/ev_book_03.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_03.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3094,
+      "bytes": 1890,
+      "sourceSha256": "3763a3261e74f3a9e67a52c52c2daee551e6085edb205427daecd9fe8c14abf5",
+      "sha256": "0154c44d2d06dcd3da99f86d13bb2c31f3cb0caaba8862a8e34334244f654df3"
+    },
+    {
+      "source": "decor-assets/native/ev_book_04_atlas.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_04_atlas.webp",
+      "width": 256,
+      "height": 160,
+      "sourceBytes": 6836,
+      "bytes": 4022,
+      "sourceSha256": "17addcf019da1dc1b31f7fc8b88929e218014240ff1bfbbd72fc0403713e2111",
+      "sha256": "f96a930f1abc8e62b1da69604bc329e36f479f363d81f7ce7a05a8a5747f0d0f"
+    },
+    {
+      "source": "decor-assets/native/ev_book_04_right.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_04_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3554,
+      "bytes": 2318,
+      "sourceSha256": "fa0c194a0598b2934d30c2d89b8fefc860ab8a4ca45dd7af5ed3523a38c88541",
+      "sha256": "653ed4ae87694dd36aae3ee4003461c8b986541a335787d8f3cfb41a3f5f0484"
+    },
+    {
+      "source": "decor-assets/native/ev_book_04.png",
+      "file": "runtime-webp/decor-assets/native/ev_book_04.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3445,
+      "bytes": 2272,
+      "sourceSha256": "74d61c8a260ffb5b7d2a09265ed2a32df78c8853aac3844db45da84b23cab648",
+      "sha256": "d45c0a2b4bb72eab69e17135ee828140c9b464a24b66cd69a4ec1456803ac034"
     },
     {
       "source": "decor-assets/native/ev_champion_tree_atlas.png",
@@ -22922,6 +23082,106 @@
       "sha256": "b8d390e3d42f388dbb7b793e7c9c4e96efbd5cf3f22a81da9e69fd2137c635f0"
     },
     {
+      "source": "environment/greenhouse/day.png",
+      "file": "runtime-webp/environment/greenhouse/day.webp",
+      "width": 1024,
+      "height": 640,
+      "sourceBytes": 60999,
+      "bytes": 29550,
+      "sourceSha256": "66287d48efcb217ef568d9888b3c5b06e86bb4c774aa4ac5477cf0f910b0f1ad",
+      "sha256": "65147d04fa593a3d4314fa5fb76eaaf8305178fcdcd85e3322c9f731eac408da"
+    },
+    {
+      "source": "environment/greenhouse/icons/bite.png",
+      "file": "runtime-webp/environment/greenhouse/icons/bite.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 570,
+      "bytes": 352,
+      "sourceSha256": "7f2756106eec170a32e73b18e9942dce43a6e7960800f757da3ef0d3b00ca634",
+      "sha256": "f1e3f343899a1593e4c81322cd63a847786dc5b7ea40fe92bdbdb51b1b9209ce"
+    },
+    {
+      "source": "environment/greenhouse/icons/book.png",
+      "file": "runtime-webp/environment/greenhouse/icons/book.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 651,
+      "bytes": 418,
+      "sourceSha256": "60e4b8c3e8a5af4167ea4d1e0fa18aab261fa6dea8d9a7d25cb3a11c9d22a8cb",
+      "sha256": "9890439208f61dcfa286798350dfbddfc9b4b7925adc9090f7b9efa866862469"
+    },
+    {
+      "source": "environment/greenhouse/icons/cling.png",
+      "file": "runtime-webp/environment/greenhouse/icons/cling.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 562,
+      "bytes": 368,
+      "sourceSha256": "5c0768de10dbbfe7f6c6325ea6cdb9194dc4af1d23203897dc20da279717a345",
+      "sha256": "b808434ab98a7b4ffdd44aaeb374f3204d29b3145ec90be4109fa7aee82953a4"
+    },
+    {
+      "source": "environment/greenhouse/icons/gold.png",
+      "file": "runtime-webp/environment/greenhouse/icons/gold.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 578,
+      "bytes": 376,
+      "sourceSha256": "a6d997485f36c282c64b6b2a9bc3eb724aca84c635f7b794ac15991b8b6ca964",
+      "sha256": "30a5dcee368c87fe65809693d8d8dbc2322609e0b7000c568e71fc88280ca340"
+    },
+    {
+      "source": "environment/greenhouse/icons/hop.png",
+      "file": "runtime-webp/environment/greenhouse/icons/hop.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 521,
+      "bytes": 362,
+      "sourceSha256": "7e87ed6a4b91d314dcbdbc2c9cd196acab19023d401a3b32460750c523dfffb1",
+      "sha256": "89dbd09e54c83f4aaca609e20acda34d05913edc274bfe4af11e3a666a96beba"
+    },
+    {
+      "source": "environment/greenhouse/icons/seal.png",
+      "file": "runtime-webp/environment/greenhouse/icons/seal.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 504,
+      "bytes": 310,
+      "sourceSha256": "9e7d7ae4677633681d36db0b6facd87a3b3bbcda3188a1d98039a40c68564a02",
+      "sha256": "bdfa5c97e1adcc10a78a8b39981e64b0cb5e9fdd7dd786a5a38661c24db60842"
+    },
+    {
+      "source": "environment/greenhouse/icons/shy.png",
+      "file": "runtime-webp/environment/greenhouse/icons/shy.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 663,
+      "bytes": 454,
+      "sourceSha256": "96fa33e3a2dd42211c1893d2cc3b79d7676eda89483e8e8228f5bcec3b87bb66",
+      "sha256": "14cb3c610da139136698e733dc3214c3dfc2c03528b8fb3d0735fff3c1934236"
+    },
+    {
+      "source": "environment/greenhouse/icons/wail.png",
+      "file": "runtime-webp/environment/greenhouse/icons/wail.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 648,
+      "bytes": 436,
+      "sourceSha256": "8d4f39831dc8084a78669edc03c989d43a543040dcf6ec24ae1123d6492775f8",
+      "sha256": "f6ec728f904f36bfb93e77c664767604794d8d9be69f65ee3f5cd77431601845"
+    },
+    {
+      "source": "environment/greenhouse/night.png",
+      "file": "runtime-webp/environment/greenhouse/night.webp",
+      "width": 1024,
+      "height": 640,
+      "sourceBytes": 56580,
+      "bytes": 26152,
+      "sourceSha256": "85a730d4d2e6ed79cfd24b1a76ade6a2223511cdc5160bdd8aa4eb2d5318d705",
+      "sha256": "fa232b0ff474a85cf264dbcbfbb3b2bbf384388efb730d589c741adfb5c92416"
+    },
+    {
       "source": "environment/guests/book.png",
       "file": "runtime-webp/environment/guests/book.webp",
       "width": 64,
@@ -34670,11 +34930,11 @@
     }
   ],
   "totals": {
-    "converted": 2447,
+    "converted": 2473,
     "existingWebp": 2035,
-    "originalBytes": 38459367,
-    "webpBytes": 32816444,
-    "savedBytes": 5642923,
-    "savedPercent": 14.67
+    "originalBytes": 38633087,
+    "webpBytes": 32906882,
+    "savedBytes": 5726205,
+    "savedPercent": 14.82
   }
 }

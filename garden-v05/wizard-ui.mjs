@@ -1,5 +1,5 @@
-import {$,el,duration} from './ui-utils.mjs?v=27.1.17';
-import {pixelIcon,setAction,rewardChips,iconButton,lockBadge} from './pixel-icons.mjs?v=27.1.17';
+import {$,el,duration} from './ui-utils.mjs?v=27.1.18';
+import {pixelIcon,setAction,rewardChips,iconButton,lockBadge} from './pixel-icons.mjs?v=27.1.18';
 import {
  loadOwlQuests,
  saveOwlQuests,
@@ -10,7 +10,7 @@ import {
  dailyCompletionSummary,
  hasClaimableOwlQuest,
  DAILY_GRAND_CHEST_REWARD,
-} from './garden-quests.mjs?v=27.1.17';
+} from './garden-quests.mjs?v=27.1.18';
 
 // Presentation only: every crop mutation still uses the existing engine/command.
 export function cropContext(state, selection, E, now) {
@@ -36,7 +36,7 @@ function compactOwlReward(reward={}){
  return parts.join(' · ')||'Quà';
 }
 
-export function setupWizardUI({E,items,getState,getSelection,getRenderer,getReady,run,message,panels,camera,setMode,focusPlot,onGrantOwlReward,onClaimDailyQuest,onClaimGrandChest,onClaimBonusChest,getLetterGift}) {
+export function setupWizardUI({E,items,getState,getSelection,getRenderer,getReady,run,message,panels,camera,setMode,focusPlot,onGrantOwlReward,onClaimDailyQuest,onClaimGrandChest,onClaimBonusChest,getLetterGift,openGreenhouse}) {
  let letterRoute=null,letterOpenedOnce=false;
  const letter=$('owlLetter');
 
@@ -168,6 +168,7 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
 
  function openLetter(kind='owl'){
   panels.close();$('seedOptions').close();
+  if(kind==='greenhouse'&&openGreenhouse?.())return;
   const isGreenhouse=kind==='greenhouse',isGardener=kind==='gardener',isTanSuc=kind==='tanSuc';
   $('letterTitle').textContent=isGreenhouse?'Nhà kính':isGardener?'Lời nhắn':isTanSuc?'Thư bác Hagrid':'Thư cú';
   // The daily letter closes with ×; only the short notes keep a route button.

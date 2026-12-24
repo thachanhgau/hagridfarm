@@ -40771,6 +40771,574 @@
    "roomierFootprint": null
   },
   {
+   "group": "store-decoration",
+   "id": "ev_book_01",
+   "label": "Bàn thay chậu của giáo sư Sprout",
+   "facing": "default",
+   "file": "decor-assets/native/ev_book_01.png",
+   "anchor": "foot",
+   "footprint": [
+    2,
+    2
+   ],
+   "ground": {
+    "width": 128,
+    "height": 64
+   },
+   "canvas": [
+    128,
+    160
+   ],
+   "pivot": [
+    64,
+    146
+   ],
+   "ink": {
+    "x": 12,
+    "y": 50,
+    "w": 104,
+    "h": 104,
+    "foot": 154
+   },
+   "allowed": {
+    "left": 0,
+    "right": 128,
+    "centreY": 130,
+    "frontY": 162
+   },
+   "centre": [
+    64,
+    130.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    64,
+    130.3
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.263,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     128,
+     128
+    ],
+    "pivot": [
+     64,
+     112
+    ],
+    "ink": [
+     104,
+     104
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_book_01",
+   "label": "Bàn thay chậu của giáo sư Sprout",
+   "facing": "right",
+   "file": "decor-assets/native/ev_book_01_right.png",
+   "anchor": "foot",
+   "footprint": [
+    2,
+    2
+   ],
+   "ground": {
+    "width": 128,
+    "height": 64
+   },
+   "canvas": [
+    128,
+    160
+   ],
+   "pivot": [
+    65,
+    147
+   ],
+   "ink": {
+    "x": 12,
+    "y": 53,
+    "w": 103,
+    "h": 101,
+    "foot": 154
+   },
+   "allowed": {
+    "left": 1,
+    "right": 129,
+    "centreY": 131,
+    "frontY": 163
+   },
+   "centre": [
+    64.5,
+    130.5
+   ],
+   "offCentre": [
+    -0.5,
+    -0.5
+   ],
+   "aim": [
+    64.5,
+    130.5
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.256,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     128,
+     128
+    ],
+    "pivot": [
+     64,
+     112
+    ],
+    "ink": [
+     103,
+     101
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_book_02",
+   "label": "Lồng đèn bí rợ ngồi lọt ba người",
+   "facing": "default",
+   "file": "decor-assets/native/ev_book_02.png",
+   "anchor": "foot",
+   "footprint": [
+    2,
+    2
+   ],
+   "ground": {
+    "width": 128,
+    "height": 64
+   },
+   "canvas": [
+    128,
+    160
+   ],
+   "pivot": [
+    62,
+    148
+   ],
+   "ink": {
+    "x": 8,
+    "y": 48,
+    "w": 109,
+    "h": 104,
+    "foot": 152
+   },
+   "allowed": {
+    "left": -2,
+    "right": 126,
+    "centreY": 132,
+    "frontY": 164
+   },
+   "centre": [
+    62,
+    131.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    62,
+    131.8
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.526,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     128,
+     128
+    ],
+    "pivot": [
+     64,
+     112
+    ],
+    "ink": [
+     109,
+     104
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_book_02",
+   "label": "Lồng đèn bí rợ ngồi lọt ba người",
+   "facing": "right",
+   "file": "decor-assets/native/ev_book_02_right.png",
+   "anchor": "foot",
+   "footprint": [
+    2,
+    2
+   ],
+   "ground": {
+    "width": 128,
+    "height": 64
+   },
+   "canvas": [
+    128,
+    160
+   ],
+   "pivot": [
+    64,
+    147
+   ],
+   "ink": {
+    "x": 8,
+    "y": 48,
+    "w": 110,
+    "h": 104,
+    "foot": 152
+   },
+   "allowed": {
+    "left": 0,
+    "right": 128,
+    "centreY": 131,
+    "frontY": 163
+   },
+   "centre": [
+    64,
+    131.3
+   ],
+   "offCentre": [
+    0,
+    0.3
+   ],
+   "aim": [
+    64,
+    131.3
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.539,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     128,
+     128
+    ],
+    "pivot": [
+     64,
+     112
+    ],
+    "ink": [
+     110,
+     104
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_book_03",
+   "label": "Hàng rào cột Bằng-Mã",
+   "facing": "default",
+   "file": "decor-assets/native/ev_book_03.png",
+   "anchor": "foot",
+   "footprint": [
+    2,
+    2
+   ],
+   "ground": {
+    "width": 128,
+    "height": 64
+   },
+   "canvas": [
+    128,
+    160
+   ],
+   "pivot": [
+    64,
+    144
+   ],
+   "ink": {
+    "x": 23,
+    "y": 48,
+    "w": 93,
+    "h": 99,
+    "foot": 147
+   },
+   "allowed": {
+    "left": 0,
+    "right": 128,
+    "centreY": 128,
+    "frontY": 160
+   },
+   "centre": [
+    64,
+    128
+   ],
+   "offCentre": [
+    0,
+    0
+   ],
+   "aim": [
+    64,
+    128
+   ],
+   "byHand": true,
+   "lift": 16,
+   "flat2x2": 0.249,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     128,
+     128
+    ],
+    "pivot": [
+     64,
+     112
+    ],
+    "ink": [
+     93,
+     99
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_book_03",
+   "label": "Hàng rào cột Bằng-Mã",
+   "facing": "right",
+   "file": "decor-assets/native/ev_book_03_right.png",
+   "anchor": "foot",
+   "footprint": [
+    2,
+    2
+   ],
+   "ground": {
+    "width": 128,
+    "height": 64
+   },
+   "canvas": [
+    128,
+    160
+   ],
+   "pivot": [
+    64,
+    144
+   ],
+   "ink": {
+    "x": 12,
+    "y": 48,
+    "w": 90,
+    "h": 99,
+    "foot": 147
+   },
+   "allowed": {
+    "left": 0,
+    "right": 128,
+    "centreY": 128,
+    "frontY": 160
+   },
+   "centre": [
+    64,
+    128
+   ],
+   "offCentre": [
+    0,
+    0
+   ],
+   "aim": [
+    64,
+    128
+   ],
+   "byHand": true,
+   "lift": 16,
+   "flat2x2": 0.262,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     128,
+     128
+    ],
+    "pivot": [
+     64,
+     112
+    ],
+    "ink": [
+     90,
+     99
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_book_04",
+   "label": "Kệ lọ thuốc dưới hầm",
+   "facing": "default",
+   "file": "decor-assets/native/ev_book_04.png",
+   "anchor": "foot",
+   "footprint": [
+    2,
+    2
+   ],
+   "ground": {
+    "width": 128,
+    "height": 64
+   },
+   "canvas": [
+    128,
+    160
+   ],
+   "pivot": [
+    64,
+    146
+   ],
+   "ink": {
+    "x": 12,
+    "y": 14,
+    "w": 104,
+    "h": 140,
+    "foot": 154
+   },
+   "allowed": {
+    "left": 0,
+    "right": 128,
+    "centreY": 130,
+    "frontY": 162
+   },
+   "centre": [
+    64,
+    129.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    64,
+    129.8
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.462,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     128,
+     160
+    ],
+    "pivot": [
+     64,
+     144
+    ],
+    "ink": [
+     104,
+     140
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
+   "group": "store-decoration",
+   "id": "ev_book_04",
+   "label": "Kệ lọ thuốc dưới hầm",
+   "facing": "right",
+   "file": "decor-assets/native/ev_book_04_right.png",
+   "anchor": "foot",
+   "footprint": [
+    2,
+    2
+   ],
+   "ground": {
+    "width": 128,
+    "height": 64
+   },
+   "canvas": [
+    128,
+    160
+   ],
+   "pivot": [
+    64,
+    146
+   ],
+   "ink": {
+    "x": 12,
+    "y": 14,
+    "w": 104,
+    "h": 140,
+    "foot": 154
+   },
+   "allowed": {
+    "left": 0,
+    "right": 128,
+    "centreY": 130,
+    "frontY": 162
+   },
+   "centre": [
+    64,
+    129.8
+   ],
+   "offCentre": [
+    0,
+    -0.3
+   ],
+   "aim": [
+    64,
+    129.8
+   ],
+   "byHand": false,
+   "lift": 16,
+   "flat2x2": 0.45,
+   "issues": [],
+   "severity": "ok",
+   "fix": "",
+   "target": {
+    "canvas": [
+     128,
+     160
+    ],
+    "pivot": [
+     64,
+     144
+    ],
+    "ink": [
+     104,
+     140
+    ],
+    "scale": 1
+   },
+   "roomierFootprint": null
+  },
+  {
    "group": "earned-decoration",
    "id": "decoration-3",
    "label": "Viền luống đá cuội",

@@ -1,4 +1,4 @@
-import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.17';
+import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.18';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -238,6 +238,11 @@ const EVENT_ROWS = [
   ['ev_week_valentine', 'Thùng thiệp Tình nhân', [1,1], 'Thùng thư hồng có đôi cánh nhỏ, thiệp nhét đầy, quà tuần «Thiệp Tình nhân của thầy Lockhart».'],
   ['ev_week_skrewt', 'Hộp ngủ đông của Quái Tôm', [1,1], 'Hộp gỗ lót gối bông với mền, để dụ Quái Tôm Đuôi Nổ đi ngủ, quà tuần «Quái Tôm Đuôi Nổ ăn gì?».'],
   ['ev_week_bowtruckle', 'Gốc cây Que Xạo', [1,1], 'Gốc cây già đâm chồi, có con Que Xạo đứng canh, quà tuần «Que Xạo canh cây».'],
+  // «Sổ Việc Rừng Cấm» (plan 24/12/2026 §4.5): one large piece a finished book; bound (no gift, no trade).
+  ['ev_book_01', 'Bàn thay chậu của giáo sư Sprout', [2,2], 'Mặt bàn còn dính đất, bên cạnh có cây xẻng nhỏ và một đứa nhân sâm đang ngủ trong chậu, quà quyển «Nhà kính số ba».'],
+  ['ev_book_02', 'Lồng đèn bí rợ ngồi lọt ba người', [2,2], 'Trái bí rỗng ruột có mắt có miệng, tối nào cũng sáng và lúc nào cũng còn dư một chỗ, quà quyển «Dãy bí rợ sau chòi».'],
+  ['ev_book_03', 'Hàng rào cột Bằng-Mã', [2,2], 'Dãy cọc gỗ có vòng sắt, chỗ mấy con Bằng-Mã đứng chờ học trò tới cúi chào, quà quyển «Lớp học của bác Hagrid».'],
+  ['ev_book_04', 'Kệ lọ thuốc dưới hầm', [2,2], 'Mấy hàng hũ thủy tinh dán nhãn chữ nghiêng, thẳng tắp và không dính một hột bụi, quà quyển «Tủ nguyên liệu của thầy Snape».'],
   ['ev_week_buckbeak', 'Bàn hồ sơ của Buckbeak', [1,1], 'Bàn gỗ chất sách luật, giấy da với một cọng lông Bằng-Mã, quà tuần «Tìm chứng cứ cứu Buckbeak».'],
 ];
 export const EVENT_PRODUCTS = Object.freeze(EVENT_ROWS.map(([id, label, footprint, lore]) => Object.freeze({

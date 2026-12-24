@@ -43,5 +43,7 @@
  "decor-assets/native/nw_elf_hammock_right.png": {"at":[70,216],"why":"chân mảnh, tay hoặc cần chìa ra một bên: tâm giữa các chân"},
  "native-complete-objects/gardener_friend/frame-01.png": {"at":[52,117],"why":"người đứng, cầm đèn một bên: tâm giữa hai bàn chân"},
  "decor-assets/native/nw_hogwarts_stag.png": {"at":[70,210],"why":"chân mảnh, tay hoặc cần chìa ra một bên: tâm giữa các chân"},
- "decor-assets/native/nw_hogwarts_stag_right.png": {"at":[58,210],"why":"chân mảnh, tay hoặc cần chìa ra một bên: tâm giữa các chân"}
+ "decor-assets/native/nw_hogwarts_stag_right.png": {"at":[58,210],"why":"chân mảnh, tay hoặc cần chìa ra một bên: tâm giữa các chân"},
+ "decor-assets/native/ev_book_03.png": {"at":[64,128],"why":"ba cọc mảnh và máng cỏ: tâm là tâm nền 2×2 của khối mẫu"},
+ "decor-assets/native/ev_book_03_right.png": {"at":[64,128],"why":"ba cọc mảnh và máng cỏ: tâm là tâm nền 2×2 của khối mẫu"}
 }

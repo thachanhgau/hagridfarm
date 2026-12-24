@@ -3,13 +3,14 @@
 // something the garden already has — the Sổ cá tank, the Tượng ma lùm, a pumpkin cup, the «Bí rợ bự chảng» Floo
 // frame, a species' «Ấn kỷ vật» tier. The game only draws them and sends {action:'shelf', slots}. Visiting shows the
 // host's shelf (visit.shelf, no choices), read only.
-import {el,closeOnBackdrop} from './ui-utils.mjs?v=27.1.17';
-import {iconButton} from './pixel-icons.mjs?v=27.1.17';
-import {DB} from './balance-data.mjs?v=27.1.17';
-import {EVENT_PRODUCTS} from './special-products.mjs?v=27.1.17';
-import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.17';
-import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.17';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.17';
+import {el,closeOnBackdrop} from './ui-utils.mjs?v=27.1.18';
+import {iconButton} from './pixel-icons.mjs?v=27.1.18';
+import {DB} from './balance-data.mjs?v=27.1.18';
+import {EVENT_PRODUCTS} from './special-products.mjs?v=27.1.18';
+import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.18';
+import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.18';
+import {BOOK_ART} from './book-art.mjs?v=27.1.18';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.18';
 
 export const SHELF_ID = 'ev_keepsake_shelf', SLOTS = 6;
 export const FRAME_ICON = {file: 'decor-assets/native/shelf-frame-bi-ro.png', width: 28, height: 28, pivotX: 14, pivotY: 26, bounds: {x: 1, y: 1, w: 26, h: 26}};
@@ -31,7 +32,7 @@ const TIER_NAMES = ['', 'bậc 1', 'bậc 2', 'bậc 3'];
 export function slotLabel(slot) {
  if (!slot) return 'Ô trống';
  if (slot.kind === 'frame') return 'Khung Floo «Bí rợ bự chảng»';
- if (slot.kind === 'story') return slot.label || slot.id;
+ if (slot.kind === 'story' || slot.kind === 'book') return slot.label || slot.id;
  if (slot.kind === 'seal') return `Ấn kỷ vật ${animal(slot.species)?.label || slot.species} ${TIER_NAMES[slot.tier] || ''}`.trim();
  return decorRow(slot.id)?.label || slot.id;
 }
@@ -42,6 +43,7 @@ export function slotArt(slot, decorAsset = () => null) {
  if (slot.kind === 'frame') return FRAME_ICON;
  if (slot.kind === 'seal') return KEEPSAKE_ART[slot.species] || null;
  if (slot.kind === 'story') return STORY_ART[slot.chapter] || null;
+ if (slot.kind === 'book') return BOOK_ART[slot.book] || null;
  return decorAsset(slot.id);
 }
 
@@ -74,7 +76,7 @@ export function drawShelfFallback(context, x, y, facing = 'default') {
  context.restore();
 }
 
-const TOKEN = {decor: '#B49A66', frame: '#ED8A45', seal: '#70A8B6', story: '#C75B4B'};
+const TOKEN = {decor: '#B49A66', frame: '#ED8A45', seal: '#70A8B6', story: '#C75B4B', book: '#C75B4B'};
 export function drawSlotFallback(context, place) {
  context.save();
  context.fillStyle = TOKEN[place.slot.kind] || '#B49A66';

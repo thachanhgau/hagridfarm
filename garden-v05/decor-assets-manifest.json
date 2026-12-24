@@ -31339,6 +31339,446 @@
       "master": "masters-items/week/week-kitchen.png",
       "rightPivotX": 33,
       "rightPivotY": 81
+    },
+    {
+      "id": "ev_book_01",
+      "file": "decor-assets/native/ev_book_01.png",
+      "width": 128,
+      "height": 160,
+      "bounds": {
+        "x": 12,
+        "y": 50,
+        "w": 104,
+        "h": 104
+      },
+      "pivotX": 64,
+      "pivotY": 146,
+      "kind": "decor",
+      "collection": "event",
+      "label": "Bàn thay chậu của giáo sư Sprout",
+      "group": "Sổ Việc Rừng Cấm",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_book_01_right.png",
+      "rightBounds": {
+        "x": 12,
+        "y": 53,
+        "w": 103,
+        "h": 101
+      },
+      "rightPivotX": 65,
+      "rightPivotY": 147,
+      "footprintTiles": [
+        2,
+        2
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_book_01_atlas.png",
+        "decor-assets/native/ev_book_01_atlas.png",
+        "decor-assets/native/ev_book_01_atlas.png",
+        "decor-assets/native/ev_book_01_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_book_01_atlas.png",
+        "decor-assets/native/ev_book_01_atlas.png",
+        "decor-assets/native/ev_book_01_atlas.png",
+        "decor-assets/native/ev_book_01_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "approved-book-20261224",
+      "master": "masters-items/book/ban-thay-chau.webp"
+    },
+    {
+      "id": "ev_book_02",
+      "file": "decor-assets/native/ev_book_02.png",
+      "width": 128,
+      "height": 160,
+      "bounds": {
+        "x": 8,
+        "y": 48,
+        "w": 109,
+        "h": 104
+      },
+      "pivotX": 62,
+      "pivotY": 148,
+      "kind": "decor",
+      "collection": "event",
+      "label": "Lồng đèn bí rợ ngồi lọt ba người",
+      "group": "Sổ Việc Rừng Cấm",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_book_02_right.png",
+      "rightBounds": {
+        "x": 8,
+        "y": 48,
+        "w": 110,
+        "h": 104
+      },
+      "rightPivotX": 64,
+      "rightPivotY": 147,
+      "footprintTiles": [
+        2,
+        2
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_book_02_atlas.png",
+        "decor-assets/native/ev_book_02_atlas.png",
+        "decor-assets/native/ev_book_02_atlas.png",
+        "decor-assets/native/ev_book_02_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_book_02_atlas.png",
+        "decor-assets/native/ev_book_02_atlas.png",
+        "decor-assets/native/ev_book_02_atlas.png",
+        "decor-assets/native/ev_book_02_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "approved-book-20261224",
+      "master": "masters-items/book/long-den-bi-ro.webp"
+    },
+    {
+      "id": "ev_book_03",
+      "file": "decor-assets/native/ev_book_03.png",
+      "width": 128,
+      "height": 160,
+      "bounds": {
+        "x": 23,
+        "y": 48,
+        "w": 93,
+        "h": 99
+      },
+      "pivotX": 64,
+      "pivotY": 144,
+      "kind": "decor",
+      "collection": "event",
+      "label": "Hàng rào cột Bằng-Mã",
+      "group": "Sổ Việc Rừng Cấm",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_book_03_right.png",
+      "rightBounds": {
+        "x": 12,
+        "y": 48,
+        "w": 90,
+        "h": 99
+      },
+      "rightPivotX": 64,
+      "rightPivotY": 144,
+      "footprintTiles": [
+        2,
+        2
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_book_03_atlas.png",
+        "decor-assets/native/ev_book_03_atlas.png",
+        "decor-assets/native/ev_book_03_atlas.png",
+        "decor-assets/native/ev_book_03_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_book_03_atlas.png",
+        "decor-assets/native/ev_book_03_atlas.png",
+        "decor-assets/native/ev_book_03_atlas.png",
+        "decor-assets/native/ev_book_03_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "approved-book-20261224",
+      "master": "masters-items/book/hang-rao-bang-ma.webp"
+    },
+    {
+      "id": "ev_book_04",
+      "file": "decor-assets/native/ev_book_04.png",
+      "width": 128,
+      "height": 160,
+      "bounds": {
+        "x": 12,
+        "y": 14,
+        "w": 104,
+        "h": 140
+      },
+      "pivotX": 64,
+      "pivotY": 146,
+      "kind": "decor",
+      "collection": "event",
+      "label": "Kệ lọ thuốc dưới hầm",
+      "group": "Sổ Việc Rừng Cấm",
+      "storeItem": false,
+      "rotatable": true,
+      "rightFile": "decor-assets/native/ev_book_04_right.png",
+      "rightBounds": {
+        "x": 12,
+        "y": 14,
+        "w": 104,
+        "h": 140
+      },
+      "rightPivotX": 64,
+      "rightPivotY": 146,
+      "footprintTiles": [
+        2,
+        2
+      ],
+      "angles": [
+        "default",
+        "right"
+      ],
+      "frames": [
+        "decor-assets/native/ev_book_04_atlas.png",
+        "decor-assets/native/ev_book_04_atlas.png",
+        "decor-assets/native/ev_book_04_atlas.png",
+        "decor-assets/native/ev_book_04_atlas.png"
+      ],
+      "rightFrames": [
+        "decor-assets/native/ev_book_04_atlas.png",
+        "decor-assets/native/ev_book_04_atlas.png",
+        "decor-assets/native/ev_book_04_atlas.png",
+        "decor-assets/native/ev_book_04_atlas.png"
+      ],
+      "atlasRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        }
+      ],
+      "rightAtlasRects": [
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 160
+        }
+      ],
+      "durations": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "framesIdentical": true,
+      "artRevision": "approved-book-20261224",
+      "master": "masters-items/book/ke-lo-thuoc.webp"
     }
   ]
 }
