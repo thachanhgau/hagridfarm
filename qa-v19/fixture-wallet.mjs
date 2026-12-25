@@ -1,4 +1,4 @@
-import {restoredDecorations,withMoves} from '../garden-v05/garden-tidy.mjs?v=27.1.25';
+import {restoredDecorations,withMoves} from '../garden-v05/garden-tidy.mjs?v=27.1.26';
 import {applyDefaultDecorationVisibility} from '../garden-v05/default-decor.mjs?v=24.9.81';
 import * as E from "../garden-v05/progression-engine.mjs?v=26.1";
 import {unlockedCatalog,CATALOG_VERSION,STORE_CATALOG} from "../garden-v05/garden-store-catalog.mjs?v=25.1.9";
@@ -737,6 +737,11 @@ export function createFixtureServer({charm=false,level=100,scenario="empty",simu
     return clone({ok:true,price,hostUid:data.hostUid||"garden-fixture-member",balance:wallet.spendable});
    }
    if(name==="visitHagridGarden"){
+    if(data?.tab==="cup"){ // server cupGardens: the week's gardens, best first
+     const houses=["hufflepuff","gryffindor","ravenclaw","slytherin"],list=k=>{const rows=[...visitRows,...['Bảo Bình','Luna Lovegood của Ravenclaw','Cú Tuyết','Neville'].map((username,i)=>({uid:'c'+i,username}))].map((v,i)=>({uid:v.uid,username:v.username,avatarUrl:null,gardenName:i%3?"":`Vườn ${v.username}`,house:houses[i%4],points:Math.round((640-i*61)*k)})),me={uid:"garden-fixture-member",username:"Con",house:"hufflepuff",points:garden.cup.points+49,me:true};
+      const all=[...rows,me].sort((a,b)=>b.points-a.points).map((r,i)=>({...r,rank:i+1}));return {champions:Object.fromEntries(houses.map(h=>[h,all.find(r=>r.house===h)]).filter(([,r])=>r)),top:all.slice(0,8),me:all.find(r=>r.me)};};
+     return clone({helpsLeft,visitLevel:10,cup:{all:list(1),tanSuc:list(.4)}});
+    }
     if(!data?.hostUid)return clone({helpsLeft,visitLevel:10,visits:visitRows});
     const row=visitRows.find(v=>v.uid===data.hostUid);if(!row)fail("visit-not-found","Thành viên này chưa có khu vườn.");
     if(data.help){if(row.helped)fail("already-helped","Hôm nay bạn đã chăm giúp vườn này rồi.");if(!row.growing)fail("nothing-to-help","Vườn này chưa có cây đang lớn để chăm giúp.");row.helped=true;helpsLeft-=1;garden.supplies.water+=6;}

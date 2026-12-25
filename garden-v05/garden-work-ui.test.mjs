@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHagridWork} from './garden-work-ui.mjs?v=27.1.11';
+import {drawGlass,glassHalf,glassLevel,GLASS,HOUSE_GEMS} from './garden-cup-ui.mjs?v=27.1.11';
 import {petFavourite} from './pet-controls.mjs?v=27.1.11';
 import {CROP} from './balance-data.mjs?v=27.1.11';
 
@@ -15,18 +16,18 @@ class Node {
  addEventListener(key,fn){this.listeners[key]=fn;}
  append(...nodes){this.children.push(...nodes);}
  replaceChildren(...nodes){this.text='';this.children=nodes;}
- showModal(){}
- close(){}
+ showModal(){this.open=true;}
+ close(){this.open=false;}
 }
 const all=(node,pick,out=[])=>{if(node&&typeof node==='object'){if(pick(node))out.push(node);for(const c of node.children||[])all(c,pick,out);}return out;};
 const tiers=[1,2,3].map(stars=>({stars,items:{knotgrass:12*stars,puff_feed:6*stars},xp:2800*stars,cup:[20,30,40][stars-1],marks:stars}));
 const snapshot=(level,orders)=>({serverNow:0,garden:{progression:{level,inventory:{knotgrass:24,puff_feed:12}}},orders:{unlockLevel:15,orders:[],...orders},flooFrames:{frames:[],worn:null}});
 
-function mount(snap){
+function mount(snap,more={}){
  const host=new Node('div'),calls=[];
  const previous=globalThis.document;
  globalThis.document={getElementById:()=>host,createElement:tag=>new Node(tag),createTextNode:text=>({textContent:text}),body:host};
- const work=createHagridWork({getSnapshot:()=>snap,deliver:async()=>({ok:true}),challenge:async fields=>{calls.push(fields);return {ok:true};},setFrame:async()=>({ok:true}),items:null,notify:()=>{}});
+ const work=createHagridWork({getSnapshot:()=>snap,deliver:async()=>({ok:true}),challenge:async fields=>{calls.push(fields);return {ok:true};},setFrame:async()=>({ok:true}),items:null,notify:()=>{},...more});
  work.open();
  return {dialog:host.children[0],body:host.children[0].children[2],calls,restore:()=>{globalThis.document=previous;}};
 }
@@ -84,28 +85,53 @@ test('below level 160 the orders tab has no hard order or milestone', () => {
  } finally {view.restore();}
 });
 
-// Level-160 challenges phase 2 (§2C, §2D): «Hạng Tận Sức» under the Cúp Nhà board; the món thích on the pet detail.
+// The Cúp Nhà tab (owner 25/12/2026, and «Hạng Tận Sức» of level-160 challenges §2D); the món thích on the pet detail.
 const cupSnap=(level,tanSuc)=>({serverNow:0,garden:{progression:{level,inventory:{}}},orders:{unlockLevel:15,orders:[]},flooFrames:{frames:[],worn:null},
  houseCup:{unlockLevel:20,weekKey:'2026-11-02',house:'hufflepuff',houseLabel:'Hufflepuff',points:40,today:12,dailyCap:60,rewardMin:20,endsAt:Date.parse('2026-11-09T00:00:00+07:00'),
   board:[{house:'gryffindor',label:'Gryffindor',points:412},{house:'hufflepuff',label:'Hufflepuff',points:388},{house:'ravenclaw',label:'Ravenclaw',points:301},{house:'slytherin',label:'Slytherin',points:276}],
   ...(tanSuc?{tanSuc}:{})}});
 
-test('level 170: the Cúp Nhà tab adds a «Hạng Tận Sức» board with the same rows; level 90 has only the house board', () => {
+const settle=()=>new Promise(done=>setTimeout(done,60));
+const drawn=async(dialog)=>{for(let i=0;i<40&&!all(dialog,n=>/Quán quân/.test(n.text||'')).length;i++)await settle();};
+test('the Cúp Nhà tab: four glasses in the houses\' own order, a champion under each, the gardens; «Tận Sức» only from level 160', async () => {
  const tanSuc={unlockLevel:160,points:24,wins:0,board:[{house:'hufflepuff',label:'Hufflepuff',points:120},{house:'slytherin',label:'Slytherin',points:74},{house:'gryffindor',label:'Gryffindor',points:40},{house:'ravenclaw',label:'Ravenclaw',points:0}]};
- for(const [level,expect] of [[170,2],[90,1]]){
-  const view=mount(cupSnap(level,level>=160?tanSuc:null)),dialog=view.dialog;
+ const g=(uid,house,points,rank,more={})=>({uid,username:uid,house,points,rank,...more});
+ const list={champions:{gryffindor:g('ron','gryffindor',90,1),hufflepuff:g('con','hufflepuff',40,2,{me:true})},top:[g('ron','gryffindor',90,1,{gardenName:'Trang trại Hang Sóc'}),g('con','hufflepuff',40,2,{me:true})],me:g('con','hufflepuff',40,2,{me:true})};
+ for(const level of [170,90]){
+  const visits=[];let asked=0;
+  const view=mount(cupSnap(level,level>=160?tanSuc:null),{cupGardens:async()=>{asked++;return {all:list,tanSuc:{champions:{},top:[],me:null}};},cupVisit:uid=>visits.push(uid)}),dialog=view.dialog;
   try {
-   all(dialog,n=>n.tag==='button'&&/Cúp Nhà/.test(n.textContent))[0].listeners.click();
-   const boards=all(dialog,n=>n.tag==='ol');
-   assert.equal(boards.length,expect);
-   assert.deepEqual(boards.map(b=>b.children.length),Array(expect).fill(4));
-   if(level>=160){
-    assert.equal(boards[1].attrs['data-cup-board'],'tan-suc');
-    assert.match(dialog.textContent,/Hạng Tận Sức · con 24 điểm/);
-    assert.match(boards[1].children[0].textContent,/Hufflepuff\s+120/);
-   } else assert.doesNotMatch(dialog.textContent,/Tận Sức/);
+   all(dialog,n=>n.tag==='button'&&/Cúp Nhà/.test(n.textContent))[0].listeners.click();await drawn(dialog);await settle();
+   const houses=()=>all(dialog,n=>/^cup-house/.test(n.className||''));
+   assert.deepEqual(houses().map(n=>n.attrs['data-house']),['gryffindor','hufflepuff','ravenclaw','slytherin']);
+   assert.match(houses()[0].className,/is-lead/);assert.match(houses()[1].className,/is-mine/);
+   assert.match(houses()[0].textContent,/Gryffindor\s+412\s+Quán quân.*ron\s+90/);
+   assert.match(houses()[2].textContent,/Quán quân\s+Chưa có/);
+   assert.match(dialog.textContent,/Vườn của con/);assert.match(dialog.textContent,/Trang trại Hang Sóc/);
+   const links=all(dialog,n=>n.attrs?.['data-cup-visit']);
+   assert.deepEqual([...new Set(links.map(n=>n.attrs['data-cup-visit']))],['ron'],'a member never visits the own garden');
+   links[0].listeners.click();assert.deepEqual(visits,['ron']);
+   const sides=all(dialog,n=>n.attrs?.['data-cup-side']);
+   assert.equal(sides.length,level>=160?2:0);
+   if(level>=160){sides[1].listeners.click();assert.match(houses()[1].textContent,/Hufflepuff\s+120/);assert.match(dialog.textContent,/Con góp\s+24 điểm/);}
+   else assert.doesNotMatch(dialog.textContent,/Tận Sức/);
+   assert.equal(asked,1,'the list is not asked for on every redraw');
   } finally {view.restore();}
  }
+});
+
+test('the glass: the leader nearly fills it, a house with one point still shows gems, an empty house none', () => {
+ assert.equal(glassLevel(2903,2903),.94);
+ assert.ok(Math.abs(glassLevel(725,2903)-.94*725/2903)<1e-9);
+ assert.equal(glassLevel(1,2903),.06);
+ assert.equal(glassLevel(0,2903),0);assert.equal(glassLevel(0,0),0);
+ const gems=(house,level)=>{let n=0;const ctx={clearRect(){},fillRect(x,y,w,h){if(y>GLASS.neck+1&&y<=GLASS.bottom&&w*h===1&&HOUSE_GEMS[house].includes(ctx.fillStyle)&&ctx.fillStyle!=='#B7DEE0')n++;}};drawGlass(ctx,house,level);return n;};
+ for(const house of Object.keys(HOUSE_GEMS)){
+  const steps=[0,.06,.3,.6,.94].map(level=>gems(house,level));
+  assert.equal(steps[0],0,house);
+  for(let i=1;i<steps.length;i++)assert.ok(steps[i]>steps[i-1],`${house}: ${steps}`);
+ }
+ for(let y=GLASS.top;y<=GLASS.bottom;y++)assert.ok(glassHalf(y)>=1&&glassHalf(y)<=9,'inside the posts');
 });
 
 test('the món thích badge: crop icon with «Món thích: <tên>», lit once eaten today; nothing below 160', () => {

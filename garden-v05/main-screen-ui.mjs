@@ -1,4 +1,4 @@
-import {$} from './ui-utils.mjs?v=27.1.25';
+import {$} from './ui-utils.mjs?v=27.1.26';
 
 /** The first of these buttons that is on screen, else the first one. */
 export const firstShown=(...ids)=>ids.map($).find(n=>n?.getClientRects().length)||$(ids[0]);

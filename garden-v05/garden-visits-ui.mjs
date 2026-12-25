@@ -3,10 +3,10 @@
 // tour mode (read only) and «Chăm giúp» takes 15 minutes off its growing crops, 3 gardens a day.
 // Owner 01/11/2026: one grid of bare rows, gardens that can be helped first, «Thăm liên tục» walks
 // them one after another from the banner (‹ ›), the host is told who helped, and a burning garden shows it.
-import {el, button, closeOnBackdrop, num} from './ui-utils.mjs?v=27.1.25';
-import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=27.1.25';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.25';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.25';
+import {el, button, closeOnBackdrop, num} from './ui-utils.mjs?v=27.1.26';
+import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=27.1.26';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.26';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.26';
 
 export const VISIT_ART = Object.freeze({hearth: 'environment/visit/floo-hearth.png', ring: 'environment/visit/portal-ring.png'});
 
@@ -63,7 +63,7 @@ function initial(name) {
   return el('span', {class: 'visit-avatar', 'aria-hidden': 'true', text: (name || '?').trim().charAt(0).toUpperCase()});
 }
 
-function avatar(name, url) {
+export function avatar(name, url) {
   const src = avatarSrc(url);
   return src ? el('img', {class: 'visit-avatar', src, alt: '', onerror: e => e.target.replaceWith(initial(name))}) : initial(name);
 }

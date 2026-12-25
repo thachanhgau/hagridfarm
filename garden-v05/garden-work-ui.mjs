@@ -1,11 +1,10 @@
 // Level-500 roadmap P5 (§11): «Việc của bác Hagrid» — Đơn hàng (snapshot.orders, action deliverOrder),
 // Thông thạo cây (snapshot.mastery) and Cúp Nhà (snapshot.houseCup). Only with a wallet: the server
 // draws the orders, counts the mastery and the cup; this panel shows them.
-import {$,el,num,cropVisualKind,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=27.1.25';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.25';
-import {CROP,CREATURE} from './balance-data.mjs?v=27.1.25';
+import {$,el,num,cropVisualKind,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=27.1.26';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.26';
+import {CROP,CREATURE} from './balance-data.mjs?v=27.1.26';
 
-const HOUSE_COLORS = Object.freeze({gryffindor:'#C75B4B',hufflepuff:'#FFC36B',ravenclaw:'#3E3B70',slytherin:'#3F6A45'}); // palette.mjs only
 const CRAFTED = Object.freeze({insects:'Côn trùng',fish:'Cá nhỏ',goldfish:'Cá vàng',elf_hat:'Nón len gia tinh',elf_sock:'Vớ len gia tinh'}); // = mobile-game labels
 const labelOf = id => CROP[id]?.label || (id.startsWith('produce_') ? CREATURE[id.slice(8)]?.produce : null) || CRAFTED[id]
  || (FEED_CREATURE_MAP[id] ? `Khẩu phần ${CREATURE[FEED_CREATURE_MAP[id]]?.label}` : null)
@@ -21,7 +20,8 @@ const hm = ms => {const m=Math.max(0,Math.ceil(ms/60000));return `${Math.floor(m
 const dm = at => {const d=new Date(at+7*3600000);return `${d.getUTCDate()}/${d.getUTCMonth()+1}`;};
 const stars = tier => el('span',{class:'work-stars',role:'img','aria-label':`Bậc ${tier}/3`},[0,1,2].map(i=>pixelIcon(i<tier?'star':'star_empty',1)));
 
-export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,notify}){
+/** `cupGardens()` asks the server for the week's gardens ({all, tanSuc}); `cupVisit(uid)` flies to one. Both null below the visit level. */
+export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,notify,cupGardens=null,cupVisit=null}){
  let tab='orders',lastBoard=null,lastWeek=null,lastTanSuc=null,pick=1;
  const body=el('div',{class:'work-body'}),tabs=el('div',{class:'panel-toolbar work-tabs',role:'group','aria-label':'Việc của bác Hagrid'});
  const dialog=el('dialog',{id:'hagridWork',class:'owl-letter work-letter','aria-labelledby':'workTitle'},[
@@ -119,32 +119,44 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
   ];
  }
 
- const board=(rows,id='house')=>{const top=rows[0]?.points||0;return el('ol',{class:'work-cup-board','data-cup-board':id},rows.map(row=>el('li',{style:`--house:${HOUSE_COLORS[row.house]}`},[el('strong',{text:row.label}),meter(row.points,top),el('b',{text:num(row.points)})])));};
+ // «Cúp Nhà»: the glasses and the gardens' list (garden-cup-ui.mjs) come with the tab's first tap; the list is asked again after a minute.
+ const CUP_FRESH_MS=60000;
+ let cupKit=null,cupList=null,cupAt=0,cupSide='all';
+ const cupChanged=()=>{if(dialog.open&&tab==='cup')render();};
+ function loadCup(){
+  if(!cupKit)import('./garden-cup-ui.mjs?v=27.1.26').then(m=>{cupKit=m;cupChanged();}).catch(()=>{});
+  if(!cupGardens||Date.now()-cupAt<CUP_FRESH_MS)return;
+  cupAt=Date.now();
+  Promise.resolve(cupGardens()).then(list=>{if(list){cupList=list;cupChanged();}}).catch(()=>{cupAt=0;});
+ }
  function cup(snap){
   const view=snap.houseCup,level=snap.garden?.progression?.level||1;
   if(view.board)lastBoard=view.board;
   if(view.lastWeek)lastWeek=view.lastWeek;
   if(view.tanSuc?.board)lastTanSuc=view.tanSuc.board;
-  const champion=lastWeek?.[0]?.points?lastWeek[0]:null;
-  const ends=new Date(view.endsAt+7*3600000);
-  const hasCap=Number.isFinite(view.dailyCap)&&view.dailyCap>0;
+  const champion=lastWeek?.[0]?.points?lastWeek[0]:null,ends=new Date(view.endsAt+7*3600000);
+  const hasCap=Number.isFinite(view.dailyCap)&&view.dailyCap>0,side=view.tanSuc?cupSide:'all',board=side==='tanSuc'?lastTanSuc:lastBoard;
+  const mine=side==='tanSuc'?view.tanSuc.points:view.points,won=view.lastResult?.won;
   return [
-   el('p',{class:'meta',text:`Tuần ${view.weekKey.slice(8)}/${view.weekKey.slice(5,7)} · 0:00 ${ends.getUTCDate()}/${ends.getUTCMonth()+1} · ${hasCap?`${num(view.dailyCap)} điểm/ngày`:'Không giới hạn điểm/ngày'}`}),
-   level<view.unlockLevel?el('p',{class:'meta',text:`Góp điểm cho Nhà từ cấp ${view.unlockLevel}.`})
-    :view.house?el('div',{class:'gp-hero work-cup-me',style:`--house:${HOUSE_COLORS[view.house]}`},[pixelIcon('trophy',3),el('div',{class:'gp-hero-copy'},[el('strong',{text:`${view.houseLabel}: con góp ${num(view.points)} điểm tuần này`}),hasCap?el('div',{class:'owl-chest-meter'},[meter(view.today,view.dailyCap),el('b',{text:`Hôm nay ${view.today}/${view.dailyCap}`})]):el('small',{class:'meta',text:`Hôm nay +${num(view.today||0)} điểm`})])])
-    :el('p',{class:'meta',text:'Chọn Nhà trong hồ sơ Mạng Floo để góp điểm Cúp Nhà.'}),
-   lastBoard?board(lastBoard):el('p',{class:'meta',text:'Mở lại vườn để xem bảng điểm các Nhà.'}),
-   champion?el('p',{class:'meta work-cup-champion',text:`Tuần trước: ${champion.label} dẫn đầu với ${num(champion.points)} điểm.`}):null,
-   // Level 160+ (docs/level-160-challenges.md §2D): «Hạng Tận Sức», the same points of members from level 160, same rows.
-   ...(view.tanSuc?[el('p',{class:'sheet-label',text:`Hạng Tận Sức · con ${num(view.tanSuc.points)} điểm`}),lastTanSuc?board(lastTanSuc,'tan-suc'):null]:[]),
-   view.lastResult?el('p',{class:'meta',text:view.lastResult.won?`🎖 Tuần ${view.lastResult.weekKey.slice(8)}/${view.lastResult.weekKey.slice(5,7)} con góp ${num(view.lastResult.points)} điểm cho Nhà vô địch: đã mở khung Cúp Nhà.`:`Tuần ${view.lastResult.weekKey.slice(8)}/${view.lastResult.weekKey.slice(5,7)}: Nhà con hạng ${view.lastResult.rank}, con góp ${num(view.lastResult.points)} điểm.`}):null,
-   view.rewardMin==null?null:el('p',{class:'meta',text:`Khung Cúp Nhà · Nhà vô địch · từ ${num(view.rewardMin)} điểm`}),
+   el('div',{class:'cup-line'},[
+    level<view.unlockLevel?el('span',{text:`Góp điểm từ cấp ${view.unlockLevel}`}):view.house?el('span',{},['Con góp ',el('b',{text:`${num(mine)} điểm`}),` · hôm nay ${hasCap?`${num(view.today)}/${num(view.dailyCap)}`:`+${num(view.today||0)}`}`])
+     :el('span',{text:'Chọn Nhà trong hồ sơ Mạng Floo để góp điểm'}),
+    el('small',{text:`Hết 0:00 ngày ${ends.getUTCDate()}/${ends.getUTCMonth()+1}`}),
+   ]),
+   // Level 160+ (docs/level-160-challenges.md §2D): «Hạng Tận Sức», the same points of members from level 160.
+   view.tanSuc?el('div',{class:'cup-sides',role:'group','aria-label':'Bảng điểm'},[['all','Cả Nhà'],['tanSuc','Tận Sức']].map(([id,name])=>el('button',{type:'button',class:'gp-tab','aria-pressed':String(side===id),'data-cup-side':id,text:name,onclick:()=>{cupSide=id;render();}}))):null,
+   ...(cupKit&&board?cupKit.cupScores({view,board,gardens:cupList?.[side]||null,side,visit:cupVisit?uid=>{dialog.close();cupVisit(uid);}:null})
+    :[el('p',{class:'meta',text:board?'Đang mở bảng điểm…':'Mở lại vườn để xem bảng điểm các Nhà.'})]),
+   champion?el('p',{class:'cup-last'},[pixelIcon('trophy',1),el('span',{text:`Tuần trước: ${champion.label} vô địch, ${num(champion.points)} điểm`})]):null,
+   won?el('p',{class:'meta',text:`Nhà con thắng tuần ${view.lastResult.weekKey.slice(8)}/${view.lastResult.weekKey.slice(5,7)}: đã mở khung Cúp Nhà.`}):null,
+   view.rewardMin==null?null:el('p',{class:'meta',text:`Khung Cúp Nhà: Nhà vô địch, góp từ ${num(view.rewardMin)} điểm`}),
    ...frames(snap,['cup','pumpkin','guest','xmas']), // one «Khung Floo» grid for the tab
   ].filter(Boolean);
  }
 
  function render(){
   const snap=getSnapshot();
+  if(tab==='cup'&&snap?.houseCup)loadCup();
   tabs.replaceChildren(...[['orders','Đơn hàng','letter'],['mastery','Thông thạo cây','harvest'],['cup','Cúp Nhà','trophy']].map(([id,name,glyph])=>{
    const b=el('button',{type:'button',class:'gp-tab','aria-pressed':String(tab===id),onclick:()=>{tab=id;render();}});b.append(pixelIcon(glyph,2),el('span',{text:name}));return b;
   }));
