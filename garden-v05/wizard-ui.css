@@ -161,130 +161,8 @@
 }
 
 /* 2. Kho của bệ hạ (Visual Inventory) */
-.inv-summary-strip{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:10px;
- margin-bottom:14px;
-}
-.inv-stat-card{
- display:flex;
- align-items:center;
- gap:10px;
- padding:10px 12px;
- border-radius:10px;
- background:linear-gradient(145deg,#1d382ce6,#12251de6);
- border:1px solid #c9ab6759;
- box-shadow:inset 0 1px 0 #fff3c41f;
-}
-.inv-stat-copy{min-width:0;display:flex;flex-direction:column;gap:1px}
-.inv-stat-copy small{font:700 11px/1.2 ui-monospace,Menlo,monospace;color:#c8ba8a;letter-spacing:.5px}
-.inv-stat-copy strong{font-size:15px;color:#f7e7c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inv-stat-copy span{font-size:11px;color:#9eb5a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inv-stat-sub{display:flex;align-items:center;gap:4px}
 
 /* One row: filter tabs scroll sideways, the panel links stay pinned at the end. */
-.inv-filter-bar{
- display:flex;
- flex-wrap:nowrap;
- align-items:center;
- gap:8px;
- padding:8px;
- border-radius:10px;
- background:#10221acc;
- border:1px solid #8f9d7738;
- margin-bottom:14px;
-}
-.inv-tabs,.inv-quick-actions{display:flex;flex-wrap:nowrap;gap:4px}
-.inv-tabs{flex:1 1 auto;min-width:0;overflow-x:auto;padding:0 0 4px;scrollbar-width:none}
-.inv-tabs::-webkit-scrollbar{display:none}
-.inv-quick-actions{flex:none;padding:0 0 4px}
-.inv-tab-btn{
- flex:none;
- display:inline-flex;
- align-items:center;
- gap:4px;
- white-space:nowrap;
- padding:6px 8px;
- font-size:12px;
- border-radius:999px;
- background:#193227;
- border:1px solid #8f9d774d;
- color:#d7e2c9;
-}
-.inv-tab-btn[aria-pressed="true"]{
- background:linear-gradient(135deg,#e2c478,#b89742);
- color:#102119;
- border-color:#ffeaad;
- font-weight:700;
-}
-.inv-section{margin-bottom:18px}
-.inv-section-head{
- display:flex;
- align-items:flex-end;
- justify-content:space-between;
- border-bottom:1px solid #c9ab6738;
- padding-bottom:6px;
- margin-bottom:10px;
-}
-.inv-section-head h3{margin:2px 0 0;font-size:15px;color:#f4e2bc}
-.inv-section-count{
- font:700 11px/1 ui-monospace,Menlo,monospace;
- color:#e2c478;
- padding:4px 8px;
- border-radius:999px;
- background:#1a3328;
- border:1px solid #c9ab6744;
-}
-.inv-visual-grid{
- display:grid!important;
- grid-template-columns:repeat(auto-fill,minmax(152px,1fr))!important;
- gap:10px!important;
-}
-.inv-card{
- display:flex;
- flex-direction:column;
- align-items:center;
- text-align:center;
- padding:10px 10px 11px!important;
- border-radius:11px!important;
- background:linear-gradient(160deg,#1c362b 0%,#12251d 100%)!important;
- border:1px solid #c9ab6752!important;
- box-shadow:inset 0 1px 0 #fff3c41a,0 4px 12px #05110c66;
- gap:6px;
- position:relative;
-}
-.inv-card-top{
- width:100%;
- display:flex;
- align-items:center;
- justify-content:flex-end;
-}
-.inv-kind-tag{
- font-size:11px;
- color:#b8cbb0;
- background:#0f2119;
- border:1px solid #7f947044;
- padding:2px 6px;
- border-radius:999px;
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
- max-width:100%;
-}
-.inv-qty-pill{
- flex:none;
- font:800 11px/1.2 ui-monospace,Menlo,monospace;
- color:#13231a;
- background:linear-gradient(135deg,#f5d69a,#c8a04b);
- padding:2px 7px;
- border-radius:999px;
-}
-.inv-art-wrap{
- margin:2px 0;
- display:grid;
- place-items:center;
-}
 .recipe-output-chip{
  display:flex;
  align-items:center;
@@ -306,25 +184,6 @@
 .recipe-unlock-art>.visual-slot{position:absolute;inset:0;background:none;border:0;box-shadow:none;border-radius:0}
 .recipe-unlock-output{position:absolute;right:-2px;bottom:-2px;display:block;width:22px;height:22px;border:1px solid #e5c47c;background:#0b211b;box-shadow:0 1px 3px #06130c;z-index:1}
 .recipe-unlock-output>.visual-slot{border:0;border-radius:0;background:none;box-shadow:none}
-.inv-item-title{
- font-size:13px;
- color:#f6e7c5;
- line-height:1.25;
- display:block;
-}
-.inv-card-action{
- width:100%;
- min-height:44px!important;
- height:44px;
- padding:3px 8px!important;
- font-size:11px!important;
- border-radius:0!important;
- background:#213f31!important;
- border:1px solid #c9ab6766!important;
- color:#f2deb0!important;
- margin-top:auto;
-}
-.inv-card-action:hover{background:#2d5441!important}
 
 /* 3. Store (Tiệm của người giữ vườn) */
 .store-vault-left{display:flex;flex-direction:column;gap:8px;min-width:220px;flex:1}
@@ -573,22 +432,12 @@
 .journey-unlock-title{font-size:13px;color:#f7e8c6;line-height:1.3}
 .journey-unlock-meta{font-size:11px!important;color:#9eb5a5!important;line-height:1.3}
 @media(max-width:640px){
- .inv-summary-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .inv-stat-card{padding:8px;gap:8px}
- .inv-stat-card>.visual-slot{width:36px!important;height:36px!important}
- .inv-card-action{min-height:44px!important;height:44px}
  /* Eight 44 px targets do not fit one 320 px row: the five tabs fill it as icon + count, the links go under. */
- .inv-filter-bar{flex-wrap:wrap;justify-content:flex-end}
- .inv-tabs{flex:1 0 100%}
- .inv-tab-btn{flex:1 1 0;min-width:0;justify-content:center;padding:6px 4px}
- .inv-tab-name{display:none}
  .journey-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
- .inv-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .journey-milestone-grid{grid-template-columns:1fr!important}
 }
 @media(max-width:359px){
  /* «38.864 món» needs the icon's width on a 320 px phone. */
- .inv-stat-card>.visual-slot{display:none}
 }
 
 /* === V19.5: 2-ANGLE DECORATION ROTATION & PLACEMENT UI === */
@@ -990,15 +839,6 @@
  .garden-title{display:none}
  .tour-banner{top:158px;max-height:calc(100dvh - 300px);overflow:auto}
  .toast{top:158px;max-width:calc(100% - 32px)}
-}
-@media(max-height:480px){
- .inv-summary-strip{display:flex;gap:8px}
- .inv-stat-card{flex:1;min-width:0;padding:4px;gap:4px}
- .inv-stat-card>.visual-slot{display:none}
- .inv-filter-bar{flex-wrap:nowrap;padding:0;gap:4px}
- .inv-tabs{flex:1 1 auto;min-width:0}
- .inv-tab-btn{flex:1 1 0;min-width:0;justify-content:center;padding:4px}
- .inv-tab-name{display:none}
 }
 .visual-layout-modal,.layout-building-tabs{scrollbar-width:thin;scrollbar-color:#B49A66 transparent}
 .visual-layout-modal::-webkit-scrollbar,.layout-building-tabs::-webkit-scrollbar{width:4px;height:4px}

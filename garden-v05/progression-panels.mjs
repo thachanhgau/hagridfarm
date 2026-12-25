@@ -18,7 +18,7 @@ import {runtimeImageUrl} from "./runtime-image-url.mjs?v=27.1.26";
 export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
- let active=null,previousFocus=null,profileTab="achievements",postcardNode=null,recipeFilter="all",batches=1,armedBuyCraftKey="",armedBuyCraftTimer=null,roadStart=1,roadFilter="all",invFilter="all",confirmUproot=false,confirmStoreAll=false,buildTab="build";
+ let active=null,previousFocus=null,profileTab="achievements",postcardNode=null,recipeFilter="all",batches=1,armedBuyCraftKey="",armedBuyCraftTimer=null,roadStart=1,roadFilter="all",invFilter="all",invPick="",confirmUproot=false,confirmStoreAll=false,buildTab="build";
  const names={roadmap:"Lộ trình",profile:"Hồ sơ người giữ vườn",tour:"Thăm vườn",events:"Lễ hội",scenery:"Khung cảnh",settings:"Cài đặt",plots:"Thửa đất",crops:"Hạt giống",creatures:"Sinh vật",craft:"Chế biến",build:"Xây dựng",inventory:"Kho",layout:"Bố trí",collection:"Trang trí",guide:"Sổ tay bác Hagrid"};
  const label=id=>labels[id]||id,now=()=>E.nowFor(getState(),Date.now()),paragraph=(text,cls="")=>el("p",{text,class:cls}),actions=(...children)=>el("div",{class:"actions"},children),toolbar=(...children)=>el("div",{class:"panel-toolbar"},children),keepsake=(px,text,label,fn)=>{const b=button("",fn,{"aria-label":label,title:label});b.append(pixelIcon(px,2),el("span",{text}));return b;},grid=()=>el("div",{class:"cards"});
  const detail=text=>el("details",{class:"v24-detail"},[el("summary",{text:"Chi tiết"}),paragraph(text)]);
@@ -380,160 +380,48 @@ export function createPanels(ctx){
     ...Object.entries(s.keepsakes||{}).filter(([,q])=>q>0).map(([id,q])=>["keepsake_"+id,q]),
    ];
 
-   const totalSeeds=seedEntries.reduce((acc,[,n])=>acc+Number(n||0),0);
-
-   // Kho is one of the four resources: seeds, crops, rations and creature products. Nước sits beside it.
-   const connected=getSession().connected;
-   const summary=el("section",{class:"inv-summary-strip"},[
-    el("div",{class:"inv-stat-card"},[
-     visualItemIcon(items,"water",{size:32,kind:"water"}),
-     el("div",{class:"inv-stat-copy"},[
-      el("small",{text:"NƯỚC"}),
-      el("strong",{text:connected?num(supplies?.water||0):"Miễn phí"}),
-      el("span",{class:"inv-stat-sub",title:"Nước phép: giảm 1/4 thời gian của một hàng cây, một bữa ăn hoặc một mẻ chế biến"},connected?[pixelIcon("boost",1),`${num(supplies?.boost||0)} phép`]:[]),
-     ]),
-    ]),
-    el("div",{class:"inv-stat-card"},[
-     visualItemIcon(items,"pumpkin",{size:32,kind:"seed"}),
-     el("div",{class:"inv-stat-copy"},[
-      el("small",{text:"KHO"}),
-      el("strong",{text:num(totalSeeds+Object.values(s.inventory||{}).reduce((a,n)=>a+Number(n||0),0))}),
-      el("span",{class:"inv-stat-sub",text:"món"}),
-     ]),
-    ]),
-   ]);
-
-   const filterBar=el("div",{class:"inv-filter-bar"});
-   const tabs=el("div",{class:"inv-tabs",role:"group","aria-label":"Nhóm vật phẩm trong kho"});
-   const tabDefs=[
-    ["all","more","Tất cả",seedEntries.length+cropEntries.length+craftedEntries.length+produceEntries.length],
-    ["seeds","seed","Hạt giống",seedEntries.length],
-    ["crops","harvest","Nông sản",cropEntries.length],
-    ["crafted","feed","Khẩu phần",craftedEntries.length],
-    ["produce","chest","Sản vật & Kỷ vật",produceEntries.length],
-   ];
-   for(const [id,icon,name,n] of tabDefs){
-    const b=button("",()=>{invFilter=id;refresh();},{"aria-pressed":String(invFilter===id),"aria-label":`${name} (${n})`,title:name,class:"inv-tab-btn"});
-    b.append(pixelIcon(icon,1),el("span",{class:"inv-tab-name",text:name}),el("b",{text:String(n)}));
-    tabs.append(b);
+   // Owner 25/12/2026, «Mẫu 1: ô túi»: a slot is a picture and a number; the one under the finger gets its name and the only
+   // button, in the bar below. No totals, item counts or links to other panels here: the dock and the shelves have those.
+   const byCrop=new Map(DB.crops.map((c,i)=>[c.id,i])),inOrder=list=>list.sort((a,b)=>byCrop.get(a[0])-byCrop.get(b[0]));
+   const usedIn=id=>DB.recipes.filter(r=>r.level<=s.level&&Object.hasOwn(r.inputs,id)); // unlocked recipes that take `id`
+   const sow=(text,id)=>[text,()=>{selectCrop(id);close();}],toPen=(text,species)=>[text,()=>{selectCreature(species);close();}];
+   const groups=[
+    ["seeds","Hạt giống",inOrder(seedEntries).map(([id,n])=>({id:"seed_"+id,art:id,kind:"seed",name:"Hạt "+label(id),n,sub:"Cấp "+(E.CROP[id]?.level??1),act:sow("Chọn gieo",id)}))],
+    ["crops","Nông sản",inOrder(cropEntries).map(([id,n])=>({id,kind:"harvest",name:label(id),n,sub:"Lớn "+hours(realHours(E.CROP[id],s.level)),act:sow("Gieo thêm",id)}))],
+    ["crafted","Khẩu phần",craftedEntries.map(([id,n])=>{
+     const creature=Object.values(E.CREATURE).find(c=>c.feed===id),knit=id==="elf_sock"||id==="elf_hat";
+     return {id,kind:FEED_CREATURE_MAP[id]?"food":"output",name:label(id),n,sub:knit?(id==="elf_hat"?"2 công gia tinh":"1 công gia tinh"):id==="insects"||id==="fish"?"Nguyên liệu":"",
+      act:knit&&ctx.openElfCare?["Dùng cho Gia tinh",()=>{close();ctx.openElfCare();}]:creature?toPen("Đến chuồng",creature.id)
+       :usedIn(id).length?["Chế biến",()=>{recipeFilter="in:"+id;show("craft");}]:id==="goldfish"&&s.creatures?.length?toPen("Cho bé ăn",s.creatures[0].species):null};
+    })],
+    ["produce","Sản vật",produceEntries.map(([id,n])=>{
+     const keep=id.startsWith("keepsake_"),creature=E.CREATURE[id.replace(/^(produce_|keepsake_)/,"")];
+     return {id,kind:keep?"keepsake":"produce",name:keep?`Kỷ vật ${creature?.label||id}`:label(id),n,sub:"",act:["Bộ sưu tập",()=>show("collection")]};
+    })],
+   ].filter(g=>g[2].length);
+   if(!groups.some(g=>g[0]===invFilter))invFilter="all";
+   const shown=groups.filter(g=>invFilter==="all"||g[0]===invFilter),all=shown.flatMap(g=>g[2]);
+   if(getSession().connected)body.append(el("p",{class:"bag-water"},[pixelIcon("water",1),el("span",{text:"Nước "+num(supplies?.water||0)}),pixelIcon("boost",1),el("span",{text:"Nước phép "+num(supplies?.boost||0)})]));
+   if(groups.length>1)body.append(el("div",{class:"creature-seg bag-seg",role:"tablist","aria-label":"Nhóm vật phẩm trong kho"},
+    [["all","Tất cả"],...groups.map(([id,name])=>[id,id==="seeds"?"Hạt":name])].map(([id,text])=>button(text,()=>{invFilter=id;refresh();},{role:"tab","aria-selected":String(invFilter===id)}))));
+   const bar=el("div",{class:"bag-bar",role:"status"}),slots=new Map();
+   const pick=item=>{
+    invPick=item.id;
+    for(const [id,b] of slots)b.setAttribute("aria-pressed",String(id===item.id));
+    bar.replaceChildren(visualItemIcon(items,item.art||item.id,{size:44,kind:item.kind}),el("div",{class:"bag-copy"},[el("strong",{text:item.name}),el("span",{text:`${item.sub?item.sub+" · c":"C"}òn ${num(item.n)}`})]),
+     ...(item.act?[button(item.act[0],item.act[1],{class:"primary"})]:[]));
+   };
+   for(const [,name,list] of shown){
+    if(invFilter==="all")body.append(el("h3",{class:"bag-title",text:name}));
+    body.append(el("div",{class:"bag-grid"},list.map(item=>{
+     const b=button("",()=>pick(item),{class:"bag-slot","data-item-id":item.id,title:item.name,"aria-label":`${item.name} · ${num(item.n)}`});
+     b.append(visualItemIcon(items,item.art||item.id,{size:40,kind:item.kind}),el("small",{text:item.n>=1e5?num(Math.floor(item.n/1000))+"k":num(item.n)}));
+     slots.set(item.id,b);
+     return b;
+    })));
    }
-   // Links to other panels, not filters: icon buttons so none reads as a second selected tab.
-   const quickActions=el("div",{class:"inv-quick-actions"},[
-    iconButton("craft","Chế biến",()=>show("craft")),
-    iconButton("scenery","Trang trí & Kỷ vật",()=>show("collection")),
-    ...(ctx.openStore?[iconButton("shop","Tiệm vật tư",()=>{close();ctx.openStore();})]:[]),
-   ]);
-   summary.append(quickActions);
-   filterBar.append(tabs);
-   body.append(summary,filterBar);
-
-   // Unlocked recipes that take `id` as an input.
-   const usedIn=id=>DB.recipes.filter(r=>r.level<=getState().level&&Object.hasOwn(r.inputs,id));
-   function makeInvCard({id,visualId,kind="",title,subtitle,qty,actionText="",onAction=null}){
-    const c=el("article",{class:"inv-card inventory-item","data-item-id":id},[
-     // The tag sits under the title, not beside «×1.620»: a phone card had no room for both.
-     el("div",{class:"inv-card-top"},[
-      el("strong",{class:"inv-qty-pill",text:`×${num(qty)}`}),
-     ]),
-     el("div",{class:"inv-art-wrap"},[
-      visualItemIcon(items,visualId||id,{size:54,kind}),
-     ]),
-     el("strong",{class:"inv-item-title",text:title}),
-     el("span",{class:"inv-kind-tag",text:subtitle}),
-    ]);
-    if(actionText&&onAction){
-     c.append(button(actionText,onAction,{class:"inv-card-action"}));
-    }
-    return c;
-   }
-
-   function appendSection(headingText,kickerText,cardsList){
-    if(!cardsList.length)return;
-    const sec=el("section",{class:"inv-section"});
-    sec.append(
-     el("div",{class:"inv-section-head"},[
-      el("div",{},[el("small",{class:"journey-kicker",text:kickerText}),el("h3",{text:headingText})]),
-      el("span",{class:"inv-section-count",text:`${cardsList.length} mục`}),
-     ])
-    );
-    const g=el("div",{class:"inventory-grid inv-visual-grid"});
-    for(const item of cardsList)g.append(item);
-    sec.append(g);
-    body.append(sec);
-   }
-
-   const seedCards=[];
-   if(supplies){
-    for(const [id,n] of seedEntries){
-     const crop=DB.crops.find(c=>c.id===id);
-     seedCards.push(makeInvCard({
-      id:"seed_"+id,
-      visualId:id,
-      kind:"seed",
-      title:"Hạt "+label(id),
-      subtitle:crop?`Cấp ${crop.level}`:"Hạt giống",
-      qty:n,
-      actionText:"Chọn gieo",
-      onAction:()=>{selectCrop(id);close();},
-     }));
-    }
-   }
-
-   const cropCards=cropEntries.map(([id,q])=>{
-    const crop=DB.crops.find(c=>c.id===id);
-    return makeInvCard({
-     id,
-     visualId:id,
-     kind:"harvest",
-     title:label(id),
-     subtitle:crop?hours(realHours(crop,getState().level)):"Nông sản",
-     qty:q,
-     actionText:"Gieo thêm",
-     onAction:()=>{selectCrop(id);close();},
-    });
-   });
-
-   const craftedCards=craftedEntries.map(([id,q])=>{
-    const creatureId=FEED_CREATURE_MAP[id];
-    const creature=creatureId?DB.animals.find(a=>a.id===creatureId):null;
-    const isKnit=id==="elf_sock"||id==="elf_hat";
-    const sub=isKnit?(id==="elf_hat"?"2 công gia tinh · Offer":"1 công gia tinh · Offer"):id==="insects"||id==="fish"?"Nguyên liệu đạm":creature?creature.label:"Chế phẩm";
-    return makeInvCard({
-     id,
-     visualId:id,
-     kind:creatureId?"food":"output",
-     title:label(id),
-     subtitle:sub,
-     qty:q,
-     ...(isKnit&&ctx.openElfCare?{actionText:"Dùng cho Gia tinh",onAction:()=>{close();ctx.openElfCare();}}
-      :creature?{actionText:"Đến chuồng",onAction:()=>{selectCreature(creature.id);close();}}
-      :usedIn(id).length?{actionText:"Chế biến",onAction:()=>{recipeFilter="in:"+id;show("craft");}}
-      :id==="goldfish"&&getState().creatures?.length?{actionText:"Cho bé ăn",onAction:()=>{selectCreature(getState().creatures[0].species);close();}}:{}),
-    });
-   });
-
-   const produceCards=produceEntries.map(([id,q])=>{
-    const isKeep=id.startsWith("keepsake_");
-    const cId=id.replace(/^(produce_|keepsake_)/,"");
-    const creature=DB.animals.find(a=>a.id===cId);
-    return makeInvCard({
-     id,
-     visualId:id,
-     kind:isKeep?"keepsake":"produce",
-     title:isKeep?`Kỷ vật ${creature?.label||cId}`:label(id),
-     subtitle:isKeep?"Kỷ vật":creature?.label||"Sản vật",
-     qty:q,
-     actionText:"Bộ sưu tập",
-     onAction:()=>show("collection"),
-    });
-   });
-
-   if(invFilter==="all"||invFilter==="seeds")appendSection("Túi hạt giống","VẬT TƯ GIEO TRỒNG",seedCards);
-   if(invFilter==="all"||invFilter==="crops")appendSection("Nông sản đã thu hoạch","THÀNH QUẢ MÙA VỤ",cropCards);
-   if(invFilter==="all"||invFilter==="crafted")appendSection("Khẩu phần & Nguyên liệu chế biến","BÀN THỨC ĂN",craftedCards);
-   if(invFilter==="all"||invFilter==="produce")appendSection("Sản vật sinh vật & Kỷ vật","BỘ SƯU TẬP QUÝ HIẾM",produceCards);
-
-   if(!seedCards.length&&!cropCards.length&&!craftedCards.length&&!produceCards.length){
+   if(all.length){pick(all.find(i=>i.id===invPick)||all[0]);body.append(bar);}
+   if(!all.length){
     body.append(el("div",{class:"inv-empty"},[pixelIcon("chest",3),el("strong",{text:"Kho trống"}),...(ctx.openStore?[button("Ghé Tiệm",()=>{close();ctx.openStore();},{class:"primary"})]:[])]));
    }
   },

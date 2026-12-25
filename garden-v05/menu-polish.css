@@ -1145,142 +1145,10 @@ html,body{font-family:var(--gp-body)}
 }
 
 /* ---- 8. Kho (Inventory): sculpted header, zero-clip tabs, compact pixel cards ---- */
-#gameShell #panel .inv-summary-strip{
- display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:8px 10px;
- border:2px solid #231F2E;border-radius:4px;
- background:linear-gradient(180deg,rgba(20,38,32,.88) 0%,rgba(20,38,32,.96) 100%);
- box-shadow:inset 0 1px 0 rgba(180,154,102,.26),0 2px 0 rgba(20,38,32,.68);
-}
-#gameShell #panel .inv-stat-card + .inv-stat-card{
- padding-left:14px;border-left:2px solid rgba(35,31,46,.85) !important;
- box-shadow:inset 1px 0 0 rgba(180,154,102,.2) !important;
-}
-#gameShell #panel .inv-stat-copy small{
- font:700 10px/1.1 var(--gp-body);letter-spacing:.08em;color:#A6B1AE;
-}
-#gameShell #panel .inv-stat-copy strong{
- font:700 17px/1.15 var(--gp-display);color:#F5D69A;font-variant-numeric:tabular-nums;
-}
-#gameShell #panel .inv-stat-sub{font:600 11.5px/1.2 var(--gp-body);color:#A6B1AE;font-variant-numeric:tabular-nums}
-#gameShell #panel .inv-summary-strip .inv-quick-actions{gap:5px}
-#gameShell #panel .inv-summary-strip .inv-quick-actions .icon-btn{
- width:38px;min-width:38px;height:38px;min-height:38px;border-radius:3px;
- border:2px solid #231F2E;
- background:linear-gradient(180deg,#24483F 0%,#142620 100%);
- box-shadow:inset 0 1px 0 rgba(180,154,102,.32),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
-}
 
 /* Fix «Sản vật & Kỷ ... 17» truncation on desktop by letting tabs size to content */
-#gameShell #panel .inv-filter-bar{margin:0 0 10px}
-#gameShell #panel .inv-tabs{
- display:flex;flex-wrap:nowrap;gap:5px;padding:0;overflow-x:auto;scrollbar-width:none;
-}
-#gameShell #panel .inv-tabs::-webkit-scrollbar{display:none}
-#gameShell #panel .inv-tab-btn{
- flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
- min-width:0;min-height:36px;height:36px;padding:0 10px;
- border:2px solid #231F2E;border-radius:3px;
- background:linear-gradient(180deg,#24483F 0%,#142620 100%);
- box-shadow:inset 0 1px 0 rgba(180,154,102,.28),inset 0 -2px 0 #142620,0 2px 0 #231F2E;
- color:#D6D8BF;font:700 12.5px/1 var(--gp-body);white-space:nowrap;
-}
-#gameShell #panel .inv-tab-name{overflow:visible;text-overflow:clip}
-#gameShell #panel .inv-tab-btn b{
- padding:2px 5px;border-radius:2px;
- background:rgba(35,31,46,.82);border:1px solid rgba(180,154,102,.24);
- color:#F5D69A;font:700 11px/1 var(--gp-display);font-variant-numeric:tabular-nums;
-}
-#gameShell #panel .inv-tab-btn[aria-pressed="true"]{
- border-color:#231F2E;
- background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 48%,#E7AE73 100%);
- box-shadow:inset 0 2px 0 #E8F0ED,inset 0 -2px 0 #C97952,0 2px 0 #231F2E;
- color:#231F2E;
-}
-#gameShell #panel .inv-tab-btn[aria-pressed="true"] b{
- background:rgba(35,31,46,.16);border-color:rgba(35,31,46,.24);color:#231F2E;
-}
-@media (hover:hover) and (pointer:fine){
- #gameShell #panel .inv-tab-btn:not([aria-pressed="true"]):hover{
-  border-color:#B49A66;color:#F5D69A;
- }
-}
-@media (max-width:640px){
- #gameShell #panel .inv-summary-strip{gap:10px;padding:7px 8px}
- #gameShell #panel .inv-stat-card + .inv-stat-card{padding-left:10px}
- #gameShell #panel .inv-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
- #gameShell #panel .inv-tab-btn{min-height:40px;height:40px;padding:0 4px;gap:4px}
-}
 
 /* Inventory Section Headings & Sculpted Compact Pixel Cards (outranking legacy wizard-ui.css !important) */
-#gameShell #panel .inv-section{margin-bottom:14px}
-#gameShell #panel .inv-section-head{
- margin:0 0 8px;padding:0 0 5px;border-bottom:1px solid rgba(180,154,102,.28);
-}
-#gameShell #panel .inv-section-head .journey-kicker{
- font:700 10px/1.1 var(--gp-body);letter-spacing:.08em;color:#A6B1AE;
-}
-#gameShell #panel .inv-section-head h3{margin:2px 0 0;font:700 15px/1.15 var(--gp-display);color:#F5D69A}
-#gameShell #panel .inv-section-count{
- padding:3px 7px;border-radius:3px;border:1px solid rgba(180,154,102,.38);
- background:#142620;color:#F5D69A;font:700 11px/1 var(--gp-display);font-variant-numeric:tabular-nums;
-}
-#gameShell #panel .inv-visual-grid{
- grid-template-columns:repeat(auto-fill,minmax(144px,1fr)) !important;gap:8px !important;
-}
-#gameShell #panel .inv-card{
- position:relative;padding:16px 8px 8px !important;gap:3px;
- border:2px solid #231F2E !important;border-radius:4px !important;
- background:linear-gradient(180deg,rgba(36,72,63,.76) 0%,#142620 100%) !important;
- box-shadow:inset 0 1px 0 rgba(180,154,102,.28),inset 0 -2px 0 rgba(20,38,32,.96),0 3px 0 rgba(20,38,32,.7) !important;
- transition:border-color .12s cubic-bezier(0.2,0,0,1);
-}
-@media (hover:hover) and (pointer:fine){
- #gameShell #panel .inv-card:hover{
-  border-color:#B49A66 !important;
-  box-shadow:inset 0 1px 0 rgba(245,214,154,.36),inset 0 -2px 0 rgba(20,38,32,.96),0 3px 0 rgba(20,38,32,.78) !important;
- }
-}
-#gameShell #panel .inv-card-top{
- position:absolute;top:5px;right:5px;width:auto;z-index:1;pointer-events:none;
-}
-#gameShell #panel .inv-qty-pill{
- padding:2px 6px;border:1.5px solid #231F2E;border-radius:2px;
- background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 100%);
- box-shadow:inset 0 1px 0 #E8F0ED,0 2px 0 rgba(20,38,32,.72);
- color:#231F2E;font:700 11.5px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;
-}
-#gameShell #panel .inv-art-wrap{
- width:56px;height:56px;margin:4px 0 2px;border-radius:3px;
- border:2px solid #231F2E;
- background:radial-gradient(ellipse at 50% 70%,rgba(113,147,75,.22),transparent 72%),#142620;
- box-shadow:inset 0 0 0 1px rgba(180,154,102,.26),0 2px 0 #142620;
-}
-#gameShell #panel .inv-art-wrap .visual-slot{border:0;background:none;box-shadow:none}
-#gameShell #panel .inv-item-title{
- font:700 13px/1.2 var(--gp-display);color:#F5D69A;text-shadow:0 1px 0 #231F2E;
-}
-#gameShell #panel .inv-kind-tag{
- padding:0;margin-bottom:4px;border:0;border-radius:0;background:transparent;
- color:#A6B1AE;font:600 11px/1.2 var(--gp-body);
-}
-#gameShell #panel .inv-card-action{
- width:100%;min-width:0;min-height:34px !important;height:34px;
- margin-top:auto;padding:0 8px !important;
- border:2px solid #231F2E !important;border-radius:3px !important;
- background:linear-gradient(180deg,#3F6A45 0%,#24483F 100%) !important;
- box-shadow:inset 0 1px 0 rgba(180,154,102,.38),inset 0 -2px 0 #142620,0 2px 0 #231F2E !important;
- color:#F5D69A !important;font:700 12px/1 var(--gp-body) !important;
-}
-#gameShell #panel .inv-card-action:active:not(:disabled){
- transform:translateY(2px);
- box-shadow:inset 0 1px 0 rgba(180,154,102,.32),0 1px 0 #231F2E !important;
-}
-@media (hover:hover) and (pointer:fine){
- #gameShell #panel .inv-card-action:hover:not(:disabled){
-  background:linear-gradient(180deg,#71934B 0%,#3F6A45 100%) !important;
-  border-color:#B49A66 !important;color:#E8F0ED !important;
- }
-}
 
 /* ---- 9. Xây dựng (Xây, Bố trí, Trang trí) & Sinh vật: engraved tabs, diorama decor cards, unified pixel keys ---- */
 #gameShell #panel .creature-bar{
@@ -1977,7 +1845,6 @@ html,body{font-family:var(--gp-body)}
  #gameShell :is(#panel,.store-popover) .store-cards-grid{
   grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
  }
- #gameShell #panel .inv-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:7px !important}
  #gameShell #panel .gp-tiles.decor-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  #gameShell #panel .creature-bar{flex-wrap:wrap;gap:6px;padding:6px}
  #gameShell #panel .creature-seg{flex-basis:100%}
@@ -1990,7 +1857,6 @@ html,body{font-family:var(--gp-body)}
  #gameShell :is(#panel,.store-popover) .gp-stepper{height:38px;grid-template-columns:36px minmax(0,1fr) 36px}
  #gameShell :is(#panel,.store-popover) .gp-stepper .gp-step{width:36px;min-width:36px}
  #gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action){min-height:40px;height:40px}
- #gameShell #panel .inv-card-action{min-height:40px !important;height:40px}
  #gameShell :is(#panel,.owl-letter) .creature-seg>button{min-height:44px;height:44px}
  #gameShell #panel .decor-tiles .gp-tile-actions>button{min-height:38px;height:38px}
  #gameShell #panel .decor-tiles .gp-tile-actions>button.icon-btn:not(.has-text){flex:0 0 38px;width:38px;min-width:38px}
@@ -2485,6 +2351,6 @@ dialog.orchard-brew-modal .brew-go:disabled{opacity:.48;filter:saturate(.4);curs
 @media (prefers-reduced-motion:reduce){
  dialog.orchard-shake-modal .shake-stage.is-shaking .shake-tree-img,
  dialog.orchard-shake-modal .shake-drop{animation:none}
- #gameShell .hud .hud-level,#gameShell .hud .hud-res,#gameShell .hud .next-goal,#gameShell #playDock .primary,#gameShell :is(#panel,.store-popover) .store-card.gp-tile,#gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action),#gameShell #panel .inv-card,#gameShell #panel .decor-tiles>.gp-tile,#gameShell #owlLetter .owl-quest-card.gp-tile,#gameShell .trade-sheet .trade-cell,#gameShell :is(#panel,.owl-letter) .creature-seg>button{transition:none}
+ #gameShell .hud .hud-level,#gameShell .hud .hud-res,#gameShell .hud .next-goal,#gameShell #playDock .primary,#gameShell :is(#panel,.store-popover) .store-card.gp-tile,#gameShell :is(#panel,.store-popover) :is(.store-buy-btn,.store-owned-action),#gameShell #panel .decor-tiles>.gp-tile,#gameShell #owlLetter .owl-quest-card.gp-tile,#gameShell .trade-sheet .trade-cell,#gameShell :is(#panel,.owl-letter) .creature-seg>button{transition:none}
 }
-.motion-paused #gameShell :is(#panel,.store-popover) .store-card.gp-tile,.motion-paused #gameShell #panel .inv-card,#gameShell #panel .decor-tiles>.gp-tile,.motion-paused #gameShell #owlLetter .owl-quest-card.gp-tile,.motion-paused #gameShell .trade-sheet .trade-cell{transition:none}
+.motion-paused #gameShell :is(#panel,.store-popover) .store-card.gp-tile,#gameShell #panel .decor-tiles>.gp-tile,.motion-paused #gameShell #owlLetter .owl-quest-card.gp-tile,.motion-paused #gameShell .trade-sheet .trade-cell{transition:none}
