@@ -1,6 +1,6 @@
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.23';
-import {$,el,icon,visualItemIcon} from './ui-utils.mjs?v=27.1.23';
-import {V24_ART} from './v24-visuals.mjs?v=27.1.23';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.24';
+import {$,el,icon,visualItemIcon} from './ui-utils.mjs?v=27.1.24';
+import {V24_ART} from './v24-visuals.mjs?v=27.1.24';
 
 export function setupGardenControls({items,getWeather}){
  const labels={sowTool:'Gieo hạt',harvestTool:'Gặt tất cả cây chín',creatureTool:'Nuôi sinh vật',craftTool:'Chế biến',buildTool:'Xây dựng & Trang trí'};

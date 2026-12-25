@@ -1,5 +1,5 @@
-import {$,el,button,icon,duration,num,visualItemIcon} from './ui-utils.mjs?v=27.1.23';
-import {setAction,pixelIcon,ICONS} from './pixel-icons.mjs?v=27.1.23';
+import {$,el,button,icon,duration,num,visualItemIcon} from './ui-utils.mjs?v=27.1.24';
+import {setAction,pixelIcon,ICONS} from './pixel-icons.mjs?v=27.1.24';
 
 // A species whose sprite has not shipped yet (phase 2 before the creatures-art-2 merge) shows the paw icon.
 export const petIcon=(items,id,size)=>{const w=icon(items,id,3,size);if(w.classList?.contains('is-art-missing'))w.append(pixelIcon(ICONS.paw?'paw':'pen',Math.max(1,Math.floor(size/16))));return w;};
@@ -97,28 +97,48 @@ export function renderPetCareButtons(items,supplies={}) {
 }
 
 export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null,getFavourite=()=>null,getFoodAction=()=>null,getState,getSpecies,getNow,getReady,onSelect,onHelp}) {
- let group='owned',lastPortrait='',previousOwned=false,lastFavourite='';
+ // `picked`: the row under the animals is one pet's, not the whole herd's. `queue`: pets tapped while a meal was on its way.
+ let group='owned',lastPortrait='',previousOwned=false,lastFavourite='',picked=false,timer=0;
+ const queue=[],viewOf=id=>petControlState({E,state:getState(),species:id,now:getNow(),ready:getReady()});
  const favSlot=el('span',{class:'pet-favourite-slot',hidden:true});
  $('petPortrait')?.parentElement?.append(favSlot);
  const entries=new Map(), tray=$('creatureTray');
  for(const config of E.DB.animals) {
   const name=el('span',{class:'pet-card-name',text:config.label});
   const badge=el('span',{class:'pet-card-state'});
-  const control=button('',()=>onSelect(config.id),{'data-id':config.id,class:'pet-card','aria-pressed':'false'});
-  control.append(petIcon(items,config.id,30),el('span',{class:'pet-card-copy'},[name,badge]));
+  const control=button('',()=>tap(config.id),{'data-id':config.id,class:'pet-card','aria-pressed':'false'});
+  control.append(petIcon(items,config.id,40),el('span',{class:'pet-card-copy'},[name,badge]));
   tray.append(control);entries.set(config.id,{control,badge});
  }
+ /** One tap feeds a hungry pet or takes its gift; on any other pet it opens that pet's row, and a second tap folds it. */
+ function tap(id) {
+  const again=picked&&id===getSpecies();
+  onSelect(id);
+  const view=viewOf(id);
+  if(view.animal&&view.command){if(view.canAct)$(view.phase==='ready'?'claimAnimalButton':'feedButton').click();else if(!queue.includes(id))queue.push(id);}
+  else if(again){picked=false;refresh();}
+ }
+ function nextInQueue() {
+  timer=0;
+  if(!tray.getClientRects().length)queue.length=0; // the tray was folded: onSelect would open it again
+  else if(queue.length&&getReady())tap(queue.shift());
+ }
+ /** Gifts and hungry pets first. Only when the tray opens: a tile never moves from under the finger. */
+ function arrange() {
+  const rank={ready:0,hungry:1,'no-food':2};
+  tray.append(...E.DB.animals.map(c=>[rank[viewOf(c.id).phase]??3,entries.get(c.id).control]).sort((a,b)=>a[0]-b[0]).map(row=>row[1]));
+ }
  function chooseGroup(next) {
-  group=next;
+  group=next;picked=false;
   const state=getState(),owned=new Set(state.creatures.map(a=>a.species));
   const choices=E.DB.animals.filter(c=>owned.has(c.id)===(group==='owned'));
-  if(choices.length&&!choices.some(c=>c.id===getSpecies()))onSelect(choices[0].id);
-  else refresh();
+  if(choices.length&&!choices.some(c=>c.id===getSpecies())){onSelect(choices[0].id);picked=false;}
+  refresh();
  }
  $('petOwnedTab').onclick=()=>chooseGroup('owned');
  $('petAdoptTab').onclick=()=>chooseGroup('adopt');
  $('petHelp').onclick=()=>{
-  const view=petControlState({E,state:getState(),species:getSpecies(),now:getNow(),ready:getReady()});
+  const view=viewOf(getSpecies());
   if(view.help)onHelp(view.help,view);
  };
  function refresh() {
@@ -130,22 +150,25 @@ export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null
   $('petOwnedTab').textContent=`Đang nuôi ${state.creatures.length}`;
   $('petOwnedTab').setAttribute('aria-pressed',group==='owned');
   $('petAdoptTab').setAttribute('aria-pressed',group==='adopt');
-  $('petHousing').textContent=`${view.housed}/${view.capacity} chỗ`;
   const owned=new Set(state.creatures.map(a=>a.species));
-  let visible=0;
+  let visible=0,hungry=0,gifts=0;
   for(const [id,{control,badge}] of entries) {
-   const item=petControlState({E,state,species:id,now:getNow(),ready:getReady()});
+   const item=viewOf(id);
+   if(item.animal){if(item.phase==='ready')gifts++;else if(item.phase!=='eating')hungry++;}
    control.hidden=owned.has(id)!==(group==='owned')||(E.POND_SPECIES?.has(id)&&state.level<130); // pond species from level 130
    if(!control.hidden)visible++;
-   control.setAttribute('aria-pressed',id===species);
+   control.setAttribute('aria-pressed',picked&&id===species);
+   control.classList.toggle('is-waiting',queue.includes(id));
    control.dataset.phase=item.phase;
-   badge.textContent=id===species?'':item.phase==='eating'?duration(item.remaining):item.badge;
+   badge.textContent=item.phase==='eating'?duration(item.remaining):item.phase==='ready'?'Quà':item.animal?'':item.badge;
    control.setAttribute('aria-label',`${item.config.label} · ${item.badge}${item.phase==='eating'?' · còn '+duration(item.remaining):''}`);
   }
   $('petEmpty').hidden=visible>0;
   $('petEmpty').textContent=group==='owned'?'Chưa có pet. Chọn “Đón thêm” để đón bé đầu tiên.':'Con đã đón đủ các loài hiện có.';
+  $('petHousing').textContent=group==='adopt'?`${view.housed}/${view.capacity} chỗ`:gifts?`${gifts} con có quà`:hungry?`${hungry} con đói`:'Đàn no rồi';
   // An empty tab has no selected animal; leave its tabs and explanation available.
-  $('petDetail').hidden=!visible;
+  $('petFoot').hidden=picked&&visible>0;
+  $('petDetail').hidden=!picked||!visible;
   $('petCareTools').hidden=!visible||!animal;
   if(!visible)return;
   if(lastPortrait!==species){$('petPortrait').replaceChildren(petIcon(items,species,40));lastPortrait=species;}
@@ -186,14 +209,15 @@ export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null
   const food=view.help==='food'?getFoodAction(view):null;
   $('petHelp').textContent=food?.label||{food:'Mua thức ăn',build:'Xây chuồng',pond:'Đào ao',roadmap:'Xem cấp mở'}[view.help]||'';
   $('petHelp').disabled=Boolean(food?.disabled)||(food&&!food.store&&!getReady());
+  if(queue.length&&getReady())timer||=setTimeout(nextInQueue);
  }
  function select(id) {
   group=getState().creatures.some(a=>a.species===id)?'owned':'adopt';
-  previousOwned=group==='owned';refresh();
+  previousOwned=group==='owned';picked=true;refresh();
  }
  function open() {
   const state=getState(),id=openingPetSpecies({E,state,species:getSpecies(),now:getNow()});
-  select(id);onSelect(id);
+  queue.length=0;arrange();onSelect(id);picked=false;refresh();
  }
  return {refresh,select,open};
 }

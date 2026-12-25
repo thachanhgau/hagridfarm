@@ -1,4 +1,4 @@
-// Màn chính gọn (đại tu 24/12/2026, Đợt 5, phương án A): số nút, phần bị che, cỡ nút và số lần chạm bệ hạ đã duyệt.
+// Màn chính cổ điển (bệ hạ chọn 25/12/2026): Floo ở dock, nút hay dùng bên phải và góc trái dưới; phần bị che, cỡ nút, số lần chạm.
 // Phần đo cần Chrome và Playwright, thiếu thì bỏ qua. In số đo: DO=1 node --test main-screen.test.mjs · lưu ảnh: ANH=<thư mục>.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -41,7 +41,7 @@ const serve = () => new Promise(done => {
 
 // Buttons on screen, how much of the garden they cover, the smallest one, and every overflow or overlap.
 const measure = () => {
- const tray = e => e.closest('.sow-seeds'), name = e => e.id || e.dataset.id || e.textContent;
+ const tray = e => e.closest('.sow-seeds, .pet-care-tools'), name = e => e.id || e.dataset.id || e.textContent;
  const shown = [...document.querySelectorAll('button')].map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => {
   const k = tray(e)?.getBoundingClientRect();
   return r.width > 1 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight && e.checkVisibility({visibilityProperty: true}) && (!k || r.left < k.right - 1 && r.right > k.left + 1);
@@ -60,8 +60,10 @@ const measure = () => {
 };
 // Every old job and where it is now (docs/plans/2026-12-24-hagrid-dai-tu/giao-dien/README.md, HPVNN): taps from the resting screen.
 const JOBS = {
- 'một chạm': [[], '#levelButton #suppliesButton #nextGoal #sowTool #harvestTool #creatureTool #craftTool #buildTool'],
- 'Thêm': [['#menuButton'], '#pondTool #orchardTool #plotsButton #inventoryButton #shopButton #tradeButton #elvesButton #skillsButton #missionButton #workButton #dutyButton #owlMailButton #eventButton #tourButton #postcardButton #endgameButton #sceneryButton #renameButton #guideButton #settingsButton #acpButton #zoomOut #homeCamera #zoomIn'],
+ 'một chạm': [[], '#levelButton #suppliesButton #nextGoal #sowTool #harvestTool #creatureTool #craftTool #buildTool #menuButton #shopButton #inventoryButton #missionButton #eventButton #owlMailButton #pondTool #orchardTool'],
+ 'Vườn': [['#menuButton'], '#plotsButton #elvesButton #skillsButton #workButton #dutyButton #endgameButton #sceneryButton #renameButton'],
+ 'Bạn bè': [['#menuButton', '[data-tab=friends]'], '#tourButton #postcardButton #tradeButton'],
+ 'Khác': [['#menuButton', '[data-tab=other]'], '#zoomOut #homeCamera #zoomIn #guideButton #settingsButton'],
  'Gieo': [['#sowTool'], '[data-id=pumpkin] #replantButton #seedOptionsButton #plantButton #fillPlotButton #plantAllButton'],
  'Cách gieo': [['#sowTool', '#seedOptionsButton'], '#directionButtons>button #lineButtons>button #sowCountButtons>button'],
 };
@@ -98,11 +100,15 @@ test('the main screen stays light at 375, 360 and 1280 px', {skip: !chromium && 
     if (cover) assert.ok(d.che < cover, `${at}: che ${d.che}%`);
    };
    const rest = () => page.evaluate(() => { document.getElementById('seedOptions').close(); if (document.body.dataset.slot === 'more') document.getElementById('closeMore').click(); else document.querySelector('.tray-done').click(); });
-   await look('ngam', 12, 25);
+   await look('ngam', 19, 25);
+   assert.deepEqual(await page.evaluate(() => {
+    const at = id => document.getElementById(id).getBoundingClientRect(), dock = at('mainBar').top;
+    return {phai: ['shopButton', 'inventoryButton', 'missionButton', 'eventButton', 'owlMailButton'].every(id => innerWidth - at(id).right < 20 && at(id).bottom < dock), trai: ['pondTool', 'orchardTool'].every(id => at(id).left < 20 && at(id).bottom < dock && at(id).top > innerHeight / 2), floo: document.getElementById('flooTool').closest('nav').id};
+   }), {phai: true, trai: true, floo: 'mainBar'}, `${width}: chỗ các nút`);
    for (const [group, [taps, jobs]] of Object.entries(JOBS)) {
     for (const tap of taps) await page.click(tap);
     for (const job of jobs.split(' ')) assert.ok(await seen(job), `${width}: ${job} sau ${taps.length + 1} chạm (${group})`);
-    if (group === 'Thêm') await look('them');
+    if (taps[0] === '#menuButton') await look(group, 16, 40);
     if (group === 'Gieo') await look('gieo', phone ? 12 : 24, 25);
     await rest();
    }
@@ -111,13 +117,14 @@ test('the main screen stays light at 375, 360 and 1280 px', {skip: !chromium && 
     if (!await seen('#' + tool)) await page.click('#menuButton');
     await page.click('#' + tool); assert.ok(await seen('#' + dock) && !await seen('#mainBar'), `${width}: ${tool}`);
     if (tool === 'creatureTool') {
-     // The two pet tabs once shrank to a few pixels behind the buttons beside them.
-     if (process.env.ANH) await page.screenshot({path: join(process.env.ANH, `${width}-nuoi.png`)});
-     assert.deepEqual(await page.evaluate(() => {
-      const top = document.querySelector('.pet-top').getBoundingClientRect(), boxes = [...document.querySelectorAll('.pet-top button, #petHousing')].filter(e => e.checkVisibility()).map(e => [e, e.getBoundingClientRect()]);
-      return boxes.filter(([e, r]) => r.width < 40 || e.scrollWidth > e.clientWidth + 1 && e.tagName === 'BUTTON' || r.left < top.left - 1 || r.right > top.right + 1
-       || boxes.some(([f, q]) => f !== e && r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1)).map(([e]) => e.textContent);
-     }), [], `${width}: hàng đầu khay Nuôi`);
+     // One tap on a hungry pet feeds it; the row under the herd turns to that pet and never changes the tray's height.
+     await look('nuoi', 40, 40);
+     const tray = () => page.evaluate(() => ({cao: Math.round(document.getElementById('playDock').getBoundingClientRect().height), doi: document.querySelectorAll('.pet-card:not([hidden]):is([data-phase=hungry],[data-phase=ready])').length, dong: ['petFoot', 'petDetail'].find(id => document.getElementById(id).checkVisibility())}));
+     const before = await tray(); assert.ok(before.doi > 1 && before.dong === 'petFoot', JSON.stringify(before));
+     await page.evaluate(() => [...document.querySelectorAll('.pet-card:not([hidden]):is([data-phase=hungry],[data-phase=ready])')].slice(0, 2).forEach(tile => tile.click())); // the second waits for the first
+     await page.waitForFunction(n => document.querySelectorAll('.pet-card:not([hidden])[data-phase=eating]').length >= n, 2);
+     await look('nuoi mot con', 40, 40);
+     const after = await tray(); assert.deepEqual([after.cao, after.dong], [before.cao, 'petDetail'], `${width}: hàng dưới đàn thú`); assert.ok(after.doi < before.doi, `${width}: chạm là cho ăn`);
     }
     await page.click('#trayDone'); assert.ok(await seen('#mainBar') && !await seen('#playDock'), `${width}: Xong ${tool}`);
    }

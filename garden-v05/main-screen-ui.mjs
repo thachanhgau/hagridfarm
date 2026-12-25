@@ -1,8 +1,4 @@
-import {$} from './ui-utils.mjs?v=27.1.23';
-
-// What wants a look inside «Thêm»: its button on the bar carries the red dot for all of them.
-const NEWS='#missionButton.has-claimable:not([hidden]),#eventButton.has-claimable,#owlMailButton:not(.mail-read),'
- +'#pondTool:not([hidden]) #pondReady:not([hidden]),#orchardTool:not([hidden]) #orchardReady.is-ripe:not([hidden])';
+import {$} from './ui-utils.mjs?v=27.1.24';
 
 /** The first of these buttons that is on screen, else the first one. */
 export const firstShown=(...ids)=>ids.map($).find(n=>n?.getClientRects().length)||$(ids[0]);
@@ -16,11 +12,12 @@ export function openLine(plot,direction,lines,count,now,E,from=0){
  return -1;
 }
 
-/** One thing at the bottom of the screen at a time: the bar, a tray, or the «Thêm» sheet. */
+/** One thing at the bottom of the screen at a time: the bar (with the round buttons beside it), a tray, or «Thêm». */
 export function setupMainScreen(){
  const parts={garden:$('mainBar'),tray:$('playDock'),more:$('moreSheet')},sheet=parts.more,menu=$('menuButton');
  function show(next){
   for(const [name,node]of Object.entries(parts))node.hidden=name!==next;
+  $('sideBar').hidden=$('placeBar').hidden=next!=='garden';
   document.body.dataset.slot=next;menu.setAttribute('aria-expanded',String(next==='more'));
  }
  function foldMore(){
@@ -28,12 +25,18 @@ export function setupMainScreen(){
   show('garden');menu.focus({preventScroll:true}); // what a tile opens gives the focus back to «Thêm»
   return true;
  }
- menu.onclick=()=>{show('more');$('closeMore').focus({preventScroll:true});};
+ function group(name){
+  for(const tab of sheet.querySelectorAll('[data-tab]'))tab.setAttribute('aria-pressed',String(tab.dataset.tab===name));
+  for(const grid of sheet.querySelectorAll('[data-group]'))grid.classList.toggle('is-off',grid.dataset.group!==name); // still laid out: the sheet keeps its height
+ }
+ menu.onclick=()=>{group('garden');show('more');$('closeMore').focus({preventScroll:true});};
  $('closeMore').onclick=foldMore;
- sheet.querySelector('.more-grid').addEventListener('click',event=>{if(event.target.closest('button'))foldMore();},true);
+ sheet.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(button?.dataset.tab)group(button.dataset.tab);
+  else if(button?.closest('.more-grid')&&!('stay'in button.dataset))foldMore();
+ },true);
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&foldMore())event.preventDefault();});
- const news=()=>menu.classList.toggle('has-news',Boolean(sheet.querySelector(NEWS)));
- new MutationObserver(news).observe(sheet,{subtree:true,attributes:true,attributeFilter:['class','hidden']});news();
  show('garden');
  return {show,foldMore,top:()=>Object.values(parts).map(n=>n.getBoundingClientRect()).find(r=>r.height)?.top??innerHeight};
 }

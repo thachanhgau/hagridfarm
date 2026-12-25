@@ -109,6 +109,6 @@
 .profile-keepsakes .px-icon{width:32px;height:32px}
 /* A panel or dialog open mid-tutorial: the skip chip steps aside with Hagrid's line (mobile-game.mjs tutorialCovered). */
 .tutorial-covered .tutorial-skip{visibility:hidden}
-.touring :is(#playDock,#mainBar,#moreSheet){display:none}
+.touring :is(#playDock,#mainBar,#sideBar,#placeBar,#moreSheet){display:none}
 /* Before the wallet answers, `state` is a level-1 placeholder: no «Cấp 1», 0 nước or level-1 goal for a level-500 member (audit 19/11/2026). */
 #gameShell.wallet-waiting :is(#levelValue,#xpText,#suppliesButton b,#nextGoal){visibility:hidden}

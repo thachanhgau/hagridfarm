@@ -207,29 +207,6 @@ html,body{font-family:var(--gp-body)}
 }
 
 /* Synchronize Nuôi, Hồ & Vườn cây with the same refined craft (keeping compact layouts intact) */
-#gameShell #playDock #creatureDock .pet-tabs{
- border:2px solid #231F2E;border-radius:4px;background:#142620;
- box-shadow:inset 0 2px 0 rgba(20,38,32,.95);
-}
-#gameShell #playDock #creatureDock .pet-tabs button[aria-pressed=true]{
- border-radius:2px;background:#FFC36B;color:#231F2E;
- box-shadow:inset 0 2px 0 #F5D69A,inset 0 -2px 0 #ED8A45;
-}
-#gameShell #playDock #creatureDock #careAllButton,#gameShell #playDock #creatureDock #petHelp{
- border:2px solid #231F2E;border-radius:3px;background:#24483F;
- box-shadow:inset 0 2px 0 rgba(180,154,102,.32),inset 0 -2px 0 #142620;
-}
-#gameShell #playDock #creatureDock .pet-card{
- border:2px solid #231F2E;border-radius:3px;background:#24483F;
- box-shadow:inset 0 2px 0 rgba(63,106,69,.45),inset 0 -2px 0 #142620;
-}
-#gameShell #playDock #creatureDock .pet-card[aria-pressed=true]{
- border-color:#FFC36B;background:#3F6A45;box-shadow:inset 0 0 0 1px #F5D69A;
-}
-#gameShell #playDock #creatureDock #petPortrait{
- border:2px solid #B49A66;border-radius:3px;background:#142620;
- box-shadow:inset 0 0 0 1px #231F2E;
-}
 #gameShell #playDock #creatureDock #petProgress{
  -webkit-appearance:none;appearance:none;height:5px;border:1px solid #231F2E;border-radius:0;background:#142620;overflow:hidden;
 }

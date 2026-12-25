@@ -1,10 +1,10 @@
 // «Sổ Việc Rừng Cấm» (plan 24/12/2026 §4; server functions/games/garden-book-core.js): the tab «Sổ Việc» of the mission
 // dialog. The server owns every count, price and text; this draws snapshot.book and sends {action:'book', op, task|chapter}.
 // Loaded on the first snapshot that carries a book. The server's `swap` is drop + take in one: the tab has the two buttons.
-import {el, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.23';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.23';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.23';
-import {BOOK_ART, BOOK_ICONS} from './book-art.mjs?v=27.1.23';
+import {el, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.24';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.24';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.24';
+import {BOOK_ART, BOOK_ICONS} from './book-art.mjs?v=27.1.24';
 
 const CHAPTERS = 5, PER_CHAPTER = 10, ARM_MS = 6000;
 const SIZES = Object.freeze({nhe: 'Nhẹ', vua: 'Vừa', nang: 'Nặng'});

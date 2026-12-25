@@ -1,28 +1,43 @@
-/* Màn chính: hàng trên, thanh dưới đáy, khay gieo, tấm «Thêm» (đại tu 24/12/2026, Đợt 5, phương án A).
-   Dưới đáy mỗi lúc chỉ có một thứ (main-screen-ui.mjs): thanh, một khay, hoặc tấm «Thêm». */
+/* Màn chính cổ điển (bệ hạ chọn 25/12/2026): thanh dưới đáy có Floo, nút tròn hay dùng dọc bên phải, Hồ và Vườn cây ở góc
+   trái dưới, khay gieo, tấm «Thêm» ba ngăn. Dưới đáy mỗi lúc chỉ có một thứ (main-screen-ui.mjs). */
 #gameShell{--ms-ink:#231F2E;--ms-dark:#142620;--ms-leaf:#24483F;--ms-brass:#B49A66;--ms-cream:#F5D69A;--ms-gold:#FFC36B;--ms-tile:#0a171266;
- --ms-side:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));--ms-bottom:max(10px,env(safe-area-inset-bottom))}
-#mainBar[hidden],#moreSheet[hidden],#playDock[hidden],#plantDock[hidden]{display:none}
-#mainBar,#moreSheet,#plantDock{border:2px solid var(--ms-brass);border-radius:6px;background:linear-gradient(var(--ms-leaf),var(--ms-dark));
- box-shadow:0 0 0 2px var(--ms-ink),inset 0 2px #f5d69a42,inset 0 -3px var(--ms-dark),0 6px 18px #14262099}
-#mainBar,#moreSheet{position:absolute;z-index:5;left:var(--ms-side);right:var(--ms-side);bottom:var(--ms-bottom);margin:0 auto}
-#mainBar button,#moreSheet button,#plantDock button{position:relative;margin:0;border:0;background:none;box-shadow:none;color:var(--ms-cream);
- font:700 11px/1.2 var(--gp-body,"Be Vietnam Pro",sans-serif);white-space:nowrap;text-shadow:none;transform:none;filter:none;animation:none}
-#mainBar button[hidden],#moreSheet button[hidden],#plantDock [hidden]{display:none}
-#mainBar button:focus-visible,#moreSheet button:focus-visible,#plantDock button:focus-visible{outline:2px solid #fff0c2;outline-offset:-2px}
-#mainBar .px-icon,#moreSheet .px-icon,#plantDock .px-icon{flex:none;image-rendering:pixelated}
-#mainBar b,#moreSheet b{position:absolute;top:3px;right:4px;padding:1px 4px;border-radius:0;background:var(--ms-gold);color:var(--ms-ink);font-size:10px;line-height:13px}
-#mainBar b[hidden],#moreSheet b:is([hidden],:empty){display:none}
-#gameShell .news-dot{display:none;position:absolute;top:5px;left:calc(50% + 10px);width:10px;height:10px;background:#C75B4B;border:2px solid var(--ms-ink);box-shadow:0 0 0 1px var(--ms-cream)}
-#gameShell :is(#menuButton.has-news,.has-claimable,#owlMailButton:not(.mail-read))>.news-dot{display:block}
+ --ms-side:max(8px,var(--host-inset-left,env(safe-area-inset-left)),var(--host-inset-right,env(safe-area-inset-right)));--ms-bottom:max(10px,var(--host-inset-bottom,env(safe-area-inset-bottom)));
+ --ms-round:radial-gradient(circle at 32% 26%,#3F6A45,#24483F 58%,#142620)}
+:is(#mainBar,#moreSheet,#playDock,#plantDock,#sideBar,#placeBar)[hidden]{display:none}
+/* Khung gỗ rừng: viền đồng, bốn đinh, sọc mờ. */
+#gameShell :is(.rail,#plantDock,#playDock.pet-mode){border:2px solid var(--ms-brass);border-radius:4px;box-shadow:0 0 0 2px var(--ms-ink),inset 0 2px #f5d69a42,inset 0 -3px var(--ms-dark),0 4px #142620eb,0 10px 24px #14262099;
+ background:linear-gradient(var(--ms-cream),var(--ms-brass)) 4px 4px/4px 4px no-repeat,linear-gradient(var(--ms-cream),var(--ms-brass)) calc(100% - 4px) 4px/4px 4px no-repeat,
+  linear-gradient(var(--ms-brass),#735044) 4px calc(100% - 4px)/4px 4px no-repeat,linear-gradient(var(--ms-brass),#735044) calc(100% - 4px) calc(100% - 4px)/4px 4px no-repeat,
+  repeating-linear-gradient(0deg,#f5d69a08 0 1px,transparent 1px 4px),linear-gradient(var(--ms-leaf),var(--ms-dark))}
+#gameShell .rail{position:absolute;z-index:5;left:var(--ms-side);right:var(--ms-side);bottom:var(--ms-bottom);margin:0 auto;box-sizing:border-box}
+:is(#mainBar,#moreSheet,#plantDock,.side-bar) button{position:relative;margin:0;border:0;background:none;box-shadow:none;color:#E9DDBB;
+ font:700 11px/1.2 var(--gp-body,"Be Vietnam Pro",sans-serif);white-space:nowrap;text-shadow:0 1px var(--ms-ink);transform:none;filter:none;animation:none}
+:is(#mainBar,#moreSheet,.side-bar) button[hidden],#plantDock [hidden]{display:none}
+:is(#mainBar,#moreSheet,#plantDock,.side-bar) button:focus-visible{outline:2px solid #fff0c2;outline-offset:-2px}
+:is(#mainBar,#moreSheet,#plantDock,.side-bar) .px-icon{flex:none;image-rendering:pixelated}
+:is(#mainBar,#moreSheet,.side-bar) button>b{position:absolute;z-index:2;top:1px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 3px;box-sizing:border-box;border:2px solid var(--ms-ink);border-radius:0;background:var(--ms-gold);color:var(--ms-ink);
+ font-size:11px;line-height:14px;text-align:center;text-shadow:none;box-shadow:inset 0 1px #E8F0ED,0 2px var(--ms-dark)}
+:is(#mainBar,#moreSheet,.side-bar) button>b:is([hidden],:empty){display:none}
+#gameShell .news-dot{display:none;position:absolute;top:0;right:0;width:12px;height:12px;box-sizing:border-box;background:#C75B4B;border:2px solid var(--ms-cream);box-shadow:0 0 0 1px var(--ms-ink)}
+#gameShell :is(.has-claimable,#owlMailButton:not(.mail-read))>.news-dot{display:block}
 
-/* Thanh dưới đáy */
-#mainBar{display:flex;height:64px;max-width:520px}
-#mainBar button{flex:1 1 0;min-width:44px;height:100%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-#mainBar button+button::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:#f5d69a1f}
+/* Thanh dưới đáy: mỗi việc một hình thoi, Gặt sáng vàng khi có cây chín. */
+#mainBar{display:flex;height:70px;max-width:540px;padding:4px 6px}
+#mainBar button{flex:1 1 0;min-width:44px;height:100%;padding:0 0 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+#mainBar button::before,#moreSheet .more-grid button::before{content:"";position:absolute;top:0;left:50%;width:40px;height:40px;margin-left:-20px;background:var(--mp-dia-idle) center/contain no-repeat;image-rendering:pixelated}
+#mainBar :is(.px-icon,.bar-art),#moreSheet .more-grid .px-icon{position:relative;filter:drop-shadow(0 2px #142620d9)}
 #mainBar .bar-art{display:grid;place-items:center;width:32px;height:32px}
-#mainBar .is-idle{color:#A6B1AE}
-#mainBar .is-idle .px-icon{opacity:.55}
+#mainBar #harvestTool:not(.is-idle){color:var(--ms-gold)}
+#mainBar #harvestTool:not(.is-idle)::before{background-image:var(--mp-dia-active)}
+
+/* Nút tròn viền đồng: cột phải hay dùng, góc trái dưới là Hồ và Vườn cây. */
+.side-bar{position:absolute;z-index:4;right:var(--ms-side);bottom:calc(var(--ms-bottom) + 80px);display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.side-bar.is-left{right:auto;left:var(--ms-side)}
+.side-bar button{width:48px;height:48px;padding:0;display:grid;justify-items:center;align-content:center;pointer-events:auto}
+.side-bar button>.px-icon{box-sizing:content-box;padding:5px;border:2px solid var(--ms-brass);border-radius:50%;background:var(--ms-round);box-shadow:0 0 0 2px var(--ms-ink),inset 0 2px #f5d69a61,inset 0 -3px var(--ms-dark),0 3px #142620eb,0 6px 14px #1426208c}
+.side-bar button:active>.px-icon{transform:translateY(2px)}
+.side-bar button>span{display:none}
+:is(#sideBar,#placeBar) button>b{left:auto;right:0}
 
 /* Khay gieo. Các khay khác giữ mặt của mình, chỉ thêm nút «Xong» ở góc. */
 #gameShell #playDock[data-tray=plant]{width:min(760px,calc(100% - 16px));max-width:none}
@@ -50,33 +65,43 @@
 #rowNote{display:flex;gap:6px;margin:0;padding:2px 4px 0;color:var(--ms-cream);font:700 12px/1.3 var(--gp-body,"Be Vietnam Pro",sans-serif)}
 #rowNote #seedName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #rowNote #seedTime{flex:none;font-weight:500}
-#trayDone{position:absolute;z-index:2;right:10px;bottom:100%;height:44px;min-width:72px;margin:0;padding:0 14px;border:2px solid var(--ms-brass);border-bottom:0;border-radius:6px 6px 0 0;
- background:var(--ms-leaf);box-shadow:0 0 0 2px var(--ms-ink);color:var(--ms-cream);font:700 12px/1 var(--gp-body,"Be Vietnam Pro",sans-serif)}
-#trayDone[hidden]{display:none}
+/* «Xong» của các khay khác: ô đỏ ở góc phải; khay Nuôi có chỗ sẵn cạnh hai ngăn. */
+#gameShell #trayDone{position:absolute;z-index:2;right:0;bottom:calc(100% + 6px)}
+#gameShell .pet-mode #trayDone{right:12px;top:12px;bottom:auto}
+#gameShell #trayDone[hidden]{display:none}
 
-/* Tấm «Thêm» */
-#moreSheet{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:560px;padding:8px}
-#moreSheet .more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#moreSheet .more-grid button{height:64px;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:4px;background:var(--ms-tile)}
+/* Tấm «Thêm»: ba ngăn, mỗi lúc một ngăn, ngăn nào cũng cao bằng nhau. */
+#moreSheet{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:540px;padding:12px}
+#moreSheet .more-head{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}
+#gameShell .rail-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:48px;box-sizing:border-box;border:2px solid var(--ms-ink);border-radius:4px;background:var(--ms-dark);box-shadow:none}
+#gameShell .rail-tabs button{min-width:0;min-height:0;height:44px;margin:0;padding:0;border:0;border-radius:2px;background:none;box-shadow:none;color:#E9DDBB;font:700 14px/1 var(--gp-body,"Be Vietnam Pro",sans-serif);text-shadow:none}
+#gameShell .rail-tabs button[aria-pressed=true]{background:var(--ms-gold);color:var(--ms-ink);box-shadow:inset 0 2px var(--ms-cream),inset 0 -2px #ED8A45}
+#gameShell .rail-close{width:48px;height:48px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;box-sizing:border-box;border:2px solid var(--ms-ink);border-radius:4px;background:linear-gradient(#a5443a,#7c2f2d);box-shadow:inset 0 2px #d9826a,inset 0 -2px #5a2226}
+#moreSheet .more-groups{display:grid}
+#moreSheet .more-grid{grid-area:1/1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px;align-content:center}
+#moreSheet .more-grid:not([data-group=garden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+#moreSheet .is-off{visibility:hidden}
+#moreSheet .more-grid button{height:74px;padding:10px 0 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:12px}
+#moreSheet .more-grid button::before{width:52px;height:52px;margin-left:-26px}
 #moreSheet .more-grid button:disabled{opacity:.5}
-#moreSheet .more-grid b{top:4px}
-#moreSheet .news-dot{top:6px;left:calc(50% + 12px)}
-#moreSheet .more-row{display:flex;gap:6px}
-#moreSheet .more-row button{flex:1;height:44px;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:4px;background:var(--ms-tile)}
-#moreSheet .more-row .px-icon{width:24px;height:24px}
-#moreSheet .more-row button:disabled{opacity:.5}
-#moreSheet .more-row .more-close{flex:0 0 72px;background:#8B4A3F}
+#moreSheet .more-grid button>b{left:auto;right:4px}
 
-@media (hover:hover){#mainBar button:hover,#moreSheet .more-grid button:hover,#moreSheet .more-row button:hover:not(.more-close,:disabled),#sowRow button:hover:not(.primary,:disabled),#seedTray button:hover:not([aria-pressed=true],:disabled){background-color:#f5d69a1f}}
-@media (max-width:370px){#sowRow button.primary .px-icon{display:none}#moreSheet .more-row button{padding:0 2px}#moreSheet .more-row .px-icon{width:16px;height:16px}#moreSheet .more-row .more-close{flex-basis:56px}}
+@media (hover:hover){#mainBar button:hover::before,#moreSheet .more-grid button:hover:not(:disabled)::before{background-image:var(--mp-dia-hover)}.side-bar button:hover>.px-icon{border-color:var(--ms-cream)}
+ #sowRow button:hover:not(.primary,:disabled),#seedTray button:hover:not([aria-pressed=true],:disabled){background-color:#f5d69a1f}}
+@media (max-width:370px){#sowRow button.primary .px-icon{display:none}}
+@media (max-width:480px){body .guide-card{width:min(320px,calc(100vw - 136px))}}
 @media (min-width:600px){
  #gameShell #playDock[data-tray=plant]:has(>.is-care){width:min(720px,calc(100% - 16px))}
  #plantDock.is-care #sowRow{flex-wrap:nowrap}
- #mainBar button,#moreSheet button,#plantDock button{font-size:12px}
+ :is(#mainBar,#plantDock) button{font-size:12px}
  #seedTray button{font-size:10px}
  #mainBar button{min-width:72px}
  #sowRow button{min-width:72px;padding:0 8px}
  #sowRow button.primary{flex:0 0 150px}
+ .side-bar button{width:64px;height:66px;gap:5px}
+ .side-bar button>span{display:block;text-shadow:0 1px var(--ms-ink),1px 0 var(--ms-ink),-1px 0 var(--ms-ink),0 -1px var(--ms-ink),0 2px 4px var(--ms-ink)}
+ #gameShell .side-bar .news-dot,:is(#sideBar,#placeBar) button>b{right:6px}
 }
-/* Điện thoại nằm ngang: tấm «Thêm» trải ngang cho vừa bề cao. */
-@media (max-height:450px){#moreSheet{max-width:760px}#moreSheet .more-grid{grid-template-columns:repeat(7,minmax(0,1fr))}#moreSheet .more-grid button{height:56px}}
+/* Điện thoại nằm ngang: ngăn trải một hàng, cột nút sát lại. */
+@media (max-height:450px){#moreSheet{max-width:760px}#moreSheet .more-grid,#moreSheet .more-grid:not([data-group=garden]){grid-template-columns:repeat(8,minmax(0,1fr))}
+ .side-bar{gap:0;bottom:calc(var(--ms-bottom) + 76px)}.side-bar button{width:48px;height:46px}.side-bar button>span{display:none}}
