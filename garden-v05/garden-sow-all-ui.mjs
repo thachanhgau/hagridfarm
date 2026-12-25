@@ -5,42 +5,13 @@ import { pixelIcon, iconButton } from "./pixel-icons.mjs?v=27.1.25";
 import { DB, CROP } from "./balance-data.mjs?v=27.1.25";
 import { passTimeLeft } from "./premium-products.mjs?v=27.1.25";
 import { waterPer } from "./water-crop-art.mjs?v=27.1.25";
+import { SOW_ALL_LEVEL, countOpenGardenPlots, freeCellsByRow } from "./main-screen-ui.mjs?v=27.1.25";
 
-export const SOW_ALL_LEVEL = 250;
-const PLOT_ROWS = Object.freeze([[0, 1, 2], [3, 4, 5], [6, 7, 8]]);
+export { SOW_ALL_LEVEL, countOpenGardenPlots };
+
 const MAX_SPECIES_PER_PLOT = 3;
 const MAX_SELECTED_CROPS = 24;
 
-function freeCellsByRow(plot, now) {
- const cooldowns = plot?.cooldowns || [];
- const rows = [];
- for (const row of PLOT_ROWS) {
-  const open = row.filter(i => !plot.slots?.[i] && !(cooldowns[i] > now));
-  if (open.length) rows.push(open);
- }
- return rows;
-}
-
-export function countOpenGardenPlots(state, storedBuildings = [], now = 0) {
- const stored = new Set(Array.isArray(storedBuildings) ? storedBuildings : []);
- let openPlots = 0;
- let freeCells = 0;
- const plots = state?.plots || [];
- for (let p = 0; p < plots.length; p += 1) {
-  if (stored.has(`plot_${p + 1}`)) continue;
-  const rows = freeCellsByRow(plots[p], now);
-  if (rows.length > 0) {
-   openPlots += 1;
-   for (const r of rows) freeCells += r.length;
-  }
- }
- return { openPlots, freeCells };
-}
-
-/**
- * Deterministic mirror of server planPlantAll (garden-plant-all-core.js) plus per-species
- * ideal vs supply-bounded breakdown so the modal can highlight seed/water shortages live.
- */
 export function planPlantAllClient({
  state,
  storedBuildings = [],

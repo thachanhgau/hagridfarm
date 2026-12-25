@@ -18,7 +18,6 @@ import {decorLabelFor,decorPlaceFields,decorSpot,decorUndoFields,decorFootprintR
 import {setupWizardUI} from './wizard-ui.mjs?v=27.1.25';
 import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=27.1.25';
 import {showStore} from './garden-store-ui.mjs?v=27.1.25';
-import {openSowAllDialog,countOpenGardenPlots,SOW_ALL_LEVEL} from './garden-sow-all-ui.mjs?v=27.1.25';
 import {setupProfile} from './profile-ui.mjs?v=27.1.25';
 import * as E from './progression-engine.mjs?v=27.1.25';
 import {createGarden,iso,plotCorners,plotCellPosition,clientToWorld} from './scene-renderer.mjs?v=27.1.25';
@@ -26,7 +25,7 @@ import {elfLine,elfShiftText} from './garden-elves.mjs?v=27.1.25';
 import {setupCamera} from './camera.mjs?v=27.1.25';
 import {createPanels} from './progression-panels.mjs?v=27.1.25';
 import {openGardenRenameDialog,cleanGardenName} from './garden-menu-ui.mjs?v=27.1.25';
-import {setupMainScreen,openLine,firstShown} from './main-screen-ui.mjs?v=27.1.25';
+import {setupMainScreen,openLine,firstShown,countOpenGardenPlots,SOW_ALL_LEVEL} from './main-screen-ui.mjs?v=27.1.25';
 import {framePostcardView,POSTCARD_VIEW_RATIO} from './garden-postcard.mjs?v=27.1.25';
 import {GARDEN_STAGES,gardenStage} from './garden-growth.mjs?v=27.1.25';
 import {mapIdOf,sceneOnMap} from './garden-maps.mjs?v=27.1.25';
@@ -1438,7 +1437,7 @@ $('plantButton').onclick=async()=>{const restock=$('plantButton').dataset.restoc
 // var: refresh() may run before this line (then the button stays hidden until the next refresh).
 var FILL_PLOT_LEVEL=130,fillSupplies=()=>connected?wallet?.snapshot?.garden?.supplies:null;
 $('fillPlotButton').onclick=async()=>{const before=state.revision;await workTrays.runPlan(()=>fillPlotPlan({state,plotIndex:selectedPlot,species:seed,supplies:fillSupplies(),now:logical()}));afterSow(before);};
-if($('plantAllButton'))$('plantAllButton').onclick=()=>openSowAllDialog({
+if($('plantAllButton'))$('plantAllButton').onclick=async()=>(await import('./garden-sow-all-ui.mjs?v=27.1.25')).openSowAllDialog({
  state,getState:()=>state,items,wallet,connected,decorations:currentDecorations(),initialSeed:seed,now:logical(),busy:busy||Boolean(workTrays?.isRunning()),
  onBuyCharm:connected?()=>buyStoreItem('sow_charm',1):null,
  onOpenStore:tab=>openStore(tab,$('plantAllButton')),
