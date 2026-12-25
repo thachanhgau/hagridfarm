@@ -73,7 +73,6 @@ export function openGardenRenameDialog({currentName = '', stageName = 'Khu Vư�
    counter,
   ]),
   input,
-  el('small', {class: 'rename-hint', text: `Mặc định khi để trống: «${stageName}». Tên riêng sẽ hiện ở Hồ sơ, Bưu thiếp «Khoe vườn» và khi bạn bè ghé «Thăm vườn».`}),
   el('div', {class: 'rename-ideas-wrap'}, [el('small', {text: 'Gợi ý nhanh'}), ideas]),
   status,
   el('div', {class: 'rename-actions'}, [resetBtn, cancelBtn, saveBtn]),

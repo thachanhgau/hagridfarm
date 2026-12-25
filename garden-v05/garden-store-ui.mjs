@@ -1,3 +1,4 @@
+import {asSlot,foldCards,shortNum} from "./bag-ui.mjs?v=27.1.26";
 import {DECOR_SLOTS,decorFacingFor} from "./decor-runtime.mjs?v=27.1.26";
 import {$,el,button,num,visualItemIcon,packTotal} from "./ui-utils.mjs?v=27.1.26";
 import {previewable} from "./art-preview.mjs?v=27.1.26";
@@ -201,6 +202,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
     catch(e){notice.textContent=e.message;}
     finally{purchasing=false;render();}
    }}));
+   foldCards(cards,"market");
    return;
   }
   // Owner 13/11/2026: decorations already owned go below the ones still to buy, under «Đã có».
@@ -331,8 +333,10 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
     el("div",{class:"store-meta-row"},[price,el("small",{class:owned?"meta decor-owned":"meta",text:quota})]),
     ...(bundleRow?[bundleRow]:[]),
     el("div",{class:"store-action-row gp-tile-actions"},isDecor||item.kind==="nest"||isPass||!snap||item.locked?(more&&action===buy?[action,more]:[action]):[el("div",{class:"gp-stepper",role:"group","aria-label":"Số "+unit+" "+item.label},[minus,qtyValue,plus]),action]));
-   cards.append(card);
+   const state=owned||item.kind==="nest"&&item.owned?"is-ok":item.locked||room===0?"is-off":"";
+   cards.append(asSlot(card,visualItemIcon(items,artId,{size:52,kind:item.kind,decorAssets,facing:shownFacing}),owned?"Đã có":pendingPrice?"":shortNum(unitPrice),state));
   }
+  if(!only)foldCards(cards,"store");
   if(!cards.childElementCount){
    cards.append(el("p",{class:"empty",text:"Chưa có vật tư thuộc nhóm này ở cấp hiện tại."}));
   }

@@ -42,3 +42,26 @@ export function coinButton(text,price,onTap,attrs={}){
  b.append(el('span',{text}),pixelIcon('coin',1),el('b',{text:num(price)}));
  return b;
 }
+const opened=new Map();
+/** What a card shows once folded: its picture, a short text under it, and a state class. */
+export const asSlot=(card,art,text='',state='')=>{card.slotFace={art,text,state};return card;};
+/** Owner 25/12/2026 «chỗ nào toàn chữ thì upgrade luôn»: turns every grid of cards under `root` into slots. The cards stay in the
+ *  page, inside one bar at the bottom that shows only the tapped one, so their buttons, timers and tests keep working. `memo` names the list, to reopen the same card after a redraw. */
+export function foldCards(root,memo){
+ const cards=[...root.querySelectorAll('article')];
+ if(!cards.length)return;
+ const keyOf=c=>c.dataset.itemId||c.dataset.storeItem||c.dataset.marketCrop||c.querySelector('strong')?.textContent||'',slots=new Map();
+ const bar=el('div',{class:'bag-bar bag-open',role:'status'});
+ const open=card=>{opened.set(memo,keyOf(card));for(const [c,b] of slots){c.hidden=c!==card;b.setAttribute('aria-pressed',String(c===card));}};
+ for(const card of cards){
+  const name=card.querySelector('strong')?.textContent||'';
+  // Cards already moved leave their grid as the previous sibling, so each heading keeps its own slots under it.
+  let grid=card.previousElementSibling;
+  if(!grid?.classList.contains('bag-grid')){grid=el('div',{class:'bag-grid'});card.before(grid);card.parentElement.classList.add('is-folded');}
+  const {art,text,state}=card.slotFace||{art:card.querySelector('.visual-slot,img')?.cloneNode(true)??'',text:'',state:''};
+  const b=slot(art,text,()=>open(card),{class:state,label:text?`${name} · ${text}`:name,'aria-pressed':'false'});
+  slots.set(card,b);grid.append(b);bar.append(card);
+ }
+ root.append(bar);
+ open(cards.find(c=>keyOf(c)===opened.get(memo))||cards[0]);
+}

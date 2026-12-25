@@ -1,6 +1,7 @@
 import {el,button,num,visualItemIcon} from "./ui-utils.mjs?v=27.1.26";
 import {pixelIcon,iconButton} from "./pixel-icons.mjs?v=27.1.26";
 import {CROP,CREATURE} from "./balance-data.mjs?v=27.1.26";
+import {asSlot,shortNum} from "./bag-ui.mjs?v=27.1.26";
 import {passTimeLeft} from "./premium-products.mjs?v=27.1.26";
 
 // Quầy chợ bác Hagrid (owner 26/10/2026; rules on the HPVN server, functions/games/garden-market-core.js):
@@ -39,12 +40,12 @@ export function marketCards({market,inventory,items,quantities,busy,onSell,level
    ]),
   ]));
  }else{
-  headerRows.push(el("p",{class:"meta market-day",role:"status",text:`Hôm nay quầy đã trả ${num(market.earned)}/${num(market.dailyCap)} G hàng thường · ${num(q.earned)}/${num(q.cap)} G hàng giá cao · mỗi loại tối đa ${market.perCropDaily}.`}));
+  headerRows.push(el("p",{class:"meta market-day",role:"status",text:`Thường ${num(market.earned)}/${num(market.dailyCap)} G · Giá cao ${num(q.earned)}/${num(q.cap)} G`}));
   if(level>=250&&onOpenVipStore){
    headerRows.push(el("div",{class:"market-vip-upsell"},[
     el("div",{class:"market-vip-upsell-copy"},[
      visualItemIcon(items,"trade_pass",{size:30,kind:"pass"}),
-     el("span",{text:"Thẻ buôn bán cao cấp (7 ngày) · nâng trần bán mọi cấp lên 1.000.000 G/ngày"}),
+     el("span",{text:"Thẻ buôn bán: 1.000.000 G/ngày"}),
     ]),
     button("Xem thẻ",onOpenVipStore,{class:"store-bundle-chip gp-chip"}),
    ]));
@@ -52,7 +53,7 @@ export function marketCards({market,inventory,items,quantities,busy,onSell,level
  }
  const crops=Object.keys(market.prices).filter(id=>(inventory?.[id]??0)>0);
  const goods=Object.keys(q.prices).filter(id=>(inventory?.[id]??0)>0);
- if(!goods.length)return [...headerRows,el("p",{class:"empty",text:"Kho chưa có nông sản hay sản vật để bán. Gặt, thu sản vật rồi quay lại nhé."})];
+ if(!goods.length)return [...headerRows,el("p",{class:"empty",text:"Kho chưa có gì để bán."})];
  return [...headerRows,...clearanceRow({market,inventory,crops,busy,onSell}),...goods.map(id=>{
   const price=q.prices[id],label=labelOf(id),have=inventory[id];
   const left=tp?have:Math.max(0,market.perCropDaily-(market.sold?.[id]||0));
@@ -78,17 +79,17 @@ export function marketCards({market,inventory,items,quantities,busy,onSell,level
   }
   function set(n,write=true){count=Math.min(max,Math.max(Math.min(max,1),n));quantities.set(id,count);paint(write);}
   paint();
-  const note=tp?(capLeft<price?"Đạt trần 1.000.000 G hôm nay":"Không giới hạn/loại"):(left===0?"Hết lượt hôm nay":capLeft<price?(premium.has(id)?"Hết hạn mức hàng giá cao":"Quầy hết tiền hôm nay"):`Còn ${left}/${market.perCropDaily} hôm nay`);
+  const note=tp?(capLeft<price?"Đạt trần 1.000.000 G hôm nay":"Không giới hạn/loại"):(left===0?"Hết lượt hôm nay":capLeft<price?(premium.has(id)?"Hết hạn mức hàng giá cao":"Quầy hết tiền hôm nay"):`còn ${left}/${market.perCropDaily}`);
   // One row per good (owner 13/11/2026): art · name, price, stock · then the amount and the sell button.
-  return el("article",{class:`market-row${max<1?" is-locked":""}`,"data-market-crop":id},[
+  return asSlot(el("article",{class:`market-row${max<1?" is-locked":""}`,"data-market-crop":id},[
    el("div",{class:"market-art"},[visualItemIcon(items,id,{size:40,kind:id.startsWith("produce_")?"produce":"harvest",badge:`×${num(have)}`})]),
    el("div",{class:"market-copy"},[
     el("strong",{text:label}),
     el("span",{class:"gp-price"},[pixelIcon("coin",1),el("b",{text:num(price)}),el("small",{text:"/cái"})]),
-    el("small",{text:`Kho ${num(have)}${grade?" · "+grade:""}${premium.has(id)?" · hàng giá cao":""}${max<1?"":" · "+note}`}),
+    el("small",{text:`Kho ${num(have)}${grade?" · "+grade:""}${premium.has(id)?" · giá cao":""}${max<1?"":" · "+note}`}),
    ]),
    max<1?el("span",{class:"gp-state",text:note}):el("div",{class:"market-actions"},[el("div",{class:"gp-stepper",role:"group","aria-label":"Số "+label+" muốn bán"},[minus,input,plus]),all,sell]),
-  ]);
+  ]),visualItemIcon(items,id,{size:44,kind:id.startsWith("produce_")?"produce":"harvest"}),shortNum(price),max<1?"is-off":premium.has(id)?"is-gift":"");
  })];
 }
 
@@ -97,11 +98,11 @@ function clearanceRow({market,inventory,crops,busy,onSell}){
  const pieces=crops.reduce((n,id)=>n+inventory[id],0),total=crops.reduce((n,id)=>n+inventory[id]*market.prices[id],0);
  let armed=false,timer;
  const tiers=crops.map(id=>(market.quality?.prices?.[id]||market.prices[id])/market.prices[id]).filter(n=>n>1);
- const warning=tiers.length?` · giá thường · mất ×${Math.max(...tiers)} hàng giá cao`:"";
+ const warning=tiers.length?` · mất ×${Math.max(...tiers)} hàng giá cao`:"";
  function disarm(){clearTimeout(timer);armed=false;paint();}
  const go=button("",()=>{if(busy)return;if(!armed){armed=true;timer=setTimeout(disarm,4000);paint();return;}disarm();onSell(null,total,`cả kho (${num(pieces)} nông sản)`);},{class:"primary store-buy-btn","data-market-clear":""});
  function paint(){go.replaceChildren(pixelIcon("coin",1),el("span",{text:armed?`Bấm lần nữa · +${num(total)}`:`Bán hết · +${num(total)}`}));go.disabled=busy;go.setAttribute("aria-label",`Xả kho: bán hết ${num(pieces)} nông sản lấy ${num(total)} Galleons, một lần duy nhất`);}
  go.addEventListener("blur",disarm);
  paint();
- return [el("div",{class:"market-clear"},[el("span",{class:"meta",text:`Xả kho 1 lần · ${num(pieces)} nông sản · không tính hạn mức${warning}`}),go])];
+ return [el("div",{class:"market-clear"},[el("span",{class:"meta",text:`Bán cả kho một lần duy nhất${warning}`}),go])];
 }

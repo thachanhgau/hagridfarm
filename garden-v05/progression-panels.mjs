@@ -15,7 +15,7 @@ import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildin
 import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=27.1.26";
 import {craftBuyUnitPrice} from "./work-trays.mjs?v=27.1.26";
 import {runtimeImageUrl} from "./runtime-image-url.mjs?v=27.1.26";
-import {pic,slot,shelfHead,fillBar,shortNum} from "./bag-ui.mjs?v=27.1.26";
+import {pic,slot,shelfHead,fillBar,shortNum,asSlot,foldCards} from "./bag-ui.mjs?v=27.1.26";
 export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
@@ -173,18 +173,6 @@ export function createPanels(ctx){
    body.append(list);
   },
 
-  crops(){
-   const s=getState(),g=grid();
-   body.append(paragraph("3 ô/hàng · tối đa 3 loại/thửa"+(getSession().connected?" · 1 hạt + 1 nước/ô":" · gieo miễn phí")));
-   for(const c of DB.crops.filter(c=>c.level<=s.level)){
-    const locked=c.level>s.level,k=card(c.label,"Cấp "+c.level+" · "+c.rarity+" · "+hours(realHours(c,s.level)),c.id);
-    k.classList.toggle("locked",locked);
-    k.append(detail(c.use),paragraph("Gieo "+c.plantXP+" + gặt "+c.harvestXP+" XP/ô · Kho "+(s.inventory[c.id]||0)),button(locked?"Mở ở cấp "+c.level:"Chọn",()=>{selectCrop(c.id);close();},{disabled:locked,class:"primary"}));
-    g.append(k);
-   }
-   body.append(g);
-  },
-
   // Owner 25/12/2026: each plot is its own little field with the crops standing in it, three buttons for the one tapped.
   plots(){
    const s=getState(),sel=getSelection(),t=now(),stored=storedSet(ctx.getDecorations?.());
@@ -281,12 +269,12 @@ export function createPanels(ctx){
    const t=now(),claim=()=>run(x=>E.claimCraft(x,Date.now()),"Đã nhận thành phẩm.",{action:"claimCraft"});
    body.append(el("div",{class:"craft-bar"},[select,qty,button("Nhận tất cả",claim,{"data-ready-button":Math.min(...s.jobs.map(j=>j.readyAt)),disabled:!s.jobs.some(j=>j.readyAt<=t)})]));
    const list=el("div",{class:"craft-list"});
-   const row=(r,count,action,need=[])=>el("article",{class:"craft-row"+(need.length?"":" is-job")},[
+   const row=(r,count,action,need=[],state="")=>asSlot(el("article",{"data-item-id":(need.length?"":"job:")+r.id,class:"craft-row"+(need.length?"":" is-job")},[
     visualItemIcon(items,`recipe_${r.id}`,{size:48}),
     el("div",{class:"craft-copy"},[el("strong",{text:r.label}),el("span",{class:"craft-out"},["→ ",el("b",{text:"×"+num(count)})," "+itemDisplayName(r.output,label(r.output))])]),
     el("div",{class:"craft-act"},action),
     need.length?el("div",{class:"craft-need"},need):null,
-   ]);
+   ]),visualItemIcon(items,`recipe_${r.id}`,{size:44}),need.length?"×"+num(count):"Đang làm",state);
    for(const j of s.jobs){
     const r=DB.recipes.find(r=>r.id===j.recipeId);
     // tickTimers flips the countdown to ready and enables Nhận; CSS shows one or the other.
@@ -309,9 +297,10 @@ export function createPanels(ctx){
      armedBuyCraftKey="";if(armedBuyCraftTimer){clearTimeout(armedBuyCraftTimer);armedBuyCraftTimer=null;}
      run(null,`Đã mua nhanh ×${num(r.count*n)} ${label(r.output)} (-${num(buyCost)} G).`,{action:"buyCraft",recipeId:r.id,batches:n});
     },{disabled:shortG,class:`craft-buy-btn${armed?" is-armed":""}`,title:shortG?`Cần ${num(buyCost)} G`:`Mua ngay ×${num(r.count*n)} ${label(r.output)} không cần nguyên liệu (${num(buyCost)} G)`});
-    list.append(row(r,r.count*n,[button(busy?"Đang làm":isKnit&&n>1?`Đan ×${n}`:"Làm",()=>run(x=>E.craft(x,r.id,n,Date.now()),r.hours?`Đã bắt đầu mẻ ×${n}.`:"Đã chế biến thành phẩm.",{action:"craft",recipeId:r.id,batches:n}),{disabled:missing||busy,class:"primary","aria-label":`Làm ${r.label}: ${costs.map(c=>label(c.id)+" "+num(c.have)+"/"+num(c.need)).join(", ")}`}),buyBtn],need));
+    list.append(row(r,r.count*n,[button(busy?"Đang làm":isKnit&&n>1?`Đan ×${n}`:"Làm",()=>run(x=>E.craft(x,r.id,n,Date.now()),r.hours?`Đã bắt đầu mẻ ×${n}.`:"Đã chế biến thành phẩm.",{action:"craft",recipeId:r.id,batches:n}),{disabled:missing||busy,class:"primary","aria-label":`Làm ${r.label}: ${costs.map(c=>label(c.id)+" "+num(c.have)+"/"+num(c.need)).join(", ")}`}),buyBtn],need,busy?"is-off":missing?"is-short":""));
    }
    body.append(list);
+   foldCards(body,"craft");
   },
 
   build(){
@@ -396,7 +385,7 @@ export function createPanels(ctx){
    const s=getState(),session=getSession(),wallet=ctx.getGalleons?.()??Infinity;
    // Owner 18/11/2026: bigger pictures, tap one to see it large (both angles for a decoration).
    const decorAngles=(id,opts)=>size=>["default","right"].map(facing=>visualItemIcon(items,id,{...opts,size,badge:"",facing}));
-   const tile=(name,id,opts,...rest)=>el("article",{class:"card gp-tile","data-item-id":id},[previewable(el("div",{class:"gp-tile-art"},[visualItemIcon(items,id,{size:88,...opts})]),name,opts?.kind==="decoration"?decorAngles(id,opts):size=>[visualItemIcon(items,id,{...opts,size,badge:""})],opts?.kind==="decoration"?2:1),el("strong",{class:"gp-tile-name",text:name}),...rest]);
+   const tile=(name,id,opts,...rest)=>asSlot(el("article",{class:"card gp-tile","data-item-id":id},[previewable(el("div",{class:"gp-tile-art"},[visualItemIcon(items,id,{size:88,...opts})]),name,opts?.kind==="decoration"?decorAngles(id,opts):size=>[visualItemIcon(items,id,{...opts,size,badge:""})],opts?.kind==="decoration"?2:1),el("strong",{class:"gp-tile-name",text:name}),...rest]),visualItemIcon(items,id,{...opts,size:52,badge:""}));
    const turnText=facing=>facing==="right"?"Đang nhìn phải":"Đang nhìn trái";
    // «Cất hết» (owner 18/11/2026, level 130): a second tap within 5 s confirms (a sandboxed game has no confirm()).
    const storeAllBtn=ctx.storeAllDecor&&s.level>=CREATURE_HOMES_LEVEL?button(confirmStoreAll?"Bấm lần nữa để cất hết":"Cất hết đồ trang trí",()=>{
@@ -433,7 +422,7 @@ export function createPanels(ctx){
      const facing=decorFacingFor(decorState,item.id);
      const name=decorLabelFor(item);
      const k=tile(name,item.id,{kind:"decoration",decorAssets:ctx.decorAssets,badge:"2 góc",facing},owned?el("small",{class:"gp-tile-sub",text:slotLabel||"Đang cất"}):null);
-     if(!owned)k.classList.add("is-shop");
+     if(!owned){k.classList.add("is-shop");k.slotFace.state="is-off";}
      const row=el("div",{class:"gp-tile-actions"});
      if(owned&&ctx.openDecorate){
       row.append(
@@ -466,6 +455,7 @@ export function createPanels(ctx){
      el("div",{class:"gp-tile-actions"},[iconButton("trophy","Đổi kỷ vật "+a.label,()=>run(x=>E.exchangeKeepsake(x,a.id),"Đã đổi kỷ vật "+a.label+".",{action:"exchangeKeepsake",species:a.id}),{text:"Đổi",class:q>=5?"primary":"",disabled:q<5}),
       seals&&q>=25?el("div",{class:"seal-row"},[button("×5",()=>many(5),{"aria-label":`Đổi 5 kỷ vật ${a.label}`}),
        ...(all>5?[button("Đổi hết",()=>many(all),{"aria-label":`Đổi hết: ${all} kỷ vật ${a.label}`})]:[])]):null].filter(Boolean)));
+    Object.assign(k.slotFace,{text:`${Math.min(q,5)}/5`,state:q>=5?"is-ok":""});
     if(kept>0)k.append(defaultDecorToggle(ctx,"keepsake:"+a.id,"đài kỷ vật "+a.label,refresh));
     g.append(k);
    }
@@ -474,6 +464,7 @@ export function createPanels(ctx){
     if(seals)body.append(el("div",{class:"decor-section-head"},[kh,button("Hướng dẫn",()=>ctx.openGuide?.("seal",ctx.getKeepsakes?.()),{class:"decor-head-btn"})]),g);
     else body.append(kh,g);
    }
+   foldCards(body,"collection");
   },
 
   layout(){
@@ -487,7 +478,7 @@ export function createPanels(ctx){
    const storeActs=b=>b?[button(b.stored?"Bày lại":"Cất",()=>run(null,(b.stored?"Đã bày lại ":"Đã cất ")+b.name+".",{action:"storeBuilding",buildingId:b.id,stored:!b.stored}),{disabled:!b.stored&&!!b.why,title:b.why||(b.stored?"Bày lại trên nền cũ":"Cất đi, nền trống để trang trí"),"data-store-building":b.id}),
     ...(b.stored&&ctx.openDecorDock?[button("Đặt đồ",()=>ctx.openDecorDock(),{class:"primary","data-place-on":b.id})]:[])]:[];
    const note=b=>b?.stored?"Đã cất":b?.why||"";
-   const cell=(id,name,icon,line,b)=>el("article",{class:"creature-cell build-cell"+(b?.stored?" is-stored":"")},[icon,el("div",{class:"creature-cell-copy"},[el("strong",{text:name}),line]),el("div",{class:"build-acts"},storeActs(b))]);
+   const cell=(id,name,icon,line,b)=>asSlot(el("article",{class:"creature-cell build-cell"+(b?.stored?" is-stored":"")},[icon,el("div",{class:"creature-cell-copy"},[el("strong",{text:name}),line]),el("div",{class:"build-acts"},storeActs(b))]),icon.cloneNode(true),b?.stored?"Đã cất":name.replace("Chuồng mở rộng","Mở rộng").replace("Nhà kính Thảo dược","Nhà kính"),b?.stored?"is-off":"");
    const g=el("div",{class:"creature-grid build-grid"});
    for(const kind of ["plot","pen"]){
     const total=kind==="plot"?E.plotLimit(s):6,count=kind==="plot"?s.plots.length:Math.min(6,E.housingCapacity(s)/2),positions=s.layout?.[kind==="plot"?"plots":"pens"]||Array.from({length:total},(_,i)=>i);
@@ -509,6 +500,7 @@ export function createPanels(ctx){
     g.append(cell(b.id,b.name,icon,el("small",{text:["Nền cố định",note(b)].filter(Boolean).join(" · ")}),b));
    }
    body.append(g);
+   foldCards(body,"layout");
   },
 
  tour(){
@@ -645,10 +637,10 @@ export function createPanels(ctx){
     seg.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-selected",String(i===pick)));
     list.replaceChildren(...of(tabs[pick]).map(lesson=>{
      const state=stateOf(lesson),locked=state==="locked";
-     return el("li",{class:"guide-item is-"+state},[
-      el("span",{class:"guide-mark","aria-hidden":"true"},[pixelIcon(state==="done"?"check":locked?"lock":"more",1)]),
-      el("div",{},[el("strong",{text:"Cấp "+lesson.level+" · "+lesson.title}),el("small",{text:locked?"Mở ở cấp "+lesson.level:lesson.line})]),
-     ]);
+     return el("li",{},[el("details",{class:"guide-item is-"+state,...(state==="current"?{open:""}:{})},[
+      el("summary",{},[pixelIcon(state==="done"?"check":locked?"lock":"book",1),el("strong",{text:lesson.title}),el("small",{text:"Cấp "+lesson.level})]),
+      el("p",{text:locked?"Mở ở cấp "+lesson.level:lesson.line}),
+     ])]);
     }));
    };
    tabs.forEach(([a,b],i)=>{

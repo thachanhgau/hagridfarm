@@ -185,7 +185,7 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
   }else if(isGreenhouse){
    $('letterBody').replaceChildren(el('p',{text:'Chọn hạt giống, rồi mang hạt ra luống trống để gieo.'}));
    $('letterAction').textContent='Hạt giống';
-   letterRoute=()=>panels.show('crops');
+   letterRoute=()=>panels.show('inventory');
   }else if(isGardener){
    $('letterBody').replaceChildren(el('p',{text:'Hagrid: Ghé vườn nhé, những người bạn nhỏ đang chờ.'}));
    $('letterAction').textContent='Về vườn';

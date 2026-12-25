@@ -3,6 +3,7 @@
 import {$,el,button,closeOnBackdrop} from './ui-utils.mjs?v=27.1.26';
 import {iconButton} from './pixel-icons.mjs?v=27.1.26';
 import {isReady,skillTargets,readySkillList,mooncalfOpen} from './garden-skills-ui.mjs?v=27.1.26';
+import {asSlot,foldCards} from './bag-ui.mjs?v=27.1.26';
 import {skillIcon,skillSummary,skillText,WHY} from './garden-skills-card.mjs?v=27.1.26';
 
 const ROMAN=['','I','II','III','IV'];
@@ -86,7 +87,7 @@ export function createQuickSkills({getSnapshot,useSkill,setAuto,labelOf,notify})
        if(res?.ok&&res.receipt?.skill){notify(skillText(res.receipt.skill));render();}
       },{class:`qskill-act-btn${canCast?' primary':''}`,disabled:!canCast,'data-quick-skill':s.species,'aria-label':`${name} · ${s.name}${targetPill?` · ${targetPill}`:''}`});
 
-   return el('article',{class:'qskill-row'+(canCast?' is-ready':s.rank<1?' is-locked':'')},[
+   return asSlot(el('article',{class:'qskill-row'+(canCast?' is-ready':s.rank<1?' is-locked':'')},[
     el('div',{class:'qskill-icon-box','aria-hidden':'true'},[skillIcon(s.species)]),
     el('div',{class:'qskill-meta'},[
      el('div',{class:'qskill-head'},[
@@ -100,7 +101,7 @@ export function createQuickSkills({getSnapshot,useSkill,setAuto,labelOf,notify})
      el('small',{class:'qskill-desc',text:skillSummary(s.species,s.rank||1)}),
     ]),
     el('div',{class:'qskill-act'},[actCol]),
-   ]);
+   ]),skillIcon(s.species),s.blocked?`Bậc ${Math.max(1,s.rank)}`:s.passive&&!s.cap?'Luôn':`${s.left}/${s.cap}`,canCast?'is-ok':s.blocked||s.rank<1?'is-off':'');
   }));
 
   const log=(view.autoLog||[]).length?[
@@ -111,7 +112,8 @@ export function createQuickSkills({getSnapshot,useSkill,setAuto,labelOf,notify})
    ]))),
   ]:[];
 
-  body.replaceChildren(top,allList.length?rows:el('div',{class:'qskill-empty',text:'Đón sinh vật về vườn và gắn kết cấp 3 để mở kỹ năng.'}),...log);
+  body.replaceChildren(top,allList.length?rows:el('div',{class:'qskill-empty',text:'Gắn kết cấp 3 để mở kỹ năng.'}),...log);
+  foldCards(body,'skills');
  }
 
  return {
