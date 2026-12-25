@@ -117,12 +117,15 @@ test('the main screen stays light at 375, 360 and 1280 px', {skip: !chromium && 
     if (!await seen('#' + tool)) await page.click('#menuButton');
     await page.click('#' + tool); assert.ok(await seen('#' + dock) && !await seen('#mainBar'), `${width}: ${tool}`);
     if (tool === 'creatureTool') {
-     // One tap on a hungry pet feeds it; the row under the herd turns to that pet and never changes the tray's height.
+     // One tap feeds a hungry pet; one whose món thích is not cooked yet opens its dishes, and «Nấu & cho ăn» does both. The tray keeps its height.
      await look('nuoi', 40, 40);
      const tray = () => page.evaluate(() => ({cao: Math.round(document.getElementById('playDock').getBoundingClientRect().height), doi: document.querySelectorAll('.pet-card:not([hidden]):is([data-phase=hungry],[data-phase=ready])').length, dong: ['petFoot', 'petDetail'].find(id => document.getElementById(id).checkVisibility())}));
      const before = await tray(); assert.ok(before.doi > 1 && before.dong === 'petFoot', JSON.stringify(before));
      await page.evaluate(() => [...document.querySelectorAll('.pet-card:not([hidden]):is([data-phase=hungry],[data-phase=ready])')].slice(0, 2).forEach(tile => tile.click())); // the second waits for the first
-     await page.waitForFunction(n => document.querySelectorAll('.pet-card:not([hidden])[data-phase=eating]').length >= n, 2);
+     const eating = n => page.waitForFunction(k => document.querySelectorAll('.pet-card:not([hidden])[data-phase=eating]').length >= k, n);
+     await eating(1); await page.waitForSelector('.pet-dish.is-loved');
+     assert.ok(!/[a-z]_|insects/.test(await page.getAttribute('.pet-dish.is-loved', 'aria-label')), `${width}: tên nguyên liệu tiếng Việt`);
+     await page.click('#petCook:enabled'); await eating(2);
      await look('nuoi mot con', 40, 40);
      const after = await tray(); assert.deepEqual([after.cao, after.dong], [before.cao, 'petDetail'], `${width}: hàng dưới đàn thú`); assert.ok(after.doi < before.doi, `${width}: chạm là cho ăn`);
     }

@@ -109,7 +109,7 @@ export function renderPetCareButtons(items,supplies={}) {
  }
 }
 
-export function setupPetControls({E,items,getPetsLeft=()=>null,getMood=()=>null,getFavourite=()=>null,getDishAction=()=>null,cookDish=async()=>{},openFood=()=>{},onHerd=async()=>{},getMode=()=>'creature',onGroup=()=>{},getState,getSpecies,getNow,getReady,onSelect,onHelp}) {
+export function setupPetControls({E,items,labels={},getPetsLeft=()=>null,getMood=()=>null,getFavourite=()=>null,getDishAction=()=>null,cookDish=async()=>{},openFood=()=>{},onHerd=async()=>{},getMode=()=>'creature',onGroup=()=>{},getState,getSpecies,getNow,getReady,onSelect,onHelp}) {
  // `picked`: the row under the animals is one pet's, not the whole herd's. `queue`: pets tapped while a meal was on its way.
  let group='owned',previousOwned=false,picked=false,timer=0,mealsOpen=false,dishId=null,dishKey='',cooking=false,lastPet=null;
  const queue=[],viewOf=id=>petControlState({E,state:getState(),species:id,now:getNow(),ready:getReady()});
@@ -179,7 +179,7 @@ export function setupPetControls({E,items,getPetsLeft=()=>null,getMood=()=>null,
    dishKey=key;
    $('petDishes').dataset.count=dishes.length;
    $('petDishes').replaceChildren(...dishes.map(({recipe,loved,short,needs})=>{const cell=button('',()=>{dishId=recipe.id;refresh();},{class:'pet-dish'+(loved?' is-loved':'')+(short?' is-short':''),'data-dish':recipe.id,'aria-pressed':String(recipe.id===dishId),title:recipe.label,
-    'aria-label':`${recipe.label}${loved?' · món thích hôm nay':''}: ${needs.map(n=>`${E.CROP[n.id]?.label||n.id} ${num(n.have)}/${num(n.need)}`).join(', ')}`});
+    'aria-label':`${recipe.label}${loved?' · món thích hôm nay':''}: ${needs.map(n=>`${labels[n.id]||n.id} ${num(n.have)}/${num(n.need)}`).join(', ')}`});
     cell.append(...needs.map(n=>el('span',{class:'pet-dish-need'+(n.have<n.need?' is-short':''),'aria-hidden':'true'},[visualItemIcon(items,n.id,{size:24,kind:E.CROP[n.id]?'harvest':'output'}),el('small',{text:n.have<n.need?`${n.have}/${n.need}`:'×'+n.need})])),...(loved?[pixelIcon('heart',1)]:[]));return cell;}));
   }
   const ready=getReady()&&!cooking,cookButton=$('petCook');
