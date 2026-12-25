@@ -1017,7 +1017,8 @@
 #gameShell :is(#panel,.owl-letter) .bag-trade>.px-icon{flex:none;width:20px;height:20px}
 #gameShell :is(#panel,.owl-letter) .bag-acts{display:flex;gap:8px;margin:8px 0 2px}
 #gameShell :is(#panel,.owl-letter) .bag-acts button{flex:none;width:auto;min-height:44px;margin:0;padding:0 16px;font-size:14px;white-space:nowrap}
-#gameShell :is(#panel,.owl-letter) .bag-acts button.primary{flex:1 1 auto;max-width:260px}
+#gameShell :is(#panel,.owl-letter) .bag-acts button.primary{flex:1 1 auto}
+#gameShell :is(#panel,.owl-letter) .bag-acts button.primary:not(:only-child){max-width:260px}
 #gameShell :is(#panel,.owl-letter) .bag-coin{display:inline-flex;align-items:center;justify-content:center;gap:5px}
 #gameShell :is(#panel,.owl-letter) .bag-coin b{font-variant-numeric:tabular-nums}
 #gameShell :is(#panel,.owl-letter) .bag-empty{display:grid;justify-items:center;gap:8px;margin:0;padding:28px 12px;color:#C7D6CF;font:700 14px/20px var(--gp-body);text-align:center}
@@ -1085,11 +1086,11 @@
 #gameShell #endgamePanel .eg-effect{align-self:center;margin:0 0 0 6px;color:#C7D6CF;font:600 13px/18px var(--gp-body)}
 #gameShell #endgamePanel .eg-elixir.is-now .eg-effect{color:#FFD98A}
 #gameShell #endgamePanel .eg-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0 0 4px;list-style:none}
-#gameShell #endgamePanel .eg-frames li{display:grid;align-content:space-between;gap:6px;min-width:0}
+#gameShell #endgamePanel .eg-frames li{display:grid;grid-template-rows:auto auto 1fr;gap:6px;min-width:0}
 #gameShell #endgamePanel .eg-frames .work-frame-swatch{justify-self:center;margin:4px 0}
 #gameShell #endgamePanel .eg-frames strong{text-align:center;color:#FAF0D4;font:700 13px/18px var(--gp-body)}
 #gameShell #endgamePanel .eg-frames button{min-height:44px;margin:0}
-#gameShell #endgamePanel .eg-track{display:block;min-width:88px;padding:0 6px;border-radius:3px;background:linear-gradient(90deg,#8A6A2E var(--at),#0B1612 var(--at));color:#F5E6C0;font:700 12px/20px var(--gp-body);text-align:center;font-variant-numeric:tabular-nums}
+#gameShell #endgamePanel .eg-track{display:block;align-self:start;min-width:88px;padding:0 6px;border-radius:3px;background:linear-gradient(90deg,#8A6A2E var(--at),#0B1612 var(--at));color:#F5E6C0;font:700 12px/20px var(--gp-body);text-align:center;font-variant-numeric:tabular-nums}
 @media (max-width:480px){#gameShell #panel .plot-bar{flex-wrap:wrap}#gameShell #panel .plot-bar .bag-copy{flex:1 1 calc(100% - 64px)}#gameShell #panel .plot-bar>button{flex:1 1 0}#gameShell #panel .plot-fields{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 0}#gameShell #elfCare .elf-tasks .bag-pic{width:48px;height:48px}}
 @media (max-width:480px){#gameShell :is(#panel,.owl-letter) .bag-trade{gap:4px}#gameShell :is(#panel,.owl-letter) .bag-trade .is-gift{width:40px}#gameShell :is(#panel,.owl-letter) .bag-trade>.px-icon{width:16px;height:16px}#gameShell :is(#panel,.owl-letter) .bag-side:first-child:has(>:nth-child(4)){width:92px}}
 @media (max-width:359px){#gameShell #panel .plot-fields{grid-template-columns:repeat(4,minmax(0,1fr))}#gameShell #panel .plot-bar>button{padding:0 4px;font-size:13px;white-space:nowrap}#gameShell #elfCare .elf-worth{display:none}#gameShell #elfCare .elf-today strong{font-size:18px;white-space:nowrap}#gameShell #endgamePanel.owl-letter .popover-heading h2{padding:6px 8px;font-size:14px}}
