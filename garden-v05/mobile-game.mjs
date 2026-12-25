@@ -1386,7 +1386,7 @@ async function openEndgame(tab){
   actAlchemy:cmd=>serverClaim({action:'alchemy',...cmd}),
   setFrame:async frameKey=>{try{return await wallet.frame(frameKey);}catch(e){showRefusal(e);return {ok:false};}},
   labelOf:id=>labels[id]||E.CROP[id]?.label||E.CREATURE[id]?.label||id,
-  notify:message,
+  items,notify:message,
  });
  endgamePanel.open(tab);
 }
