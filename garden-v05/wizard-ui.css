@@ -8,7 +8,7 @@
 .owl-letter{position:fixed;width:min(410px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;border:3px solid #9a7e50;outline:1px solid #e0ca92;outline-offset:-8px;border-radius:3px;padding:28px 30px 24px;background:repeating-linear-gradient(0deg,#0000 0 3px,#bca36b08 3px 4px),#f0e3be;color:#493524;box-shadow:0 20px 80px #07171099}.owl-letter::backdrop{background:#0b221c99;backdrop-filter:blur(3px)}.owl-letter h2{font:25px/1.2 Georgia,serif;margin:10px 0 22px;color:#483325}.owl-letter p{font-size:14px;line-height:1.7}.owl-letter .primary{display:block;width:100%;white-space:normal;border-radius:2px;background:#304b36;color:#f7e6b8;border:1px solid #62774b;box-shadow:0 3px #1b3224;font-size:13px}.popover,.action-sheet{border-radius:3px;border-color:#ac925e}.popover h2,.sheet-heading h2{font-family:system-ui,sans-serif;font-size:20px}
 @media(orientation:portrait){
  .hud{top:max(8px,var(--host-inset-top,env(safe-area-inset-top)));left:10px;right:10px;gap:4px;align-items:center;flex-wrap:nowrap}.hud #fullscreenButton{display:none}.garden-title{top:105px;left:14px}.garden-title span{font-size:11px;letter-spacing:1.6px}.garden-title small{font-size:13px;margin-top:4px}
- .play-dock{width:calc(100% - 16px);bottom:max(10px,var(--host-inset-bottom,env(safe-area-inset-bottom)))}.play-dock .dock{grid-template-columns:minmax(0,1fr) 96px;gap:7px;padding:5px 9px 8px}.play-dock .item-copy strong{font-size:12px}.play-dock .primary{font-size:12px}#contextIcon{display:none}.toast{top:143px;left:14px;right:52px;max-width:none;transform:none;font-size:11px}.play-dock .creature-dock{grid-template-columns:minmax(0,1fr) 125px}
+ .play-dock{width:calc(100% - 16px);bottom:max(10px,var(--host-inset-bottom,env(safe-area-inset-bottom)))}.play-dock .dock{grid-template-columns:minmax(0,1fr) 96px;gap:7px;padding:5px 9px 8px}.play-dock .item-copy strong{font-size:12px}.play-dock .primary{font-size:12px}#contextIcon{display:none}.toast{top:143px;left:14px;right:52px;max-width:none;transform:none;font-size:11px}
 }
 @media(max-height:450px) and (orientation:landscape){.garden-title{top:65px;left:12px}.garden-title small{font-size:12px}.play-dock{width:calc(100% - 128px);left:50%;bottom:8px}.play-dock .dock{padding:4px 10px;grid-template-columns:minmax(0,1fr) 120px}.toast{top:64px}.owl-letter{max-height:calc(100dvh - 20px);padding:20px 26px}.owl-letter h2{margin:8px 0 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
@@ -29,11 +29,9 @@
 
 /* V12: a selected-item control replaces the permanently expanded carousel. */
 .play-dock{max-width:650px}
-.play-dock .creature-dock{grid-template-columns:minmax(0,1fr) minmax(145px,1fr);align-items:center;padding:8px 12px;gap:10px}
-@media(orientation:portrait){.garden-title{display:none}.play-dock .creature-dock{grid-template-columns:minmax(0,1fr) 128px;padding:7px 8px;gap:7px}}
+@media(orientation:portrait){.garden-title{display:none}}
 @media(max-width:350px){.hud{gap:3px}}
-@media(max-height:450px) and (orientation:landscape){.garden-title{display:none}.play-dock{width:min(620px,calc(100% - 128px));left:50%}.play-dock .creature-dock{padding:5px 9px}}
-
+@media(max-height:450px) and (orientation:landscape){.garden-title{display:none}.play-dock{width:min(620px,calc(100% - 128px));left:50%}}
 @media(max-height:450px) and (orientation:landscape) and (max-width:500px){.play-dock{width:calc(100% - 20px)}}
 
 /* V15: choose crops directly in the horizontal gameplay tray. */
@@ -51,11 +49,7 @@
 @media(max-width:440px){.seed-caption>span{font-size:11px}}
 
 /* V16: matching horizontal shelves for creatures, crafting and construction. */
-.play-dock #creatureDock{grid-template-columns:minmax(0,1fr) 44px 104px;align-items:center;gap:4px 8px;padding:8px 12px}
-.play-dock #creatureDock .primary{width:100%;height:48px;min-height:48px;padding:4px;font-size:12px}
-.play-dock #creatureOptionsButton{justify-content:center;font-size:20px;height:48px;min-height:48px;padding:0}
 .play-dock .work-detail{grid-column:1/-1;display:block;min-width:0;margin:0;color:#b5c7a8;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
-#creatureOptions #housing{display:block;white-space:normal;color:#b5c7a8}
 .play-dock .work-dock{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:8px 12px}
 .play-dock .work-controls{display:flex;align-items:center;gap:5px;min-width:0}
 .play-dock .work-controls .primary{height:48px;min-height:48px;min-width:94px;padding:4px 8px;font-size:12px;letter-spacing:0}
@@ -64,13 +58,11 @@
 .play-dock .item-tray .tray-glyph{display:grid;place-items:center;width:40px;height:40px;color:#dcc58e;font-size:27px;line-height:1}
 .play-dock .item-tray .tray-label{position:absolute;bottom:1px;left:1px;right:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#183026df;color:#e8dfbf;font-size:11px;line-height:12px;text-align:center}
 .play-dock .item-tray .owned{z-index:1;background:#1d3524d9;padding:0 2px;color:#ffdf93;line-height:12px}
-@media(max-width:440px){.play-dock #creatureDock,.play-dock .work-dock{padding:7px 8px;column-gap:5px}.play-dock #creatureDock{grid-template-columns:minmax(0,1fr) 44px 76px}.play-dock #creatureDock .primary,.play-dock .work-controls .primary{font-size:11px;min-width:76px;padding:4px}.play-dock .work-controls select{width:44px;padding:2px;font-size:11px}.play-dock .work-detail{font-size:11px}}
-@media(max-height:450px) and (orientation:landscape){.play-dock #creatureDock,.play-dock .work-dock{padding:5px 9px}.play-dock .work-detail{font-size:11px}}
-
+@media(max-width:440px){.play-dock .work-dock{padding:7px 8px;column-gap:5px}.play-dock .work-controls .primary{font-size:11px;min-width:76px;padding:4px}.play-dock .work-controls select{width:44px;padding:2px;font-size:11px}.play-dock .work-detail{font-size:11px}}
+@media(max-height:450px) and (orientation:landscape){.play-dock .work-dock{padding:5px 9px}.play-dock .work-detail{font-size:11px}}
 .play-dock .work-claim{min-height:44px;margin:4px 0 0 6px;padding:4px 9px;font-size:11px}
 
 /* V19.1: Visual Kho, Gringotts Store & Journey 100 Levels */
-
 .popover{
  width:min(940px,calc(100% - 28px));
  max-height:calc(100dvh - 36px);
@@ -378,7 +370,6 @@
  border:1px solid #e2c47855;
 }
 .store-vault-right small{display:block;font:700 11px/1 ui-monospace,Menlo,monospace;color:#b8c7b0;letter-spacing:.6px}
-
 .store-tabs{
  display:flex;
  flex-wrap:wrap;
@@ -451,7 +442,6 @@
 }
 .journey-stat-pill b{display:block;font:800 14px/1.2 ui-monospace,Menlo,monospace;color:#f5d69a}
 .journey-stat-pill small{font-size:11px;color:#b8c8b0}
-
 .journey-stages-section{
  margin-bottom:14px;
  padding:12px 14px;
@@ -502,7 +492,6 @@
 .journey-stage-state{font-size:11px;color:#a7d7b8}
 .journey-stage-copy strong{font-size:12px;color:#f5e6c4}
 .journey-stage-copy small{font-size:11px;color:#b8c7b0;line-height:1.3}
-
 .journey-controls-bar{
  display:flex;
  flex-direction:column;
@@ -514,7 +503,6 @@
  border:1px solid #c9ab6738;
 }
 .journey-range-tabs,.journey-cat-tabs{display:flex;flex-wrap:wrap;gap:6px}
-
 .journey-milestone-grid{
  list-style:none;
  padding:0;
@@ -584,7 +572,6 @@
 .journey-xp-tag{font-size:11px!important;color:#b7c7af!important}
 .journey-unlock-title{font-size:13px;color:#f7e8c6;line-height:1.3}
 .journey-unlock-meta{font-size:11px!important;color:#9eb5a5!important;line-height:1.3}
-
 @media(max-width:640px){
  .inv-summary-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .inv-stat-card{padding:8px;gap:8px}
@@ -749,7 +736,6 @@
  gap:8px;
  padding-top:8px;
 }
-
 .almanac-chain-grid{
  display:grid;
  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
@@ -1005,7 +991,6 @@
  .tour-banner{top:158px;max-height:calc(100dvh - 300px);overflow:auto}
  .toast{top:158px;max-width:calc(100% - 32px)}
 }
-
 @media(max-height:480px){
  .inv-summary-strip{display:flex;gap:8px}
  .inv-stat-card{flex:1;min-width:0;padding:4px;gap:4px}
@@ -1015,7 +1000,6 @@
  .inv-tab-btn{flex:1 1 0;min-width:0;justify-content:center;padding:4px}
  .inv-tab-name{display:none}
 }
-
 .visual-layout-modal,.layout-building-tabs{scrollbar-width:thin;scrollbar-color:#B49A66 transparent}
 .visual-layout-modal::-webkit-scrollbar,.layout-building-tabs::-webkit-scrollbar{width:4px;height:4px}
 .visual-layout-modal::-webkit-scrollbar-thumb,.layout-building-tabs::-webkit-scrollbar-thumb{background:#B49A66}

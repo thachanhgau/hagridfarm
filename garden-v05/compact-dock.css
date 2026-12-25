@@ -49,13 +49,13 @@
  #playDock :is(#craftDock,#buildWorkPane) .seed-side{grid-row:5}
 }
 
-#playDock :is(#creatureDock,#buildDock)>*{min-width:0}
+#playDock #buildDock>*{min-width:0}
 /* Nuôi: layout lives in pet-controls.css (owner 17/11/2026: one short dock). */
 
 #playDock #craftAction{min-width:0;width:auto;flex:none;padding:4px 8px;white-space:nowrap}
 #playDock #craftAction .action-count{flex:none;position:static}
 
-#playDock :is(.pet-tabs,.dock-cost,.work-stepper){border:0;border-radius:0;box-shadow:none;background:transparent}
+#playDock :is(.dock-cost,.work-stepper){border:0;border-radius:0;box-shadow:none;background:transparent}
 
 #playDock :is(.seed-caption strong,.pet-heading strong,.decor-dock-copy strong){font-family:var(--gp-display,Georgia,serif);font-size:15px;font-weight:700}
 #playDock button{border-radius:2px;min-height:44px}

@@ -4,7 +4,6 @@
 #playDock .dock{position:relative;isolation:isolate;inset:auto;transform:none;width:auto;margin:0;padding:10px;min-height:0;border:1px solid #b6a271;border-radius:3px;background:#10261ef7;box-shadow:0 0 0 2px #091b16b3,0 8px 24px #03120ea6,inset 0 0 0 3px #d6bd7c17;overflow:visible}
 #playDock .dock:before{content:'';position:absolute;inset:3px 3px auto;height:87px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#10271cf0,#163326bd 45%,#13271e66),var(--dock-scene,url('./v24-art/weather-clear.webp')) center 55%/cover;image-rendering:pixelated;opacity:.85}
 #playDock .dock:after{content:'';position:absolute;top:-3px;left:calc(50% - 3px);width:6px;height:6px;background:#e0c789;transform:rotate(45deg);box-shadow:0 0 0 2px #243a2c;pointer-events:none}
-#playDock #creatureDock{display:grid;grid-template-columns:72px minmax(0,1fr) 44px 94px;align-items:center;gap:9px 8px}
 #playDock .dock-portrait{grid-column:1;grid-row:1;display:grid;place-items:center;position:relative;width:72px;height:72px;isolation:isolate;pointer-events:none;background:radial-gradient(ellipse at 50% 65%,#b2ba6559,transparent 68%),linear-gradient(135deg,#213d2c,#0a211a);border:1px solid #ceb679;box-shadow:inset 0 0 0 3px #172e21,inset 0 0 0 4px #8e925b66,0 3px 0 #071b14;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
 #playDock .dock-portrait:after{content:'';position:absolute;bottom:1px;right:4px;color:#f9db90;font-size:13px;text-shadow:0 1px #10271a}
 #playDock .dock-portrait>.sprite-icon{position:relative;z-index:1;animation:dock-breathe 4s steps(8,end) infinite;image-rendering:pixelated}
@@ -21,9 +20,9 @@
 #playDock .item-tray button[aria-pressed=true]:after{top:auto;bottom:1px;left:calc(50% - 5px);width:10px;height:2px;right:auto;background:#ffe6a6}
 #playDock .item-tray .sprite-icon{transform:none}#playDock .item-tray .tray-label{display:none}
 #playDock #buildTray .tray-label{display:block;left:auto;right:2px;bottom:2px;min-width:15px;padding:1px 2px;font:700 11px/12px system-ui;color:#efdbab;border:1px solid #a3976855;background:#142c22}
-#playDock #creatureOptionsButton{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:center;width:44px;height:46px;min-height:46px;padding:0;border:1px solid #c1b17966;border-radius:2px;background:#1a34289c;box-shadow:inset 0 1px #d4c48b22;font-size:18px;color:#e4d4a5}
+
 /* Nước phép rides the crop card while the selected row grows (it used to hide in the options sheet). */
-#playDock .primary,#playDock #creatureDock .primary,#playDock .work-controls .primary{position:relative;width:100%;height:50px;min-height:50px;min-width:0;padding:5px 9px;border:1px solid #ffe4a4;border-radius:3px;background:linear-gradient(165deg,#f1dfab 0%,#d4b675 52%,#b48f4c 53%,#d0b071 100%);box-shadow:0 0 0 2px #493e29,inset 0 2px #fff1bf,inset 0 -3px #846332,0 4px 8px #05150f70;color:#302d1e;font:800 13px/1.1 system-ui;letter-spacing:0;text-shadow:0 1px #ffe9b46b}
+#playDock .primary,#playDock .work-controls .primary{position:relative;width:100%;height:50px;min-height:50px;min-width:0;padding:5px 9px;border:1px solid #ffe4a4;border-radius:3px;background:linear-gradient(165deg,#f1dfab 0%,#d4b675 52%,#b48f4c 53%,#d0b071 100%);box-shadow:0 0 0 2px #493e29,inset 0 2px #fff1bf,inset 0 -3px #846332,0 4px 8px #05150f70;color:#302d1e;font:800 13px/1.1 system-ui;letter-spacing:0;text-shadow:0 1px #ffe9b46b}
 #playDock .primary:after{content:'';position:absolute;left:5px;right:5px;top:4px;bottom:5px;border:1px solid #fff0bd77;pointer-events:none}
 #playDock .primary:hover:not(:disabled){filter:brightness(1.08)}#playDock .primary:active:not(:disabled){filter:brightness(.94)}
 #playDock .primary:disabled{opacity:.48;filter:saturate(.45);box-shadow:inset 0 1px #dcc79355}
@@ -48,10 +47,9 @@
 /* Brass tool belt: the active medallion rises above a recessed wooden rail. */
 #playDock button:focus-visible,#playDock select:focus-visible{outline:2px solid #b8e4d0;outline-offset:2px}
 @keyframes dock-breathe{0%,100%{translate:0 0}50%{translate:0 -2px}}
-@media(max-width:440px){#playDock{width:calc(100% - 16px);gap:10px;bottom:max(10px,var(--host-inset-bottom,env(safe-area-inset-bottom)))}#playDock .dock{padding:8px}#playDock #creatureDock{grid-template-columns:58px minmax(0,1fr) 44px 80px;gap:8px 6px}#playDock .dock-portrait{width:58px;height:64px}#playDock .dock-portrait>.sprite-icon{scale:.88}#playDock .seed-caption strong{font-size:15px}#playDock .seed-caption>span{font-size:11px}#playDock .primary,#playDock #creatureDock .primary{font-size:12px;padding:4px}#playDock .work-dock{grid-template-columns:58px minmax(0,1fr);gap:7px 10px}#playDock .work-dock .seed-caption strong{font-size:15px}#playDock .work-dock .seed-caption>span{font-size:11px}#playDock .work-controls{gap:6px}#playDock #contextIcon{width:54px;height:58px}}
+@media(max-width:440px){#playDock{width:calc(100% - 16px);gap:10px;bottom:max(10px,var(--host-inset-bottom,env(safe-area-inset-bottom)))}#playDock .dock{padding:8px}#playDock .dock-portrait{width:58px;height:64px}#playDock .dock-portrait>.sprite-icon{scale:.88}#playDock .seed-caption strong{font-size:15px}#playDock .seed-caption>span{font-size:11px}#playDock .primary{font-size:12px;padding:4px}#playDock .work-dock{grid-template-columns:58px minmax(0,1fr);gap:7px 10px}#playDock .work-dock .seed-caption strong{font-size:15px}#playDock .work-dock .seed-caption>span{font-size:11px}#playDock .work-controls{gap:6px}#playDock #contextIcon{width:54px;height:58px}}
 @media(max-height:450px) and (orientation:landscape){#playDock{width:min(620px,calc(100% - 16px));bottom:6px;gap:7px}#playDock .dock{padding:6px 8px}#playDock .dock-portrait{height:58px;width:64px}#playDock .dock-portrait>.sprite-icon{scale:.85}#playDock .seed-side{padding-top:3px}#playDock .item-tray{padding-bottom:3px}#playDock .item-tray button{width:44px;min-width:44px;flex-basis:44px;height:44px;min-height:44px}#playDock .work-detail{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#playDock .dock-portrait>.sprite-icon{animation:none}#playDock .item-tray button{transition:none}}
-
 #playDock .dock-portrait>.visual-slot,#playDock #buildTray .visual-slot,#playDock #craftTray .visual-slot{background:none;border:0;box-shadow:none;border-radius:0}#playDock .dock-portrait .visual-corner-tag,#playDock #buildTray .visual-corner-tag{display:none}
 /* 320 px with Nuôi and the HPVN Floo button: six tools share the rail beside the toggle (58 px tall targets). */
 /* V24.9.71 work docks (Chế biến, Xây): running jobs on top, the choice and its cost, then named tiles. */
@@ -116,7 +114,6 @@
  .decor-bar-hint{font-size:11px;line-height:1.25}
  .decor-bar .decor-bar-stash{min-height:34px;padding:0 8px;font-size:11px}
 }
-
 @media(pointer:coarse){
  #gameShell :is(.play-dock,.play-dock *,.store-popover,.store-popover *,#panel,#panel *,.owl-letter,.owl-letter *){scrollbar-width:none}
  #gameShell :is(.play-dock,.play-dock *,.store-popover,.store-popover *,#panel,#panel *,.owl-letter,.owl-letter *)::-webkit-scrollbar{display:none}
