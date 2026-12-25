@@ -15,7 +15,6 @@
 #gameShell #playDock #creatureDock .pet-card[aria-pressed=true]:after{content:none}
 #playDock #creatureDock .pet-card .sprite-icon{flex-shrink:0;margin:0;transform:none}
 #playDock #creatureDock .pet-card-copy{position:absolute;left:1px;right:1px;bottom:1px;text-align:center}
-#playDock #creatureDock .pet-card-name{display:none}
 #playDock #creatureDock .pet-card-state{font-size:11px;line-height:13px;font-weight:700;color:#F5D69A;white-space:nowrap;text-shadow:0 1px #231F2E,1px 0 #231F2E,-1px 0 #231F2E,0 -1px #231F2E}
 /* «Đón thêm»: «Chưa đón» on every tile repeats the tab's name (still in aria-label); a locked tile keeps «Cấp N». */
 #playDock #creatureDock .pet-card:is([data-phase=adopt],[data-phase=no-space]) .pet-card-state{display:none}
@@ -27,13 +26,10 @@
 #gameShell #playDock #creatureDock :is(.pet-foot button,#petHelp)[hidden]{display:none}
 #playDock #creatureDock .pet-detail:not([hidden]){display:flex;align-items:center;gap:8px;height:44px;padding:0;border:0}
 .pet-identity{position:relative;display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0}
-#playDock #creatureDock #petPortrait{display:none}
 #playDock #creatureDock #petProgress{position:absolute;left:0;bottom:-6px;width:100%;height:4px;margin:0}
 .pet-heading{display:flex;flex-direction:column;gap:0;min-width:0;max-width:112px}
 #playDock #creatureDock #creatureName{display:block;font-size:14px;line-height:18px;color:#F5D69A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#playDock #creatureDock #creatureTime{display:none}
 #playDock #creatureDock .pet-condition{display:flex;gap:6px;font-size:12px;line-height:16px;color:#d6d8bf;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
-#playDock #creatureDock #petBadge{display:none}
 #playDock #creatureDock .pet-condition[data-phase=eating] #petFood{display:none}
 #playDock #creatureDock #petTimer{color:#ffe39f}
 #playDock #creatureDock #petFood.is-short{color:#ffc3a5}

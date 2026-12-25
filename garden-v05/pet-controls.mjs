@@ -98,16 +98,15 @@ export function renderPetCareButtons(items,supplies={}) {
 
 export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null,getFavourite=()=>null,getFoodAction=()=>null,getState,getSpecies,getNow,getReady,onSelect,onHelp}) {
  // `picked`: the row under the animals is one pet's, not the whole herd's. `queue`: pets tapped while a meal was on its way.
- let group='owned',lastPortrait='',previousOwned=false,lastFavourite='',picked=false,timer=0;
+ let group='owned',previousOwned=false,lastFavourite='',picked=false,timer=0;
  const queue=[],viewOf=id=>petControlState({E,state:getState(),species:id,now:getNow(),ready:getReady()});
  const favSlot=el('span',{class:'pet-favourite-slot',hidden:true});
- $('petPortrait')?.parentElement?.append(favSlot);
+ document.querySelector('.pet-identity')?.append(favSlot);
  const entries=new Map(), tray=$('creatureTray');
  for(const config of E.DB.animals) {
-  const name=el('span',{class:'pet-card-name',text:config.label});
   const badge=el('span',{class:'pet-card-state'});
   const control=button('',()=>tap(config.id),{'data-id':config.id,class:'pet-card','aria-pressed':'false'});
-  control.append(petIcon(items,config.id,40),el('span',{class:'pet-card-copy'},[name,badge]));
+  control.append(petIcon(items,config.id,40),el('span',{class:'pet-card-copy'},[badge]));
   tray.append(control);entries.set(config.id,{control,badge});
  }
  /** One tap feeds a hungry pet or takes its gift; on any other pet it opens that pet's row, and a second tap folds it. */
@@ -143,8 +142,7 @@ export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null
  };
  function refresh() {
   const state=getState(),species=getSpecies();
-  const view=petControlState({E,state,species,now:getNow(),ready:getReady()});
-  const {animal,config}=view;
+  const view=viewOf(species),{animal,config}=view;
   if(animal&&!previousOwned)group='owned';
   previousOwned=!!animal;
   $('petOwnedTab').textContent=`Đang nuôi ${state.creatures.length}`;
@@ -171,18 +169,14 @@ export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null
   $('petDetail').hidden=!picked||!visible;
   $('petCareTools').hidden=!visible||!animal;
   if(!visible)return;
-  if(lastPortrait!==species){$('petPortrait').replaceChildren(petIcon(items,species,40));lastPortrait=species;}
   $('creatureName').textContent=config.label;
-  const mood=animal?getMood(species):null,fav=animal?getFavourite(species):null,favKey=fav?.favourite?`${fav.favourite}:${fav.favMeal}`:'';
+  const fav=animal?getFavourite(species):null,favKey=fav?.favourite?`${fav.favourite}:${fav.favMeal}`:'';
   if(favKey!==lastFavourite){lastFavourite=favKey;const badge=petFavourite(E,items,fav);favSlot.replaceChildren(...(badge?[badge]:[]));favSlot.hidden=!badge;}
-  $('creatureTime').textContent=animal?(view.adult?'Trưởng thành':`Đang lớn · ${view.mealsDone}/${config.mealsToAdult} bữa`)+(mood!=null?` · ♥ ${mood}`:''):`Nhận nuôi · Cấp ${config.level}`;
   $('petProgress').hidden=!animal||view.adult;
   $('petProgress').max=config.mealsToAdult;
   $('petProgress').value=view.mealsDone;
   $('petProgress').setAttribute('aria-label',`${config.label} đã hoàn tất ${view.mealsDone}/${config.mealsToAdult} bữa`);
-  $('petBadge').textContent=view.badge;
-  $('petBadge').parentElement.dataset.phase=view.phase;
-  $('petBadge').dataset.phase=view.phase;
+  $('petTimer').parentElement.dataset.phase=view.phase;
   $('petTimer').hidden=view.phase!=='eating';
   $('petTimer').textContent=view.phase==='eating'?`Còn ${duration(view.remaining)}`:'';
   $('petFood').textContent=petFoodText(view);

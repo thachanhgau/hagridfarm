@@ -58,7 +58,6 @@
 
 /* Facts as icon + number: growth time, XP, portions. */
 #playDock .stat{display:inline-flex;align-items:center;gap:3px;margin-right:8px;color:#D6D8BF;font:700 12px/16px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
-#playDock #creatureTime,#playDock #contextDetail{display:flex;flex-wrap:wrap;align-items:center}
 
 
 /* Seed chips: the crop sprite with its growth time in the corner. */
