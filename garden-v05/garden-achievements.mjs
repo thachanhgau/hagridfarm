@@ -1,6 +1,7 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1.26';
-import {el, button, itemArtVisual} from './ui-utils.mjs?v=27.1.26';
-import {pixelIcon, rewardChips, lockBadge, iconButton} from './pixel-icons.mjs?v=27.1.26';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.27';
+import {el, button, itemArtVisual} from './ui-utils.mjs?v=27.1.27';
+import {pixelIcon, rewardChips, lockBadge, iconButton} from './pixel-icons.mjs?v=27.1.27';
+import {asSlot, foldCards} from './bag-ui.mjs?v=27.1.27';
 
 export const ACHIEVEMENTS_STORAGE_KEY = 'hpvn-garden-v22-achievements';
 
@@ -335,13 +336,15 @@ export function renderAchievementsSection({
     if (isEquipped) actions.append(iconButton('profile', `Đang đeo ${ach.title}`, null, {text: 'Đang đeo', class: 'is-on', disabled: true, 'aria-pressed': 'true'}));
     else if (ach.unlocked) actions.append(iconButton('profile', `Đeo danh hiệu ${ach.title}`, () => onSelectTitle?.(ach.id), {text: 'Đeo', 'data-equip-title': ach.id}));
     else if (ach.claimed) actions.append(el('span', {class: 'gp-state', text: 'Đã nhận'}));
-    grid.append(el('article', {
-      class: `card achievement-card gp-tile${ach.unlocked ? ' is-unlocked' : ' locked is-locked'}${isEquipped ? ' is-equipped' : ''}${ach.unlocked && !ach.claimed ? ' is-ready' : ''}`,
+    const picture = size => itemArtVisual(ach.id, size) || pixelIcon(CATEGORY_ICONS[ach.category] || 'trophy', size > 40 ? 3 : 2);
+    const ready = ach.unlocked && !ach.claimed;
+    grid.append(asSlot(el('article', {
+      class: `card achievement-card gp-tile${ach.unlocked ? ' is-unlocked' : ' locked is-locked'}${isEquipped ? ' is-equipped' : ''}${ready ? ' is-ready' : ''}`,
       'data-achievement-id': ach.id,
       title: ach.description,
     }, [
       el('div', {class: 'gp-tile-art'}, [
-        itemArtVisual(ach.id, 48) || pixelIcon(CATEGORY_ICONS[ach.category] || 'trophy', 3),
+        picture(48),
         ach.unlocked ? (ach.claimed ? el('span', {class: 'gp-corner is-done'}, [pixelIcon('check', 1)]) : null) : lockBadge(),
       ]),
       el('strong', {class: 'gp-tile-name', text: ach.title}),
@@ -349,8 +352,9 @@ export function renderAchievementsSection({
       el('small', {class: 'gp-tile-cond', text: ach.description}),
       rewardChips(items, ach.reward),
       actions,
-    ]));
+    ]), picture(40), ready ? 'Nhận' : isEquipped ? 'Đang đeo' : ach.unlocked ? 'Xong' : `${pct}%`, ready ? 'is-gift' : ach.unlocked ? 'is-ok' : 'is-new'));
   }
   root.append(grid);
+  foldCards(root, 'achievements');
   return root;
 }

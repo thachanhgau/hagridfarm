@@ -1,8 +1,8 @@
 // One look for Kho, «Gia tinh», «Thửa đất» and «Tận Sức» (owner 25/12/2026): a slot is a picture and a number; the bar
 // below holds the name and the buttons of the one tapped.
-import {el,button,num,visualItemIcon} from './ui-utils.mjs?v=27.1.26';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.26';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.26';
+import {el,button,num,cropVisualKind,visualItemIcon} from './ui-utils.mjs?v=27.1.27';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.27';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.27';
 
 export const shortNum=n=>n>=1e5?num(Math.floor(n/1000))+'k':num(n);
 const SUPPLY=new Set(['water','boost','spring']);
@@ -10,7 +10,7 @@ const SUPPLY=new Set(['water','boost','spring']);
 export function pic(items,id,size=40,kind=''){
  if(id.startsWith('elf:'))return el('img',{class:'bag-pic',src:runtimeImageUrl(`environment/elves/${id.slice(4)}.png`),alt:'',width:size,height:size,draggable:'false'});
  if(id.startsWith('px:'))return el('span',{class:'bag-pic',style:`width:${size}px;height:${size}px`},[pixelIcon(id.slice(3),Math.max(1,Math.round(size/18)))]);
- return visualItemIcon(items,id,{size,kind:kind||(SUPPLY.has(id)?id:'')});
+ return visualItemIcon(items,id,{size,kind:kind||(SUPPLY.has(id)?id:cropVisualKind(id))});
 }
 export function slot(art,text,onTap,{class:cls='',label='',...attrs}={}){
  const b=button('',onTap,{class:`bag-slot ${cls}`,title:label,'aria-label':label,...attrs});
@@ -30,10 +30,10 @@ export const needSlots=(items,needs,have,labelOf,say)=>Object.entries(needs||{})
  const got=have?.[id]||0,ok=got>=n,label=`${labelOf(id)}: cần ${num(n)}, có ${num(got)}`;
  return slot(pic(items,id),ok?num(n):`${num(got)}/${num(n)}`,()=>say(label),{class:ok?'is-ok':'is-short',label});
 });
-const GIFT={spring:['spring','Nước suối thần'],boost:['boost','Nước phép'],hats:['elf_hat','Nón len'],cup:['px:trophy','Cúp Nhà'],badges:['px:seal','Huy hiệu Hợp đồng']};
+const GIFT={xp:['px:xp','XP'],marks:['px:tansuc','dấu thử thách'],spring:['spring','Nước suối thần'],boost:['boost','Nước phép'],hats:['elf_hat','Nón len'],cup:['px:trophy','điểm Cúp Nhà'],badges:['px:seal','Huy hiệu Hợp đồng']};
 export const giftSlots=(items,reward,say)=>Object.entries(GIFT).filter(([k])=>reward?.[k]>0).map(([k,[art,name]])=>{
  const label=`+${num(reward[k])} ${name}`;
- return slot(pic(items,art,32),'+'+num(reward[k]),()=>say(label),{class:'is-gift',label});
+ return slot(pic(items,art,32),'+'+shortNum(reward[k]),()=>say(label),{class:'is-gift',label});
 });
 export const trade=(needs,gifts)=>el('div',{class:'bag-trade'},[el('div',{class:'bag-side'},needs),pixelIcon('arrow',1),el('div',{class:'bag-side'},gifts)]);
 /** A button that spends Galleons: its word, then the coin and the price. */

@@ -1,4 +1,4 @@
-import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.26';
+import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.27';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -112,12 +112,12 @@ const FESTIVAL_ROWS = [
   ["nx_fang_biscuit_kennel", "Nhà Noel của Fang", 4200, [2, 1], "Nhà Noel của Fang dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_niffler_coin_snowglobe", "Quả cầu tuyết Đào mỏ", 2400, [1, 1], "Quả cầu tuyết Đào mỏ dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_bowtruckle_fir_perch", "Giàn thông Que Xạo", 2200, [1, 1], "Giàn thông Que Xạo dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
-  ["nx_mooncalf_moon_lantern", "Đèn trăng Mooncalf", 2400, [1, 1], "Đèn trăng Mooncalf dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
+  ["nx_mooncalf_moon_lantern", "Đèn Bê trăng", 2400, [1, 1], "Đèn Bê trăng dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_puffskein_sock_basket", "Giỏ vớ Quái lùng nhùng", 2200, [1, 1], "Giỏ vớ Quái lùng nhùng dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_hippogriff_gift_sleigh", "Xe quà Bằng-Mã", 5600, [3, 1], "Xe quà Bằng-Mã dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_unicorn_ice_fountain", "Đài băng kỳ lân", 6600, [2, 2], "Đài băng kỳ lân dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_thestral_silver_bell", "Chuông bạc Vong mã", 2400, [1, 1], "Chuông bạc Vong mã dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
-  ["nx_fwooper_music_box", "Hộp nhạc Fwooper", 2600, [1, 1], "Hộp nhạc Fwooper dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
+  ["nx_fwooper_music_box", "Hộp nhạc Chim lông rực", 2600, [1, 1], "Hộp nhạc Chim lông rực dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_phoenix_candle_bough", "Cành nến phượng hoàng", 3800, [2, 1], "Cành nến phượng hoàng dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_norbert_egg_lantern", "Đèn trứng rồng Noel", 2600, [1, 1], "Đèn trứng rồng Noel dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],
   ["nx_snowwizard_hat", "Người tuyết đội nón phù thủy", 2400, [1, 1], "Người tuyết đội nón phù thủy dành cho khu vườn Giáng sinh của phù thủy.", "xmas"],

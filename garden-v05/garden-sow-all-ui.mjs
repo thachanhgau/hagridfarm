@@ -1,11 +1,11 @@
 // Bùa chăm vườn huyền thoại (level 250+, 7 days): «Gieo cả vườn» multi-crop even-split planner & dialog.
 // Pure planner mirrors HPVN functions/games/garden-plant-all-core.js planPlantAll so the preview matches the server.
-import { $, el, button, num, realHours, icon, visualItemIcon, closeOnBackdrop, packTotal } from "./ui-utils.mjs?v=27.1.26";
-import { pixelIcon, iconButton } from "./pixel-icons.mjs?v=27.1.26";
-import { DB, CROP } from "./balance-data.mjs?v=27.1.26";
-import { passTimeLeft } from "./premium-products.mjs?v=27.1.26";
-import { waterPer } from "./water-crop-art.mjs?v=27.1.26";
-import { SOW_ALL_LEVEL, countOpenGardenPlots, freeCellsByRow } from "./main-screen-ui.mjs?v=27.1.26";
+import { $, el, button, num, realHours, icon, visualItemIcon, closeOnBackdrop, packTotal } from "./ui-utils.mjs?v=27.1.27";
+import { pixelIcon, iconButton } from "./pixel-icons.mjs?v=27.1.27";
+import { DB, CROP } from "./balance-data.mjs?v=27.1.27";
+import { passTimeLeft } from "./premium-products.mjs?v=27.1.27";
+import { waterPer } from "./water-crop-art.mjs?v=27.1.27";
+import { SOW_ALL_LEVEL, countOpenGardenPlots, freeCellsByRow } from "./main-screen-ui.mjs?v=27.1.27";
 
 export { SOW_ALL_LEVEL, countOpenGardenPlots };
 

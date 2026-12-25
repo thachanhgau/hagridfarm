@@ -1,8 +1,9 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1.26';
-import {cropVisualKind, el, button, num, visualItemIcon} from './ui-utils.mjs?v=27.1.26';
-import {stableHash} from './scene-animation.mjs?v=27.1.26';
-import {dayKeyFor} from './garden-quests.mjs?v=27.1.26';
-import {pixelIcon, rewardChips} from './pixel-icons.mjs?v=27.1.26';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.27';
+import {cropVisualKind, el, button, num, visualItemIcon} from './ui-utils.mjs?v=27.1.27';
+import {stableHash} from './scene-animation.mjs?v=27.1.27';
+import {dayKeyFor} from './garden-quests.mjs?v=27.1.27';
+import {pixelIcon, rewardChips} from './pixel-icons.mjs?v=27.1.27';
+import {slot} from './bag-ui.mjs?v=27.1.27';
 
 export const EVENT_STORAGE_KEY = 'hpvn-garden-v23-events';
 export const AFFINITY_STORAGE_KEY = 'hpvn-garden-v23-affinity';
@@ -1068,15 +1069,15 @@ export function renderEventsAndTasksSection({
   ]);
   // Today's counts as one labelled grid (audit S4 #1): the two point caps, then each free tap (server play).
   if (status.active) {
-    const stat = (px, label, used, cap, kind = null) => el('li', {class: `v24-event-stat${used >= cap ? ' is-full' : ''}`, ...(kind ? {'data-free-kind': kind} : {})}, [
-      pixelIcon(px, 1), el('span', {text: label}), el('b', {text: `${used}/${cap}`}),
-    ]);
+    const said = el('p', {class: 'v24-event-said', role: 'status', text: 'Hôm nay'});
+    const stat = (px, label, used, cap, kind = null) => slot(pixelIcon(px, 2), `${used}/${cap}`, () => { said.textContent = `${label} · ${used}/${cap}`; },
+      {class: used >= cap ? 'is-ok' : '', label: `${label}: ${used}/${cap}`, ...(kind ? {'data-free-kind': kind} : {})});
     const free = evtState.server && evtState.freeCaps
       ? Object.entries(FREE_TAP_ICONS).filter(([kind]) => evtState.freeCaps[kind]).map(([kind, [px, label]]) => stat(px, label, evtState.freeCounts[kind] || 0, evtState.freeCaps[kind], kind))
       : [];
-    milestoneSec.append(el('ul', {class: 'v24-event-stats', 'aria-label': 'Hôm nay'}, [
+    milestoneSec.append(said, el('div', {class: 'bag-grid v24-event-stats', role: 'group', 'aria-label': 'Hôm nay'}, [
       stat('sow', 'Điểm việc vườn', evtState.farmToday, FESTIVAL_FARM_POINTS_PER_DAY),
-      stat('heart', 'Điểm việc khác', evtState.freeToday, FESTIVAL_FREE_POINTS_PER_DAY),
+      stat('star', 'Điểm việc khác', evtState.freeToday, FESTIVAL_FREE_POINTS_PER_DAY),
       ...free,
     ]));
   }

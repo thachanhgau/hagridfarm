@@ -1,12 +1,12 @@
 // «Gia tinh trông vườn» (server garden-elf-core + garden-elf-offers): Ca trực · Đổi đồ · Nhật ký.
 // Owner 25/12/2026 «làm lại UI thể hiện trực quan»: the elf at work, the wool as pictures, one slider for the box, one
 // button for the deal picked.
-import {$,el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.26';
-import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.26';
-import {elfJobText,elfShiftText} from './garden-elves.mjs?v=27.1.26';
-import {V24_ART} from './v24-visuals.mjs?v=27.1.26';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.26';
-import {pic,slot,shelfHead,fillBar,shortNum} from './bag-ui.mjs?v=27.1.26';
+import {$,el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.27';
+import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.27';
+import {elfJobText,elfShiftText} from './garden-elves.mjs?v=27.1.27';
+import {V24_ART} from './v24-visuals.mjs?v=27.1.27';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.27';
+import {pic,slot,shelfHead,fillBar,shortNum} from './bag-ui.mjs?v=27.1.27';
 
 const WAGES=Object.freeze([['elf_sock','Vớ len',1],['elf_hat','Nón len',2]]);
 const MODES=Object.freeze([['auto','Luôn trực'],['away','Khi vắng'],['paused','Nghỉ']]);

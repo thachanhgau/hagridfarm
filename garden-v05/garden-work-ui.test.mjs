@@ -19,6 +19,8 @@ class Node {
  showModal(){this.open=true;}
  close(){this.open=false;}
 }
+// A picture tile says its name and count in its label, not on screen.
+const labels=node=>all(node,n=>n.attrs?.['aria-label']).map(n=>n.attrs['aria-label']).join(' | ');
 const all=(node,pick,out=[])=>{if(node&&typeof node==='object'){if(pick(node))out.push(node);for(const c of node.children||[])all(c,pick,out);}return out;};
 const tiers=[1,2,3].map(stars=>({stars,items:{knotgrass:12*stars,puff_feed:6*stars},xp:2800*stars,cup:[20,30,40][stars-1],marks:stars}));
 const snapshot=(level,orders)=>({serverNow:0,garden:{progression:{level,inventory:{knotgrass:24,puff_feed:12}}},orders:{unlockLevel:15,orders:[],...orders},flooFrames:{frames:[],worn:null}});
@@ -38,9 +40,9 @@ test('level 170: the hard order offer shows three star buttons; accepting sends 
   const stars=all(view.body,n=>n.attrs?.['data-hard-stars']);
   assert.equal(stars.length,3);
   assert.match(view.body.textContent,/Đơn khó · 12\/30 dấu/);
-  assert.match(view.body.textContent,/\+2\.800 XP · \+20 điểm Cúp Nhà · \+1 dấu/);
+  assert.match(labels(view.body),/\+2\.800 XP \| \+1 dấu thử thách \| \+20 điểm Cúp Nhà/);
   stars[2].listeners.click();
-  assert.match(view.body.textContent,/\+8\.400 XP · \+40 điểm Cúp Nhà · \+3 dấu/);
+  assert.match(labels(view.body),/\+8\.400 XP \| \+3 dấu thử thách \| \+40 điểm Cúp Nhà/);
   assert.equal(all(view.body,n=>n.attrs?.['data-hard-stars']==='3')[0].attrs['aria-pressed'],'true');
   await all(view.body,n=>'data-hard-accept' in (n.attrs||{}))[0].listeners.click();
   assert.deepEqual(view.calls,[{kind:'accept',stars:3}]);
@@ -53,7 +55,7 @@ test('an open hard order shows its clock and delivers when the barn has the good
  const view=mount(snapshot(170,{hard:{unlockLevel:160,marks:12,frameMarks:30,hours:48,open,offer:null}}));
  try {
   assert.match(view.body.textContent,/47:01/);
-  assert.match(view.body.textContent,/Khẩu phần Quái lùng nhùng/);
+  assert.match(labels(view.body),/Khẩu phần Quái lùng nhùng: cần 12, có 12/);
   assert.equal(all(view.body,n=>n.attrs?.['data-hard-stars']).length,0);
   await all(view.body,n=>'data-hard-deliver' in (n.attrs||{}))[0].listeners.click();
   assert.deepEqual(view.calls,[{kind:'deliver'}]);
@@ -135,7 +137,7 @@ test('the glass: the leader nearly fills it, a house with one point still shows 
 });
 
 test('kitchen row: the món thích comes first; the herd shares one barn and «tận tay» stays out', async () => {
- const E=await import('./progression-engine.mjs?v=27.1.26'),recipes=E.DB.recipes,feed=E.CREATURE.puffskein.feed;
+ const E=await import('./progression-engine.mjs?v=27.1.27'),recipes=E.DB.recipes,feed=E.CREATURE.puffskein.feed;
  const barn={pumpkin:3,oats:3,clover:3},of=favourite=>bestDish(petDishes({recipes,feed,level:560,inventory:barn,favourite}));
  assert.equal(of('clover').recipe.id,'puff_clover');
  assert.equal(of(null).recipe.id,'puff_feed');
@@ -156,7 +158,7 @@ test('«Giao» shows it is working from the tap until the server answers; pond f
   const work=createHagridWork({getSnapshot:()=>snap,deliver:()=>new Promise(r=>{answer=r;}),challenge:async()=>({ok:true}),setFrame:async()=>({ok:true}),items:null,notify:()=>{}});
   work.open();
   const body=host.children[0].children[2];
-  assert.match(body.textContent,/Khẩu phần Thủy quái/);
+  assert.match(labels(body),/Khẩu phần Thủy quái/);
   const button=all(body,n=>n.attrs?.['data-deliver-order']==='o1')[0];
   const done=button.listeners.click();
   assert.equal(button.disabled,true);

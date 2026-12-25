@@ -53,3 +53,16 @@ test('a gnome card waits for a gnome that is up and not thrown', () => {
   assert.equal(nextLesson(15, facts(state, {snapshot: {gnome: {slots: [{at: now + 60000, thrown: false}]}}}), done), null);
   assert.equal(nextLesson(15, facts(state, {snapshot: {gnome: {slots: [{at: now - 60000, thrown: false}]}}}), done).id, 'gnome');
 });
+
+test('the week, the day weather, «Bày gọn», the greenhouse and «Sổ Việc» wait for what the server sends', () => {
+  const only = (level, id, snapshot, ev) => nextLesson(level, facts(E.testProfile(level, Date.now()), {snapshot, ev}), new Set(GUIDE.filter(l => l.id !== id).map(l => l.id)))?.id ?? null;
+  for (const [level, id, on, action] of [[30, 'week', {week: {id: 'works'}}, 'week'], [30, 'day-weather', {dayWeather: {today: 'fair'}}, 'grass'],
+    [500, 'greenhouse', {greenhouse: {beds: []}}, 'greenhouse'], [500, 'book', {book: {}}, 'book']]) {
+    assert.equal(only(level, id, {}), null, id);
+    assert.equal(only(level, id, on), id);
+    assert.equal(only(level, id, on, new Set([action])), null, `${id} done`);
+  }
+  const garden = E.testProfile(30, Date.now()), rest = new Set(GUIDE.filter(l => l.id !== 'tidy').map(l => l.id));
+  assert.equal(nextLesson(30, facts(garden), rest)?.id, 'tidy');
+  assert.equal(nextLesson(30, facts({...garden, layout: {...garden.layout, map: 'l'}}), rest), null);
+});

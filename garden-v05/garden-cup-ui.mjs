@@ -1,8 +1,8 @@
 // «Cúp Nhà» tab of «Việc của bác Hagrid» (owner 25/12/2026): the four house hourglasses side by side, each house's
 // champion under its own glass, then the gardens that gave the most. Loaded on the tab's first tap (garden-work-ui.mjs).
-import {el,num} from './ui-utils.mjs?v=27.1.26';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.26';
-import {avatar} from './garden-visits-ui.mjs?v=27.1.26';
+import {el,num} from './ui-utils.mjs?v=27.1.27';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.27';
+import {avatar} from './garden-visits-ui.mjs?v=27.1.27';
 
 // Gems per house, palette.mjs only: [body, shade, light].
 export const HOUSE_GEMS = Object.freeze({

@@ -1,6 +1,6 @@
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.26';
-import {$,el,icon,visualItemIcon} from './ui-utils.mjs?v=27.1.26';
-import {V24_ART} from './v24-visuals.mjs?v=27.1.26';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.27';
+import {$,el,icon,visualItemIcon} from './ui-utils.mjs?v=27.1.27';
+import {V24_ART} from './v24-visuals.mjs?v=27.1.27';
 
 export function setupGardenControls({items,getWeather}){
  const labels={sowTool:'Gieo hạt',harvestTool:'Gặt tất cả cây chín',creatureTool:'Nuôi sinh vật',craftTool:'Chế biến',buildTool:'Xây dựng & Trang trí'};
@@ -49,6 +49,9 @@ export function setupGardenControls({items,getWeather}){
    entry.portrait.dataset.kind=previewKind;
    entry.portrait.hidden=false;
    entry.lastId=id;
+   // A tray image still held at boot (ui-utils holdImages) is copied without its address: copy it again once it has loaded.
+   const held=entry.kind!=='build'&&source?.querySelector('img:not([src])');
+   if(held){entry.lastId=null;held.addEventListener('load',refresh,{once:true});}
   }
  }
 

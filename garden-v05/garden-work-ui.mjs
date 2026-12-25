@@ -1,9 +1,10 @@
 // Level-500 roadmap P5 (§11): «Việc của bác Hagrid» — Đơn hàng (snapshot.orders, action deliverOrder),
 // Thông thạo cây (snapshot.mastery) and Cúp Nhà (snapshot.houseCup). Only with a wallet: the server
 // draws the orders, counts the mastery and the cup; this panel shows them.
-import {$,el,num,cropVisualKind,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=27.1.26';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.26';
-import {CROP,CREATURE} from './balance-data.mjs?v=27.1.26';
+import {$,el,num,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=27.1.27';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.27';
+import {slot,fillBar,needSlots,giftSlots,trade} from './bag-ui.mjs?v=27.1.27';
+import {CROP,CREATURE} from './balance-data.mjs?v=27.1.27';
 
 const CRAFTED = Object.freeze({insects:'Côn trùng',fish:'Cá nhỏ',goldfish:'Cá vàng',elf_hat:'Nón len gia tinh',elf_sock:'Vớ len gia tinh'}); // = mobile-game labels
 const labelOf = id => CROP[id]?.label || (id.startsWith('produce_') ? CREATURE[id.slice(8)]?.produce : null) || CRAFTED[id]
@@ -22,7 +23,7 @@ const stars = tier => el('span',{class:'work-stars',role:'img','aria-label':`B�
 
 /** `cupGardens()` asks the server for the week's gardens ({all, tanSuc}); `cupVisit(uid)` flies to one. Both null below the visit level. */
 export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,notify,cupGardens=null,cupVisit=null}){
- let tab='orders',lastBoard=null,lastWeek=null,lastTanSuc=null,pick=1;
+ let tab='orders',lastBoard=null,lastWeek=null,lastTanSuc=null,pick=1,crop=null;
  const body=el('div',{class:'work-body'}),tabs=el('div',{class:'panel-toolbar work-tabs',role:'group','aria-label':'Việc của bác Hagrid'});
  const dialog=el('dialog',{id:'hagridWork',class:'owl-letter work-letter','aria-labelledby':'workTitle'},[
   el('div',{class:'popover-heading'},[el('h2',{id:'workTitle',text:'Việc của bác Hagrid'}),iconButton('close','Đóng',()=>dialog.close(),{class:'gp-close'})]),
@@ -39,18 +40,13 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
    const action=order.delivered?el('span',{class:'gp-state',text:'Đã giao'})
     :iconButton(ready?'check':'lock',ready?`Giao đơn: +${num(order.xp)} XP`:'Kho chưa đủ hàng',ready?async()=>{const res=await deliver(order.id);if(res?.ok){notify(`📦 Đã giao đơn cho bác Hagrid: +${num(order.xp)} XP, +${order.boost} Nước phép.`);render();}}:null,{text:ready?'Giao':'Thiếu',class:ready?'primary':'',disabled:!ready,'data-deliver-order':order.id});
    return el('div',{class:`work-order${order.delivered?' is-done':ready?' is-ready':''}`},[
-    el('div',{class:'work-order-items'},Object.entries(order.items).map(([id,n])=>el('span',{class:'work-order-item',title:labelOf(id)},[
-     visualItemIcon(items,id,{size:36,kind:cropVisualKind(id)}),el('b',{text:`${num(Math.min(inv[id]||0,n))}/${n}`}),el('small',{text:labelOf(id)}),
-    ]))),
-    el('small',{class:'work-order-reward',text:`+${num(order.xp)} XP · +${order.boost} Nước phép${level>=(snap.houseCup?.unlockLevel||20)?` · +${order.cup} điểm Cúp Nhà`:''}`}),
-    action,
+    goods(order.items,inv,{xp:order.xp,boost:order.boost,cup:level>=(snap.houseCup?.unlockLevel||20)?order.cup:0}),action,
    ]);
   });
  }
 
- const goods=(itemsMap,inv)=>el('div',{class:'work-order-items'},Object.entries(itemsMap).map(([id,n])=>el('span',{class:'work-order-item',title:labelOf(id)},[
-  visualItemIcon(items,id,{size:36,kind:cropVisualKind(id)}),el('b',{text:`${num(Math.min(inv[id]||0,n))}/${n}`}),el('small',{text:labelOf(id)}),
- ])));
+ // What bác Hagrid asks for, what he gives: a picture and a number each, a tap says the name.
+ const goods=(needs,inv,gifts)=>trade(needSlots(items,needs,inv,labelOf,notify),giftSlots(items,gifts,notify));
  const run=async(fields,done)=>{const res=await challenge?.(fields);if(res?.ok){notify(done);render();}};
  // Đơn khó: today's offer with the 1–3 star picker, or the open order with its 48 h clock.
  function hard(snap){
@@ -61,14 +57,11 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
   if(pick>maxStars)pick=maxStars;
   const terms=open||view.offer.tiers[pick-1],ready=Boolean(open)&&Object.entries(open.items).every(([id,n])=>(inv[id]||0)>=n);
   const control=open?el('span',{class:'work-hard-clock',role:'timer','aria-label':'Hạn giao'},[pixelIcon('clock',1),el('b',{text:hm(open.deadline-Date.now())})])
-   :el('div',{class:'work-hard-stars',role:'group','aria-label':'Chọn số sao'},Array.from({length:maxStars},(_,idx)=>idx+1).map(n=>el('button',{type:'button',class:'work-hard-star','aria-pressed':String(pick===n),'aria-label':`${n} sao`,'data-hard-stars':String(n),onclick:()=>{pick=n;render();}},Array.from({length:maxStars>3?n:3},(_,i)=>pixelIcon(i<n?'star':'star_empty',1)))));
-  const springTag=terms.spring?` · +${terms.spring} Suối thần`:'';
+   :el('div',{class:'work-hard-stars',role:'group','aria-label':'Chọn số sao'},Array.from({length:maxStars},(_,idx)=>idx+1).map(n=>el('button',{type:'button',class:'work-hard-star','aria-pressed':String(pick===n),'aria-label':`${n} sao`,'data-hard-stars':String(n),onclick:()=>{pick=n;render();}},[el('b',{text:String(n)}),pixelIcon('star',1)])));
   const action=open?iconButton(ready?'check':'lock',ready?`Giao đơn khó: +${num(open.xp)} XP`:'Kho chưa đủ hàng',ready?()=>run({kind:'deliver'},`Đã giao đơn khó: +${num(open.xp)} XP, +${open.marks} dấu thử thách${open.spring?`, +${open.spring} Nước suối thần`:''}.`):null,{text:ready?'Giao':'Thiếu',class:ready?'primary':'',disabled:!ready,'data-hard-deliver':''})
    :iconButton('tansuc',`Nhận đơn khó ${pick} sao`,()=>run({kind:'accept',stars:pick},`Đã nhận đơn khó ${pick} sao.`),{text:'Nhận',class:'primary','data-hard-accept':''});
   return [label,el('div',{class:`work-order work-hard${ready?' is-ready':''}`,'data-hard-order':open?'open':'offer'},[
-   goods(terms.items,inv),
-   el('div',{class:'work-order-reward'},[control,el('small',{text:`+${num(terms.xp)} XP · +${terms.cup} điểm Cúp Nhà · +${terms.marks} dấu${springTag}`})]),
-   action,
+   control,goods(terms.items,inv,terms),action,
   ])];
  }
  // Thử thách mốc 50 cấp: one row on the same grid (goal, meter, days left or the start button).
@@ -103,19 +96,15 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
    }))];
  }
  function mastery(snap){
-  const view=snap.mastery;
+  const view=snap.mastery,shown=view.crops.find(row=>row.cropId===crop)||view.crops[0],next=view.tiers[shown?.tier],bar=el('div',{class:'bag-bar',role:'status'});
+  if(shown)fillBar(bar,visualItemIcon(items,shown.cropId,{size:44,kind:'harvest'}),labelOf(shown.cropId),`${num(shown.cells)}${next?`/${num(next)}`:''} ô${shown.tier?` · ${view.titles[shown.tier-1]}`:''}`,next?[meter(shown.cells,next)]:[]);
   return [
    el('p',{class:'meta',text:`${view.mastered}/${view.total} loại · ${view.tiers.map(num).join(' / ')} ô · ${view.rewards.join(' / ')} Nước phép`}),
    ...frames(snap,'mastery'),
    el('p',{class:'sheet-label',text:'Từng loại cây'}),
-   el('div',{class:'work-mastery-grid'},view.crops.map(row=>{
-    const next=view.tiers[row.tier];
-    return el('div',{class:`work-mastery-cell tier-${row.tier}`,title:`${labelOf(row.cropId)} · ${num(row.cells)} ô${row.tier?` · ${view.titles[row.tier-1]}`:''}`},[
-     visualItemIcon(items,row.cropId,{size:36,kind:'harvest'}),el('small',{text:labelOf(row.cropId)}),stars(row.tier),
-     next?meter(row.cells,next):el('b',{class:'work-mastered',text:view.titles[2]}),
-     el('small',{class:'meta',text:next?`${num(row.cells)}/${num(next)}`:`${num(row.cells)} ô`}),
-    ]);
-   })),
+   el('div',{class:'bag-grid work-mastery-grid'},view.crops.map(row=>slot(visualItemIcon(items,row.cropId,{size:36,kind:'harvest'}),[stars(row.tier)],()=>{crop=row.cropId;render();},
+    {class:row.tier?'':'is-new',label:`${labelOf(row.cropId)} · ${num(row.cells)} ô`,'aria-pressed':String(row===shown),'data-mastery':row.cropId}))),
+   bar,
   ];
  }
 
@@ -124,7 +113,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
  let cupKit=null,cupList=null,cupAt=0,cupSide='all';
  const cupChanged=()=>{if(dialog.open&&tab==='cup')render();};
  function loadCup(){
-  if(!cupKit)import('./garden-cup-ui.mjs?v=27.1.26').then(m=>{cupKit=m;cupChanged();}).catch(()=>{});
+  if(!cupKit)import('./garden-cup-ui.mjs?v=27.1.27').then(m=>{cupKit=m;cupChanged();}).catch(()=>{});
   if(!cupGardens||Date.now()-cupAt<CUP_FRESH_MS)return;
   cupAt=Date.now();
   Promise.resolve(cupGardens()).then(list=>{if(list){cupList=list;cupChanged();}}).catch(()=>{cupAt=0;});

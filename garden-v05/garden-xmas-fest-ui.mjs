@@ -1,10 +1,10 @@
 // V27.2 «Mùa Đông Rừng Cấm 2026» Client UI & Pixel Sprites:
 // 5-stage Noel timeline, Snowman 4 Houses (world + panel + friend pats), 3 Snowdrifts,
 // Snowball Aiming Mini-Game, Wizard Cracker Pull Modal, Santa Gnome, 5 Wishes 2027, Noel 2026 Postcard.
-import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=27.1.26';
-import {decorOnGround, zoneRect} from './decor-placement-ui.mjs?v=27.1.26';
-import {activeMap} from './garden-maps.mjs?v=27.1.26';
-import {iconButton} from './pixel-icons.mjs?v=27.1.26';
+import {el, button, closeOnBackdrop} from './ui-utils.mjs?v=27.1.27';
+import {decorOnGround, zoneRect} from './decor-placement-ui.mjs?v=27.1.27';
+import {activeMap} from './garden-maps.mjs?v=27.1.27';
+import {iconButton} from './pixel-icons.mjs?v=27.1.27';
 
 export const SNOWMAN_SPOT = Object.freeze([19, 1]);
 export const SNOWDRIFT_SPOTS = Object.freeze([[8, 2], [11.5, 2], [14, 2]]);

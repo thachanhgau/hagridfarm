@@ -72,7 +72,8 @@
 .pet-empty{margin:0;color:#d6d8bf;font-size:12px;line-height:16px}
 @media(min-width:600px){#playDock #creatureDock .pet-list{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}.pet-heading{max-width:200px}}
 @media(max-width:599px){#gameShell #playDock #creatureDock .pet-actions #feedButton{min-width:0}#playDock #creatureDock .pet-actions #feedButton :is(.px-icon,.action-count){display:none}}
-@media(max-width:359px){#playDock #creatureDock .pet-dishes{overflow-x:auto;scrollbar-width:none}#gameShell #playDock #creatureDock .pet-dish{flex-shrink:0}#gameShell #playDock #creatureDock :is(.pet-foot button,#petHelp){padding:0 6px;font-size:12px}#playDock #creatureDock #petHousing{font-size:12px}}
+@media(max-width:359px){#playDock #creatureDock .pet-dishes{overflow-x:auto;scrollbar-width:none}#gameShell #playDock #creatureDock .pet-dish{flex-shrink:0}}
+@media(max-width:389px){#gameShell #playDock #creatureDock :is(.pet-foot button,#petHelp){padding:0 6px;font-size:12px}#playDock #creatureDock #petHousing{font-size:12px}}
 /* Điện thoại nằm ngang: một hàng thú. */
 @media(max-height:480px){#gameShell #playDock #creatureDock.pet-dock:not([hidden]){gap:6px;padding:0 8px 8px}#playDock #creatureDock .pet-list{max-height:62px}}
 /* Bếp ngay trong khay Nuôi (bệ hạ 25/12/2026): mỗi món là các nguyên liệu của nó (×3, thiếu thì 1/3), tim là món thích hôm nay; một nút nấu rồi cho ăn. */

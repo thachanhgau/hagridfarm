@@ -79,7 +79,7 @@ export const GUIDE = Object.freeze([
     [], () => false),
   L('skills', 20, 'Tài năng sinh vật', 'Sinh vật lớn và gắn kết cấp 3 thì có tài năng giúp vườn; dùng ở Chăm bé.',
     ['#moodButton', '.pet-card[data-phase=eating]', '#creatureTool'], f => f.ev.has('skill'), f => f.skillReady),
-  L('market', 25, 'Quầy chợ', 'Cửa hàng › Quầy chợ mua nông sản con gặt, tối đa 2.500 Galleons mỗi ngày.',
+  L('market', 25, 'Quầy chợ', 'Cửa hàng › Quầy chợ mua nông sản con gặt; mức mua mỗi ngày ghi ở đầu quầy.',
     ['#shopButton', '#suppliesButton'], f => f.sold, f => f.connected),
   // Section 4 (22/11/2026): the weekly shared project (the stamp card's lesson sits at level 6).
   L('works', 30, 'Công trình chung', 'Mỗi tuần bác Hagrid giao cả diễn đàn một công trình; góp sản vật từ Kho cho ba mốc chung, đủ phần của mình thì nhận món trang trí giữ mãi.',
@@ -94,6 +94,13 @@ export const GUIDE = Object.freeze([
     ['#menuButton'], f => f.ev.has('panel:trade'), f => f.connected),
   L('story', 30, 'Truyện vườn', 'Từ cấp 30 bác Hagrid gửi thư từng chương: làm đủ ba việc, nhận quà và một kỷ vật bày lên Kệ kỷ vật.',
     ['#missionButton', '#menuButton'], f => f.ev.has('claimMission'), f => f.connected),
+  // Added 26/12/2026 (owner approved the wording). The week opens 04/01/2027, so its card waits for the server's `week`.
+  L('week', 30, 'Tuần lễ của bác Hagrid', 'Từ 04/01, mỗi tuần một chủ đề, bảy việc; xem ở Nhiệm vụ › Tuần này.',
+    ['#missionButton', '#menuButton'], f => f.ev.has('week'), f => f.week),
+  L('day-weather', 30, 'Thời tiết trong ngày', 'Ngày hạn gieo tốn 2 Nước; sau ngày mưa thửa trống mọc cỏ, nhổ được 1 Nước.',
+    [], f => f.ev.has('grass'), f => f.dayWeather),
+  L('tidy', 30, 'Bày gọn', 'Bố trí › Bày gọn xếp lại cả vườn; xem trước rồi mới đổi, trả về như cũ được.',
+    ['#decorDockTidy', '#buildTool'], f => f.tidied, f => f.connected),
   L('shelf', 50, 'Kệ kỷ vật', 'Bác tặng Kệ kỷ vật: bày bể cá, tượng ma lùm, cúp bí và Ấn kỷ vật cho khách xem.',
     ['#sceneryButton', '#menuButton'], f => f.ev.has('shelf'), f => f.connected),
   L('keepsake', 50, 'Ấn kỷ vật', 'Đủ 5, 15 rồi 40 kỷ vật của một loài thì Ấn kỷ vật lên bậc, tài năng loài đó mạnh hơn.',
@@ -133,6 +140,10 @@ export const GUIDE = Object.freeze([
     ['#orchardTool', '#menuButton'], f => f.built('edge_1'), f => f.connected),
   L('orchard', 260, 'Vườn Cây Cổ Thụ', 'Trồng cây non vào hố: 18 giờ ra quả, lớn dần lên Bậc 4 Cổ thụ (10 quả/vụ, Trái Hoàng Kim ×2). Mỗi ngày bấm «Rung» hái lộc & dùng «Ủ quả» pha rượu phép!',
     ['#orchardTool', '#menuButton'], f => f.ev.has('orchard'), f => f.connected && f.built('edge_3')),
+  L('greenhouse', 500, 'Nhà kính số ba', 'Chạm nhà kính trong vườn để trồng cây lạ; xếp đúng tính nết thì cây tốt nhất.',
+    [], f => f.ev.has('greenhouse'), f => f.greenhouse),
+  L('book', 500, 'Sổ Việc Rừng Cấm', 'Nhiệm vụ › Sổ Việc: chín việc một chương, xong thì mở trang vàng.',
+    ['#missionButton', '#menuButton'], f => f.ev.has('book'), f => f.book),
 ]);
 
 /** Facts a lesson reads. `ev` holds this session's events: actions, 'craft:<recipe>', 'panel:<name>', 'mode:<mode>'. */
@@ -163,6 +174,8 @@ export function guideFacts({E, state, now, snapshot = null, connected = false, e
     pumpkin: Boolean(snapshot?.pumpkin?.pumpkin),
     skillReady: Boolean(snapshot?.skills?.creatures?.some(c => c.rank > 0)),
     stampsClaimed: Boolean(snapshot?.stamps?.claimed || snapshot?.stamps?.lastWeek?.claimed), works: Boolean(snapshot?.works), guests: Boolean(snapshot?.guests), // Section 5; Section 4
+    week: Boolean(snapshot?.week), dayWeather: Boolean(snapshot?.dayWeather?.today), tidied: (state.layout?.map ?? 'classic') !== 'classic',
+    greenhouse: Boolean(snapshot?.greenhouse?.beds), book: Boolean(snapshot?.book),
   };
 }
 

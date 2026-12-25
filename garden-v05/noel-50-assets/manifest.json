@@ -2034,7 +2034,7 @@
     },
     {
       "id": "nx_mooncalf_moon_lantern",
-      "label": "Đèn trăng Mooncalf",
+      "label": "Đèn Bê trăng",
       "footprint": [
         1,
         1
@@ -2043,7 +2043,7 @@
       "subject": "A crescent-moon brass lantern on a squat pedestal, mooncalf silhouette cutout, pine sprigs and a red ribbon",
       "season": "xmas",
       "group": "Giáng sinh",
-      "lore": "Đèn trăng Mooncalf dành cho khu vườn Giáng sinh của phù thủy.",
+      "lore": "Đèn Bê trăng dành cho khu vườn Giáng sinh của phù thủy.",
       "master": "noel-50-assets/masters-locked/nx_mooncalf_moon_lantern-solid.png",
       "cameraBasis": "filled coordinate block-in; exact garden axes; four authored cells",
       "masterSha256": "3249a758aa3a0cce34bc3e800a22f01c28961a04de661d40eae3a475d33fa3aa",
@@ -2219,7 +2219,7 @@
         "kind": "decor",
         "collection": "festival",
         "group": "Giáng sinh",
-        "label": "Đèn trăng Mooncalf",
+        "label": "Đèn Bê trăng",
         "storeItem": true,
         "rotatable": true,
         "width": 64,
@@ -3492,7 +3492,7 @@
     },
     {
       "id": "nx_fwooper_music_box",
-      "label": "Hộp nhạc Fwooper",
+      "label": "Hộp nhạc Chim lông rực",
       "footprint": [
         1,
         1
@@ -3501,7 +3501,7 @@
       "subject": "An open hand-carved Christmas music box with a small decorative magical songbird and holly, warm honey colored wood and red plumage",
       "season": "xmas",
       "group": "Giáng sinh",
-      "lore": "Hộp nhạc Fwooper dành cho khu vườn Giáng sinh của phù thủy.",
+      "lore": "Hộp nhạc Chim lông rực dành cho khu vườn Giáng sinh của phù thủy.",
       "master": "noel-50-assets/masters-locked/nx_fwooper_music_box-solid.png",
       "cameraBasis": "filled coordinate block-in; exact garden axes; four authored cells",
       "masterSha256": "0df07c718c26b40d4e400ca244eb129444d8c90b13bad7a79aa35fa62ee47618",
@@ -3677,7 +3677,7 @@
         "kind": "decor",
         "collection": "festival",
         "group": "Giáng sinh",
-        "label": "Hộp nhạc Fwooper",
+        "label": "Hộp nhạc Chim lông rực",
         "storeItem": true,
         "rotatable": true,
         "width": 64,

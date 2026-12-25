@@ -13,6 +13,6 @@ test('hình gọi tên trong ba cửa sổ đều có tệp',()=>{
 });
 // Every window that folds its cards must name its list, or two windows would reopen each other's card.
 test('mỗi danh sách gấp có một tên riêng',()=>{
- const names=['progression-panels.mjs','garden-store-ui.mjs','garden-skills-quick-ui.mjs'].flatMap(f=>[...readFileSync(new URL(f,import.meta.url),'utf8').matchAll(/foldCards\(\w+,["'](\w+)["']\)/g)].map(m=>m[1]));
- assert.deepEqual([...names].sort(),['collection','craft','layout','market','skills','store']);
+ const names=['progression-panels.mjs','garden-store-ui.mjs','garden-skills-quick-ui.mjs','garden-achievements.mjs'].flatMap(f=>[...readFileSync(new URL(f,import.meta.url),'utf8').matchAll(/foldCards\(\w+, ?["'](\w+)["']\)/g)].map(m=>m[1]));
+ assert.deepEqual([...names].sort(),['achievements','collection','craft','layout','market','skills','store']);
 });

@@ -106,7 +106,7 @@
   },
   {
     "id": "nx_mooncalf_moon_lantern",
-    "label": "Đèn trăng Mooncalf",
+    "label": "Đèn Bê trăng",
     "footprint": [
       1,
       1
@@ -115,7 +115,7 @@
     "subject": "A crescent-moon brass lantern on a squat pedestal, mooncalf silhouette cutout, pine sprigs and a red ribbon",
     "season": "xmas",
     "group": "Giáng sinh",
-    "lore": "Đèn trăng Mooncalf dành cho khu vườn Giáng sinh của phù thủy.",
+    "lore": "Đèn Bê trăng dành cho khu vườn Giáng sinh của phù thủy.",
     "master": "noel-50-assets/masters-locked/nx_mooncalf_moon_lantern-solid.png",
     "cameraBasis": "filled coordinate block-in; exact garden axes; four authored cells"
   },
@@ -189,7 +189,7 @@
   },
   {
     "id": "nx_fwooper_music_box",
-    "label": "Hộp nhạc Fwooper",
+    "label": "Hộp nhạc Chim lông rực",
     "footprint": [
       1,
       1
@@ -198,7 +198,7 @@
     "subject": "An open hand-carved Christmas music box with a small decorative magical songbird and holly, warm honey colored wood and red plumage",
     "season": "xmas",
     "group": "Giáng sinh",
-    "lore": "Hộp nhạc Fwooper dành cho khu vườn Giáng sinh của phù thủy.",
+    "lore": "Hộp nhạc Chim lông rực dành cho khu vườn Giáng sinh của phù thủy.",
     "master": "noel-50-assets/masters-locked/nx_fwooper_music_box-solid.png",
     "cameraBasis": "filled coordinate block-in; exact garden axes; four authored cells"
   },

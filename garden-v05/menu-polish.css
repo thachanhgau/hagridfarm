@@ -1059,7 +1059,6 @@ html,body{font-family:var(--gp-body)}
  border:1px solid #35564A;background:#0E1D17;color:#A9C3B7;
  font:700 11.5px/1 var(--gp-body);
 }
-#gameShell #panel .v24-events-panel .v24-event-stats{margin:0 0 8px;gap:3px 12px}
 #gameShell #panel .v24-events-panel .gp-track{margin:2px 0 0;gap:6px}
 #gameShell #panel .v24-events-panel .gp-track:not(.is-pending):before,
 #gameShell #panel .v24-events-panel .gp-track:not(.is-pending):after{
