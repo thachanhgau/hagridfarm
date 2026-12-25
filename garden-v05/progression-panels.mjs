@@ -41,6 +41,7 @@ export function createPanels(ctx){
  // Thành tựu, Sổ tay, Lưu bút and Bưu thiếp are tabs of one Hồ sơ panel; their old names still open their tab.
  const PROFILE_TABS=[["achievements","Thành tựu"],["almanac","Sổ tay"],["guestbook","Lưu bút"],["postcard","Bưu thiếp"]],TAB_ICONS={achievements:"trophy",almanac:"book",guestbook:"quill",postcard:"scenery"};
  function show(name,opts=null){
+  if(name==="inventory"){invFilter="all";invPick="";}
   if(PROFILE_TABS.some(([id])=>id===name)){if(profileTab!==name)postcardNode=null;profileTab=name;name="profile";}
   if(BUILD_TABS.some(([id])=>id===name)){buildTab=name;name="build";}
   if(name==="affinity")name="creatures"; // the bond list is part of «Sinh vật» now
@@ -380,8 +381,8 @@ export function createPanels(ctx){
     ...Object.entries(s.keepsakes||{}).filter(([,q])=>q>0).map(([id,q])=>["keepsake_"+id,q]),
    ];
 
-   // Owner 25/12/2026, «Mẫu 1: ô túi»: a slot is a picture and a number; the one under the finger gets its name and the only
-   // button, in the bar below. No totals, item counts or links to other panels here: the dock and the shelves have those.
+   // Owner 25/12/2026, «bốn ngăn»: twelve slots a shelf, the shelf's title opens the rest. A slot is a picture and a number;
+   // the one tapped gets its name and the only button, in the bar below. No totals, item counts or links to other panels here: the dock and the shelves have those.
    const byCrop=new Map(DB.crops.map((c,i)=>[c.id,i])),inOrder=list=>list.sort((a,b)=>byCrop.get(a[0])-byCrop.get(b[0]));
    const usedIn=id=>DB.recipes.filter(r=>r.level<=s.level&&Object.hasOwn(r.inputs,id)); // unlocked recipes that take `id`
    const sow=(text,id)=>[text,()=>{selectCrop(id);close();}],toPen=(text,species)=>[text,()=>{selectCreature(species);close();}];
@@ -399,11 +400,9 @@ export function createPanels(ctx){
      return {id,kind:keep?"keepsake":"produce",name:keep?`Kỷ vật ${creature?.label||id}`:label(id),n,sub:"",act:["Bộ sưu tập",()=>show("collection")]};
     })],
    ].filter(g=>g[2].length);
-   if(!groups.some(g=>g[0]===invFilter))invFilter="all";
-   const shown=groups.filter(g=>invFilter==="all"||g[0]===invFilter),all=shown.flatMap(g=>g[2]);
+   const open=groups.find(g=>g[0]===invFilter),shelf=id=>()=>{invFilter=id;refresh();panel.scrollTop=0;};
    if(getSession().connected)body.append(el("p",{class:"bag-water"},[pixelIcon("water",1),el("span",{text:"Nước "+num(supplies?.water||0)}),pixelIcon("boost",1),el("span",{text:"Nước phép "+num(supplies?.boost||0)})]));
-   if(groups.length>1)body.append(el("div",{class:"creature-seg bag-seg",role:"tablist","aria-label":"Nhóm vật phẩm trong kho"},
-    [["all","Tất cả"],...groups.map(([id,name])=>[id,id==="seeds"?"Hạt":name])].map(([id,text])=>button(text,()=>{invFilter=id;refresh();},{role:"tab","aria-selected":String(invFilter===id)}))));
+   // The bar keeps its place before the first tap: a panel that grew under the finger would move every slot.
    const bar=el("div",{class:"bag-bar",role:"status"}),slots=new Map();
    const pick=item=>{
     invPick=item.id;
@@ -411,17 +410,23 @@ export function createPanels(ctx){
     bar.replaceChildren(visualItemIcon(items,item.art||item.id,{size:44,kind:item.kind}),el("div",{class:"bag-copy"},[el("strong",{text:item.name}),el("span",{text:`${item.sub?item.sub+" · c":"C"}òn ${num(item.n)}`})]),
      ...(item.act?[button(item.act[0],item.act[1],{class:"primary"})]:[]));
    };
-   for(const [,name,list] of shown){
-    if(invFilter==="all")body.append(el("h3",{class:"bag-title",text:name}));
-    body.append(el("div",{class:"bag-grid"},list.map(item=>{
-     const b=button("",()=>pick(item),{class:"bag-slot","data-item-id":item.id,title:item.name,"aria-label":`${item.name} · ${num(item.n)}`});
-     b.append(visualItemIcon(items,item.art||item.id,{size:40,kind:item.kind}),el("small",{text:item.n>=1e5?num(Math.floor(item.n/1000))+"k":num(item.n)}));
-     slots.set(item.id,b);
-     return b;
-    })));
-   }
-   if(all.length){pick(all.find(i=>i.id===invPick)||all[0]);body.append(bar);}
-   if(!all.length){
+   const slot=item=>{
+    const b=button("",()=>pick(item),{class:"bag-slot","data-item-id":item.id,title:item.name,"aria-label":`${item.name} · ${num(item.n)}`,"aria-pressed":"false"});
+    b.append(visualItemIcon(items,item.art||item.id,{size:36,kind:item.kind}),el("small",{text:item.n>=1e5?num(Math.floor(item.n/1000))+"k":num(item.n)}));
+    slots.set(item.id,b);
+    return b;
+   };
+   const head=(text,list,onTap)=>{
+    const kids=[el("strong",{text}),el("span",{text:`${list.length} loại${onTap&&!open?" ›":""}`})];
+    if(!onTap)return el("div",{class:"bag-head"},kids);
+    const b=button("",onTap,{class:"bag-head"});b.append(...kids);return b;
+   };
+   if(open)body.append(el("section",{class:"bag-shelf is-open"},[head("‹ "+open[1],open[2],shelf("all")),el("div",{class:"bag-grid"},open[2].map(slot))]));
+   else if(groups.length)body.append(el("div",{class:"bag-shelves"},groups.map(([id,name,list])=>el("section",{class:"bag-shelf"},[head(name,list,list.length>12?shelf(id):null),el("div",{class:"bag-grid"},list.slice(0,12).map(slot))]))));
+   if(groups.length)body.append(bar);
+   const picked=groups.flatMap(g=>g[2]).find(i=>i.id===invPick);
+   if(picked&&slots.has(picked.id))pick(picked);
+   if(!groups.length){
     body.append(el("div",{class:"inv-empty"},[pixelIcon("chest",3),el("strong",{text:"Kho trống"}),...(ctx.openStore?[button("Ghé Tiệm",()=>{close();ctx.openStore();},{class:"primary"})]:[])]));
    }
   },

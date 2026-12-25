@@ -1158,24 +1158,26 @@
 #gameShell #creatureMood .mood-more>summary:after{content:"";width:7px;height:7px;margin:-4px 4px 0 0;border:solid #F5D69A;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #gameShell #creatureMood .mood-more[open]>summary:after{margin-top:4px;transform:rotate(225deg)}
 
-/* ---- Kho ô túi (bệ hạ 25/12/2026, «Mẫu 1»): ô chỉ có hình và số; tên và một nút nằm ở thanh dưới. ---- */
-#gameShell #panel .bag-water{display:flex;align-items:center;gap:6px;margin:0 0 10px;color:#F5D69A;font:700 13px/18px var(--gp-body);font-variant-numeric:tabular-nums}
+/* ---- Kho bốn ngăn (bệ hạ 25/12/2026): ô chỉ có hình và số; tên và một nút nằm ở thanh dưới. ---- */
+#gameShell #panel .bag-water{display:flex;align-items:center;gap:6px;margin:0 0 8px;color:#F5D69A;font:700 13px/18px var(--gp-body);font-variant-numeric:tabular-nums}
 #gameShell #panel .bag-water>span+.px-icon{margin-left:12px}
-#gameShell #panel .bag-seg{margin:0 0 4px}
-#gameShell #panel .bag-seg>button{flex:1 1 auto;min-width:44px;padding:5px 4px}
-#gameShell #panel .bag-title{margin:12px 0 6px;color:#A6B1AE;font:700 13px/18px var(--gp-body)}
-#gameShell #panel .bag-seg+.bag-grid{margin-top:10px}
-#gameShell #panel .bag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px}
-#gameShell #panel button.bag-slot{display:grid;justify-items:center;gap:1px;min-width:0;min-height:0;margin:0;padding:6px 2px 4px;border:0;border-radius:4px;background:#152B23;box-shadow:none}
+#gameShell #panel .bag-shelves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;gap:10px}
+#gameShell #panel .bag-shelf{padding:0 10px 8px;border-radius:5px;background:#132720}
+#gameShell #panel .bag-head{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:0;padding:0 2px;border:0;background:none;box-shadow:none;color:#A6B1AE;font:700 13px/18px var(--gp-body)}
+#gameShell #panel .bag-head strong{color:#F5D69A;font:700 15px/20px var(--gp-body)}
+#gameShell #panel .bag-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+#gameShell #panel .is-open .bag-grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:4px}
+#gameShell #panel button.bag-slot{display:grid;justify-items:center;gap:1px;min-width:0;min-height:0;margin:0;padding:4px 0 2px;border:0;border-radius:4px;background:none;box-shadow:none}
 #gameShell #panel .bag-grid button.bag-slot[aria-pressed=true]{background:#2F5D45;box-shadow:inset 0 0 0 2px #F5D69A}
 #gameShell #panel .bag-slot small{color:#E8D9B4;font:700 12px/16px var(--gp-body);font-variant-numeric:tabular-nums}
 #gameShell #panel :is(.bag-slot,.bag-bar)>.visual-slot{border:0;background:none;box-shadow:none}
-#gameShell #panel .bag-bar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;min-height:64px;margin:12px 0 0;padding:8px 12px;border:1.5px solid #B08B4C;border-radius:5px;background:#0F1E19;box-shadow:0 14px 0 2px #10201A}
+#gameShell #panel .bag-bar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;min-height:64px;margin:10px 0 0;padding:8px 12px;border:1.5px solid #B08B4C;border-radius:5px;background:#0F1E19;box-shadow:0 14px 0 2px #10201A}
+#gameShell #panel .bag-bar:empty{visibility:hidden}
 #gameShell #panel .bag-copy{flex:1;min-width:0}
 #gameShell #panel .bag-copy>*{display:block;overflow-wrap:break-word}
 #gameShell #panel .bag-copy strong{color:#F5D69A;font:700 15px/20px var(--gp-body)}
 #gameShell #panel .bag-copy span{color:#A6B1AE;font:600 13px/18px var(--gp-body);font-variant-numeric:tabular-nums}
 #gameShell #panel .bag-bar>button{flex:none;min-height:44px;margin:0;padding:0 18px;font-size:14px}
-@media (max-width:480px){#gameShell #panel .bag-bar{gap:8px;padding:8px}#gameShell #panel .bag-bar>button{padding:0 12px}}
-@media (max-width:359px){#gameShell #panel .bag-seg{gap:0;padding:3px}#gameShell #panel .bag-seg>button{padding:5px 1px;font-size:11.5px}#gameShell #panel .bag-bar>.visual-slot{display:none}}
-@media (hover:hover) and (pointer:fine){#gameShell #panel button.bag-slot:hover:not([aria-pressed=true]){background:#20402F}}
+@media (max-width:480px){#gameShell #panel .bag-shelves{gap:6px}#gameShell #panel .bag-shelf{padding:0 8px 6px}#gameShell #panel .bag-shelves button.bag-slot{padding:2px 0 0}#gameShell #panel .bag-bar{min-height:74px;margin-top:6px;gap:8px;padding:8px}#gameShell #panel .bag-bar>button{padding:0 12px}}
+@media (max-width:359px){#gameShell #panel .bag-shelf{padding:0 0 4px}#gameShell #panel .bag-head{padding:0 6px}#gameShell #panel .bag-shelves .bag-grid{gap:0}#gameShell #panel .bag-bar>.visual-slot{display:none}}
+@media (hover:hover) and (pointer:fine){#gameShell #panel button.bag-slot:hover:not([aria-pressed=true]){background:#20402F}#gameShell #panel button.bag-head:hover span{color:#F5D69A}}
