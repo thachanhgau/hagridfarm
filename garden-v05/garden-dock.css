@@ -89,31 +89,9 @@
 #playDock .tray-choice.is-locked .visual-slot{filter:grayscale(.8) brightness(.7)}
 @media(max-width:440px){#playDock .work-dock{grid-template-columns:58px minmax(0,1fr);gap:7px 10px}#playDock .work-dock .item-tray button{flex-basis:58px;width:58px;min-width:58px;height:76px;min-height:76px}#playDock .work-jobs .work-claim{min-width:64px}}
 /* Đặt trang trí: a bar over the dock, the garden stays visible above it. */
-.decor-bar{position:fixed;z-index:40;left:50%;bottom:max(10px,var(--host-inset-bottom,env(safe-area-inset-bottom)));transform:translateX(-50%);width:min(560px,calc(100% - 16px));display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid #b6a271;border-radius:3px;background:#10261ef7;box-shadow:0 0 0 2px #091b16b3,0 8px 24px #03120ea6;color:#f3e2b5;font:13px/1.3 system-ui}
-.decor-bar-head{display:flex;align-items:center;gap:10px}
-.decor-bar-thumb{flex:none;width:52px;height:52px;object-fit:contain;image-rendering:pixelated;border:1px solid #c1b17966;background:#0b211b}.decor-bar-thumb.is-flipped{transform:scaleX(-1)}
-.decor-bar-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.decor-bar-text strong{font:600 17px/1.15 Georgia,serif;color:#f8e7bd}.decor-bar-where{font-size:12px;color:#d6c99c}.decor-bar-size{font-size:11px;line-height:1.25;color:#d6c99c}
-.decor-bar button{min-height:44px;border:1px solid #c1b17966;border-radius:2px;background:#1a3428;color:#f1dfab;font:700 14px/1 system-ui;box-shadow:none}
-.decor-bar button:disabled{opacity:.4}
-.decor-bar-close{flex:none;width:44px;padding:0;font-size:20px!important}
-.decor-bar-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:7px}
-.decor-bar .decor-bar-apply{border:1px solid #ffe4a4;border-radius:3px;background:linear-gradient(165deg,#f1dfab,#d4b675 52%,#b48f4c 53%,#d0b071);color:#302d1e;font-weight:800;box-shadow:0 0 0 2px #493e29}
-.decor-bar-foot{display:flex;align-items:center;gap:8px}.decor-bar-hint{flex:1;margin:0;font-size:11px;color:#bdcbb1}.decor-bar-hint[data-error]{color:#ffb58e}
-.decor-bar .decor-bar-stash{flex:none;min-height:36px;padding:0 10px;font-size:12px;background:none}.decor-bar-stash[hidden]{display:none}
 /* «Hoàn tác» after a decoration change: the toast itself ignores taps, its button does not while shown. */
 .toast .toast-action{margin-left:10px;padding:4px 12px;border-radius:10px;border-color:#734f36;background:#fff0c6;color:#35291e;font-weight:800;box-shadow:none}.toast.visible .toast-action{pointer-events:auto}
 .placing-decor #gameShell :is(#playDock,#mainBar,#sideBar,#placeBar,#moreSheet){display:none}.placing-decor .selection-hint,.placing-decor .guide-card{display:none!important}.placing-decor .toast{visibility:hidden}
-@media(max-width:440px){
- .decor-bar{bottom:max(6px,var(--host-inset-bottom,env(safe-area-inset-bottom)));width:calc(100% - 12px);gap:6px;padding:8px}
- .decor-bar-thumb{width:44px;height:44px}
- .decor-bar-text strong{font-size:15px}
- .decor-bar-where{font-size:11px;line-height:1.2}
- .decor-bar-row{gap:5px}
- .decor-bar button{min-height:42px;font-size:13px}
- .decor-bar-foot{align-items:flex-start}
- .decor-bar-hint{font-size:11px;line-height:1.25}
- .decor-bar .decor-bar-stash{min-height:34px;padding:0 8px;font-size:11px}
-}
 @media(pointer:coarse){
  #gameShell :is(.play-dock,.play-dock *,.store-popover,.store-popover *,#panel,#panel *,.owl-letter,.owl-letter *){scrollbar-width:none}
  #gameShell :is(.play-dock,.play-dock *,.store-popover,.store-popover *,#panel,#panel *,.owl-letter,.owl-letter *)::-webkit-scrollbar{display:none}

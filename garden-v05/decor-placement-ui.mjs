@@ -1,23 +1,23 @@
-import {createPlacementInput} from './placement-input.mjs?v=27.1.24';
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint} from './default-decor.mjs?v=27.1.24';
-import {GRID_STEP,spriteGridMetrics,worldToGrid} from './garden-grid.mjs?v=27.1.24';
-import {decorFootprint} from './garden-object-metrics.mjs?v=27.1.24';
-export {decorFootprint} from './garden-object-metrics.mjs?v=27.1.24';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.24';
-import {hdSrcset} from './render-resolution.mjs?v=27.1.24';
-import {HD_ART} from './hd-art-all.mjs?v=27.1.24';
-import {GARDEN_STAGES,GREENHOUSE_BAY,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.24';
-import {el,button} from './ui-utils.mjs?v=27.1.24';
-import {iconButton} from './pixel-icons.mjs?v=27.1.24';
-import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,snapDecorSpot} from './decor-runtime.mjs?v=27.1.24';
-import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.24';
-import {earnedDecorArt} from './earned-decor-sprites.mjs?v=27.1.24';
-import {keepsakeDisplayPlacements,placementSuggestions} from './decor-placement-geometry.mjs?v=27.1.24';
+import {createPlacementInput} from './placement-input.mjs?v=27.1.25';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint} from './default-decor.mjs?v=27.1.25';
+import {GRID_STEP,spriteGridMetrics,worldToGrid} from './garden-grid.mjs?v=27.1.25';
+import {decorFootprint} from './garden-object-metrics.mjs?v=27.1.25';
+export {decorFootprint} from './garden-object-metrics.mjs?v=27.1.25';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.25';
+import {hdSrcset} from './render-resolution.mjs?v=27.1.25';
+import {HD_ART} from './hd-art-all.mjs?v=27.1.25';
+import {GARDEN_STAGES,GREENHOUSE_BAY,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.25';
+import {el,button} from './ui-utils.mjs?v=27.1.25';
+import {iconButton} from './pixel-icons.mjs?v=27.1.25';
+import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,snapDecorSpot} from './decor-runtime.mjs?v=27.1.25';
+import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.25';
+import {earnedDecorArt} from './earned-decor-sprites.mjs?v=27.1.25';
+import {keepsakeDisplayPlacements,placementSuggestions} from './decor-placement-geometry.mjs?v=27.1.25';
 import {
   HEARTH_GROUND,FEAST_GROUND,SNOWMAN_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,reservedZones,zoneRect,
   walksThrough,bayOpen,openLand,groundRect,
   collectSpatialObstacles,evaluateDecorSpot,blockingDecorOnGround,
-} from './garden-spatial-registry.mjs?v=27.1.24';
+} from './garden-spatial-registry.mjs?v=27.1.25';
 export {HEARTH_GROUND,FEAST_GROUND,SNOWMAN_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,reservedZones,zoneRect,walksThrough,groundRect,blockingDecorOnGround,collectSpatialObstacles,evaluateDecorSpot};
 
 const [,[,BAY_R0]]=GREENHOUSE_BAY;
@@ -100,16 +100,16 @@ export function showDecorationPlacement({item,map,assetOf,getState,getStage,getD
  const thumb=el('img',{class:'decor-bar-thumb',alt:''});
  const title=el('strong',{id:'decorPlaceTitle',text:itemLabel});
  const where=el('span',{class:'decor-bar-where'});
- const size=el('span',{class:'decor-bar-size'});
  const turn=iconButton('replay','Xoay vật phẩm',rotate,{class:'decor-bar-turn',text:'Xoay'});
- const findSpot=iconButton('scenery','Tìm chỗ trống gần nhất',jumpNextFree,{class:'decor-bar-turn decor-bar-find',text:'Chỗ trống'});
- const apply=button('Đặt',commit,{class:'primary decor-bar-apply'});
- const stash=button('Cất vào kho',()=>save(null),{class:'decor-bar-stash'});
+ const findSpot=iconButton('plot','Tìm chỗ trống gần nhất',jumpNextFree,{class:'decor-bar-find',text:'Chỗ trống'});
+ const stash=iconButton('chest','Cất vào kho',()=>{save(null);},{class:'decor-bar-stash',text:'Cất kho'});
+ const apply=iconButton('check','Đặt',commit,{class:'primary decor-bar-apply',text:'Đặt'});
  const hint=el('p',{class:'decor-bar-hint',role:'status'});
  bar.append(
-  el('div',{class:'decor-bar-head'},[thumb,el('div',{class:'decor-bar-text'},[title,where,size]),button('×',close,{class:'decor-bar-close','aria-label':'Đóng'})]),
-  el('div',{class:'decor-bar-row'},[turn,findSpot,apply]),
-  el('div',{class:'decor-bar-foot'},[hint,stash]),
+  el('div',{class:'decor-bar-head'},[thumb,el('div',{class:'decor-bar-text'},[title,where]),iconButton('close','Đóng',close,{class:'decor-bar-close'})]),
+  // four places a row, always the same ones: the arrows, then the actions (one that does not apply is dimmed, never gone)
+  el('div',{class:'decor-bar-grid'},[turn,findSpot,stash,apply]),
+  hint,
  );
 
  const sameSpot=(a,b)=>!!a&&!!b&&a[0]===b[0]&&a[1]===b[1];
@@ -149,7 +149,6 @@ export function showDecorationPlacement({item,map,assetOf,getState,getStage,getD
   const saved=savedSpot(),savedFacing=decorFacingFor(getDecorations()??{},item.id);
   const right=selectedFacing==='right';
   const metrics=spriteGridMetrics(item,footprint,selectedFacing);
-  size.textContent=`${metrics.footprint.join('×')} ô`;
   bar.dataset.col=at?.[0]??'';bar.dataset.row=at?.[1]??'';bar.dataset.facing=selectedFacing;bar.dataset.blocked=String(!!problem);input?.refresh();
   const thumbFile=right?(item.rightFile||item.file):item.file;
   thumb.srcset=hdSrcset(thumbFile,HD_ART,runtimeImageUrl);thumb.src=runtimeImageUrl(thumbFile);
@@ -157,13 +156,13 @@ export function showDecorationPlacement({item,map,assetOf,getState,getStage,getD
   const here=sameSpot(at,saved),sameFacing=selectedFacing===savedFacing;
   // Level-1 land cannot hold a 3×2 piece, and a full garden may have no room left: say so, it stays stored.
   const noRoom=!at&&!grid.some(spot=>spot.ok);
-  where.textContent=!at?(noRoom?'Vườn hiện chưa có chỗ vừa món này':'Chạm chỗ trống trên vườn'):here&&sameFacing?'Đang đặt ở đây':here?'Góc mới · nhấn «Đặt»':problem||'Chỗ mới · nhấn «Đặt»';
-  turn.disabled=pending;turn.hidden=!!item.isDefault&&!item.rightFile;
+  where.textContent=(!at?(noRoom?'Vườn hiện chưa có chỗ vừa món này':'Chạm chỗ trống trên vườn'):here&&sameFacing?'Đang đặt ở đây':here?'Góc mới · nhấn «Đặt»':problem||'Chỗ mới · nhấn «Đặt»')+` · ${metrics.footprint.join('×')} ô`;
+  turn.disabled=pending||!!item.isDefault&&!item.rightFile;
   findSpot.disabled=pending||!grid.some(spot=>spot.ok);
   apply.disabled=pending||!at||!!problem||here&&sameFacing;
-  apply.textContent=pending?'Đang lưu…':here&&!sameFacing?'Đặt góc này':here?'Đang ở đây':'Đặt';
-  stash.hidden=!saved;stash.disabled=pending;
-  if(!hint.dataset.error){hint.classList.toggle('is-keyboard',!noRoom);hint.textContent=noRoom?'Món vẫn ở trong kho · thử góc khác, cất bớt đồ hoặc chờ vườn mở rộng':'Ô đỏ: đang có vật/vùng cấm · Chấm xanh: chỗ trống · R: xoay · Enter: đặt';}
+  apply.lastChild.textContent=pending?'Đang lưu…':'Đặt';
+  stash.disabled=pending||!saved;
+  if(!hint.dataset.error){hint.classList.toggle('is-keyboard',!noRoom);hint.textContent=noRoom?'Món vẫn ở trong kho · thử góc khác, cất bớt đồ hoặc chờ vườn mở rộng':'R: xoay · Enter: đặt';}
  }
 
  // Turning is always a preview action. Even when the item is standing at its
@@ -206,7 +205,7 @@ export function showDecorationPlacement({item,map,assetOf,getState,getStage,getD
   if(at&&at[0]===next[0]&&at[1]===next[1])return;
   at=next;delete hint.dataset.error;sync(false);
  }});
- bar.querySelector('.decor-bar-row').insertBefore(input.tools,apply);
+ bar.querySelector('.decor-bar-grid').prepend(input.tools);
  setTapHandler?.(input.onTap);
  // a mid-screen start is already in view: the camera stays unless the nearest free spot moved it
  sync(!!at&&!sameSpot(at,fromView));

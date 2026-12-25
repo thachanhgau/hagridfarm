@@ -2157,12 +2157,12 @@ html,body{font-family:var(--gp-body)}
 }
 #gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-crop-time{color:#A6B1AE;font:600 10px/1.1 var(--gp-body)}
 #gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-all-summary{
- display:grid;gap:6px;padding:8px 10px;border:1.5px solid rgba(180,154,102,.34);
+ display:grid;gap:6px;min-height:66px;box-sizing:border-box;align-content:center;padding:8px 10px;border:1.5px solid rgba(180,154,102,.34);
  border-radius:4px;background:rgba(20,38,32,.86);
 }
-#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-split-pills{display:flex;flex-wrap:wrap;gap:5px}
+#gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-split-pills{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
 #gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-split-pill{
- padding:3px 7px;border-radius:3px;border:1px solid rgba(180,154,102,.36);
+ flex:none;padding:3px 7px;border-radius:3px;border:1px solid rgba(180,154,102,.36);
  background:#18352D;color:#F5D69A;font:600 11px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;
 }
 #gameShell :is(#panel,.store-popover,.owl-letter).sow-all-sheet .sow-split-pill.is-short{border-color:#D97C56;background:#4F3828;color:#F5D69A}

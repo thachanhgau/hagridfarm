@@ -8,6 +8,7 @@ import {CREATURE, DB} from './balance-data.mjs';
 import {GARDEN_STAGES, stageContains} from './garden-growth.mjs';
 import {KEEPSAKE_LEGACY_LAYOUT} from './decor-placement-geometry.mjs';
 import {earnedDecorArt} from './earned-decor-sprites.mjs';
+import {resolveCreatureHomes, spotPoint} from './creature-homes.mjs';
 
 globalThis.FARM_SCENE = structuredClone(scene);
 globalThis.FARM_MOTION = motion;
@@ -213,4 +214,16 @@ test('a store piece allowed beside a plot never takes the tap meant for a crop c
   assert.ok(cell[0] >= x - asset.pivotX + b.x - 5 && cell[1] >= y - asset.pivotY + b.y - 5 && cell[1] <= y - asset.pivotY + b.y + b.h + 5, 'the crop cell lies in the piece tap box');
   assert.notEqual(garden.pick(...cell)?.kind, 'decoration', 'the crop cell keeps its tap');
   assert.equal(garden.pick(x, y - 20)?.kind, 'decoration', 'the piece itself stays tappable');
+});
+
+test('a creature standing in front of a piece takes the tap, a piece in front of the creature keeps it', async () => {
+  const state = {...fullState(), offsetMs: 0, creatures: [{id: 'c', type: 'creature', species: 'puffskein', mealsCompleted: 6, meal: null}], construction: []};
+  const itemId = 'sp_norbert_egg', garden = await createGarden(fakeCanvas(), {allowMissingAssets: true, decorAssets: manifest.items});
+  const tap = shift => {
+    const [col, row] = spotPoint(scene, resolveCreatureHomes(state.creatures, null, {built: new Set(state.built)})[0]);
+    garden.render(state, {now: 1_700_000_000_000, clock: 0, propsVisible: false, decorations: {owned: [itemId], placements: [itemId], positions: {[itemId]: [col + shift, row + shift]}, rotations: {}}});
+    const [x, y] = garden.creaturePoint('puffskein');
+    return garden.pick(x, y - 8)?.kind;
+  };
+  assert.equal(tap(-0.5), 'creature'); assert.equal(tap(0.5), 'decoration');
 });

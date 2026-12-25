@@ -1,4 +1,4 @@
-import {restoredDecorations,withMoves} from '../garden-v05/garden-tidy.mjs?v=27.1.24';
+import {restoredDecorations,withMoves} from '../garden-v05/garden-tidy.mjs?v=27.1.25';
 import {applyDefaultDecorationVisibility} from '../garden-v05/default-decor.mjs?v=24.9.81';
 import * as E from "../garden-v05/progression-engine.mjs?v=26.1";
 import {unlockedCatalog,CATALOG_VERSION,STORE_CATALOG} from "../garden-v05/garden-store-catalog.mjs?v=25.1.9";
@@ -39,7 +39,7 @@ const fail=(reason,message,details={})=>{const e=Error(message);e.definitive=tru
 const stable=v=>JSON.stringify(v,Object.keys(v).sort());
 
 /** `day` (YYYY-MM-DD) moves only the Vietnam calendar day, for festival QA; crop timers keep real time. */
-export function createFixtureServer({level=100,scenario="empty",simulate=false,day=null,quests=null,points=0,galleons=null,previewHalloween=false,fireMode=null,helpers=false,missions=false,weather=null,duty=false,murky=false,now=()=>Date.now()}={}){
+export function createFixtureServer({charm=false,level=100,scenario="empty",simulate=false,day=null,quests=null,points=0,galleons=null,previewHalloween=false,fireMode=null,helpers=false,missions=false,weather=null,duty=false,murky=false,now=()=>Date.now()}={}){
  // «Thăm vườn» / «Đốt vườn» QA (01/11/2026): ?fire=visual|real burns this garden, ?helpers=1 has three helpers today.
  let fire=fireMode?{mode:fireMode,since:now(),until:now()+2*3600000+5*60000,burned:fireMode==='real'?27:0}:null;
  const helperRows=helpers?[['u1','tara'],['u2','Linh'],['u3','Mai Phương']].map(([uid,name],i)=>({uid,name,at:now()-(3-i)*60000})):[];
@@ -110,7 +110,7 @@ export function createFixtureServer({level=100,scenario="empty",simulate=false,d
   bonding:{bySpecies:{},claimedGifts:[]},
   achievements:{claimedIds:[]},
   tutorial:{grownAt:null,guide:[]},
-  premium:{felix:null,nests:[]},
+  premium:{felix:null,nests:[],...(charm?{passes:{sow_charm:Date.now()+6*864e5}}:{})}, // ?charm=1: «Gieo cả vườn» is open
   mastery:fresh?{}:{pumpkin:120,daisy:460,strawberry:1350,oats:95,carrot:200,lettuce:91},cup:{weekKey:'',points:0},
  };
  // Garden expansion phase 1 «Hồ nuôi» (HPVNN garden pond core, simplified): from level 130 four carp and two goldfish
@@ -752,7 +752,7 @@ export function createFixtureServer({level=100,scenario="empty",simulate=false,d
 // The page side: the real garden client over the in-memory server above.
 export function createEmulatorClient(){
  const query=new URLSearchParams(globalThis.location?.search||"");
- const server=createFixtureServer({level:Number(query.get("level")||100),scenario:query.get("scenario")||"empty",simulate:query.get("simulate")==="1",day:query.get("day"),quests:query.get("quests"),points:Number(query.get("points"))||0,galleons:query.has("galleons")?Number(query.get("galleons")):null,previewHalloween:query.get("halloweenPreview")==="1",fireMode:["visual","real"].includes(query.get("fire"))?query.get("fire"):null,helpers:query.get("helpers")==="1",missions:query.get("missions")==="1",
+ const server=createFixtureServer({charm:query.get("charm")==="1",level:Number(query.get("level")||100),scenario:query.get("scenario")||"empty",simulate:query.get("simulate")==="1",day:query.get("day"),quests:query.get("quests"),points:Number(query.get("points"))||0,galleons:query.has("galleons")?Number(query.get("galleons")):null,previewHalloween:query.get("halloweenPreview")==="1",fireMode:["visual","real"].includes(query.get("fire"))?query.get("fire"):null,helpers:query.get("helpers")==="1",missions:query.get("missions")==="1",
   weather:/^(frost|rain|drought)(-soon)?$/.test(query.get("weather")||"")?query.get("weather"):null,duty:query.get("duty")==="1",murky:query.get("murky")==="1"});
  let actions=0;
  const client=createGardenClient(async(name,data)=>{
@@ -762,5 +762,10 @@ export function createEmulatorClient(){
   return result;
  });
  client.isPreview=true;
+ // ?host=1: HPVN's page around the garden on a phone, as the garden sees it (Floo rides the dock).
+ if(query.get("host")==="1"){
+  let open=false;const floo=on=>{open=on;client.onFloo?.(on);return true;};
+  client.host=async action=>action==="floo-dock"?{phone:true,inset:0}:action==="floo-share"?floo(true):action==="floo-open"?floo(!open):action==="floo-close"?floo(false):true;
+ }
  return client;
 }

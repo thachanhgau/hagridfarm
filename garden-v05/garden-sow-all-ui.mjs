@@ -1,10 +1,10 @@
 // Bùa chăm vườn huyền thoại (level 250+, 7 days): «Gieo cả vườn» multi-crop even-split planner & dialog.
 // Pure planner mirrors HPVN functions/games/garden-plant-all-core.js planPlantAll so the preview matches the server.
-import { $, el, button, num, realHours, icon, visualItemIcon, closeOnBackdrop, packTotal } from "./ui-utils.mjs?v=27.1.24";
-import { pixelIcon, iconButton } from "./pixel-icons.mjs?v=27.1.24";
-import { DB, CROP } from "./balance-data.mjs?v=27.1.24";
-import { passTimeLeft } from "./premium-products.mjs?v=27.1.24";
-import { waterPer } from "./water-crop-art.mjs?v=27.1.24";
+import { $, el, button, num, realHours, icon, visualItemIcon, closeOnBackdrop, packTotal } from "./ui-utils.mjs?v=27.1.25";
+import { pixelIcon, iconButton } from "./pixel-icons.mjs?v=27.1.25";
+import { DB, CROP } from "./balance-data.mjs?v=27.1.25";
+import { passTimeLeft } from "./premium-products.mjs?v=27.1.25";
+import { waterPer } from "./water-crop-art.mjs?v=27.1.25";
 
 export const SOW_ALL_LEVEL = 250;
 const PLOT_ROWS = Object.freeze([[0, 1, 2], [3, 4, 5], [6, 7, 8]]);
@@ -305,6 +305,7 @@ export function openSowAllDialog({
  }
 
  function renderActive() {
+  const scrolled = body.querySelector(".sow-all-grid")?.scrollTop || 0, tapped = document.activeElement?.dataset?.sowCrop;
   const activeState = curState();
   const supplies = curSupplies();
   const charmUntil = curCharmUntil();
@@ -371,7 +372,7 @@ export function openSowAllDialog({
    summary.append(el("p", { class: "meta", text: `Chọn 1 loại để phủ kín cả ${plan.openPlots} thửa, hoặc chọn nhiều loại để tự chia đều các thửa trống.` }));
   } else {
    const pills = el("div", { class: "sow-split-pills" });
-   for (const sp of selected) {
+   for (const sp of [...selected].reverse()) { // one row to swipe, the newest pick first: the window keeps its height
     const info = plan.bySpecies.get(sp);
     const label = CROP[sp]?.label || sp;
     const plotsText = info.plots.size ? `${info.plots.size} thửa · ` : "";
@@ -404,7 +405,7 @@ export function openSowAllDialog({
     ? "Chọn giống để gieo"
     : plan.plannedCells <= 0
      ? "Không đủ hạt hoặc nước"
-     : `Gieo toàn vườn · ${num(plan.plannedCells)} ô (${selected.length} loại)`;
+     : `Gieo ${num(plan.plannedCells)} ô · ${selected.length} loại`;
   const goBtn = button("", async () => {
    if (submitting || busy || !selected.length || plan.plannedCells <= 0) return;
    submitting = true;
@@ -422,6 +423,9 @@ export function openSowAllDialog({
   footer.append(goBtn);
 
   body.replaceChildren(banner, toolbar, grid, summary, footer);
+  // the list is new: back to where the player was
+  grid.scrollTop = scrolled;
+  if (tapped) grid.querySelector(`[data-sow-crop="${tapped}"]`)?.focus({ preventScroll: true });
  }
 
  if (isCharmActive()) renderActive();

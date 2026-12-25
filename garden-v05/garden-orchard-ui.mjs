@@ -1,8 +1,8 @@
 // Garden expansion phase 3 «Vườn Cây Cổ Thụ»: the upgraded orchard dock, tree maturity tiers (1→4),
 // Trái Hoàng Kim procs, 1-click Mua & Trồng, «Rung cây hái lộc» and «Hầm ủ quả» shortcuts.
 // Everything comes from snapshot.orchard (server garden-orchard-core); this module renders it and emits actions.
-import {el, button, num, duration, itemDisplayName, itemArtVisual, packTotal} from './ui-utils.mjs?v=27.1.24';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.24';
+import {el, button, num, duration, itemDisplayName, itemArtVisual, packTotal} from './ui-utils.mjs?v=27.1.25';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.25';
 
 const EDGE_STEPS = 3;
 export const SAPLINGS = Object.freeze({apple: {label: 'Táo', item: 'sapling_apple'}, pear: {label: 'Lê', item: 'sapling_pear'}, plum: {label: 'Mận', item: 'sapling_plum'}});

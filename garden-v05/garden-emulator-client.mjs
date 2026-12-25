@@ -1,4 +1,4 @@
-import {packTotal} from './ui-utils.mjs?v=27.1.24';
+import {packTotal} from './ui-utils.mjs?v=27.1.25';
 const PROJECT='demo-hpvnn-garden', UID='garden-demo-member';
 // ?functionsPort=5002: a second Functions emulator beside the shared Firestore/Auth one (one per worktree).
 const PORT=/^\d{4,5}$/.test(new URLSearchParams(globalThis.location?.search||'').get('functionsPort')||'')?new URLSearchParams(globalThis.location.search).get('functionsPort'):'5001';
@@ -62,7 +62,7 @@ export function createEmulatorClient({decorQA=false,client=createGardenClient}={
 export function hpvnTicket(){return new URLSearchParams(location.hash.slice(1)).get('hpvn-ticket');}
 export function createHpvnClient(nonce,makeClient=createGardenClient){
  let seq=0;const waiting=new Map();
- addEventListener('message',event=>{const m=event.data;if(event.source!==parent||m?.channel!=='hpvn-game'||m.nonce!==nonce||!waiting.has(m.id))return;const done=waiting.get(m.id);waiting.delete(m.id);done(m);});
+ addEventListener('message',event=>{const m=event.data;if(event.source!==parent||m?.channel!=='hpvn-game'||m.nonce!==nonce)return;if(m.event==='floo')client.onFloo?.(m.open===true);const done=waiting.get(m.id);waiting.delete(m.id);done?.(m);});
  const client=makeClient((name,data)=>new Promise((resolve,reject)=>{
   const id='garden-'+(++seq);
   const payload={channel:'hpvn-game',nonce,id,action:'garden',name,data};

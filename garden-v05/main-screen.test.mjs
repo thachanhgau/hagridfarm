@@ -144,3 +144,61 @@ test('the main screen stays light at 375, 360 and 1280 px', {skip: !chromium && 
   }));
  } finally { await browser.close(); server.close(); }
 });
+
+// Bốn lỗi bệ hạ gửi 25/12/2026: thanh dưới mất khi mở Floo, bảng đặt đồ xô lệch, «Gieo cả vườn» nhảy lên đầu, Kỳ nhông lửa bỏ chuồng.
+test('on a phone: the dock stays under Floo, the placing bar is even, the sow list stays put, pets stay home and take their tap', {skip: !chromium && 'no Playwright here', timeout: 120_000}, async () => {
+ const server = await serve(), browser = await chromium.launch({channel: 'chrome'});
+ try {
+  const page = await browser.newPage({viewport: {width: 375, height: 812}, deviceScaleFactor: 2, hasTouch: true}), errors = [], shot = name => process.env.ANH && page.screenshot({path: join(process.env.ANH, `loi-${name}.png`)});
+  page.setDefaultTimeout(20_000); page.on('pageerror', e => errors.push(e.message));
+  await page.addInitScript(() => { const open = HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal = function () { if (!this.classList.contains('hagrid-letter')) open.call(this); }; });
+  await page.goto(`http://127.0.0.1:${server.address().port}/play?wallet=emulator&qa=1&level=510&simulate=1&host=1&charm=1`);
+  await page.waitForFunction(() => window.__HAGRID_GARDEN_QA__?.getSnapshot?.().loaded, null, {timeout: 90_000});
+  await page.addStyleTag({content: '#toast,.guide-card,.tutorial-bubble,.emulator-badge{display:none!important}'});
+  const dockOnTop = () => page.evaluate(() => { const r = document.getElementById('flooTool').getBoundingClientRect(); return Boolean(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('#flooTool')); });
+
+  // Floo: «Khoe» closes its window; a window that opens by itself waits until Floo shuts.
+  await page.waitForFunction(() => !document.getElementById('flooTool').hidden);
+  await page.evaluate(() => window.__HAGRID_GARDEN_QA__.openPostcard());
+  assert.equal(await dockOnTop(), false, 'bưu thiếp đang che thanh dưới');
+  await page.click('[data-postcard-floo]');
+  await page.waitForFunction(() => document.getElementById('panel').hidden);
+  assert.ok(await dockOnTop(), 'thanh dưới còn khi Floo mở');
+  await page.evaluate(() => { const d = document.createElement('dialog'); d.id = 'tuMo'; d.textContent = 'Thư'; document.body.append(d); d.showModal(); });
+  assert.ok(await dockOnTop(), 'thư tự mở chờ Floo đóng'); await shot('floo');
+  await page.click('#flooTool');
+  await page.waitForFunction(() => document.getElementById('tuMo').open);
+  await page.evaluate(() => document.getElementById('tuMo').remove());
+
+  const home = async () => { await page.evaluate(() => window.__HAGRID_GARDEN_QA__.showActor('salamander')); await page.waitForTimeout(900); return page.evaluate(() => document.getElementById('cameraViewport').dataset.camera); }, pen = await home();
+
+  // The placing bar: two rows of four, every button the same size, nothing spilling out.
+  const bar = () => page.evaluate(() => { const box = document.querySelector('.decor-bar').getBoundingClientRect(), list = [...document.querySelectorAll('.decor-bar-grid button')].map(b => { const r = b.getBoundingClientRect(); return {x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), tran: b.scrollWidth > b.clientWidth + 1}; });
+   return {hang: [...new Set(list.map(b => b.y))].length, cot: [...new Set(list.map(b => b.x))].length, co: [...new Set(list.map(b => b.w))].length, nut: list.length, nho: Math.min(...list.map(b => Math.min(b.w, b.h))), tran: list.some(b => b.tran), cao: Math.round(box.height), day: innerHeight - box.bottom >= 0}; });
+  for (const id of ['decor_pumpkin_lantern', 'sp_norbert_egg']) {
+   await page.evaluate(item => window.__HAGRID_GARDEN_QA__.openDecorPlacement(item), id); await page.waitForTimeout(500);
+   const d = await bar(); if (process.env.DO) console.log(id, JSON.stringify(d)); await shot('dat-' + id);
+   assert.deepEqual([d.hang, d.cot, d.co, d.nut, d.tran, d.day], [2, 4, 1, 8, false, true], id); assert.ok(d.nho >= 44 && d.cao < 190, id);
+   if (id === 'sp_norbert_egg') { await page.click('.decor-bar-apply'); await page.waitForSelector('.decor-bar', {state: 'detached'}); } else await page.click('.decor-bar-close');
+  }
+
+  // The fire piece is in the garden: the salamander is still in its own pen, and a tap on it opens it.
+  assert.equal(await home(), pen, 'Kỳ nhông lửa vẫn ở chuồng của mình'); await shot('ky-nhong');
+  const [x, y] = await page.evaluate(() => window.__HAGRID_GARDEN_QA__.actorPoint('salamander'));
+  await page.mouse.click(x, y); await page.waitForTimeout(500);
+  assert.equal(await page.evaluate(() => document.querySelector('.pet-card[aria-pressed=true]')?.dataset.id || document.body.dataset.slot), 'salamander'); await shot('ky-nhong-cham');
+  await page.evaluate(() => document.querySelector('.tray-done')?.click());
+
+  // «Gieo cả vườn»: picking the last crop leaves the list where it is.
+  await page.click('#sowTool'); await page.click('#plantAllButton');
+  await page.waitForSelector('.sow-all-grid');
+  const last = '.sow-crop-tile:last-of-type', list = () => page.evaluate(() => { const g = document.querySelector('.sow-all-grid'); return {cuon: Math.round(g.scrollTop), dinh: Math.round(g.getBoundingClientRect().top)}; });
+  await page.evaluate(() => { const g = document.querySelector('.sow-all-grid'); g.scrollTop = g.scrollHeight; });
+  const before = await list(); assert.ok(before.cuon > 100, 'danh sách cuộn được');
+  await page.click(last);
+  for (const n of [2, 3, 4, 5]) await page.click(`.sow-crop-tile:nth-last-of-type(${n})`);
+  const after = await list(); if (process.env.DO) console.log('gieo cả vườn', before, after); await shot('gieo');
+  assert.deepEqual(after, before, 'chọn năm cây cuối: danh sách và cả bảng đứng yên');
+  assert.deepEqual(errors, []);
+ } finally { await browser.close(); server.close(); }
+});
