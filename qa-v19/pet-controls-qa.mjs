@@ -78,8 +78,7 @@ for(const [name,type] of [['Chrome',chromium],['WebKit',webkit]]) {
      }
      await press(frame.locator('#petButton'));
      await frame.waitForFunction(()=>document.querySelector('.toast')?.textContent.includes('Đã vuốt ve'));
-     await press(frame.locator('#rotateCreatureButton'));
-     await press(frame.locator('#affinityButton'));
+     await press(frame.locator('#careAllButton'));
      await frame.locator('#panel:not([hidden])').waitFor();
      await press(frame.locator('#closePanel'));
      await frame.locator('#panel').waitFor({state:'hidden'});

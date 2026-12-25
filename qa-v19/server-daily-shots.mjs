@@ -60,10 +60,11 @@ const toast = (page) => page.evaluate(() => ({text: document.querySelector('#toa
   const {page, errors} = await open('simulate=1');
   await page.evaluate(() => window.__HAGRID_GARDEN_QA__.openPanel('affinity'));
   await page.waitForTimeout(400);
+  await page.click('.herd-cell[data-species="puffskein"]');
   await page.click('[data-claim-affinity-gift="puffskein:lv2"]');
   await page.waitForTimeout(600);
   await shot(page, '8-bond-gift-claimed', errors, async () => { const t = await toast(page); console.log('  toast:', JSON.stringify(t)); return /Cấp 2/.test(t.text) && await page.evaluate(() => Boolean(document.querySelector('[data-claim-affinity-gift="puffskein:lv3"]'))); });
-  await page.click('[data-affinity-pet="puffskein"]');
+  await page.click('#creatureMood [data-kind="pet"]');
   await page.waitForTimeout(600);
   await shot(page, '9-bond-pet', errors, async () => { const t = await toast(page); console.log('  toast:', JSON.stringify(t)); return /Cấp 4/.test(t.text); });
   // Turn the placed lantern in place: placeDecoration on its own slot with a new facing, stored by the server.

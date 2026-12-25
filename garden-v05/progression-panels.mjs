@@ -8,7 +8,7 @@ import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItem
 import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=27.1.26";
 import {renderTourSection} from "./garden-tour.mjs?v=27.1.26";
 import {renderAchievementsSection} from "./garden-achievements.mjs?v=27.1.26";
-import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection,CREATURE_AFFINITY_LEVELS,AFFINITY_PETS_PER_DAY} from "./garden-events.mjs?v=27.1.26";
+import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection} from "./garden-events.mjs?v=27.1.26";
 import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=27.1.26";
 import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=27.1.26";
 import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=27.1.26";
@@ -18,8 +18,8 @@ import {runtimeImageUrl} from "./runtime-image-url.mjs?v=27.1.26";
 export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
- let active=null,petBurst=null,previousFocus=null,profileTab="achievements",postcardNode=null,recipeFilter="all",batches=1,armedBuyCraftKey="",armedBuyCraftTimer=null,roadStart=1,roadFilter="all",invFilter="all",confirmUproot=false,confirmStoreAll=false,buildTab="build",affinitySpecies=null;
- const names={roadmap:"Lộ trình",profile:"Hồ sơ người giữ vườn",tour:"Thăm vườn",events:"Lễ hội",affinity:"Gắn kết",scenery:"Khung cảnh",settings:"Cài đặt",plots:"Thửa đất",crops:"Hạt giống",creatures:"Sinh vật",craft:"Chế biến",build:"Xây dựng",inventory:"Kho",layout:"Bố trí",collection:"Trang trí",guide:"Sổ tay bác Hagrid"};
+ let active=null,previousFocus=null,profileTab="achievements",postcardNode=null,recipeFilter="all",batches=1,armedBuyCraftKey="",armedBuyCraftTimer=null,roadStart=1,roadFilter="all",invFilter="all",confirmUproot=false,confirmStoreAll=false,buildTab="build";
+ const names={roadmap:"Lộ trình",profile:"Hồ sơ người giữ vườn",tour:"Thăm vườn",events:"Lễ hội",scenery:"Khung cảnh",settings:"Cài đặt",plots:"Thửa đất",crops:"Hạt giống",creatures:"Sinh vật",craft:"Chế biến",build:"Xây dựng",inventory:"Kho",layout:"Bố trí",collection:"Trang trí",guide:"Sổ tay bác Hagrid"};
  const label=id=>labels[id]||id,now=()=>E.nowFor(getState(),Date.now()),paragraph=(text,cls="")=>el("p",{text,class:cls}),actions=(...children)=>el("div",{class:"actions"},children),toolbar=(...children)=>el("div",{class:"panel-toolbar"},children),keepsake=(px,text,label,fn)=>{const b=button("",fn,{"aria-label":label,title:label});b.append(pixelIcon(px,2),el("span",{text}));return b;},grid=()=>el("div",{class:"cards"});
  const detail=text=>el("details",{class:"v24-detail"},[el("summary",{text:"Chi tiết"}),paragraph(text)]);
  const navButton=(name,text,fn,attrs={})=>{const b=button(text,fn,attrs);b.prepend(navIcon(name));return b;};
@@ -43,7 +43,7 @@ export function createPanels(ctx){
  function show(name,opts=null){
   if(PROFILE_TABS.some(([id])=>id===name)){if(profileTab!==name)postcardNode=null;profileTab=name;name="profile";}
   if(BUILD_TABS.some(([id])=>id===name)){buildTab=name;name="build";}
-  if(name==="affinity")affinitySpecies=opts&&typeof opts==="object"?opts.species||null:null;
+  if(name==="affinity")name="creatures"; // the bond list is part of «Sinh vật» now
   if(name==="craft"&&opts&&typeof opts==="object"&&opts.filter)recipeFilter=opts.filter;
   for(const d of document.querySelectorAll("dialog.decor-placement,dialog.store-overlay")){try{d.close();}catch{}d.remove();}
   if(!active)previousFocus=document.activeElement;
@@ -54,10 +54,9 @@ export function createPanels(ctx){
  function close(){postcardNode=null;panel.hidden=true;shade.hidden=true;active=null;previousFocus?.focus();}
  function refresh(){if(!active)return;const scroll=panel.scrollTop;render();panel.scrollTop=scroll;}
  function renderChainNav(){
-  if(active==="creatures"||active==="affinity"||active==="craft"){
-   const tabs=[["creatures","Sinh vật"],["affinity","Gắn kết"],["craft","Chế biến"]];
+  if(active==="creatures"||active==="craft"){
+   const tabs=[["creatures","Sinh vật"],["craft","Chế biến"]];
    const itemsRow=tabs.map(([id,text])=>button(text,()=>{
-    if(id==="affinity")affinitySpecies=null;
     if(id==="craft"&&active!=="craft"&&recipeFilter==="feed")recipeFilter="all";
     show(id);
    },{role:"tab",class:"panel-chain-tab","aria-selected":String(active===id)}));
@@ -260,42 +259,44 @@ export function createPanels(ctx){
    body.append(kpis,bar,g,uproot);
   },
 
+  // Owner 25/12/2026 «gom chức năng, bỏ trùng lặp»: one herd list. Four herd-wide buttons in a fixed place, then one tile a
+  // creature (portrait, name, bond, meal) that opens «Chăm bé», where everything about that one creature is.
   creatures(){
    const s=getState(),facings=ctx.getCreatureFacings?.()??{};
    if(s.level<DB.animals[0].level){body.append(paragraph("Mở ở cấp 10 · xây Chuồng 1","empty"));return;}
-   // Owner 16/11/2026 «dễ xài và gọn»: count + one segmented row, then a grid of cells (portrait, name, one status line, action).
-   const g=el("div",{class:"creature-grid"});
    const penOwned=s.creatures.filter(c=>!E.POND_SPECIES?.has(c.species)&&!E.GROVE_SPECIES?.has(c.species)).length;
    const pondOwned=s.creatures.filter(c=>E.POND_SPECIES?.has(c.species)).length;
-   const pondCap=E.pondCapacity?E.pondCapacity(s.built):0;
-   const countText=`Chuồng ${penOwned}/${E.housingCapacity(s)}${pondCap?` · Hồ ${pondOwned}/${pondCap}`:""}`;
-   body.append(el("div",{class:"creature-bar creature-bar-compact"},[
-    el("span",{class:"creature-count",text:countText}),
-    el("div",{class:"creature-bulk-acts",role:"group","aria-label":"Thao tác cả đàn"},[
-     button("Nhận bữa",()=>run(x=>E.claimAnimals(x,null,Date.now()),"Đã nhận các bữa hoàn tất.",{action:"claimAnimals"}),{class:"creature-bulk-btn"}),
-     button("Cho ăn",()=>run(x=>E.feed(x,null,Date.now()),"Đã cho các con đủ khẩu phần ăn.",{action:"feed"}),{class:"creature-bulk-btn primary"}),
-    ]),
-   ]));
-   for(const a of DB.animals.filter(a=>a.level<=s.level)){
-    const owned=s.creatures.find(e=>e.species===a.id),have=s.inventory[a.feed]||0;
-    const eating=owned?.meal&&owned.meal.readyAt>now();
-    const hand=E.HAND_FEED_SPECIES?.has(a.id)===true;
-    const isPond=Boolean(E.POND_SPECIES?.has(a.id)),isGrove=Boolean(E.GROVE_SPECIES?.has(a.id));
-    const missingNeed=Boolean(!owned&&a.needs&&!(s.built||[]).includes(a.needs));
-    const noRoom=isGrove?false:isPond?pondOwned>=pondCap:penOwned>=E.housingCapacity(s);
-    const needAdopt=a.id==="puffskein"?0:a.mealPortions*3;
-    const adoptBlocked=missingNeed||noRoom||have<needAdopt;
-    const adoptTitle=missingNeed?"Cần xây Hồ rong trước":noRoom?(isPond?"Cần đào ao trước":"Chuồng đã đầy"):have<needAdopt?`Cần ${needAdopt} phần thức ăn`:"Đón về";
-    const action=owned?.meal
-     ? readyButton("Nhận",owned.meal.readyAt,()=>run(x=>E.claimAnimals(x,a.id,Date.now()),"Đã nhận kết quả "+a.label+".",{action:"claimAnimals",species:a.id}))
-     : owned?button(hand?"Cho ăn tận tay":"Cho ăn",()=>run(x=>E.feed(x,a.id,Date.now(),hand),hand?"Đã cho "+a.label+" ăn tận tay.":"Đã cho "+a.label+" ăn.",{action:"feed",species:a.id,...(hand?{hand:true}:{})}),{disabled:have<a.mealPortions,class:"primary",title:have<a.mealPortions?"Thiếu khẩu phần":hand?"Cho ăn tận tay":"Cho ăn"})
-     :button("Đón về",()=>run(x=>E.adopt(x,a.id,Date.now()),a.label+" đã về vườn.",{action:"adopt",species:a.id}),{disabled:adoptBlocked,class:"primary",title:adoptTitle});
-    const portrait=iconButton("pen","Đến chuồng · "+a.label,()=>{selectCreature(a.id);close();});
-    portrait.replaceChildren(visualItemIcon(items,a.id,{size:40,facing:facings[a.id]}));
-    const status=eating?timer(owned.meal.readyAt,"Đang ăn · còn "):el("small",{text:owned?(owned.meal?"Sẵn sàng nhận":"Đói · kho "+num(have)):"Chưa đón · kho "+num(have)});
-    g.append(el("article",{class:"creature-cell"},[portrait,el("div",{class:"creature-cell-copy"},[el("strong",{text:a.label}),status]),action]));
-   }
-   body.append(g);
+   const pondCap=E.pondCapacity?E.pondCapacity(s.built):0,t=now();
+   const bonds=evaluateCreatureAffinity(s),stock=a=>s.inventory[a.feed]||0;
+   const meals=s.creatures.filter(c=>c.meal),hungry=s.creatures.filter(c=>!c.meal&&stock(E.CREATURE[c.species])>=E.CREATURE[c.species].mealPortions).length;
+   const pets=bonds.entries.reduce((n,e)=>n+(e.petsLeftToday||0),0);
+   const act=(art,text,n,fn,attrs={})=>{const b=button("",fn,{class:"herd-act",disabled:!n,"aria-label":text+(n?" · "+n:""),...attrs});b.append(pixelIcon(art,2),el("span",{text}),...(n?[el("b",{text:num(n)})]:[]));return b;};
+   body.append(el("p",{class:"herd-count",text:`Chuồng ${penOwned}/${E.housingCapacity(s)}${pondCap?` · Hồ ${pondOwned}/${pondCap}`:""} · Gắn kết ${num(bonds.totalAffinityLevels)}`}),
+    el("div",{class:"herd-acts",role:"group","aria-label":"Cả đàn"},[
+     act("check","Nhận bữa",meals.filter(c=>c.meal.readyAt<=t).length,()=>run(x=>E.claimAnimals(x,null,Date.now()),"Đã nhận các bữa hoàn tất.",{action:"claimAnimals"}),meals.length?{"data-ready-button":Math.min(...meals.map(c=>c.meal.readyAt))}:{}),
+     act("feed","Cho ăn",hungry,()=>run(x=>E.feed(x,null,Date.now()),"Đã cho các con đủ khẩu phần ăn.",{action:"feed"})),
+     act("heart","Vuốt ve",pets,async()=>{await ctx.onPetHerd?.();refresh();}),
+     act("chest","Nhận quà",bonds.claimableCount,async()=>{await ctx.onClaimAffinityGift?.("all");refresh();}),
+    ]));
+   const art=a=>visualItemIcon(items,a.id,{size:40,facing:facings[a.id]});
+   body.append(el("div",{class:"herd-grid"},DB.animals.filter(a=>s.creatures.some(c=>c.species===a.id)).map(a=>{
+    const c=s.creatures.find(e=>e.species===a.id),bond=bonds.bySpeciesMap.get(a.id),gift=bond?.claimableGifts.length>0;
+    const cell=button("",()=>ctx.openCreature?.(a.id),{class:"herd-cell"+(gift?" is-gift":""),"data-species":a.id,"aria-label":`${a.label} · gắn kết cấp ${bond?.level||1}${gift?" · có quà":""}`});
+    const heart=el("span",{class:"herd-bond"},[pixelIcon("heart",1),el("b",{text:String(bond?.level||1)})]);
+    const meal=c.meal?timer(c.meal.readyAt,""):el("span",{class:"meta is-hungry",text:"Đói"});
+    if(c.meal){meal.textContent=c.meal.readyAt<=t?"Sẵn sàng nhận":duration(c.meal.readyAt-t);meal.classList.toggle("ready-text",c.meal.readyAt<=t);}
+    cell.append(art(a),el("span",{class:"herd-copy"},[el("strong",{text:a.label}),el("span",{class:"herd-line"},[heart,meal]),
+     el("i",{class:"herd-bar"},[el("i",{style:`width:${bond?.isMax?100:Math.min(100,Math.round((bond?.xp||0)/Math.max(1,bond?.nextMinXp||1)*100))}%`})])]),...(gift?[pixelIcon("chest",1)]:[]));
+    return cell;
+   })));
+   const waiting=DB.animals.filter(a=>a.level<=s.level&&!s.creatures.some(c=>c.species===a.id));
+   if(!waiting.length)return;
+   body.append(el("h3",{class:"herd-title",text:"Đón thêm"}),el("div",{class:"creature-grid"},waiting.map(a=>{
+    const isPond=Boolean(E.POND_SPECIES?.has(a.id)),need=a.id==="puffskein"?0:a.mealPortions*3,have=stock(a);
+    const blocked=a.needs&&!(s.built||[]).includes(a.needs)?"Cần xây Hồ rong":E.GROVE_SPECIES?.has(a.id)?"":isPond?pondOwned>=pondCap&&"Cần đào ao":penOwned>=E.housingCapacity(s)&&"Chuồng đã đầy";
+    return el("article",{class:"creature-cell"},[art(a),el("div",{class:"creature-cell-copy"},[el("strong",{text:a.label}),el("small",{text:blocked||`Thức ăn ${num(have)}/${need}`})]),
+     button("Đón về",()=>run(x=>E.adopt(x,a.id,Date.now()),a.label+" đã về vườn.",{action:"adopt",species:a.id}),{disabled:Boolean(blocked)||have<need,class:"primary"})]);
+   })));
   },
 
   // Owner 17/11/2026 «làm lại»: one compact filter row; each recipe or running batch is one flat cell on one grid —
@@ -738,7 +739,6 @@ export function createPanels(ctx){
      ...(ctx.openRenameGarden?[iconButton("quill","Đặt tên khu vườn",()=>ctx.openRenameGarden())]:[]),
      ...(ctx.openProfile?[iconButton("profile","Sửa hồ sơ",()=>{close();ctx.openProfile();})]:[]),
      iconButton("map","Lộ trình",()=>show("roadmap")),
-     iconButton("heart","Gắn kết",()=>show("affinity")),
     ),
     el("div",{class:"profile-keepsakes"},[
      ...(ctx.openHagridLetter?[keepsake("letter","Thư bác Hagrid","Đọc lại thư của bác Hagrid",()=>{close();ctx.openHagridLetter();})]:[]),
@@ -752,75 +752,6 @@ export function createPanels(ctx){
    const pane=el("div",{class:"profile-tab-panel",id:"profileTabPanel",role:"tabpanel","aria-labelledby":"profileTab-"+profileTab});
    pane.append(profileViews[profileTab]());
    body.append(tabs,pane);
-  },
-
-  affinity(){
-   const s=getState();
-   const summary=evaluateCreatureAffinity(s),facings=ctx.getCreatureFacings?.()??{};
-   const allEntries=summary.entries;
-   const speciesId=affinitySpecies&&allEntries.some(e=>e.species===affinitySpecies)?affinitySpecies:null;
-   const entries=speciesId?allEntries.filter(e=>e.species===speciesId):allEntries;
-   if(!entries.length){body.append(paragraph("Đón sinh vật về vườn để bắt đầu gắn kết."));return;}
-   const MAX=Math.max(CREATURE_AFFINITY_LEVELS.length,...allEntries.map(e=>e.maxLevel||e.level||5));
-   const hearts=level=>el("span",{class:"affinity-hearts",role:"img","aria-label":`Gắn kết cấp ${level}/${MAX}`},Array.from({length:Math.min(5,MAX)},(_,i)=>{const h=pixelIcon("heart",1);if(i>=Math.min(5,level))h.classList.add("is-empty");return h;}).concat(level>5?[el("b",{class:"affinity-super-badge",text:`+${level-5}`})]:[]));
-   const progress=entry=>entry.isMax
-    ?el("div",{class:"affinity-progress is-max"},[el("span",{class:"affinity-max",text:"Tối đa"}),el("b",{text:num(entry.xp)+" XP"})])
-    :el("div",{class:"affinity-progress"},[
-      el("div",{class:"affinity-progress-row"},[el("span",{text:"Lên cấp "+(entry.level+1)}),el("b",{text:num(entry.xp)+" / "+num(entry.nextMinXp)+" XP"})]),
-      el("div",{class:"affinity-bar"},[el("span",{style:`width:${Math.min(100,Math.round(entry.xp/Math.max(1,entry.nextMinXp)*100))}%`})]),
-     ]);
-   const actions=(entry,name,gift)=>{
-    const exhausted=Number.isFinite(entry.petsLeftToday)&&entry.petsLeftToday<=0;
-    const pet=button("",()=>{petBurst={species:entry.species,at:performance.now()};ctx.onPetCreature?.(entry.species);refresh();},{class:"affinity-pet"+(exhausted?" is-done":""),disabled:exhausted,"aria-label":(exhausted?"Đã đủ lượt vuốt ve hôm nay · ":"Vuốt ve ")+name,title:exhausted?"Đã đủ 3 lượt vuốt ve hôm nay":"Vuốt ve (+12 điểm gắn kết)","data-affinity-pet":entry.species});
-    pet.append(pixelIcon("heart",1),el("span",{text:exhausted?"Đã vuốt 3/3":"Vuốt ve"}));
-    const t=petBurst?.species===entry.species?performance.now()-petBurst.at:Infinity;
-    if(t<700){pet.classList.add("is-burst");pet.style.setProperty("--burst-at",-Math.round(t)+"ms");pet.append(el("span",{class:"affinity-burst","aria-hidden":"true"},[0,1,2].map(()=>pixelIcon("heart",1))));}
-    return el("div",{class:"affinity-actions"},[pet,
-     ...(gift?[(()=>{const b=button("",()=>{ctx.onClaimAffinityGift?.(gift.giftId);refresh();},{class:"primary affinity-claim","aria-label":`Nhận quà cấp ${gift.level} cho ${name}${gift.reward?.label?": "+gift.reward.label:""}`,title:gift.reward?.label||"","data-claim-affinity-gift":gift.giftId});
-      b.append(pixelIcon("chest",1),el("span",{text:`Nhận quà cấp ${gift.level}`}));return b;})()]:[])]);
-   };
-   const sourceNote=el("p",{class:"affinity-source-note",text:"Nguồn điểm gắn kết: Đón về +15 · Vuốt ve +12 (3 lượt/ngày) · Cho ăn +20 · Chăm bé +8 · Nhận bữa +25"});
-   if(speciesId){
-    const entry=entries[0],name=E.CREATURE[entry.species]?.label||entry.species,gift=entry.claimableGifts[0]||null;
-    const idx=allEntries.findIndex(e=>e.species===speciesId);
-    const navBar=el("div",{class:"affinity-nav-bar"},[
-     allEntries.length>1?button("‹ Bé trước",()=>{affinitySpecies=allEntries[(idx-1+allEntries.length)%allEntries.length].species;refresh();},{class:"affinity-nav-btn"}):null,
-     button(`Xem cả đàn (${allEntries.length})`,()=>{affinitySpecies=null;refresh();},{class:"affinity-nav-btn is-all"}),
-     allEntries.length>1?button("Bé sau ›",()=>{affinitySpecies=allEntries[(idx+1)%allEntries.length].species;refresh();},{class:"affinity-nav-btn"}):null,
-    ].filter(Boolean));
-    const fact=(label,value,cls="")=>[el("span",{text:label}),el("b",{class:cls,text:value})];
-    body.append(navBar,el("article",{class:"affinity-hero"+(gift?" is-ready":""),"data-affinity-species":entry.species},[
-     el("div",{class:"affinity-nest"},[
-      visualItemIcon(items,entry.species,{size:96,facing:facings[entry.species]==="right"?"right":"default"}),
-      ...[0,1,2].map(i=>{const h=pixelIcon("heart",1);h.classList.add("affinity-float");h.style.setProperty("--i",i);return h;}),
-     ]),
-     el("strong",{class:"affinity-hero-name",text:name}),
-     el("span",{class:"affinity-rank",text:`Cấp ${entry.level} · ${entry.title||""}`}),
-     hearts(entry.level),
-     progress(entry),
-     el("div",{class:"affinity-facts"},[
-      ...(gift?.reward?.label?fact("Quà cấp "+gift.level,gift.reward.label,"is-gift"):entry.next?.reward?.label?fact("Quà cấp "+entry.next.level,entry.next.reward.label):[]),
-      ...(Number.isFinite(entry.petsLeftToday)?fact("Vuốt ve hôm nay",`${AFFINITY_PETS_PER_DAY-entry.petsLeftToday}/${AFFINITY_PETS_PER_DAY}`):[]),
-     ]),
-     actions(entry,name,gift),
-    ]),sourceNote);
-    return;
-   }
-   body.append(el("p",{class:"affinity-total",text:`Tổng cấp gắn kết · ${num(summary.totalAffinityLevels)} (${allEntries.length} bé)`}),sourceNote);
-   body.append(el("div",{class:"affinity-list"},entries.map(entry=>{
-    const name=E.CREATURE[entry.species]?.label||entry.species,gift=entry.claimableGifts[0]||null;
-    const petsTag=Number.isFinite(entry.petsLeftToday)?el("small",{class:"affinity-pets-tag"+(entry.petsLeftToday<=0?" is-done":""),text:entry.petsLeftToday>0?`Vuốt ${entry.petsLeftToday}/${AFFINITY_PETS_PER_DAY}`:"Đủ 3/3"}):null;
-    const artBtn=el("button",{type:"button",class:"affinity-pick-btn","aria-label":"Xem chi tiết gắn kết "+name,onclick:()=>{affinitySpecies=entry.species;refresh();}},[visualItemIcon(items,entry.species,{size:48,facing:facings[entry.species]==="right"?"right":"default"})]);
-    return el("article",{class:"affinity-row"+(gift?" is-ready":""),"data-affinity-species":entry.species},[
-     artBtn,
-     el("div",{class:"affinity-info"},[
-      el("div",{class:"affinity-name"},[el("strong",{text:name}),petsTag].filter(Boolean)),
-      el("div",{class:"affinity-meta-row"},[hearts(entry.level),progress(entry)]),
-      gift?.reward?.label?el("small",{class:"affinity-gift",text:"Quà cấp "+gift.level+": "+gift.reward.label}):null,
-     ]),
-     actions(entry,name,gift),
-    ]);
-   })));
   },
 
   scenery(){

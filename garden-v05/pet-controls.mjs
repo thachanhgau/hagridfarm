@@ -63,26 +63,21 @@ export function petFavourite(E,items,entry){
 export function renderPetCareButtons(items,supplies={}) {
  const actions=[
   ['petButton','Vuốt ve','Vuốt ve sinh vật','heart',null,'rose'],
-  ['rotateCreatureButton','Xoay','Đổi hướng nhìn của sinh vật','replay',null,'sky'],
-  ['moodButton','Chăm bé','Chơi, chăm sóc, dạy trò','paw',null,'rose'],
-  ['coatButton','Màu hiếm','Đổi màu hiếm (chỉ để ngắm)','star',null,'violet'],
-  ['homeButton','Dời chuồng','Dời sang chuồng khác','pen',null,'leaf'],
-  ['affinityButton','Gắn kết','Quà gắn kết','chest',null,'gold'],
+  ['moodButton','Chăm bé','Gắn kết, chơi, dạy trò, đổi màu, dời chuồng','paw',null,'rose'],
+  ['mealFastButton','Xong sớm','Nước phép và các món làm bữa ăn xong sớm','boost',null,'sky'],
+  ['mealBackButton','Về','Về các nút chăm bé','chevron',null,'sky'],
   ['mealBoostButton','Ăn nhanh','Nước phép: bữa ăn xong sớm hơn 1/4','boost','boost','sky'],
   ['premium-prime_meal','Xong bữa','Bữa thượng hạng: bé xong bữa ngay','prime_meal','primeMeal','amber'],
   ['premium-skele_gro','Lớn nhanh','Mọc Xương: thêm 3 bữa vào đường trưởng thành','skele_gro','skeleGro','violet'],
-  ['premium-pen_feast','Xong cả chuồng','Tiệc chuồng: mọi sinh vật đang ăn xong bữa ngay','pen_feast','feast','leaf'],
+  ['premium-pen_feast','Cả chuồng','Tiệc chuồng: mọi sinh vật đang ăn xong bữa ngay','pen_feast','feast','leaf'],
  ];
  for(const [id,label,name,art,supply,tone] of actions) {
   const control=$(id);if(!control)continue;
   if(!control.dataset.careIcon){
    const glyph=el('span',{class:'pet-care-glyph','aria-hidden':'true'},
     supply?visualItemIcon(items,art,{size:24}):pixelIcon(art,2));
-   if(id==='affinityButton'){
-    const heart=pixelIcon('heart',1);heart.classList.add('pet-care-mini');glyph.append(heart);
-   }
    const top=el('span',{class:'pet-care-top','aria-hidden':'true'},[glyph]);
-   if(supply)top.append(el('small',{class:'pet-care-count'}));
+   if(supply||id==='petButton')top.append(el('small',{class:'pet-care-count'}));
    control.replaceChildren(top,el('span',{class:'pet-care-label','aria-hidden':'true',text:label}));
    control.dataset.careIcon=art;control.dataset.careTone=tone;
    if(!supply)control.title=name;
@@ -96,9 +91,9 @@ export function renderPetCareButtons(items,supplies={}) {
  }
 }
 
-export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null,getFavourite=()=>null,getFoodAction=()=>null,getState,getSpecies,getNow,getReady,onSelect,onHelp}) {
+export function setupPetControls({E,items,getPetsLeft=()=>null,getMood=()=>null,getFavourite=()=>null,getFoodAction=()=>null,getState,getSpecies,getNow,getReady,onSelect,onHelp}) {
  // `picked`: the row under the animals is one pet's, not the whole herd's. `queue`: pets tapped while a meal was on its way.
- let group='owned',previousOwned=false,lastFavourite='',picked=false,timer=0;
+ let group='owned',previousOwned=false,lastFavourite='',picked=false,timer=0,mealsOpen=false;
  const queue=[],viewOf=id=>petControlState({E,state:getState(),species:id,now:getNow(),ready:getReady()});
  const favSlot=el('span',{class:'pet-favourite-slot',hidden:true});
  document.querySelector('.pet-identity')?.append(favSlot);
@@ -136,6 +131,7 @@ export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null
  }
  $('petOwnedTab').onclick=()=>chooseGroup('owned');
  $('petAdoptTab').onclick=()=>chooseGroup('adopt');
+ $('petCareTools').addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(id==='mealFastButton'||id==='mealBackButton'){mealsOpen=id==='mealFastButton';refresh();}});
  $('petHelp').onclick=()=>{
   const view=viewOf(getSpecies());
   if(view.help)onHelp(view.help,view);
@@ -166,7 +162,7 @@ export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null
   $('petHousing').textContent=group==='adopt'?`${view.housed}/${view.capacity} chỗ`:gifts?`${gifts} con có quà`:hungry?`${hungry} con đói`:'Đàn no rồi';
   // An empty tab has no selected animal; leave its tabs and explanation available.
   $('petFoot').hidden=picked&&visible>0;
-  $('petDetail').hidden=!picked||!visible;
+  $('petDetail').hidden=!picked||!visible;$('petDetail').dataset.phase=view.phase;
   $('petCareTools').hidden=!visible||!animal;
   if(!visible)return;
   $('creatureName').textContent=config.label;
@@ -186,9 +182,12 @@ export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null
   $('creatureStatus').hidden=!!animal||view.phase==='no-food';
   $('petButton').hidden=!animal;
   $('petButton').disabled=!getReady();
-  if($('rotateCreatureButton'))$('rotateCreatureButton').hidden=!animal;
-  if($('coatButton'))$('coatButton').hidden=!animal;
-  if($('homeButton'))$('homeButton').hidden=!animal||!canMoveHome(species);
+  // «Vuốt ve ×2»: turns left today; none left greys the button.
+  const left=animal?getPetsLeft(species):null,count=$('petButton').querySelector('.pet-care-count');
+  if(left!=null){$('petButton').disabled=!getReady()||left<1;if(count)count.textContent='×'+left;}
+  // Three buttons for the pet; «Xong sớm» turns the row to the supplies and stays there while other pets are tapped.
+  if($('mealFastButton')){$('mealFastButton').hidden=!$('mealBoostButton')||!animal||view.phase!=='eating'&&view.adult;}
+  $('petDetail').classList.toggle('is-meals',mealsOpen&&!$('mealFastButton')?.hidden);
   if($('moodButton'))$('moodButton').hidden=!animal||getMood(species)==null;
   const primary=animal?(animal.meal?'claimAnimalButton':'feedButton'):'adoptButton';
   const hand=primary==='feedButton'&&E.HAND_FEED_SPECIES?.has(species)===true; // Nhím quậy: «Cho ăn tận tay» (phase 2)
@@ -211,7 +210,7 @@ export function setupPetControls({E,items,canMoveHome=()=>false,getMood=()=>null
  }
  function open() {
   const state=getState(),id=openingPetSpecies({E,state,species:getSpecies(),now:getNow()});
-  queue.length=0;arrange();onSelect(id);picked=false;refresh();
+  queue.length=0;arrange();onSelect(id);picked=mealsOpen=false;refresh();
  }
  return {refresh,select,open};
 }

@@ -1,16 +1,6 @@
 /* V27 Upgrade — Emerald-brass UI polish + Affinity, Elf Offers, Quick Skills & Endgame 500+ panels.
    iOS Safari 16.0 safe: no color-mix(), no unguarded :has() subject rules. */
 
-/* ---- Affinity herd / hero switcher & source legend ---- */
-#gameShell #panel[data-view="affinity"] .affinity-nav-bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
-#gameShell #panel[data-view="affinity"] .affinity-nav-btn{flex:1 1 auto;min-height:36px;padding:6px 10px;border:2px solid #231F2E;background:#1A352C;color:#E8F0ED;font:700 12px/1.2 var(--gp-body);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-#gameShell #panel[data-view="affinity"] .affinity-nav-btn.is-all{background:#29493E;color:#F5D69A;border-color:#7E6034}
-#gameShell #panel[data-view="affinity"] .affinity-source-note{margin:6px 0 8px;padding:7px 10px;border:1px solid #35584A;background:#142822;color:#C7D6CF;font:500 11.5px/1.35 var(--gp-body)}
-#gameShell #panel[data-view="affinity"] .affinity-pick-btn{padding:0;border:2px solid #2C4A3F;background:#172F27;cursor:pointer;display:grid;place-items:center;min-width:52px;min-height:52px}
-#gameShell #panel[data-view="affinity"] .affinity-pets-tag{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #487560;background:#17342A;color:#A9E5C2;font:700 10.5px/1.1 var(--gp-body)}
-#gameShell #panel[data-view="affinity"] .affinity-pets-tag.is-done{border-color:#534A42;background:#262321;color:#A8A199}
-#gameShell #panel[data-view="affinity"] .affinity-pet.is-done{opacity:.6;filter:grayscale(.35)}
-#gameShell #panel[data-view="affinity"] .affinity-super-badge{display:inline-block;margin-left:3px;padding:1px 5px;border:1px solid #E2B866;background:#3A2C12;color:#FFE299;font:700 10px/1.1 var(--gp-body)}
 
 /* ---- Unified Wizarding Brass & Deep-Pine Foundation (ALL dialogs, #panel & .store-popover) ---- */
 #gameShell :is(#panel,.store-popover,.owl-letter){border:2px solid #B59049;border-image:none;border-radius:5px;background:linear-gradient(180deg,#172B24 0%,#0E1B16 100%);background-clip:padding-box;color:#E8F0ED;box-shadow:0 20px 48px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,232,175,.18)}
@@ -895,7 +885,7 @@
 #gameShell #hagridWork .cup-champion em{color:#FFC36B;font:700 11px/1.2 var(--gp-body)}
 #gameShell #hagridWork .cup-champion span:not(.visit-avatar){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;overflow-wrap:anywhere;text-wrap:balance}
 #gameShell #hagridWork .cup-champion small{color:#A8C2B7;font:600 11px/1.1 var(--gp-body)}
-#gameShell #hagridWork .cup-champion.is-empty{align-content:center;color:#8FA79C}
+#gameShell #hagridWork .cup-champion.is-empty{color:#8FA79C}
 #gameShell #hagridWork :is(.cup-champion,.cup-garden) .visit-avatar{position:static;display:grid;place-items:center;flex:none;width:28px;height:28px;margin:0;border:1.5px solid var(--house);border-radius:50%;background:#0F1F1A;object-fit:cover;color:#F5D69A;font:800 13px/1 var(--gp-body)}
 #gameShell #hagridWork .cup-gardens{display:grid;gap:4px}
 #gameShell #hagridWork.owl-letter .cup-garden{display:grid;grid-template-columns:22px 28px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:4px 10px 4px 6px;border:1px solid #2A473D;border-left:4px solid var(--house);border-radius:4px;background:#12241E;box-shadow:none;color:#E8F0ED;font:600 13px/1.2 var(--gp-body);text-align:left}
@@ -1026,35 +1016,7 @@
 /* Compact Sinh vật bulk action strip (separated cleanly from chain nav) */
 #gameShell #panel .creature-bar.creature-bar-compact{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px solid #2A473D;border-radius:5px;background:#10201A}
 #gameShell #panel .creature-bar.build-cap-bar{margin:0 0 8px;padding:6px 10px;border:1px solid #2A473D;border-radius:5px;background:#10201A}
-#gameShell #panel .creature-bulk-acts{display:inline-flex;align-items:center;gap:6px}
-#gameShell #panel button.creature-bulk-btn{min-height:34px;min-width:0;padding:4px 12px;border:1.5px solid #3B5F51;border-radius:4px;background:linear-gradient(180deg,#1F3E33 0%,#142922 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.12);color:#F5E6C4;font:700 12px/1.15 var(--gp-body);white-space:nowrap;cursor:pointer}
-#gameShell #panel button.creature-bulk-btn.primary{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
-#gameShell #panel button.creature-bulk-btn:active{transform:scale(.98);box-shadow:none}
 
-/* ---- «Gắn kết» (#panel[data-view="affinity"]) — Fix Crushed Name & Vertical Tag Overlap ---- */
-#gameShell #panel[data-view="affinity"] .affinity-total{margin:0 0 6px;color:#C9AE79;font:700 11px/1.2 var(--gp-body);letter-spacing:.06em;text-transform:uppercase}
-#gameShell #panel[data-view="affinity"] .affinity-source-note{margin:0 0 10px;padding:7px 10px;border:1px solid #2E4E42;border-radius:5px;background:#10201A;color:#B8CFC5;font:500 11.5px/1.35 var(--gp-body)}
-#gameShell #panel[data-view="affinity"] .affinity-list{display:grid;gap:8px}
-#gameShell #panel[data-view="affinity"] .affinity-row{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px 11px;padding:10px 11px;border:1.5px solid #2A473D;border-radius:6px;background:linear-gradient(180deg,#162B23 0%,#0F1E18 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.08)}
-#gameShell #panel[data-view="affinity"] .affinity-row.is-ready{border-color:#9C783A;background:linear-gradient(180deg,#1E3226 0%,#12221B 100%)}
-#gameShell #panel[data-view="affinity"] .affinity-pick-btn{width:52px;height:52px;min-width:52px;min-height:52px;padding:0;border:1.5px solid #4A6859;border-radius:5px;background:radial-gradient(circle at 50% 45%,#203A30 0%,#0D1A15 84%);box-shadow:none;display:grid;place-items:center;cursor:pointer}
-#gameShell #panel[data-view="affinity"] .affinity-info{display:grid;gap:5px;min-width:0}
-#gameShell #panel[data-view="affinity"] .affinity-name{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-#gameShell #panel[data-view="affinity"] .affinity-name strong{flex:1 1 auto;min-width:0;color:#FAF0D4;font:700 14.5px/1.2 var(--gp-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gameShell #panel[data-view="affinity"] .affinity-pets-tag{flex:none;white-space:nowrap;padding:2px 7px;border:1px solid #44835C;border-radius:3px;background:#132D21;color:#A8F0C2;font:700 10.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
-#gameShell #panel[data-view="affinity"] .affinity-pets-tag.is-done{border-color:#354C44;background:#0E1B16;color:#859E94}
-#gameShell #panel[data-view="affinity"] .affinity-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-#gameShell #panel[data-view="affinity"] .affinity-meta-row .affinity-progress{flex:1 1 130px;min-width:0}
-#gameShell #panel[data-view="affinity"] .affinity-bar{height:7px;border:1px solid #28453B;border-radius:999px;background:#0B1713}
-#gameShell #panel[data-view="affinity"] .affinity-bar span{background:linear-gradient(90deg,#D97A98,#F4B6C7);box-shadow:none}
-#gameShell #panel[data-view="affinity"] .affinity-max{padding:2px 7px;border:1px solid #9C783A;border-radius:3px;background:#2A2112;box-shadow:none;color:#FFE299;font:700 10.5px/1.2 var(--gp-body)}
-#gameShell #panel[data-view="affinity"] .affinity-gift{color:#F5D48A;font:600 11.5px/1.3 var(--gp-body)}
-#gameShell #panel[data-view="affinity"] .affinity-list .affinity-actions{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;padding-top:8px;border-top:1px solid #223D34}
-#gameShell #panel[data-view="affinity"] .affinity-actions button{min-width:0;min-height:38px;padding:5px 12px;border-radius:4px;font:700 12.5px/1.15 var(--gp-body);transition:transform .08s ease}
-#gameShell #panel[data-view="affinity"] .affinity-actions button.affinity-pet{border:1.5px solid #E89BB0;background:linear-gradient(180deg,#F7CED8 0%,#E89BB0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 #421C29;color:#28141B}
-#gameShell #panel[data-view="affinity"] .affinity-actions button.affinity-pet:disabled{border:1px solid #284038;background:#101D19;box-shadow:none;color:#738E84;opacity:.82}
-#gameShell #panel[data-view="affinity"] .affinity-actions button.affinity-claim.primary{border:1.5px solid #E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
-#gameShell #panel[data-view="affinity"] .affinity-actions button:active:not(:disabled){transform:scale(.98);box-shadow:none}
 
 /* ---- «Sắp xếp chuồng thú» (#creatureHomes) — All-in-One Batch Organizer ---- */
 #gameShell #creatureHomes.owl-letter.creature-homes{width:min(660px,calc(100vw - 16px));max-height:min(90vh,800px);padding:0 12px 14px}
@@ -1146,3 +1108,52 @@
 #gameShell #panel[data-view="craft"] button.craft-buy-btn.is-armed{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58),0 2px 0 #1C1308;color:#1C140A}
 #gameShell #panel[data-view="craft"] button.craft-buy-btn:active:not(:disabled){transform:scale(.98);box-shadow:none}
 #gameShell #panel[data-view="craft"] button.craft-buy-btn:disabled{border:1px solid #284038;background:#101D19;box-shadow:none;color:#738E84;opacity:.82;cursor:default}
+
+
+/* ---- Đàn thú gọn (bệ hạ 25/12/2026): một danh sách, bốn nút cả đàn đứng yên một chỗ, chạm một bé là mở «Chăm bé». ---- */
+#gameShell #panel .herd-count{margin:0 0 8px;color:#F5D69A;font:700 13px/18px var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell #panel .herd-acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+#gameShell #panel button.herd-act{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;margin:0;padding:4px 8px;border:1.5px solid #B08B4C;border-radius:4px;background:linear-gradient(180deg,#27503F 0%,#173227 100%);box-shadow:inset 0 1px 0 rgba(245,214,154,.18),0 2px 0 #0B1612;color:#FBE3A6;font:700 13px/16px var(--gp-body)}
+#gameShell #panel button.herd-act>b{color:#FFC36B;font-variant-numeric:tabular-nums}
+#gameShell #panel button.herd-act:disabled{border-color:#294139;background:#101E19;box-shadow:none;color:#7D968C}
+#gameShell #panel button.herd-act:disabled .px-icon{filter:grayscale(1);opacity:.5}
+#gameShell #panel .herd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px}
+#gameShell #panel button.herd-cell{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:8px;min-width:0;min-height:60px;margin:0;padding:6px 8px;border:1.5px solid #2A473D;border-radius:4px;background:#132720;box-shadow:none;color:#E8F0ED;text-align:left}
+#gameShell #panel button.herd-cell.is-gift{border-color:#E2B866}
+#gameShell #panel button.herd-cell>.px-icon{position:absolute;left:36px;bottom:6px;filter:drop-shadow(0 0 1px #0B1612) drop-shadow(0 0 1px #0B1612)}
+#gameShell #panel .herd-copy{display:grid;gap:2px;min-width:0}
+#gameShell #panel .herd-copy strong{overflow:hidden;color:#F5D69A;font:700 13px/17px var(--gp-body);text-overflow:ellipsis;white-space:nowrap}
+#gameShell #panel .herd-line{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;white-space:nowrap}
+#gameShell #panel .herd-line .meta{margin:0;color:#A6B1AE;font:600 12px/16px var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell #panel .herd-line :is(.is-hungry,.ready-text){color:#FFC36B}
+#gameShell #panel .herd-bond{display:inline-flex;align-items:center;gap:3px;color:#F1B3C3;font:700 12px/16px var(--gp-body)}
+#gameShell #panel .herd-bar{display:block;height:3px;margin-top:1px;background:#0B1612}
+#gameShell #panel .herd-bar>i{display:block;height:100%;background:#E07F9C}
+#gameShell #panel .herd-title{margin:16px 0 8px;color:#A6B1AE;font:800 12px/16px var(--gp-body);text-transform:uppercase;letter-spacing:.08em}
+@media (max-width:480px){
+ #gameShell #panel .panel-chain-nav button.panel-chain-tab{min-height:44px;height:44px}
+ #gameShell #panel button.herd-act{flex-direction:column;gap:2px;min-height:60px;padding:5px 2px;font-size:12px;line-height:15px}
+ #gameShell #panel button.herd-act>b{position:absolute;top:3px;right:5px;font-size:11px;line-height:14px}
+ #gameShell #panel .herd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gameShell #panel button.herd-cell{gap:6px;padding:6px}
+ #gameShell #panel button.herd-cell>.px-icon{left:32px}
+ #gameShell #panel .herd-copy strong{font-size:12.5px}
+}
+@media (hover:hover) and (pointer:fine){#gameShell #panel button.herd-cell:hover{border-color:#B08B4C;background:#1A352C}}
+
+/* «Chăm bé»: gắn kết và tâm trạng chung một lưới; đổi hướng, màu, chuồng là một hàng nhỏ; trò và màu gấp lại. */
+#gameShell #creatureMood .mood-bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px}
+#gameShell #creatureMood .mood-bond{display:inline-flex;align-items:center;gap:6px;color:#E8F0ED;font:700 13px/18px var(--gp-body);white-space:nowrap}
+#gameShell #creatureMood .mood-bars>b{justify-self:end;color:#F5D69A;font:800 13px/18px var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell #creatureMood .mood-meter.is-bond>span{background:#E07F9C;box-shadow:inset 0 2px #F4B6C7}
+#gameShell #creatureMood button.mood-gift{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:0;padding:4px 12px;text-align:left}
+#gameShell #creatureMood .mood-gift>span{display:grid;min-width:0}
+#gameShell #creatureMood .mood-gift b{font:800 14px/18px var(--gp-body)}
+#gameShell #creatureMood .mood-gift small{color:inherit;font:600 12px/16px var(--gp-body)}
+#gameShell #creatureMood .mood-looks{display:flex;gap:6px}
+#gameShell #creatureMood .mood-looks button{display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;margin:0;padding:4px 6px;border:1.5px solid #385B4E;border-radius:4px;background:#132720;box-shadow:none;color:#F5D69A;font:700 13px/16px var(--gp-body);white-space:nowrap}
+#gameShell #creatureMood .mood-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;cursor:pointer;list-style:none}
+#gameShell #creatureMood .mood-more>summary::-webkit-details-marker{display:none}
+#gameShell #creatureMood .mood-more>summary>b{margin-left:auto;color:#F5D69A;font:800 12px/16px var(--gp-body)}
+#gameShell #creatureMood .mood-more>summary:after{content:"";width:7px;height:7px;margin:-4px 4px 0 0;border:solid #F5D69A;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#gameShell #creatureMood .mood-more[open]>summary:after{margin-top:4px;transform:rotate(225deg)}

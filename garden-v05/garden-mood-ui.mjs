@@ -1,7 +1,7 @@
 // «Đàn thú: tâm trạng và tương tác» (25.0 S4, server garden-mood-core): one creature's mood and this cycle's
 // interactions (action tendCreature), its tricks and its rare-coat grooming. The server keeps every number; this
 // panel only shows snapshot.mood. mobile-game imports it on the first «Chăm bé» tap or a tap on Norbert.
-import {$,el,icon,duration,closeOnBackdrop} from './ui-utils.mjs?v=27.1.26';
+import {$,el,icon,num,duration,closeOnBackdrop} from './ui-utils.mjs?v=27.1.26';
 import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.26';
 import {COAT_STEPS,groomLabel} from './garden-winter.mjs?v=27.1.26';
 import {skillCard,skillText,skillTitle,section} from './garden-skills-card.mjs?v=27.1.26';
@@ -58,7 +58,7 @@ export function tendText(tend,labelOf){
  return `${name} ${verb} · tâm trạng ${tend.mood}.`;
 }
 
-export function createMoodCare({getSnapshot,tend,useSkill,usePremium,openStore,openGuide,items,notify,labelOf,bondOf,onTended,onSkill}){
+export function createMoodCare({getSnapshot,tend,useSkill,usePremium,openStore,openGuide,items,notify,labelOf,bondOf,getBond=()=>null,pet,claimGift,looks=()=>[],onTended,onSkill}){
  // One frame: header (portrait · name over skill · rank · close), then blocks Tâm trạng · Kỹ năng · Chăm sóc · Trò · Màu hiếm.
  const body=el('div',{class:'mood-care-body'});
  // ‹ › walk through every creature in the tray's order without closing (owner 17/11/2026).
@@ -81,7 +81,7 @@ export function createMoodCare({getSnapshot,tend,useSkill,usePremium,openStore,o
  ($('gameShell')||document.body).append(dialog);
  closeOnBackdrop(dialog);
  dialog.addEventListener('close',()=>showNav(false));
- let species=null,timer=0;
+ let species=null,timer=0,moreOpen=false;
  const meter=(value,max,cls='')=>el('div',{class:'gp-meter mood-meter'+cls},[el('span',{style:`width:${Math.round(value/max*100)}%`})]);
 
  function render(){
@@ -97,10 +97,18 @@ export function createMoodCare({getSnapshot,tend,useSkill,usePremium,openStore,o
   Object.entries({role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(entry.mood),'aria-label':'Tâm trạng'}).forEach(([k,v])=>mood.setAttribute(k,v));
   // name · thin bar · n/m, the same row for tricks (LESSONS lessons each, in order) and coat steps (coat points).
   const row=(name,got,max)=>el('div',{class:'mood-row'+(got>=max?' is-done':'')},[el('span',{text:name}),meter(got,max,' is-happy'),el('b',{text:`${got}/${max}`})]);
+  // Bond and mood: two rows on one grid. A waiting gift is the only thing here that needs a tap.
+  const bond=getBond(species),gift=bond?.claimableGifts?.[0],petsLeft=bond?.petsLeftToday;
+  const act=(art,label,state,enabled,kind,fn)=>{const b=el('button',{type:'button',class:'mood-act','data-kind':kind,disabled:!enabled,'aria-label':label+(state?' · '+state:'')},
+   [pixelIcon(art,2),el('span',{},[el('b',{text:label}),state?el('small',{text:state}):null])]);b.onclick=fn;return b;};
   const tricks=(TRICKS[species]||[]).map((n,i)=>row(n,Math.min(LESSONS,Math.max(0,(entry.lessons||0)-i*LESSONS)),LESSONS));
   const coats=norbert?[]:COAT_STEPS.map(([label,points])=>row(label,Math.min(entry.coat||0,points),points));
   body.replaceChildren(...[
-   section('Tâm trạng',`Chăm lại lúc ${clockText(view.nextCycleAt)}`,el('div',{class:'mood-bar'},[mood,el('b',{text:String(entry.mood)})]),
+   section('Tâm trạng',`Chăm lại lúc ${clockText(view.nextCycleAt)}`,el('div',{class:'mood-bars'},[
+     ...(bond?[el('span',{class:'mood-bond'},[pixelIcon('heart',1),el('span',{text:'Gắn kết '+bond.level})]),meter(bond.isMax?1:bond.xp,bond.isMax?1:bond.nextMinXp||1,' is-bond'),el('b',{text:bond.isMax?'Tối đa':`${num(bond.xp)}/${num(bond.nextMinXp)}`})]:[]),
+     el('span',{class:'mood-bond'},[pixelIcon('star',1),el('span',{text:'Tâm trạng'})]),mood,el('b',{text:String(entry.mood)})]),
+    gift?(()=>{const b=el('button',{type:'button',class:'primary mood-gift','data-claim-affinity-gift':gift.giftId},[pixelIcon('chest',2),el('span',{},[el('b',{text:'Nhận quà cấp '+gift.level}),el('small',{text:gift.reward?.label||''})])]);
+     b.onclick=async()=>{b.disabled=true;await claimGift(gift.giftId);render();};return b;})():null,
     happy&&!norbert?el('p',{class:'mood-note is-good',text:'Đang vui: thêm 1 sản vật mỗi lần nhận'}):
     // Level 160+: without today's món thích the server stops mood at happy − 1 (garden-mood-core capped), skills included.
     entry.favourite&&!entry.favMeal&&entry.mood>=view.happy-1?el('p',{class:'mood-note is-warn',text:`Dừng ở ${entry.mood}: ăn món có ${CROP[entry.favourite]?.label||entry.favourite} để lên tiếp`}):null),
@@ -109,20 +117,20 @@ export function createMoodCare({getSnapshot,tend,useSkill,usePremium,openStore,o
     // Giọt sương tiên / Vỏ sò hát: one more cast (server usePremium); buying closes this panel for the store popup.
     useItem:usePremium&&(async id=>{const res=await usePremium(id);if(res?.ok){notify(id==='fairy_dew'?'Giọt sương tiên: cả vườn chín ngay.':'Vỏ sò hát: người cá hát thêm một lần.');onSkill?.({species});render();}}),
     buyItem:openStore&&(id=>{dialog.close();openStore(id);}),guide:openGuide&&(()=>openGuide('mer'))}),
-   section('Chăm sóc','',el('div',{class:'mood-acts'},moodTiles({species,entry,view,bondLevel:bondOf(species),goldfish:snap?.garden?.progression?.inventory?.goldfish??0,now}).map(t=>{
-    const b=el('button',{type:'button',class:'mood-act','data-kind':t.kind,disabled:!t.enabled,'aria-label':t.label+(t.state?' · '+t.state:'')},
-     [pixelIcon(t.art,2),el('span',{},[el('b',{text:t.label}),t.state?el('small',{text:t.state}):null])]);
-    b.onclick=async()=>{const res=await tend(species,t.kind);if(res?.ok){const r=res.receipt?.tend;if(r)notify(tendText(r,labelOf));onTended?.(r);render();}};
-    return b;
-   }))),
-   section('Trò',`${entry.lessons||0}/${LESSONS*3} bài`,el('div',{class:'mood-rows'},tricks)),
-   coats.length?section('Màu hiếm','',el('div',{class:'mood-rows'},coats)):null,
+   section('Chăm sóc','',el('div',{class:'mood-acts'},[
+    ...(petsLeft==null?[]:[act('heart','Vuốt ve',petsLeft>0?`Còn ${petsLeft} lượt`:'Đã đủ',petsLeft>0,'pet',async()=>{await pet(species);render();})]),
+    ...moodTiles({species,entry,view,bondLevel:bondOf(species),goldfish:snap?.garden?.progression?.inventory?.goldfish??0,now}).map(t=>{
+    return act(t.art,t.label,t.state,t.enabled,t.kind,async()=>{const res=await tend(species,t.kind);if(res?.ok){const r=res.receipt?.tend;if(r)notify(tendText(r,labelOf));onTended?.(r);render();}});
+   })]),(()=>{const list=looks(species);return list.length?el('div',{class:'mood-looks'},list.map(([art,label,fn])=>{const b=el('button',{type:'button'},[pixelIcon(art,1),el('span',{text:label})]);b.onclick=()=>{fn();if(dialog.open)render();};return b;})):null;})()),
+   // Progress only, nothing to tap: folded, and the fold keeps its state from one creature to the next.
+   (()=>{const d=el('details',{class:'mood-sec mood-more'},[el('summary',{},[el('h3',{text:coats.length?'Trò và màu hiếm':'Trò'}),el('b',{text:`${entry.lessons||0}/${LESSONS*3} bài`})]),el('div',{class:'mood-rows'},[...tricks,...coats])]);d.open=moreOpen;d.ontoggle=()=>{moreOpen=d.open;};return d;})(),
   ].filter(Boolean));
   clearTimeout(timer);
   if(dialog.open&&entry.roamUntil&&entry.roamUntil>now)timer=setTimeout(render,Math.min(60000,entry.roamUntil-now+500));
  }
  return {
-  open(id){species=id;dialog.showModal();render();placeNav();},
+  open(id){species=id;if(!dialog.open)dialog.showModal();render();placeNav();},
+  close(){dialog.close();},
   // After each server reply: refresh an open panel.
   sync(){if(dialog.open)render();},
  };
