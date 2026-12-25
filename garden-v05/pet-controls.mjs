@@ -41,21 +41,39 @@ export function petControlState({E,state,species,now,ready=true}) {
  return {phase,hint,help,command,canAct:ready&&!!command,animal,config,have,need,shortage,capacity,housed,mealsDone,adult,remaining,badge};
 }
 
+/** The dishes a creature's ration can be cooked as; `favourite` = today's món thích while it still counts (not cooked, not eaten). */
+export function petDishes({recipes,feed,level,inventory,favourite=null}) {
+ return recipes.filter(r=>r.output===feed&&r.level<=level).map(recipe=>({recipe,loved:Boolean(favourite&&recipe.inputs[favourite]),
+  needs:Object.entries(recipe.inputs).map(([id,need])=>({id,need,have:inventory[id]||0}))})).map(d=>({...d,short:d.needs.some(n=>n.have<n.need)}));
+}
+/** The dish to offer first: the món thích, then one the barn can make, then the basic one. */
+export const bestDish=dishes=>[...dishes].sort((a,b)=>b.loved-a.loved||a.short-b.short||Boolean(b.recipe.base)-Boolean(a.recipe.base))[0]||null;
+
+/**
+ * «Nấu & cho ăn» for the herd: one batch of today's món thích for each hungry creature that can still have it, any dish for
+ * one out of food, on one shared barn. A creature fed only «tận tay» waits for its own button. Returns { steps, fed }.
+ */
+export function herdMeals({E,state,favouriteOf=()=>null}) {
+ const left={...state.inventory},steps=[];let fed=0;
+ for(const {species,meal} of state.creatures) {
+  if(meal||E.HAND_FEED_SPECIES?.has(species))continue;
+  const config=E.CREATURE[species],dish=bestDish(petDishes({recipes:E.DB.recipes,feed:config.feed,level:state.level,inventory:left,favourite:favouriteOf(species)}).filter(d=>!d.short));
+  if(dish&&(dish.loved||(left[config.feed]||0)<config.mealPortions)) {
+   for(const n of dish.needs)left[n.id]-=n.need;
+   left[config.feed]=(left[config.feed]||0)+dish.recipe.count;
+   steps.push({action:'craft',recipeId:dish.recipe.id,batches:1});
+  }
+  if((left[config.feed]||0)>=config.mealPortions){left[config.feed]-=config.mealPortions;fed++;}
+ }
+ return {steps,fed};
+}
+
 // Choose only when the player opens the dock. Timer refreshes must preserve their selection.
 export function openingPetSpecies({E,state,species,now}) {
  const pets=state.creatures;
  return pets.find(a=>a.meal&&a.meal.readyAt<=now)?.species
   ||pets.find(a=>!a.meal&&(state.inventory[E.CREATURE[a.species].feed]||0)>=E.CREATURE[a.species].mealPortions)?.species
   ||pets.find(a=>a.species===species)?.species||pets[0]?.species||species;
-}
-
-// Level 160+ «Khẩu vị sinh vật» (server garden-mood-core): today's món thích as a crop icon; the heart is lit once it ate one today.
-export function petFavourite(E,items,entry){
- if(!entry?.favourite)return null;
- const name=E.CROP?.[entry.favourite]?.label||entry.favourite,heart=pixelIcon('heart',1);
- heart.classList.add('pet-favourite-heart');
- return el('span',{class:'pet-favourite'+(entry.favMeal?' is-fed':''),role:'img','aria-label':`Món thích: ${name}${entry.favMeal?' · đã ăn hôm nay':''}`,title:`Món thích: ${name}`,'data-favourite':entry.favourite},
-  [visualItemIcon(items,entry.favourite,{size:24,kind:'harvest'}),heart]);
 }
 
 // Owner 17/11/2026 «chả hiểu là gì»: every care button names what it does under its icon; a supply shows its stock
@@ -91,25 +109,26 @@ export function renderPetCareButtons(items,supplies={}) {
  }
 }
 
-export function setupPetControls({E,items,getPetsLeft=()=>null,getMood=()=>null,getFavourite=()=>null,getFoodAction=()=>null,getState,getSpecies,getNow,getReady,onSelect,onHelp}) {
+export function setupPetControls({E,items,getPetsLeft=()=>null,getMood=()=>null,getFavourite=()=>null,getDishAction=()=>null,cookDish=async()=>{},openFood=()=>{},onHerd=async()=>{},getMode=()=>'creature',onGroup=()=>{},getState,getSpecies,getNow,getReady,onSelect,onHelp}) {
  // `picked`: the row under the animals is one pet's, not the whole herd's. `queue`: pets tapped while a meal was on its way.
- let group='owned',previousOwned=false,lastFavourite='',picked=false,timer=0,mealsOpen=false;
+ let group='owned',previousOwned=false,picked=false,timer=0,mealsOpen=false,dishId=null,dishKey='',cooking=false,lastPet=null;
  const queue=[],viewOf=id=>petControlState({E,state:getState(),species:id,now:getNow(),ready:getReady()});
- const favSlot=el('span',{class:'pet-favourite-slot',hidden:true});
- document.querySelector('.pet-identity')?.append(favSlot);
+ // Today's món thích, while cooking it still counts (`favCook`: already cooked today; the server keeps it for every meal of the day).
+ const wanted=id=>{const f=getFavourite(id);return f?.favourite&&!f.favMeal&&!f.favCook?f.favourite:null;};
+ const dishesOf=id=>{const s=getState();return petDishes({recipes:E.DB.recipes,feed:E.CREATURE[id].feed,level:s.level,inventory:s.inventory,favourite:wanted(id)});};
  const entries=new Map(), tray=$('creatureTray');
  for(const config of E.DB.animals) {
-  const badge=el('span',{class:'pet-card-state'});
+  const badge=el('span',{class:'pet-card-state'}),want=el('span',{class:'pet-card-want','aria-hidden':'true',hidden:true});
   const control=button('',()=>tap(config.id),{'data-id':config.id,class:'pet-card','aria-pressed':'false'});
-  control.append(petIcon(items,config.id,40),el('span',{class:'pet-card-copy'},[badge]));
-  tray.append(control);entries.set(config.id,{control,badge});
+  control.append(petIcon(items,config.id,40),want,el('span',{class:'pet-card-copy'},[badge]));
+  tray.append(control);entries.set(config.id,{control,badge,want});
  }
- /** One tap feeds a hungry pet or takes its gift; on any other pet it opens that pet's row, and a second tap folds it. */
+ /** One tap takes a gift or feeds a hungry pet; a pet whose món thích is not cooked yet, or any other pet, opens its row, and a second tap folds it. */
  function tap(id) {
   const again=picked&&id===getSpecies();
   onSelect(id);
   const view=viewOf(id);
-  if(view.animal&&view.command){if(view.canAct)$(view.phase==='ready'?'claimAnimalButton':'feedButton').click();else if(!queue.includes(id))queue.push(id);}
+  if(view.animal&&view.command&&!(view.phase==='hungry'&&dishesOf(id).some(d=>d.loved))){if(view.canAct)$(view.phase==='ready'?'claimAnimalButton':'feedButton').click();else if(!queue.includes(id))queue.push(id);}
   else if(again){picked=false;refresh();}
  }
  function nextInQueue() {
@@ -129,24 +148,68 @@ export function setupPetControls({E,items,getPetsLeft=()=>null,getMood=()=>null,
   if(choices.length&&!choices.some(c=>c.id===getSpecies())){onSelect(choices[0].id);picked=false;}
   refresh();
  }
- $('petOwnedTab').onclick=()=>chooseGroup('owned');
- $('petAdoptTab').onclick=()=>chooseGroup('adopt');
+ $('petOwnedTab').onclick=()=>{onGroup('owned');chooseGroup('owned');};
+ $('petAdoptTab').onclick=()=>{onGroup('adopt');chooseGroup('adopt');};
+ $('petCook').onclick=cook;$('herdGift').onclick=()=>onHerd('gift');
  $('petCareTools').addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(id==='mealFastButton'||id==='mealBackButton'){mealsOpen=id==='mealFastButton';refresh();}});
  $('petHelp').onclick=()=>{
   const view=viewOf(getSpecies());
   if(view.help)onHelp(view.help,view);
  };
+ async function cook() {
+  if(cooking||!getReady())return;
+  cooking=true;refresh();
+  try{
+   if(!picked){await onHerd('feed',herdMeals({E,state:getState(),favouriteOf:wanted}).steps);return;}
+   const id=getSpecies(),view=viewOf(id),action=getDishAction(dishId,view.shortage);
+   if(action.store){openFood(view);return;}
+   await cookDish(dishId,view.shortage);
+   if(action.cook&&getSpecies()===id&&viewOf(id).phase==='hungry'){refresh();$('feedButton').click();}
+  }finally{cooking=false;refresh();}
+ }
+ /** The row under the pet: its dishes as their crops («×3», or «1/3» when short) and one button; with no pet tapped, the whole herd. */
+ function drawKitchen(view) {
+  const species=getSpecies(),open=picked&&(view.animal||['no-food','adopt'].includes(view.phase)),state=getState();
+  const dishes=open?dishesOf(species):[],best=bestDish(dishes);
+  if(!dishes.some(d=>d.recipe.id===dishId))dishId=best?.recipe.id??null;
+  $('petKitchen').classList.toggle('is-herd',!picked);
+  $('petKitchen').hidden=picked?!open:group!=='owned'||!state.creatures.length;
+  const key=JSON.stringify([dishId,dishes.map(d=>[d.recipe.id,d.loved,d.needs.map(n=>n.have)])]);
+  if(key!==dishKey){
+   dishKey=key;
+   $('petDishes').dataset.count=dishes.length;
+   $('petDishes').replaceChildren(...dishes.map(({recipe,loved,short,needs})=>{const cell=button('',()=>{dishId=recipe.id;refresh();},{class:'pet-dish'+(loved?' is-loved':'')+(short?' is-short':''),'data-dish':recipe.id,'aria-pressed':String(recipe.id===dishId),title:recipe.label,
+    'aria-label':`${recipe.label}${loved?' · món thích hôm nay':''}: ${needs.map(n=>`${E.CROP[n.id]?.label||n.id} ${num(n.have)}/${num(n.need)}`).join(', ')}`});
+    cell.append(...needs.map(n=>el('span',{class:'pet-dish-need'+(n.have<n.need?' is-short':''),'aria-hidden':'true'},[visualItemIcon(items,n.id,{size:24,kind:E.CROP[n.id]?'harvest':'output'}),el('small',{text:n.have<n.need?`${n.have}/${n.need}`:'×'+n.need})])),...(loved?[pixelIcon('heart',1)]:[]));return cell;}));
+  }
+  const ready=getReady()&&!cooking,cookButton=$('petCook');
+  if(!picked){
+   const {fed}=herdMeals({E,state,favouriteOf:wanted}),gifts=state.creatures.filter(a=>a.meal&&a.meal.readyAt<=getNow()).length;
+   setAction($('herdGift'),{icon:'chest',label:'Nhận hết',count:'×'+gifts,text:`Nhận quà của ${gifts} con`});
+   $('herdGift').hidden=!gifts;$('herdGift').disabled=!ready;
+   setAction(cookButton,{icon:'feed',label:cooking?'Đang nấu…':'Nấu & cho ăn hết',count:fed&&!cooking?'×'+fed:'',text:`Nấu món thích và cho ${fed} con ăn`});
+   cookButton.disabled=!ready||!fed;
+   return;
+  }
+  $('herdGift').hidden=true;
+  const action=dishId?getDishAction(dishId,view.shortage):null;
+  const label=cooking?'Đang nấu…':!action?'':action.cook&&view.phase!=='eating'&&view.phase!=='ready'&&view.animal?'Nấu & cho ăn':action.label;
+  setAction(cookButton,{icon:action?.cook?'craft':action?.store?'coin':'seed',label,text:label+' · '+view.config.label});
+  cookButton.disabled=!ready||!action||Boolean(action.disabled);
+ }
  function refresh() {
   const state=getState(),species=getSpecies();
   const view=viewOf(species),{animal,config}=view;
   if(animal&&!previousOwned)group='owned';
   previousOwned=!!animal;
-  $('petOwnedTab').textContent=`Đang nuôi ${state.creatures.length}`;
-  $('petOwnedTab').setAttribute('aria-pressed',group==='owned');
-  $('petAdoptTab').setAttribute('aria-pressed',group==='adopt');
+  $('petOwnedTab').textContent=`Nuôi ${state.creatures.length}`;
+  const cookTab=getMode()==='craft';
+  $('petCookTab').setAttribute('aria-pressed',cookTab);
+  $('petOwnedTab').setAttribute('aria-pressed',!cookTab&&group==='owned');
+  $('petAdoptTab').setAttribute('aria-pressed',!cookTab&&group==='adopt');
   const owned=new Set(state.creatures.map(a=>a.species));
   let visible=0,hungry=0,gifts=0;
-  for(const [id,{control,badge}] of entries) {
+  for(const [id,{control,badge,want}] of entries) {
    const item=viewOf(id);
    if(item.animal){if(item.phase==='ready')gifts++;else if(item.phase!=='eating')hungry++;}
    control.hidden=owned.has(id)!==(group==='owned')||(E.POND_SPECIES?.has(id)&&state.level<130); // pond species from level 130
@@ -154,6 +217,8 @@ export function setupPetControls({E,items,getPetsLeft=()=>null,getMood=()=>null,
    control.setAttribute('aria-pressed',picked&&id===species);
    control.classList.toggle('is-waiting',queue.includes(id));
    control.dataset.phase=item.phase;
+   const crop=item.animal&&dishesOf(id).some(d=>d.loved)?wanted(id):'';
+   if((want.dataset.crop||'')!==(crop||'')){want.dataset.crop=crop||'';want.replaceChildren(...(crop?[visualItemIcon(items,crop,{size:20,kind:'harvest'})]:[]));want.hidden=!crop;}
    badge.textContent=item.phase==='eating'?duration(item.remaining):item.phase==='ready'?'Quà':item.animal?'':item.badge;
    control.setAttribute('aria-label',`${item.config.label} · ${item.badge}${item.phase==='eating'?' · còn '+duration(item.remaining):''}`);
   }
@@ -164,10 +229,9 @@ export function setupPetControls({E,items,getPetsLeft=()=>null,getMood=()=>null,
   $('petFoot').hidden=picked&&visible>0;
   $('petDetail').hidden=!picked||!visible;$('petDetail').dataset.phase=view.phase;
   $('petCareTools').hidden=!visible||!animal;
+  drawKitchen(view);
   if(!visible)return;
   $('creatureName').textContent=config.label;
-  const fav=animal?getFavourite(species):null,favKey=fav?.favourite?`${fav.favourite}:${fav.favMeal}`:'';
-  if(favKey!==lastFavourite){lastFavourite=favKey;const badge=petFavourite(E,items,fav);favSlot.replaceChildren(...(badge?[badge]:[]));favSlot.hidden=!badge;}
   $('petProgress').hidden=!animal||view.adult;
   $('petProgress').max=config.mealsToAdult;
   $('petProgress').value=view.mealsDone;
@@ -197,20 +261,26 @@ export function setupPetControls({E,items,getPetsLeft=()=>null,getMood=()=>null,
   }
   setAction($(primary),{icon:primary==='adoptButton'?'pen':hand?(ICONS.hand_feed?'hand_feed':'feed'):primary==='feedButton'?'feed':'chest',label,count:primary==='feedButton'&&!hand?'×'+config.mealPortions:'',text:`${label} · ${config.label}${hand?' · '+config.mealPortions+' phần':''}`});
   $('feedButton').classList.toggle('is-hand-feed',hand);
-  $('petHelp').hidden=!view.help;
-  // Short of food: «Trồng nhanh» (work-trays feedAction) plants or makes the ration; the store only when nothing can.
-  const food=view.help==='food'?getFoodAction(view):null;
-  $('petHelp').textContent=food?.label||{food:'Mua thức ăn',build:'Xây chuồng',pond:'Đào ao',roadmap:'Xem cấp mở'}[view.help]||'';
-  $('petHelp').disabled=Boolean(food?.disabled)||(food&&!food.store&&!getReady());
+  // Out of food is the kitchen row's job.
+  $('petHelp').hidden=!view.help||view.help==='food';
+  $('petHelp').textContent={build:'Xây chuồng',pond:'Đào ao',roadmap:'Xem cấp mở'}[view.help]||'';
   if(queue.length&&getReady())timer||=setTimeout(nextInQueue);
  }
  function select(id) {
   group=getState().creatures.some(a=>a.species===id)?'owned':'adopt';
-  previousOwned=group==='owned';picked=true;refresh();
+  previousOwned=group==='owned';if(id!==lastPet){lastPet=id;dishId=null;}picked=true;refresh();
  }
  function open() {
   const state=getState(),id=openingPetSpecies({E,state,species:getSpecies(),now:getNow()});
   queue.length=0;arrange();onSelect(id);picked=mealsOpen=false;refresh();
  }
- return {refresh,select,open};
+ /** «Chế biến»: the creature that eats a ration, and what one tap there does. */
+ function eaterOf(feed) {
+  const c=E.DB.animals.find(a=>a.feed===feed&&getState().creatures.some(e=>e.species===a.id));
+  if(!c)return null;
+  const v=viewOf(c.id);
+  return {species:c.id,label:c.label,phase:v.phase,can:v.canAct,text:v.phase==='ready'?'Nhận':v.phase==='eating'?duration(v.remaining):v.phase==='hungry'?'Cho ăn':'Đói'};
+ }
+ const lovedRecipes=()=>new Set(getState().creatures.flatMap(c=>dishesOf(c.species).filter(d=>d.loved).map(d=>d.recipe.id)));
+ return {refresh,select,open,eaterOf,lovedRecipes,dish:()=>picked?dishId:null};
 }

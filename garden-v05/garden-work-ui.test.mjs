@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHagridWork} from './garden-work-ui.mjs?v=27.1.11';
 import {drawGlass,glassHalf,glassLevel,GLASS,HOUSE_GEMS} from './garden-cup-ui.mjs?v=27.1.11';
-import {petFavourite} from './pet-controls.mjs?v=27.1.11';
+import {bestDish,herdMeals,petDishes} from './pet-controls.mjs?v=27.1.11';
 import {CROP} from './balance-data.mjs?v=27.1.11';
 
 // Level-160 challenges (docs/level-160-challenges.md §2A–B): the Đơn khó tile and the milestone row
@@ -134,21 +134,16 @@ test('the glass: the leader nearly fills it, a house with one point still shows 
  for(let y=GLASS.top;y<=GLASS.bottom;y++)assert.ok(glassHalf(y)>=1&&glassHalf(y)<=9,'inside the posts');
 });
 
-test('the món thích badge: crop icon with «Món thích: <tên>», lit once eaten today; nothing below 160', () => {
- const previous=globalThis.document;
- globalThis.document={createElement:tag=>new Node(tag),createTextNode:text=>({textContent:text})};
- try {
-  const E={CROP};
-  const badge=petFavourite(E,null,{mood:79,favourite:'pumpkin',favMeal:false});
-  assert.equal(badge.attrs['aria-label'],`Món thích: ${CROP.pumpkin.label}`);
-  assert.equal(badge.attrs.role,'img');
-  assert.equal(badge.className,'pet-favourite');
-  const fed=petFavourite(E,null,{mood:95,favourite:'pumpkin',favMeal:true});
-  assert.equal(fed.className,'pet-favourite is-fed');
-  assert.match(fed.attrs['aria-label'],/đã ăn hôm nay/);
-  assert.equal(petFavourite(E,null,{mood:85}),null);
-  assert.equal(petFavourite(E,null,null),null);
- } finally {globalThis.document=previous;}
+test('kitchen row: the món thích comes first; the herd shares one barn and «tận tay» stays out', async () => {
+ const E=await import('./progression-engine.mjs?v=27.1.26'),recipes=E.DB.recipes,feed=E.CREATURE.puffskein.feed;
+ const barn={pumpkin:3,oats:3,clover:3},of=favourite=>bestDish(petDishes({recipes,feed,level:560,inventory:barn,favourite}));
+ assert.equal(of('clover').recipe.id,'puff_clover');
+ assert.equal(of(null).recipe.id,'puff_feed');
+ assert.deepEqual(petDishes({recipes,feed,level:9,inventory:barn}).map(d=>d.recipe.id),['puff_feed']);
+ const creatures=['puffskein','mooncalf','knarl'].map(species=>({species,meal:null}));
+ const plan=herdMeals({E,state:{level:560,inventory:{...barn,beet:3},creatures},favouriteOf:id=>id==='puffskein'?'clover':null});
+ assert.deepEqual(plan,{steps:[{action:'craft',recipeId:'puff_clover',batches:1}],fed:1}); // no clover left for Bê Mặt Trăng
+ assert.deepEqual(herdMeals({E,state:{level:560,inventory:{},creatures}}),{steps:[],fed:0});
 });
 
 test('«Giao» shows it is working from the tap until the server answers; pond feeds have a name', async () => {

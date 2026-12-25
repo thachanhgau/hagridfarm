@@ -1,10 +1,13 @@
 /* Nuôi cổ điển (bệ hạ chọn 25/12/2026): ngăn · đàn thú (con đói viền vàng, chạm là cho ăn) · một hàng 44px: cả đàn, hoặc con vừa chạm. */
-#playDock.pet-mode{width:min(660px,calc(100% - 16px));max-width:660px}
-#gameShell #playDock #creatureDock.pet-dock:not([hidden]){display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px;min-width:0;border:0;background:none;box-shadow:none}
+#playDock.pet-mode{gap:6px;width:min(660px,calc(100% - 16px));max-width:660px}
+#gameShell #playDock #creatureDock.pet-dock:not([hidden]){display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0 12px 8px;min-width:0;border:0;background:none;box-shadow:none}
 #playDock #creatureDock>*{min-width:0}
 #gameShell #playDock #creatureDock:before{content:none}
-#playDock #creatureDock .pet-top{padding-right:56px}
-#playDock #creatureDock .pet-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-height:136px;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;padding:0;scrollbar-width:none}
+/* Nuôi và Chế biến chung một hàng tab ở đầu khay. */
+#playDock .pet-top{display:none;padding:8px 68px 0 12px}
+#playDock.pet-mode .pet-top{display:block}
+#gameShell #playDock.pet-mode :is(#creatureDock,#craftDock):after{content:none}
+#playDock #creatureDock .pet-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-height:118px;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;padding:0;scrollbar-width:none}
 #playDock #creatureDock .pet-list::-webkit-scrollbar{display:none}
 #gameShell #playDock #creatureDock .pet-card{position:relative;display:grid;place-items:center;width:auto;min-width:0;height:54px;min-height:54px;margin:0;padding:0;border:2px solid #231F2E;border-radius:3px;background:#24483F;box-shadow:inset 0 2px #3f6a4573,inset 0 -2px #142620;color:#F5D69A}
 #gameShell #playDock #creatureDock .pet-card[hidden]{display:none}
@@ -33,11 +36,6 @@
 #playDock #creatureDock .pet-condition[data-phase=eating] #petFood{display:none}
 #playDock #creatureDock #petTimer{color:#ffe39f}
 #playDock #creatureDock #petFood.is-short{color:#ffc3a5}
-.pet-favourite-slot{flex:0 0 auto}
-.pet-favourite{position:relative;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:0;border-radius:3px;background:#142620}
-.pet-favourite .sprite-icon{margin:0;transform:none}
-.pet-favourite-heart{position:absolute;right:-4px;bottom:-4px;filter:grayscale(1) brightness(.7)}
-.pet-favourite.is-fed .pet-favourite-heart{filter:none}
 #playDock #creatureDock .pet-actions{order:3;display:flex;flex:none}
 /* A hungry pet eats at the tap on its tile: the row keeps the button only for what that tap could not do. */
 #playDock #creatureDock .pet-actions :is(#feedButton,#claimAnimalButton):disabled{display:none}
@@ -73,11 +71,42 @@
 #playDock .pet-dock button:focus-visible{outline:2px solid #fff0c2;outline-offset:2px}
 .pet-empty{margin:0;color:#d6d8bf;font-size:12px;line-height:16px}
 @media(min-width:600px){#playDock #creatureDock .pet-list{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}.pet-heading{max-width:200px}}
-/* Thiếu thức ăn trên điện thoại: chỗ dành cho tên và «Trồng nhanh»; vuốt ve vẫn có trong «Chăm bé». */
-@media(max-width:599px){#playDock #creatureDock .pet-detail[data-phase=no-food] :is(#petButton,.pet-favourite-slot){display:none}}
-@media(max-width:359px){#playDock #creatureDock .pet-favourite-slot{display:none}#gameShell #playDock #creatureDock :is(.pet-foot button,#petHelp){padding:0 6px;font-size:12px}#playDock #creatureDock #petHousing{font-size:12px}}
+@media(max-width:599px){#gameShell #playDock #creatureDock .pet-actions #feedButton{min-width:0}#playDock #creatureDock .pet-actions #feedButton :is(.px-icon,.action-count){display:none}}
+@media(max-width:359px){#playDock #creatureDock .pet-dishes{overflow-x:auto;scrollbar-width:none}#gameShell #playDock #creatureDock .pet-dish{flex-shrink:0}#gameShell #playDock #creatureDock :is(.pet-foot button,#petHelp){padding:0 6px;font-size:12px}#playDock #creatureDock #petHousing{font-size:12px}}
 /* Điện thoại nằm ngang: một hàng thú. */
-@media(max-height:480px){#gameShell #playDock #creatureDock.pet-dock:not([hidden]){gap:6px;padding:8px}#playDock #creatureDock .pet-list{max-height:62px}}
+@media(max-height:480px){#gameShell #playDock #creatureDock.pet-dock:not([hidden]){gap:6px;padding:0 8px 8px}#playDock #creatureDock .pet-list{max-height:62px}}
+/* Bếp ngay trong khay Nuôi (bệ hạ 25/12/2026): mỗi món là các nguyên liệu của nó (×3, thiếu thì 1/3), tim là món thích hôm nay; một nút nấu rồi cho ăn. */
+#playDock #creatureDock .pet-kitchen{display:flex;align-items:stretch;gap:6px;height:48px}
+#playDock #creatureDock .pet-kitchen[hidden]{display:none}
+#playDock #creatureDock .pet-dishes{display:flex;flex:1 1 auto;gap:4px;min-width:0}
+#playDock #creatureDock .is-herd .pet-dishes{display:none}
+#gameShell #playDock #creatureDock .pet-dish{position:relative;display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:2px;width:auto;min-width:44px;height:48px;min-height:48px;margin:0;padding:0 2px;border:2px solid #231F2E;border-radius:3px;background:#142620;box-shadow:none;color:#F5D69A}
+#gameShell #playDock #creatureDock .pet-dish[aria-pressed=true]{border-color:#F5D69A;background:#5a7d3c}
+#playDock #creatureDock .pet-dishes[data-count="1"] .pet-dish{gap:14px}
+#playDock #creatureDock .pet-dish-need{display:grid;justify-items:center;flex:0 1 38px;min-width:0}
+#playDock #creatureDock .pet-dish-need :is(.visual-slot,.sprite-icon){width:24px;height:24px;margin:0;border:0;background:none;box-shadow:none}
+#playDock #creatureDock .pet-dish-need small{font:700 11px/13px var(--gp-body);color:#F5D69A;white-space:nowrap;font-variant-numeric:tabular-nums}
+#playDock #creatureDock .pet-dish-need.is-short small{color:#ffc3a5}
+#playDock #creatureDock .pet-dish-need.is-short :is(.visual-slot,.sprite-icon){opacity:.55}
+#playDock #creatureDock .pet-dish>.px-icon{position:absolute;right:-5px;top:-5px;margin:0}
+#gameShell #playDock #creatureDock .pet-kitchen>button{flex:1 1 0;width:auto;min-width:0;height:48px;min-height:48px;margin:0;padding:0 8px;font:700 13px/1.15 var(--gp-body);white-space:normal}
+#gameShell #playDock #creatureDock .pet-kitchen>button[hidden]{display:none}
+#gameShell #playDock #creatureDock .pet-kitchen:not(.is-herd)>#petCook{flex:0 0 104px;padding:0 4px}
+#playDock #creatureDock .pet-kitchen:not(.is-herd)>#petCook .px-icon{display:none}
+#gameShell #playDock #creatureDock .pet-kitchen .action-count{position:static;min-width:0;height:auto;padding:0;border:0;background:none;color:inherit;font-size:13px}
+@media(max-width:599px){#playDock #creatureDock .pet-dishes:is([data-count="4"],[data-count="5"]) .pet-dish-need{flex-basis:18px}#playDock #creatureDock .pet-dishes:is([data-count="4"],[data-count="5"]) .pet-dish{gap:0;padding:0}#playDock #creatureDock .pet-dishes:is([data-count="4"],[data-count="5"]) .pet-dish-need :is(.visual-slot,.sprite-icon){width:18px;height:18px}#playDock #creatureDock .pet-dishes:is([data-count="4"],[data-count="5"]) .pet-dish-need small{display:none}}
+@media(min-width:600px){#gameShell #playDock #creatureDock .pet-kitchen:not(.is-herd)>#petCook{flex-basis:150px}}
+/* Cây con vật thích hôm nay, chưa nấu: góc trên của ô. */
+#playDock #creatureDock .pet-card-want{position:absolute;right:0;top:0;display:grid;place-items:center;width:20px;height:20px;border-radius:3px;background:#142620}
+#playDock #creatureDock .pet-card-want[hidden]{display:none}
+#playDock #creatureDock .pet-card-want :is(.visual-slot,.sprite-icon){width:20px;height:20px;margin:0;border:0;background:none;box-shadow:none;opacity:1}
+/* Chế biến chung hàng tab với Nuôi; khẩu phần của con nào thì cho con đó ăn ngay ở đây. */
+#gameShell #playDock #craftDock .craft-eater{display:flex;flex:none;align-items:center;gap:4px;width:auto;min-width:44px;height:44px;min-height:44px;padding:0 8px 0 4px;border:2px solid #231F2E;border-radius:3px;background:#3F6A45;box-shadow:inset 0 2px #b49a6652,inset 0 -2px #142620;color:#F5D69A;font:700 13px/1 var(--gp-body);white-space:nowrap}
+#gameShell #playDock #craftDock .craft-eater[hidden]{display:none}
+#gameShell #playDock #craftDock .craft-eater:disabled{background:#1a3025;color:#A6B1AE;opacity:1}
+#playDock #craftDock .craft-eater :is(.visual-slot,.sprite-icon){width:28px;height:28px;margin:0;border:0;background:none;box-shadow:none}
+#playDock #craftDock .tray-loved{position:absolute;right:0;top:0;display:none}
+#playDock #craftDock .is-loved .tray-loved{display:block}
 /* «Dời chuồng» (creature-homes.mjs, owner 16/11/2026 «gọn»): pens in a grid, each spot a tile with the occupant's portrait. */
 #gameShell #creatureHomes{width:min(760px,calc(100% - 28px))}
 #gameShell #creatureHomes .home-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}

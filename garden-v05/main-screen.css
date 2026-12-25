@@ -67,7 +67,7 @@
 #rowNote #seedTime{flex:none;font-weight:500}
 /* «Xong» của các khay khác: ô đỏ ở góc phải; khay Nuôi có chỗ sẵn cạnh hai ngăn. */
 #gameShell #trayDone{position:absolute;z-index:2;right:0;bottom:calc(100% + 6px)}
-#gameShell .pet-mode #trayDone{right:12px;top:12px;bottom:auto}
+#gameShell .pet-mode #trayDone{right:12px;top:8px;bottom:auto}
 #gameShell #trayDone[hidden]{display:none}
 
 /* Tấm «Thêm»: ba ngăn, mỗi lúc một ngăn, ngăn nào cũng cao bằng nhau. */

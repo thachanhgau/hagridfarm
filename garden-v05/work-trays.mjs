@@ -180,10 +180,10 @@ export function fillPlotPlan({ state, plotIndex, species, db = DB, supplies = nu
 
 /**
  * «Trồng nhanh» for a ration `portions` short: craft it now with an open recipe whose inputs are on hand, else the
- * restock plan of its base (or first open) recipe. null when no recipe for it is open yet.
+ * restock plan of its base (or first open) recipe. `recipeId`: only that dish. null when no recipe for it is open yet.
  */
-export function feedPlan({ feed, portions, state, db = DB, supplies = null, now = 0 }) {
-  const makers = db.recipes.filter(r => r.output === feed && r.level <= Number(state.level ?? 0));
+export function feedPlan({ feed, portions, state, db = DB, supplies = null, now = 0, recipeId = null }) {
+  const makers = db.recipes.filter(r => r.output === feed && r.level <= Number(state.level ?? 0) && (!recipeId || r.id === recipeId));
   if (!makers.length || portions <= 0) return null;
   const batchesOf = r => r.hours > 0 ? 1 : Math.min(MAX_CRAFT_BATCHES, Math.ceil(portions / r.count));
   const ready = makers.find(r => craftChoice(r, state, batchesOf(r)).canCraft);
@@ -320,7 +320,7 @@ const BATCH_STEPS = Object.freeze([1, 3, 5, 10, 25, 50, 100].filter(n => n <= MA
  * tray of named tiles. Tray buttons are reconciled in place, so the refresh timer never
  * replaces the focused button or scroll container.
  */
-export function setupWorkTrays({ E, items, labels, getState, getReady, run, showPanel, getGalleons = () => Infinity, decor = null, getSupplies = () => null, notify = () => {}, openSeedStore = null, openStore = null, onBusy = () => {} }) {
+export function setupWorkTrays({ E, items, labels, getState, getReady, run, showPanel, getGalleons = () => Infinity, decor = null, getSupplies = () => null, notify = () => {}, openSeedStore = null, openStore = null, onBusy = () => {}, getEater = () => null, onEat = () => {}, getLoved = () => new Set() }) {
   const local = {
     craft: { selectedId: null, batches: 1, dom: null, buttons: new Map(), badges: new Map(), armedBuyKey: '', armTimer: null },
     build: { selectedId: null, dom: null, buttons: new Map(), badges: new Map() },
@@ -385,7 +385,9 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       title: mode === 'craft' ? 'Danh sách chế biến đầy đủ' : 'Danh sách xây dựng đầy đủ',
       'aria-label': mode === 'craft' ? 'Mở danh sách chế biến' : 'Mở danh sách xây dựng',
     });
-    controls.append(action, details);
+    // Owner 25/12/2026 «Nuôi và Chế biến như nhau»: a ration names the creature that eats it, and feeds it from here.
+    const eater = mode === 'craft' ? button('', () => onEat(eater.dataset.species), { id: 'craftEater', class: 'craft-eater', hidden: true }) : null;
+    controls.append(action, ...(eater ? [eater] : []), details);
 
     const detail = el('div', { class: 'work-detail' });
     const detailText = el('span', { class: 'work-detail-text' });
@@ -398,7 +400,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
     }
 
     dock.replaceChildren(jobs, caption, controls, detail, seedSide);
-    model.dom = { dock, jobs, jobList, claim, caption, captionTitle, captionMeta, seedSide, tray, controls, stepper, batchValue, details, action, detail, detailText, buy };
+    model.dom = { dock, jobs, jobList, claim, caption, captionTitle, captionMeta, seedSide, tray, controls, stepper, batchValue, details, action, eater, detail, detailText, buy };
     return model.dom;
   }
 
@@ -448,6 +450,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       });
       const badge = el('span', { class: 'tray-badge' });
       badge.hidden = true;
+      if (mode === 'craft') trayButton.append(el('span', { class: 'tray-loved', 'aria-hidden': 'true' }, pixelIcon('heart', 1)));
       trayButton.append(
         mode === 'craft' ? makeRecipeIcon(entry, items, 40, labels) : visualItemIcon(items, entry.id, { size: 40 }),
         el('span', { class: 'tray-label', text: mode === 'craft' ? chipLabel(entry.label) : title }),
@@ -463,8 +466,10 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
         : entries[0];
       model.selectedId = (first ?? entries[0])?.id ?? null;
     }
+    const loved = mode === 'craft' ? getLoved() : null;
     for (const entry of entries) {
       const trayButton = model.buttons.get(entry.id);
+      if (loved) trayButton.classList.toggle('is-loved', loved.has(entry.id));
       const selected = entry.id === model.selectedId;
       trayButton.classList.toggle('selected', selected);
       trayButton.setAttribute('aria-pressed', String(selected));
@@ -543,6 +548,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       setAction(dom.action, { icon: 'craft', label: 'Chưa mở' });
       if (dom.stepper) dom.stepper.hidden = true;
       if (dom.buy) dom.buy.hidden = true;
+      dom.eater.hidden = true;
       return;
     }
 
@@ -579,9 +585,18 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
     else if (plan?.growing.length) label = 'Đang trồng';
     else if (choice.missing) label = 'Thiếu đồ';
     else if (!choice.canCraft) label = 'Chưa mở';
-    const go = label === 'Làm';
     dom.action.disabled = !ready || !(choice.canCraft || fix);
-    setAction(dom.action, { icon: fix && fix !== 'Tạo' ? 'seed' : 'craft', label, count: go ? `×${choice.batches}` : '', text: `${label} · ${summary}` });
+    setAction(dom.action, { icon: fix && fix !== 'Tạo' ? 'seed' : 'craft', label, text: `${label} · ${summary}` });
+
+    const eater = getEater(recipe.output);
+    dom.eater.hidden = !eater;
+    if (eater) {
+      if (dom.eater.dataset.species !== eater.species) dom.eater.replaceChildren(visualItemIcon(items, eater.species, { size: 28 }), el('span'));
+      dom.eater.dataset.species = eater.species;
+      dom.eater.lastChild.textContent = eater.text;
+      dom.eater.disabled = !ready || !eater.can;
+      dom.eater.setAttribute('aria-label', `${eater.text} · ${eater.label}`);
+    }
 
     if (dom.buy) {
       const unitCost = craftBuyUnitPrice(recipe);
@@ -678,21 +693,19 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
     try { await restockSteps(makePlan()); } finally { restocking = false; refresh('craft'); onBusy(); }
   }
   const planFor = (recipe, batches) => restockPlan({ recipe, state: currentState(), batches, db, supplies: getSupplies(), now: stateNow(E, currentState()) });
-  const feedFor = (feed, portions) => feedPlan({ feed, portions, state: currentState(), db, supplies: getSupplies(), now: stateNow(E, currentState()) });
 
-  // Creature card «Trồng nhanh»: the same plan for the recipe that makes the ration. `store` = nothing can be planted
-  // or made for it (no recipe open, or only non-crop inputs missing): the one-item ration store stays the way out.
-  function feedAction(feed, portions) {
-    const plan = feedFor(feed, portions);
+  // The kitchen row under a creature (pet-controls): what one dish needs now. `cook` = its inputs are on hand; else the
+  // same restock plan as «Chế biến»; `store` = nothing can be planted or made for it, the ration store is the way out.
+  const dishPlan = (recipeId, portions) => feedPlan({ feed: db.recipes.find(r => r.id === recipeId)?.output, portions: Math.max(1, portions), recipeId, state: currentState(), db, supplies: getSupplies(), now: stateNow(E, currentState()) });
+  function dishAction(recipeId, portions) {
+    const plan = dishPlan(recipeId, portions);
+    if (plan?.steps[0]?.recipeId === recipeId) return { cook: true, label: 'Nấu' };
     const label = plan && restockLabel(plan);
     if (label) return { label };
     if (plan?.growing.length) return { label: 'Đang trồng', disabled: true };
     return { label: 'Mua thức ăn', store: true };
   }
-  async function quickFeed(feed, portions) {
-    if (!getReady() || feedAction(feed, portions).disabled) return;
-    await dispatchRestock(() => feedFor(feed, portions));
-  }
+  const cookDish = async (recipeId, portions) => { if (getReady()) await dispatchRestock(() => dishPlan(recipeId, portions)); };
   async function restockSteps(plan) {
     const seedIds = Object.keys(plan.seeds);
     if (!plan.steps.length) {
@@ -711,6 +724,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       else made.push(db.recipes.find(item => item.id === step.recipeId)?.label ?? step.recipeId);
     }
     if (stopped && !made.length && !Object.keys(planted).length) return; // run already showed the refusal
+    if (plan.quiet) return;
     const count = map => Object.entries(map).map(([id, n]) => `${num(n)} ${readLabel(labels, id)}`).join(', ');
     const parts = [
       Object.keys(planted).length ? `Đã gieo ${Object.entries(planted).map(([id, n]) => `${num(n)} ô ${readLabel(labels, id)}`).join(', ')}` : '',
@@ -794,7 +808,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
   }
 
   refresh();
-  return { refresh, feedAction, quickFeed, runPlan: makePlan => getReady() && dispatchRestock(makePlan), isRunning: () => restocking, selectDecor: id => buildDecor?.select(id), selectBuild: id => { local.build.selectedId = id; buildDecor?.showBuild(); } };
+  return { refresh, dishAction, cookDish, selectRecipe: id => { local.craft.selectedId = id; }, recipeOutput: () => db.recipes.find(r => r.id === local.craft.selectedId)?.output, runPlan: makePlan => getReady() && dispatchRestock(makePlan), isRunning: () => restocking, selectDecor: id => buildDecor?.select(id), selectBuild: id => { local.build.selectedId = id; buildDecor?.showBuild(); } };
 }
 
 export default setupWorkTrays;

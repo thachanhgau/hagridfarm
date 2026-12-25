@@ -10,13 +10,13 @@
 <div class="garden-title"><span>HPVN · KHU VƯỜN HAGRID</span><small id="gardenStageName">Sân nhỏ bên lều</small></div>
 <div id="selectionHint" class="selection-hint"></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div class="play-dock" id="playDock" hidden>
+<div class="pet-top"><div class="pet-tabs rail-tabs" role="group" aria-label="Danh sách pet"><button id="petOwnedTab" aria-pressed="true" aria-controls="creatureTray">Đang nuôi</button><button id="petAdoptTab" aria-pressed="false" aria-controls="creatureTray">Đón thêm</button><button id="petCookTab" aria-pressed="false" aria-controls="craftTray">Chế biến</button></div></div>
 <section id="plantDock" class="sow-tray" aria-label="Gieo trồng">
  <p id="rowNote" class="row-note" hidden><strong id="seedName"></strong><span id="seedTime"></span></p>
  <div id="seedTray" class="sow-seeds" role="group" aria-label="Chọn hạt giống · cuộn ngang"><button id="replantButton" aria-label="Gieo lại mẫu của thửa này" title="Gieo lại"><i data-px="replay"></i><span>Gieo lại</span></button></div>
  <div id="sowRow" class="sow-row"><button class="tray-done">Xong</button><button id="seedOptionsButton" aria-haspopup="dialog" aria-label="Cách gieo"><i data-px="settings"></i><span>Cách gieo</span></button><button id="plantButton" class="primary" disabled>Gieo ×3</button><button id="fillPlotButton" hidden>Cả thửa</button><button id="plantAllButton" hidden>Cả vườn</button><button id="contextAction" class="primary" hidden></button><button id="cropCareButton" aria-label="Chăm cây trên hàng đang chọn" hidden><i data-px="care"></i><span>Chăm cây</span></button></div>
 </section>
 <section id="creatureDock" class="dock pet-dock" aria-label="Nuôi pet" hidden>
- <div class="pet-top"><div class="pet-tabs rail-tabs" role="group" aria-label="Danh sách pet"><button id="petOwnedTab" aria-pressed="true" aria-controls="creatureTray">Đang nuôi</button><button id="petAdoptTab" aria-pressed="false" aria-controls="creatureTray">Đón thêm</button></div></div>
  <div id="creatureTray" class="item-tray pet-list" role="group" aria-label="Chạm con đói để cho ăn"></div>
  <p id="petEmpty" class="pet-empty" hidden></p>
  <div id="petFoot" class="pet-foot"><span id="petHousing"></span><button id="careAllButton" aria-label="Mở danh sách sinh vật">Tất cả</button></div>
@@ -25,6 +25,7 @@
   <div class="pet-actions"><button id="adoptButton" class="primary">Đón về</button><button id="feedButton" class="primary" hidden>Cho ăn</button><button id="claimAnimalButton" class="primary" hidden>Nhận</button></div>
   <div class="pet-tools-row"><div id="petCareTools" class="pet-care-tools" role="group" aria-label="Chăm sinh vật"><button id="petButton" aria-label="Vuốt ve sinh vật">Vuốt ve</button></div><p id="creatureStatus" role="status"></p><button id="petHelp" hidden></button></div>
  </div>
+ <div id="petKitchen" class="pet-kitchen" role="group" aria-label="Nấu cho sinh vật"><div id="petDishes" class="pet-dishes" role="group" aria-label="Chọn món"></div><button id="herdGift" hidden></button><button id="petCook" class="primary"></button></div>
 </section>
 <section id="craftDock" class="dock work-dock" aria-label="Chế biến" hidden></section>
 <section id="buildDock" class="dock work-dock" aria-label="Xây công trình" hidden></section>
