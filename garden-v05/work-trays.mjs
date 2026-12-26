@@ -1,9 +1,9 @@
-import {setupBuildDecorDock} from './build-decor-dock.mjs?v=27.1.29';
-import { setAction, pixelIcon } from './pixel-icons.mjs?v=27.1.29';
-import { $, button, el, duration, hours, levelName, num, realHours, itemDisplayName, visualItemIcon } from './ui-utils.mjs?v=27.1.29';
-import { DB } from './balance-data.mjs?v=27.1.29';
-import { waterPer } from './water-crop-art.mjs?v=27.1.29';
-import { makeRecipeIcon } from './recipe-art-ui.mjs?v=27.1.29';
+import {setupBuildDecorDock} from './build-decor-dock.mjs?v=27.1.30';
+import { setAction, pixelIcon } from './pixel-icons.mjs?v=27.1.30';
+import { $, button, el, duration, hours, levelName, num, realHours, itemDisplayName, visualItemIcon } from './ui-utils.mjs?v=27.1.30';
+import { DB } from './balance-data.mjs?v=27.1.30';
+import { waterPer } from './water-crop-art.mjs?v=27.1.30';
+import { makeRecipeIcon } from './recipe-art-ui.mjs?v=27.1.30';
 
 const MAX_CRAFT_BATCHES = DB.limits.maxCraftBatches;
 const MODES = Object.freeze(['craft', 'build']);
@@ -329,10 +329,10 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
     local.craft.armedBuyKey = '';
     if (local.craft.armTimer) { clearTimeout(local.craft.armTimer); local.craft.armTimer = null; }
   };
-  const buildDecor = decor ? setupBuildDecorDock({...decor,items,getReady,run,showPanel}) : null;
+  const db = E.DB;
+  const buildDecor = decor ? setupBuildDecorDock({...decor,items,getReady,run,showPanel,nothingToBuild:()=>!expansionsFor(getState()).length}) : null;
   const cropIds = new Set((E.DB.crops ?? []).map(crop => crop.id));
 
-  const db = E.DB;
   const currentState = () => getState();
 
   function ensure(mode) {
@@ -626,15 +626,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
     renderJobs('build', state, now);
     dom.seedSide.hidden = expansions.length === 0;
     const expansion = expansions.find(item => item.id === model.selectedId) ?? null;
-    if (!expansion) {
-      dom.captionTitle.textContent = 'Đã xây hết';
-      dom.captionMeta.textContent = 'Vườn đã đủ mọi thửa và chuồng';
-      dom.detailText.replaceChildren();
-      // Owner 18/11/2026: nothing left to build → the button opens «Bố trí» (move, Cất / Bày lại, Đặt đồ) instead of a dead «Xong hết».
-      dom.action.disabled = false;
-      setAction(dom.action, { icon: 'build', label: 'Bố trí', text: 'Bố trí thửa và chuồng' });
-      return;
-    }
+    if (!expansion) return; // nothing left to build: the dock shows «Trang trí» and «Bố trí» instead (build-decor-dock.mjs)
 
     const choice = buildChoice(expansion, state, now, db.expansions, getGalleons());
     const title = expansionTitle(expansion);
@@ -786,7 +778,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
     if (!getReady()) return;
     const selectedId = local.build.selectedId;
     const state = currentState();
-    if (!expansionsFor(state).some(item => item.id === selectedId)) { showPanel('layout'); return; }
+    if (!expansionsFor(state).some(item => item.id === selectedId)) return;
     const expansion = db.expansions.find(item => item.id === selectedId);
     const derived = buildAction(expansion, state, stateNow(E, state), db.expansions, getGalleons());
     if (!derived) {
@@ -808,7 +800,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
   }
 
   refresh();
-  return { refresh, dishAction, cookDish, selectRecipe: id => { local.craft.selectedId = id; }, recipeOutput: () => db.recipes.find(r => r.id === local.craft.selectedId)?.output, runPlan: makePlan => getReady() && dispatchRestock(makePlan), isRunning: () => restocking, selectDecor: id => buildDecor?.select(id), selectBuild: id => { local.build.selectedId = id; buildDecor?.showBuild(); } };
+  return { refresh, dishAction, cookDish, selectRecipe: id => { local.craft.selectedId = id; }, recipeOutput: () => db.recipes.find(r => r.id === local.craft.selectedId)?.output, runPlan: makePlan => getReady() && dispatchRestock(makePlan), isRunning: () => restocking, selectDecor: id => buildDecor?.select(id), decorMenu: (id, box) => Boolean(buildDecor?.menu(id, box)), selectBuild: id => { local.build.selectedId = id; buildDecor?.showBuild(); } };
 }
 
 export default setupWorkTrays;

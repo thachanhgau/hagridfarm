@@ -34,7 +34,7 @@ export const SEASON_LETTER=Object.freeze({
 // Shown once per account: its id goes into the server's «Sổ tay» done list (guideDone), where a newer release id replaces it.
 // A {title, text} paragraph opens with its title on its own line. Small releases: one paragraph «cập nhật và sửa lỗi».
 export const RELEASE_ID='release-27-1-28';
-// 27.1.29 = Tuần lễ, Bày gọn, khay Nuôi và Chế biến, nhà kính, Sổ Việc, sửa lỗi; owner approved 26/12/2026.
+// This letter: Tuần lễ, Bày gọn, khay Nuôi và Chế biến, nhà kính, Sổ Việc, sửa lỗi; owner approved 26/12/2026.
 export const RELEASE_LETTER=Object.freeze({
  paragraphs:Object.freeze([
   'Vườn con có thêm mấy thứ mới. Quên cách làm thì con mở Sổ tay.',

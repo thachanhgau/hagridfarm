@@ -1,8 +1,8 @@
-import {$,el,button,visualItemIcon} from './ui-utils.mjs?v=27.1.29';
-import {pixelIcon,setAction} from './pixel-icons.mjs?v=27.1.29';
-import {decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=27.1.29';
-import {defaultDecorChoices,isDefaultDecorHidden} from './default-decor.mjs?v=27.1.29';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.29';
+import {$,el,button,visualItemIcon} from './ui-utils.mjs?v=27.1.30';
+import {pixelIcon,setAction} from './pixel-icons.mjs?v=27.1.30';
+import {decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=27.1.30';
+import {defaultDecorChoices,isDefaultDecorHidden} from './default-decor.mjs?v=27.1.30';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.30';
 
 export function ownedDecorChoices(decorations,assets) {
  return [...new Set(decorations?.owned||[])].filter(id=>assets.has(id)).map(id=>({
@@ -33,17 +33,19 @@ function rowPicture(items,row,assets) {
 // Construction keeps its existing grid and handlers inside buildPane; decor shares only the shell.
 // Contest garden (garden-contest.mjs): `addCopy(row)` adds «Thêm bản» for a bought piece, `submit` puts «Nộp bài dự thi»
 // next to «Mua thêm» (pieces released after joining, paid in the contest's gals).
-export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,openDecorate,openDefault,openStore,run,showPanel,getState,getRotations=()=>({}),setDefaultVisible,focusDecor,addCopy=null,submit=null,getOverlaps=null,onResolveOverlaps=null,getTidy=null,openTidy=null}) {
+export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,openDecorate,openDefault,openStore,run,showPanel,getState,nothingToBuild=()=>false,getRotations=()=>({}),setDefaultVisible,focusDecor,addCopy=null,submit=null,getOverlaps=null,onResolveOverlaps=null,getTidy=null,openTidy=null}) {
  const root=$('buildDock'),buildPane=el('div',{id:'buildWorkPane',class:'work-dock'});
  const pane=el('div',{id:'decorWorkPane',class:'decor-work-pane',hidden:true});
  const tabs=el('div',{class:'build-decor-tabs',role:'group','aria-label':'Xây dựng và trang trí'});
  let section='build',selected=null;
+ // Nothing left to build: the tray opens on «Trang trí», and the other tab is «Bố trí» (owner 26/12/2026).
+ const shown=()=>nothingToBuild()?'decor':section;
  const entries=new Map();
  const artKey=row=>row.facing+(getAssets()?.get?.(row.id)?'|art':'');
  function show(next){section=next;refresh();if(next==='decor')entries.get(selected)?.control.scrollIntoView({block:'nearest',inline:'nearest'});}
- const buildTab=button('',()=>show('build'),{id:'buildSectionButton','aria-pressed':'true','aria-controls':'buildWorkPane'});
+ const buildTab=button('',()=>nothingToBuild()?showPanel('layout'):show('build'),{id:'buildSectionButton','aria-pressed':'true','aria-controls':'buildWorkPane'});
  const decorTab=button('',()=>show('decor'),{id:'decorSectionButton','aria-pressed':'false','aria-controls':'decorWorkPane'});
- buildTab.append(pixelIcon('build',1),el('span',{text:'Công trình'}));
+ const buildName=el('span');buildTab.append(pixelIcon('build',1),buildName);
  decorTab.append(pixelIcon('scenery',1),el('span',{text:'Trang trí'}));
  tabs.append(buildTab,decorTab);
  const conflictBar=el('div',{class:'decor-conflict-bar',role:'status',hidden:true});
@@ -54,6 +56,26 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  const tray=el('div',{id:'ownedDecorTray',class:'item-tray owned-decor-tray',role:'group','aria-label':'Trang trí của con · cuộn ngang'});
  const empty=el('p',{class:'decor-dock-empty',text:'Chưa có món trang trí. Ghé cửa hàng để chọn thêm.'});
  const title=el('strong',{id:'decorDockName'}),status=el('span',{id:'decorDockStatus'});
+ // A stashed garden default opens the placement bar too, so it can go anywhere, not only back home (owner 06/11/2026).
+ const move=(row,from)=>(row.isDefault?openDefault:openDecorate)(row,from);
+ const putAway=row=>row.isDefault?setDefaultVisible(row.id,false):run(null,'Đã cất '+row.label+'.',{action:'placeDecoration',...decorPlaceFields(getDecorations(),row.id,null,row.facing)});
+ // Owner 26/12/2026: a tapped piece offers «Dời» and «Cất» right beside it; any touch elsewhere closes them. False when it cannot.
+ function menu(id,box){
+  const row=currentRows().find(r=>r.id===id);
+  if(!row?.placed||!box||!getReady())return false;
+  $('decorMenu')?.closeMenu();
+  const choice=(text,go)=>button(text,()=>{node.closeMenu();if(getReady())go();},{'aria-label':text+' '+row.label});
+  const node=el('div',{id:'decorMenu',class:'decor-menu',role:'group','aria-label':row.label},[el('strong',{text:row.label}),choice('Dời',()=>move(row)),choice('Cất',()=>putAway(row))]);
+  const away=e=>{if(e.type==='keydown'?e.key==='Escape':!node.contains(e.target))node.closeMenu();},events=['pointerdown','wheel','resize','keydown'];
+  node.closeMenu=()=>{node.remove();for(const t of events)removeEventListener(t,away,true);};
+  for(const t of events)addEventListener(t,away,true);
+  $('gameShell').append(node);
+  // Under the piece, else over it, always between the top row and the bar.
+  const w=node.offsetWidth,h=node.offsetHeight,bar=$('mainBar').getBoundingClientRect(),floor=(bar.height?bar.top:innerHeight)-8-h;
+  node.style.left=Math.round(Math.max(8,Math.min(innerWidth-w-8,box.left+box.width/2-w/2)))+'px';
+  node.style.top=Math.round(box.bottom+6<=floor?box.bottom+6:Math.max(64,Math.min(floor,box.top-h-6)))+'px';
+  return true;
+ }
  const current=()=>currentRows().find(r=>r.id===selected);
  async function act(fn){
   place.disabled=stash.disabled=copy.disabled=conflictRelocate.disabled=conflictStash.disabled=true;
@@ -62,14 +84,12 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  const place=button('',()=>{
   const row=current();
   if(!row||!getReady())return;
-  // A stashed garden default opens the placement bar too, so it can go anywhere, not only back home (owner 06/11/2026).
-  if(!row.isDefault)openDecorate(row,place);
-  else openDefault(row,place);
+  move(row,place);
  },{id:'decorDockPlace',class:'primary'});
  const stash=button('',()=>{
   const row=current();
   if(!row?.placed||!getReady())return;
-  act(()=>row.isDefault?setDefaultVisible(row.id,false):run(null,'Đã cất '+row.label+'.',{action:'placeDecoration',...decorPlaceFields(getDecorations(),row.id,null,row.facing)}));
+  act(()=>putAway(row));
  },{id:'decorDockStash','aria-label':'Cất món đang chọn'});
  stash.append(pixelIcon('chest',1),el('span',{text:'Cất'}));
  // The new copy is selected, ready to place (server addCopy answers its id).
@@ -98,7 +118,9 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  }
  function refresh(){
   const rows=currentRows(),ids=new Set(rows.map(r=>r.id));
+  const section=shown();
   buildPane.hidden=section!=='build';pane.hidden=section!=='decor';
+  buildName.textContent=nothingToBuild()?'Bố trí':'Công trình';
   buildTab.setAttribute('aria-pressed',section==='build');decorTab.setAttribute('aria-pressed',section==='decor');
   decorTab.setAttribute('aria-label',`Trang trí · ${rows.length} món`);
   for(const [id,entry] of entries)if(!ids.has(id)){entry.control.remove();entries.delete(id);}
@@ -147,5 +169,5 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
   refresh();entries.get(selected)?.control.scrollIntoView({block:'nearest',inline:'nearest'});
  }
  refresh();
- return {buildPane,refresh,select,showBuild:()=>show('build')};
+ return {buildPane,refresh,select,menu,showBuild:()=>show('build')};
 }

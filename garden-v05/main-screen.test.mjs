@@ -103,8 +103,8 @@ test('the main screen stays light at 375, 360 and 1280 px', {skip: !chromium && 
    await look('ngam', 19, 25);
    assert.deepEqual(await page.evaluate(() => {
     const at = id => document.getElementById(id).getBoundingClientRect(), dock = at('mainBar').top;
-    return {phai: ['shopButton', 'inventoryButton', 'missionButton', 'eventButton', 'owlMailButton'].every(id => innerWidth - at(id).right < 20 && at(id).bottom < dock), trai: ['pondTool', 'orchardTool'].every(id => at(id).left < 20 && at(id).bottom < dock && at(id).top > innerHeight / 2), floo: document.getElementById('flooTool').closest('nav').id};
-   }), {phai: true, trai: true, floo: 'mainBar'}, `${width}: chỗ các nút`);
+    return {phai: ['shopButton', 'inventoryButton', 'missionButton', 'eventButton', 'owlMailButton'].every(id => innerWidth - at(id).right < 20 && at(id).bottom < dock), ho: ['pondTool', 'orchardTool'].every(id => (innerWidth < 900 ? at(id).left < 20 && at(id).top > innerHeight / 2 : innerWidth - at(id).right < 20 && at(id).bottom <= at('owlMailButton').top) && at(id).bottom < dock), floo: document.getElementById('flooTool').closest('nav').id};
+   }), {phai: true, ho: true, floo: 'mainBar'}, `${width}: chỗ các nút`);
    for (const [group, [taps, jobs]] of Object.entries(JOBS)) {
     for (const tap of taps) await page.click(tap);
     for (const job of jobs.split(' ')) assert.ok(await seen(job), `${width}: ${job} sau ${taps.length + 1} chạm (${group})`);
@@ -191,6 +191,23 @@ test('on a phone: the dock stays under Floo, the placing bar is even, the sow li
   await page.mouse.click(x, y); await page.waitForTimeout(500);
   assert.equal(await page.evaluate(() => document.querySelector('.pet-card[aria-pressed=true]')?.dataset.id || document.body.dataset.slot), 'salamander'); await shot('ky-nhong-cham');
   await page.evaluate(() => document.querySelector('.tray-done')?.click());
+
+  // A tapped piece offers «Dời» and «Cất» beside it (owner 26/12/2026): both on the screen, a tap elsewhere closes them.
+  const lampAt = () => page.evaluate(() => window.__HAGRID_GARDEN_QA__.decorPoint('decor_pumpkin_lantern'));
+  const tapLamp = async (dx = 0, dy = 0) => { await page.evaluate(d => window.__HAGRID_GARDEN_QA__.showDecor('decor_pumpkin_lantern', ...d), [dx, dy]); await page.waitForTimeout(400); const at = await lampAt(); await page.mouse.click(...at); await page.waitForSelector('#decorMenu', {timeout: 4000}); return at; };
+  const shut = async () => { await page.mouse.move(180, 200); await page.mouse.down(); await page.mouse.move(150, 180, {steps: 3}); await page.mouse.up(); await page.waitForSelector('#decorMenu', {state: 'detached', timeout: 4000}); };
+  for (const [name, dx, dy] of [['giữa', 0, 0], ['mép phải', -110, 0], ['mép trái', 110, 0], ['đáy', 0, -170]]) {
+   const at = await tapLamp(dx, dy), m = await page.evaluate(() => { const r = document.getElementById('decorMenu').getBoundingClientRect(), bar = document.getElementById('mainBar').getBoundingClientRect(); return {x: r.x, y: r.y, r: r.right, b: r.bottom, w: innerWidth, bar: bar.top, nut: [...document.querySelectorAll('#decorMenu button')].map(b => [b.textContent.normalize('NFC'), Math.min(b.offsetWidth, b.offsetHeight) >= 44])}; });
+   if (process.env.DO) console.log(name, JSON.stringify([at, m])); await shot('doi-cat-' + name);
+   assert.deepEqual(m.nut, [['Dời', true], ['Cất', true]]);
+   assert.ok(m.x >= 0 && m.r <= m.w && m.y >= 0 && m.b <= m.bar, name + ': trong màn, trên thanh dưới');
+   assert.ok(m.x < at[0] + 40 && m.r > at[0] - 40 && Math.min(Math.abs(m.y - at[1]), Math.abs(m.b - at[1])) < 160, name + ': sát món');
+   await shut();
+  }
+  await tapLamp(); await page.click('#decorMenu button:first-of-type'); await page.waitForSelector('.decor-bar'); await page.click('.decor-bar-close');
+  await page.evaluate(() => document.querySelector('.tray-done')?.click());
+  await tapLamp(); await page.click('#decorMenu button:last-of-type');
+  await page.waitForFunction(() => !window.__HAGRID_GARDEN_QA__.decorPoint('decor_pumpkin_lantern'), null, {timeout: 4000});
 
   // «Gieo cả vườn»: picking the last crop leaves the list where it is.
   await page.click('#sowTool'); await page.click('#plantAllButton');

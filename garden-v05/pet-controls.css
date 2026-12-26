@@ -91,9 +91,11 @@
 #playDock #creatureDock .pet-dish>.px-icon{position:absolute;right:0;top:0;margin:0}
 #gameShell #playDock #creatureDock .pet-kitchen>button{flex:1 1 0;width:auto;min-width:0;height:48px;min-height:48px;margin:0;padding:0 8px;font:700 13px/1.15 var(--gp-body);white-space:normal}
 #gameShell #playDock #creatureDock .pet-kitchen>button[hidden]{display:none}
+/* «Nhận hết» xếp như nút nấu bên cạnh: hình, chữ, số trên một hàng (26/12/2026: hình rơi lên góc, chữ chạm đáy). */
+#playDock #herdGift:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px}
 #gameShell #playDock #creatureDock .pet-kitchen:not(.is-herd)>#petCook{flex:0 0 104px;padding:0 4px}
 #playDock #creatureDock .pet-kitchen:not(.is-herd)>#petCook .px-icon{display:none}
-#gameShell #playDock #creatureDock .pet-kitchen .action-count{position:static;min-width:0;height:auto;padding:0;border:0;background:none;color:inherit;font-size:13px}
+#gameShell #playDock #creatureDock .pet-kitchen .action-count{position:static;min-width:0;height:auto;padding:0;border:0;background:none;box-shadow:none;color:inherit;font-size:13px}
 @media(max-width:599px){#playDock #creatureDock .pet-dishes:is([data-count="4"],[data-count="5"]) .pet-dish-need{flex-basis:18px}#playDock #creatureDock .pet-dishes:is([data-count="4"],[data-count="5"]) .pet-dish{gap:0;padding:0}#playDock #creatureDock .pet-dishes:is([data-count="4"],[data-count="5"]) .pet-dish-need :is(.visual-slot,.sprite-icon){width:18px;height:18px}#playDock #creatureDock .pet-dishes:is([data-count="4"],[data-count="5"]) .pet-dish-need small{display:none}}
 @media(min-width:600px){#gameShell #playDock #creatureDock .pet-kitchen:not(.is-herd)>#petCook{flex-basis:150px}}
 /* Cây con vật thích hôm nay, chưa nấu: góc trên của ô. */

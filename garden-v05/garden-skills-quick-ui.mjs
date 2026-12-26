@@ -1,10 +1,10 @@
 // V27 «Nhờ thú nhanh»: 1-tap panel listing all creature powers (including Norbert),
 // «Nhờ tất cả sẵn sàng», and «Thú tự phụ việc khi vắng ≥ 2 giờ» toggle + auto log.
-import {$,el,button,closeOnBackdrop} from './ui-utils.mjs?v=27.1.29';
-import {iconButton} from './pixel-icons.mjs?v=27.1.29';
-import {isReady,skillTargets,readySkillList,mooncalfOpen} from './garden-skills-ui.mjs?v=27.1.29';
-import {asSlot,foldCards} from './bag-ui.mjs?v=27.1.29';
-import {skillIcon,skillSummary,skillText,WHY} from './garden-skills-card.mjs?v=27.1.29';
+import {$,el,button,closeOnBackdrop} from './ui-utils.mjs?v=27.1.30';
+import {iconButton} from './pixel-icons.mjs?v=27.1.30';
+import {isReady,skillTargets,readySkillList,mooncalfOpen} from './garden-skills-ui.mjs?v=27.1.30';
+import {asSlot,foldCards} from './bag-ui.mjs?v=27.1.30';
+import {skillIcon,skillSummary,skillText,WHY} from './garden-skills-card.mjs?v=27.1.30';
 
 const ROMAN=['','I','II','III','IV'];
 const pad=n=>String(n).padStart(2,'0');

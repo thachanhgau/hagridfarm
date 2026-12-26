@@ -298,74 +298,56 @@
 #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-copy small{color:#C5B084;font:600 11px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
 #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feed-qty{padding:4px 8px;border:1px solid #4D7F66;border-radius:3px;background:#153327;color:#BFF2D2;font:700 12.5px/1.1 var(--gp-display);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* Leaderboard Toolbar, Sculpted Championship Stage & Fixed-Column Table */
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .creature-seg.pumpkin-weeks{display:inline-grid;grid-template-columns:repeat(2,auto);gap:3px;flex:0 0 auto;margin:0;padding:3px;border:1.5px solid #2A473D;border-radius:5px;background:#0B1612}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .creature-seg.pumpkin-weeks>button{min-height:30px;padding:4px 12px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;color:#A8C2B7;font:700 12px/1.15 var(--gp-body);transition:background-color .12s ease,color .12s ease,transform .08s ease}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .creature-seg.pumpkin-weeks>button:active{transform:scale(.98);box-shadow:none}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .creature-seg.pumpkin-weeks>button[aria-selected="true"]{border-color:#E5B95C;background:linear-gradient(180deg,#F5CF7E 0%,#D89A3F 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.58);color:#1C140A}
-@media (hover:hover) and (pointer:fine){
- #gameShell :is(#panel,.owl-letter).pumpkin-guide .creature-seg.pumpkin-weeks>button:hover:not([aria-selected="true"]){background:#152A22;color:#F3E2B8}
+/* Bảng cân bí (làm lại 26/12/2026): ba hạng đầu đứng bậc cùng trái bí của mình, các hạng sau mỗi người một ô. */
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-bar{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .creature-seg.pumpkin-weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;flex:0 1 240px;margin:0;padding:0;border:0;background:none}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .creature-seg.pumpkin-weeks>button{min-height:44px;margin:0;padding:0 8px;border:0;border-radius:4px;background:#0B1612;box-shadow:none;color:#A8C2B7;font:700 13px/1.15 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .creature-seg.pumpkin-weeks>button[aria-selected="true"]{background:#2F5648;color:#FFE299}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-count{flex:1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 12px;margin:0;color:#A8C2B7;font:600 13px/1.25 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide p.pumpkin-board-count{justify-content:flex-start;margin:14px 0 6px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod{--step:#8FA3AB;--edge:#5F747D;--rise:80px;display:grid;justify-items:center;min-width:0;text-align:center}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1{--step:#F5C869;--edge:#C98A2E;--rise:104px;order:2}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2{order:1}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3{--step:#CE8D59;--edge:#965B34;--rise:62px;order:3}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-art{display:block;object-fit:contain;image-rendering:pixelated}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod .pumpkin-art{width:min(100%,160px);height:auto;margin:0 0 -4px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-name{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#FAF0D8;font:700 14px/1.3 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-kg{color:#FFE294;font:700 14px/1.25 var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-kg small{margin-left:5px;color:#F2A08F;font:600 12px/1 var(--gp-body)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod .pumpkin-row-kg{font-size:18px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1 .pumpkin-row-kg{font-size:22px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-step{box-sizing:border-box;width:100%;min-height:var(--rise);margin-top:8px;padding:12px 6px 6px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:linear-gradient(var(--step) 0 6px,var(--edge) 6px 8px,#1D372E 8px);border-radius:3px 3px 0 0}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-step .pumpkin-rank{color:var(--step);font-size:28px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-rank{color:#C9B98F;font:800 15px/1 var(--gp-body);text-align:center;font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;margin:0;padding:0;list-style:none}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board.is-mine{grid-template-columns:1fr;margin-top:8px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row{display:grid;grid-auto-flow:row;grid-template-columns:24px 52px minmax(0,1fr) auto minmax(64px,auto);align-items:center;gap:8px;min-height:52px;box-sizing:border-box;padding:4px 4px 4px 8px;border:0;border-radius:4px;background:#1B332A;box-shadow:none;color:#E8F0ED}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row .pumpkin-art{width:52px;height:39px}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row.is-hidden{opacity:.7}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .is-me.pumpkin-row{background:#3A3A20;box-shadow:inset 3px 0 #F5C869}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .is-me>.pumpkin-name{color:#FFD67E}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide :is(.pumpkin-cheer,.pumpkin-cheers,.pumpkin-hide){white-space:nowrap;box-sizing:border-box;min-width:64px;min-height:44px;margin:0;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:4px;background:none;box-shadow:none;color:#C5D6CE;font:700 13px/1 var(--gp-body);font-variant-numeric:tabular-nums}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-cheer{background:linear-gradient(#3F6A45,#24483F);color:#FCE4A6;cursor:pointer}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-hide{background:#5A2F29;color:#F7D3CC;cursor:pointer}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button:is(.pumpkin-cheer,.pumpkin-hide):active{transform:translateY(1px)}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-cheer:disabled{opacity:.6}
+#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-empty{padding:16px;text-align:center;color:#A6BEB3;font:500 13px/1.4 var(--gp-body)}
+@media (hover:hover) and (pointer:fine){#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-cheer:hover{background:linear-gradient(#4C7F54,#2C584D)}}
+@media (max-width:640px){
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board{grid-template-columns:1fr}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-bar.is-acp{flex-wrap:wrap}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-bar.is-acp .pumpkin-weeks{flex:1}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-bar.is-acp .pumpkin-board-count{order:3;flex-basis:100%;justify-content:flex-start}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-podium{gap:4px}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-step{min-height:calc(var(--rise) - 8px);padding:10px 4px 4px 8px;gap:2px}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-step .pumpkin-rank{font-size:20px}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-step :is(.pumpkin-cheer,.pumpkin-cheers,.pumpkin-hide){min-width:56px;padding:0 6px}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod .pumpkin-row-kg{font-size:14px}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1 .pumpkin-row-kg{font-size:16px}
+ #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-name{font-size:13px}
 }
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-summary-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #355449;border-radius:4px;background:#11231D;color:#C8DCD3;font:600 11.5px/1.2 var(--gp-body)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-summary-pill.is-num{font-variant-numeric:tabular-nums;color:#F8E4B5;border-color:#6C5A3B;background:#1C1A13}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-summary-pill.is-live:before{content:'';width:6px;height:6px;border-radius:50%;background:#63CF8F}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-summary-pill.is-gold{border-color:#C69A48;background:#292114;color:#FFE299}
-
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-stage{margin:0 0 12px;padding:14px 10px 10px;border:1.5px solid #594B30;border-radius:6px;background:radial-gradient(ellipse at 50% 0%,rgba(226,184,102,.15) 0%,rgba(14,29,24,.97) 68%),#0E1D18;box-shadow:inset 0 1px 0 rgba(255,232,175,.16),0 6px 18px rgba(0,0,0,.35)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod{position:relative;display:grid;gap:4px;justify-items:center;text-align:center;padding:12px 8px 9px;border:1.5px solid #2D4D42;border-top:3px solid #7C9289;border-radius:5px;background:linear-gradient(180deg,#183028 0%,#10201A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 10px rgba(0,0,0,.3)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1{order:2;padding:16px 10px 11px;border-color:#8A6D36;border-top:3px solid #F0C461;background:linear-gradient(180deg,#233326 0%,#13221C 62%,#0E1B16 100%);box-shadow:inset 0 1px 0 rgba(255,235,178,.28),0 8px 18px rgba(0,0,0,.42)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2{order:1;border-color:#445B63;border-top:3px solid #B6CBD7;background:linear-gradient(180deg,#182D2B 0%,#10201C 100%)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3{order:3;border-color:#5E4638;border-top:3px solid #CE8D59;background:linear-gradient(180deg,#1D2B24 0%,#11201A 100%)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-me{outline:2px solid #F2C96B;outline-offset:-3px}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-crest{position:relative;width:48px;height:48px;margin:0 0 6px;display:grid;place-items:center;border:2px solid #6E8279;border-radius:50%;background:radial-gradient(circle at 50% 42%,#244137 0%,#0E1B16 78%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 8px rgba(0,0,0,.4)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1 .pumpkin-pod-crest{width:58px;height:58px;border-color:#EBC060;background:radial-gradient(circle at 50% 40%,#44361C 0%,#161E18 78%)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2 .pumpkin-pod-crest{border-color:#B6CBD7;background:radial-gradient(circle at 50% 40%,#2B3A42 0%,#111E1C 78%)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3 .pumpkin-pod-crest{border-color:#CE8D59;background:radial-gradient(circle at 50% 40%,#38271D 0%,#131E19 78%)}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-cup{width:30px;height:30px;object-fit:contain;image-rendering:pixelated}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1 .pumpkin-pod-cup{width:38px;height:38px}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-seal{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);min-width:20px;height:18px;padding:0 5px;display:inline-grid;place-items:center;border:1.5px solid #101A16;border-radius:999px;background:#2C473C;color:#FAF0D8;font:800 10.5px/1 var(--gp-display);font-variant-numeric:tabular-nums}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1 .pumpkin-pod-seal{background:linear-gradient(180deg,#F7D37E,#C98A2E);color:#1C140A}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2 .pumpkin-pod-seal{background:linear-gradient(180deg,#D8E6EE,#8EA4B2);color:#121A1F}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3 .pumpkin-pod-seal{background:linear-gradient(180deg,#E6AE7E,#A56638);color:#1C120B}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-name{color:#FAF0D8;font:700 13px/1.25 var(--gp-body);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-kg{color:#FFE294;font:700 16px/1.15 var(--gp-display);font-variant-numeric:tabular-nums}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1 .pumpkin-pod-kg{font-size:19px;color:#FFE79E}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2 .pumpkin-pod-kg{color:#E4EEF4}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3 .pumpkin-pod-kg{color:#F4C39A}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-cheers{color:#9BB6AA;font:600 11px/1.2 var(--gp-body);font-variant-numeric:tabular-nums}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod-acts{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:6px;padding-top:7px;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
-
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board{display:grid;gap:5px;margin:0;padding:0;list-style:none}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row{display:grid;grid-auto-flow:row;grid-template-columns:38px minmax(0,1fr) 84px 66px auto;align-items:center;gap:8px;padding:7px 10px;border:1px solid #2A473D;border-radius:4px;background:#152B23;color:#E8F0ED;box-shadow:none}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row:nth-child(even){background:#12251E}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row.is-me{border-color:#C69A48;border-left:3px solid #E5B95C;background:#23281A}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-rank{display:inline-grid;place-items:center;min-width:30px;padding:2px 4px;border:1px solid #355449;border-radius:3px;background:#101E19;color:#D8C59B;font:700 11.5px/1.1 var(--gp-display);font-variant-numeric:tabular-nums}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-kg{text-align:right;color:#F8E1A6;font:700 13px/1.2 var(--gp-display);font-variant-numeric:tabular-nums;white-space:nowrap}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-cheers{text-align:right;color:#9AB5A8;font:600 11.5px/1.2 var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-acts{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:74px}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-cheer{min-height:28px;padding:3px 11px;border:1.5px solid #B58C44;border-radius:4px;background:linear-gradient(180deg,#25473A 0%,#173026 100%);box-shadow:inset 0 1px 0 rgba(255,232,175,.16);color:#FCE4A6;font:700 11.5px/1.1 var(--gp-body);cursor:pointer;transition:border-color .12s ease,background-color .12s ease,transform .08s ease}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-cheer:active{transform:scale(.98);box-shadow:none}
-@media (hover:hover) and (pointer:fine){
- #gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-cheer:hover{border-color:#F0C564;background:linear-gradient(180deg,#2F5949 0%,#1D3B2F 100%);color:#FFF3CE}
-}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-cheered{padding:3px 8px;border:1px solid #3C6353;border-radius:4px;background:#11231C;color:#9EC9B4;font:600 11px/1.1 var(--gp-body);white-space:nowrap}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-me-tag{padding:3px 8px;border:1px solid #C69A48;border-radius:4px;background:#2C2314;color:#FFE299;font:700 11px/1.1 var(--gp-body);white-space:nowrap}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-hide{min-height:28px;padding:3px 8px;border:1px solid rgba(155,96,88,.48);border-radius:4px;background:transparent;box-shadow:none;color:#C99E98;font:600 11px/1.1 var(--gp-body);cursor:pointer;transition:border-color .12s ease,background-color .12s ease,color .12s ease}
-@media (hover:hover) and (pointer:fine){
- #gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-hide:hover{border-color:#C76B5E;background:rgba(155,66,54,.24);color:#F7C9C2}
-}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide button.pumpkin-hide.is-show{border-color:#4E8A67;background:rgba(63,106,69,.32);color:#C9F3D6}
-#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-board-empty{padding:16px;text-align:center;color:#A6BEB3;font:500 12.5px/1.4 var(--gp-body)}
-@media (max-width:540px){
- #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-podium{grid-template-columns:1fr;align-items:stretch}
- #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-1,#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-2,#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-pod.is-rank-3{order:0}
- #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-actions,#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feeds{grid-template-columns:1fr}
- #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row{grid-template-columns:34px minmax(0,1fr) auto;row-gap:4px}
- #gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-row-cheers{display:none}
-}
+@media (max-width:540px){#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-actions,#gameShell :is(#panel,.owl-letter).pumpkin-guide .pumpkin-feeds{grid-template-columns:1fr}}
 
 /* ---- «Gieo & chăm cây» (#seedOptions) — Tactile Farm Control Deck ---- */
 #gameShell #seedOptions{width:min(460px,calc(100vw - 18px));background:linear-gradient(180deg,#182D26 0%,#0E1B16 100%);border:2px solid #B59049;box-shadow:0 20px 50px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,232,175,.18)}

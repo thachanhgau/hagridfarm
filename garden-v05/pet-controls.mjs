@@ -1,5 +1,5 @@
-import {$,el,button,icon,duration,num,visualItemIcon} from './ui-utils.mjs?v=27.1.29';
-import {setAction,pixelIcon,ICONS} from './pixel-icons.mjs?v=27.1.29';
+import {$,el,button,icon,duration,num,visualItemIcon} from './ui-utils.mjs?v=27.1.30';
+import {setAction,pixelIcon,ICONS} from './pixel-icons.mjs?v=27.1.30';
 
 // A species whose sprite has not shipped yet (phase 2 before the creatures-art-2 merge) shows the paw icon.
 export const petIcon=(items,id,size)=>{const w=icon(items,id,3,size);if(w.classList?.contains('is-art-missing'))w.append(pixelIcon(ICONS.paw?'paw':'pen',Math.max(1,Math.floor(size/16))));return w;};
@@ -200,19 +200,22 @@ export function setupPetControls({E,items,labels={},getPetsLeft=()=>null,getMood
  function refresh() {
   const state=getState(),species=getSpecies();
   const view=viewOf(species),{animal,config}=view;
-  if(animal&&!previousOwned)group='owned';
+  const owned=new Set(state.creatures.map(a=>a.species)),early=id=>E.POND_SPECIES?.has(id)&&state.level<130; // pond species from level 130
+  // «Đón thêm» goes once every pet is home (owner 26/12/2026).
+  const allHome=[...entries.keys()].every(id=>owned.has(id)||early(id));
+  $('petAdoptTab').hidden=allHome;
+  if(allHome||animal&&!previousOwned)group='owned';
   previousOwned=!!animal;
   $('petOwnedTab').textContent=`Nuôi ${state.creatures.length}`;
   const cookTab=getMode()==='craft';
   $('petCookTab').setAttribute('aria-pressed',cookTab);
   $('petOwnedTab').setAttribute('aria-pressed',!cookTab&&group==='owned');
   $('petAdoptTab').setAttribute('aria-pressed',!cookTab&&group==='adopt');
-  const owned=new Set(state.creatures.map(a=>a.species));
   let visible=0,hungry=0,gifts=0;
   for(const [id,{control,badge,want}] of entries) {
    const item=viewOf(id);
    if(item.animal){if(item.phase==='ready')gifts++;else if(item.phase!=='eating')hungry++;}
-   control.hidden=owned.has(id)!==(group==='owned')||(E.POND_SPECIES?.has(id)&&state.level<130); // pond species from level 130
+   control.hidden=owned.has(id)!==(group==='owned')||early(id);
    if(!control.hidden)visible++;
    control.setAttribute('aria-pressed',picked&&id===species);
    control.classList.toggle('is-waiting',queue.includes(id));
@@ -223,7 +226,7 @@ export function setupPetControls({E,items,labels={},getPetsLeft=()=>null,getMood
    control.setAttribute('aria-label',`${item.config.label} · ${item.badge}${item.phase==='eating'?' · còn '+duration(item.remaining):''}`);
   }
   $('petEmpty').hidden=visible>0;
-  $('petEmpty').textContent=group==='owned'?'Chưa có pet. Chọn “Đón thêm” để đón bé đầu tiên.':'Con đã đón đủ các loài hiện có.';
+  $('petEmpty').textContent='Chưa có pet. Chọn “Đón thêm” để đón bé đầu tiên.';
   $('petHousing').textContent=group==='adopt'?`${view.housed}/${view.capacity} chỗ`:gifts?`${gifts} con có quà`:hungry?`${hungry} con đói`:'Đàn no rồi';
   // An empty tab has no selected animal; leave its tabs and explanation available.
   $('petFoot').hidden=picked&&visible>0;

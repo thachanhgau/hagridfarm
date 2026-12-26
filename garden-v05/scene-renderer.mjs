@@ -1,55 +1,55 @@
-import {creatureRest,drawSleepSigns} from './creature-sleep.mjs?v=27.1.29';
-import {drawDecorIllumination,drawCreatureEmber} from './decor-lights.mjs?v=27.1.29';
-import {clipToScenicStage as clipToStage,pondMeadowOutline,pondMeadowMap,pondMeadowTrees} from './pond-meadow.mjs?v=27.1.29';
-import {HD_ART} from './hd-art-all.mjs?v=27.1.29';
-import {createResolution,tagArt,ART_SOURCE,clientToWorld,visibleDraw} from './render-resolution.mjs?v=27.1.29';
-import {QUALITY} from './graphics-quality.mjs?v=27.1.29';
-export {clientToWorld} from './render-resolution.mjs?v=27.1.29';
-import {pondWoodlandObjects} from './pond-woodland.mjs?v=27.1.29';
-import {drawPlacementGrid} from './placement-grid.mjs?v=27.1.29';
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,defaultDecorFootprint,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.29';
-import {gardenObjectMetrics,decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.29';
-import {reservedZones} from './garden-spatial-registry.mjs?v=27.1.29';
-import {bedOf,lKeepsakeAt,mapIdOf,sceneOnMap} from './garden-maps.mjs?v=27.1.29';
-import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.29';
-export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.29';
-import {creatureView} from './creature-view.mjs?v=27.1.29';
-import {COMPLETE_SCENERY,KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.29';
-import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.29';
-import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.29';
-import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=27.1.29';
-import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=27.1.29';
-import {drawGardenPathDetails} from './garden-path-details.mjs?v=27.1.29';
-import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=27.1.29';
-import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=27.1.29';
-import {PUMPKIN_ARCH_EAVES,PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=27.1.29';
-import {ORCHARD_ARCH_EAVES,drawOrchardSanctuaryGround,orchardSanctuaryObjects,drawOrchardTreeFx} from './garden-orchard-sanctuary.mjs?v=27.1.29';
-import {groundStore} from './ground-store.mjs?v=27.1.29';
-import {festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawArchWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=27.1.29';
-import {drawV24Ground} from './garden-v24-scenery.mjs?v=27.1.29';
-import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=27.1.29';
-import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=27.1.29';
-import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=27.1.29';
-import {drawToyEffects} from './garden-toys.mjs?v=27.1.29';
-import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=27.1.29';
-import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=27.1.29';
-import {elfObjects,norbertObject,CHEER_MS} from './garden-elves.mjs?v=27.1.29';
-import {backdropTints,drawAtmosphereOverlay,hagridSpeechFor,drawHagridSpeechBubble,drawCreatureBubble} from './garden-atmosphere.mjs?v=27.1.29';
-import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=27.1.29';
-import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=27.1.29';
-import {drawNaturalMeadow} from './meadow-ground.mjs?v=27.1.29';
-import {gardenPaths, insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=27.1.29';
-import {roamSpot,walkable} from './garden-roam.mjs?v=27.1.29';
-import {EDGE_LAYOUT,EDGE_STRIP,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,inPumpkinYard,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.29';
-import {earnedDecorArt,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=27.1.29';
-import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=27.1.29';
-import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=27.1.29';
-import {EDGE_SCENERY} from './edge-art.mjs?v=27.1.29';
-import {submergedCreatureFrame} from './pond-creature-art.mjs?v=27.1.29';
-import {MER_FAIRY_SCENERY} from './mer-fairy-art.mjs?v=27.1.29';
-import {MERFOLK_ROCK_SPOT,KELP_SPOT,ROCK_SEAT_LIFT,merfolkInWater,merfolkSwim,fairyRoute,fairyAt} from './mer-fairy-scene.mjs?v=27.1.29';
-import {POND_SCENERY, pondScenery, pondTier, tierScale, tierFootprint} from './garden-pond-ui.mjs?v=27.1.29';
-import {drawIcon} from './pixel-icons.mjs?v=27.1.29';
+import {creatureRest,drawSleepSigns} from './creature-sleep.mjs?v=27.1.30';
+import {drawDecorIllumination,drawCreatureEmber} from './decor-lights.mjs?v=27.1.30';
+import {clipToScenicStage as clipToStage,pondMeadowOutline,pondMeadowMap,pondMeadowTrees} from './pond-meadow.mjs?v=27.1.30';
+import {HD_ART} from './hd-art-all.mjs?v=27.1.30';
+import {createResolution,tagArt,ART_SOURCE,clientToWorld,visibleDraw} from './render-resolution.mjs?v=27.1.30';
+import {QUALITY} from './graphics-quality.mjs?v=27.1.30';
+export {clientToWorld} from './render-resolution.mjs?v=27.1.30';
+import {pondWoodlandObjects} from './pond-woodland.mjs?v=27.1.30';
+import {drawPlacementGrid} from './placement-grid.mjs?v=27.1.30';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,defaultDecorFootprint,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.30';
+import {gardenObjectMetrics,decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.30';
+import {reservedZones} from './garden-spatial-registry.mjs?v=27.1.30';
+import {bedOf,lKeepsakeAt,mapIdOf,sceneOnMap} from './garden-maps.mjs?v=27.1.30';
+import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.30';
+export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.30';
+import {creatureView} from './creature-view.mjs?v=27.1.30';
+import {COMPLETE_SCENERY,KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.30';
+import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.30';
+import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.30';
+import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=27.1.30';
+import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=27.1.30';
+import {drawGardenPathDetails} from './garden-path-details.mjs?v=27.1.30';
+import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=27.1.30';
+import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=27.1.30';
+import {PUMPKIN_ARCH_EAVES,PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=27.1.30';
+import {ORCHARD_ARCH_EAVES,drawOrchardSanctuaryGround,orchardSanctuaryObjects,drawOrchardTreeFx} from './garden-orchard-sanctuary.mjs?v=27.1.30';
+import {groundStore} from './ground-store.mjs?v=27.1.30';
+import {festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawArchWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=27.1.30';
+import {drawV24Ground} from './garden-v24-scenery.mjs?v=27.1.30';
+import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=27.1.30';
+import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=27.1.30';
+import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=27.1.30';
+import {drawToyEffects} from './garden-toys.mjs?v=27.1.30';
+import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=27.1.30';
+import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=27.1.30';
+import {elfObjects,norbertObject,CHEER_MS} from './garden-elves.mjs?v=27.1.30';
+import {backdropTints,drawAtmosphereOverlay,hagridSpeechFor,drawHagridSpeechBubble,drawCreatureBubble} from './garden-atmosphere.mjs?v=27.1.30';
+import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=27.1.30';
+import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=27.1.30';
+import {drawNaturalMeadow} from './meadow-ground.mjs?v=27.1.30';
+import {gardenPaths, insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=27.1.30';
+import {roamSpot,walkable} from './garden-roam.mjs?v=27.1.30';
+import {EDGE_LAYOUT,EDGE_STRIP,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,inPumpkinYard,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.30';
+import {earnedDecorArt,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=27.1.30';
+import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=27.1.30';
+import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=27.1.30';
+import {EDGE_SCENERY} from './edge-art.mjs?v=27.1.30';
+import {submergedCreatureFrame} from './pond-creature-art.mjs?v=27.1.30';
+import {MER_FAIRY_SCENERY} from './mer-fairy-art.mjs?v=27.1.30';
+import {MERFOLK_ROCK_SPOT,KELP_SPOT,ROCK_SEAT_LIFT,merfolkInWater,merfolkSwim,fairyRoute,fairyAt} from './mer-fairy-scene.mjs?v=27.1.30';
+import {POND_SCENERY, pondScenery, pondTier, tierScale, tierFootprint} from './garden-pond-ui.mjs?v=27.1.30';
+import {drawIcon} from './pixel-icons.mjs?v=27.1.30';
 import {
   animationFrameAt,
   idleFrameAt,
@@ -62,12 +62,12 @@ import {
   harvestPop,
   selectAnimation,
   stableHash,
-} from './scene-animation.mjs?v=27.1.29';
+} from './scene-animation.mjs?v=27.1.30';
 import {
   FOREST_ASSETS,
   FOREST_ASSET_FILES,
   createForestSurround,
-} from './forest-surround.mjs?v=27.1.29';
+} from './forest-surround.mjs?v=27.1.30';
 
 const root = typeof window === 'undefined' ? globalThis : window;
 const map = root.FARM_SCENE;
@@ -304,7 +304,7 @@ function penAliases(pen) {
   return [String(pen.id)];
 }
 
-export {DECORATION_LAYOUT, DECORATION_IDS, decorationPlacements} from './default-decor.mjs?v=27.1.29';
+export {DECORATION_LAYOUT, DECORATION_IDS, decorationPlacements} from './default-decor.mjs?v=27.1.30';
 
 /** Keepsakes are displayed as small labelled tokens in the final south plaza. */
 export function keepsakePlacements(scene = map) {
@@ -321,28 +321,6 @@ function resolvedPlotPosition(plot, key = 'center') {
   return [bounds.col + bounds.width / 2, bounds.row + bounds.height / 2];
 }
 
-function roundedTime(ms) {
-  if (!Number.isFinite(ms) || ms <= 0) return 'sẵn sàng';
-  const seconds = Math.ceil(ms / 1000);
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const remain = seconds % 60;
-  if (hours > 0) return `${hours}g${String(minutes).padStart(2, '0')}`;
-  return `${String(minutes).padStart(2, '0')}:${String(remain).padStart(2, '0')}`;
-}
-
-function growthRemaining(result) {
-  if (Number.isFinite(Number(result?.remainingMs))) return Math.max(0, Number(result.remainingMs));
-  if (Number.isFinite(Number(result?.growMs)) && Number.isFinite(Number(result?.elapsedMs))) {
-    return Math.max(0, Number(result.growMs) - Number(result.elapsedMs));
-  }
-  if (Number.isFinite(Number(result?.durationMs)) && Number.isFinite(Number(result?.elapsedMs))) {
-    return Math.max(0, Number(result.durationMs) - Number(result.elapsedMs));
-  }
-  return null;
-}
-
-
 function frameAt(item, index, allowMissing = false) {
   const frames = asArray(item?.frames);
   const frame = frames[index] ?? frames[0];
@@ -351,6 +329,17 @@ function frameAt(item, index, allowMissing = false) {
     throw new Error(`Motion asset ${item?.id ?? 'unknown'} chưa có frame.`);
   }
   return typeof frame === 'string' ? {file: frame, pivotX: 32, pivotY: 48, width: 64, height: 64} : frame;
+}
+
+/** Where a sprite's drawn part starts on screen: [x of its feet, y of its top], after its hop and drift. */
+export function headOf({xy, asset, hop = 0, drift = 0}) {
+  return [xy[0] + (drift || 0), xy[1] + (hop || 0) - finite(asset?.pivotY, 0) + finite(asset?.bounds?.y, 0)];
+}
+
+/** The x nearest `x` where a w×h label standing on `top` covers least of `boxes` ({l,t,w,h}): a small step aside at most. */
+export function clearLabelX(x, top, w, h, boxes) {
+  const hit = (at) => boxes.reduce((sum, b) => sum + Math.max(0, Math.min(at + w / 2, b.l + b.w) - Math.max(at - w / 2, b.l)) * Math.max(0, Math.min(top, b.t + b.h) - Math.max(top - h, b.t)), 0);
+  return [0, 12, -12, 24, -24].map((d) => x + d).reduce((best, at) => (hit(at) < hit(best) ? at : best));
 }
 
 function drawDiamond(context, x, y, fill, stroke, scene = map, scale = 1) {
@@ -868,11 +857,11 @@ export async function createGarden(canvas, options = {}) {
 
   let elfList = []; // last drawn gia tinh, for taps
   const elfCheers = {};
-  // 28×36 pixel bubble whose body centres where the old 14 px circle did (tail bottom-left, towards the creature).
-  function statusBubble(kind, x, y, text, color) {
+  // 28×36 pixel bubble centred on x, its bottom-left tail just over the creature's head at `top`.
+  function statusBubble(kind, x, top, text, color) {
     const image = imageFor(BUBBLE_FILES[kind]);
-    if (image) context.drawImage(image, Math.round(x - 14), Math.round(y - 20));
-    else drawBubble(context, x, y, text, color);
+    if (image) context.drawImage(image, Math.round(x - 14), Math.round(top - 37));
+    else drawBubble(context, x, top - 20, text, color);
   }
   function imageFor(file, counted = true) {
     if (images.has(file)) return images.get(file);
@@ -1781,33 +1770,35 @@ export async function createGarden(canvas, options = {}) {
     }
   }
 
-  function drawActorOverlay(object, logicalNow) {
-    if (!object.item || !object.progress) return;
-    const {entry, item, progress, asset, xy} = object;
+  // A sprite's picture on the map, from its pivot and bounds.
+  const spriteBox = (object) => {
+    const a = object.kind === 'decoration' ? earnedDecorArt(object.id, object.facing) : object.kind === 'keepsake' ? KEEPSAKE_ART[object.species] : object.asset;
+    if (!a || !object.xy) return null;
+    const b = a.bounds || {x: 0, y: 0, w: a.width || 0, h: a.height || 0};
+    return {l: object.xy[0] - (a.pivotX ?? (a.width || 0) / 2) + b.x, t: object.xy[1] - (a.pivotY ?? (a.height || 0)) + b.y, w: b.w, h: b.h};
+  };
+  let statusBoxes = []; // this frame's creatures, then their statuses
+  // One status a creature, standing on its head and moving with it (owner 26/12/2026: boxes at a fixed height covered
+  // the small, the tall and the flying ones): the gift, the hunger, or the time left to the gift.
+  function drawActorOverlay(object, logicalNow, [x, top]) {
+    const {entry, item, progress, xy} = object;
+    if (!item || !progress) return;
     if(item.kind==='crop'){
       if(progress.mature){context.fillStyle='#f5d69a';context.fillRect(xy[0]-2,xy[1]-48,4,4);}
       return; // Timing belongs to the contextual shelf, not nine overlapping labels.
     }
-    const remaining = growthRemaining(progress);
-    if (!progress.mature && remaining != null && (item.kind !== 'creature' || entry?.meal)) {
-      const offset = Math.max(46, finite(asset?.height, 64) * 0.8);
-      label(context, roundedTime(remaining), xy[0], xy[1] - offset, '#d6d8bf', 'bold 10px monospace');
+    if (item.kind !== 'creature') return;
+    const readyAt = Number(entry?.meal?.readyAt), eating = Number.isFinite(readyAt) && logicalNow < readyAt;
+    if (!eating && !Number.isFinite(readyAt) && entry?.hungry !== true && entry?.needsMeal !== true && (entry?.meal !== null || progress.mature)) return;
+    // It steps aside of the other creatures and of the statuses already drawn; kept on the object, as a pen sign redraws it.
+    const px = clamp(Math.ceil(9 * labelScale), 8, 12), [w, h] = eating ? [px * 3.6, px * 1.5 + 4] : [28, 37], foot = top - (eating && object.sleeping ? 14 : 0);
+    if (object.statusX == null) {
+      object.statusX = clearLabelX(x, foot, w, h, statusBoxes);
+      statusBoxes.push({l: object.statusX - w / 2, t: foot - h, w, h});
     }
-    if (entry?.type === 'creature' || item.kind === 'creature') {
-      const meal = entry?.meal;
-      const readyAt = Number(meal?.readyAt);
-      if (Number.isFinite(readyAt)) {
-        if (logicalNow >= readyAt) statusBubble('meal', xy[0] + 20, xy[1] - 44, '🍽', '#f5d69a');
-        else label(context, roundedTime(readyAt - logicalNow), xy[0], xy[1] - Math.max(54, finite(asset?.height, 64) * 0.72), '#b7dee0', 'bold 10px monospace');
-      } else if (entry?.hungry === true || entry?.needsMeal === true || (meal === null && !progress.mature)) {
-        statusBubble('hungry', xy[0] + 20, xy[1] - 44, '!', '#ed8a45');
-      }
-      if (Number(object.affinityLevel) >= 2) {
-        const heart = imageFor(BUBBLE_FILES.heart);
-        if (heart) { context.drawImage(heart, Math.round(xy[0] - 31), Math.round(xy[1] - 48)); label(context, String(object.affinityLevel), xy[0] - 16, xy[1] - 44, '#ffc36b', 'bold 9px monospace'); }
-        else label(context, `♥${object.affinityLevel}`, xy[0] - 20, xy[1] - 44, '#ffc36b', 'bold 9px monospace');
-      }
-    }
+    if (eating) plotTag(context, [[shortTime(readyAt - logicalNow), '#b7dee0']], object.statusX, foot - Math.round(px * .75) - 3, px);
+    else if (Number.isFinite(readyAt)) statusBubble('meal', object.statusX, foot, '🍽', '#f5d69a');
+    else statusBubble('hungry', object.statusX, foot, '!', '#ed8a45');
   }
 
   const breathOf=(...a)=>activeWinter&&kit.drawActorBreath(context,...a);
@@ -1898,9 +1889,10 @@ export async function createGarden(canvas, options = {}) {
       if (object.item?.kind === 'creature' && object.motion?.sparkle) {
         drawPixelSparkle(context, object.xy[0] + (object.motion.swayX || 0) * 8, object.xy[1] - 42 + (object.motion.bobY || 0), '#f5d69a', 1);
       }
-      drawActorOverlay(object, logicalNow);drawSleepSigns(context,object,clock);
-      if (object.item?.kind === 'creature' && duty?.sick.has(object.species)) drawCreatureBubble(context, object.xy[0], object.xy[1] + (object.hop || 0) - finite(object.asset?.pivotY, 0) + finite((object.asset?.bounds ?? {}).y, 0), 'Ốm…', {scale: speechScale});
-      if (object.guest && object.hungry) drawCreatureBubble(context, object.xy[0], object.xy[1] + (object.hop || 0) - finite(object.asset?.pivotY, 0) + finite((object.asset?.bounds ?? {}).y, 0), 'Đói…', {scale: speechScale, avoid: sceneryVisible ? {xy: wizardTargets(iso).find((t) => t.id === 'owl')?.xy, asset: decorAssets.get('owl_post')} : null});
+      const head = headOf(object);
+      if (object.item?.kind === 'creature' && duty?.sick.has(object.species)) head[1] = drawCreatureBubble(context, ...head, 'Ốm…', {scale: speechScale})?.top ?? head[1];
+      drawActorOverlay(object, logicalNow, head);drawSleepSigns(context,object,clock);
+      if (object.guest && object.hungry) drawCreatureBubble(context, ...head, 'Đói…', {scale: speechScale, avoid: sceneryVisible ? {xy: wizardTargets(iso).find((t) => t.id === 'owl')?.xy, asset: decorAssets.get('owl_post')} : null});
       return;
     }
     if (object.kind === 'pen-front') {
@@ -2469,12 +2461,7 @@ export async function createGarden(canvas, options = {}) {
     lastObjects = objects;
     // A decoration drawn over a creature standing behind it fades, so the creature stays visible (owner 17/11/2026:
     // «tượng che mất con vong mã»): sprite boxes from pivot + bounds, faded when it covers over 15 % of the creature.
-    const spriteBox = (object) => {
-      const a = object.kind === 'decoration' ? earnedDecorArt(object.id, object.facing) : object.asset;
-      if (!a || !object.xy) return null;
-      const b = a.bounds || {x: 0, y: 0, w: a.width || 0, h: a.height || 0};
-      return {l: object.xy[0] - (a.pivotX ?? (a.width || 0) / 2) + b.x, t: object.xy[1] - (a.pivotY ?? (a.height || 0)) + b.y, w: b.w, h: b.h};
-    };
+    statusBoxes = objects.filter((o) => o.item?.kind === 'creature').flatMap((o) => { const box = spriteBox(o); return box ? [{...box, l: box.l + (o.drift || 0), t: box.t + (o.hop || 0)}] : []; });
     const behind = [];
     for (const object of objects) {
       if (object.item?.kind === 'creature') { const box = spriteBox(object); if (box?.w && box.h) behind.push(box); continue; }
@@ -2657,6 +2644,8 @@ export async function createGarden(canvas, options = {}) {
     setGraphics:(level)=>{const next=QUALITY[level]||QUALITY.high;if(next===graphics)return;graphics=next;resolution.setLimits({maxDensity:graphics.maxDensity,hdMB:graphics.hdMB});terrainCaches.clear();},
     pick,
     // Mở rộng 2 A: the toss or duty gnome under a pointer ({key, slot | plot, xy} in world px), and pointer → world.
+    /** Where a placed piece (bought, earned or keepsake) shows on the map: {l,t,w,h}. */
+    decorBox:id=>{const o=lastObjects.find(o=>o.id===id&&!o.preview&&['store-decor','decoration','keepsake'].includes(o.kind));return o?spriteBox(o):null;},
     creaturePoint:species=>interactiveActors.find(a=>a.species===species)?.xy??null,
     gnomeAt:(clientX,clientY)=>{
       const rect=canvas.getBoundingClientRect(),w=clientToWorld(clientX,clientY,rect,map.width,map.height),r=Math.max(18,22/(rect.width/map.width||1));

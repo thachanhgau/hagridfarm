@@ -1,10 +1,10 @@
 // Mở rộng 2 phần B «Bí rợ bự chảng» (HPVN docs/garden/expansion-2-plan.md §3, server functions/games/garden-pumpkin-core.js).
 // The server owns the week, every kilogram, the cracks, the board and the prizes; the game draws snapshot.pumpkin and
 // sends {action:'pumpkin', care, item?, target?}. «Đuổi ma lùm» is Part A's throw on the gnome sitting on the patch.
-import {el,num,closeOnBackdrop,itemDisplayName,visualItemIcon} from './ui-utils.mjs?v=27.1.29';
-import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.29';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.29';
-import {PUMPKIN_BED} from './garden-pumpkin-yard.mjs?v=27.1.29';
+import {el,num,closeOnBackdrop,itemDisplayName,visualItemIcon} from './ui-utils.mjs?v=27.1.30';
+import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.30';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.30';
+import {PUMPKIN_BED} from './garden-pumpkin-yard.mjs?v=27.1.30';
 
 const DAY = 86_400_000;
 // Dedicated «Vườn Bí Rợ» bay west of Hagrid's hut (garden-growth PUMPKIN_BAY, cols −10.5…−5.5 × rows 2.5…8.5):
@@ -91,11 +91,6 @@ const STATUS_TEXT = {
 };
 
 const CARE_ICON = Object.freeze({water: 'water', cover: 'weather', gnome: 'care', feed: 'chest'});
-const PODIUM_CUPS = Object.freeze([
- 'decor-assets/native/ev_pumpkin_cup_gold.png',
- 'decor-assets/native/ev_pumpkin_cup_silver.png',
- 'decor-assets/native/ev_pumpkin_cup_bronze.png',
-]);
 
 function careTab(tray, ctx) {
  const stageTag = tray.kg === null ? 'Chưa gieo' : tray.cracked ? 'Bí đã nứt' : tray.status === 'weighed' ? 'Đã cân tuần' : `Cỡ ${pumpkinStage(tray.kg)}/4`;
@@ -161,72 +156,37 @@ function feedTab(tray, ctx) {
  return [header, el('div', {class: 'pumpkin-feeds'}, tiles)];
 }
 
-/** cheer(row, button): this week's board before the weigh-in, every row but your own, once a day per row (server). */
+/** Bảng cân bí (làm lại 26/12/2026): the top three stand on steps with their own pumpkins, the rest two to a row on a
+ *  computer. cheer(row, button): this week's board before the weigh-in, every row but your own, once a day per row (server). */
 function boardTab(board, which, acp, cheerRow, weeksBar) {
- const cheer = which === 'this' && !board?.weighed ? cheerRow : null;
- if (!board) return [weeksBar, el('p', {class: 'pumpkin-board-empty', text: 'Đang mở Bảng cân bí…'})];
- if (board.error) return [weeksBar, el('p', {class: 'pumpkin-board-empty', text: board.error})];
- const head = el('div', {class: 'pumpkin-board-toolbar'}, [
-  weeksBar,
-  el('div', {class: 'pumpkin-board-summary'}, [
-   el('span', {class: 'pumpkin-summary-pill is-num', text: `${num(board.total || 0)} trái bí`}),
-   el('span', {class: `pumpkin-summary-pill${board.weighed ? ' is-gold' : ' is-live'}`, text: board.weighed ? 'Đã chốt cân' : 'Đang thi đấu'}),
-  ]),
- ]);
- const actionFor = r => {
-  const isMe = r.uid === board.me?.uid;
-  if (isMe) return el('span', {class: 'pumpkin-me-tag', text: 'Của bạn'});
-  if (!cheer) return el('span', {class: 'pumpkin-act-empty', 'aria-hidden': 'true'});
-  return r.cheered
-   ? el('span', {class: 'pumpkin-cheered', text: 'Đã cổ vũ'})
-   : el('button', {type: 'button', class: 'pumpkin-cheer', text: 'Cổ vũ', onclick: e => cheer(r, e.currentTarget)});
- };
- const podiumRows = (board.rows || []).filter(r => r.rank >= 1 && r.rank <= 3);
- const restRows = (board.rows || []).filter(r => r.rank > 3);
-
- const podium = podiumRows.length ? [el('section', {class: 'pumpkin-stage', 'aria-label': 'Ba hạng đầu bảng cân bí'}, [
-  el('div', {class: 'pumpkin-podium', role: 'list'}, podiumRows.map(r => (
-   el('article', {class: `pumpkin-pod is-rank-${r.rank}${r.uid === board.me?.uid ? ' is-me' : ''}`, role: 'listitem'}, [
-    el('div', {class: 'pumpkin-pod-crest'}, [
-     el('img', {class: 'pumpkin-pod-cup', src: runtimeImageUrl(PODIUM_CUPS[r.rank - 1]), alt: CUP_LABEL[r.rank - 1], decoding: 'async'}),
-     el('span', {class: 'pumpkin-pod-seal', text: String(r.rank)}),
-    ]),
-    el('strong', {class: 'pumpkin-pod-name', text: r.name || 'Phù thủy'}),
-    el('div', {class: 'pumpkin-pod-kg', text: kgText(r.kg) + (r.cracked ? ' · nứt' : '')}),
-    el('small', {class: 'pumpkin-pod-cheers', text: `${num(r.cheers || 0)} cổ vũ`}),
-    el('div', {class: 'pumpkin-pod-acts'}, [
-     actionFor(r),
-     ...(acp ? [el('button', {type: 'button', class: 'pumpkin-hide', text: 'Ẩn', onclick: () => acp.hide(board.week, r.uid)})] : []),
-    ]),
-   ])
-  ))),
- ])] : [];
-
- const cell = r => el('li', {class: 'pumpkin-row' + (r.rank <= 3 ? ` is-podium is-rank-${r.rank}` : '') + (r.uid === board.me?.uid ? ' is-me' : '')}, [
-  el('b', {class: 'pumpkin-rank', text: `#${r.rank}`}),
-  el('span', {class: 'pumpkin-name', text: r.name || 'Phù thủy'}),
-  el('span', {class: 'pumpkin-row-kg', text: kgText(r.kg) + (r.cracked ? ' · nứt' : '')}),
-  el('small', {class: 'pumpkin-row-cheers', text: `${num(r.cheers || 0)} cổ vũ`}),
-  el('span', {class: 'pumpkin-row-acts'}, [
-   actionFor(r),
-   ...(acp ? [el('button', {type: 'button', class: 'pumpkin-hide', text: 'Ẩn', onclick: () => acp.hide(board.week, r.uid)})] : []),
-  ]),
- ]);
- const list = restRows.length ? [el('ol', {class: 'pumpkin-board'}, restRows.map(cell))]
-  : !podiumRows.length ? [el('p', {class: 'pumpkin-board-empty', text: 'Chưa có trái bí nào lên bảng tuần này.'})] : [];
- const mine = board.me && !board.rows?.some(r => r.uid === board.me.uid) ? [el('ol', {class: 'pumpkin-board is-mine'}, [cell(board.me)])] : [];
+ const note = text => [el('div', {class: 'pumpkin-board-bar'}, [weeksBar]), el('p', {class: 'pumpkin-board-empty', text})];
+ if (!board) return note('Đang mở Bảng cân bí…');
+ if (board.error) return note(board.error);
+ const cheer = which === 'this' && !board.weighed ? cheerRow : null, me = board.me?.uid, rows = board.rows || [];
+ const nameOf = r => r.name || 'Phù thủy', heart = r => [pixelIcon(r.cheered ? 'heart_gold' : 'heart', 1), el('b', {text: num(r.cheers || 0)})];
+ const act = r => acp?.hiding ? el('button', {type: 'button', class: 'pumpkin-hide', text: 'Ẩn', 'aria-label': `Ẩn ${nameOf(r)}`, onclick: () => acp.hide(board.week, r.uid)})
+  : cheer && !r.cheered && r.uid !== me ? el('button', {type: 'button', class: 'pumpkin-cheer', title: 'Cổ vũ', 'aria-label': `Cổ vũ ${nameOf(r)}, đã có ${num(r.cheers || 0)} lượt`, onclick: e => cheer(r, e.currentTarget)}, heart(r))
+   : el('span', {class: 'pumpkin-cheers', title: r.cheered ? 'Đã cổ vũ' : 'Lượt cổ vũ'}, heart(r));
+ const parts = r => [
+  el('img', {class: 'pumpkin-art', src: runtimeImageUrl(pumpkinFile(r.kg, r.cracked)), alt: '', decoding: 'async'}),
+  el('strong', {class: 'pumpkin-name', text: nameOf(r)}),
+  el('span', {class: 'pumpkin-row-kg'}, [el('b', {text: kgText(r.kg)}), ...(r.cracked ? [el('small', {text: 'nứt'})] : [])]),
+ ];
+ const mark = r => (r.uid === me ? ' is-me' : '');
+ const cell = r => el('li', {class: 'pumpkin-row' + mark(r)}, [el('b', {class: 'pumpkin-rank', text: String(r.rank)}), ...parts(r), act(r)]);
+ const top = rows.filter(r => r.rank <= 3), rest = rows.filter(r => r.rank > 3);
  // ACP: the week's hidden rows (server `withHidden`, HPH only). A row hidden before the weigh-in cannot come back after it.
- const hiddenRow = r => el('li', {class: 'pumpkin-row is-hidden'}, [
-  el('b', {class: 'pumpkin-rank', text: '–'}), el('span', {class: 'pumpkin-name', text: r.name || 'Phù thủy'}),
-  el('span', {class: 'pumpkin-row-kg', text: kgText(r.kg) + (r.cracked ? ' · nứt' : '')}),
-  el('small', {class: 'pumpkin-row-cheers', text: 'Đã ẩn'}),
-  el('span', {class: 'pumpkin-row-acts'}, [
-   r.canShow ? el('button', {type: 'button', class: 'pumpkin-hide is-show', text: 'Hiện lại', onclick: () => acp.show(board.week, r.uid)})
-    : el('small', {text: 'Đã cân'}),
-  ]),
- ]);
- const hidden = acp && board.hidden?.length ? [el('p', {class: 'pumpkin-board-head', text: `Đã ẩn · ${board.hidden.length} dòng`}), el('ol', {class: 'pumpkin-board is-hidden'}, board.hidden.map(hiddenRow))] : [];
- return [head, ...podium, ...list, ...mine, ...hidden];
+ const hidden = acp?.hiding ? (board.hidden || []).map(r => el('li', {class: 'pumpkin-row is-hidden'}, [el('b', {class: 'pumpkin-rank', text: '–'}), ...parts(r),
+  r.canShow ? el('button', {type: 'button', class: 'pumpkin-hide', text: 'Hiện lại', onclick: () => acp.show(board.week, r.uid)}) : el('small', {text: 'Đã cân'})])) : [];
+ return [
+  el('div', {class: 'pumpkin-board-bar' + (acp ? ' is-acp' : '')}, [weeksBar, el('span', {class: 'pumpkin-board-count'}, [el('span', {text: `${num(board.total || 0)} trái bí`}), el('span', {text: board.weighed ? 'Đã chốt cân' : 'Đang thi'})]),
+   ...(acp ? [el('button', {type: 'button', class: 'pumpkin-hide', 'aria-pressed': String(acp.hiding), text: acp.hiding ? 'Xong' : 'Ẩn dòng', onclick: acp.toggle})] : [])]),
+  ...(top.length ? [el('ol', {class: 'pumpkin-podium', 'aria-label': 'Ba hạng đầu'}, top.map(r => el('li', {class: `pumpkin-pod is-rank-${r.rank}${mark(r)}`}, [
+   ...parts(r), el('div', {class: 'pumpkin-step'}, [el('b', {class: 'pumpkin-rank', 'aria-label': `Hạng ${r.rank}`, text: String(r.rank)}), act(r)])])))] : []),
+  ...(rest.length ? [el('ol', {class: 'pumpkin-board'}, rest.map(cell))] : !top.length ? [el('p', {class: 'pumpkin-board-empty', text: 'Chưa có trái bí nào lên bảng tuần này.'})] : []),
+  ...(board.me && !rows.some(r => r.uid === me) ? [el('ol', {class: 'pumpkin-board is-mine'}, [cell(board.me)])] : []),
+  ...(hidden.length ? [el('p', {class: 'pumpkin-board-count', text: `Đã ẩn ${hidden.length} dòng`}), el('ol', {class: 'pumpkin-board'}, hidden)] : []),
+ ];
 }
 
 function guideTab(view) {
@@ -270,7 +230,7 @@ export function openPumpkin(opts, tab = 'care') {
  // ACP: the server checks shout_admins and audits; the board reloads, the row moves to «Đã ẩn» or back.
  const acpSet = (week, uid, hidden) => opts.board({mode: 'hide', week, uid, hidden}).then(() => { delete boards[which]; show('board'); },
   e => { boards[which] = {error: e?.message || (hidden ? 'Không ẩn được dòng.' : 'Không hiện lại được dòng.')}; show('board'); });
- const acp = opts.admin ? {hide: (week, uid) => acpSet(week, uid, true), show: (week, uid) => acpSet(week, uid, false)} : null;
+ const acp = opts.admin ? {hiding: false, toggle: () => { acp.hiding = !acp.hiding; show('board'); }, hide: (week, uid) => acpSet(week, uid, true), show: (week, uid) => acpSet(week, uid, false)} : null;
  // «Cổ vũ» from the board: the same garden action as a visit's (pumpkin cheer {target}); the row updates in place.
  const cheerRow = (r, button) => {
   button.disabled = true;

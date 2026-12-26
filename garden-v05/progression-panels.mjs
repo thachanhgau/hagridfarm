@@ -1,21 +1,21 @@
-import {previewable} from "./art-preview.mjs?v=27.1.29";
-import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=27.1.29';
-import {edgeStepText} from './garden-orchard-ui.mjs?v=27.1.29';
-import {renderGardenSettings} from './garden-settings-ui.mjs?v=27.1.29';
-import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=27.1.29";
-import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=27.1.29";
-import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=27.1.29";
-import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=27.1.29";
-import {renderTourSection} from "./garden-tour.mjs?v=27.1.29";
-import {renderAchievementsSection} from "./garden-achievements.mjs?v=27.1.29";
-import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection} from "./garden-events.mjs?v=27.1.29";
-import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=27.1.29";
-import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=27.1.29";
-import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=27.1.29";
-import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=27.1.29";
-import {craftBuyUnitPrice} from "./work-trays.mjs?v=27.1.29";
-import {runtimeImageUrl} from "./runtime-image-url.mjs?v=27.1.29";
-import {pic,slot,shelfHead,fillBar,shortNum,asSlot,foldCards} from "./bag-ui.mjs?v=27.1.29";
+import {previewable} from "./art-preview.mjs?v=27.1.30";
+import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=27.1.30';
+import {edgeStepText} from './garden-orchard-ui.mjs?v=27.1.30';
+import {renderGardenSettings} from './garden-settings-ui.mjs?v=27.1.30';
+import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=27.1.30";
+import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=27.1.30";
+import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=27.1.30";
+import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=27.1.30";
+import {renderTourSection} from "./garden-tour.mjs?v=27.1.30";
+import {renderAchievementsSection} from "./garden-achievements.mjs?v=27.1.30";
+import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection} from "./garden-events.mjs?v=27.1.30";
+import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=27.1.30";
+import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=27.1.30";
+import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=27.1.30";
+import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=27.1.30";
+import {craftBuyUnitPrice} from "./work-trays.mjs?v=27.1.30";
+import {runtimeImageUrl} from "./runtime-image-url.mjs?v=27.1.30";
+import {pic,slot,shelfHead,fillBar,shortNum,asSlot,foldCards} from "./bag-ui.mjs?v=27.1.30";
 export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
@@ -54,6 +54,8 @@ export function createPanels(ctx){
  }
  function close(){postcardNode=null;panel.hidden=true;shade.hidden=true;active=null;previousFocus?.focus();}
  function refresh(){if(!active)return;const scroll=panel.scrollTop;render();panel.scrollTop=scroll;}
+ // «Xây» goes once nothing is left to build (owner 26/12/2026).
+ const allBuilt=s=>DB.expansions.every(e=>s.built.includes(e.id));
  function renderChainNav(){
   if(active==="creatures"||active==="craft"){
    const tabs=[["creatures","Sinh vật"],["craft","Chế biến"]];
@@ -68,7 +70,7 @@ export function createPanels(ctx){
    const s=getState();
    const open=DB.expansions.filter(e=>!s.built.includes(e.id)&&e.level<=s.level).length;
    const cur=active==="plots"?"plots":buildTab;
-   const tabs=[["plots","Thửa đất"],["build","Xây"],["layout","Bố trí"],["collection","Trang trí"]];
+   const tabs=[["plots","Thửa đất"],["build","Xây"],["layout","Bố trí"],["collection","Trang trí"]].filter(([id])=>id!=="build"||!allBuilt(s));
    const itemsRow=tabs.map(([id,text])=>{
     const b=button(text,()=>{if(cur===id)return;show(id);},{role:"tab",id:id==="plots"?"gardenTab-plots":"buildTab-"+id,class:"panel-chain-tab","aria-selected":String(cur===id)});
     if(id==="build"&&open)b.append(el("b",{class:"panel-chain-badge",text:String(open)}));
@@ -78,7 +80,7 @@ export function createPanels(ctx){
   }
   return null;
  }
- function render(){body.replaceChildren();const nav=renderChainNav();if(nav)body.append(nav);views[active]?.();tickTimers();}
+ function render(){if(buildTab==="build"&&allBuilt(getState()))buildTab="layout";body.replaceChildren();const nav=renderChainNav();if(nav)body.append(nav);views[active]?.();tickTimers();}
  $("closePanel").onclick=close;shade.onclick=close;document.addEventListener("keydown",e=>{if(!active)return;if(e.key==="Escape"){e.preventDefault();close();}else if(e.key==="Tab"){const focus=[...panel.querySelectorAll("button:not(:disabled),select,input,a[href],summary")].filter(e=>!e.hidden&&e.getClientRects().length&&![...panel.querySelectorAll("details:not([open])")].some(d=>d.contains(e)&&e!==d.querySelector("summary")));if(!focus.length)return;const first=focus[0],last=focus.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 
  function spatialStagesVisual(s){
@@ -305,10 +307,9 @@ export function createPanels(ctx){
    // Thửa đất · Xây · Bố trí · Trang trí share the persistent chain nav above; keep compact capacity line here.
    const s=getState(),wallet=ctx.getGalleons?.()??Infinity;
    const todo=DB.expansions.filter(e=>!s.built.includes(e.id)&&(e.level<=s.level||e===DB.expansions.find(x=>x.kind===e.kind&&x.level>s.level&&!s.built.includes(x.id))));
-   body.append(el("div",{class:"creature-bar build-cap-bar"},[el("span",{class:"creature-count",text:s.plots.length+"/"+E.plotLimit(s)+" thửa · "+E.housingCapacity(s)+"/18 chỗ"})]));
+   if(!allBuilt(s))body.append(el("div",{class:"creature-bar build-cap-bar"},[el("span",{class:"creature-count",text:s.plots.length+"/"+E.plotLimit(s)+" thửa · "+E.housingCapacity(s)+"/18 chỗ"})]));
    if(buildTab!=="build")return views[buildTab]();
    // Only what is left to build; built plots and pens live in «Bố trí».
-   if(!todo.length){body.append(paragraph("Đã xây hết","empty"));return;}
    const g=el("div",{class:"creature-grid build-grid"});
    for(const e of todo){
     const same=DB.expansions.filter(x=>x.kind===e.kind),at=same.indexOf(e),number=Number(e.id.split("_")[1]),title=e.label||(e.kind==="plot"?"Thửa ":"Chuồng ")+number,job=s.construction.find(j=>j.id===e.id),prev=at<1||s.built.includes(same[at-1].id),locked=s.level<e.level;

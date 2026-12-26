@@ -32,6 +32,7 @@
 
 /* Nút tròn viền đồng: cột phải hay dùng, góc trái dưới là Hồ và Vườn cây. */
 .side-bar{position:absolute;z-index:4;right:var(--ms-side);bottom:calc(var(--ms-bottom) + 80px);display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.side-stack{display:contents}
 .side-bar.is-left{right:auto;left:var(--ms-side)}
 .side-bar button{width:48px;height:48px;padding:0;display:grid;justify-items:center;align-content:center;pointer-events:auto}
 .side-bar button>.px-icon{box-sizing:content-box;padding:5px;border:2px solid var(--ms-brass);border-radius:50%;background:var(--ms-round);box-shadow:0 0 0 2px var(--ms-ink),inset 0 2px #f5d69a61,inset 0 -3px var(--ms-dark),0 3px #142620eb,0 6px 14px #1426208c}
@@ -105,3 +106,9 @@
 /* Điện thoại nằm ngang: ngăn trải một hàng, cột nút sát lại. */
 @media (max-height:450px){#moreSheet{max-width:760px}#moreSheet .more-grid,#moreSheet .more-grid:not([data-group=garden]){grid-template-columns:repeat(8,minmax(0,1fr))}
  .side-bar{gap:0;bottom:calc(var(--ms-bottom) + 76px)}.side-bar button{width:48px;height:46px}.side-bar button>span{display:none}}
+/* Máy tính (bệ hạ 26/12/2026): Vườn cây và Hồ đứng cùng cột phải, trên các nút kia; màn thấp thì thành cột thứ hai cạnh đó. Điện thoại giữ góc trái. */
+@media (min-width:900px) and (min-height:451px){
+ .side-stack{position:absolute;z-index:4;right:var(--ms-side);bottom:calc(var(--ms-bottom) + 80px);display:flex;flex-direction:column-reverse;gap:6px;pointer-events:none}
+ .side-stack .side-bar{position:static}
+}
+@media (min-width:900px) and (min-height:451px) and (max-height:699px){.side-stack{flex-direction:row-reverse;align-items:flex-end}}
