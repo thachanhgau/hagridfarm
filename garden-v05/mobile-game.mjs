@@ -1080,10 +1080,10 @@ function makeTray(container,collection,select){for(const c of collection){const 
 const openSeedStore=ids=>openStore('seed',document.activeElement,[].concat(ids).map(id=>'seed_'+id)); // one seed, or the seeds a «Trồng nhanh» lacks
 makeTray($('seedTray'),DB.crops,id=>{selectCrop(id);if(connected&&wallet?.snapshot&&!(wallet.snapshot.garden?.supplies?.seeds?.[id]>0))openSeedStore(id);});
 // Item names (owner 13/11/2026): tray items and cost chips are icon-only — a mouse hover or a touch shows the name above the icon.
-// So do the picture tiles of a trade and today's festival counts (owner 26/12/2026: the name sat in the toast, far from the tile).
+// So do the picture tiles of a trade, today's festival counts and the reward chips (owner 26/12/2026: the name sat in the toast, far from the tile).
 const nameTip=el('div',{class:'name-tip',role:'tooltip',style:'display:none'});const hideNameTip=()=>{nameTip.style.display='none';};$('gameShell').append(nameTip);let nameTipTimer=0; // style, not `hidden`/class: the body observers (☰ placement) must not fire on every hover
 const tipTarget=e=>e.target.closest?.('#playDock :is(.dock-cost,.item-tray:not(.pond-tray) button)'); // the Hồ caption names the tapped item; a tip there covered «Câu»
-const tileTarget=e=>e.target.closest?.(':is(.bag-trade,.v24-event-stats) .bag-slot');
+const tileTarget=e=>{const t=e.target.closest?.(':is(.bag-trade,.v24-event-stats) .bag-slot,.reward-chip:is([title],[data-tip]),.reward-chips');return t&&(t.matches('.bag-slot')||!t.closest('button'))?t:null;};
 const showNameTip=t=>{if(t.title){t.dataset.tip=t.title;t.removeAttribute('title');}const text=t.dataset.tip;if(!text)return; // the native title would show a second tooltip
  const host=t.closest('dialog')||$('gameShell');if(nameTip.parentNode!==host)host.append(nameTip); // an open dialog covers everything outside it, and Safari cuts the tip at its edge
  nameTip.textContent=text;nameTip.style.display='';const r=t.getBoundingClientRect(),box=host.getBoundingClientRect(),w=nameTip.offsetWidth;

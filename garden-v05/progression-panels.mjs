@@ -112,7 +112,7 @@ export function createPanels(ctx){
     el("div",{class:"journey-hero-main"},[
      el("span",{class:"gp-level-badge is-big"+(s.level>E.TAN_SUC_LEVEL?" is-tan-suc":""),"aria-label":E.levelLabel(s.level)},[s.level>E.TAN_SUC_LEVEL?el("b",{},tanSucMark(s.level-E.TAN_SUC_LEVEL)):el("b",{text:String(s.level)})]),
      el("div",{class:"journey-hero-copy"},[
-      el("small",{class:"journey-kicker",text:`CHƯƠNG ${current.id}/${GARDEN_STAGES.length}`}),
+      el("small",{class:"journey-kicker",text:`CHƯƠNG ${Math.min(current.id,GARDEN_STAGES.length)}/${GARDEN_STAGES.length}`}),
       el("h3",{text:s.level>=100?"Đại khu vườn":current.name}),
       el("p",{text:s.level>=E.MAX_LEVEL?`${num(s.xp)} XP · Hoàn tất`:`${num(info.xpInLevel)} / ${num(info.xpToNext)} XP`}),
       el("div",{class:"journey-xp-bar"},[el("span",{style:`width:${pct}%`})]),

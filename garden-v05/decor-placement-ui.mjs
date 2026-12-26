@@ -236,7 +236,7 @@ export function showVisualLayoutModal({getState,getStage,E,layoutSlots,camera,is
  }
 
  heading.append(
-  el('h2',{id:'layoutModalTitle',text:'Sắp xếp trực quan trên bản đồ'}),
+  el('h2',{id:'layoutModalTitle',text:'Sắp xếp trên bản đồ'}),
   iconButton('close','Đóng bảng sắp xếp',close,{class:'gp-close'})
  );
 
