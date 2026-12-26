@@ -1274,6 +1274,9 @@ function syncSupplies(){const sup=currentSupplies(),water=connected?num(sup.wate
 // One line in the purse pill (audit 19/11/2026: 927.889.868 G on a 361px frame cut Nước phép off): first «927 Tr», then, if
 // still too long, Nước phép leaves the pill rather than being cut (it is on the shop and meal buttons), then «12 N» water. Full numbers in the label.
 function fitPurse(){const pill=$('suppliesButton'),over=()=>pill.scrollWidth>pill.clientWidth;if($('galleonCounter').hidden)return;const g=getGalleons();$('walletValue').textContent=num(g);if(over())$('walletValue').textContent=COMPACT_GALLEONS.format(g);if(over())$('magicCounter').hidden=true;if(over())$('waterValue').textContent=COMPACT_GALLEONS.format(currentSupplies().water||0);}
+// A phone with a long balance leaves the goal chip little room: its words go rather than show cut in half (26/12/2026).
+function fitGoal(){const chip=$('nextGoal'),label=chip.querySelector('.goal-label');if(!label)return;chip.classList.remove('is-tight');chip.classList.toggle('is-tight',label.scrollWidth>label.clientWidth);}
+{const watch=new ResizeObserver(fitGoal);for(const e of document.querySelectorAll('.hud,.hud .hud-res'))watch.observe(e);}
 // Always-visible next goal (next-goal.mjs): [what is missing] → [what it opens].
 let goal=null,goalKey='';
 function goalIcon(id,scale=2){return id==='xp'?pixelIcon(id,scale):items.has(id)?icon(items,id,3,16*scale):pixelIcon(DB.crops.some(c=>c.id===id)?'seed':'feed',scale);}
@@ -1281,7 +1284,7 @@ let cupBoard=null; // houseCup.board rides on a read only: keep the last one for
 function goalSnapshot(){if(activeTourSnapshot||!connected||!walletReady)return null;const snap=wallet.snapshot;if(snap?.houseCup?.board)cupBoard=snap.houseCup.board;return snap;}
 function syncGoal(){
  goal=activeTourSnapshot?null:nextGoal(E,state,goalSnapshot(),Date.now()+serverOffset,cupBoard);const chip=$('nextGoal');chip.hidden=!goal;if(!goal)return;
- const key=JSON.stringify(goal);if(key===goalKey)return;goalKey=key;
+ const key=JSON.stringify(goal);if(key===goalKey)return;goalKey=key;requestAnimationFrame(fitGoal);
  const t=goal.target;chip.dataset.tier=goal.tier;chip.classList.toggle('has-tally',Boolean(t.kind==='task'&&goal.count));chip.classList.toggle('goal-urgent',goal.tier==='urgent');
  if(t.kind==='task'){
   // A daily or a waiting thing: its icon, n/m when it has one, the label on wide screens.

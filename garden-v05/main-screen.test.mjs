@@ -192,6 +192,10 @@ test('on a phone: the dock stays under Floo, the placing bar is even, the sow li
   assert.equal(await page.evaluate(() => document.querySelector('.pet-card[aria-pressed=true]')?.dataset.id || document.body.dataset.slot), 'salamander'); await shot('ky-nhong-cham');
   await page.evaluate(() => document.querySelector('.tray-done')?.click());
 
+  // A wide purse (long balance) never cuts the goal chip's words in half: they go, and come back with the room.
+  const purse = async (width, tight) => { await page.evaluate(w => { document.getElementById('suppliesButton').style.minWidth = w; }, width); await page.waitForFunction(on => { const c = document.getElementById('nextGoal'); return c.classList.contains('is-tight') === on && c.scrollWidth <= c.clientWidth && c.offsetWidth >= 44; }, tight, {timeout: 5000}); };
+  await purse('', false); await purse('250px', true); await purse('', false);
+
   // A tapped piece offers «Dời» and «Cất» beside it (owner 26/12/2026): both on the screen, a tap elsewhere closes them.
   const lampAt = () => page.evaluate(() => window.__HAGRID_GARDEN_QA__.decorPoint('decor_pumpkin_lantern'));
   const tapLamp = async (dx = 0, dy = 0) => { await page.evaluate(d => window.__HAGRID_GARDEN_QA__.showDecor('decor_pumpkin_lantern', ...d), [dx, dy]); await page.waitForTimeout(400); const at = await lampAt(); await page.mouse.click(...at); await page.waitForSelector('#decorMenu', {timeout: 4000}); return at; };
