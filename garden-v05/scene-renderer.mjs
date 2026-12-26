@@ -1,55 +1,55 @@
-import {creatureRest,drawSleepSigns} from './creature-sleep.mjs?v=27.1.30';
-import {drawDecorIllumination,drawCreatureEmber} from './decor-lights.mjs?v=27.1.30';
-import {clipToScenicStage as clipToStage,pondMeadowOutline,pondMeadowMap,pondMeadowTrees} from './pond-meadow.mjs?v=27.1.30';
-import {HD_ART} from './hd-art-all.mjs?v=27.1.30';
-import {createResolution,tagArt,ART_SOURCE,clientToWorld,visibleDraw} from './render-resolution.mjs?v=27.1.30';
-import {QUALITY} from './graphics-quality.mjs?v=27.1.30';
-export {clientToWorld} from './render-resolution.mjs?v=27.1.30';
-import {pondWoodlandObjects} from './pond-woodland.mjs?v=27.1.30';
-import {drawPlacementGrid} from './placement-grid.mjs?v=27.1.30';
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,defaultDecorFootprint,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.30';
-import {gardenObjectMetrics,decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.30';
-import {reservedZones} from './garden-spatial-registry.mjs?v=27.1.30';
-import {bedOf,lKeepsakeAt,mapIdOf,sceneOnMap} from './garden-maps.mjs?v=27.1.30';
-import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.30';
-export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.30';
-import {creatureView} from './creature-view.mjs?v=27.1.30';
-import {COMPLETE_SCENERY,KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.30';
-import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.30';
-import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.30';
-import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=27.1.30';
-import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=27.1.30';
-import {drawGardenPathDetails} from './garden-path-details.mjs?v=27.1.30';
-import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=27.1.30';
-import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=27.1.30';
-import {PUMPKIN_ARCH_EAVES,PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=27.1.30';
-import {ORCHARD_ARCH_EAVES,drawOrchardSanctuaryGround,orchardSanctuaryObjects,drawOrchardTreeFx} from './garden-orchard-sanctuary.mjs?v=27.1.30';
-import {groundStore} from './ground-store.mjs?v=27.1.30';
-import {festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawArchWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=27.1.30';
-import {drawV24Ground} from './garden-v24-scenery.mjs?v=27.1.30';
-import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=27.1.30';
-import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=27.1.30';
-import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=27.1.30';
-import {drawToyEffects} from './garden-toys.mjs?v=27.1.30';
-import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=27.1.30';
-import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=27.1.30';
-import {elfObjects,norbertObject,CHEER_MS} from './garden-elves.mjs?v=27.1.30';
-import {backdropTints,drawAtmosphereOverlay,hagridSpeechFor,drawHagridSpeechBubble,drawCreatureBubble} from './garden-atmosphere.mjs?v=27.1.30';
-import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=27.1.30';
-import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=27.1.30';
-import {drawNaturalMeadow} from './meadow-ground.mjs?v=27.1.30';
-import {gardenPaths, insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=27.1.30';
-import {roamSpot,walkable} from './garden-roam.mjs?v=27.1.30';
-import {EDGE_LAYOUT,EDGE_STRIP,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,inPumpkinYard,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.30';
-import {earnedDecorArt,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=27.1.30';
-import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=27.1.30';
-import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=27.1.30';
-import {EDGE_SCENERY} from './edge-art.mjs?v=27.1.30';
-import {submergedCreatureFrame} from './pond-creature-art.mjs?v=27.1.30';
-import {MER_FAIRY_SCENERY} from './mer-fairy-art.mjs?v=27.1.30';
-import {MERFOLK_ROCK_SPOT,KELP_SPOT,ROCK_SEAT_LIFT,merfolkInWater,merfolkSwim,fairyRoute,fairyAt} from './mer-fairy-scene.mjs?v=27.1.30';
-import {POND_SCENERY, pondScenery, pondTier, tierScale, tierFootprint} from './garden-pond-ui.mjs?v=27.1.30';
-import {drawIcon} from './pixel-icons.mjs?v=27.1.30';
+import {creatureRest,drawSleepSigns} from './creature-sleep.mjs?v=27.1.31';
+import {drawDecorIllumination,drawCreatureEmber} from './decor-lights.mjs?v=27.1.31';
+import {clipToScenicStage as clipToStage,pondMeadowOutline,pondMeadowMap,pondMeadowTrees} from './pond-meadow.mjs?v=27.1.31';
+import {HD_ART} from './hd-art-all.mjs?v=27.1.31';
+import {createResolution,tagArt,ART_SOURCE,clientToWorld,visibleDraw} from './render-resolution.mjs?v=27.1.31';
+import {QUALITY} from './graphics-quality.mjs?v=27.1.31';
+export {clientToWorld} from './render-resolution.mjs?v=27.1.31';
+import {pondWoodlandObjects} from './pond-woodland.mjs?v=27.1.31';
+import {drawPlacementGrid} from './placement-grid.mjs?v=27.1.31';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorSpot,defaultDecorFootprint,DECORATION_LAYOUT,pondHome,pondBedRects,POND_NOOK,POND_FACING} from './default-decor.mjs?v=27.1.31';
+import {gardenObjectMetrics,decorFootprint,sceneryGroundRect} from './garden-object-metrics.mjs?v=27.1.31';
+import {reservedZones} from './garden-spatial-registry.mjs?v=27.1.31';
+import {bedOf,lKeepsakeAt,mapIdOf,sceneOnMap} from './garden-maps.mjs?v=27.1.31';
+import {EXTENSION_PENS,FARM_LAYOUT,ISO_TILE,nativePixelScale,worldToGrid,tileWidth,tileHeight,iso,worldToCell,plotBounds,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.31';
+export {FARM_LAYOUT,ISO_TILE,iso,worldToCell,plotCellScale,plotCellPosition,plotPhysicalBounds} from './garden-grid.mjs?v=27.1.31';
+import {creatureView} from './creature-view.mjs?v=27.1.31';
+import {COMPLETE_SCENERY,KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.31';
+import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.31';
+import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.31';
+import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=27.1.31';
+import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=27.1.31';
+import {drawGardenPathDetails} from './garden-path-details.mjs?v=27.1.31';
+import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=27.1.31';
+import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=27.1.31';
+import {PUMPKIN_ARCH_EAVES,PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=27.1.31';
+import {ORCHARD_ARCH_EAVES,drawOrchardSanctuaryGround,orchardSanctuaryObjects,drawOrchardTreeFx} from './garden-orchard-sanctuary.mjs?v=27.1.31';
+import {groundStore} from './ground-store.mjs?v=27.1.31';
+import {festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawArchWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=27.1.31';
+import {drawV24Ground} from './garden-v24-scenery.mjs?v=27.1.31';
+import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=27.1.31';
+import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=27.1.31';
+import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=27.1.31';
+import {drawToyEffects} from './garden-toys.mjs?v=27.1.31';
+import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=27.1.31';
+import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=27.1.31';
+import {elfObjects,norbertObject,CHEER_MS} from './garden-elves.mjs?v=27.1.31';
+import {backdropTints,drawAtmosphereOverlay,hagridSpeechFor,drawHagridSpeechBubble,drawCreatureBubble} from './garden-atmosphere.mjs?v=27.1.31';
+import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=27.1.31';
+import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=27.1.31';
+import {drawNaturalMeadow} from './meadow-ground.mjs?v=27.1.31';
+import {gardenPaths, insideFarm, createBoundaryFence, drawBoundaryFence, drawMeadowDetails} from './garden-landscape.mjs?v=27.1.31';
+import {roamSpot,walkable} from './garden-roam.mjs?v=27.1.31';
+import {EDGE_LAYOUT,EDGE_STRIP,treeStage,EDGE_STAGE,fitBounds,gardenStage,stageBoundary,fenceOpenings,stageContains,inPumpkinYard,stageWorldBounds,futureGroves,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.31';
+import {earnedDecorArt,drawEarnedDecorSprite} from './earned-decor-sprites.mjs?v=27.1.31';
+import {KEEPSAKE_DISPLAY_LAYOUT,KEEPSAKE_LEGACY_LAYOUT,keepsakeAnchor,keepsakeDisplayPlacements} from './decor-placement-geometry.mjs?v=27.1.31';
+import {CREATURE, CROP, growth, nowFor, POND_SPECIES} from './progression-engine.mjs?v=27.1.31';
+import {EDGE_SCENERY} from './edge-art.mjs?v=27.1.31';
+import {submergedCreatureFrame} from './pond-creature-art.mjs?v=27.1.31';
+import {MER_FAIRY_SCENERY} from './mer-fairy-art.mjs?v=27.1.31';
+import {MERFOLK_ROCK_SPOT,KELP_SPOT,ROCK_SEAT_LIFT,merfolkInWater,merfolkSwim,fairyRoute,fairyAt} from './mer-fairy-scene.mjs?v=27.1.31';
+import {POND_SCENERY, pondScenery, pondTier, tierScale, tierFootprint} from './garden-pond-ui.mjs?v=27.1.31';
+import {drawIcon} from './pixel-icons.mjs?v=27.1.31';
 import {
   animationFrameAt,
   idleFrameAt,
@@ -62,12 +62,12 @@ import {
   harvestPop,
   selectAnimation,
   stableHash,
-} from './scene-animation.mjs?v=27.1.30';
+} from './scene-animation.mjs?v=27.1.31';
 import {
   FOREST_ASSETS,
   FOREST_ASSET_FILES,
   createForestSurround,
-} from './forest-surround.mjs?v=27.1.30';
+} from './forest-surround.mjs?v=27.1.31';
 
 const root = typeof window === 'undefined' ? globalThis : window;
 const map = root.FARM_SCENE;
@@ -304,7 +304,7 @@ function penAliases(pen) {
   return [String(pen.id)];
 }
 
-export {DECORATION_LAYOUT, DECORATION_IDS, decorationPlacements} from './default-decor.mjs?v=27.1.30';
+export {DECORATION_LAYOUT, DECORATION_IDS, decorationPlacements} from './default-decor.mjs?v=27.1.31';
 
 /** Keepsakes are displayed as small labelled tokens in the final south plaza. */
 export function keepsakePlacements(scene = map) {

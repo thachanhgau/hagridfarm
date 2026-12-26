@@ -1,6 +1,6 @@
-import {$} from './ui-utils.mjs?v=27.1.30';
-import {CREATURE} from './progression-engine.mjs?v=27.1.30';
-import {renderPetCareButtons} from './pet-controls.mjs?v=27.1.30';
+import {$} from './ui-utils.mjs?v=27.1.31';
+import {CREATURE} from './progression-engine.mjs?v=27.1.31';
+import {renderPetCareButtons} from './pet-controls.mjs?v=27.1.31';
 
 // Presentation only: the existing engine/server still owns targets, stock and use limits.
 export function refreshPremiumControls({snapshot,state,species,now,ready,items}) {

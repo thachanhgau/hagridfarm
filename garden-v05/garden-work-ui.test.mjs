@@ -151,8 +151,8 @@ test('the glass: the leader nearly fills it, a house with one point still shows 
  for(let y=GLASS.top;y<=GLASS.bottom;y++)assert.ok(glassHalf(y)>=1&&glassHalf(y)<=9,'inside the posts');
 });
 
-test('kitchen row: the món thích comes first; the herd shares one barn and «tận tay» stays out', async () => {
- const E=await import('./progression-engine.mjs?v=27.1.30'),recipes=E.DB.recipes,feed=E.CREATURE.puffskein.feed;
+test('kitchen row: the món thích comes first; the herd shares one barn', async () => {
+ const E=await import('./progression-engine.mjs?v=27.1.31'),recipes=E.DB.recipes,feed=E.CREATURE.puffskein.feed;
  const barn={pumpkin:3,oats:3,clover:3},of=favourite=>bestDish(petDishes({recipes,feed,level:560,inventory:barn,favourite}));
  assert.equal(of('clover').recipe.id,'puff_clover');
  assert.equal(of(null).recipe.id,'puff_feed');

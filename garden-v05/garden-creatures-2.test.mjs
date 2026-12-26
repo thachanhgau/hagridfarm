@@ -24,16 +24,14 @@ test('three land species and the pen extensions match the server balance; 18 lan
   for (const id of ['crup', 'knarl', 'salamander']) assert.ok(TRICKS[id]?.length === 3, id);
 });
 
-test('Nhím quậy eats only from the hand; feed-all passes it by', () => {
+test('Nhím quậy eats with the herd (phiếu #55)', () => {
   let s = E.testProfile(190, NOW);
   s = E.adopt(s, 'puffskein', NOW);
   s = E.adopt(s, 'knarl', NOW);
-  assert.throws(() => E.feed(s, 'knarl', NOW), e => e.code === 'HAND_FEED_ONLY');
   const all = E.feed(s, null, NOW);
-  assert.equal(all.creatures.find(c => c.species === 'knarl').meal, null);
-  assert.ok(all.creatures.find(c => c.species === 'puffskein').meal);
-  const hand = E.feed(all, 'knarl', NOW, true);
-  assert.equal(hand.inventory.knarl_feed, all.inventory.knarl_feed - 2);
+  for (const id of ['puffskein', 'knarl']) assert.ok(all.creatures.find(c => c.species === id).meal, id);
+  assert.equal(all.inventory.knarl_feed, s.inventory.knarl_feed - 2);
+  assert.ok(E.feed(s, 'knarl', NOW).creatures.find(c => c.species === 'knarl').meal);
 });
 
 test('the extension pens stand on free ground: no plot, pen, statue, default decoration, pond or pond bed', () => {

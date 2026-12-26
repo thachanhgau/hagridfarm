@@ -1,9 +1,9 @@
-import {setupBuildDecorDock} from './build-decor-dock.mjs?v=27.1.30';
-import { setAction, pixelIcon } from './pixel-icons.mjs?v=27.1.30';
-import { $, button, el, duration, hours, levelName, num, realHours, itemDisplayName, visualItemIcon } from './ui-utils.mjs?v=27.1.30';
-import { DB } from './balance-data.mjs?v=27.1.30';
-import { waterPer } from './water-crop-art.mjs?v=27.1.30';
-import { makeRecipeIcon } from './recipe-art-ui.mjs?v=27.1.30';
+import {setupBuildDecorDock} from './build-decor-dock.mjs?v=27.1.31';
+import { setAction, pixelIcon } from './pixel-icons.mjs?v=27.1.31';
+import { $, button, el, duration, hours, levelName, num, realHours, itemDisplayName, visualItemIcon } from './ui-utils.mjs?v=27.1.31';
+import { DB } from './balance-data.mjs?v=27.1.31';
+import { waterPer } from './water-crop-art.mjs?v=27.1.31';
+import { makeRecipeIcon } from './recipe-art-ui.mjs?v=27.1.31';
 
 const MAX_CRAFT_BATCHES = DB.limits.maxCraftBatches;
 const MODES = Object.freeze(['craft', 'build']);

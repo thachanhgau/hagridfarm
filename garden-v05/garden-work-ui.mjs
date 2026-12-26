@@ -1,10 +1,10 @@
 // Level-500 roadmap P5 (§11): «Việc của bác Hagrid» — Đơn hàng (snapshot.orders, action deliverOrder),
 // Thông thạo cây (snapshot.mastery) and Cúp Nhà (snapshot.houseCup). Only with a wallet: the server
 // draws the orders, counts the mastery and the cup; this panel shows them.
-import {$,el,num,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=27.1.30';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.30';
-import {slot,fillBar,needSlots,giftSlots,trade} from './bag-ui.mjs?v=27.1.30';
-import {CROP,CREATURE} from './balance-data.mjs?v=27.1.30';
+import {$,el,num,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=27.1.31';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.31';
+import {slot,fillBar,needSlots,giftSlots,trade} from './bag-ui.mjs?v=27.1.31';
+import {CROP,CREATURE} from './balance-data.mjs?v=27.1.31';
 
 const CRAFTED = Object.freeze({insects:'Côn trùng',fish:'Cá nhỏ',goldfish:'Cá vàng',elf_hat:'Nón len gia tinh',elf_sock:'Vớ len gia tinh'}); // = mobile-game labels
 const labelOf = id => CROP[id]?.label || (id.startsWith('produce_') ? CREATURE[id.slice(8)]?.produce : null) || CRAFTED[id]
@@ -113,7 +113,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
  let cupKit=null,cupList=null,cupAt=0,cupSide='all';
  const cupChanged=()=>{if(dialog.open&&tab==='cup')render();};
  function loadCup(){
-  if(!cupKit)import('./garden-cup-ui.mjs?v=27.1.30').then(m=>{cupKit=m;cupChanged();}).catch(()=>{});
+  if(!cupKit)import('./garden-cup-ui.mjs?v=27.1.31').then(m=>{cupKit=m;cupChanged();}).catch(()=>{});
   if(!cupGardens||Date.now()-cupAt<CUP_FRESH_MS)return;
   cupAt=Date.now();
   Promise.resolve(cupGardens()).then(list=>{if(list){cupList=list;cupChanged();}}).catch(()=>{cupAt=0;});
