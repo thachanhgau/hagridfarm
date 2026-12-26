@@ -1,6 +1,6 @@
-import {el,button} from './ui-utils.mjs?v=27.1.27';
-import {V24_ART} from './v24-visuals.mjs?v=27.1.27';
-import {QUALITY} from './graphics-quality.mjs?v=27.1.27';
+import {el,button} from './ui-utils.mjs?v=27.1.28';
+import {V24_ART} from './v24-visuals.mjs?v=27.1.28';
+import {QUALITY} from './graphics-quality.mjs?v=27.1.28';
 
 const SVG_ATTR='fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter"';
 const svg=body=>`<svg viewBox="0 0 24 24" ${SVG_ATTR} aria-hidden="true">${body}</svg>`;

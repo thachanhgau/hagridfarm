@@ -1,6 +1,6 @@
 // Pictures of the greenhouse plants: one strip a crop (build-greenhouse-art.mjs), five 64 × 64 frames, the foot on y = 58.
-import {el} from './ui-utils.mjs?v=27.1.27';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.27';
+import {el} from './ui-utils.mjs?v=27.1.28';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.28';
 
 export const PLANT_FRAME = Object.freeze({seedling: 0, young: 1, grown: 2, ripe: 3, harvest: 4});
 export const plantStrip = id => `environment/greenhouse/plants/${id.slice(3)}.png`; // gh_tentacula → tentacula

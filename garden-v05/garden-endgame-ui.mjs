@@ -1,9 +1,9 @@
 // V27 «Tận Sức 500+» (server garden-endgame-core + garden-alchemy-core + garden-story-endgame):
 // Hợp đồng · Lò ủ · Truyện. Owner 25/12/2026: what to give and what comes back are pictures; a tap on one says its name.
-import {$,el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.27';
-import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.27';
-import {pic,slot,shelfHead,needSlots,giftSlots,trade,coinButton} from './bag-ui.mjs?v=27.1.27';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.27';
+import {$,el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.28';
+import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.28';
+import {pic,slot,shelfHead,needSlots,giftSlots,trade,coinButton} from './bag-ui.mjs?v=27.1.28';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.28';
 
 const pad=n=>String(n).padStart(2,'0');
 const clockText=ms=>{const d=new Date(ms+7*3600000);return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;};

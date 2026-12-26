@@ -1,8 +1,8 @@
 // One look for Kho, «Gia tinh», «Thửa đất» and «Tận Sức» (owner 25/12/2026): a slot is a picture and a number; the bar
 // below holds the name and the buttons of the one tapped.
-import {el,button,num,cropVisualKind,visualItemIcon} from './ui-utils.mjs?v=27.1.27';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.27';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.27';
+import {el,button,num,cropVisualKind,visualItemIcon} from './ui-utils.mjs?v=27.1.28';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.28';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.28';
 
 export const shortNum=n=>n>=1e5?num(Math.floor(n/1000))+'k':num(n);
 const SUPPLY=new Set(['water','boost','spring']);

@@ -1,5 +1,5 @@
-import {fixedGround} from './fixed-grounds.mjs?v=27.1.27';
-import {WOODLAND_ART} from './pond-woodland-art.mjs?v=27.1.27';
+import {fixedGround} from './fixed-grounds.mjs?v=27.1.28';
+import {WOODLAND_ART} from './pond-woodland-art.mjs?v=27.1.28';
 
 // Fixed scenery outside the lake, its one-cell bank and the paddies (24/12/2026: moved out, four stood on the bank); the south bank's col-20.5 approach stays open.
 export const SHORE_THICKETS=Object.freeze([[12.5,-11.5],[17.5,-13.5],[21.5,-13.5],[25.5,-13.5],[29.5,-9.5],[29.5,-5.5]].map(Object.freeze));

@@ -33,20 +33,18 @@ export const SEASON_LETTER=Object.freeze({
 // Release note (owner rule 22/11/2026: every release, a letter from bác Hagrid, approved by the owner before it ships).
 // Shown once per account: its id goes into the server's «Sổ tay» done list (guideDone), where a newer release id replaces it.
 // A {title, text} paragraph opens with its title on its own line. Small releases: one paragraph «cập nhật và sửa lỗi».
-export const RELEASE_ID='release-27-1';
-// 27.1 = Mua nhanh, Vượt ngay, Thửa đất, chuồng thú, Lò sưởi card, dialog frames; owner approved 01/12/2026.
+export const RELEASE_ID='release-27-1-28';
+// 27.1.28 = Tuần lễ, Bày gọn, khay Nuôi và Chế biến, nhà kính, Sổ Việc, sửa lỗi; owner approved 26/12/2026.
 export const RELEASE_LETTER=Object.freeze({
  paragraphs:Object.freeze([
-  'Vườn con vừa được bác sửa sang thêm. Lần này có hai cách tiêu Galleons mới, và mấy bảng được làm lại cho dễ nhìn.',
-  {title:'Mua nhanh ở bảng Chế biến',text:'Cạnh nút «Làm» giờ có nút «Mua». Bấm một lần là hiện giá, bấm lần nữa là món về kho liền, không cần nguyên liệu, khỏi phải chờ. Mỗi mẻ từ 50.000 tới 100.000 Galleons, món mở ở cấp càng cao thì càng đắt. Món mua kiểu này không cho XP và không tính vào nhiệm vụ.'},
-  {title:'Vượt ngay nhiệm vụ',text:'Nhiệm vụ đang làm mà bị kẹt thì bấm «Vượt ngay», bấm lần nữa để xác nhận. Nhiệm vụ thường giá 50.000 Galleons, nhiệm vụ nhiều bước 75.000, nhiệm vụ từ cấp 30 trở lên 100.000. Con vẫn nhận đủ quà như khi tự làm xong.'},
-  {title:'Bảng Thửa đất',text:'Mỗi thửa giờ vẽ thành chín ô nhỏ, ô nào chín, ô nào đang lớn, ô nào héo nhìn là thấy. Trên đầu bảng có «Gặt tất cả». Mỗi thửa có nút «Gieo lại» để trồng lại đúng mẫu cũ. Muốn dọn hàng thì bấm «Nhổ hàng» rồi bấm xác nhận, nhổ rồi thì không hoàn hạt.'},
-  {title:'Sắp xếp chuồng thú',text:'Bấm «Sắp xếp chuồng thú» để đổi chỗ các bé. Chạm một bé rồi chạm ô bất kỳ là bé chuyển sang đó, ô có bé khác thì hai bé đổi chỗ cho nhau. Lỡ tay thì bấm «Hoàn tác», xong thì bấm «Lưu sắp xếp».'},
-  {title:'Lò sưởi Giáng Sinh',text:'Mở bảng Sự kiện là thấy ngay thẻ Lò sưởi đang chạy. Bảng Lò sưởi cũng gọn hơn: năm chặng nằm trên một hàng, chạm chặng nào thì xem chặng đó.'},
-  {title:'Khung mới',text:'Hơn ba mươi bảng trong vườn giờ cùng một kiểu khung màu đồng và xanh thông cho dễ nhìn.'},
-  {title:'Sửa lỗi',text:'Sửa lỗi bảng Kỷ Nguyên Tận Sức (từ cấp 500) bị lệch khung. Sửa lỗi thẻ gắn bó của các bé bị xô chữ. Nút đang khóa không còn bị tô tím, tiêu đề bảng không còn bị mờ.'},
+  'Vườn con có thêm mấy thứ mới. Quên cách làm thì con mở Sổ tay.',
+  {title:'Tuần lễ của bác Hagrid',text:'Từ 04/01, mỗi tuần một chủ đề, bảy việc. Con từ cấp 30 thì xem ở Nhiệm vụ › Tuần này.'},
+  {title:'Bày gọn',text:'Vào Bố trí, bấm «Bày gọn» là cả vườn được xếp lại. Con xem trước rồi mới đổi, trả về như cũ được.'},
+  {title:'Nuôi và Chế biến',text:'Hai khay gộp làm một, con nấu rồi cho ăn ngay một chỗ.'},
+  {title:'Nhà kính số ba và Sổ Việc Rừng Cấm',text:'Mở từ cấp 500. Nhà kính trồng cây lạ, Sổ Việc có chín việc một chương.'},
+  {title:'Sửa lỗi',text:'Hình món ở khay Chế biến không còn bị trống. Nút trên điện thoại to hơn.'},
  ]),
- postscript:'Tái bút: Fang cứ đòi bấm «Vượt ngay» cho khỏi phải đi tắm. Làm gì có nhiệm vụ đó, Fang.',
+ postscript:'Tái bút: Fang chui vào nhà kính ngủ, bị cây kêu cho giật mình.',
  signature:'Hagrid',
 });
 const PLACEHOLDER_NAMES = new Set(['', 'Người làm vườn', 'Thành viên thử nghiệm', 'Xem thử · không lưu']);
