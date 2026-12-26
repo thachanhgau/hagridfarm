@@ -1,5 +1,5 @@
-import {$,el,button,icon,duration,num,visualItemIcon} from './ui-utils.mjs?v=27.1.29';
-import {setAction,pixelIcon,ICONS} from './pixel-icons.mjs?v=27.1.29';
+import {$,el,button,icon,duration,num,visualItemIcon} from './ui-utils.mjs?v=27.1.30';
+import {setAction,pixelIcon,ICONS} from './pixel-icons.mjs?v=27.1.30';
 
 // A species whose sprite has not shipped yet (phase 2 before the creatures-art-2 merge) shows the paw icon.
 export const petIcon=(items,id,size)=>{const w=icon(items,id,3,size);if(w.classList?.contains('is-art-missing'))w.append(pixelIcon(ICONS.paw?'paw':'pen',Math.max(1,Math.floor(size/16))));return w;};
@@ -51,12 +51,12 @@ export const bestDish=dishes=>[...dishes].sort((a,b)=>b.loved-a.loved||a.short-b
 
 /**
  * «Nấu & cho ăn» for the herd: one batch of today's món thích for each hungry creature that can still have it, any dish for
- * one out of food, on one shared barn. A creature fed only «tận tay» waits for its own button. Returns { steps, fed }.
+ * one out of food, on one shared barn. Returns { steps, fed }.
  */
 export function herdMeals({E,state,favouriteOf=()=>null}) {
  const left={...state.inventory},steps=[];let fed=0;
  for(const {species,meal} of state.creatures) {
-  if(meal||E.HAND_FEED_SPECIES?.has(species))continue;
+  if(meal)continue;
   const config=E.CREATURE[species],dish=bestDish(petDishes({recipes:E.DB.recipes,feed:config.feed,level:state.level,inventory:left,favourite:favouriteOf(species)}).filter(d=>!d.short));
   if(dish&&(dish.loved||(left[config.feed]||0)<config.mealPortions)) {
    for(const n of dish.needs)left[n.id]-=n.need;
@@ -254,13 +254,11 @@ export function setupPetControls({E,items,labels={},getPetsLeft=()=>null,getMood
   $('petDetail').classList.toggle('is-meals',mealsOpen&&!$('mealFastButton')?.hidden);
   if($('moodButton'))$('moodButton').hidden=!animal||getMood(species)==null;
   const primary=animal?(animal.meal?'claimAnimalButton':'feedButton'):'adoptButton';
-  const hand=primary==='feedButton'&&E.HAND_FEED_SPECIES?.has(species)===true; // Nhím quậy: «Cho ăn tận tay» (phase 2)
-  const label=primary==='adoptButton'?'Đón về':hand?'Cho ăn tận tay':primary==='feedButton'?'Cho ăn':view.phase==='eating'?'Đang ăn':'Nhận';
+  const label=primary==='adoptButton'?'Đón về':primary==='feedButton'?'Cho ăn':view.phase==='eating'?'Đang ăn':'Nhận';
   for(const id of ['adoptButton','feedButton','claimAnimalButton']){
    $(id).hidden=id!==primary;$(id).disabled=!view.canAct;
   }
-  setAction($(primary),{icon:primary==='adoptButton'?'pen':hand?(ICONS.hand_feed?'hand_feed':'feed'):primary==='feedButton'?'feed':'chest',label,count:primary==='feedButton'&&!hand?'×'+config.mealPortions:'',text:`${label} · ${config.label}${hand?' · '+config.mealPortions+' phần':''}`});
-  $('feedButton').classList.toggle('is-hand-feed',hand);
+  setAction($(primary),{icon:primary==='adoptButton'?'pen':primary==='feedButton'?'feed':'chest',label,count:primary==='feedButton'?'×'+config.mealPortions:'',text:`${label} · ${config.label}`});
   // Out of food is the kitchen row's job.
   $('petHelp').hidden=!view.help||view.help==='food';
   $('petHelp').textContent={build:'Xây chuồng',pond:'Đào ao',roadmap:'Xem cấp mở'}[view.help]||'';

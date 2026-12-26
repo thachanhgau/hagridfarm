@@ -526,7 +526,7 @@ test('every approved creature reaches all juvenile milestones and claims repeate
 
     for (let meal = 1; meal <= creature.mealsToAdult; meal += 1) {
       const beforeFeedXp = state.xp;
-      state = feed(state, creature.id, NOW, creature.feeding === 'hand'); // Nhím quậy: «Cho ăn tận tay»
+      state = feed(state, creature.id, NOW);
       assert.equal(state.xp - beforeFeedXp, creature.feedXP, `${creature.id} feed XP`);
       state = advanceTime(state, creature.growMs);
       const beforeClaimXp = state.xp;
@@ -545,7 +545,7 @@ test('every approved creature reaches all juvenile milestones and claims repeate
     const beforeProduce = state.inventory[produceKey];
     for (let cycle = 1; cycle <= 2; cycle += 1) {
       const beforeFeedXp = state.xp;
-      state = feed(state, creature.id, NOW, creature.feeding === 'hand'); // Nhím quậy: «Cho ăn tận tay»
+      state = feed(state, creature.id, NOW);
       assert.equal(state.xp - beforeFeedXp, creature.feedXP, `${creature.id} adult feed XP`);
       state = advanceTime(state, creature.growMs);
       const beforeClaimXp = state.xp;

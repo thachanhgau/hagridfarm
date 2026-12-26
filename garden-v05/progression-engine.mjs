@@ -13,8 +13,8 @@
  * award XP.
  */
 
-import { mapIdOf } from './garden-maps.mjs?v=27.1.29';
-import { DB, CROP, CREATURE, RECIPE, EXPANSION, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow, levelForXp } from './balance-data.mjs?v=27.1.29';
+import { mapIdOf } from './garden-maps.mjs?v=27.1.30';
+import { DB, CROP, CREATURE, RECIPE, EXPANSION, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow, levelForXp } from './balance-data.mjs?v=27.1.30';
 
 export { DB, CROP, CREATURE, MAX_LEVEL, TAN_SUC_LEVEL, LAST_ROW_LEVEL, MARK_STEP, MARK_BOOST, FRAME_STEP, levelRow };
 
@@ -48,9 +48,6 @@ export const POND_CREATURE_SPOTS = 2;
 // where it gets its own spot on the rock, so the pond holds 3); a grove species (Nàng tiên) lives in the trees, in no pen.
 export const GROVE_SPECIES = new Set(DB.animals.filter((entry) => entry.habitat === 'grove').map((entry) => entry.id));
 const POND_EXTRA_SPOTS = DB.animals.filter((entry) => entry.habitat === 'pond' && entry.needs).map((entry) => entry.needs);
-// Garden expansion phase 2 (plan §2.2): Nhím quậy eats only from the hand («Cho ăn tận tay», feed with hand: true),
-// never from feed-all or a gia tinh. Same rule as HPVN garden-model/garden-state.mjs.
-export const HAND_FEED_SPECIES = new Set(DB.animals.filter((entry) => entry.feeding === 'hand').map((entry) => entry.id));
 // Garden expansion phase 3 (plan §11): Hagrid's three requests for the Bìa Rừng Cấm (kind 'edge', no Galleons, in order);
 // Táo, Lê, Mận are items from the orchard, not crops. Same rule as HPVN garden-model/garden-state.mjs.
 export const EDGE_EXPANSIONS = Object.freeze(DB.expansions.filter((entry) => entry.kind === 'edge'));
@@ -923,11 +920,10 @@ export function adopt(state, species, wallNow) {
 }
 
 /** Start meals for one species or all eligible creatures; null skips busy/hungry entries. */
-export function feed(state, species = null, wallNow, hand = false) {
+export function feed(state, species = null, wallNow) {
   const { base, logicalNow } = stateAndTime(state, wallNow);
   if (species !== null) {
     assertKnown(CREATURE, species, 'creature species');
-    if (HAND_FEED_SPECIES.has(species) && hand !== true) reject('HAND_FEED_ONLY', `${species} eats only from the hand`);
     const entry = base.creatures.find((candidate) => candidate.species === species);
     if (!entry) reject('NOT_ADOPTED', `${species} is not housed`);
     if (entry.meal) reject('MEAL_IN_PROGRESS', `${species} already has a meal in progress`);
@@ -940,7 +936,7 @@ export function feed(state, species = null, wallNow, hand = false) {
   const fed = [];
   for (const entry of next.creatures) {
     const config = CREATURE[entry.species];
-    if (entry.meal || HAND_FEED_SPECIES.has(entry.species) || next.inventory[config.feed] < config.mealPortions) continue;
+    if (entry.meal || next.inventory[config.feed] < config.mealPortions) continue;
     startMeal(next, entry, logicalNow);
     fed.push(entry.species);
   }
