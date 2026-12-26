@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {createHagridWork} from './garden-work-ui.mjs?v=27.1.11';
 import {drawGlass,glassHalf,glassLevel,GLASS,HOUSE_GEMS} from './garden-cup-ui.mjs?v=27.1.11';
 import {bestDish,herdMeals,petDishes} from './pet-controls.mjs?v=27.1.11';
@@ -60,6 +61,20 @@ test('an open hard order shows its clock and delivers when the barn has the good
   await all(view.body,n=>'data-hard-deliver' in (n.attrs||{}))[0].listeners.click();
   assert.deepEqual(view.calls,[{kind:'deliver'}]);
  } finally {view.restore();}
+});
+
+// Owner 26/12/2026: the name of a tapped tile sat in the corner toast. It belongs right above the tile: nameTip in mobile-game.mjs
+// takes it from the title, for every tile inside .bag-trade.
+test('a picture tile names itself in its title and never calls the toast', () => {
+ const said=[],view=mount(snapshot(170,{orders:[{id:'o1',items:{knotgrass:30},xp:100,boost:1,cup:10}],hard:{unlockLevel:160,marks:12,frameMarks:30,hours:48,open:null,offer:{id:'h',tiers}}}),{notify:text=>said.push(text)});
+ try {
+  const tiles=all(view.body,n=>n.className==='bag-trade').flatMap(t=>all(t,n=>/^bag-slot/.test(n.className||'')));
+  assert.ok(tiles.length>=8,`${tiles.length} tiles`);
+  for(const t of tiles){assert.ok(t.attrs.title);t.listeners.click?.();}
+  assert.deepEqual(said,[]);
+ } finally {view.restore();}
+ const game=readFileSync(new URL('mobile-game.mjs',import.meta.url),'utf8');
+ assert.match(game,/addEventListener\('click',e=>\{const t=tileTarget\(e\);if\(t\)showNameTip\(t\);\}\)/);
 });
 
 test('level 210: the milestone row (goal, meter, days left or start) and won badges', async () => {
@@ -137,7 +152,7 @@ test('the glass: the leader nearly fills it, a house with one point still shows 
 });
 
 test('kitchen row: the món thích comes first; the herd shares one barn and «tận tay» stays out', async () => {
- const E=await import('./progression-engine.mjs?v=27.1.28'),recipes=E.DB.recipes,feed=E.CREATURE.puffskein.feed;
+ const E=await import('./progression-engine.mjs?v=27.1.29'),recipes=E.DB.recipes,feed=E.CREATURE.puffskein.feed;
  const barn={pumpkin:3,oats:3,clover:3},of=favourite=>bestDish(petDishes({recipes,feed,level:560,inventory:barn,favourite}));
  assert.equal(of('clover').recipe.id,'puff_clover');
  assert.equal(of(null).recipe.id,'puff_feed');

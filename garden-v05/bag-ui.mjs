@@ -1,8 +1,8 @@
 // One look for Kho, «Gia tinh», «Thửa đất» and «Tận Sức» (owner 25/12/2026): a slot is a picture and a number; the bar
 // below holds the name and the buttons of the one tapped.
-import {el,button,num,cropVisualKind,visualItemIcon} from './ui-utils.mjs?v=27.1.28';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.28';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.28';
+import {el,button,num,cropVisualKind,visualItemIcon} from './ui-utils.mjs?v=27.1.29';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.29';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.29';
 
 export const shortNum=n=>n>=1e5?num(Math.floor(n/1000))+'k':num(n);
 const SUPPLY=new Set(['water','boost','spring']);
@@ -25,15 +25,16 @@ export function shelfHead(text,note,onTap){
 export function fillBar(bar,art,name,sub,buttons=[]){
  bar.replaceChildren(art,el('div',{class:'bag-copy'},[el('strong',{text:name}),...(sub?[el('span',{text:sub})]:[])]),...buttons);
 }
-/** «need» slots of a trade: the count asked for, red with «have/need» while short. A tap says the name. */
-export const needSlots=(items,needs,have,labelOf,say)=>Object.entries(needs||{}).map(([id,n])=>{
+/** «need» slots of a trade: the count asked for, red with «have/need» while short. Its name shows right above
+ *  it on a tap or a hover (`nameTip` in mobile-game.mjs reads the title of every slot in a trade). */
+export const needSlots=(items,needs,have,labelOf)=>Object.entries(needs||{}).map(([id,n])=>{
  const got=have?.[id]||0,ok=got>=n,label=`${labelOf(id)}: cần ${num(n)}, có ${num(got)}`;
- return slot(pic(items,id),ok?num(n):`${num(got)}/${num(n)}`,()=>say(label),{class:ok?'is-ok':'is-short',label});
+ return slot(pic(items,id),ok?num(n):`${num(got)}/${num(n)}`,null,{class:ok?'is-ok':'is-short',label});
 });
 const GIFT={xp:['px:xp','XP'],marks:['px:tansuc','dấu thử thách'],spring:['spring','Nước suối thần'],boost:['boost','Nước phép'],hats:['elf_hat','Nón len'],cup:['px:trophy','điểm Cúp Nhà'],badges:['px:seal','Huy hiệu Hợp đồng']};
-export const giftSlots=(items,reward,say)=>Object.entries(GIFT).filter(([k])=>reward?.[k]>0).map(([k,[art,name]])=>{
+export const giftSlots=(items,reward)=>Object.entries(GIFT).filter(([k])=>reward?.[k]>0).map(([k,[art,name]])=>{
  const label=`+${num(reward[k])} ${name}`;
- return slot(pic(items,art,32),'+'+shortNum(reward[k]),()=>say(label),{class:'is-gift',label});
+ return slot(pic(items,art,32),'+'+shortNum(reward[k]),null,{class:'is-gift',label});
 });
 export const trade=(needs,gifts)=>el('div',{class:'bag-trade'},[el('div',{class:'bag-side'},needs),pixelIcon('arrow',1),el('div',{class:'bag-side'},gifts)]);
 /** A button that spends Galleons: its word, then the coin and the price. */

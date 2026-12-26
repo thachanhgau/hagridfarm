@@ -1,9 +1,9 @@
 // V27 «Tận Sức 500+» (server garden-endgame-core + garden-alchemy-core + garden-story-endgame):
 // Hợp đồng · Lò ủ · Truyện. Owner 25/12/2026: what to give and what comes back are pictures; a tap on one says its name.
-import {$,el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.28';
-import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.28';
-import {pic,slot,shelfHead,needSlots,giftSlots,trade,coinButton} from './bag-ui.mjs?v=27.1.28';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.28';
+import {$,el,button,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.29';
+import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.29';
+import {pic,slot,shelfHead,needSlots,giftSlots,trade,coinButton} from './bag-ui.mjs?v=27.1.29';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.29';
 
 const pad=n=>String(n).padStart(2,'0');
 const clockText=ms=>{const d=new Date(ms+7*3600000);return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;};
@@ -20,7 +20,6 @@ export function createEndgamePanel({getSnapshot,actEndgame,actAlchemy,setFrame,l
  ($('gameShell')||document.body).append(dialog);
  closeOnBackdrop(dialog);
 
- const say=text=>notify(text);
  const spend=()=>getSnapshot()?.wallet?.spendable??0;
  // Each effect in a few words beside its picture; a tap on it says the server's whole line.
  const EFFECT={golden_harvest:['px:xp','+25%','XP gặt và giao đơn · 2 giờ'],silver_dew:['px:clock','−50%','Rút nửa giờ chờ của cây và hồ'],bond_nectar:['px:heart','×2','Gắn kết cả đàn · 4 giờ'],elf_elixir:['elf:dobby/cheer','+12','Công gia tinh · 24 giờ']};
@@ -28,7 +27,7 @@ export function createEndgamePanel({getSnapshot,actEndgame,actAlchemy,setFrame,l
  function renderContracts(snap,eg){
   const nodes=(eg.stages||[]).map(st=>el('section',{class:'bag-shelf eg-stage'+(st.done?' is-done':st.active?' is-now':' is-later')},[
    shelfHead(st.title,st.done?pixelIcon('check',1):st.active?'':pixelIcon('lock',1)),
-   ...(st.done?[]:[trade(needSlots(items,st.items,st.have,labelOf,say),giftSlots(items,st.reward,say))]),
+   ...(st.done?[]:[trade(needSlots(items,st.items,st.have,labelOf),giftSlots(items,st.reward))]),
    ...(st.active&&!st.done?[el('div',{class:'bag-acts'},[
     button(st.canDeliver?'Giao':'Chưa đủ',async()=>{
      const res=await actEndgame({op:'deliver',stage:st.stage});
@@ -59,7 +58,7 @@ export function createEndgamePanel({getSnapshot,actEndgame,actAlchemy,setFrame,l
    const [art,big,line]=EFFECT[ex.id]||['boost','',ex.summary];
    return el('section',{class:'bag-shelf eg-elixir'+(ex.activeUntil?' is-now':'')},[
     shelfHead(ex.title,`còn ${ex.left}/${ex.cap}`),
-    trade(needSlots(items,ex.inputs,ex.have,labelOf,say),[slot(pic(items,art),big,()=>say(ex.summary),{class:'is-gift',label:ex.summary}),el('p',{class:'eg-effect',text:ex.activeUntil?`Đang bật đến ${clockText(ex.activeUntil)}`:line})]),
+    trade(needSlots(items,ex.inputs,ex.have,labelOf),[slot(pic(items,art),big,null,{class:'is-gift',label:ex.summary}),el('p',{class:'eg-effect',text:ex.activeUntil?`Đang bật đến ${clockText(ex.activeUntil)}`:line})]),
     el('div',{class:'bag-acts'},[
      button(ex.left<1?'Hết lượt':ex.canBrew?'Ủ':'Chưa đủ',async()=>{
       const res=await actAlchemy({op:'brew',elixirId:ex.id});
@@ -79,7 +78,7 @@ export function createEndgamePanel({getSnapshot,actEndgame,actAlchemy,setFrame,l
   const stepSlot=s=>{
    const label=s.itemId?`${labelOf(s.itemId)}: cần ${num(s.target)}, có ${num(s.current)}`:s.label;
    const art=s.itemId||(/huy hiệu/i.test(s.label)?'px:seal':/gắn kết/i.test(s.label)?'px:heart':/mẻ/i.test(s.label)?'boost':'px:star');
-   return slot(pic(items,art),s.done?num(s.target):`${num(s.current)}/${num(s.target)}`,()=>say(label),{class:s.done?'is-ok':'is-short',label});
+   return slot(pic(items,art),s.done?num(s.target):`${num(s.current)}/${num(s.target)}`,null,{class:s.done?'is-ok':'is-short',label});
   };
   return (eg.chapters||[]).map(ch=>{
    const here=!ch.claimed&&level>=ch.level;
@@ -87,7 +86,7 @@ export function createEndgamePanel({getSnapshot,actEndgame,actAlchemy,setFrame,l
    return el('section',{class:'bag-shelf eg-stage'+(ch.claimed?' is-done':here?' is-now':' is-later')},[
     shelfHead(ch.title,ch.claimed?pixelIcon('check',1):here?'':el('span',{class:'eg-badges'},[pixelIcon('lock',1),`Cấp ${num(ch.level)}`]),ch.claimed?read:null),
     ...(here?[
-     trade(ch.steps.map(stepSlot),[...giftSlots(items,ch.reward,say),slot(pic(items,'px:trophy'),'',()=>say(`Kỷ vật: ${ch.keepsake}`),{class:'is-gift',label:`Kỷ vật: ${ch.keepsake}`})]),
+     trade(ch.steps.map(stepSlot),[...giftSlots(items,ch.reward),slot(pic(items,'px:trophy'),'',null,{class:'is-gift',label:`Kỷ vật: ${ch.keepsake}`})]),
      el('div',{class:'bag-acts'},[
       button(ch.claimable?'Nhận quà':'Chưa đủ',async()=>{
        const res=await actEndgame({op:'claimChapter',chapterId:ch.id});

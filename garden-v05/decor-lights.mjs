@@ -1,11 +1,11 @@
-import {decorFrameAt} from './scene-animation.mjs?v=27.1.28';
-import {DECOR_LIGHTS} from './decor-lights-spec.mjs?v=27.1.28';
-import {baseDecorId} from './decor-runtime.mjs?v=27.1.28';
+import {decorFrameAt} from './scene-animation.mjs?v=27.1.29';
+import {DECOR_LIGHTS} from './decor-lights-spec.mjs?v=27.1.29';
+import {baseDecorId} from './decor-runtime.mjs?v=27.1.29';
 
 // The bulbs' places (102 KB) are for dusk and night only, so they come with the first dark draw, not with the page
 // (640 KB budget, 24/12/2026). The frame loop lights the pieces once they are in; a lost file is asked for again.
 let lightPoints=null,asking=null;
-export const loadLightPoints=()=>asking??=import('./decor-light-points.mjs?v=27.1.28').then(m=>{lightPoints=m.DECOR_LIGHT_POINTS;},()=>{setTimeout(()=>{asking=null;},5000);});
+export const loadLightPoints=()=>asking??=import('./decor-light-points.mjs?v=27.1.29').then(m=>{lightPoints=m.DECOR_LIGHT_POINTS;},()=>{setTimeout(()=>{asking=null;},5000);});
 
 export function nightDecorFrame(object,clock=0,{hd=false}={}){
  if(!object?.asset||!object.xy||object.preview)return null;

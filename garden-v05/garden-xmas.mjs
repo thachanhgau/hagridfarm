@@ -9,14 +9,14 @@
 // points, nine earn the «Áo len bà Weasley» Floo frame), «Dạ vũ Noel» 18–31/12 (twelve ornaments for the house tree,
 // whose size follows the house's share of the points), «Đêm Noel» 24–25/12 (feast at the hearth, bác Hagrid carries a
 // tree, a present with a letter), «Pháo hoa Giao thừa» 31/12 (fireworks at night, the 2027 Floo frame).
-import {el,num,button,closeOnBackdrop} from './ui-utils.mjs?v=27.1.28';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.28';
-import {fireworks} from './garden-friends.mjs?v=27.1.28';
-import {decorOnGround, zoneRect} from './decor-placement-ui.mjs?v=27.1.28';
-import {activeMap} from './garden-maps.mjs?v=27.1.28';
-import {iconButton} from './pixel-icons.mjs?v=27.1.28';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.28';
-import {festWorldObjects, openCrackerModal, openSnowballMinigame, renderFestSections, stampNoelPostcard} from './garden-xmas-fest-ui.mjs?v=27.1.28';
+import {el,num,button,closeOnBackdrop} from './ui-utils.mjs?v=27.1.29';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.29';
+import {fireworks} from './garden-friends.mjs?v=27.1.29';
+import {decorOnGround, zoneRect} from './decor-placement-ui.mjs?v=27.1.29';
+import {activeMap} from './garden-maps.mjs?v=27.1.29';
+import {iconButton} from './pixel-icons.mjs?v=27.1.29';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.29';
+import {festWorldObjects, openCrackerModal, openSnowballMinigame, renderFestSections, stampNoelPostcard} from './garden-xmas-fest-ui.mjs?v=27.1.29';
 
 const file = (name) => `environment/xmas/${name}.png`;
 export const XMAS_FILES = ['hearth', 'sock', 'sock-open', 'egg-0', 'egg-1', 'egg-2', 'egg-3', 'feast', 'carried-tree'].map(file);

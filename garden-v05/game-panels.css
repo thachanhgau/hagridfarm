@@ -685,7 +685,8 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 #gameShell #panel .inv-empty strong{font:700 16px/1.2 var(--gp-body);color:#ecdcc9}
 #gameShell #panel .inv-empty .px-icon{width:48px;height:48px;opacity:.7}
 /* item name over a tray item or cost chip (hover / touch), mobile-game.mjs showNameTip */
-#gameShell .name-tip{position:fixed;z-index:30;pointer-events:none;max-width:calc(100vw - 12px);padding:4px 8px;background:#142620;border:2px solid #231F2E;box-shadow:0 0 0 1px #B49A66,0 3px 8px #0008;color:#F5D69A;font:700 12px/1.2 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gameShell .name-tip{position:fixed;z-index:30;pointer-events:none;width:max-content;max-width:min(280px,calc(100vw - 12px));padding:4px 8px;background:#142620;border:2px solid #231F2E;box-shadow:0 0 0 1px #B49A66,0 3px 8px #0008;color:#F5D69A;font:700 12px/1.3 var(--gp-body);text-align:center;text-wrap:balance}
+#gameShell .name-tip::after{content:'';position:absolute;top:100%;left:calc(var(--at) - 8px);border:6px solid transparent;border-top-color:#B49A66;border-bottom:0}
 /* store with one item (a seed tapped at 0): a small popup, one card */
 #gameShell .store-overlay .store-popover.is-single{width:min(320px,calc(100% - 24px));height:auto;max-height:calc(100dvh - 24px)}#gameShell :is(#panel,.store-popover).is-single .store-cards-grid{grid-template-columns:1fr;flex:none;margin:0}
 /* Store tabs (owner 13/11/2026): one sliding row of chips, not a three-row block */
