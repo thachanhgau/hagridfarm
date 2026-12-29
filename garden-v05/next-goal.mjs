@@ -83,6 +83,15 @@ export function storyGoal(E, state, snap) {
  return task('story', step.label, route, icon, {count: {n: Math.min(step.current, step.target), m: step.target}, ...(route === 'creature' ? {creature: step.id} : {})});
 }
 
+// «Ai vặn cổ gà của bác Hagrid?» (snapshot.mystery): something waits in the notebook, a letter, a clue on the grass or the question.
+function mysteryGoal(snap) {
+ const m = snap.mystery;
+ if (!m || m.opensAt || m.over) return null;
+ if (!m.open) return task('story', m.chapter.title, 'mystery', 'envelope');
+ if (m.ask) return task('story', 'Trả lời bác Hagrid', 'mystery', 'quill');
+ return m.clue?.ready ? task('story', 'Con Fang tìm ra dấu mới', 'mystery', 'paw') : null;
+}
+
 const enough = (inv, items) => Object.entries(items).every(([id, n]) => (inv[id] || 0) >= n);
 
 /**
@@ -96,6 +105,8 @@ export function todayRows(snap, now = Date.now()) {
  // Section 5: today's «Khách quý» leads while it is in the garden (two hours); before and after it only sits on the card.
  const gv = snap.guests?.today;
  if (gv) rows.push({id: 'guests', label: 'Khách quý', n: gv.met ? 1 : 0, m: 1, done: gv.met, route: 'guests', icon: 'book', due: now >= gv.from && now < gv.until});
+ const my = snap.mystery;
+ if (my && !my.opensAt && !my.over) rows.push({id: 'mystery', label: 'Sổ điều tra', n: my.found, m: my.total, done: Boolean(my.clue?.tomorrow), route: 'mystery', icon: 'quill', due: my.clue?.awake !== false});
  if (quests.length) {
   const n = quests.filter((q) => q.progress >= q.target).length;
   rows.push({id: 'owl', label: 'Thư cú', n, m: quests.length, done: n >= quests.length, route: 'owl', icon: 'letter'});
@@ -160,7 +171,7 @@ export function cupGoal(snap, board = snap?.houseCup?.board) {
  */
 export function nextGoal(E, state, snap = null, now = Date.now(), board) {
  if (snap) {
-  const goal = urgentGoal(E, snap, now) || rewardGoal(snap) || storyGoal(E, state, snap, now) || todayGoal(snap, now) || cupGoal(snap, board);
+  const goal = urgentGoal(E, snap, now) || rewardGoal(snap) || mysteryGoal(snap) || storyGoal(E, state, snap, now) || todayGoal(snap, now) || cupGoal(snap, board);
   if (goal) return goal;
  }
  const grow = growthGoal(E, state);
