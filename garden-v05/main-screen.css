@@ -46,6 +46,11 @@
 #gameShell #plantDock{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:6px}
 #seedTray{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 #seedTray::-webkit-scrollbar{display:none}
+/* Chuột không vuốt được: có thanh cuộn để kéo (phiếu #75, Edge trên Windows). */
+@media(hover:hover) and (pointer:fine){
+ #seedTray{scrollbar-width:auto;padding-bottom:4px}#seedTray::-webkit-scrollbar{display:block;height:6px}#seedTray::-webkit-scrollbar-track{background:#f5d69a1f}#seedTray::-webkit-scrollbar-thumb{background:var(--ms-gold)}
+ @supports not selector(::-webkit-scrollbar){#seedTray{scrollbar-width:thin;scrollbar-color:var(--ms-gold) transparent}}
+}
 #seedTray button{flex:none;width:64px;height:68px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:4px;background:var(--ms-tile);font-size:10px;font-weight:500}
 #seedTray button[aria-pressed=true]{background:#3F6A45;box-shadow:inset 0 0 0 2px var(--ms-gold);font-weight:700}
 #seedTray button:disabled{opacity:.5}
