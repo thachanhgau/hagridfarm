@@ -1,9 +1,9 @@
-import {setupBuildDecorDock} from './build-decor-dock.mjs?v=27.1.31';
-import { setAction, pixelIcon } from './pixel-icons.mjs?v=27.1.31';
-import { $, button, el, duration, hours, levelName, num, realHours, itemDisplayName, visualItemIcon } from './ui-utils.mjs?v=27.1.31';
-import { DB } from './balance-data.mjs?v=27.1.31';
-import { waterPer } from './water-crop-art.mjs?v=27.1.31';
-import { makeRecipeIcon } from './recipe-art-ui.mjs?v=27.1.31';
+import {setupBuildDecorDock} from './build-decor-dock.mjs?v=27.1.32';
+import { setAction, pixelIcon } from './pixel-icons.mjs?v=27.1.32';
+import { $, button, el, duration, hours, levelName, num, realHours, itemDisplayName, visualItemIcon } from './ui-utils.mjs?v=27.1.32';
+import { DB } from './balance-data.mjs?v=27.1.32';
+import { waterPer } from './water-crop-art.mjs?v=27.1.32';
+import { makeRecipeIcon } from './recipe-art-ui.mjs?v=27.1.32';
 
 const MAX_CRAFT_BATCHES = DB.limits.maxCraftBatches;
 const MODES = Object.freeze(['craft', 'build']);
@@ -15,10 +15,10 @@ const inventoryValue = (state, id) => Number(state?.inventory?.[id] ?? 0);
 /** Galleons price per batch for instant `buyCraft` (starts at 50,000 G; mirrors server `garden-v27-dispatch.js`). */
 export function craftBuyUnitPrice(recipe) {
   if (!recipe) return 0;
-  if (recipe.level >= 150) return 100_000;
-  if (recipe.level >= 70) return 80_000;
-  if (recipe.level >= 30 || (recipe.hours || 0) > 0) return 65_000;
-  return 50_000;
+  if (recipe.level >= 150) return 20_000;
+  if (recipe.level >= 70) return 16_000;
+  if (recipe.level >= 30 || (recipe.hours || 0) > 0) return 13_000;
+  return 10_000;
 }
 
 /** Return the per-batch recipe input quantities without changing the recipe. */

@@ -11,10 +11,9 @@ test('the premium catalog is in the store mirror with the 25.0 catalog version',
  for (const item of PREMIUM_PRODUCTS) assert.deepEqual(STORE_CATALOG.find(x => x.id === item.id), storePrice(item), item.id);
  const spring = STORE_CATALOG.find(item => item.id === 'spring_water');
  assert.deepEqual([spring.stockCap, spring.usesPerDay, spring.bundles], [60, 10, true]);
- const tradePass = STORE_CATALOG.find(item => item.id === 'trade_pass');
+ assert.equal(STORE_CATALOG.some(item => item.id === 'trade_pass'), false); // no longer sold since 01/01/2027
  const sowCharm = STORE_CATALOG.find(item => item.id === 'sow_charm');
- assert.deepEqual([tradePass.kind, tradePass.level, tradePass.price, tradePass.durationDays], ['pass', 250, 150000, 7]);
- assert.deepEqual([sowCharm.kind, sowCharm.level, sowCharm.price, sowCharm.durationDays], ['pass', 250, 200000, 7]);
+ assert.deepEqual([sowCharm.kind, sowCharm.level, sowCharm.price, sowCharm.durationDays], ['pass', 250, 40000, 7]);
 });
 
 test('bundles ×5/×10/×30 and a sale add up to at most 90% off (HPH ACP, owner 10/11/2026)', () => {
@@ -24,7 +23,7 @@ test('bundles ×5/×10/×30 and a sale add up to at most 90% off (HPH ACP, owner
  assert.equal(saleTotal({ ...rain, sale: { percent: 30 } }, 30), 75600);
  assert.equal(saleTotal({ ...rain, sale: { percent: 90 } }, 30), 18900);
  const nest = PREMIUM_PRODUCTS.find(item => item.id === 'warm_nest_1');
- assert.equal(saleTotal({ ...nest, sale: { percent: 25 } }, 1), 3750);
+ assert.equal(saleTotal({ ...nest, sale: { percent: 25 } }, 1), 750);
 });
 
 test('a sale shows its real end: minutes when close, the clock time otherwise', () => {

@@ -479,12 +479,6 @@ html,body{font-family:var(--gp-body)}
  background:rgba(20,38,32,.86);color:#D6D8BF;font:600 12px/1.35 var(--gp-body);
  font-variant-numeric:tabular-nums;
 }
-#gameShell .store-popover .market-clear{
- padding:8px 10px;border:2px solid #B49A66;border-radius:4px;
- background:linear-gradient(180deg,rgba(74,48,66,.55),rgba(20,38,32,.92));
- box-shadow:0 2px 0 #231F2E;
-}
-#gameShell .store-popover .market-clear .store-buy-btn{width:auto;flex:none;padding:0 12px}
 #gameShell .store-popover .market-row{
  grid-column:1/-1;display:grid;grid-template-columns:48px minmax(0,1fr) auto;
  gap:6px 10px;align-items:center;padding:8px 10px;
@@ -1890,47 +1884,6 @@ html,body{font-family:var(--gp-body)}
 }
 
 /* Quầy chợ VIP 1.000.000 G/ngày banner & level-250 upsell strip */
-#gameShell :is(#panel,.store-popover) .market-vip-banner{
- grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:9px 11px;margin:0 0 2px;
- border:2px solid #B49A66;border-radius:4px;
- background:linear-gradient(180deg,rgba(63,106,69,.42) 0%,#142620 100%);
- box-shadow:inset 0 1px 0 rgba(255,195,107,.4),0 2px 0 rgba(20,38,32,.8);
-}
-#gameShell :is(#panel,.store-popover) .market-vip-art{
- flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:3px;
- border:1.5px solid #231F2E;background:#18352D;
- box-shadow:inset 0 0 0 1px rgba(245,214,154,.24);
-}
-#gameShell :is(#panel,.store-popover) .market-vip-copy{flex:1 1 auto;min-width:0;display:grid;gap:4px}
-#gameShell :is(#panel,.store-popover) .market-vip-head{
- display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-}
-#gameShell :is(#panel,.store-popover) .market-vip-head strong{
- color:#F5D69A;font:700 13.5px/1.15 var(--gp-display);text-shadow:0 1px 0 #231F2E;
-}
-#gameShell :is(#panel,.store-popover) .market-vip-timer{
- padding:2px 7px;border-radius:2px;border:1.5px solid #231F2E;
- background:linear-gradient(180deg,#F5D69A 0%,#FFC36B 100%);
- color:#231F2E;font:700 11px/1.15 var(--gp-display);font-variant-numeric:tabular-nums;
-}
-#gameShell :is(#panel,.store-popover) .market-vip-bar{
- height:7px;border-radius:2px;border:1.5px solid #231F2E;background:#142620;overflow:hidden;
-}
-#gameShell :is(#panel,.store-popover) .market-vip-bar>i{
- display:block;height:100%;background:linear-gradient(90deg,#71934B 0%,#FFC36B 100%);
-}
-#gameShell :is(#panel,.store-popover) .market-vip-copy small{
- color:#D6D8BF;font:600 11.5px/1.3 var(--gp-body);font-variant-numeric:tabular-nums;
-}
-#gameShell :is(#panel,.store-popover) .market-vip-upsell{
- grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
- padding:7px 10px;border:1.5px solid rgba(180,154,102,.46);border-radius:4px;
- background:rgba(20,38,32,.78);
-}
-#gameShell :is(#panel,.store-popover) .market-vip-upsell-copy{
- display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px;
- color:#F5D69A;font:600 11.5px/1.3 var(--gp-body);
-}
 
 /* Plant dock row-2 batch actions («Gieo cả thửa» + «Gieo cả vườn») */
 

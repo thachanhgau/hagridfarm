@@ -1,12 +1,12 @@
-import {asSlot,foldCards,shortNum} from "./bag-ui.mjs?v=27.1.31";
-import {DECOR_SLOTS,decorFacingFor} from "./decor-runtime.mjs?v=27.1.31";
-import {$,el,button,num,visualItemIcon,packTotal} from "./ui-utils.mjs?v=27.1.31";
-import {previewable} from "./art-preview.mjs?v=27.1.31";
-import {STORE_CATALOG,storeLock,storeVisible} from "./garden-store-catalog.mjs?v=27.1.31";
-import {pixelIcon,iconButton,ICONS} from "./pixel-icons.mjs?v=27.1.31";
-import {SPECIAL_COLLECTION,BOOK_TITLES,SEASON_LABELS} from "./special-products.mjs?v=27.1.31";
-import {BUNDLE_SIZES,bundlePercent,saleLeft,passTimeLeft} from "./premium-products.mjs?v=27.1.31";
-import {marketCards} from "./garden-market-ui.mjs?v=27.1.31";
+import {asSlot,foldCards,shortNum} from "./bag-ui.mjs?v=27.1.32";
+import {DECOR_SLOTS,decorFacingFor} from "./decor-runtime.mjs?v=27.1.32";
+import {$,el,button,num,visualItemIcon,packTotal} from "./ui-utils.mjs?v=27.1.32";
+import {previewable} from "./art-preview.mjs?v=27.1.32";
+import {STORE_CATALOG,storeLock,storeVisible} from "./garden-store-catalog.mjs?v=27.1.32";
+import {pixelIcon,iconButton,ICONS} from "./pixel-icons.mjs?v=27.1.32";
+import {SPECIAL_COLLECTION,BOOK_TITLES,SEASON_LABELS} from "./special-products.mjs?v=27.1.32";
+import {BUNDLE_SIZES,bundlePercent,saleLeft,passTimeLeft} from "./premium-products.mjs?v=27.1.32";
+import {marketCards} from "./garden-market-ui.mjs?v=27.1.32";
 
 const DECOR_COPY = Object.freeze({
  decor_pumpkin_lantern: "Ánh bí ngô ấm bên lối đi (hỗ trợ 2 góc đặt).",
@@ -26,7 +26,6 @@ const KIND_LABELS = Object.freeze({
 });
 const KIND_ICONS = Object.freeze({all: "more", seed: "seed", water: "water", food: "feed", boost: "boost", premium: "chest", decoration: "scenery", special: "trophy", festival: "festival", market: "coin", fry: ICONS.pond ? "pond" : "water", sapling: "seed"});
 const PASS_PERKS = Object.freeze({
- trade_pass: "Bán nông sản & sản vật mọi cấp tới 1.000.000 G/ngày · bỏ trần 100/loại.",
  sow_charm: "Gieo đồng loạt mọi thửa đất trống · tự chia đều khi chọn nhiều loại cây.",
 });
 // Level-500 P4: a premium item's unit, and what is in stock against its cap.
@@ -196,7 +195,7 @@ export function showStore({state,items,wallet,connected,onPurchase,onSell,onDeco
   subtabs.hidden=!subtabs.childElementCount;
 
   if(filter==="market"&&snap?.market){
-   cards.append(...marketCards({market:snap.market,inventory:snap.garden.progression.inventory,items,quantities:sellQuantities,busy:purchasing,level:state.level,onOpenVipStore:()=>{filter="premium";render();tabs.querySelector('[data-kind="premium"]')?.scrollIntoView({block:"nearest",inline:"center"});},onSell:async(goods,total,what)=>{
+   cards.append(...marketCards({market:snap.market,inventory:snap.garden.progression.inventory,items,quantities:sellQuantities,busy:purchasing,onSell:async(goods,total,what)=>{
     purchasing=true;notice.textContent="Đang xác nhận giao dịch…";render();
     try{await onSell(goods,total);notice.textContent=`Đã bán ${what}, nhận ${num(total)} Galleons.`;sellQuantities.clear();}
     catch(e){notice.textContent=e.message;}

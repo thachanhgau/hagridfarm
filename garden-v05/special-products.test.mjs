@@ -49,13 +49,13 @@ test('special products are decorations only, one each, in their own store group,
     assert.equal(item.collection, 'special');
     assert.deepEqual([item.quantity, item.dailyLimit], [1, 1]);
     // Festival pieces sell at any level, the Noel set (25.0 S7) from bậc Tận Sức, the rest from level 25.
-    assert.ok(item.price >= 900 && (item.season === 'xmas' && item.collection === 'special' ? item.level > 100 : item.season ? item.level === 1 : item.level >= 25), item.id);
+    assert.ok(item.price >= 180 && (item.season === 'xmas' && item.collection === 'special' ? item.level > 100 : item.season ? item.level === 1 : item.level >= 25), item.id);
     assert.match(item.description, /chỉ để trang trí/);
     for (const key of ['xp', 'reward', 'yield', 'galleonsBonus']) assert.equal(item[key], undefined);
   }
   // The six older store decorations and 25.0 Góc bếp at their 25.0 prices (§3), still sold below every special product.
   const older = STORE_CATALOG.filter(item => item.kind === 'decoration' && !item.collection);
-  assert.deepEqual(older.map(item => [item.id, item.price]), [['decor_pumpkin_lantern', 240], ['decor_broom_rack', 370], ['decor_cauldron', 560], ['decor_mandrake_planter', 770], ['decor_floating_candles', 1200], ['decor_vine_arch', 2100], ['ev_kitchen_corner', 1300]]);
+  assert.deepEqual(older.map(item => [item.id, item.price]), [['decor_pumpkin_lantern', 48], ['decor_broom_rack', 73], ['decor_cauldron', 110], ['decor_mandrake_planter', 150], ['decor_floating_candles', 240], ['decor_vine_arch', 420], ['ev_kitchen_corner', 260]]);
 });
 
 test('Halloween pieces sell only during the Halloween festival, to every level, priced above the regular ones', () => {
@@ -111,8 +111,8 @@ test('25.0 S7 Noel set: any level (owner 16/11/2026), sold with the Noel hearth 
   const {STORE_CATALOG, storeLock} = await import('./garden-store-catalog.mjs');
   const noel = STORE_CATALOG.filter(item => item.season === 'xmas' && item.collection === 'special');
   assert.deepEqual(noel.map(item => [item.id, item.level, item.price]), [
-    ['sp_xmas_firebolt', 120, 17800], ['sp_xmas_butterbeer', 160, 26000], ['sp_xmas_honeydukes', 200, 31500],
-    ['sp_xmas_invisibility_cloak', 260, 31200], ['sp_xmas_weasley_tree', 350, 50400], ['sp_xmas_yule_roses', 450, 72000]]);
+    ['sp_xmas_firebolt', 120, 3600], ['sp_xmas_butterbeer', 160, 5200], ['sp_xmas_honeydukes', 200, 6300],
+    ['sp_xmas_invisibility_cloak', 260, 6200], ['sp_xmas_weasley_tree', 350, 10100], ['sp_xmas_yule_roses', 450, 14400]]);
   const firebolt = noel[0];
   assert.equal(storeLock(firebolt, 500, '2026-11-05'), 'Mở bán 06/11');
   assert.equal(storeLock(firebolt, 500, '2026-11-06'), '');
@@ -128,12 +128,13 @@ test('25.0 S7 Noel set: any level (owner 16/11/2026), sold with the Noel hearth 
 
 test('Noel festival store: all 90 nx_/nh_ pieces at festival price (base × 4), level 1, with the Noel hearth until 31/12', async () => {
   const {FESTIVAL_PRODUCTS} = await import('./special-products.mjs');
-  const {STORE_CATALOG, storeLock, storeVisible} = await import('./garden-store-catalog.mjs');
+  const {STORE_CATALOG, storeLock, storePrice, storeVisible} = await import('./garden-store-catalog.mjs');
   const noel = STORE_CATALOG.filter(item => /^(nx|nh)_/.test(item.id));
   assert.equal(noel.length, 90);
   for (const item of noel) {
-    const base = FESTIVAL_PRODUCTS.find(row => row.id === item.id).price;
-    assert.deepEqual([item.collection, item.season, item.level, item.price], ['festival', 'xmas', 1, base * 4], item.id);
+    const row = FESTIVAL_PRODUCTS.find(one => one.id === item.id);
+    assert.deepEqual([item.collection, item.season, item.level, item.price], ['festival', 'xmas', 1, storePrice({...row, kind: 'decoration', collection: 'festival'}).price], item.id);
+    assert.ok(Math.abs(item.price - row.price * 4 / 5) <= 50, item.id);
     assert.match(item.description, /Chỉ bán trong mùa Giáng sinh \(tới 31\/12\)\.$/);
   }
   const shown = day => noel.filter(item => storeVisible(item, 1, day) && storeLock(item, 1, day) === '').length;
@@ -141,7 +142,7 @@ test('Noel festival store: all 90 nx_/nh_ pieces at festival price (base × 4), 
   for (const day of ['2026-11-05', '2027-01-01', '2027-11-30']) assert.equal(shown(day), 0, day);
   assert.equal(storeLock(noel[0], 1, '2027-06-01'), 'Mở bán 01/12');
   const prices = noel.map(item => item.price);
-  assert.deepEqual([Math.min(...prices), Math.max(...prices)], [7200, 30400]);
+  assert.deepEqual([Math.min(...prices), Math.max(...prices)], [1400, 6100]);
 });
 
 test('every festival decoration is drawn on the footprint it is sold with (big subjects 21/11/2026)', () => {

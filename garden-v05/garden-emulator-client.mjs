@@ -1,4 +1,4 @@
-import {packTotal} from './ui-utils.mjs?v=27.1.31';
+import {packTotal} from './ui-utils.mjs?v=27.1.32';
 const PROJECT='demo-hpvnn-garden', UID='garden-demo-member';
 // ?functionsPort=5002: a second Functions emulator beside the shared Firestore/Auth one (one per worktree).
 const PORT=/^\d{4,5}$/.test(new URLSearchParams(globalThis.location?.search||'').get('functionsPort')||'')?new URLSearchParams(globalThis.location.search).get('functionsPort'):'5001';
@@ -44,7 +44,7 @@ export function createGardenClient(transport){
   // «Chữa cháy» (extinguishHagridGarden): pay Galleons to put a fire out, own garden or the one being visited.
   fireOut:data=>queue(()=>transport('extinguishHagridGarden',{...data,requestId:requestId()})),
   // Quầy chợ bác Hagrid (sellHagridGardenCrops): {cropId: n} and the total the player saw; items null = the one-time xả kho.
-  sell:(items,expectedTotal)=>queue(()=>mutate('sellHagridGardenCrops',items?{items,expectedTotal}:{clearance:true,expectedTotal})),
+  sell:(items,expectedTotal)=>queue(()=>mutate('sellHagridGardenCrops',{items,expectedTotal})),
   // Thương hội (hagridTrade): the board or my offers is its own answer; post/accept/cancel reply with the new snapshot.
   tradeList:data=>queue(()=>transport('hagridTrade',{mode:'list',...data})),
   trade:(mode,fields)=>queue(()=>mutate('hagridTrade',{mode,...fields})),

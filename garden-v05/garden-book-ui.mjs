@@ -1,10 +1,10 @@
 // «Sổ Việc Rừng Cấm» (plan 24/12/2026 §4; server functions/games/garden-book-core.js): the tab «Sổ Việc» of the mission
 // dialog. The server owns every count, price and text; this draws snapshot.book and sends {action:'book', op, task|chapter}.
 // Loaded on the first snapshot that carries a book. The server's `swap` is drop + take in one: the tab has the two buttons.
-import {el, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.31';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.31';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.31';
-import {BOOK_ART, BOOK_ICONS} from './book-art.mjs?v=27.1.31';
+import {el, itemDisplayName, num, visualItemIcon} from './ui-utils.mjs?v=27.1.32';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.32';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.32';
+import {BOOK_ART, BOOK_ICONS} from './book-art.mjs?v=27.1.32';
 
 const CHAPTERS = 5, PER_CHAPTER = 10, ARM_MS = 6000;
 const SIZES = Object.freeze({nhe: 'Nhẹ', vua: 'Vừa', nang: 'Nặng'});
@@ -111,7 +111,7 @@ export const BOOK_GUIDE = Object.freeze([
  ['Mở quyển', 'Quyển 1 ở cấp 500, thêm 50 cấp một quyển.'],
  ['Một chương', '9 việc rồi tới trang vàng. Giữ tối đa 3 việc.'],
  ['Tiến độ', 'Tính từ lúc bấm «Nhận». Món giao lấy trong Kho.'],
- ['Bỏ việc', 'Mất tiến độ. Lần đầu mỗi ngày miễn phí, sau đó 10.000 Galleons.'],
- ['Nhờ bác Hagrid', 'Mỗi ngày một việc, 50.000 Galleons. Trừ trang vàng.'],
+ ['Bỏ việc', 'Mất tiến độ. Lần đầu mỗi ngày miễn phí, sau đó 2.000 Galleons.'],
+ ['Nhờ bác Hagrid', 'Mỗi ngày một việc, 10.000 Galleons. Trừ trang vàng.'],
  ['Xong quyển', '3 Nước suối thần, một món trang trí, một kỷ vật.'],
 ]);

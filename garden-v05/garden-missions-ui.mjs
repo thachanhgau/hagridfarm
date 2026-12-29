@@ -1,11 +1,11 @@
 // «Nhiệm vụ bác Hagrid» (owner decision 19/10/2026): the server's mission chain
 // (snapshot.missions, action claimMission). One mission at a time; from level 20
 // a chapter of three steps. Only with a wallet: the server checks every step.
-import {$,el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.31';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.31';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.31';
-import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.31';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.31';
+import {$,el,num,closeOnBackdrop} from './ui-utils.mjs?v=27.1.32';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.32';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.32';
+import {STORY_ART} from './story-keepsake-art.mjs?v=27.1.32';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.32';
 
 // «Truyện vườn bác Hagrid» (section 2, 22/11/2026): a story chapter carries Hagrid's letter (the server text opens with
 // «Con thân mến!» and ends «— Hagrid»; the parchment draws both itself) and, once claimed, a closing scene with the keepsake.
@@ -116,7 +116,7 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
   const action=m.claimable?iconButton('chest',`Nhận quà: ${m.reward.label}`,async()=>{const res=await claim(m.id);if(!res?.ok)return;
    if(res.reward.scene){notify(`Xong chương «${m.title}»: ${res.reward.label}`);render();showHagridLetter(storyScene(m.id,res.reward));return;}
    notify(`Xong nhiệm vụ «${m.title}»: ${res.reward.label}!`);render();},{text:'Nhận quà',class:'primary mission-claim','data-claim-mission':m.id}):null;
-  const skipCost=Number.isFinite(m.skipCost)&&m.skipCost>0?m.skipCost:(m.level>=30?100000:m.chapter?75000:50000);
+  const skipCost=Number.isFinite(m.skipCost)&&m.skipCost>0?m.skipCost:(m.level>=30?20000:m.chapter?15000:10000);
   const spendable=getSnapshot()?.wallet?.spendable;
   const shortG=Number.isFinite(spendable)&&spendable<skipCost;
   const armed=armedSkipId===m.id;

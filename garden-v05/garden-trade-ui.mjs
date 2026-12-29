@@ -2,9 +2,9 @@
 // members post offers from Kho — đổi đồ (items for items) or bán (items for Galleons). The server holds the
 // goods while an offer is open, checks every count and moves both sides in one transaction; this only draws.
 // One sheet: guild ledger strip + segmented Chợ · Của tôi · Hướng dẫn, visual exchange cards, «Treo món» composer.
-import {el,button,num,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=27.1.31';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.31';
-import {CROP,CREATURE} from './balance-data.mjs?v=27.1.31';
+import {el,button,num,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=27.1.32';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.32';
+import {CROP,CREATURE} from './balance-data.mjs?v=27.1.32';
 
 const TABS=[['board','Chợ','shop'],['mine','Của tôi','chest'],['guide','Hướng dẫn','book']];
 const BOARD_FILTERS=[['all','Tất cả'],['barter','Đổi đồ'],['sale','Bán G']];
@@ -160,7 +160,7 @@ export function tradeCell(t,{items,labels,block='',busy=false,onAccept,onCancel,
 }
 
 /** «Hướng dẫn»: the rules in full words, from the numbers the server sent (owner 18/11/2026). */
-export function tradeGuide({maxOpen=20,maxPrice=100000,fee=0.2}={}){
+export function tradeGuide({maxOpen=20,maxPrice=20000,fee=0.2}={}){
  const pct=Math.round(fee*100)+'%';
  const rows=[
   ['Điều kiện','Từ cấp 30 và đã gặt ít nhất một vụ nông sản. Người treo món và người nhận món đều cần đủ điều kiện này.'],
@@ -227,7 +227,7 @@ export function openTradeHall({client,snapshot,items,labels={},onChanged=()=>{},
 
  function emptyCard(isBoard,filtered){
   const pct=Math.round((info.fee??0.2)*100)+'%';
-  const maxP=num(info.maxPrice??100000);
+  const maxP=num(info.maxPrice??20000);
   const canPost=!info.gate&&!busy;
   const cta=filtered
    ? button('Hiện tất cả giao dịch',()=>{
@@ -302,7 +302,7 @@ export function openTradeHall({client,snapshot,items,labels={},onChanged=()=>{},
 }
 
 /** The create sheet: kind, goods picked from Kho with category filters, then wanted goods or Gringotts price receipt. */
-export function openTradeCreate({snapshot,items,labels={},maxPrice=100000,fee=0.2,onPost}){
+export function openTradeCreate({snapshot,items,labels={},maxPrice=20000,fee=0.2,onPost}){
  const {dialog,body,status}=sheet('tradeNewTitle','Treo món','is-composer');
  const garden=snapshot()?.garden,owned=khoEntries(garden),have=Object.fromEntries(owned);
  let kind='barter',khoFilter='all',price=0;const give=new Map(),want=new Map();
