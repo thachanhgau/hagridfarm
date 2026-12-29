@@ -5,14 +5,14 @@ import {TAN_SUC_LEVEL} from "./balance-data.mjs?v=27.1.32";
 import {PREMIUM_PRODUCTS} from "./premium-products.mjs?v=27.1.32";
 export const CATALOG_VERSION="garden-2026-11-28-orchard-overhaul";
 // Big update 25.0 §3 (owner 04/11/2026): prices below are the 24.x base; the store sells at base × min(8, 3 + level / 50),
-// festival goods × 4, rounded to 1 G under 100, 10 G under 1,000, else 100 G. Seeds and water up to level 24 keep their
-// price; level-250 weekly passes keep their fixed price; event gifts are never sold. Same rule as HPVN functions/games/garden-wallet-catalog.js storePrice.
-// Kỷ Nguyên Mới (01/01/2027): decorations and the crop charms cost a fifth; feed, water and growth items keep their price.
-const FIFTH_IDS=new Set(["spring_rain","felix_felicis","fairy_dew","singing_shell"]);
-const inFifths=item=>item.kind==="decoration"||FIFTH_IDS.has(item.id);
+// festival goods × 4, rounded to 1 G under 100, 10 G under 1,000, else 100 G. Seeds and water up to level 24 stay at
+// their base; level-250 weekly passes keep their fixed price; event gifts are never sold. Same rule as HPVN functions/games/garden-wallet-catalog.js storePrice.
+// Kỷ Nguyên Mới (29/12/2026): then everything costs a fifth, 1 G at least; warm nests and passes are written in new Galleons.
 export const storePrice=item=>{
- if(item.reward||item.kind==="pass"||((item.kind==="seed"||item.kind==="water")&&item.level<=24))return item;
- const raw=(item.collection==="festival"?item.price*4:item.price*Math.min(400,150+item.level)/50)/(inFifths(item)?5:1),step=raw<100?1:raw<1000?10:100;
+ if(item.reward||item.kind==="pass")return item;
+ const early=(item.kind==="seed"||item.kind==="water")&&item.level<=24;
+ const old=early?item.price:item.collection==="festival"?item.price*4:item.price*Math.min(400,150+item.level)/50;
+ const raw=item.kind==="nest"?old:old/5,step=raw<100?1:raw<1000?10:100;
  return Object.freeze({...item,price:Math.max(1,Math.round(raw/step)*step)});
 };
 export const STORE_CATALOG=Object.freeze([
