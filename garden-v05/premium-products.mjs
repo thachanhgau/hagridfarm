@@ -13,7 +13,7 @@ const ROWS = [
 const NEST_LEVELS = [10,22,38,54,70,86];
 const PASS_DURATION_DAYS = 7;
 const PASS_ROWS = [
- ["sow_charm","Bùa chăm vườn huyền thoại",250,40000,PASS_DURATION_DAYS,
+ ["sow_charm","Bùa chăm vườn huyền thoại",250,5000,PASS_DURATION_DAYS,
   "Hiệu lực 7 ngày: mở khóa «Gieo cả vườn» — chọn 1 hoặc nhiều loại nông sản, tự chia đều và trồng cùng lúc lên toàn bộ các thửa đất trống."],
 ];
 export const PREMIUM_PRODUCTS = Object.freeze([

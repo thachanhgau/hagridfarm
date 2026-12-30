@@ -2,10 +2,10 @@
 // one segmented row, rows as separate cells. «Đất mệt» numbers mirror HPVN functions/games/garden-soil-core.js (HPVN
 // test garden-soil-guide.test.js keeps them equal); «Ấn kỷ vật» and «Dùng ngay» rows come from the server view
 // (snapshot.keepsakes, garden-keepsake-core), so their numbers live on the server only.
-import {el,closeOnBackdrop,itemDisplayName,num} from './ui-utils.mjs?v=27.1.32';
-import {iconButton} from './pixel-icons.mjs?v=27.1.32';
-import {DB} from './balance-data.mjs?v=27.1.32';
-import {STORE_CATALOG} from './garden-store-catalog.mjs?v=27.1.32';
+import {el,closeOnBackdrop,itemDisplayName,num} from './ui-utils.mjs?v=27.1.33';
+import {iconButton} from './pixel-icons.mjs?v=27.1.33';
+import {DB} from './balance-data.mjs?v=27.1.33';
+import {STORE_CATALOG} from './garden-store-catalog.mjs?v=27.1.33';
 
 export const SOIL_GUIDE = Object.freeze({level: 160, cellsPerRun: 9, tiredFrom: 3, step: 25, floor: 50});
 
@@ -27,7 +27,7 @@ function soilTab() {
   rows(['Cách làm đất hồi lại', 'Kết quả'], [
    ['Trồng một họ cây khác (lá, củ, hoa, thảo dược, quả)', 'Đất tính lại từ đầu ngay ở lần thu hoạch đó'],
    ['Bón Phân bón trăng đóng gói (1 gói)', `Lùi lại một vụ (${g.cellsPerRun} ô thu hoạch), mỗi thửa một lần mỗi ngày, tính theo giờ Việt Nam`],
-   ['Kỹ năng «Xới đất» của Nhím quậy', 'Đất tính lại từ đầu'],
+   ['Kỹ năng «Xới đất» của Nhím quậy', 'Mọi thửa đất mệt tính lại từ đầu'],
   ]),
   el('p', {text: `Nhãn «Thu −${g.step}%» trên hạt giống cho biết: nếu gieo kín thửa bằng hạt đó, những ô thu hoạch cuối sẽ bị giảm bao nhiêu.`}),
   el('p', {text: 'Cây khác loài nhưng cùng họ vẫn tính chung một chuỗi. Khi Bác Hagrid trông vườn giúp, đất không mệt. Nút «Bón phân trăng» chỉ hiện ở thửa đang mệt. Ấn kỷ vật của Nhím quậy và Bê trăng làm đất hồi nhanh hơn.'}),

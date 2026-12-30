@@ -3,8 +3,8 @@
 // sales up to 90% on any item, owner 10/11/2026), Bảng giá (price, on sale, limits of every store item), Quầy chợ (unlock level, caps, buying
 // prices), Tặng đồ (store goods into one member's garden) and Đốt vườn (owner 01/11/2026: set a member's garden on
 // fire, picture only or burning the crops, for minutes, hours or days; garden-fire-core on the server) and Quyền HPH (owner 09/11/2026: jump a garden up to a level; take every decoration free). An empty box means the code value, shown as its hint.
-import {$,el,num,button} from './ui-utils.mjs?v=27.1.32';
-import {iconButton} from './pixel-icons.mjs?v=27.1.32';
+import {$,el,num,button} from './ui-utils.mjs?v=27.1.33';
+import {iconButton} from './pixel-icons.mjs?v=27.1.33';
 
 const SCOPE_LABELS = Object.freeze({all:'Món có sale định kỳ',store:'Cả cửa hàng',crop:'Vật phẩm cây',creature:'Vật phẩm sinh vật, Ổ ấm',festival:'Đồ lễ hội',special:'Sản phẩm đặc biệt',items:'Chọn món'});
 const WEEKDAYS = ['CN','T2','T3','T4','T5','T6','T7'];
@@ -14,7 +14,7 @@ const FIRE_UNITS = [['m','Phút',1],['h','Giờ',60],['d','Ngày',1440]];
 const GROUPS = [['seed','Hạt giống',i=>i.kind==='seed'],['supply','Vật tư',i=>['water','food','boost','spring'].includes(i.kind)],['premium','Cao cấp',i=>['premium','nest','pass'].includes(i.kind)],
  ['decor','Trang trí',i=>i.kind==='decoration'&&!i.collection],['special','Đặc biệt',i=>i.collection==='special'],['festival','Lễ hội',i=>i.collection==='festival']];
 const ITEM_FIELDS = [['price','Giá (G)'],['dailyLimit','Mua/ngày'],['stockCap','Trữ tối đa'],['usesPerDay','Dùng/ngày']];
-const MARKET_FIELDS = [['level','Mở từ cấp'],['dailyCap','Trần G/ngày'],['perCropDaily','Mỗi loại/ngày'],['premiumCap','Trần hàng giá cao/ngày'],['premiumCapMaster','Trần khi có Bậc thầy']];
+const MARKET_FIELDS = [['level','Mở từ cấp'],['weekCap','Trần G/tuần'],['goodWeekly','Nông sản giá ngon/tuần'],['produceWeekly','Sản vật giá ngon/tuần'],['perCropDaily','Mỗi loại cá/ngày']];
 const fold = text => String(text||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d');
 // Vietnam time typed as DD/MM/YYYY HH:mm (24 h): datetime-local followed the device locale and showed AM/PM.
 export const toLocal = ms => {if(!Number.isFinite(ms))return "";const d=new Date(ms+7*3600000),p=n=>String(n).padStart(2,'0');return `${p(d.getUTCDate())}/${p(d.getUTCMonth()+1)}/${d.getUTCFullYear()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;};
@@ -78,7 +78,7 @@ export function createSaleAcp({call,notify}){
   return [el('fieldset',{class:'acp-sale acp-compact'},MARKET_FIELDS.map(([key,label])=>numField(label,m.defaults[key],draft.market[key],value=>set(key,value)))),
    el('p',{class:'sheet-label',text:'Giá thu mua mỗi nông sản (G)'}),
    el('fieldset',{class:'acp-sale acp-compact'},m.crops.map(crop=>numField(crop.label,m.prices[crop.id],draft.market.prices[crop.id],value=>price('prices',crop.id,value)))),
-   ...(Array.isArray(m.produce)&&m.producePrices?[el('p',{class:'sheet-label',text:'Sản vật sinh vật · hàng giá cao (G, ×2 khi vui)'}),
+   ...(Array.isArray(m.produce)&&m.producePrices?[el('p',{class:'sheet-label',text:'Sản vật sinh vật (G, ×2 khi vui)'}),
     el('fieldset',{class:'acp-sale acp-compact'},m.produce.map(row=>numField(row.label,m.producePrices[row.id],draft.market.producePrices?.[row.id],value=>price('producePrices',row.id,value))))]:[])];
  }
  function giftTab(){

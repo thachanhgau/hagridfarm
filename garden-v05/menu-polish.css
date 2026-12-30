@@ -475,6 +475,7 @@ html,body{font-family:var(--gp-body)}
 
 /* Quầy chợ (Market): sleek single-row desktop sell bar, crisp two-row phone bar */
 #gameShell .store-popover .market-day{
+ display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;
  padding:7px 10px;border:1.5px solid rgba(180,154,102,.32);border-radius:4px;
  background:rgba(20,38,32,.86);color:#D6D8BF;font:600 12px/1.35 var(--gp-body);
  font-variant-numeric:tabular-nums;

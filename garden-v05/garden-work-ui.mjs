@@ -1,10 +1,10 @@
 // Level-500 roadmap P5 (§11): «Việc của bác Hagrid» — Đơn hàng (snapshot.orders, action deliverOrder),
 // Thông thạo cây (snapshot.mastery) and Cúp Nhà (snapshot.houseCup). Only with a wallet: the server
 // draws the orders, counts the mastery and the cup; this panel shows them.
-import {$,el,num,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=27.1.32';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.32';
-import {slot,fillBar,needSlots,giftSlots,trade} from './bag-ui.mjs?v=27.1.32';
-import {CROP,CREATURE} from './balance-data.mjs?v=27.1.32';
+import {$,el,num,visualItemIcon,FEED_CREATURE_MAP,closeOnBackdrop} from './ui-utils.mjs?v=27.1.33';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.33';
+import {slot,fillBar,needSlots,giftSlots,trade} from './bag-ui.mjs?v=27.1.33';
+import {CROP,CREATURE} from './balance-data.mjs?v=27.1.33';
 
 const CRAFTED = Object.freeze({insects:'Côn trùng',fish:'Cá nhỏ',goldfish:'Cá vàng',elf_hat:'Nón len gia tinh',elf_sock:'Vớ len gia tinh'}); // = mobile-game labels
 const labelOf = id => CROP[id]?.label || (id.startsWith('produce_') ? CREATURE[id.slice(8)]?.produce : null) || CRAFTED[id]
@@ -113,7 +113,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
  let cupKit=null,cupList=null,cupAt=0,cupSide='all';
  const cupChanged=()=>{if(dialog.open&&tab==='cup')render();};
  function loadCup(){
-  if(!cupKit)import('./garden-cup-ui.mjs?v=27.1.32').then(m=>{cupKit=m;cupChanged();}).catch(()=>{});
+  if(!cupKit)import('./garden-cup-ui.mjs?v=27.1.33').then(m=>{cupKit=m;cupChanged();}).catch(()=>{});
   if(!cupGardens||Date.now()-cupAt<CUP_FRESH_MS)return;
   cupAt=Date.now();
   Promise.resolve(cupGardens()).then(list=>{if(list){cupList=list;cupChanged();}}).catch(()=>{cupAt=0;});
@@ -139,6 +139,7 @@ export function createHagridWork({getSnapshot,deliver,challenge,setFrame,items,n
    champion?el('p',{class:'cup-last'},[pixelIcon('trophy',1),el('span',{text:`Tuần trước: ${champion.label} vô địch, ${num(champion.points)} điểm`})]):null,
    won?el('p',{class:'meta',text:`Nhà con thắng tuần ${view.lastResult.weekKey.slice(8)}/${view.lastResult.weekKey.slice(5,7)}: đã mở khung Cúp Nhà.`}):null,
    view.rewardMin==null?null:el('p',{class:'meta',text:`Khung Cúp Nhà: Nhà vô địch, góp từ ${num(view.rewardMin)} điểm`}),
+   view.prize?el('p',{class:'meta',text:`Nhà thắng tuần chia ${num(view.prize.pool)} G theo điểm, mỗi người tối đa ${num(view.prize.member)} G`}):null,
    ...frames(snap,['cup','pumpkin','guest','xmas']), // one «Khung Floo» grid for the tab
   ].filter(Boolean);
  }

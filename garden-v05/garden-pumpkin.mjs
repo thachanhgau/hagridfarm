@@ -1,10 +1,10 @@
 // Mở rộng 2 phần B «Bí rợ bự chảng» (HPVN docs/garden/expansion-2-plan.md §3, server functions/games/garden-pumpkin-core.js).
 // The server owns the week, every kilogram, the cracks, the board and the prizes; the game draws snapshot.pumpkin and
 // sends {action:'pumpkin', care, item?, target?}. «Đuổi ma lùm» is Part A's throw on the gnome sitting on the patch.
-import {el,num,closeOnBackdrop,itemDisplayName,visualItemIcon} from './ui-utils.mjs?v=27.1.32';
-import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.32';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.32';
-import {PUMPKIN_BED} from './garden-pumpkin-yard.mjs?v=27.1.32';
+import {el,num,closeOnBackdrop,itemDisplayName,visualItemIcon} from './ui-utils.mjs?v=27.1.33';
+import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.33';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.33';
+import {PUMPKIN_BED} from './garden-pumpkin-yard.mjs?v=27.1.33';
 
 const DAY = 86_400_000;
 // Dedicated «Vườn Bí Rợ» bay west of Hagrid's hut (garden-growth PUMPKIN_BAY, cols −10.5…−5.5 × rows 2.5…8.5):
@@ -199,7 +199,7 @@ function guideTab(view) {
   ['Bón', 'Mỗi ngày một lần, tốn 1 sản phẩm thu từ thú (không nhận đồ mua ở tiệm), bí nặng thêm 10 tới 16 kg.'],
   ['Bỏ ngày', 'Bỏ trọn một ngày không chăm thì bí sụt một phần mười cân. Bỏ hai ngày liền thì bí nứt và cân đứng yên tới hết tuần.'],
   ['Cân bí', '20 giờ Chủ nhật cân bí, cân đóng băng. Bảng cân bí chung toàn diễn đàn; bằng cân thì ai đạt cân đó sớm hơn đứng trên. Cần cấp vườn 30 và tài khoản đủ tuổi.'],
-  ['Phần thưởng', 'Sau giờ cân, mở hộp bí và bấm «Nhận thưởng tuần đã cân»: ai có bí nhận số trái bí ngô bằng cân chia 50 (tối đa 8). Hạng nhất, nhì, ba nhận thêm cúp vàng, bạc, đồng của tuần và khung Floo «Bí rợ bự chảng» (một lần). Nút thưởng còn tới giờ cân tuần sau.'],
+  ['Phần thưởng', 'Sau giờ cân, mở hộp bí và bấm «Nhận thưởng tuần đã cân»: ai có bí nhận số trái bí ngô bằng cân chia 50 (tối đa 8). Hạng nhất, nhì, ba nhận thêm cúp vàng, bạc, đồng của tuần và khung Floo «Bí rợ bự chảng» (một lần), với 7, 4, 2 ngày Bùa chăm vườn huyền thoại để «Gieo cả vườn». Ngoài hạng ba mà ngày nào cũng chăm từ thứ Hai tới Chủ nhật thì được 1 ngày. Nút thưởng còn tới giờ cân tuần sau.'],
   ['Khung Floo', 'Đã có khung thì bấm «Đeo khung Floo» ngay trong hộp bí để đeo trên Mạng Floo; bấm lại để tháo.'],
   ['Cổ vũ', 'Bấm «Cổ vũ» khi ghé vườn bạn hoặc ngay trên Bảng cân bí tuần này, mỗi trái bí một lần mỗi ngày. Cổ vũ chỉ đếm lượt, không cộng cân.'],
  ])];
@@ -259,12 +259,12 @@ export function openPumpkin(opts, tab = 'care') {
  dialog.showModal();
 }
 
-/** receipt.pumpkin as a toast: a care's gain, a cheer, or the week's prize (pumpkins, cup, frame). */
+/** receipt.pumpkin as a toast: a care's gain, a cheer, or the week's prize (pumpkins, cup, frame, days of the sowing pass). */
 export function pumpkinReceiptText(r) {
  if (!r) return '';
  if (r.care === 'plant') return `Đã gieo hạt bí · ${kgText(r.kg)}`;
  if (r.care === 'cheer') return `Đã cổ vũ · bí có ${r.cheers} lượt cổ vũ`;
  if (r.care) return `${CARE_LABEL[r.care] || r.care} · +${kgText(r.gain)} · bí nặng ${kgText(r.kg)}`;
- return [`Hạng ${r.rank} · ${kgText(r.kg)}`, r.pumpkins && `+${r.pumpkins} trái bí ngô`, r.cup && CUP_LABEL[r.rank - 1], r.frame && 'khung Floo «Bí rợ bự chảng»']
+ return [`Hạng ${r.rank} · ${kgText(r.kg)}`, r.pumpkins && `+${r.pumpkins} trái bí ngô`, r.cup && CUP_LABEL[r.rank - 1], r.frame && 'khung Floo «Bí rợ bự chảng»', r.sowDays && `${r.sowDays} ngày Bùa chăm vườn huyền thoại`]
   .filter(Boolean).join(' · ');
 }

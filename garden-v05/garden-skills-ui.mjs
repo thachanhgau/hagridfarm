@@ -2,7 +2,7 @@
 // ready skill, Kneazle «Mắt tinh»), what a skill can be used on, and the passive skills that ran between snapshots.
 // The server keeps every number; this module only reads snapshot.skills, .duty, .soil. mobile-game loads it after the
 // first wallet accept; the «Chăm bé» row is garden-skills-card.
-import * as E from './progression-engine.mjs?v=27.1.32';
+import * as E from './progression-engine.mjs?v=27.1.33';
 
 const HOUR=3600000,DAY=24*HOUR,SOON=3*HOUR;
 const label=sp=>E.CREATURE[sp]?.label||sp;
@@ -33,11 +33,12 @@ export function skillTargets(species,snap,now=Date.now()){
  const ripe=crops=>crops.some(e=>mature(e,t)),growing=crops=>crops.some(e=>!mature(e,t));
  const duty=snap.duty||{};
  if(species==='puffskein')return plots.filter(([,c])=>ripe(c)).map(([i])=>i);
- if(species==='bowtruckle'||species==='mooncalf')return plots.filter(([,c])=>growing(c)).map(([i])=>i);
+ // These three work on the whole garden (owner 30/12/2026).
+ if(species==='bowtruckle'||species==='mooncalf')return plots.some(([,c])=>growing(c))?null:[];
  if(species==='niffler')return plots.map(([i])=>i);
  if(species==='dragon')return [...new Set([...(duty.dead||[]).map(d=>d.plot),...(duty.gnomes||[]).map(g=>g.plot)])].sort((a,b)=>a-b);
  // Nhím quậy: tired now, or tired at the next harvest (soilView lists seeds only then) — garden-skill-core knarl takes both.
- if(species==='knarl')return (snap.soil||[]).flatMap((s,i)=>s&&(s.tired<1||Object.keys(s.seeds||{}).length)?[i]:[]);
+ if(species==='knarl')return (snap.soil||[]).some(s=>s&&(s.tired<1||Object.keys(s.seeds||{}).length))?null:[];
  if(species==='unicorn'){
   const sick=duty.on?(duty.sick||[]).map(s=>s.species):[];
   const rank=skillOf(snap,'unicorn')?.rank||0;

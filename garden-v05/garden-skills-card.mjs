@@ -1,11 +1,11 @@
 // Season 2 «Tài năng sinh vật» (26.0): the skill rows inside «Chăm bé» and the receipt line. garden-mood-ui imports it,
 // so it loads on the first «Chăm bé» tap; the startup part (marks, passive lines) is garden-skills-ui.
-import {el,button} from './ui-utils.mjs?v=27.1.32';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.32';
-import * as E from './progression-engine.mjs?v=27.1.32';
-import {skillOf,isReady,skillTargets,kneazleMarks,mooncalfOpen} from './garden-skills-ui.mjs?v=27.1.32';
-import {MER_FAIRY_SKILLS} from './mer-fairy-art.mjs?v=27.1.32';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.32';
+import {el,button} from './ui-utils.mjs?v=27.1.33';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.33';
+import * as E from './progression-engine.mjs?v=27.1.33';
+import {skillOf,isReady,skillTargets,kneazleMarks,mooncalfOpen} from './garden-skills-ui.mjs?v=27.1.33';
+import {MER_FAIRY_SKILLS} from './mer-fairy-art.mjs?v=27.1.33';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.33';
 
 // Atlas order = Codex brief docs/codex-briefs/skills-s2.md (balance order): 6 × 3 cells of 64 px.
 export const SKILL_ORDER=Object.freeze(['puffskein','bowtruckle','niffler','mooncalf','kneazle','diricawl','fwooper','hippogriff','thestral','unicorn','three-headed-dog','dragon','grindylow','crup','knarl','salamander','kappa','porlock']);
@@ -19,10 +19,10 @@ const WHAT=Object.freeze({
   'Gặt tới 3 thửa chín một lượt và trả 3 hạt bất kỳ đã mở.',
  ],
  bowtruckle:[
-  'Cây trong 1 thửa đang lớn chín sớm 10% thời gian còn lại (ít nhất 15 phút).',
-  'Cây trong 1 thửa đang lớn chín sớm 10% thời gian còn lại (ít nhất 15 phút).',
-  'Rút ngắn 22% (ít nhất 30 phút) cho tới 2 thửa đang lớn.',
-  'Rút ngắn 35% (ít nhất 45 phút) cho tới 4 thửa + rút 10% cây ăn quả.',
+  'Mọi cây đang lớn trong vườn chín sớm 3% thời gian còn lại.',
+  'Mọi cây đang lớn trong vườn chín sớm 5% thời gian còn lại.',
+  'Mọi cây đang lớn trong vườn chín sớm 8% thời gian còn lại.',
+  'Mọi cây đang lớn trong vườn chín sớm 10% thời gian còn lại, thêm 10% cho cây ăn quả.',
  ],
  niffler:[
   'Đào 1 thửa được 3–8 Nước, 10% thêm 1 hạt, 2% thêm 1 Nước phép (1/tuần).',
@@ -31,10 +31,10 @@ const WHAT=Object.freeze({
   'Đào được 18–30 Nước, 45% thêm 2 hạt, 12% thêm Nước phép (tối đa 3/tuần).',
  ],
  mooncalf:[
-  'Từ 18:00–06:00: 1 thửa chín sớm 20% thời gian còn lại (ít nhất 30 phút).',
-  'Từ 18:00–06:00: 1 thửa chín sớm 20% thời gian còn lại (ít nhất 30 phút).',
-  'Từ 16:00–08:00: tới 2 thửa chín sớm 32% (ít nhất 45 phút).',
-  'Mọi giờ trong ngày: tới 4 thửa chín sớm 45% (ít nhất 60 phút).',
+  'Từ 18:00–06:00: mọi cây đang lớn chín sớm 5% thời gian còn lại.',
+  'Từ 18:00–06:00: mọi cây đang lớn chín sớm 8% thời gian còn lại.',
+  'Từ 16:00–08:00: mọi cây đang lớn chín sớm 10% thời gian còn lại.',
+  'Mọi giờ trong ngày: mọi cây đang lớn chín sớm 12% thời gian còn lại.',
  ],
  kneazle:['Bản đồ đánh dấu thửa chín, bé ăn xong, cây sắp héo, bé sắp ốm.','Bản đồ đánh dấu thửa chín, bé ăn xong, cây sắp héo, bé sắp ốm, kèm danh sách việc cần làm.'],
  diricawl:['Lúc con vắng nhà, bé tự gặt thửa đã chín quá 2 giờ để cây không héo (không gieo lại).'],
@@ -67,10 +67,10 @@ const WHAT=Object.freeze({
  grindylow:['Hồ không bao giờ đục. Cá chín tự vào kho lúc vắng nhà.','Hồ luôn trong, cá chín tự vào kho, câu cá dễ trúng gấp đôi và tự thả cá chép con mỗi ngày.'],
  crup:['Ma lùm vừa định cắn cây là bé đớp ngay.'],
  knarl:[
-  'Xới 1 thửa đất bạc màu để thu hoạch đủ trở lại.',
-  'Xới 1 thửa đất bạc màu để thu hoạch đủ trở lại.',
-  'Xới tươi tới 2 thửa đất mệt cùng lúc.',
-  'Xới tươi tới 4 thửa đất mệt + tặng 5 Nước cho mỗi thửa.',
+  'Xới mọi thửa đất mệt trong vườn để thu hoạch đủ trở lại.',
+  'Xới mọi thửa đất mệt trong vườn để thu hoạch đủ trở lại.',
+  'Xới mọi thửa đất mệt trong vườn để thu hoạch đủ trở lại.',
+  'Xới mọi thửa đất mệt trong vườn + tặng 5 Nước cho mỗi thửa.',
  ],
  salamander:['Vườn cháy: giữ an toàn nhiều thửa. Tuần sương giá: cây 8 giờ không chậm lớn.'],
  kappa:['Tuần hạn hán: cây 3 giờ chỉ tốn 1 Nước/ô.','Tuần hạn hán: gieo cây 3 giờ không tốn Nước.'],
@@ -107,7 +107,7 @@ export const WHY=Object.freeze({'skills-off':'Kỹ năng đang tạm tắt','fle
 const RANK=['Chưa mở','Bậc 1','Bậc 2','Bậc 3 · Tinh thông','Bậc 4 · Huyền thoại'];
 const NEXT=['Mở khi bé trưởng thành và gắn kết cấp 3','Lên bậc 2 khi gắn kết cấp 5 và thuộc đủ 3 trò','Lên bậc 3 Tinh thông khi vườn cấp 500 + gắn kết cấp 6 (hoặc cấp 1.000)','Lên bậc 4 Huyền thoại khi vườn cấp 1.000 + gắn kết cấp 9',''];
 const NORBERT_NEXT=['','Dạy 3 bài trò để lên Bậc 2 (50% tốc độ · 2 lượt)','Dạy đủ 9 bài trò để lên Bậc 3 (75% tốc độ · 3 lượt)',''];
-const NONE=Object.freeze({puffskein:'Chưa có thửa chín',bowtruckle:'Chưa có thửa đang lớn',mooncalf:'Chưa có thửa đang lớn',dragon:'Không có thửa cần dọn',knarl:'Không có thửa bạc màu',unicorn:'Không có bé ốm'});
+const NONE=Object.freeze({puffskein:'Chưa có thửa chín',bowtruckle:'Chưa có cây đang lớn',mooncalf:'Chưa có cây đang lớn',dragon:'Không có thửa cần dọn',knarl:'Không có thửa đất mệt',unicorn:'Không có bé ốm'});
 const DUTY_ONLY=Object.freeze(['diricawl','thestral','three-headed-dog','dragon']);
 const vnHour=t=>new Date(t+7*3600000).getUTCHours();
 const label=sp=>E.CREATURE[sp]?.label||sp;
@@ -188,13 +188,13 @@ export function skillText(r){
  const who=r.species==='norbert'?'Norbert':label(r.species),plot=Number.isInteger(r.plotIndex)?`thửa ${r.plotIndex+1}`:'',crop=id=>E.CROP[id]?.label||id;
  const text={
   puffskein:()=>`${who} gặt ${plot}${r.extraPlots?.length?` (+${r.extraPlots.length} thửa)`:''} (${r.crops} cây)${r.seed?`, nhả lại ${r.seedQty||1} hạt ${crop(r.seed)}`:''}`,
-  bowtruckle:()=>`${who} giúp ${plot}${r.extraPlots?.length?` (+${r.extraPlots.length} thửa)`:''}: ${r.crops} cây chín sớm tới ${span(r.cutMs)}`,
+  bowtruckle:()=>`${who} giúp ${r.plots} thửa: ${r.crops} cây chín sớm tới ${span(r.cutMs)}`,
   niffler:()=>`${who} đào ${plot}: +${r.water} Nước${r.seed?`, thêm hạt ${crop(r.seed)}`:''}${r.boost?', 1 lọ Nước phép':''}`,
   fwooper:()=>{const up=r.cheered.length-(r.capped?.length||0);return `${who} hát: ${up} bé thêm ${r.gain} tâm trạng${r.lifted?.length?` (${r.lifted.length} bé buồn thêm ${r.gain*2})`:''}${r.capped?.length?`, ${r.capped.length} bé không lên (chưa ăn món thích hoặc đã đầy)`:''}`;},
   hippogriff:()=>`${who} chở về +${r.water} Nước${r.mealsSped?`, rút 15% cho ${r.mealsSped} bữa ăn`:''}`,
   unicorn:()=>`${r.cured?`${who} chữa khỏi ${label(r.target)}`:label(r.target)}${r.gain?`, thêm ${r.gain} tâm trạng`:''}${r.healedSoil?`, hồi sức ${r.healedSoil} thửa đất`:''}`,
   dragon:()=>`${who} dọn ${plot}${r.extraCleared?` (+${r.extraCleared} thửa)`:''}${r.gnome?': ma lùm chạy mất':`: thiêu ${r.cleared} ô cây khô`}`,
-  knarl:()=>`${who} xới ${plot}${r.healedPlots>1?` (tổng ${r.healedPlots} thửa)`:''}: đất hết bạc màu${r.water?`, +${r.water} Nước`:''}`,
+  knarl:()=>`${who} xới ${r.healedPlots} thửa: đất hết mệt${r.water?`, +${r.water} Nước`:''}`,
   merfolk:()=>{const got=Object.values(r.items||{}).reduce((a,b)=>a+b,0),bits=[r.lots?`vớt ${r.lots} ô cá chép`:'',r.cells?`gặt ${r.cells} ô Ruộng nước`:''].filter(Boolean);
    return `${who} hát${bits.length?': '+bits.join(', '):''}${got?`, +${got} vào kho`:''}${r.cleaned?', hồ trong lại':''}${r.fed?.length?`, ${r.fed.length} bé xong bữa`:''}${r.goldfishSped?`, cá vàng nhanh 20%`:''}${r.craftsDone?`, xong ${r.craftsDone} mẻ chế biến`:''}`;},
   fairy:()=>`${who} rắc bụi tiên: ${r.crops} cây chín ngay${r.trees?`, ${r.trees} cây ăn quả chín`:''}${r.soil?`, ${r.soil} thửa hồi sức`:''}${r.pondBeds?`, ${r.pondBeds} ô cây nước chín`:''}${r.buildsSped?`, công trình nhanh 20%`:''}`,
