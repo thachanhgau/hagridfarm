@@ -1,6 +1,5 @@
-import {el,button,num,visualItemIcon} from "./ui-utils.mjs?v=27.1.33";
+import {el,button,num,visualItemIcon,itemDisplayName} from "./ui-utils.mjs?v=27.1.33";
 import {pixelIcon,iconButton} from "./pixel-icons.mjs?v=27.1.33";
-import {CROP,CREATURE} from "./balance-data.mjs?v=27.1.33";
 import {asSlot,shortNum} from "./bag-ui.mjs?v=27.1.33";
 
 // Quầy chợ bác Hagrid (owner 26/10/2026; rules on the HPVN server, functions/games/garden-market-core.js):
@@ -9,7 +8,6 @@ import {asSlot,shortNum} from "./bag-ui.mjs?v=27.1.33";
 // tier, ×2 while the creature is happy), everything after them `rest` (1 G unless listed), with no limit on pieces. Pond fish
 // (`dayIds`) keep `perCropDaily` of a kind a day at one price. The server sends every number; this only draws the cards.
 const TIER=["","Tập sự","Thạo nghề","Bậc thầy"];
-const labelOf=id=>id.startsWith("produce_")?CREATURE[id.slice(8)]?.produce||id:CROP[id]?.label||id;
 export function marketCards({market,inventory,items,quantities,busy,onSell}){
  if(!market.open)return [el("p",{class:"empty",text:`Quầy chợ bác Hagrid mở từ cấp ${market.unlockLevel}. Lên cấp rồi mang nông sản tới bán lấy Galleons.`})];
  const q=market.quality,week=market.week,left=pool=>Math.max(0,week[pool].cap-week[pool].used),room=Math.max(0,week.cap-week.earned);
@@ -22,7 +20,7 @@ export function marketCards({market,inventory,items,quantities,busy,onSell}){
  }).sort((a,b)=>b.now-a.now);
  if(!goods.length)return [...headerRows,el("p",{class:"empty",text:"Kho chưa có gì để bán."})];
  return [...headerRows,...goods.map(({id,day,good,price,rest,now})=>{
-  const label=labelOf(id),have=inventory[id];
+  const label=itemDisplayName(id),have=inventory[id];
   const dayLeft=day?Math.max(0,market.perCropDaily-(market.sold?.[id]||0)):Infinity;
   const grade=now!==price?"":id.startsWith("produce_")?(q.happy.includes(id.slice(8))?"Bé vui ×2":""):q.tiers[id]?`${TIER[q.tiers[id]]} ×${price/market.prices[id]}`:"";
   const worth=n=>Math.min(n,good)*price+Math.max(0,n-good)*rest;
