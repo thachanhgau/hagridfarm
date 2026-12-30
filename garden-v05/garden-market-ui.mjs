@@ -1,6 +1,6 @@
-import {el,button,num,visualItemIcon,itemDisplayName} from "./ui-utils.mjs?v=27.1.33";
-import {pixelIcon,iconButton} from "./pixel-icons.mjs?v=27.1.33";
-import {asSlot,shortNum} from "./bag-ui.mjs?v=27.1.33";
+import {el,button,num,visualItemIcon,itemDisplayName} from "./ui-utils.mjs?v=27.1.34";
+import {pixelIcon,iconButton} from "./pixel-icons.mjs?v=27.1.34";
+import {asSlot,shortNum} from "./bag-ui.mjs?v=27.1.34";
 
 // Quầy chợ bác Hagrid (owner 26/10/2026; rules on the HPVN server, functions/games/garden-market-core.js):
 // from level 25 Gringotts buys what the garden grows, `week.cap` Galleons a VN week (owner 30/12/2026). The first `week.good`

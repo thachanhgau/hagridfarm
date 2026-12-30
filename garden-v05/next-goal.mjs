@@ -1,7 +1,7 @@
 // «La bàn bác Hagrid» (owner 22/11/2026, guidance plan section 1): the one next thing to do, as a priority list over
 // what the server snapshot already holds: 1 urgent (duty, fire) → 2 waiting rewards (chests, Hòm thư cú) → 3 story
-// step (hook; section 2) → 4 today (todayRows) → 5 week (Cúp Nhà) → 6 growth (expansion, adoption, level; docs/core-design.md
-// Phase 3). Without a snapshot (local play) only growth. nextExpansion/nextAdoption follow the bot in sim-progression.mjs.
+// step (hook; section 2) → 4 today (todayRows) → 5 growth (expansion, adoption, level; docs/core-design.md
+// Phase 3). No Cúp Nhà gap here (owner 30/12/2026). Without a snapshot (local play) only growth. nextExpansion/nextAdoption follow the bot in sim-progression.mjs.
 
 export function nextExpansion(DB, state) {
  return DB.expansions.find((e) => !state.built.includes(e.id) && !state.construction.some((c) => c.id === e.id) && e.level <= state.level) || null;
@@ -83,6 +83,15 @@ export function storyGoal(E, state, snap) {
  return task('story', step.label, route, icon, {count: {n: Math.min(step.current, step.target), m: step.target}, ...(route === 'creature' ? {creature: step.id} : {})});
 }
 
+// «Ai vặn cổ gà của bác Hagrid?» (snapshot.mystery): something waits in the notebook, a letter, a clue on the grass or the question.
+function mysteryGoal(snap) {
+ const m = snap.mystery;
+ if (!m || m.opensAt || m.over) return null;
+ if (!m.open) return task('story', m.chapter.title, 'mystery', 'envelope');
+ if (m.ask) return task('story', 'Trả lời bác Hagrid', 'mystery', 'quill');
+ return m.clue?.ready ? task('story', 'Con Fang tìm ra dấu mới', 'mystery', 'paw') : null;
+}
+
 const enough = (inv, items) => Object.entries(items).every(([id, n]) => (inv[id] || 0) >= n);
 
 /**
@@ -96,6 +105,8 @@ export function todayRows(snap, now = Date.now()) {
  // Section 5: today's «Khách quý» leads while it is in the garden (two hours); before and after it only sits on the card.
  const gv = snap.guests?.today;
  if (gv) rows.push({id: 'guests', label: 'Khách quý', n: gv.met ? 1 : 0, m: 1, done: gv.met, route: 'guests', icon: 'book', due: now >= gv.from && now < gv.until});
+ const my = snap.mystery;
+ if (my && !my.opensAt && !my.over) rows.push({id: 'mystery', label: 'Sổ điều tra', n: my.found, m: my.total, done: Boolean(my.clue?.tomorrow), route: 'mystery', icon: 'quill', due: my.clue?.awake !== false});
  if (quests.length) {
   const n = quests.filter((q) => q.progress >= q.target).length;
   rows.push({id: 'owl', label: 'Thư cú', n, m: quests.length, done: n >= quests.length, route: 'owl', icon: 'letter'});
@@ -143,24 +154,14 @@ function todayGoal(snap, now) {
  return row ? task('today', row.label, row.route, row.icon, {count: {n: row.n, m: row.m}}) : null;
 }
 
-// 5 · Cúp Nhà this week: how far the member's house is behind the one above it (the board rides on a read only).
-export function cupGoal(snap, board = snap?.houseCup?.board) {
- const cup = snap?.houseCup, level = snap?.garden?.progression?.level || 0;
- if (!cup?.house || !board?.length || level < (cup.unlockLevel || 0)) return null;
- const at = board.findIndex((row) => row.house === cup.house);
- if (at <= 0) return null;
- const gap = board[at - 1].points - board[at].points;
- return gap > 0 ? task('week', 'Cúp Nhà · kém ' + board[at - 1].label + ' ' + gap + ' điểm', 'cup', 'trophy') : null;
-}
-
 /**
  * {need: {id, n, route} | null, target: {kind, id}, label, route, tier, count?}
  * `need` is what is still missing (shown as icon + count); `route` says where a tap goes;
- * `tier` is the priority rung (urgent, reward, story, today, week, grow).
+ * `tier` is the priority rung (urgent, reward, story, today, grow).
  */
-export function nextGoal(E, state, snap = null, now = Date.now(), board) {
+export function nextGoal(E, state, snap = null, now = Date.now()) {
  if (snap) {
-  const goal = urgentGoal(E, snap, now) || rewardGoal(snap) || storyGoal(E, state, snap, now) || todayGoal(snap, now) || cupGoal(snap, board);
+  const goal = urgentGoal(E, snap, now) || rewardGoal(snap) || mysteryGoal(snap) || storyGoal(E, state, snap, now) || todayGoal(snap, now);
   if (goal) return goal;
  }
  const grow = growthGoal(E, state);

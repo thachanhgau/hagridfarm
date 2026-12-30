@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "87b831bd0ff4",
+  "revision": "c618a7774da1",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -24052,6 +24052,86 @@
       "sha256": "bfec26aa1294fa91c462d5dddc5562b43cd24f7c2e474e44fd2036ede5b3476b"
     },
     {
+      "source": "environment/mystery/henhouse.png",
+      "file": "runtime-webp/environment/mystery/henhouse.webp",
+      "width": 72,
+      "height": 68,
+      "sourceBytes": 8123,
+      "bytes": 5776,
+      "sourceSha256": "90659075c167eb6a30b614024ef3819c2ce3d20c0d6da017b2b0bc6e08623c73",
+      "sha256": "3b806e18e35baa19cab5d97e7b9d9f34f1710f3f54b8916c1a5c9105558e9d63"
+    },
+    {
+      "source": "environment/mystery/notebook.png",
+      "file": "runtime-webp/environment/mystery/notebook.webp",
+      "width": 40,
+      "height": 40,
+      "sourceBytes": 1705,
+      "bytes": 1252,
+      "sourceSha256": "7fa9ac786a6f11f63bb79c26c17360d52af9ddc2e4d4e074311f10f95e545685",
+      "sha256": "1ab163afc9b26266967124acfc95eb06615ee96672e02f3f9ed74615db49a3c1"
+    },
+    {
+      "source": "environment/mystery/rooster-crow.png",
+      "file": "runtime-webp/environment/mystery/rooster-crow.webp",
+      "width": 56,
+      "height": 48,
+      "sourceBytes": 2821,
+      "bytes": 2214,
+      "sourceSha256": "3ed78e57a502efe87cc6c8d4382dc25fa7ba9568b716d161c53d40eb2d8bcf29",
+      "sha256": "e110dd03928957cffadbda0c0cf3f2eff62fd42f82c025e833bf07ada064cf1c"
+    },
+    {
+      "source": "environment/mystery/rooster-idle.png",
+      "file": "runtime-webp/environment/mystery/rooster-idle.webp",
+      "width": 56,
+      "height": 48,
+      "sourceBytes": 2461,
+      "bytes": 2004,
+      "sourceSha256": "a9386092fa18f1a248381304170bf76a9767953d34ca8e68fe2fc4d13a25e1e0",
+      "sha256": "f5446129e21c09834123e81d0526e57873eb9f03dd0efbfca5a346287098ff42"
+    },
+    {
+      "source": "environment/mystery/rooster-peck.png",
+      "file": "runtime-webp/environment/mystery/rooster-peck.webp",
+      "width": 56,
+      "height": 48,
+      "sourceBytes": 2515,
+      "bytes": 2000,
+      "sourceSha256": "15fa9276199e88943b7b164e485eed630e567c989ff645aed962d92a725f30b7",
+      "sha256": "678be68d420b4a9781a82098748b2b80e2f38ff5a565a6c33a092741f2594689"
+    },
+    {
+      "source": "environment/mystery/rooster-sleep.png",
+      "file": "runtime-webp/environment/mystery/rooster-sleep.webp",
+      "width": 56,
+      "height": 48,
+      "sourceBytes": 2424,
+      "bytes": 2008,
+      "sourceSha256": "678739dbabaa2acb4321e7cd7d473330b64de5936e8e69c79d2504f784fc09a4",
+      "sha256": "2d53e101f479dfdd0f56cd686d40925711c6dcdd2a7590d4b523d3091ca09263"
+    },
+    {
+      "source": "environment/mystery/rooster-walk-1.png",
+      "file": "runtime-webp/environment/mystery/rooster-walk-1.webp",
+      "width": 56,
+      "height": 48,
+      "sourceBytes": 2493,
+      "bytes": 1954,
+      "sourceSha256": "89b577f8f1947809549ff50125d60531d1a2aa4e9e6ebd2cb55f22cd121c6bc2",
+      "sha256": "55fdae88136ccb095a7ba3624ed6ea8e0a027ef177b276189cafdc53b33c3b05"
+    },
+    {
+      "source": "environment/mystery/rooster-walk-2.png",
+      "file": "runtime-webp/environment/mystery/rooster-walk-2.webp",
+      "width": 56,
+      "height": 48,
+      "sourceBytes": 2424,
+      "bytes": 1886,
+      "sourceSha256": "f3d9fbf12daa70131f24bb8e920effcf7bb17a8a8a254607e2ab91594d2e4f26",
+      "sha256": "ff68e2d0a6b9b085d26f84f1a9f594355b6a62a95d6ce7dae7d478cf1bf4a37e"
+    },
+    {
       "source": "environment/night-pond/merperson-rise.png",
       "file": "runtime-webp/environment/night-pond/merperson-rise.webp",
       "width": 96,
@@ -28779,6 +28859,11 @@
       "sha256": "5450f31c6097e5e49ba477b7f275e0164c494cc4e596ad0f8046a27e1b92ed32"
     },
     {
+      "file": "decor-assets/hd/546cf5e539a0edcf9affa538.webp",
+      "bytes": 2348,
+      "sha256": "546cf5e539a0edcf9affa538d443ff6a77331ac6e72ed025e61d3a634495497c"
+    },
+    {
       "file": "decor-assets/hd/546fed40865057a39991d423.webp",
       "bytes": 3704,
       "sha256": "546fed40865057a39991d4230081f28f638f7f5009aee23ec0f72c0980f5b18a"
@@ -29002,6 +29087,11 @@
       "file": "decor-assets/hd/591917e89748aa3fa377aa80-atlas.webp",
       "bytes": 11500,
       "sha256": "591917e89748aa3fa377aa80a221607aae30f6f8ebdeaf7753bb588c94065cd5"
+    },
+    {
+      "file": "decor-assets/hd/593fd87a5164c8613eeba4ac.webp",
+      "bytes": 3786,
+      "sha256": "593fd87a5164c8613eeba4ac4bdf29f418d4b03a0679125ef0676d0a28f49012"
     },
     {
       "file": "decor-assets/hd/594fd0faa846d8087f3a66d1.webp",
@@ -32144,6 +32234,11 @@
       "sha256": "adcdf39eb9ff6bb10321acc9793afeb2ef03bf604e88f5fb73cf7192db16dd86"
     },
     {
+      "file": "decor-assets/hd/ae0c3a1a76bd6886054c5e85.webp",
+      "bytes": 3558,
+      "sha256": "ae0c3a1a76bd6886054c5e8583655e78c4a4be2f3545777e0ca0e512b60226f4"
+    },
+    {
       "file": "decor-assets/hd/ae1e2f51fcd6fa13cce46d47.webp",
       "bytes": 5860,
       "sha256": "ae1e2f51fcd6fa13cce46d477bcb8ab62f9f77e75414caa2c48e64f8c9596074"
@@ -32269,6 +32364,11 @@
       "sha256": "b1fb62761351b41450bcd1880756691a055b8d854bf1af6fab430122699bf561"
     },
     {
+      "file": "decor-assets/hd/b2064403ce49d9dac1ad0ec6.webp",
+      "bytes": 3510,
+      "sha256": "b2064403ce49d9dac1ad0ec67b58070b3b2a97e77acd6cca9c4d7e6a4af7cc4d"
+    },
+    {
       "file": "decor-assets/hd/b23b4d80b333ff483967fa41-atlas.webp",
       "bytes": 12728,
       "sha256": "b23b4d80b333ff483967fa41e417502d8f93a487fd9a54316f6ad2a28dac5d37"
@@ -32312,6 +32412,11 @@
       "file": "decor-assets/hd/b2e7141e13df680110cd8c77.webp",
       "bytes": 3180,
       "sha256": "b2e7141e13df680110cd8c77681e80badbcd00c0f54dc0c4f194cf9bd0553ace"
+    },
+    {
+      "file": "decor-assets/hd/b2fb10312ffffcd1b668044a.webp",
+      "bytes": 2866,
+      "sha256": "b2fb10312ffffcd1b668044aa005f38bb5126dd64902382298e31ab226c9e8e2"
     },
     {
       "file": "decor-assets/hd/b2fd703273bf16e0800600f8.webp",
@@ -33904,6 +34009,11 @@
       "sha256": "d6fae13610ed04471044b980879d56b5bcb32d3066628d0cdd437baa81576fe0"
     },
     {
+      "file": "decor-assets/hd/d70f2e678604e5a0eb96287d.webp",
+      "bytes": 4166,
+      "sha256": "d70f2e678604e5a0eb96287d2c14056ea6cc6db814fcbf5b2c5ae3c3c6ae029d"
+    },
+    {
       "file": "decor-assets/hd/d73c2cecd319261a525f2546.webp",
       "bytes": 3656,
       "sha256": "d73c2cecd319261a525f2546713ff6931c086a78af6ce25b42bf65648151d472"
@@ -35314,6 +35424,11 @@
       "sha256": "fa1f5d77788de79f20a46a2dc3bae0e00f0dd1f350114b0ab7cf647e8d7ede73"
     },
     {
+      "file": "decor-assets/hd/fa5768a9b0f2aae793863858.webp",
+      "bytes": 3836,
+      "sha256": "fa5768a9b0f2aae7938638585a622e575abafc6e14e473148801f6195344d2b2"
+    },
+    {
       "file": "decor-assets/hd/fa9ef4b900e7cbd77b45536a-atlas.webp",
       "bytes": 245864,
       "sha256": "fa9ef4b900e7cbd77b45536a489cf72acff0321b277564e035ec5fb8ac7d0f4e"
@@ -35372,6 +35487,11 @@
       "file": "decor-assets/hd/fc27fb7691cb715bd92ec18a.webp",
       "bytes": 29864,
       "sha256": "fc27fb7691cb715bd92ec18a145ca2231dd143bd301616ce5eed6943ed4548ff"
+    },
+    {
+      "file": "decor-assets/hd/fc6be6c44fc802650b22364c.webp",
+      "bytes": 7012,
+      "sha256": "fc6be6c44fc802650b22364c6c5aa73841a2b700a68093d8d568b9a78c48047a"
     },
     {
       "file": "decor-assets/hd/fc8c93e9d3fc562c629a96b7.webp",
@@ -35512,6 +35632,131 @@
       "file": "decor-assets/hd/ffed71bcd4ea43fd7886540a.webp",
       "bytes": 5608,
       "sha256": "ffed71bcd4ea43fd7886540a3496206c9e63a8c11083c4852e1afed5437fe18f"
+    },
+    {
+      "file": "decor-assets/mystery/box.webp",
+      "bytes": 4894,
+      "sha256": "39130c439d1b8b63071d32a7b1edcf0c76fc71f683b1cb208eb510cb8583665f"
+    },
+    {
+      "file": "decor-assets/mystery/crow.webp",
+      "bytes": 6578,
+      "sha256": "e0a7a99cbe0536ef6ab31cc29bf09c4545ec65b127c8a9c0e7fa84d19822f601"
+    },
+    {
+      "file": "decor-assets/mystery/diary.webp",
+      "bytes": 5630,
+      "sha256": "8b699a80027ed1e4eee2909bc64e3b81f6178cd4fc919ba59893f48759ffc98a"
+    },
+    {
+      "file": "decor-assets/mystery/fang.webp",
+      "bytes": 5404,
+      "sha256": "0afc82cffde0638ad685c3eca4e4940e192859156e4bd7d3f130989938dd972b"
+    },
+    {
+      "file": "decor-assets/mystery/feathers.webp",
+      "bytes": 5828,
+      "sha256": "e34199c2d4efa399e1d6b74822368376d86e17707ec0ac167bcf1afd9d02ee74"
+    },
+    {
+      "file": "decor-assets/mystery/forest.webp",
+      "bytes": 4612,
+      "sha256": "d81288e8a2db0770d4d672f8780b3bb02f75520405a6aeb1705ba7fbad624bf4"
+    },
+    {
+      "file": "decor-assets/mystery/fox.webp",
+      "bytes": 6184,
+      "sha256": "3dc35212719684f76730f5b1e88fc9fec8f93a3d611002eccc9831bce6ecb5c5"
+    },
+    {
+      "file": "decor-assets/mystery/ginny.webp",
+      "bytes": 5498,
+      "sha256": "8106026e41671f122b663c591fee754730c2e869ec2ad2b1b9c268b4fc30d040"
+    },
+    {
+      "file": "decor-assets/mystery/harvest.webp",
+      "bytes": 6206,
+      "sha256": "7cfe3a2ad67834267ee167c3ad29aaa1f3684b9ad5de7ff81c2bed336343d02d"
+    },
+    {
+      "file": "decor-assets/mystery/henhouse.webp",
+      "bytes": 5724,
+      "sha256": "b833600fffbab393d78105b6a58200f567ab7328e145675ca34ddfe833dfafd4"
+    },
+    {
+      "file": "decor-assets/mystery/hens.webp",
+      "bytes": 5900,
+      "sha256": "f592a29ca6c6e9f33240f9894c44dca22be6efc4b5d9b0191dcaa5247731c93d"
+    },
+    {
+      "file": "decor-assets/mystery/home.webp",
+      "bytes": 5748,
+      "sha256": "2c55c686c4dd2c7b4d8eaabd516387db1a809fb0bdd0d11404434721cd471163"
+    },
+    {
+      "file": "decor-assets/mystery/lamp.webp",
+      "bytes": 5918,
+      "sha256": "4ad0e46d65ad585205f77157760c811a1ad038429e4eb7a792e8081aa07e02f8"
+    },
+    {
+      "file": "decor-assets/mystery/latch.webp",
+      "bytes": 5610,
+      "sha256": "74f6e5c9e561c2ae79392e57fc263f836bb52fe3fe8e843079be3d0f70a5c58f"
+    },
+    {
+      "file": "decor-assets/mystery/lockhart.webp",
+      "bytes": 5086,
+      "sha256": "e6abe4428e486852781feb81629a2205b6468a3d98ab4ba58caf966b3aa7e5c4"
+    },
+    {
+      "file": "decor-assets/mystery/log.webp",
+      "bytes": 6102,
+      "sha256": "4265c20f40f839fb816fdc4c322b96ae381ccf28d2232f0231837e3189d3f353"
+    },
+    {
+      "file": "decor-assets/mystery/mandrakes.webp",
+      "bytes": 6886,
+      "sha256": "33e76be4570bec1b4ed789a3de695162263ba9b6d88e198caaa32389bdb86e25"
+    },
+    {
+      "file": "decor-assets/mystery/notebook.webp",
+      "bytes": 5400,
+      "sha256": "76087b7a0b5e626641dd6c637bfb963e6584bde3da004086e246bfdab3005b38"
+    },
+    {
+      "file": "decor-assets/mystery/pipe.webp",
+      "bytes": 4886,
+      "sha256": "10f2cbfb2cd6c38a56e540ed90bab1d4cb3123f36bb19d12f5c92709d2cfda6c"
+    },
+    {
+      "file": "decor-assets/mystery/robe.webp",
+      "bytes": 4684,
+      "sha256": "fba1c5ce152a891a2642c9d8f798eadb8d7b0599f25233f1e7a0262a89e965af"
+    },
+    {
+      "file": "decor-assets/mystery/rooster.webp",
+      "bytes": 5858,
+      "sha256": "e14c03be4f7759a68b797783c4e433ed9f0428f10aac8d79d43f61b69c69929f"
+    },
+    {
+      "file": "decor-assets/mystery/shadow.webp",
+      "bytes": 4950,
+      "sha256": "e64745d9e5b2384bab6362c7f3ce0ba91716710070ee55dfd4fc0d64d536578a"
+    },
+    {
+      "file": "decor-assets/mystery/shoe.webp",
+      "bytes": 5624,
+      "sha256": "3147bc7df43d8b9b29d0a6bb52026d1b964d6324b63df6449d86f55941d9c094"
+    },
+    {
+      "file": "decor-assets/mystery/spiders.webp",
+      "bytes": 4252,
+      "sha256": "ff47aeb3230ad211651c9c0c5f3d1daac744b4f07413796b71e3ba8ec7dcc0bb"
+    },
+    {
+      "file": "decor-assets/mystery/tea.webp",
+      "bytes": 5818,
+      "sha256": "393eb63947e3f52997df93c9348450d28a5bd9710f3ff0d9d68543fa1d802cc4"
     },
     {
       "file": "environment/creature-sleep/bowtruckle-0-hd.webp",
@@ -35915,11 +36160,11 @@
     }
   ],
   "totals": {
-    "converted": 2544,
-    "existingWebp": 2090,
-    "originalBytes": 39359953,
-    "webpBytes": 33589554,
-    "savedBytes": 5770399,
-    "savedPercent": 14.66
+    "converted": 2552,
+    "existingWebp": 2123,
+    "originalBytes": 39555281,
+    "webpBytes": 33779010,
+    "savedBytes": 5776271,
+    "savedPercent": 14.6
   }
 }

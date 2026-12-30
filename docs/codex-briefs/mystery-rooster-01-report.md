@@ -1,0 +1,5 @@
+- rooster.png — Six poses in order. The standing feet align around y = 430 instead of 470. The magenta background varies slightly from #FF00FF.
+- clues-a.png — Six clues in order, including three fox prints and two eggs. The magenta background varies slightly from #FF00FF.
+- clues-b.png — Six clues in order. The leaf has five spiders instead of six. The magenta background varies slightly from #FF00FF.
+- clues-c.png — Six clues in order, including two baby mandrakes and two spiders. The magenta background varies slightly from #FF00FF.
+- clues-d.png — Six clues in order. The blanket reaches within 36 px of the left cell edge instead of 48 px. The magenta background varies slightly from #FF00FF.

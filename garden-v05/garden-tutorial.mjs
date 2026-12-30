@@ -33,18 +33,19 @@ export const SEASON_LETTER=Object.freeze({
 // Release note (owner rule 22/11/2026: every release, a letter from bác Hagrid, approved by the owner before it ships).
 // Shown once per account: its id goes into the server's «Sổ tay» done list (guideDone), where a newer release id replaces it.
 // A {title, text} paragraph opens with its title on its own line. Small releases: one paragraph «cập nhật và sửa lỗi».
-export const RELEASE_ID='release-27-1-28';
-// This letter: Tuần lễ, Bày gọn, khay Nuôi và Chế biến, nhà kính, Sổ Việc, sửa lỗi; owner approved 26/12/2026.
+export const RELEASE_ID='release-27-1-34';
+// This letter: one market cap a week, cheaper seeds and pass, whole-garden skills, House Cup and pumpkin prizes, and the story
+// «Ai vặn cổ gà của bác Hagrid?» (its own letter, approved 30/12/2026, never went out alone). DRAFT until the owner approves it.
 export const RELEASE_LETTER=Object.freeze({
  paragraphs:Object.freeze([
-  'Vườn con có thêm mấy thứ mới. Quên cách làm thì con mở Sổ tay.',
-  {title:'Tuần lễ của bác Hagrid',text:'Từ 04/01, mỗi tuần một chủ đề, bảy việc. Con từ cấp 30 thì xem ở Nhiệm vụ › Tuần này.'},
-  {title:'Bày gọn',text:'Vào Bố trí, bấm «Bày gọn» là cả vườn được xếp lại. Con xem trước rồi mới đổi, trả về như cũ được.'},
-  {title:'Nuôi và Chế biến',text:'Hai khay gộp làm một, con nấu rồi cho ăn ngay một chỗ.'},
-  {title:'Nhà kính số ba và Sổ Việc Rừng Cấm',text:'Mở từ cấp 500. Nhà kính trồng cây lạ, Sổ Việc có chín việc một chương.'},
-  {title:'Sửa lỗi',text:'Hình món ở khay Chế biến không còn bị trống. Nút trên điện thoại to hơn.'},
+  'Bác tính lại chuyện mua bán trong vườn rồi con ơi. Chuồng gà của bác cũng có chuyện, bác cần con giúp một tay.',
+  {title:'Quầy chợ',text:'Quầy tính tiền theo tuần, mỗi tuần trả tối đa 42.000 Galleons. 700 nông sản với 100 sản vật bán trước được giá ngon, phần sau rẻ hơn mà bán bao nhiêu quầy cũng mua. Giá món con đã thạo thấp hơn hồi trước, nên bán món đắt trước nghe con.'},
+  {title:'Hạt giống và Bùa chăm vườn huyền thoại',text:'Gói hạt nào cũng còn 1 Galleon. Bùa để gieo cả vườn còn 5.000 Galleons cho bảy ngày.'},
+  {title:'Que Xạo, Bê trăng, Nhím quậy',text:'Nhờ một lượt là giúp cả vườn, không còn một hai thửa.'},
+  {title:'Cúp Nhà và Bí rợ bự chảng',text:'Từ tuần 04/01, Nhà thắng tuần chia nhau 20.000 Galleons theo điểm, mỗi người tối đa 4.000. Ba trái bí nặng nhất tuần được thêm 7, 4, 2 ngày Bùa chăm vườn huyền thoại.'},
+  {title:'Ai vặn cổ gà của bác Hagrid?',text:'Truyện mới, năm chương, mở từ cấp 10. Con chạm vào chuồng gà cạnh chòi để đọc lá thư đầu.'},
  ]),
- postscript:'Tái bút: Fang chui vào nhà kính ngủ, bị cây kêu cho giật mình.',
+ postscript:'Tái bút: Fang không có ăn vụng gà đâu. Bác hỏi nó rồi.',
  signature:'Hagrid',
 });
 const PLACEHOLDER_NAMES = new Set(['', 'Người làm vườn', 'Thành viên thử nghiệm', 'Xem thử · không lưu']);

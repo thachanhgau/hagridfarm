@@ -29,6 +29,7 @@ const xmasKit = await import('./garden-xmas.mjs');
 const worksKit = await import('./garden-works.mjs');
 const guestKit = await import('./garden-guests.mjs');
 const pumpkinKit = await import('./garden-pumpkin.mjs');
+const mysteryKit = await import('./garden-mystery-ui.mjs');
 
 export const MILESTONES = [1, 10, 24, 48, 72, 100, 110, 260, 500];
 export const SEASONS = [
@@ -97,7 +98,7 @@ function pictureOf(o, tier, zones) {
 }
 let garden;
 /** Every standing thing of one garden: {id, ground (declared), at, asset}; plots, pens and kept-free zones carry no picture. */
-export async function gardenThings(level, season, mapId) {
+export async function gardenThings(level, season, mapId, {probe} = {}) {
   garden ??= await createGarden(fakeCanvas(), {decorAssets: JSON.parse(read('./decor-assets-manifest.json')).items, hd: false, winterFiles: () => winterKit.WINTER_FILES});
   const state = fullState(level, mapId), decorations = {}, taken = [];
   const free = id => (map, stage, st, d) => (c, r) => decorSpotProblem(c, r, {map, stage, state: st, decorations: d, itemId: id, footprint: [2, 2]});
@@ -105,7 +106,13 @@ export async function gardenThings(level, season, mapId) {
     now: NOW, clock: 0, propsVisible: true, decorations, winterKit, xmasKit, eventMode: season.eventMode, weatherMode: season.snow ? 'snow' : 'clear',
     winter: {active: Boolean(season.snow)}, xmas: season.snow ? {eve: true, chapter: {socks: []}} : null,
     pumpkin: level >= 30 ? {kit: pumpkinKit, kg: 200, cracked: false, gnome: false, place: () => pumpkinKit.PUMPKIN_PATCH} : null,
-    works: {kit: worksKit, files: worksKit.worksFiles('hut', 3), place: (...a) => {const at = worksKit.worksSpots(3, free('works_part')(...a), [pumpkinKit.PUMPKIN_PATCH]); taken.push(...at); return at;}},
+    works: {kit: worksKit, files: worksKit.worksFiles('hut', 3), place: (...a) => {const at = worksKit.worksSpots(3, free('works_part')(...a), [pumpkinKit.PUMPKIN_PATCH, ...taken]); taken.push(...at); return at;}},
+    mystery: level >= 10 ? {kit: mysteryKit, scene: mysteryKit.mysteryScene({over: true}), place: (...a) => {
+      probe?.(...a);
+      const at = mysteryKit.mysterySpots(mysteryKit.mysteryScene({over: true}), (c, r, n) => decorSpotProblem(c, r, {map: a[0], stage: a[1], state: a[2], decorations: a[3], itemId: 'mystery', footprint: [n, n]}), [pumpkinKit.PUMPKIN_PATCH]);
+      if (at.coop) taken.push(at.coop);
+      return at;
+    }} : null,
     pond: {beds: Array.from({length: pondBedCount(state.built)}, () => [])},
     guest: {...guestKit.guestSprite('buckbeak'), place: (...a) => guestKit.guestSpot(free('guest_visitor')(...a), [pumpkinKit.PUMPKIN_PATCH, ...taken])},
   };
@@ -116,7 +123,7 @@ export async function gardenThings(level, season, mapId) {
   map.pens.filter(p => state.built.includes(p.id)).forEach(p => things.push({id: p.id, ground: groundRect('pen', p, map)}));
   const tier = ['pond_1', 'pond_2', 'pond_3'].filter(id => state.built.includes(id)).length, drawn = new Set();
   for (const o of garden.standing()) {
-    if (FLAT.has(o.kind) || o.kind === 'elf' && !ZONE_OF[o.id]) continue; // gia tinh walk round what stands
+    if (FLAT.has(o.kind) || o.kind === 'elf' && !ZONE_OF[o.id] && o.id !== 'mystery-coop') continue; // gia tinh walk round what stands
     const {asset, ground = o.ground, flip = false, zone = null} = pictureOf(o, tier, zones);
     if (!asset?.file) {if (ground ?? o.rect) things.push({id: o.id, kind: o.kind, ground: ground ?? o.rect}); continue;}
     const file = season.snow && winterKit.WINTER_ART[asset.file] || asset.file;

@@ -926,6 +926,29 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 .frame-notice-bubble[data-frame="hagrid-khach-6"]{--gk-ring:#ffc36b;--gf-badge:url('/images/floo-items/hagrid-level/badge-khach-6.webp')}
 .frame-notice .frame-notice-bubble[data-frame="hagrid-bi-ro"]{margin-top:24px;padding-top:18px}
 .frame-notice .frame-notice-bubble[data-frame="hagrid-bi-ro"]::before{top:-22px;width:36px;height:36px}
+/* «Sổ điều tra» (garden-mystery-ui.mjs, 30/12/2026): five chapters in one row; every part of a page is its own cream cell. */
+#gameShell .mystery-book{width:min(420px,calc(100vw - 24px))}
+#gameShell .mystery-body{display:grid;align-content:start;gap:8px}
+#gameShell .mystery-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#gameShell .mystery-head>div{display:grid;gap:2px;min-width:0}
+#gameShell .mystery-head small{color:#C9D6D0;font-size:12px}#gameShell .mystery-head strong{color:#F5D69A;font-size:17px;line-height:1.25;text-wrap:balance}
+#gameShell .mystery-head>button{flex:none;min-height:44px}
+#gameShell .mystery-clues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#gameShell :is(#panel,.owl-letter) .mystery-clue{display:grid;place-items:center;min-width:0;min-height:68px;margin:0;padding:4px;border:2px solid transparent;border-radius:12px;background:#f3e6c4;box-shadow:none}
+#gameShell :is(#panel,.owl-letter) .mystery-clue[aria-pressed=true]{border-color:#C8862E;background:#fff3d2}
+#gameShell :is(#panel,.owl-letter) .mystery-clue.is-empty{background:#2E5446;color:#8FA89D;opacity:.75}
+#gameShell .mystery-art{display:block;max-width:100%;height:auto}
+#gameShell .mystery-cell{display:grid;gap:8px;padding:12px;border-radius:12px;background:#f3e6c4;color:#3b2a1c;font-size:15px;line-height:1.45}
+#gameShell :is(#panel,.owl-letter) .mystery-cell :is(strong,p,b){margin:0;color:#3b2a1c}#gameShell :is(#panel,.owl-letter) .mystery-cell small{color:#8B4A3F;font-size:13px}
+#gameShell .mystery-cell.is-ready{background:#fff3d2}
+#gameShell .mystery-ask-head{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:10px}
+#gameShell :is(#panel,.owl-letter) .mystery-option{min-height:44px;margin:0;padding:8px 12px;border:1px solid #b89a63;border-radius:8px;background:#fff8e4;box-shadow:none;color:#3b2a1c;font:inherit;font-weight:700;text-align:left}
+#gameShell :is(#panel,.owl-letter) .mystery-body .mystery-ask button.mystery-option.mystery-option:disabled{opacity:1;box-shadow:none;border-color:transparent;background:#e6d6ae;color:#6b5840;text-decoration:line-through}
+#gameShell .mystery-meter{display:flex;align-items:center;gap:8px}#gameShell .mystery-meter>b{flex:none;font-size:14px}
+#gameShell .mystery-sealed{justify-items:center;text-align:center}
+#gameShell :is(#panel,.owl-letter) .icon-btn.has-text.mystery-wide{display:flex;justify-content:center;width:100%;min-height:44px;margin:0}
+#gameShell .mystery-found .guest-scene-line{text-align:left}#gameShell .mystery-gifts{justify-content:flex-start}#gameShell .mystery-cell .guest-page-chip{background:#fff8e4}#gameShell .mystery-found .mystery-gifts{justify-content:center;margin:0 0 10px}
+#gameShell .mystery-wait{margin:24px 0;color:#C9D6D0;text-align:center}
 /* «Tuần này» in the mission dialog (garden-week-ui.mjs): cells of «Công trình chung», three chests, one row of shortcuts. */
 #gameShell .week-card{display:grid;gap:8px}
 #gameShell .week-card .works-head{margin:0}#gameShell .week-card .works-head strong{flex:0 1 auto;font-size:18px;line-height:1.2;text-wrap:balance}

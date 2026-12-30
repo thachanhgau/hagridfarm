@@ -3,9 +3,9 @@
 // records the pages and owns every limit. The game draws the visitor near the hut, shows a small scene on a tap and sends
 // {action:'guest'} (own garden) or visitHagridGarden {hostUid, guest:true} (a friend's garden).
 // «Sổ khách quý»: one frame, one segmented row «Sổ khách» | «Hướng dẫn»; each set is a cream cell.
-import {el, closeOnBackdrop, num} from './ui-utils.mjs?v=27.1.33';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.33';
-import {GUEST_ART} from './guest-art.mjs?v=27.1.33';
+import {el, closeOnBackdrop, num} from './ui-utils.mjs?v=27.1.34';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.34';
+import {GUEST_ART} from './guest-art.mjs?v=27.1.34';
 
 export const PAGES_PER_SET = 4;
 export const FRIEND_SET = 5;
@@ -36,12 +36,15 @@ export function guestSprite(who, bowed = false) {
 // The visitor stands on a free 2×2 of grass near the hut (the hut is col 2 row 3; the Công trình chung parts take
 // 5,3 / 5,6 / 0,7, the Bí rợ patch 3–4 × 8–9). `problemAt(footCol, footRow)` is decorSpotProblem for a 2×2 ('' = free).
 export const GUEST_HOME = Object.freeze({col: -1, row: 5, cols: 2, rows: 2});
-export function guestSpot(problemAt, taken = []) {
+/** With the henhouse of garden-mystery-ui on that ground: right behind it, in sight over its roof (−4, 2 is behind the hut). */
+export const GUEST_BEHIND = Object.freeze({...GUEST_HOME, col: -4, row: 4});
+/** The free ground nearest `home`; a piece's foot is its middle cell. */
+export function guestSpot(problemAt, taken = [], home = GUEST_HOME) {
  const clash = (a, b) => a.col < b.col + b.cols && b.col < a.col + a.cols && a.row < b.row + b.rows && b.row < a.row + a.rows;
  for (let ring = 0; ring <= 12; ring++) for (let dr = -ring; dr <= ring; dr++) for (let dc = -ring; dc <= ring; dc++) {
   if (Math.max(Math.abs(dc), Math.abs(dr)) !== ring) continue;
-  const at = {...GUEST_HOME, col: GUEST_HOME.col + dc, row: GUEST_HOME.row + dr};
-  if (!taken.some(o => clash(o, at)) && !problemAt(at.col + 1, at.row + 1)) return at;
+  const at = {...home, col: home.col + dc, row: home.row + dr};
+  if (!taken.some(o => clash(o, at)) && !problemAt(at.col + (home.cols >> 1), at.row + (home.rows >> 1))) return at;
  }
  return null;
 }
