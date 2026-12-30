@@ -1302,10 +1302,9 @@ function fitGoal(){const chip=$('nextGoal'),label=chip.querySelector('.goal-labe
 // Always-visible next goal (next-goal.mjs): [what is missing] → [what it opens].
 let goal=null,goalKey='';
 function goalIcon(id,scale=2){return id==='xp'?pixelIcon(id,scale):items.has(id)?icon(items,id,3,16*scale):pixelIcon(DB.crops.some(c=>c.id===id)?'seed':'feed',scale);}
-let cupBoard=null; // houseCup.board rides on a read only: keep the last one for the «Cúp Nhà» rung
-function goalSnapshot(){if(activeTourSnapshot||!connected||!walletReady)return null;const snap=wallet.snapshot;if(snap?.houseCup?.board)cupBoard=snap.houseCup.board;return snap;}
+function goalSnapshot(){return activeTourSnapshot||!connected||!walletReady?null:wallet.snapshot;}
 function syncGoal(){
- goal=activeTourSnapshot?null:nextGoal(E,state,goalSnapshot(),Date.now()+serverOffset,cupBoard);const chip=$('nextGoal');chip.hidden=!goal;if(!goal)return;
+ goal=activeTourSnapshot?null:nextGoal(E,state,goalSnapshot(),Date.now()+serverOffset);const chip=$('nextGoal');chip.hidden=!goal;if(!goal)return;
  const key=JSON.stringify(goal);if(key===goalKey)return;goalKey=key;requestAnimationFrame(fitGoal);
  const t=goal.target;chip.dataset.tier=goal.tier;chip.classList.toggle('has-tally',Boolean(t.kind==='task'&&goal.count));chip.classList.toggle('goal-urgent',goal.tier==='urgent');
  if(t.kind==='task'){

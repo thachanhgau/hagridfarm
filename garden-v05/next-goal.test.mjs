@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from './progression-engine.mjs';
-import {nextGoal, todayRows, cupGoal, storyGoal} from './next-goal.mjs';
+import {nextGoal, todayRows, storyGoal} from './next-goal.mjs';
 
 const NOW = 1_800_000_000_000;
 
@@ -82,10 +82,7 @@ test('compass: each rung beats every rung below it', () => {
   snap.orders.orders.forEach((o) => { o.delivered = true; });
   assert.equal(goalOf(snap).label, 'Chăm Bí rợ');
   snap.pumpkin.pumpkin.today = ['water', 'cover', 'gnome', 'feed'];
-  assert.equal(goalOf(snap).tier, 'week', 'the next Ma lùm is not up yet');
-  assert.equal(goalOf(snap).label, 'Cúp Nhà · kém Ravenclaw 200 điểm');
-  snap.houseCup.board.reverse();
-  assert.equal(goalOf(snap).tier, 'grow');
+  assert.equal(goalOf(snap).tier, 'grow', 'the next Ma lùm is not up yet, and the Cúp Nhà gap never shows');
 });
 
 test('compass: duty on leave raises nothing; a wilt clock under 2 hours does', () => {
@@ -118,14 +115,6 @@ test('«Hôm nay» rows: n/m per daily, done flags, nothing before unlock', () =
   assert.deepEqual(todayRows(unsown, NOW).find((r) => r.id === 'pumpkin'), {id: 'pumpkin', label: 'Trồng Bí rợ', n: 0, m: 1, done: false, route: 'pumpkin', icon: 'care'});
   assert.deepEqual(todayRows(null), []);
   assert.deepEqual(todayRows({garden: {progression: {level: 3}}}), []);
-});
-
-test('Cúp Nhà gap needs a house, the board and the unlock level', () => {
-  assert.equal(cupGoal(snapshot({houseCup: {house: null}})), null);
-  const low = snapshot();
-  low.garden.progression.level = 10;
-  assert.equal(cupGoal(low), null);
-  assert.equal(cupGoal(snapshot(), []), null);
 });
 
 test('without a snapshot (local play) the compass is the growth goal', () => {
