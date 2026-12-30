@@ -449,7 +449,7 @@ function label(context, text, x, y, color = '#d6d8bf', font = 'bold 13px sans-se
 
 // Plot tag (owner 04/11/2026: the old boxes were «thô và che rất nhiều thứ»): a small dark chip with a thin gold
 // rule on the plot's own front tip; status is coloured text, never a filled box. `parts` are [text, colour] runs.
-const TAG_FONT = px => `600 ${px}px system-ui, sans-serif`;
+const TAG_FONT = px => `600 ${px}px "Be Vietnam Pro", sans-serif`;
 function plotTag(context, parts, x, y, px, rule, mark = null) {
   context.save();
   context.font = TAG_FONT(px);

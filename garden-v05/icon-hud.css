@@ -6,7 +6,7 @@
 /* ---- Top row: level badge, purse, next goal. ---- */
 #gameShell .hud{display:flex;position:absolute;top:max(8px,var(--host-inset-top,env(safe-area-inset-top)));left:max(8px,var(--host-inset-left,env(safe-area-inset-left)));right:max(8px,var(--host-inset-right,env(safe-area-inset-right)));height:44px;padding:0;gap:10px;pointer-events:none;z-index:4}
 #gameShell .hud>*{pointer-events:auto}
-#gameShell .hud button{min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#F5D69A;font:700 11px/1.1 system-ui,sans-serif;clip-path:none;filter:none}
+#gameShell .hud button{min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#F5D69A;font:700 11px/1.1 var(--gp-body);clip-path:none;filter:none}
 #gameShell .hud button:focus-visible{outline:2px solid #B7DEE0;outline-offset:2px}
 #gameShell .hud .hud-avatar,#gameShell .hud .hud-fullscreen{display:none}
 
@@ -24,7 +24,7 @@
 #gameShell .hud .hud-res{flex:0 1 auto;height:44px;max-width:calc(100% - 54px);display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;border:2px solid #B49A66;border-radius:22px;background:#142620E6;box-shadow:inset 0 2px #3F6A45,0 3px 8px #142620AA;overflow:hidden}
 #gameShell .res{display:inline-flex;align-items:center;gap:3px;color:#F5D69A;font:800 13px/1 var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap}
 #gameShell .res[hidden]{display:none}
-#gameShell .res-free .res b{font:900 19px/1 system-ui,sans-serif}
+#gameShell .res-free .res b{font:900 19px/1 var(--gp-body)}
 
 /* Next goal: [missing ×n] → [what it opens] (+ label on wide screens). */
 #gameShell .hud .next-goal{flex:0 1 auto;height:44px;display:flex;align-items:center;gap:4px;padding:2px 10px 2px 4px;border:2px solid #B49A66;border-radius:22px;background:#142620E6;box-shadow:inset 0 2px #3F6A45,0 3px 8px #142620AA}
@@ -33,8 +33,8 @@
 #gameShell .hud .next-goal.is-tight{justify-content:center;min-width:44px;padding:2px 4px}
 #gameShell .next-goal.is-tight .goal-tally{margin:0}
 #gameShell .next-goal>.px-icon,#gameShell .next-goal>.sprite-icon{margin:0}
-#gameShell .goal-count{position:relative;margin:0 2px 0 -12px;align-self:flex-end;min-width:18px;height:16px;padding:0 3px;border:1px solid #231F2E;background:#F5D69A;color:#231F2E;font:800 11px/14px system-ui,sans-serif;text-align:center}
-#gameShell .goal-label{min-width:0;padding-left:2px;color:#F5D69A;font:700 12px/1.15 system-ui,sans-serif;text-align:left;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#gameShell .goal-count{position:relative;margin:0 2px 0 -12px;align-self:flex-end;min-width:18px;height:16px;padding:0 3px;border:1px solid #231F2E;background:#F5D69A;color:#231F2E;font:800 11px/14px var(--gp-body);text-align:center}
+#gameShell .goal-label{min-width:0;padding-left:2px;color:#F5D69A;font:700 12px/1.15 var(--gp-body);text-align:left;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #gameShell .next-goal.goal-ready{border-color:#FFC36B;box-shadow:inset 0 2px #71934B,0 0 10px #FFC36B66}
 #gameShell .next-goal.goal-urgent{border-color:#E0705A;box-shadow:inset 0 2px #71934B,0 0 10px #E0705A66}
 #gameShell .goal-count.goal-tally{margin:0 2px;align-self:center}
@@ -55,7 +55,7 @@
 /* Primary actions: icon + verb, with the count as a badge (Gieo ×3). */
 #playDock .primary{display:flex;align-items:center;justify-content:center;gap:4px;overflow:visible}
 #playDock .primary>.px-icon,#playDock .primary>.sprite-icon{margin:-4px 0}
-#playDock .action-label{min-width:0;font:800 12px/1.1 system-ui,sans-serif;white-space:normal;text-align:left}
+#playDock .action-label{min-width:0;font:800 12px/1.1 var(--gp-body);white-space:normal;text-align:left}
 #playDock .action-count{position:absolute;top:-9px;right:-6px;z-index:1;min-width:24px;height:20px;padding:0 4px;border:2px solid #231F2E;background:#C75B4B;color:#E8F0ED;font:900 12px/16px var(--gp-body);font-variant-numeric:tabular-nums;text-align:center;box-shadow:0 2px 0 #231F2E}
 #playDock .primary:disabled .action-count{display:none}
 
@@ -81,7 +81,7 @@
 .hagrid-envelope{display:grid;justify-items:center;gap:10px;width:100%;min-height:44px;margin:0;padding:12px 0;border:0;background:none;box-shadow:none;cursor:pointer}
 .hagrid-envelope>img{width:128px;height:88px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #142620AA);animation:hagrid-bob 1.6s steps(4) infinite alternate}
 .hagrid-envelope:focus-visible{outline:none}.hagrid-envelope:focus-visible .hagrid-envelope-hint{outline:2px solid #B7DEE0;outline-offset:2px}
-.hagrid-envelope-hint{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 8px;border:2px solid #B49A66;border-radius:16px;background:#142620E6;color:#F5D69A;font:800 13px/1 system-ui,sans-serif}
+.hagrid-envelope-hint{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 8px;border:2px solid #B49A66;border-radius:16px;background:#142620E6;color:#F5D69A;font:800 13px/1 var(--gp-body)}
 .hagrid-envelope[hidden],.hagrid-parchment[hidden]{display:none}
 .hagrid-parchment{max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;padding:14px 16px 12px;border:3px solid #735044;background:repeating-linear-gradient(0deg,#0000 0 3px,#A5755412 3px 4px),#F5E4B8;box-shadow:inset 0 0 0 2px #E7AE73,inset 0 0 0 4px #F5E4B8,inset 0 0 0 5px #A5755466;clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px));animation:hagrid-unfold .32s steps(4) both;scrollbar-width:thin;scrollbar-color:#B49A66 transparent}
 .hagrid-parchment::-webkit-scrollbar{width:4px}.hagrid-parchment::-webkit-scrollbar-thumb{background:#B49A66;border-radius:0}.hagrid-parchment::-webkit-scrollbar-track{background:transparent}
@@ -92,7 +92,7 @@
 .hagrid-letter-keepsake{display:grid;justify-items:center;gap:4px;margin:4px 0 0}.hagrid-letter-keepsake img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated}.hagrid-letter-keepsake figcaption{font-weight:700;color:#735044;text-align:center}
 .hagrid-letter-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
 .hagrid-letter-signature{font:italic 700 24px/1 'Times New Roman',serif;color:#4A3042;transform:rotate(-4deg)}
-.hagrid-letter .hagrid-letter-start{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 auto;min-width:148px;min-height:48px;margin:0;padding:0 18px;border:2px solid #231F2E;border-radius:2px;background:#3F6A45;color:#F5D69A;box-shadow:inset 0 2px #71934B,inset 0 -3px #24483F,0 3px #231F2E;font:800 16px/1 system-ui,sans-serif}
+.hagrid-letter .hagrid-letter-start{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 auto;min-width:148px;min-height:48px;margin:0;padding:0 18px;border:2px solid #231F2E;border-radius:2px;background:#3F6A45;color:#F5D69A;box-shadow:inset 0 2px #71934B,inset 0 -3px #24483F,0 3px #231F2E;font:800 16px/1 var(--gp-body)}
 .hagrid-letter .hagrid-letter-start .px-icon{width:24px;height:24px}
 .hagrid-letter .hagrid-letter-start:active{transform:translateY(2px);box-shadow:inset 0 2px #71934B,inset 0 -3px #24483F,0 1px #231F2E}
 .hagrid-letter .hagrid-letter-start:focus-visible{outline:2px solid #B7DEE0;outline-offset:2px}
@@ -106,7 +106,7 @@
 
 /* Hồ sơ keepsakes: re-read Hagrid's letter, replay the guidance (no rewards). */
 .profile-keepsakes{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1 1 100%}
-.profile-keepsakes button{display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;padding:4px 8px 4px 4px;text-align:left;font:700 12px/1.2 system-ui,sans-serif;white-space:normal}
+.profile-keepsakes button{display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;padding:4px 8px 4px 4px;text-align:left;font:700 12px/1.2 var(--gp-body);white-space:normal}
 .profile-keepsakes .px-icon{width:32px;height:32px}
 /* A panel or dialog open mid-tutorial: the skip chip steps aside with Hagrid's line (mobile-game.mjs tutorialCovered). */
 .tutorial-covered .tutorial-skip{visibility:hidden}

@@ -40,7 +40,7 @@
  transform:scale(1.4);transform-origin:50% 100%;animation:portal-flame .72s steps(8) infinite;pointer-events:none}
 @keyframes portal-flame{to{background-position:-256px 0}}
 .visit-level{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);min-width:30px;padding:1px 6px;border-radius:9px;background:#231f2e;color:#f5d69a;
- font:700 11px/16px system-ui;text-align:center;box-shadow:0 0 0 1.5px #c9ab67}
+ font:700 11px/16px var(--gp-body);text-align:center;box-shadow:0 0 0 1.5px #c9ab67}
 .visit-tile-name{max-width:100%;color:#f5d69a;font-size:13px;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;min-height:2.6em;text-align:center}
 .visit-tile .visit-status{font-size:11px;text-align:center}
 .visit-tile.can-help .visit-status{color:#b0bd67}.visit-tile.is-helped .visit-status{color:#e7ae73}.visit-tile.is-fire .visit-status{color:#ff9b57}
@@ -73,7 +73,7 @@
 .visit-dot .visit-avatar{width:36px;height:36px;margin:4px;font-size:13px;opacity:.72;filter:saturate(.7)}
 .visit-dot.can-help .visit-avatar{opacity:1;filter:none;box-shadow:0 0 0 2px #b0bd67,0 0 10px rgba(176,189,103,.55)}
 .visit-dot.is-helped .visit-avatar{opacity:.5}
-.visit-dot.is-helped::after{content:"";position:absolute;right:1px;bottom:1px;width:16px;height:16px;border-radius:50%;background:#3f6a45;color:#f5d69a;font:700 10px/16px system-ui;text-align:center;box-shadow:0 0 0 1.5px #231f2e}
+.visit-dot.is-helped::after{content:"";position:absolute;right:1px;bottom:1px;width:16px;height:16px;border-radius:50%;background:#3f6a45;color:#f5d69a;font:700 10px/16px var(--gp-body);text-align:center;box-shadow:0 0 0 1.5px #231f2e}
 .visit-dot.is-fire .visit-avatar{opacity:1;filter:none;box-shadow:0 0 0 2px #ed8a45,0 0 12px #c75b4b;animation:visit-dot-fire 1s ease-in-out infinite alternate}
 .visit-dot.is-current{transform:translateY(-2px) scale(1.08)}
 .visit-dot.is-current .visit-avatar{opacity:1;filter:none;box-shadow:0 0 0 2.5px #f5d69a,0 0 14px rgba(245,214,154,.7)}
@@ -124,7 +124,7 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .visit-tile.is-current .visit-portal::before{box-shadow:0 0 0 3px #f5d69a,0 0 22px 6px rgba(245,214,154,.7)}
 .visit-tile.is-current .visit-status{color:#f5d69a}
 /* Base avatar (banner, strip, panel). */
-.visit-avatar{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3f6a45,#24483f 70%);color:#f5d69a;font:700 15px/1 system-ui;box-shadow:0 0 0 1.5px #c9ab6788}
+.visit-avatar{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3f6a45,#24483f 70%);color:#f5d69a;font:700 15px/1 var(--gp-body);box-shadow:0 0 0 1.5px #c9ab6788}
 /* Fire row on the banner: «Dập lửa · N G» for everyone, «Đốt vườn» for HPH. */
 .tour-banner.is-member .visit-fire-row{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px}
 .tour-banner.is-member .visit-fire-row button{white-space:nowrap;min-height:36px!important;padding:4px 12px!important;font-size:12px!important;border-radius:9px!important}
@@ -144,7 +144,7 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .fire-chip{flex:1;min-height:38px!important;border-radius:10px!important;font-size:13px!important}
 .fire-chip[aria-pressed="true"]{background:#ed8a45!important;color:#231f2e!important;box-shadow:0 0 0 2px #ffc36b!important}
 .fire-sheet-time{display:grid;grid-template-columns:76px 1fr;gap:6px;align-items:center}
-.fire-sheet-time input{min-height:38px;border-radius:10px;border:1.5px solid #874056;background:#231f2e;color:#f5d69a;font:700 16px system-ui;text-align:center}
+.fire-sheet-time input{min-height:38px;border-radius:10px;border:1.5px solid #874056;background:#231f2e;color:#f5d69a;font:700 16px var(--gp-body);text-align:center}
 .fire-sheet-actions{display:flex;gap:6px;justify-content:flex-end}
 .fire-sheet-actions button{min-height:40px!important;padding:4px 14px!important;border-radius:10px!important}
 .fire-sheet-status{margin:0;min-height:1em;color:#ffc36b;font-size:12px}
@@ -215,7 +215,7 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .tour-banner.is-member.is-fire{background:radial-gradient(120% 140% at 0% 0%,rgba(237,138,69,.3),transparent 55%),linear-gradient(180deg,rgba(84,38,34,.95),rgba(35,22,26,.97))!important;border-color:#ed8a45!important}
 .tour-banner.is-member .visit-who{position:relative;grid-column:1;grid-row:1;width:48px;height:48px}
 .tour-banner.is-member .visit-who .visit-avatar{width:48px;height:48px;font-size:19px;box-shadow:0 0 0 2px #203b2f,0 0 0 4px #e2c478,0 0 16px rgba(226,196,120,.35)}
-.visit-who-level{position:absolute;right:-6px;bottom:-5px;min-width:22px;height:18px;padding:0 5px;border-radius:9px;background:#f5d69a;color:#231f2e;font:800 10.5px/18px system-ui;text-align:center;box-shadow:0 0 0 2px #17291f}
+.visit-who-level{position:absolute;right:-6px;bottom:-5px;min-width:22px;height:18px;padding:0 5px;border-radius:9px;background:#f5d69a;color:#231f2e;font:800 10.5px/18px var(--gp-body);text-align:center;box-shadow:0 0 0 2px #17291f}
 .tour-banner.is-member .tour-banner-copy{grid-column:2;grid-row:1}
 .tour-banner.is-member .tour-banner-copy strong{font-size:16px!important;color:#f5d69a}
 .tour-banner.is-member .tour-banner-copy small.visit-sub{font-size:12px!important;color:#b0bd67}
@@ -273,7 +273,7 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .visit-grid .visit-tile .visit-tile-name{min-height:0}
 .visit-tile .visit-status{padding:2px 8px;border-radius:10px;background:rgba(0,0,0,.25);font-weight:700}
 .visit-tile.can-help .visit-status{background:rgba(176,189,103,.22)}.visit-tile.is-fire .visit-status{background:rgba(237,138,69,.25)}
-.visit-heart{position:absolute;right:-2px;top:2px;display:flex;align-items:center;gap:2px;padding:1px 5px 1px 3px;border-radius:9px;background:#5a2430;color:#ffc2b6;font:800 10.5px/14px system-ui;box-shadow:0 0 0 1.5px #c4513a}
+.visit-heart{position:absolute;right:-2px;top:2px;display:flex;align-items:center;gap:2px;padding:1px 5px 1px 3px;border-radius:9px;background:#5a2430;color:#ffc2b6;font:800 10.5px/14px var(--gp-body);box-shadow:0 0 0 1.5px #c4513a}
 .visit-heart .px-icon{width:12px;height:12px}
 /* «Hòm thư cú» sheet: day groups, kind badges, new letters lit, notes as parchment bubbles. */
 .visit-mail-summary{display:flex;gap:8px;flex-wrap:wrap}
@@ -340,7 +340,7 @@ body.garden-burning .camera-viewport::before{content:"";position:absolute;inset:
 .ask-meter{height:6px}
 .ask-have{color:#b0bd67;font-size:12px;font-weight:700;white-space:nowrap}
 @media(max-width:560px){.ask-cell .visit-mail-actions{grid-column:2}}
-.visit-gold{position:absolute;left:-2px;top:2px;display:flex;align-items:center;gap:2px;padding:1px 5px 1px 3px;border-radius:9px;background:#4a3a12;color:#ffe3a3;font:800 10.5px/14px system-ui;box-shadow:0 0 0 1.5px #d9a441}
+.visit-gold{position:absolute;left:-2px;top:2px;display:flex;align-items:center;gap:2px;padding:1px 5px 1px 3px;border-radius:9px;background:#4a3a12;color:#ffe3a3;font:800 10.5px/14px var(--gp-body);box-shadow:0 0 0 1.5px #d9a441}
 .visit-gold .px-icon{width:12px;height:12px;image-rendering:pixelated}
 .tour-banner .visit-tools .visit-gold{position:static;height:34px;padding:0 10px 0 7px;border-radius:17px;font-size:12.5px}
 .tour-banner .visit-tools .visit-gold .px-icon{width:18px;height:18px}

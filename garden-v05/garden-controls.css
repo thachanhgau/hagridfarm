@@ -11,23 +11,23 @@
 .garden-settings .settings-scene{display:block;position:relative;width:100%;height:142px;padding:0;overflow:hidden;border:1px solid #a98f5d;border-radius:3px;background:#1f382b;color:#fff1ca;text-align:left}
 .settings-scene img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 .settings-scene:after{content:'';position:absolute;right:16px;bottom:12px;font-size:28px;color:#fff1ca;z-index:1}
-.settings-scene strong{position:absolute;left:0;right:0;bottom:0;padding:26px 15px 16px;font:600 14px/1.2 system-ui;background:linear-gradient(transparent,#0d251ee6)}
+.settings-scene strong{position:absolute;left:0;right:0;bottom:0;padding:26px 15px 16px;font:600 14px/1.2 var(--gp-body);background:linear-gradient(transparent,#0d251ee6)}
 .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .garden-settings .setting-card{display:grid;grid-template-columns:28px 1fr 28px;align-items:center;gap:8px;min-width:0;min-height:66px;padding:8px 0;text-align:left;border:0;border-bottom:1px solid #b6ad7c30;border-radius:0;background:transparent;box-shadow:none;color:#bdc8b6;white-space:normal}
 .setting-icon{display:grid;place-items:center}.setting-icon svg{width:26px;height:26px}
-.setting-copy strong{font:500 12px/1.2 system-ui;color:#e6e2cf}
+.setting-copy strong{font:500 12px/1.2 var(--gp-body);color:#e6e2cf}
 .setting-card[aria-checked=true] .setting-icon{color:#f2d18e}
 .setting-switch{position:relative;width:28px;height:16px;background:#0c201a;border:1px solid #7d9074;border-radius:2px}
 .setting-switch:after{content:'';position:absolute;left:2px;top:2px;width:10px;height:10px;background:#8b9e83;transition:transform .16s}
 .setting-card[aria-checked=true] .setting-switch{background:#73864f;border-color:#dbce91}.setting-card[aria-checked=true] .setting-switch:after{transform:translateX(12px);background:#fff1ba}
 .setting-card:disabled{opacity:.55;cursor:default}
 .settings-graphics{display:grid;gap:8px}#gameShell .garden-settings .settings-graphics .v27-tabs{margin:0}
-.settings-graphics-head{display:flex;justify-content:space-between;align-items:baseline;font:500 12px/1.2 system-ui;color:#e6e2cf}.settings-graphics-head b{font-weight:600;color:#f2d18e}
-.settings-more summary,.v24-qa-tools>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:#c0c6b4;font:500 12px system-ui;list-style:none}
+.settings-graphics-head{display:flex;justify-content:space-between;align-items:baseline;font:500 12px/1.2 var(--gp-body);color:#e6e2cf}.settings-graphics-head b{font-weight:600;color:#f2d18e}
+.settings-more summary,.v24-qa-tools>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:#c0c6b4;font:500 12px var(--gp-body);list-style:none}
 .settings-more summary:before,.v24-qa-tools>summary:before{content:'+';font-size:20px;color:#e2c890}.settings-more[open] summary:before,.v24-qa-tools[open]>summary:before{content:'−'}
 .settings-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .settings-actions button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;padding:8px;font-size:12px;border-radius:3px;background:#152f25;border-color:#82926c66;color:#dce5ce;white-space:normal}.settings-actions svg{height:20px;width:20px}
-.settings-status{margin:10px 0 0;color:#bfceb5;font:11px/1.4 system-ui;overflow-wrap:anywhere}.settings-status[role=alert]{padding:10px;border:1px solid #d6a475;color:#ffe0ba}
+.settings-status{margin:10px 0 0;color:#bfceb5;font:11px/1.4 var(--gp-body);overflow-wrap:anywhere}.settings-status[role=alert]{padding:10px;border:1px solid #d6a475;color:#ffe0ba}
 .garden-settings button:focus-visible,.settings-more summary:focus-visible,.v24-qa-tools summary:focus-visible{outline:2px solid #b7e3e0;outline-offset:3px}
 .motion-paused *, .motion-paused *:before,.motion-paused *:after{animation:none!important;transition:none!important}
 /* Seven tools (Hồ + Vườn cây, level 260+) at 44px overflowed a 375px dock and wrapped their labels over the icon (audit 19/11/2026):
