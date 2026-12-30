@@ -1,10 +1,8 @@
 /* V24.11 game panels: wood frame, title plate, chunky icon tabs, icon tiles and pixel buttons.
    Loaded last; `P` below is #gameShell :is(#panel,.store-popover,.owl-letter) (every game dialog has .owl-letter; the id in
    :is() keeps id specificity), which outranks the older layers.
-   Two fonts: --gp-display for titles and numbers, --gp-body for everything else. Colours: palette.mjs. */
+   Two fonts (set in menu-polish.css): --gp-display for titles and numbers, --gp-body for everything else. Colours: palette.mjs. */
 :root{
- --gp-display:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
- --gp-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
  /* 9-slice pixel frame: ink outline with notched corners, wood with a lit edge, brass inner line. */
  --gp-frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h22v2h2v2h2v22h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z' fill='%23231F2E'/%3E%3Cpath d='M4 2h22v2h2v22h-2v2H4v-2H2V4h2z' fill='%23735044'/%3E%3Cpath d='M4 2h22v1H4zM2 4h1v22H2z' fill='%23A57554'/%3E%3Cpath d='M4 27h22v1H4zM27 4h1v22h-1z' fill='%234A3042'/%3E%3Crect x='7' y='7' width='16' height='16' fill='%234A3042'/%3E%3Crect x='8' y='8' width='14' height='14' fill='%23B49A66'/%3E%3Crect x='9' y='9' width='12' height='12' fill='%23231F2E'/%3E%3C/svg%3E");
  --gp-notch:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));

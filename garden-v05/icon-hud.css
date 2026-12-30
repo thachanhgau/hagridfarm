@@ -13,7 +13,7 @@
 /* Level badge = Hồ sơ: the ring fills with XP over a dark track (visible at XP 0). */
 #gameShell .hud .hud-level{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#FFC36B calc(var(--xp,0) * 1%),#142620 0);box-shadow:inset 0 0 0 1px #B49A66,0 0 0 2px #231F2E,0 3px 8px #142620AA}
 #gameShell .level-ring{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3F6A45,#24483F 70%);border:2px solid #B49A66}
-#gameShell .level-ring b{color:#FFC36B;font:900 15px/1 ui-monospace,Menlo,Consolas,monospace;text-shadow:0 2px #231F2E}
+#gameShell .level-ring b{color:#FFC36B;font:900 15px/1 var(--gp-body);font-variant-numeric:tabular-nums;text-shadow:0 2px #231F2E}
 #gameShell .level-ring b.is-tan-suc{font-size:11px;letter-spacing:-.5px}
 /* the number inside the Tận Sức mark is a <b> too: keep it at the mark's size so 3 digits fit the ring */
 #gameShell .level-ring b.is-tan-suc b{font-size:inherit;letter-spacing:inherit}
@@ -22,7 +22,7 @@
 
 /* Supplies: icon + number, one pill; tapping opens the store. */
 #gameShell .hud .hud-res{flex:0 1 auto;height:44px;max-width:calc(100% - 54px);display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;border:2px solid #B49A66;border-radius:22px;background:#142620E6;box-shadow:inset 0 2px #3F6A45,0 3px 8px #142620AA;overflow:hidden}
-#gameShell .res{display:inline-flex;align-items:center;gap:3px;color:#F5D69A;font:800 13px/1 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+#gameShell .res{display:inline-flex;align-items:center;gap:3px;color:#F5D69A;font:800 13px/1 var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap}
 #gameShell .res[hidden]{display:none}
 #gameShell .res-free .res b{font:900 19px/1 system-ui,sans-serif}
 
@@ -56,11 +56,11 @@
 #playDock .primary{display:flex;align-items:center;justify-content:center;gap:4px;overflow:visible}
 #playDock .primary>.px-icon,#playDock .primary>.sprite-icon{margin:-4px 0}
 #playDock .action-label{min-width:0;font:800 12px/1.1 system-ui,sans-serif;white-space:normal;text-align:left}
-#playDock .action-count{position:absolute;top:-9px;right:-6px;z-index:1;min-width:24px;height:20px;padding:0 4px;border:2px solid #231F2E;background:#C75B4B;color:#E8F0ED;font:900 12px/16px ui-monospace,Menlo,Consolas,monospace;text-align:center;box-shadow:0 2px 0 #231F2E}
+#playDock .action-count{position:absolute;top:-9px;right:-6px;z-index:1;min-width:24px;height:20px;padding:0 4px;border:2px solid #231F2E;background:#C75B4B;color:#E8F0ED;font:900 12px/16px var(--gp-body);font-variant-numeric:tabular-nums;text-align:center;box-shadow:0 2px 0 #231F2E}
 #playDock .primary:disabled .action-count{display:none}
 
 /* Facts as icon + number: growth time, XP, portions. */
-#playDock .stat{display:inline-flex;align-items:center;gap:3px;margin-right:8px;color:#D6D8BF;font:700 12px/16px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+#playDock .stat{display:inline-flex;align-items:center;gap:3px;margin-right:8px;color:#D6D8BF;font:700 12px/16px var(--gp-body);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 
 /* Seed chips: the crop sprite with its growth time in the corner. */
@@ -68,7 +68,7 @@
 
 /* Server play: today's free taps (Lễ hội panel) and server refusals in the toast, icon first. */
 .v24-free-caps{display:flex;flex-wrap:wrap;gap:6px}
-.v24-free-cap{display:inline-flex;align-items:center;gap:3px;padding:2px 6px 2px 3px;border:1px solid #9b9862;border-radius:3px;background:#142620D9;color:#F5D69A;font:800 11px/16px ui-monospace,Menlo,Consolas,monospace}
+.v24-free-cap{display:inline-flex;align-items:center;gap:3px;padding:2px 6px 2px 3px;border:1px solid #9b9862;border-radius:3px;background:#142620D9;color:#F5D69A;font:800 11px/16px var(--gp-body);font-variant-numeric:tabular-nums}
 .v24-free-cap.is-full{opacity:.5}
 .toast .toast-icon{display:inline-block;vertical-align:-4px;margin-right:6px;width:20px;height:20px;image-rendering:pixelated}
 .toast[data-reason]{background:#F0D1A6;border:1px solid #734f36}
@@ -85,13 +85,13 @@
 .hagrid-envelope[hidden],.hagrid-parchment[hidden]{display:none}
 .hagrid-parchment{max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;padding:14px 16px 12px;border:3px solid #735044;background:repeating-linear-gradient(0deg,#0000 0 3px,#A5755412 3px 4px),#F5E4B8;box-shadow:inset 0 0 0 2px #E7AE73,inset 0 0 0 4px #F5E4B8,inset 0 0 0 5px #A5755466;clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px));animation:hagrid-unfold .32s steps(4) both;scrollbar-width:thin;scrollbar-color:#B49A66 transparent}
 .hagrid-parchment::-webkit-scrollbar{width:4px}.hagrid-parchment::-webkit-scrollbar-thumb{background:#B49A66;border-radius:0}.hagrid-parchment::-webkit-scrollbar-track{background:transparent}
-.hagrid-parchment p{margin:0 0 7px;font:14px/1.45 Georgia,'Times New Roman',serif}
+.hagrid-parchment p{margin:0 0 7px;font:14px/1.45 var(--gp-body)}
 .hagrid-parchment .hagrid-letter-head{display:block;font-weight:700;color:#4A3042}
 .hagrid-parchment .hagrid-letter-greeting{font-size:16px;font-weight:700;color:#4A3042}
 .hagrid-parchment .hagrid-letter-ps{font-size:13px;font-style:italic;color:#735044}
 .hagrid-letter-keepsake{display:grid;justify-items:center;gap:4px;margin:4px 0 0}.hagrid-letter-keepsake img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated}.hagrid-letter-keepsake figcaption{font-weight:700;color:#735044;text-align:center}
 .hagrid-letter-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
-.hagrid-letter-signature{font:italic 700 24px/1 Georgia,serif;color:#4A3042;transform:rotate(-4deg)}
+.hagrid-letter-signature{font:italic 700 24px/1 'Times New Roman',serif;color:#4A3042;transform:rotate(-4deg)}
 .hagrid-letter .hagrid-letter-start{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 auto;min-width:148px;min-height:48px;margin:0;padding:0 18px;border:2px solid #231F2E;border-radius:2px;background:#3F6A45;color:#F5D69A;box-shadow:inset 0 2px #71934B,inset 0 -3px #24483F,0 3px #231F2E;font:800 16px/1 system-ui,sans-serif}
 .hagrid-letter .hagrid-letter-start .px-icon{width:24px;height:24px}
 .hagrid-letter .hagrid-letter-start:active{transform:translateY(2px);box-shadow:inset 0 2px #71934B,inset 0 -3px #24483F,0 1px #231F2E}

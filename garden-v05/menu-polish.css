@@ -15,7 +15,7 @@
 :root{
  font-synthesis:none;
  --gp-body:'Be Vietnam Pro',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
- --gp-display:'Be Vietnam Pro',ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+ --gp-display:'Be Vietnam Pro',system-ui,sans-serif;
  /* Upgraded 9-slice pixel wood+brass frame with four corner brass rivets */
  --gp-frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h22v2h2v2h2v22h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z' fill='%23231F2E'/%3E%3Cpath d='M4 2h22v2h2v22h-2v2H4v-2H2V4h2z' fill='%23735044'/%3E%3Cpath d='M4 2h22v1H4zM2 4h1v22H2z' fill='%23A57554'/%3E%3Cpath d='M4 27h22v1H4zM27 4h1v22h-1z' fill='%234A3042'/%3E%3Crect x='7' y='7' width='16' height='16' fill='%234A3042'/%3E%3Crect x='8' y='8' width='14' height='14' fill='%23B49A66'/%3E%3Crect x='9' y='9' width='12' height='12' fill='%23231F2E'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23B49A66'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23F5D69A'/%3E%3Crect x='24' y='4' width='2' height='2' fill='%23B49A66'/%3E%3Crect x='24' y='4' width='1' height='1' fill='%23F5D69A'/%3E%3Crect x='4' y='24' width='2' height='2' fill='%23B49A66'/%3E%3Crect x='24' y='24' width='2' height='2' fill='%23B49A66'/%3E%3C/svg%3E");
  /* Crisp pixel-stepped diamond medallions (idle, hover, active) — replaces blurry CSS rotate(45deg) borders */

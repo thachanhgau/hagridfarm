@@ -57,5 +57,5 @@
 
 #playDock :is(.dock-cost,.work-stepper){border:0;border-radius:0;box-shadow:none;background:transparent}
 
-#playDock :is(.seed-caption strong,.pet-heading strong,.decor-dock-copy strong){font-family:var(--gp-display,Georgia,serif);font-size:15px;font-weight:700}
+#playDock :is(.seed-caption strong,.pet-heading strong,.decor-dock-copy strong){font-family:var(--gp-display);font-size:15px;font-weight:700}
 #playDock button{border-radius:2px;min-height:44px}

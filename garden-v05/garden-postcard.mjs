@@ -133,7 +133,7 @@ export function renderPostcardCanvas(sourceCanvas, metaInput = {}, doc = globalT
     ctx.fillRect(sealX - 22, midY - 22, 44, 44);
   }
   ctx.fillStyle = '#f5d69a';
-  ctx.font = 'bold 20px Georgia, serif';
+  ctx.font = 'bold 20px "Be Vietnam Pro", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('H', sealX, midY + 1);
@@ -141,7 +141,7 @@ export function renderPostcardCanvas(sourceCanvas, metaInput = {}, doc = globalT
   const spaced = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px; };
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'right';
-  ctx.font = 'bold 13px Georgia, serif';
+  ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif';
   spaced('3px');
   const brand = 'KHU VƯỜN HAGRID';
   const brandWidth = ctx.measureText(brand).width;
@@ -159,12 +159,12 @@ export function renderPostcardCanvas(sourceCanvas, metaInput = {}, doc = globalT
   const ownerTitle = plain(meta.playerName);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#f5d69a';
-  ctx.font = 'bold 22px Georgia, serif';
+  ctx.font = 'bold 22px "Be Vietnam Pro", sans-serif';
   spaced('1px');
   ctx.fillText((customTitle || ownerTitle).toUpperCase(), 100, midY - 2, lineWidth);
   spaced('0px');
   ctx.fillStyle = '#d6d8bf';
-  ctx.font = '14px Georgia, serif';
+  ctx.font = '14px "Be Vietnam Pro", sans-serif';
   const subLine = customTitle
     ? `${ownerTitle} · ${levelLabel(meta.level)} · ${meta.stageName}`
     : `${levelLabel(meta.level)} · ${meta.stageName}`;
