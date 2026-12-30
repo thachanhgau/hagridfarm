@@ -944,6 +944,7 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 #gameShell .mystery-ask-head{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:10px}
 #gameShell :is(#panel,.owl-letter) .mystery-option{min-height:44px;margin:0;padding:8px 12px;border:1px solid #b89a63;border-radius:8px;background:#fff8e4;box-shadow:none;color:#3b2a1c;font:inherit;font-weight:700;text-align:left}
 #gameShell :is(#panel,.owl-letter) .mystery-body .mystery-ask button.mystery-option.mystery-option:disabled{opacity:1;box-shadow:none;border-color:transparent;background:#e6d6ae;color:#6b5840;text-decoration:line-through}
+#gameShell .mystery-meter{display:flex;align-items:center;gap:8px}#gameShell .mystery-meter>b{flex:none;font-size:14px}
 #gameShell .mystery-sealed{justify-items:center;text-align:center}
 #gameShell :is(#panel,.owl-letter) .icon-btn.has-text.mystery-wide{display:flex;justify-content:center;width:100%;min-height:44px;margin:0}
 #gameShell .mystery-found .guest-scene-line{text-align:left}#gameShell .mystery-gifts{justify-content:flex-start}#gameShell .mystery-cell .guest-page-chip{background:#fff8e4}#gameShell .mystery-found .mystery-gifts{justify-content:center;margin:0 0 10px}

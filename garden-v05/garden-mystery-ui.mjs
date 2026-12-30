@@ -141,6 +141,10 @@ export function openNotebook(ctx) {
   }));
   const clueText = clue => clue && cell('', [el('strong', {text: clue.name}), el('p', {text: clue.text})]);
 
+  /** From level 500 a clue asks for a full garden's work: how far it is. */
+  const meter = ({n, of}) => el('div', {class: 'mystery-meter', role: 'progressbar', 'aria-label': 'Việc cho dấu này', 'aria-valuemin': '0', 'aria-valuenow': String(n), 'aria-valuemax': String(of)}, [
+    el('div', {class: 'gp-meter'}, [el('span', {style: `width:${Math.round(100 * n / of)}%`})]), el('b', {text: `${n}/${of}`})]);
+
   function hunt(view) {
     const {clue} = view;
     if (clue.ready) return cell('is-ready', [el('strong', {text: 'Con Fang tìm ra dấu mới!'}), wide('paw', 'Tới coi', async () => {
@@ -149,8 +153,8 @@ export function openNotebook(ctx) {
       if (found) { dialog.close(); ctx.found(found); }
     })]);
     if (clue.tomorrow) return cell('', [el('strong', {text: 'Hôm nay đủ hai dấu rồi'}), el('p', {text: 'Mai con Fang dò tiếp.'})]);
-    return cell('', [el('p', {text: clue.hint}),
-      clue.night && !clue.awake ? el('small', {text: 'Chờ tới 18 giờ.'}) : clue.warm ? el('small', {text: 'Con Fang hửi thấy rồi, làm thêm chút nữa.'}) : null,
+    return cell('', [el('p', {text: clue.hint}), clue.count ? meter(clue.count) : null,
+      clue.night && !clue.awake ? el('small', {text: 'Chờ tới 18 giờ.'}) : clue.warm && !clue.count ? el('small', {text: 'Con Fang hửi thấy rồi, làm thêm chút nữa.'}) : null,
       pointed === clue.id ? wide('arrow', clue.where, () => { dialog.close(); ctx.go(clue.route); })
         : iconButton('paw', 'Nhờ con Fang chỉ chỗ', () => { pointed = clue.id; draw(); }, {text: 'Nhờ con Fang chỉ chỗ', class: 'mystery-wide'})]);
   }
