@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {GARDEN_STAGES, stageContains} from './garden-growth.mjs';
-import {FEAST_SPOT, FOLIAGE, HEARTH, HEARTH_SPOT, TREE_FILES, XMAS_FILES, hearthObjects, newYearFireworks, ornamentLock, ornamentPin, ornamentPoints, sockLock, sockTask, xmasNudge} from './garden-xmas.mjs';
+import {FEAST_SPOT, FOLIAGE, HEARTH, HEARTH_SPOT, TREE_FILES, XMAS_FILES, hearthObjects, newYearFireworks, ornamentLock, ornamentPin, ornamentPoints, sockLock, sockTask, treeNow, xmasNudge} from './garden-xmas.mjs';
 
 const iso = (c, r) => [(c - r) * 32, (c + r) * 16];
 const socks = (opened = 0, unlocked = 10) => Array.from({length: 10}, (_, i) => ({n: i + 1, crop: 'pumpkin', qty: 3, label: 'x', gift: {water: 3}, opened: i < opened, unlocked: i < unlocked, opens: `${String(6 + i).padStart(2, '0')}/11`}));
@@ -149,4 +149,15 @@ test('ornamentPoints: what a hang really adds, 0 at the 60-point cap or without 
   assert.equal(ornamentPoints(yule, {today: 55, dailyCap: 60}), 5);
   assert.equal(ornamentPoints(yule, {today: 60, dailyCap: 60}), 0);
   assert.equal(ornamentPoints({house: null, cup: 10}, {today: 0, dailyCap: 60}), 0);
+});
+
+test('treeNow: a reply without a board keeps the last read, and the 4th, 8th, 12th ornament grow the tree at once (phiếu #92)', () => {
+  const yule = (hung, more = {}) => ({house: 'ravenclaw', points: 30, ornaments: Array.from({length: 12}, (_, i) => ({n: i + 1, hung: i < hung})), ...more});
+  const read = {stage: 2, points: 10, board: [{house: 'slytherin', points: 95}, {house: 'ravenclaw', points: 80}]};
+  assert.deepEqual([3, 4, 8, 12].map((n) => treeNow(yule(n)).stage), [0, 1, 2, 3]);
+  assert.equal(treeNow(yule(5, {read})).stage, 2);
+  assert.equal(treeNow(yule(12, {read})).stage, 3);
+  assert.deepEqual(treeNow(yule(5, {read})).board, [{house: 'ravenclaw', points: 100}, {house: 'slytherin', points: 95}]);
+  assert.equal(treeNow(yule(0)).board, undefined);
+  assert.equal(treeNow(yule(0, {stage: 3, board: read.board, read})).board, read.board);
 });

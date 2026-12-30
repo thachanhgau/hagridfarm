@@ -139,7 +139,16 @@ export function ornamentLock(o, yule, stock = {}) {
   if (yule.today >= yule.cap) return 'Mai treo tiếp';
   return (stock[o.crop] || 0) >= o.qty ? '' : `Thiếu ${CROPS[o.crop] || o.crop}`;
 }
-let lastBoard = null; // an action reply has no tree board: keep the last read's
+/** The house tree to draw. An action reply has no board or stage: the last read's stand in (`yule.read`, garden-emulator-client),
+ * with the member's own points since then; every four ornaments hung make a stage at least, as the server's treeStage. */
+export function treeNow(yule) {
+  const {read, house} = yule, hung = yule.ornaments.filter((o) => o.hung).length;
+  return {
+    ...yule,
+    stage: Math.max(yule.stage ?? read?.stage ?? 0, Math.floor(hung / 4)),
+    board: yule.board ?? read?.board.map((b) => (b.house === house ? {...b, points: b.points + yule.points - read.points} : b)).sort((a, b) => b.points - a.points),
+  };
+}
 /** Why a vớ cannot open now ('' when it can). */
 export function sockLock(s, chapter, stock = {}) {
   if (s.opened) return 'Đã mở';
@@ -249,14 +258,11 @@ export function createXmasCare({getSnapshot, act, notify, onAudio = null, onPost
       }));
     }
     if (view.yule) {
-      if (view.yule.board) lastBoard = {board: view.yule.board, stage: view.yule.stage, pointsAt: view.yule.points};
-      const Y = {...lastBoard, ...view.yule};
-      // Between reads, the member's own points since the last read are added to their house's row.
-      if (!view.yule.board && lastBoard) Y.board = lastBoard.board.map((b) => (b.house === Y.house ? {...b, points: b.points + Y.points - lastBoard.pointsAt} : b)).sort((a, b) => b.points - a.points);
+      const Y = treeNow(view.yule);
       rows.push(secHead('Dạ vũ Noel', Y.house
         ? `${Y.houseLabel} · ${num(Y.points)}đ${Y.points >= Y.championMin ? '' : `/${Y.championMin}`}`
         : 'Cần cấp 20 & Nhà', Y.house ? 'is-gold' : ''));
-      if (Y.house) rows.push(treeCanvas(Y.stage ?? 0, Y.ornaments));
+      if (Y.house) rows.push(treeCanvas(Y.stage, Y.ornaments));
       if (Y.board) rows.push(el('ol', {class: 'xmas-board'}, Y.board.map((b) => el('li', b.house === Y.house ? {'aria-current': 'true'} : {}, [el('span', {text: b.label}), el('b', {text: num(b.points)})]))));
       const todoOrn = Y.ornaments.filter((o) => !o.hung);
       const hungOrn = Y.ornaments.filter((o) => o.hung);

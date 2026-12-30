@@ -36,3 +36,12 @@ test("the kitchen elves' letter outlives an action's answer and goes with the ne
  assert.deepEqual([wallet.snapshot.works.week,wallet.snapshot.lastWorks?.week],['b','a']);
  await wallet.read();assert.equal(wallet.snapshot.lastWorks,undefined);
 });
+
+test("the house tree's board and stage outlive an action's answer (phiếu #92)",async()=>{
+ const garden={progression:{revision:0}},board=[{house:'gryffindor',points:90}];
+ const answers=[{garden,xmas:{yule:{board,stage:2,points:10}}},{garden,xmas:{yule:{points:20}}},{garden,xmas:{yule:{points:30}}},{garden,xmas:null}];
+ const wallet=createGardenClient(async()=>answers.shift());
+ await wallet.read();await wallet.guide('x');await wallet.guide('y');
+ assert.deepEqual(wallet.snapshot.xmas.yule,{points:30,read:{board,stage:2,points:10}});
+ await wallet.guide('z');assert.equal(wallet.snapshot.xmas,null);
+});
