@@ -26,11 +26,12 @@ test('the atlas holds every species once, in the brief order', () => {
 test('targets follow the server checks: ripe, growing, empty, dead or ma lùm, tired, sick', () => {
   const s = snap();
   assert.deepEqual(skillTargets('puffskein', s, now), [0]);
-  assert.deepEqual(skillTargets('bowtruckle', s, now), [1]);
+  for (const id of ['bowtruckle', 'mooncalf', 'knarl']) assert.equal(skillTargets(id, s, now), null); // the whole garden
+  assert.deepEqual(skillTargets('bowtruckle', snap({garden: {progression: {...s.garden.progression, plots: []}}}), now), []);
   assert.equal(skillTargets('niffler', s, now).length, s.garden.progression.plots.filter(Boolean).length);
   assert.deepEqual(skillTargets('dragon', s, now), [1, 2]);
-  assert.deepEqual(skillTargets('knarl', s, now), [1]);
-  assert.deepEqual(skillTargets('knarl', snap({soil: [null, {tired: 0.75}, {tired: 1, seeds: {beet: 0.75}}]}), now), [1, 2]); // tired at the next harvest
+  assert.deepEqual(skillTargets('knarl', snap({soil: [null, {tired: 1, seeds: {}}]}), now), []);
+  assert.equal(skillTargets('knarl', snap({soil: [null, {tired: 1, seeds: {beet: 0.75}}]}), now), null); // tired at the next harvest
   assert.deepEqual(skillTargets('unicorn', s, now), ['puffskein']);
   assert.deepEqual(skillTargets('unicorn', snap({duty: {on: false}}), now), ['puffskein', 'kneazle']); // pond ones live apart
   assert.equal(skillTargets('hippogriff', s, now), null);
@@ -59,8 +60,9 @@ test('marks: a star on a ready skill with a target, Kneazle meal-done and sick-s
 
 test('receipt and passive lines', () => {
   assert.match(skillText({species: 'hippogriff', water: 10, left: 1}), /\+10 Nước · còn 1 lượt hôm nay\.$/);
-  assert.match(skillText({species: 'mooncalf', plotIndex: 2, crops: 3, cutMs: 1_800_000, left: 0}), /thửa 3: 3 cây chín sớm tới 30 phút/);
-  assert.match(skillText({species: 'bowtruckle', plotIndex: 0, crops: 1, cutMs: 9_000_000, left: 0}), /chín sớm tới 2 giờ 30 phút/);
+  assert.match(skillText({species: 'mooncalf', plots: 2, crops: 18, cutMs: 1_800_000, left: 0}), /giúp 2 thửa: 18 cây chín sớm tới 30 phút/);
+  assert.match(skillText({species: 'bowtruckle', plots: 1, crops: 1, cutMs: 9_000_000, left: 0}), /chín sớm tới 2 giờ 30 phút/);
+  assert.match(skillText({species: 'knarl', healedPlots: 4, water: 20, left: 0}), /xới 4 thửa: đất hết mệt, \+20 Nước/);
   assert.match(skillText({species: 'fwooper', cheered: ['a', 'b'], gain: 12, lifted: ['a'], capped: [], left: 0}), /2 bé thêm 12 tâm trạng \(1 bé buồn thêm 24\)/);
   assert.match(skillText({species: 'dragon', plotIndex: 0, gnome: true, left: 1}), /ma lùm chạy mất/);
   assert.match(skillText({species: 'merfolk', lots: 2, cells: 5, cleaned: true, items: {fish: 6, silver_kelp: 5}, fed: ['puffskein'], left: 0}), /hát: vớt 2 ô cá chép, gặt 5 ô Ruộng nước, \+11 vào kho, hồ trong lại, 1 bé xong bữa · còn 0 lượt/);

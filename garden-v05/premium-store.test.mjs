@@ -13,7 +13,7 @@ test('the premium catalog is in the store mirror with the 25.0 catalog version',
  assert.deepEqual([spring.stockCap, spring.usesPerDay, spring.bundles], [60, 10, true]);
  assert.equal(STORE_CATALOG.some(item => item.id === 'trade_pass'), false); // no longer sold since 01/01/2027
  const sowCharm = STORE_CATALOG.find(item => item.id === 'sow_charm');
- assert.deepEqual([sowCharm.kind, sowCharm.level, sowCharm.price, sowCharm.durationDays], ['pass', 250, 40000, 7]);
+ assert.deepEqual([sowCharm.kind, sowCharm.level, sowCharm.price, sowCharm.durationDays], ['pass', 250, 5000, 7]);
 });
 
 test('bundles ×5/×10/×30 and a sale add up to at most 90% off (HPH ACP, owner 10/11/2026)', () => {
