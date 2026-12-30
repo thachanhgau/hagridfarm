@@ -33,18 +33,16 @@ export const SEASON_LETTER=Object.freeze({
 // Release note (owner rule 22/11/2026: every release, a letter from bác Hagrid, approved by the owner before it ships).
 // Shown once per account: its id goes into the server's «Sổ tay» done list (guideDone), where a newer release id replaces it.
 // A {title, text} paragraph opens with its title on its own line. Small releases: one paragraph «cập nhật và sửa lỗi».
-export const RELEASE_ID='release-27-1-28';
-// This letter: Tuần lễ, Bày gọn, khay Nuôi và Chế biến, nhà kính, Sổ Việc, sửa lỗi; owner approved 26/12/2026.
+export const RELEASE_ID='release-27-1-33';
+// This letter: truyện «Ai vặn cổ gà của bác Hagrid?»; owner approved 30/12/2026.
 export const RELEASE_LETTER=Object.freeze({
  paragraphs:Object.freeze([
-  'Vườn con có thêm mấy thứ mới. Quên cách làm thì con mở Sổ tay.',
-  {title:'Tuần lễ của bác Hagrid',text:'Từ 04/01, mỗi tuần một chủ đề, bảy việc. Con từ cấp 30 thì xem ở Nhiệm vụ › Tuần này.'},
-  {title:'Bày gọn',text:'Vào Bố trí, bấm «Bày gọn» là cả vườn được xếp lại. Con xem trước rồi mới đổi, trả về như cũ được.'},
-  {title:'Nuôi và Chế biến',text:'Hai khay gộp làm một, con nấu rồi cho ăn ngay một chỗ.'},
-  {title:'Nhà kính số ba và Sổ Việc Rừng Cấm',text:'Mở từ cấp 500. Nhà kính trồng cây lạ, Sổ Việc có chín việc một chương.'},
-  {title:'Sửa lỗi',text:'Hình món ở khay Chế biến không còn bị trống. Nút trên điện thoại to hơn.'},
+  'Chuồng gà của bác có chuyện rồi con ơi. Bác cần con giúp một tay.',
+  {title:'Ai vặn cổ gà của bác Hagrid?',text:'Truyện mới, năm chương, mở từ cấp 10. Con chạm vào chuồng gà cạnh chòi để đọc lá thư đầu.'},
+  {title:'Tìm dấu vết',text:'Con cứ gieo, gặt, chăm cây, cho thú ăn như mọi ngày. Fang sẽ đánh hơi ra dấu vết, mỗi ngày hai dấu. Đủ bốn dấu thì con trả lời một câu hỏi để qua chương.'},
+  {title:'Quà',text:'Mỗi dấu có Nước tưới hoặc Nước phép. Xong một chương có Nước suối thần và 10 điểm Cúp Nhà. Từ cấp 500, việc nhiều hơn, quà gấp ba.'},
  ]),
- postscript:'Tái bút: Fang chui vào nhà kính ngủ, bị cây kêu cho giật mình.',
+ postscript:'Tái bút: Fang không có ăn vụng gà đâu. Bác hỏi nó rồi.',
  signature:'Hagrid',
 });
 const PLACEHOLDER_NAMES = new Set(['', 'Người làm vườn', 'Thành viên thử nghiệm', 'Xem thử · không lưu']);
