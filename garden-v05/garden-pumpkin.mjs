@@ -199,7 +199,8 @@ function guideTab(view) {
   ['Bón', 'Mỗi ngày một lần, tốn 1 sản phẩm thu từ thú (không nhận đồ mua ở tiệm), bí nặng thêm 10 tới 16 kg.'],
   ['Bỏ ngày', 'Bỏ trọn một ngày không chăm thì bí sụt một phần mười cân. Bỏ hai ngày liền thì bí nứt và cân đứng yên tới hết tuần.'],
   ['Cân bí', '20 giờ Chủ nhật cân bí, cân đóng băng. Bảng cân bí chung toàn diễn đàn; bằng cân thì ai đạt cân đó sớm hơn đứng trên. Cần cấp vườn 30 và tài khoản đủ tuổi.'],
-  ['Phần thưởng', 'Sau giờ cân, mở hộp bí và bấm «Nhận thưởng tuần đã cân»: ai có bí nhận số trái bí ngô bằng cân chia 50 (tối đa 8). Hạng nhất, nhì, ba nhận thêm cúp vàng, bạc, đồng của tuần và khung Floo «Bí rợ bự chảng» (một lần), với 7, 4, 2 ngày Bùa chăm vườn huyền thoại để «Gieo cả vườn». Ngoài hạng ba mà ngày nào cũng chăm từ thứ Hai tới Chủ nhật thì được 1 ngày. Nút thưởng còn tới giờ cân tuần sau.'],
+  ['Phần thưởng', 'Sau giờ cân, mở hộp bí và bấm «Nhận thưởng tuần đã cân»: ai có bí nhận số trái bí ngô bằng cân chia 50 (tối đa 8). Hạng nhất, nhì, ba nhận thêm cúp vàng, bạc, đồng của tuần và khung Floo «Bí rợ bự chảng» (một lần). Nút thưởng còn tới giờ cân tuần sau.'],
+  ['Gieo cả vườn', 'Hạng nhất, nhì, ba nhận thêm 7, 4, 2 ngày Bùa chăm vườn huyền thoại. Hạng khác mà chăm đủ từ thứ Hai tới Chủ nhật thì được 1 ngày.'],
   ['Khung Floo', 'Đã có khung thì bấm «Đeo khung Floo» ngay trong hộp bí để đeo trên Mạng Floo; bấm lại để tháo.'],
   ['Cổ vũ', 'Bấm «Cổ vũ» khi ghé vườn bạn hoặc ngay trên Bảng cân bí tuần này, mỗi trái bí một lần mỗi ngày. Cổ vũ chỉ đếm lượt, không cộng cân.'],
  ])];
