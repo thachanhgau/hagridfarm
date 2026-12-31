@@ -515,7 +515,7 @@ html,body{font-family:var(--gp-body)}
 #gameShell :is(#panel,.store-popover) .market-row .store-buy-btn{width:auto;flex:none;min-width:96px;height:36px;min-height:36px;padding:0 12px}
 @media (max-width:560px){
  #gameShell .store-popover .market-row{grid-template-columns:48px minmax(0,1fr)}
- #gameShell .market-row :is(.market-actions,.gp-state){grid-column:1/-1;width:100%}
+ #gameShell .market-row :is(.market-actions,.gp-state){grid-column:1/-1;width:100%;flex-wrap:wrap} /* a sum in Knuts takes a line of its own when it must */
  #gameShell :is(#panel,.store-popover) .market-row .store-buy-btn{flex:1 1 auto;min-width:0}
 }
 

@@ -65,6 +65,15 @@ export const ICONS = Object.freeze({
   '_____b____b_____',
   '______bbbb______',
  ])),
+ // The coin a member holds (pixelIcon puts it in the Galleon's place).
+ knut: stamp(tint(ROUND, {A: 't', B: 'o', C: 'b'}), at(4, [
+  '_____p___p______',
+  '_____p__p_______',
+  '_____ppp________',
+  '_____p__p_______',
+  '_____p___p______',
+  '_____p____p_____',
+ ])),
  water: [
   '................',
   '.......kk.......',
@@ -1274,7 +1283,7 @@ export function drawIcon(context, name, x, y, cell = 1) {
 /** A decorative pixel icon at an integer scale (1 → 16 px, 2 → 32 px). */
 export function pixelIcon(name, scale = 2) {
  const size = 16 * scale;
- return el('img', {class: 'px-icon', src: iconUrl(name), alt: '', 'aria-hidden': 'true', width: size, height: size, 'data-icon': name, draggable: 'false'});
+ return el('img', {class: 'px-icon', src: iconUrl(name === 'coin' && purse(1) > 1 ? 'knut' : name), alt: '', 'aria-hidden': 'true', width: size, height: size, 'data-icon': name, draggable: 'false'});
 }
 
 /**
