@@ -1,6 +1,6 @@
 import {setupBuildDecorDock} from './build-decor-dock.mjs?v=27.1.34';
 import { setAction, pixelIcon } from './pixel-icons.mjs?v=27.1.34';
-import { $, button, el, duration, hours, levelName, num, realHours, itemDisplayName, visualItemIcon } from './ui-utils.mjs?v=27.1.34';
+import { $, button, el, duration, hours, levelName, num, purse, say, realHours, itemDisplayName, visualItemIcon } from './ui-utils.mjs?v=27.1.34';
 import { DB } from './balance-data.mjs?v=27.1.34';
 import { waterPer } from './water-crop-art.mjs?v=27.1.34';
 import { makeRecipeIcon } from './recipe-art-ui.mjs?v=27.1.34';
@@ -484,6 +484,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
 
   // Cost chips: what one action takes (big) and what the barn holds (small), red when short.
   function showCosts(dom, costs, output, reason, summary, galleons = 0, galleonShort = false) {
+    summary = say(summary);
     dom.detailText.title = summary;
     dom.detailText.setAttribute('role', 'group');
     dom.detailText.setAttribute('aria-label', summary);
@@ -492,7 +493,7 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       'aria-hidden': 'true',
       title: `${readLabel(labels, id)}: cần ${num(need)}, có ${num(have)}`,
     }, [visualItemIcon(items, id, { size: 22, kind: cropIds.has(id) ? 'harvest' : 'output' }), el('b', { text: `×${num(need)}` }), el('small', { text: have < need ? `thiếu ${num(need - have)}` : `có ${num(have)}` })]));
-    if (galleons) chips.push(el('span', { class: 'dock-cost is-galleons' + (galleonShort ? ' is-short' : ''), 'aria-hidden': 'true' }, [pixelIcon('coin', 1), el('b', { text: num(galleons) })]));
+    if (galleons) chips.push(el('span', { class: 'dock-cost is-galleons' + (galleonShort ? ' is-short' : ''), 'aria-hidden': 'true' }, [pixelIcon('coin', 1), el('b', { text: num(purse(galleons)) })]));
     if (output) {
       const chip = el('span', { class: 'dock-cost is-output', 'aria-hidden': 'true', title: `+${num(output.count)} ${readLabel(labels, output.id)}` });
       chip.append(el('span', { class: 'dock-cost-arrow', text: '→' }), visualItemIcon(items, output.id, { size: 22, kind: 'output' }), el('b', { text: `+${num(output.count)}` }));
@@ -609,10 +610,10 @@ export function setupWorkTrays({ E, items, labels, getState, getReady, run, show
       dom.buy.hidden = !choice.unlocked;
       dom.buy.disabled = !ready || !choice.unlocked || shortG;
       dom.buy.className = `work-buy-btn${armed ? ' is-armed' : ''}`;
-      dom.buy.textContent = shortG ? `Thiếu ${num(totalCost)} G` : armed ? `Trả ${num(totalCost)} G?` : `Mua · ${num(totalCost)} G`;
-      dom.buy.title = shortG
+      dom.buy.textContent = say(shortG ? `Thiếu ${num(totalCost)} G` : armed ? `Trả ${num(totalCost)} G?` : `Mua · ${num(totalCost)} G`);
+      dom.buy.title = say(shortG
         ? `Cần ${num(totalCost)} G để mua ngay ×${num(outputCount)} ${readLabel(labels, recipe.output)}`
-        : `Mua ngay ×${num(outputCount)} ${readLabel(labels, recipe.output)} không cần nguyên liệu (${num(totalCost)} G)`;
+        : `Mua ngay ×${num(outputCount)} ${readLabel(labels, recipe.output)} không cần nguyên liệu (${num(totalCost)} G)`);
     }
   }
 

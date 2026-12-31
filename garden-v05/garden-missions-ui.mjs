@@ -127,7 +127,7 @@ export function createMissions({getSnapshot,claim,skip=null,claimBacklog,claimEv
     disabled:shortG||skipping,
     'data-skip-mission':m.id,
     title:shortG?`Cần ${num(skipCost)} G (hiện có ${num(spendable)} G)`:`Trả ${num(skipCost)} G để vượt ngay nhiệm vụ này và nhận quà`,
-    text:skipping?'Đang xử lý…':shortG?`Thiếu G · ${num(skipCost)} G`:armed?`Xác nhận trả ${num(skipCost)} G`:`Vượt ngay · ${num(skipCost)} G`,
+    text:skipping?'Đang xử lý…':shortG?`Thiếu tiền · ${num(skipCost)} G`:armed?`Xác nhận trả ${num(skipCost)} G`:`Vượt ngay · ${num(skipCost)} G`,
     onclick:async()=>{
      if(shortG||skipping)return;
      if(!armed){

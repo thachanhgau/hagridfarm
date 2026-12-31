@@ -75,7 +75,15 @@ export function releaseImages(shownOnly=false){
   if(shownOnly&&!job.img.getClientRects().length)hiddenImages.push(job);else job.load();
  }
 }
-export function el(tag,attrs={},children=[]){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="text")e.textContent=v;else if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="disabled"||k==="hidden")e[k]=!!v;else if(tag==='img'&&k==='src'){const show=()=>{const set=hdSrcset(v,HD_ART,runtimeImageUrl);if(set)e.setAttribute('srcset',set);e.setAttribute(k,runtimeImageUrl(v));};const load=()=>{const pack=imagePack(v,globalThis.devicePixelRatio>1?'tray2':'tray1');if(pack)pack.then(()=>{if(!e.getAttribute('src'))show();});else show();};if(heldImages&&!String(v).startsWith('data:'))heldImages.push({img:e,load});else show();}else e.setAttribute(k,String(v));}for(const c of Array.isArray(children)?children:[children])if(c!==null&&c!==undefined)e.append(typeof c==="string"?document.createTextNode(c):c);return e;}
+// The reader's coin (HPVN sets window.hpvnCoin; owner 31/12/2026: members only meet Knuts, 1 Galleon = 493). Every sum in the
+// garden stays in whole Galleons. `say` turns the Galleons of a sentence: el() does it for all it prints, a line that sets
+// textContent itself calls it. `purse` turns a figure with no unit beside it. The contest garden's own gals never turn.
+const readerCoin=()=>globalThis.document?.documentElement?.classList?.contains?.('contest-garden')?null:globalThis.hpvnCoin;
+export const say=text=>typeof text==='string'&&text.includes('G')?readerCoin()?.inCoin(text)??text:text;
+export const purse=galleons=>galleons*(readerCoin()?.rate()??1);
+export const coinUnit=()=>purse(1)>1?'K':'G';
+const SAID=new Set(['title','aria-label','placeholder']);
+export function el(tag,attrs={},children=[]){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="text")e.textContent=say(v);else if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="disabled"||k==="hidden")e[k]=!!v;else if(tag==='img'&&k==='src'){const show=()=>{const set=hdSrcset(v,HD_ART,runtimeImageUrl);if(set)e.setAttribute('srcset',set);e.setAttribute(k,runtimeImageUrl(v));};const load=()=>{const pack=imagePack(v,globalThis.devicePixelRatio>1?'tray2':'tray1');if(pack)pack.then(()=>{if(!e.getAttribute('src'))show();});else show();};if(heldImages&&!String(v).startsWith('data:'))heldImages.push({img:e,load});else show();}else e.setAttribute(k,SAID.has(k)?say(String(v)):String(v));}for(const c of Array.isArray(children)?children:[children])if(c!==null&&c!==undefined)e.append(typeof c==="string"?document.createTextNode(say(c)):c);return e;}
 export const num=n=>{const v=Number(n);return Number.isFinite(v)?v.toLocaleString("vi-VN"):"0";};
 export function duration(ms){const seconds=Math.max(0,Math.ceil(ms/1000));if(!seconds)return"Sẵn sàng";const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60);return h>=24?`${Math.floor(h/24)}n ${h%24}g`:h?`${h}g ${String(m).padStart(2,"0")}p`:seconds>=600?`${m}p`:`${m}p ${String(seconds%60).padStart(2,"0")}s`;}
 // Server rule (functions/games/garden-action-core growthScale): faster below level 15, then half time for good

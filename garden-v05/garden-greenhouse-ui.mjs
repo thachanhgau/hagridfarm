@@ -122,7 +122,7 @@ export function openGreenhouse(opts, tab = 'beds') {
  function nextBedCell(next) {
   const level = opts.level(), poor = opts.spendable() < next.cost;
   return el('div', {class: 'works-cell greenhouse-line'}, [el('strong', {text: `Luống ${next.bed + 1}`}), level < next.level ? el('small', {text: `Mở ở cấp ${next.level}`})
-   : iconButton('lock', `Mở luống ${next.bed + 1}, ${num(next.cost)} Galleons`, poor ? null : () => send({op: 'openBed', bed: next.bed}), {text: poor ? `Thiếu G, cần ${num(next.cost)} G` : `Mở, ${num(next.cost)} G`, disabled: poor})]);
+   : iconButton('lock', `Mở luống ${next.bed + 1}, ${num(next.cost)} Galleons`, poor ? null : () => send({op: 'openBed', bed: next.bed}), {text: poor ? `Thiếu tiền, cần ${num(next.cost)} G` : `Mở, ${num(next.cost)} G`, disabled: poor})]);
  }
  function bedPanel(view) {
   const row = view.beds[bed], now = opts.now();
@@ -138,7 +138,7 @@ export function openGreenhouse(opts, tab = 'beds') {
     [plantImage(row, 48), el('strong', {text: row.label}), el('small', {text: `${TRAITS[row.trait].name} ×${num(view.seeds[row.id] || 0)}`})]))),
    el('div', {class: 'greenhouse-acts'}, [back(),
     laid ? iconButton('close', 'Xóa hết cây đang đặt', () => { plan = Array(CELLS).fill(null); render(); }, {text: 'Xếp lại'}) : reuse ? iconButton('sow', 'Xếp như vụ trước', () => { plan = [...reuse]; render(); }, {text: 'Như vụ trước'}) : null,
-    short ? iconButton('seed', `Mua ${short} hạt, ${num(cost)} Galleons`, poor ? null : buy, {text: poor ? `Thiếu G, cần ${num(cost)} G` : `Mua ${short} hạt, ${num(cost)} G`, class: 'primary', disabled: poor})
+    short ? iconButton('seed', `Mua ${short} hạt, ${num(cost)} Galleons`, poor ? null : buy, {text: poor ? `Thiếu tiền, cần ${num(cost)} G` : `Mua ${short} hạt, ${num(cost)} G`, class: 'primary', disabled: poor})
      : laid ? iconButton('sow', 'Gieo cả luống', sow, {text: 'Gieo', class: 'primary'}) : null]),
   ];
  }

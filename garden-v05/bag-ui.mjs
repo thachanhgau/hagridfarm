@@ -1,10 +1,13 @@
 // One look for Kho, «Gia tinh», «Thửa đất» and «Tận Sức» (owner 25/12/2026): a slot is a picture and a number; the bar
 // below holds the name and the buttons of the one tapped.
-import {el,button,num,cropVisualKind,visualItemIcon} from './ui-utils.mjs?v=27.1.34';
+import {el,button,num,purse,cropVisualKind,visualItemIcon} from './ui-utils.mjs?v=27.1.34';
 import {pixelIcon} from './pixel-icons.mjs?v=27.1.34';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.34';
 
 export const shortNum=n=>n>=1e5?num(Math.floor(n/1000))+'k':num(n);
+// A price on a tile: «2,5 Tr» in Knuts, as «2.465k» would read as the coin's own K.
+const SHORT_KNUTS=new Intl.NumberFormat('vi-VN',{notation:'compact',maximumFractionDigits:1});
+export const shortPrice=g=>{const v=purse(g);return v===g?shortNum(g):v<1e5?num(v):SHORT_KNUTS.format(v);};
 const SUPPLY=new Set(['water','boost','spring']);
 /** A picture by name: «elf:dobby/sweep», «px:star», a supply, or any item. */
 export function pic(items,id,size=40,kind=''){
@@ -40,7 +43,7 @@ export const trade=(needs,gifts)=>el('div',{class:'bag-trade'},[el('div',{class:
 /** A button that spends Galleons: its word, then the coin and the price. */
 export function coinButton(text,price,onTap,attrs={}){
  const b=button('',onTap,{class:'bag-coin',...attrs});
- b.append(el('span',{text}),pixelIcon('coin',1),el('b',{text:num(price)}));
+ b.append(el('span',{text}),pixelIcon('coin',1),el('b',{text:num(purse(price))}));
  return b;
 }
 const opened=new Map();

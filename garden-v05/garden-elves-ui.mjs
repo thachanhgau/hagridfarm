@@ -6,7 +6,7 @@ import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.34';
 import {elfJobText,elfShiftText} from './garden-elves.mjs?v=27.1.34';
 import {V24_ART} from './v24-visuals.mjs?v=27.1.34';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.34';
-import {pic,slot,shelfHead,fillBar,shortNum} from './bag-ui.mjs?v=27.1.34';
+import {pic,slot,shelfHead,fillBar,shortPrice} from './bag-ui.mjs?v=27.1.34';
 
 const WAGES=Object.freeze([['elf_sock','Vớ len',1],['elf_hat','Nón len',2]]);
 const MODES=Object.freeze([['auto','Luôn trực'],['away','Khi vắng'],['paused','Nghỉ']]);
@@ -121,7 +121,7 @@ export function createElfCare({getSnapshot,fill,act,openKnit,labelOf,items,notif
   };
   const price=d=>{
    if(!d.unlocked)return [pixelIcon('lock',1),el('span',{text:`Cấp ${d.level}`})];
-   if(d.galleons)return [pixelIcon('coin',1),el('span',{text:shortNum(d.galleons)})];
+   if(d.galleons)return [pixelIcon('coin',1),el('span',{text:shortPrice(d.galleons)})];
    return Object.entries(d.give||{}).flatMap(([id,n])=>[pic(items,id,20),el('span',{text:num(n)})]);
   };
   const shelves=(view.offers.groups||[]).map(g=>[g,deals.filter(d=>d.group===g.id)]).filter(([,list])=>list.length).map(([g,list])=>el('section',{class:'bag-shelf'},[

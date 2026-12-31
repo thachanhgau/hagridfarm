@@ -286,7 +286,7 @@ export function createPanels(ctx){
     const need=[...costChips(items,costs,0,false,24),...(r.hours?[el("span",{class:"craft-dur"},[pixelIcon("clock",1),el("span",{text:duration(realHours(r,s.level)*n*3600000)})])]:[])];
     const buyCost=craftBuyUnitPrice(r)*n,walletG=ctx.getGalleons?.()??Infinity,shortG=Number.isFinite(walletG)&&walletG<buyCost;
     const buyKey=`${r.id}:${n}`,armed=armedBuyCraftKey===buyKey;
-    const buyBtn=button(shortG?`Thiếu G`:armed?`Trả ${num(buyCost)} G?`:`Mua · ${num(buyCost)} G`,()=>{
+    const buyBtn=button(shortG?`Thiếu tiền`:armed?`Trả ${num(buyCost)} G?`:`Mua · ${num(buyCost)} G`,()=>{
      if(shortG)return;
      if(!armed){
       if(armedBuyCraftTimer)clearTimeout(armedBuyCraftTimer);

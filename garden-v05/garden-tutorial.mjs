@@ -39,10 +39,10 @@ export const RELEASE_ID='release-27-1-34';
 export const RELEASE_LETTER=Object.freeze({
  paragraphs:Object.freeze([
   'Bác tính lại chuyện mua bán trong vườn rồi con ơi. Chuồng gà của bác cũng có chuyện, bác cần con giúp một tay.',
-  {title:'Quầy chợ',text:'Quầy tính tiền theo tuần, mỗi tuần trả tối đa 42.000 Galleons. 700 nông sản với 100 sản vật bán trước được giá ngon, phần sau còn 1 Galleon một món, trái cây 2, bán bao nhiêu cũng được. Trái cây với món con trồng tới Thạo nghề, Bậc thầy rẻ hơn hồi trước, nên bán món đắt trước nghe con.'},
+  {title:'Quầy chợ',text:'Quầy tính tiền theo tuần, mỗi tuần trả tối đa 42.000 Galleons. 700 nông sản với 100 sản vật bán trước được giá ngon, phần sau còn 1 Galleon một món, trái cây 2 Galleons, bán bao nhiêu cũng được. Trái cây với món con trồng tới Thạo nghề, Bậc thầy rẻ hơn hồi trước, nên bán món đắt trước nghe con.'},
   {title:'Hạt giống và Bùa chăm vườn huyền thoại',text:'Gói hạt nào cũng còn 1 Galleon. Bùa để gieo cả vườn còn 5.000 Galleons cho bảy ngày.'},
   {title:'Que Xạo, Bê trăng, Nhím quậy',text:'Nhờ một lượt là giúp cả vườn, không còn một hai thửa.'},
-  {title:'Cúp Nhà và Bí rợ bự chảng',text:'Từ tuần 04/01, Nhà thắng mỗi tuần chia nhau 20.000 Galleons theo điểm, mỗi người tối đa 4.000. Ba trái bí nặng nhất tuần được thêm 7, 4, 2 ngày Bùa chăm vườn huyền thoại.'},
+  {title:'Cúp Nhà và Bí rợ bự chảng',text:'Từ tuần 04/01, Nhà thắng mỗi tuần chia nhau 20.000 Galleons theo điểm, mỗi người tối đa 4.000 Galleons. Ba trái bí nặng nhất tuần được thêm 7, 4, 2 ngày Bùa chăm vườn huyền thoại.'},
   {title:'Ai vặn cổ gà của bác Hagrid?',text:'Truyện mới, năm chương, mở từ cấp 10. Con chạm vào chuồng gà cạnh chòi để đọc lá thư đầu.'},
  ]),
  postscript:'Tái bút: Fang không có ăn vụng gà đâu. Bác hỏi nó rồi.',

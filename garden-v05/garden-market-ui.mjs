@@ -1,6 +1,6 @@
-import {el,button,num,visualItemIcon,itemDisplayName} from "./ui-utils.mjs?v=27.1.34";
+import {el,button,num,purse,say,visualItemIcon,itemDisplayName} from "./ui-utils.mjs?v=27.1.34";
 import {pixelIcon,iconButton} from "./pixel-icons.mjs?v=27.1.34";
-import {asSlot,shortNum} from "./bag-ui.mjs?v=27.1.34";
+import {asSlot,shortPrice} from "./bag-ui.mjs?v=27.1.34";
 
 // Quầy chợ bác Hagrid (owner 26/10/2026; rules on the HPVN server, functions/games/garden-market-core.js):
 // from level 25 Gringotts buys what the garden grows, `week.cap` Galleons a VN week (owner 30/12/2026). The first `week.good`
@@ -38,10 +38,10 @@ export function marketCards({market,inventory,items,quantities,busy,onSell}){
   const all=button("Tối đa",()=>set(max),{class:"store-bundle-chip gp-chip","aria-label":`Bán tối đa ${max} ${label}`});
   const stock=el("small");
   function paint(write=true){
-   const text=`Bán ${count} ${label} · ${num(worth(count))} Galleons`;
-   stock.textContent=[`Kho ${num(have)}`,count>good&&good>0?`${num(good)} cái giá ${num(price)} G, ${num(count-good)} cái giá ${num(rest)} G`:grade,day&&max>0?`còn ${dayLeft}/${market.perCropDaily} hôm nay`:""].filter(Boolean).join(" · ");
+   const text=say(`Bán ${count} ${label} · ${num(worth(count))} Galleons`);
+   stock.textContent=say([`Kho ${num(have)}`,count>good&&good>0?`${num(good)} cái giá ${num(price)} G, ${num(count-good)} cái giá ${num(rest)} G`:grade,day&&max>0?`còn ${dayLeft}/${market.perCropDaily} hôm nay`:""].filter(Boolean).join(" · "));
    if(write)input.value=String(count);input.disabled=busy||max<1;
-   sell.replaceChildren(pixelIcon("coin",1),el("span",{text:"+"+num(worth(count))}));
+   sell.replaceChildren(pixelIcon("coin",1),el("span",{text:"+"+num(purse(worth(count)))}));
    sell.setAttribute("aria-label",text);sell.title=text;
    sell.disabled=busy||count<1;minus.disabled=busy||count<=1;plus.disabled=busy||count>=max;all.disabled=busy||count>=max;
   }
@@ -53,10 +53,10 @@ export function marketCards({market,inventory,items,quantities,busy,onSell}){
    el("div",{class:"market-art"},[visualItemIcon(items,id,{size:40,kind:id.startsWith("produce_")?"produce":"harvest",badge:`×${num(have)}`})]),
    el("div",{class:"market-copy"},[
     el("strong",{text:label}),
-    el("span",{class:"gp-price"},[pixelIcon("coin",1),el("b",{text:num(now)}),el("small",{text:"/cái"})]),
+    el("span",{class:"gp-price"},[pixelIcon("coin",1),el("b",{text:num(purse(now))}),el("small",{text:"/cái"})]),
     stock,
    ]),
    max<1?el("span",{class:"gp-state",text:note}):el("div",{class:"market-actions"},[el("div",{class:"gp-stepper",role:"group","aria-label":"Số "+label+" muốn bán"},[minus,input,plus]),all,sell]),
-  ]),visualItemIcon(items,id,{size:44,kind:id.startsWith("produce_")?"produce":"harvest"}),shortNum(now),max<1?"is-off":"");
+  ]),visualItemIcon(items,id,{size:44,kind:id.startsWith("produce_")?"produce":"harvest"}),shortPrice(now),max<1?"is-off":"");
  })];
 }

@@ -1,7 +1,7 @@
 // HUD and action icons: 16×16 pixel grids in the approved palette (docs/art-bible.md),
 // drawn as crisp SVG <img> at integer scales only (1× = 16 px, 2× = 32 px).
 // Crops and creatures keep their own game sprites (ui-utils icon()).
-import {cropVisualKind, el, num, visualItemIcon} from './ui-utils.mjs?v=27.1.34';
+import {cropVisualKind, el, num, purse, visualItemIcon} from './ui-utils.mjs?v=27.1.34';
 
 const INK = Object.freeze({
  k: '#231F2E', p: '#4A3042', b: '#735044', w: '#A57554',
@@ -1301,7 +1301,7 @@ export function setAction(buttonEl, {icon, label = '', count = '', text = label,
 export function costChips(items, costs, galleons = 0, galleonShort = false, size = 22) {
  const chips = costs.map(({id, have, need}) => el('span', {class: 'dock-cost' + (have < need ? ' is-short' : ''), 'aria-hidden': 'true'},
   [visualItemIcon(items, id, {size, kind: cropVisualKind(id)}), el('span', {text: `${num(have)}/${num(need)}`})]));
- if (galleons) chips.push(el('span', {class: 'dock-cost is-galleons' + (galleonShort ? ' is-short' : ''), 'aria-hidden': 'true'}, [pixelIcon('coin', 1), el('span', {text: num(galleons)})]));
+ if (galleons) chips.push(el('span', {class: 'dock-cost is-galleons' + (galleonShort ? ' is-short' : ''), 'aria-hidden': 'true'}, [pixelIcon('coin', 1), el('span', {text: num(purse(galleons))})]));
  return chips;
 }
 

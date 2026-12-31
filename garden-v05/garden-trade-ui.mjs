@@ -2,12 +2,12 @@
 // members post offers from Kho — đổi đồ (items for items) or bán (items for Galleons). The server holds the
 // goods while an offer is open, checks every count and moves both sides in one transaction; this only draws.
 // One sheet: guild ledger strip + segmented Chợ · Của tôi · Hướng dẫn, visual exchange cards, «Treo món» composer.
-import {el,button,num,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=27.1.34';
+import {el,button,num,purse,say,coinUnit,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=27.1.34';
 import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.34';
 import {CROP,CREATURE} from './balance-data.mjs?v=27.1.34';
 
 const TABS=[['board','Chợ','shop'],['mine','Của tôi','chest'],['guide','Hướng dẫn','book']];
-const BOARD_FILTERS=[['all','Tất cả'],['barter','Đổi đồ'],['sale','Bán G']];
+const BOARD_FILTERS=[['all','Tất cả'],['barter','Đổi đồ'],['sale','Bán lấy tiền']];
 const KHO_FILTERS=[['all','Tất cả'],['harvest','Nông sản'],['produce','Sản vật'],['seed','Hạt'],['other','Khác']];
 const PRICE_PRESETS=[500,2000,10000,50000];
 const MAX_KINDS=6;
@@ -128,7 +128,7 @@ export function tradeCell(t,{items,labels,block='',busy=false,onAccept,onCancel,
  const rightSide=isSale
   ? el('div',{class:'trade-price-box'},[
      el('small',{class:'trade-side-label',text:'Giá gói'}),
-     el('span',{class:'trade-price'},[pixelIcon('coin',1),el('b',{text:num(t.price)}),el('em',{text:'G'})]),
+     el('span',{class:'trade-price'},[pixelIcon('coin',1),el('b',{text:num(purse(t.price))}),el('em',{text:coinUnit()})]),
     ])
   : el('div',{class:'trade-side is-want'},[
      el('small',{class:'trade-side-label',text:'Đổi lấy'}),
@@ -192,7 +192,7 @@ export function openTradeHall({client,snapshot,items,labels={},onChanged=()=>{},
  const {dialog,body,status}=sheet('tradeTitle','Thương hội');
  let tab='board',boardFilter='all',busy=false,info={},rows=[],next=null,ticket=0;
  const initBal=snapshot()?.wallet?.balance??0;
- const walletVal=el('b',{text:compactG(initBal),title:`${num(initBal)} Galleons`});
+ const walletVal=el('b',{text:compactG(purse(initBal)),title:`${num(initBal)} Galleons`});
  const slotVal=el('b',{text:'0/20'});
  const post=button('',()=>openCreate(),{class:'primary trade-new','data-trade-new':''});
  post.append(pixelIcon('plus',1),el('span',{text:'Treo món'}));
@@ -200,7 +200,7 @@ export function openTradeHall({client,snapshot,items,labels={},onChanged=()=>{},
   el('div',{class:'trade-vault'},[
    el('div',{class:'trade-stat'},[
     pixelIcon('coin',1),
-    el('div',{class:'trade-stat-copy'},[el('small',{text:'Số dư'}),el('span',{},[walletVal,el('em',{text:' G'})])]),
+    el('div',{class:'trade-stat-copy'},[el('small',{text:'Số dư'}),el('span',{},[walletVal,el('em',{text:' '+coinUnit()})])]),
    ]),
    el('div',{class:'trade-stat'},[
     pixelIcon('seal',1),
@@ -257,7 +257,7 @@ export function openTradeHall({client,snapshot,items,labels={},onChanged=()=>{},
 
  function draw(){
   const bal=snapshot()?.wallet?.balance??0;
-  walletVal.textContent=compactG(bal);walletVal.title=`${num(bal)} Galleons`;
+  walletVal.textContent=compactG(purse(bal));walletVal.title=say(`${num(bal)} Galleons`);
   if(info.maxOpen!=null)slotVal.textContent=`${num(info.open||0)}/${num(info.maxOpen)}`;
   post.disabled=Boolean(info.gate)||busy;post.title=info.gate||'';
   seg.setCount('mine',info.open||0);
@@ -284,12 +284,12 @@ export function openTradeHall({client,snapshot,items,labels={},onChanged=()=>{},
    if(mine!==ticket)return;
    info=r;rows=append?[...rows,...r.trades]:r.trades;next=r.next;status.textContent=r.gate||'';
    draw();
-  }catch(e){if(mine===ticket)status.textContent=e.message;}
+  }catch(e){if(mine===ticket)status.textContent=say(e.message);}
  }
  async function write(run,done){
   if(busy)return;busy=true;draw();status.textContent='Đang xác nhận giao dịch…';
-  try{const reply=await run();onChanged(reply);busy=false;const text=done(reply);await load();status.textContent=text;return reply;}
-  catch(e){busy=false;status.textContent=e.message;draw();if(e.reason==='trade-closed')load();throw e;}
+  try{const reply=await run();onChanged(reply);busy=false;const text=say(done(reply));await load();status.textContent=text;return reply;}
+  catch(e){busy=false;status.textContent=say(e.message);draw();if(e.reason==='trade-closed')load();throw e;}
  }
  const quiet=promise=>promise.catch(()=>{}); // the status line already shows the refusal
  function onAccept(t){quiet(write(()=>client.trade('accept',{tradeId:t.id}),()=>t.kind==='sale'?`Đã mua ${goodsText(t.give,labels)} với ${num(t.price)} Galleons.`:`Đã đổi, nhận ${goodsText(t.give,labels)}.`));}
@@ -325,18 +325,19 @@ export function openTradeCreate({snapshot,items,labels={},maxPrice=20000,fee=0.2
  wantSelect.append(el('option',{value:'',text:'Chọn món muốn nhận…'}),...groups.values());
  const wantQty=el('input',{type:'number',inputmode:'numeric',min:'1',max:'9999',value:'1',class:'trade-qty','aria-label':'Số lượng muốn nhận'});
  const wantAdd=button('Thêm',()=>{const id=wantSelect.value,n=parseInt(wantQty.value,10);if(!id||!(n>0))return;if(give.has(id)){status.textContent='Một món không thể vừa đưa vừa nhận.';return;}if(!want.has(id)&&want.size>=MAX_KINDS)return;want.set(id,Math.min(9999,n));wantSelect.value='';wantQty.value='1';status.textContent='';draw();},{class:'trade-add'});
- const priceInput=el('input',{type:'number',inputmode:'numeric',min:'1',max:String(maxPrice),placeholder:'Nhập giá gói (Galleons)',class:'trade-price-input','aria-label':'Giá bán'});
- const priceWrap=el('div',{class:'trade-price-field'},[pixelIcon('coin',1),priceInput,el('span',{class:'trade-price-unit',text:'G'})]);
- const pricePresets=el('div',{class:'trade-presets'},PRICE_PRESETS.filter(v=>v<=maxPrice).map(v=>button(num(v)+' G',()=>{price=v;priceInput.value=String(v);draw();},{class:'trade-preset-chip'})));
+ // Typed in the reader's coin; `price` is whole Galleons, and the receipt under it says what is really listed.
+ const priceInput=el('input',{type:'number',inputmode:'numeric',min:String(purse(1)),max:String(purse(maxPrice)),placeholder:'Nhập giá gói (Galleons)',class:'trade-price-input','aria-label':'Giá bán'});
+ const priceWrap=el('div',{class:'trade-price-field'},[pixelIcon('coin',1),priceInput,el('span',{class:'trade-price-unit',text:coinUnit()})]);
+ const pricePresets=el('div',{class:'trade-presets'},PRICE_PRESETS.filter(v=>v<=maxPrice).map(v=>button(num(v)+' G',()=>{price=v;priceInput.value=String(purse(v));draw();},{class:'trade-preset-chip'})));
  const net=el('div',{class:'trade-receipt'});
- priceInput.addEventListener('input',()=>{price=Math.min(maxPrice,Math.max(0,parseInt(priceInput.value,10)||0));draw();});
+ priceInput.addEventListener('input',()=>{price=Math.min(maxPrice,Math.max(0,Math.floor((parseInt(priceInput.value,10)||0)/purse(1))));draw();});
  const wantHead=el('h3',{class:'trade-h'}),wantCount=el('b',{class:'trade-step-count'});
  const wantHeadBar=el('div',{class:'trade-step-head'},[wantHead,wantCount]);
  const wantRow=el('div',{class:'trade-want-row'},[wantSelect,wantQty,wantAdd]),saleRow=el('div',{class:'trade-sale-row'},[priceWrap,pricePresets,net]);
  const submit=button('Treo lên Thương hội',async()=>{
   const offer={kind,give:Object.fromEntries(give),...(kind==='sale'?{price}:{want:Object.fromEntries(want)})};
   submit.disabled=true;status.textContent='Đang treo…';
-  try{await onPost(offer);dialog.close();}catch(e){status.textContent=e.message;submit.disabled=false;}
+  try{await onPost(offer);dialog.close();}catch(e){status.textContent=say(e.message);submit.disabled=false;}
  },{class:'primary trade-submit','data-trade-submit':''});
 
  function chosenRow(map,id,max,label){
