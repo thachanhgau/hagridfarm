@@ -5,9 +5,9 @@ import vm from 'node:vm';
 import {GARDEN_MAPS, KEEPSAKE_ORDER, L_POND_PATHS, activeMap, lKeepsakeAt, lPaths, mapIdOf, penGround, plotGround} from './garden-maps.mjs';
 import {EXTENSION_PENS} from './garden-grid.mjs';
 import {GARDEN_STAGES, POND_OPENINGS, stageContains} from './garden-growth.mjs';
-import {DEFAULT_DECOR_IDS, defaultDecorFootprint} from './default-decor.mjs?v=27.1.35';
-import {decorFootprintRect} from './decor-runtime.mjs?v=27.1.35';
-import {DB} from './balance-data.mjs?v=27.1.35';
+import {DEFAULT_DECOR_IDS, defaultDecorFootprint} from './default-decor.mjs?v=27.1.36';
+import {decorFootprintRect} from './decor-runtime.mjs?v=27.1.36';
+import {DB} from './balance-data.mjs?v=27.1.36';
 import {FIXED_GROUNDS, fixedGround} from './fixed-grounds.mjs';
 import {freeLand} from './audit-free-land.mjs';
 

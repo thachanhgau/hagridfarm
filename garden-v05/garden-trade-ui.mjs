@@ -2,9 +2,9 @@
 // members post offers from Kho — đổi đồ (items for items) or bán (items for Galleons). The server holds the
 // goods while an offer is open, checks every count and moves both sides in one transaction; this only draws.
 // One sheet: guild ledger strip + segmented Chợ · Của tôi · Hướng dẫn, visual exchange cards, «Treo món» composer.
-import {el,button,num,purse,say,coinUnit,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=27.1.35';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.35';
-import {CROP,CREATURE} from './balance-data.mjs?v=27.1.35';
+import {el,button,num,purse,say,coinUnit,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=27.1.36';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.36';
+import {CROP,CREATURE} from './balance-data.mjs?v=27.1.36';
 
 const TABS=[['board','Chợ','shop'],['mine','Của tôi','chest'],['guide','Hướng dẫn','book']];
 const BOARD_FILTERS=[['all','Tất cả'],['barter','Đổi đồ'],['sale','Bán lấy tiền']];

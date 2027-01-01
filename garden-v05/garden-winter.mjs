@@ -1,10 +1,10 @@
-// 25.0 S3 «Mùa đông thật» (loaded with import() after the first frame: 25.0 speed budget): a real winter from 01/12 to the end of February (VN time). Snow lies on the ground
+// 25.0 S3 «Mùa đông thật» (loaded with import() after the first frame: 25.0 speed budget): a real winter from 01/12 to 01/01 (VN time; owner 01/01/2027 «mai tan đi», before that to the end of February). Snow lies on the ground
 // even under a clear sky and deepens with each snowy day; fog, breath and fence lanterns come and go with it.
 // Rare coats (đông, bạc, Noel) only recolour a creature inside the 32-colour palette: looks, never economy (#39).
-export {drawStatueAura} from './statue-aura.mjs?v=27.1.35';
-import {decorFrameAt,stableHash} from './scene-animation.mjs?v=27.1.35';
-import {SPRITE_PALETTE} from './palette.mjs?v=27.1.35';
-import {WINTER_NIGHT_TINT} from './garden-atmosphere.mjs?v=27.1.35';
+export {drawStatueAura} from './statue-aura.mjs?v=27.1.36';
+import {decorFrameAt,stableHash} from './scene-animation.mjs?v=27.1.36';
+import {SPRITE_PALETTE} from './palette.mjs?v=27.1.36';
+import {WINTER_NIGHT_TINT} from './garden-atmosphere.mjs?v=27.1.36';
 
 const VN_OFFSET_MS = 7 * 3600000, DAY_MS = 86400000;
 const vnDate = (ms) => new Date(ms + VN_OFFSET_MS);
@@ -14,13 +14,14 @@ export const snowFalls = (key) => key.endsWith('-12-01') || stableHash('snow:' +
 
 export function winterSeason(nowMs = Date.now()) {
   const today = vnDate(Number.isFinite(nowMs) ? nowMs : Date.now()), month = today.getUTCMonth() + 1;
-  if (month !== 12 && month > 2) return {active: false, day: 0, snowDays: 0, depth: 0, christmas: false};
+  const coat = month === 12 || month <= 2; // Màu đông stays wearable to the end of February, snow or not.
+  if (month !== 12 && !(month === 1 && today.getUTCDate() === 1)) return {active: false, day: 0, snowDays: 0, depth: 0, christmas: false, coat};
   const start = Date.UTC(month === 12 ? today.getUTCFullYear() : today.getUTCFullYear() - 1, 11, 1);
   const days = Math.floor((today.getTime() - start) / DAY_MS) + 1;
   let snowDays = 0;
   for (let i = 0; i < days; i++) if (snowFalls(dayKey(new Date(start + i * DAY_MS)))) snowDays++;
   // A dusting on 01/12, the whole meadow white after about two weeks of snowfall.
-  return {active: true, day: days, snowDays, depth: Math.min(1, 0.2 + snowDays * 0.08), christmas: month === 12};
+  return {active: true, day: days, snowDays, depth: Math.min(1, 0.2 + snowDays * 0.08), christmas: month === 12, coat};
 }
 
 // QA: ?winterDate=2026-12-15 shows that day's winter on any date.
@@ -135,7 +136,7 @@ export function snowCapImageData(image,pixelDensity=1) {
 // Rare coats: the creature's dominant colour ramp maps onto the coat's ramp; outline, eyes and accents stay.
 // 25.0 S4: each also needs grooming points (server garden-mood-core `coat`, 2 a grooming when happy, 1 otherwise).
 export const RARE_COATS = Object.freeze([
-  Object.freeze({id: 'winter', label: 'Màu đông', minAffinity: 2, coat: 3, ramp: ['#687486', '#A6B1AE', '#D6D8BF', '#E8F0ED'], when: (w) => w.active}),
+  Object.freeze({id: 'winter', label: 'Màu đông', minAffinity: 2, coat: 3, ramp: ['#687486', '#A6B1AE', '#D6D8BF', '#E8F0ED'], when: (w) => w.coat}),
   Object.freeze({id: 'noel', label: 'Màu Noel', minAffinity: 3, coat: 6, ramp: ['#4A3042', '#874056', '#C75B4B', '#E8F0ED'], when: (w) => w.christmas}),
   Object.freeze({id: 'silver', label: 'Màu bạc', minAffinity: 5, coat: 12, ramp: ['#41465C', '#687486', '#A6B1AE', '#B7DEE0'], when: () => true}),
 ]);

@@ -4,21 +4,23 @@ import {winterSeason, winterFor, snowCovered, snowCapImageData, recolorCoatImage
 
 const at = (day) => Date.parse(day + 'T12:00:00+07:00');
 
-test('winter runs 01/12 → end of February (VN) and snow deepens with each snowy day', () => {
+test('winter runs 01/12 → 01/01 (VN), melts on 02/01 and snow deepens with each snowy day', () => {
   assert.equal(winterSeason(at('2026-11-30')).active, false);
-  assert.equal(winterSeason(at('2027-03-01')).active, false);
+  for (const day of ['2027-01-02', '2027-01-15', '2027-02-28', '2027-03-01']) assert.equal(winterSeason(at(day)).active, false, day + ': the snow is gone');
+  assert.equal(winterSeason(Date.parse('2027-01-01T16:59:00Z')).active, true, '23:59 on 01/01 in Vietnam still has snow');
+  assert.equal(winterSeason(Date.parse('2027-01-01T17:00:00Z')).active, false, '00:00 on 02/01 in Vietnam: melted');
   const first = winterSeason(at('2026-12-01'));
   assert.deepEqual([first.active, first.day, first.snowDays, first.christmas], [true, 1, 1, true]);
   assert.ok(first.depth > 0 && first.depth < 0.5, 'a dusting on the first day');
   assert.equal(winterSeason(Date.parse('2026-11-30T17:30:00Z')).day, 1, '00:30 on 01/12 in Vietnam is already winter');
   let last = 0;
-  for (const day of ['2026-12-03', '2026-12-10', '2027-01-15', '2027-02-28']) {
+  for (const day of ['2026-12-03', '2026-12-10', '2026-12-24', '2027-01-01']) {
     const w = winterSeason(at(day));
     assert.ok(w.active && w.depth >= last, day);
     last = w.depth;
   }
-  assert.equal(last, 1, 'the meadow is white by late winter');
-  assert.equal(winterSeason(at('2027-01-15')).christmas, false);
+  assert.equal(last, 1, 'the meadow is white by New Year');
+  assert.equal(winterSeason(at('2027-01-01')).christmas, false);
   assert.equal(winterFor(at('2026-06-01'), '2026-12-20').active, true, 'QA date override');
   assert.equal(winterFor(at('2026-06-01'), 'nonsense').active, false);
 });
@@ -60,6 +62,8 @@ test('rare coats are looks only: unlocked by bond and season, outline kept', () 
   assert.deepEqual(unlockedCoats(5, dec, 0), []);
   assert.deepEqual(unlockedCoats(3, dec, 6), ['winter', 'noel']);
   assert.deepEqual(unlockedCoats(5, jan, 12), ['winter', 'silver']);
+  assert.equal(jan.active, false, 'the winter coat outlives the snow, to the end of February');
+  assert.deepEqual(unlockedCoats(5, winterSeason(at('2027-03-01')), 12), ['silver']);
   assert.deepEqual(unlockedCoats(5, jul, 12), ['silver']);
   assert.equal(wornCoat('noel', 5, jan, 12), null, 'Lông Noel only in December');
   assert.equal(nextCoat(null, 3, dec, 6), 'winter');
