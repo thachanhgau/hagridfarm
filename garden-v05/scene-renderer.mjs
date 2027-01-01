@@ -746,7 +746,8 @@ export async function createGarden(canvas, options = {}) {
   const ground = Promise.all([...eagerFiles].map((file) => loadImage(file)));
   // The snow ground is only built once the winter set is in: ask for it behind the ground's own pack, before the ~0.7 s of
   // set-up below leaves the line idle (Tải nhanh, 24/12/2026).
-  for (const file of options.winterFiles?.() ?? []) imageFor(file);
+  // `||`: outside winter the page answers `false`, which `??` let through and no garden opened (ticket #136, 01/01/2027).
+  for (const file of options.winterFiles?.() || []) imageFor(file);
   await ground;
 
   const items = new Map(motion.items.map((item) => [item.id, item]));

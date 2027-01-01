@@ -53,6 +53,14 @@ test('one lost image still draws the garden (it used to stop it with «Không m�
   assert.doesNotThrow(() => garden.render(state, {now, clock: 0, propsVisible: true}));
 });
 
+// Ticket #136 (01/01/2027): the day winter art was no longer preloaded, no garden opened («false is not iterable»).
+test('outside winter the garden opens with no winter art to preload', async () => {
+  class Image { naturalWidth = 64; naturalHeight = 64; set src(value) { this.source = value; queueMicrotask(() => this.onload?.()); } }
+  const page = fs.readFileSync(new URL('./mobile-game.mjs', import.meta.url), 'utf8').match(/winterFiles:(\(\)=>[^,]+),/)[1];
+  const winterFiles = vm.runInNewContext(`const winterSoon=false,winterKit=null;${page}`);
+  await assert.doesNotReject(createGarden(canvasWith(Image).canvas, {decorAssets: manifest.items, winterFiles}));
+});
+
 // Đại tu Đợt 1 (24/12/2026): what is on screen first, HD after it, what is outside the screen last.
 test('sprites in view load first; those outside the screen and the HD files wait until they are in', async () => {
   const pending = [], asked = [];
