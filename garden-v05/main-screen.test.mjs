@@ -13,14 +13,13 @@ const {openLine} = await import('./main-screen-ui.mjs');
 const root = normalize(join(import.meta.dirname, '..'));
 const read = file => readFileSync(join(import.meta.dirname, file), 'utf8');
 
-test('the next free row: a planted or resting cell closes a full row, not a one-seed row', () => {
+test('the next row with a free cell: planted and resting cells are passed over', () => {
  const plot = {slots: Array(9).fill(null), cooldowns: Array(9).fill(0)};
- plot.slots[1] = {species: 'pumpkin'}; plot.cooldowns[3] = 500;
- assert.equal(openLine(plot, 'horizontal', 3, 3, 100, E), 2);
- assert.equal(openLine(plot, 'horizontal', 3, 3, 900, E), 1, 'the soil has rested');
- assert.equal(openLine(plot, 'horizontal', 3, 1, 100, E), 0);
- assert.equal(openLine(plot, 'horizontal', 3, 3, 900, E, 2), 2, 'starts at the chosen row');
- assert.equal(openLine({slots: Array(9).fill({}), cooldowns: Array(9).fill(0)}, 'vertical', 3, 1, 0, E), -1);
+ plot.slots[0] = plot.slots[1] = {species: 'pumpkin'}; plot.cooldowns[2] = 500;
+ assert.equal(openLine(plot, 100, E), 1);
+ assert.equal(openLine(plot, 900, E), 0, 'the soil has rested');
+ assert.equal(openLine(plot, 900, E, 2), 2, 'starts at the chosen row');
+ assert.equal(openLine({slots: Array(9).fill({}), cooldowns: Array(9).fill(0)}, 0, E), -1);
 });
 
 test('the main screen sheet needs no !important', () => assert.ok(!read('main-screen.css').includes('!important')));
@@ -64,8 +63,7 @@ const JOBS = {
  'Vườn': [['#menuButton'], '#plotsButton #elvesButton #skillsButton #workButton #dutyButton #endgameButton #sceneryButton #renameButton'],
  'Bạn bè': [['#menuButton', '[data-tab=friends]'], '#tourButton #postcardButton #tradeButton'],
  'Khác': [['#menuButton', '[data-tab=other]'], '#zoomOut #homeCamera #zoomIn #guideButton #settingsButton'],
- 'Gieo': [['#sowTool'], '[data-id=pumpkin] #replantButton #seedOptionsButton #plantButton #fillPlotButton #plantAllButton'],
- 'Cách gieo': [['#sowTool', '#seedOptionsButton'], '#directionButtons>button #lineButtons>button #sowCountButtons>button'],
+ 'Gieo': [['#sowTool'], '[data-id=pumpkin] #replantButton #plantButton #plantAllButton #trayDone'],
 };
 const TRAYS = {creatureTool: 'creatureDock', craftTool: 'craftDock', buildTool: 'buildDock', pondTool: 'pondDock', orchardTool: 'orchardDock'};
 
@@ -99,7 +97,7 @@ test('the main screen stays light at 375, 360 and 1280 px', {skip: !chromium && 
     if (most) assert.ok(d.nut <= most, `${at}: ${d.nut} nút`);
     if (cover) assert.ok(d.che < cover, `${at}: che ${d.che}%`);
    };
-   const rest = () => page.evaluate(() => { document.getElementById('seedOptions').close(); if (document.body.dataset.slot === 'more') document.getElementById('closeMore').click(); else document.querySelector('.tray-done').click(); });
+   const rest = () => page.evaluate(() => { if (document.body.dataset.slot === 'more') document.getElementById('closeMore').click(); else document.getElementById('trayDone').click(); });
    await look('ngam', 19, 25);
    assert.deepEqual(await page.evaluate(() => {
     const at = id => document.getElementById(id).getBoundingClientRect(), dock = at('mainBar').top;
@@ -112,7 +110,7 @@ test('the main screen stays light at 375, 360 and 1280 px', {skip: !chromium && 
     if (group === 'Gieo') await look('gieo', phone ? 12 : 24, 25);
     await rest();
    }
-   // Every other tray opens in the same place, and «Xong» folds it.
+   // Every other tray opens in the same place, and its × folds it.
    for (const [tool, dock] of Object.entries(TRAYS)) {
     if (!await seen('#' + tool)) await page.click('#menuButton');
     await page.click('#' + tool); assert.ok(await seen('#' + dock) && !await seen('#mainBar'), `${width}: ${tool}`);
@@ -131,13 +129,14 @@ test('the main screen stays light at 375, 360 and 1280 px', {skip: !chromium && 
     }
     await page.click('#trayDone'); assert.ok(await seen('#mainBar') && !await seen('#playDock'), `${width}: Xong ${tool}`);
    }
-   // Sow a plot row by row: the tray moves on by itself and folds when the plot is full; a tap on a growing row brings its care.
+   // Level 130+: one tap sows the plot and the tray folds by itself; a tap on a growing row brings its care.
    await page.click('#sowTool');
-   const [plot, row] = await page.evaluate(() => [parseInt(document.getElementById('plotLabel').textContent, 10) - 1, Number(document.getElementById('seedOptionsButton').title.at(-1)) - 1]);
-   for (let i = 0; i < 3 && await seen('#plantButton'); i++) { await page.click('#plantButton'); await page.waitForTimeout(500); }
+   const plot = await page.evaluate(() => parseInt(document.getElementById('plotLabel').textContent, 10) - 1);
+   assert.equal((await page.textContent('#plantButton')).normalize('NFC'), 'Gieo cả thửa');
+   await page.click('#plantButton'); await page.waitForTimeout(500);
    assert.ok(await seen('#mainBar'), `${width}: khay gieo tự thu`);
    await still();
-   const [x, y] = await page.evaluate(([p, r]) => window.__HAGRID_GARDEN_QA__.rowPoint(p, r * 3 + 1), [plot, row]);
+   const [x, y] = await page.evaluate(p => window.__HAGRID_GARDEN_QA__.rowPoint(p, 7), plot); // the fixture leaves the last row of this plot free
    await page.mouse.click(x, y); await page.waitForTimeout(500);
    for (const job of ['#cropCareButton', '#boostButton', '#springButton']) assert.ok(await seen(job), `${width}: ${job} sau khi chạm hàng đang lớn`);
    assert.ok(!await seen('#seedTray'), `${width}: hàng đang lớn không hiện hạt`);
@@ -190,7 +189,7 @@ test('on a phone: the dock stays under Floo, the placing bar is even, the sow li
   const [x, y] = await page.evaluate(() => window.__HAGRID_GARDEN_QA__.actorPoint('salamander'));
   await page.mouse.click(x, y); await page.waitForTimeout(500);
   assert.equal(await page.evaluate(() => document.querySelector('.pet-card[aria-pressed=true]')?.dataset.id || document.body.dataset.slot), 'salamander'); await shot('ky-nhong-cham');
-  await page.evaluate(() => document.querySelector('.tray-done')?.click());
+  await page.evaluate(() => document.getElementById('trayDone').click());
 
   // A wide purse (long balance) never cuts the goal chip's words in half: they go, and come back with the room.
   const purse = async (width, tight) => { await page.evaluate(w => { document.getElementById('suppliesButton').style.minWidth = w; }, width); await page.waitForFunction(on => { const c = document.getElementById('nextGoal'); return c.classList.contains('is-tight') === on && c.scrollWidth <= c.clientWidth && c.offsetWidth >= 44; }, tight, {timeout: 5000}); };
@@ -209,7 +208,7 @@ test('on a phone: the dock stays under Floo, the placing bar is even, the sow li
    await shut();
   }
   await tapLamp(); await page.click('#decorMenu button:first-of-type'); await page.waitForSelector('.decor-bar'); await page.click('.decor-bar-close');
-  await page.evaluate(() => document.querySelector('.tray-done')?.click());
+  await page.evaluate(() => document.getElementById('trayDone').click());
   await tapLamp(); await page.click('#decorMenu button:last-of-type');
   await page.waitForFunction(() => !window.__HAGRID_GARDEN_QA__.decorPoint('decor_pumpkin_lantern'), null, {timeout: 4000});
 

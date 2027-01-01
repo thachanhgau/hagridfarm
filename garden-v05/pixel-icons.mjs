@@ -1,7 +1,7 @@
 // HUD and action icons: 16×16 pixel grids in the approved palette (docs/art-bible.md),
 // drawn as crisp SVG <img> at integer scales only (1× = 16 px, 2× = 32 px).
 // Crops and creatures keep their own game sprites (ui-utils icon()).
-import {cropVisualKind, el, num, purse, visualItemIcon} from './ui-utils.mjs?v=27.1.34';
+import {cropVisualKind, el, num, purse, visualItemIcon} from './ui-utils.mjs?v=27.1.35';
 
 const INK = Object.freeze({
  k: '#231F2E', p: '#4A3042', b: '#735044', w: '#A57554',
@@ -734,6 +734,29 @@ export const ICONS = Object.freeze({
   '................',
  ],
  // Xem lại hướng dẫn: a turning arrow.
+ // «Gieo lại» (20×20, shown at 2×): the last pattern sprouts again.
+ resow: [
+  '......kkkkkkk.......',
+  '....kkuuuuuuukk.....',
+  '...kuuYYYYYYYuuk....',
+  '..kuYYYOOOOOYYYuk...',
+  '.kuYYOkkkkkkkOYYuk..',
+  '.kYYOk.......kOYYk..',
+  '.kYOk.........kYYk..',
+  '.kOOkkkkkkkk.kkYYkkk',
+  '..kkkyyykyyykuYYYYYk',
+  '...kyyynkyyynkOYYOk.',
+  '...knynnknynnkkOOk..',
+  '....knnmknnmk..kk...',
+  '.....kkmmmkk........',
+  '......kkmkk.........',
+  '..kkkkkkmkkkkkkkkk..',
+  '.kwwwwwbmbwwwwwbbbk.',
+  'kwwtwwbbbbbwwtwwbbbk',
+  'kbbbbrbbbbrbbbbbrbbk',
+  'kbrbbbbbrbbbbbrbbbrk',
+  '.kkkkkkkkkkkkkkkkkk.',
+ ],
  replay: [
   '................',
   '.......k........',

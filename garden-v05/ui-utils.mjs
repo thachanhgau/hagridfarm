@@ -1,10 +1,10 @@
-import { ITEM_ART } from "./item-art.mjs?v=27.1.34";
-import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=27.1.34";
-import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=27.1.34";
-import {saleTotal} from "./premium-products.mjs?v=27.1.34";
-import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.34';
-import {hdSrcset} from './render-resolution.mjs?v=27.1.34';
-import {HD_ART} from './hd-art-all.mjs?v=27.1.34';
+import { ITEM_ART } from "./item-art.mjs?v=27.1.35";
+import { CANONICAL_OUTPUT_IDS, flowArtSpec, itemArtSpec, keepsakeArtKey, outputArtKey } from "./flow-item-ui.mjs?v=27.1.35";
+import { DB, TAN_SUC_LEVEL } from "./balance-data.mjs?v=27.1.35";
+import {saleTotal} from "./premium-products.mjs?v=27.1.35";
+import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.35';
+import {hdSrcset} from './render-resolution.mjs?v=27.1.35';
+import {HD_ART} from './hd-art-all.mjs?v=27.1.35';
 const SUPPLY_ART_KEYS = Object.freeze({
  water: "supply_water",
  boost: "supply_boost",
@@ -517,10 +517,10 @@ export function levelUnlockVisual(levelRow, DB, items, size = 48) {
 }
 
 // The primary action explains blockers or opens supplies; it never buys automatically.
-export function plantingAction({loaded,connected,walletReady,unlocked,occupied,cooling,typeCap,seedsLeft,waterLeft,count=3}) {
- const reason=!loaded?"Đang nạp…":connected&&!walletReady?"Đang nối ví…":!unlocked?"Chưa mở hạt":occupied?(count<3?"Hết ô trống":"Hàng có cây"):cooling?"Đất đang chờ":typeCap?"Đủ 3 loại":"";
- const restock=connected&&!reason?(seedsLeft<count?"seed":waterLeft<count?"water":""):"";
- return {disabled:Boolean(reason),restock,text:reason||(restock==="water"?"Mua nước":restock==="seed"?"Mua hạt":`Gieo ×${count}`),title:restock==="water"?`Cần ${count} phần nước để gieo`:restock==="seed"?`Cần ${count} hạt để gieo`:reason||(count<3?`Gieo ${count} ô trống trên hàng này`:"Gieo một hàng 3 ô")};
+export function plantingAction({loaded,connected,walletReady,unlocked,occupied,cooling,typeCap,seedsLeft,waterLeft}) {
+ const reason=!loaded?"Đang nạp…":connected&&!walletReady?"Đang nối ví…":!unlocked?"Chưa mở hạt":occupied?"Hết ô trống":cooling?"Đất đang chờ":typeCap?"Đủ 3 loại":"";
+ const restock=connected&&!reason?(seedsLeft<1?"seed":waterLeft<1?"water":""):"";
+ return {disabled:Boolean(reason),restock,text:reason||(restock==="water"?"Mua nước":restock==="seed"?"Mua hạt":"Gieo")};
 }
 
 /**

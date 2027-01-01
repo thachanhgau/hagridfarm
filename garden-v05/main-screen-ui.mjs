@@ -1,15 +1,11 @@
-import {$} from './ui-utils.mjs?v=27.1.34';
+import {$} from './ui-utils.mjs?v=27.1.35';
 
 /** The first of these buttons that is on screen, else the first one. */
 export const firstShown=(...ids)=>ids.map($).find(n=>n?.getClientRects().length)||$(ids[0]);
 
-/** The first line of a plot, from `from` on, with room for `count` seeds; -1 when there is none. */
-export function openLine(plot,direction,lines,count,now,E,from=0){
- for(let k=0;k<lines;k+=1){
-  const line=(from+k)%lines;
-  if(E.lineCells(direction,line).filter(i=>!plot.slots[i]&&!(plot.cooldowns[i]>now)).length>=count)return line;
- }
- return -1;
+/** The first row of a plot, from `from` on, with a free cell; -1 when there is none. */
+export function openLine(plot,now,E,from=0){
+ return [0,1,2].map(k=>(from+k)%3).find(line=>E.lineCells('horizontal',line).some(i=>!plot.slots[i]&&!(plot.cooldowns[i]>now)))??-1;
 }
 
 /** One thing at the bottom of the screen at a time: the bar (with the round buttons beside it), a tray, or «Thêm». */

@@ -52,7 +52,7 @@
  .playtest-badge{top:calc(max(8px,var(--host-inset-top,env(safe-area-inset-top))) + 108px)}
 }
 
-/* Primary actions: icon + verb, with the count as a badge (Gieo ×3). */
+/* Primary actions: icon + verb, with the count as a badge. */
 #playDock .primary{display:flex;align-items:center;justify-content:center;gap:4px;overflow:visible}
 #playDock .primary>.px-icon,#playDock .primary>.sprite-icon{margin:-4px 0}
 #playDock .action-label{min-width:0;font:800 12px/1.1 var(--gp-body);white-space:normal;text-align:left}

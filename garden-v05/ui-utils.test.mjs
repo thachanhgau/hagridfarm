@@ -5,14 +5,14 @@ const ready={loaded:true,connected:true,walletReady:true,unlocked:true,occupied:
 test('plant button explains missing water and seeds without permitting a plant request',()=>{
  const water=plantingAction({...ready,waterLeft:0});
  assert.equal(water.text,'Mua nước');assert.equal(water.restock,'water');assert.equal(water.disabled,false);
- assert.equal(plantingAction({...ready,seedsLeft:2}).restock,'seed');
- assert.equal(plantingAction(ready).restock,'');assert.equal(plantingAction(ready).text,'Gieo ×3');
- assert.equal(plantingAction({...ready,connected:false,seedsLeft:0,waterLeft:0}).text,'Gieo ×3');
+ assert.equal(plantingAction({...ready,seedsLeft:0}).restock,'seed');assert.equal(plantingAction({...ready,seedsLeft:1,waterLeft:1}).restock,'','one seed is enough to sow');
+ assert.equal(plantingAction(ready).restock,'');assert.equal(plantingAction(ready).text,'Gieo');
+ assert.equal(plantingAction({...ready,connected:false,seedsLeft:0,waterLeft:0}).text,'Gieo');
 });
 test('a full row, cooldown or disconnected wallet stays blocked before restock',()=>{
  for(const blocked of [{occupied:true},{cooling:true},{typeCap:true},{unlocked:false},{loaded:false},{walletReady:false}]){
   const result=plantingAction({...ready,waterLeft:0,...blocked});
-  assert.equal(result.disabled,true);assert.equal(result.restock,'');assert.notEqual(result.text,'Gieo ×3');
+  assert.equal(result.disabled,true);assert.equal(result.restock,'');assert.notEqual(result.text,'Gieo');
  }
 });
 
@@ -32,11 +32,4 @@ test('times shown are the real ones: scaled when the server owns the garden, hal
  assert.equal(duration(3599000), '59p');
  assert.equal(duration(3600000), '1g 00p');
  setServerGrowth(false);
-});
-
-test('sow count: the button says how many cells and asks for that many seeds and water',()=>{
- assert.equal(plantingAction({...ready,count:1}).text,'Gieo ×1');
- assert.equal(plantingAction({...ready,count:2,seedsLeft:1}).restock,'seed');
- assert.equal(plantingAction({...ready,count:2,seedsLeft:2,waterLeft:2}).restock,'');
- assert.equal(plantingAction({...ready,count:1,occupied:true}).text,'Hết ô trống');
 });

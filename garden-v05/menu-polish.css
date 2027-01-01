@@ -1886,8 +1886,6 @@ html,body{font-family:var(--gp-body)}
 
 /* Quầy chợ VIP 1.000.000 G/ngày banner & level-250 upsell strip */
 
-/* Plant dock row-2 batch actions («Gieo cả thửa» + «Gieo cả vườn») */
-
 /* «Gieo cả vườn» multi-crop dialog */
 #gameShell :is(#owlLetter,.owl-letter).sow-all-sheet{
  width:min(548px,calc(100vw - 16px));max-width:calc(100vw - 16px);

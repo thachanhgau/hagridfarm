@@ -1,5 +1,5 @@
-import {$,el,duration} from './ui-utils.mjs?v=27.1.34';
-import {pixelIcon,setAction,rewardChips,iconButton,lockBadge} from './pixel-icons.mjs?v=27.1.34';
+import {$,el,duration} from './ui-utils.mjs?v=27.1.35';
+import {pixelIcon,setAction,rewardChips,iconButton,lockBadge} from './pixel-icons.mjs?v=27.1.35';
 import {
  loadOwlQuests,
  saveOwlQuests,
@@ -10,7 +10,7 @@ import {
  dailyCompletionSummary,
  hasClaimableOwlQuest,
  DAILY_GRAND_CHEST_REWARD,
-} from './garden-quests.mjs?v=27.1.34';
+} from './garden-quests.mjs?v=27.1.35';
 
 // Presentation only: every crop mutation still uses the existing engine/command.
 export function cropContext(state, selection, E, now) {
@@ -167,7 +167,7 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
  }
 
  function openLetter(kind='owl'){
-  panels.close();$('seedOptions').close();
+  panels.close();
   if(kind==='greenhouse'&&openGreenhouse?.())return;
   const isGreenhouse=kind==='greenhouse',isGardener=kind==='gardener',isTanSuc=kind==='tanSuc';
   $('letterTitle').textContent=isGreenhouse?'Nhà kính':isGardener?'Lời nhắn':isTanSuc?'Thư bác Hagrid':'Thư cú';
@@ -215,8 +215,8 @@ export function setupWizardUI({E,items,getState,getSelection,getRenderer,getRead
   // One tray: free rows get the seeds; a planted row that was tapped gets its care (ripe: only «Gặt»).
   const care=selection.mode==='plant'&&!selection.sowing&&context.occupied.length>0,ripe=care&&context.ready.length>0;
   $('plantDock').classList.toggle('is-care',care);
-  for(const id of ['seedTray','seedOptionsButton','plantButton'])$(id).hidden=care;
-  if(care)$('fillPlotButton').hidden=$('plantAllButton').hidden=true;
+  $('seedTray').hidden=$('plantButton').hidden=care;
+  if(care)$('plantAllButton').hidden=true;
   $('rowNote').hidden=!care;$('contextAction').hidden=!ripe;$('cropCareButton').hidden=!care||ripe;
   if(!care)return;
   const species=[...new Set(context.occupied.map(i=>state.plots[selection.selectedPlot].slots[i].species))];
