@@ -1,4 +1,4 @@
-// Mùa xuân 2027: turns the approved masters into the 80 store pieces and the six trees of levels 500–700.
+// Mùa xuân 2027: turns the approved masters into the 112 store pieces and the six trees of levels 500–700.
 //   node garden-v05/build-spring-art.mjs <thư mục tranh gốc 2027-mua-xuan> <thư mục HPVNN>      then build-runtime-webp.mjs
 // Writes native PNGs (1×), decor-assets/hd WebP (2×), SPRING_ROWS in spring-products.mjs, the trees in level-assets.json/.js and
 // their harvest icons in flow-item-art.mjs. Measures: HPVNN docs/garden/item-art-standard.md (converter hagrid-item-art.cjs).
@@ -11,13 +11,14 @@ const save=async(f,img)=>{await fs.mkdir(path.dirname(at(f)),{recursive:true});a
 // Ink box of an RGBA buffer.
 function ink(data,W,H){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(data[(y*W+x)*4+3]){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}return {x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};}
 
-// 80 pieces: sets A (Tết ở Hogsmeade) and D (lối đi, đèn) of mon-do.txt. Kept in step with spring-products.mjs CANVAS.
+// 112 pieces: sets A (Tết ở Hogsmeade), D (lối đi, đèn) and E (Làng quê, ids sp_vn_) of mon-do.txt. Kept in step with spring-products.mjs CANVAS.
 const CANVAS={'1x1':[64,96],'2x1':[96,112],'3x1':[128,128],'2x2':[128,160],'3x2':[160,192],'3x3':[192,208]};
 const plan=(await text(path.join(hpvnn,'docs/plans/2027-01-01-hagrid-mua-xuan/mon-do.txt'))).split('\n'),ramps={},rows=[];
 for(const l of (await text(path.join(art,'mau.txt'))).split('\n')){const a=l.trim().split(/\s+/);if(/^sp_/.test(a[0]))ramps[a[0]]=a.slice(1,4);}
-let set='';for(const l of plan){const h=l.match(/^## (\w)/);if(h)set=h[1];if(!/^sp_/.test(l)||!/[AD]/.test(set))continue;
+let set='';for(const l of plan){const h=l.match(/^## (\w)/);if(h)set=h[1];if(!/^sp_/.test(l)||!/[ADE]/.test(set))continue;
  const [id,label,size,lore,draw]=l.split('|').map(s=>s.trim().normalize('NFC')),own=draw.match(/^\[(\w+ \w+ \w+)\]/);rows.push({id,label,size,lore,ramps:own?own[1].split(' '):ramps[id]});}
-if(rows.length!==80)throw Error('80 pieces expected, '+rows.length);
+if(rows.length!==112)throw Error('112 pieces expected, '+rows.length);
+const village=r=>r.id.startsWith('sp_vn_');rows.sort((a,b)=>village(b)-village(a)); // the newest set heads the store's list; same order in garden-spring-rows.js
 const out=await Promise.all([0,1,2,3].map(async lane=>{const done=[];for(const [i,r]of rows.entries()){if(i%4!==lane)continue;
  const [W,H]=CANVAS[r.size],row=[r.id,r.label,r.size,r.lore];
  for(const side of ['left','right'])for(const d of [1,2]){

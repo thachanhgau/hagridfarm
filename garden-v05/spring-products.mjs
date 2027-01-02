@@ -1,4 +1,4 @@
-// «Mùa xuân 2027»: 80 decorations (Tết ở Hogsmeade, lối đi và đèn), on sale 02/01–30/04/2027 (garden-store-catalog inSeason),
+// «Mùa xuân 2027»: 112 decorations (Tết ở Hogsmeade, lối đi và đèn, Làng quê sp_vn_*), on sale 02/01–30/04/2027 (garden-store-catalog inSeason),
 // and the 2× pictures of the six trees of levels 500–700. Art and rows: build-spring-art.mjs. Still pieces: one picture a view,
 // the foot by rule (bottom 4 px above the ground's front corner), so a row holds only what differs.
 // Server copy: HPVNN functions/games/garden-wallet-catalog.js SPRING_ROWS (a parity test compares both).
@@ -13,6 +13,38 @@ export const springWeather=weather=>weather==='rain'?'rain':'clear',springEvent=
 export const SPRING_TREES=['cotton','starrice','lotus','gourd','lingzhi','peach'];
 // [id, label, footprint long×short, lore, ink width and height of the left view, of the right view]
 export const SPRING_ROWS=[
+ ["sp_vn_elf_buffalo","Gia tinh cưỡi trâu thổi sáo","2x2","Trâu chỉ chịu về chuồng khi nghe đủ ba bài.",120,148,93,150],
+ ["sp_vn_elf_swing","Gia tinh đánh đu tre","2x2","Nhún mạnh quá, cái nón còn lơ lửng chưa kịp xuống.",120,125,120,124],
+ ["sp_vn_elf_rice_field","Gia tinh cấy lúa","2x2","Mạ tự xếp hàng. Gia tinh chỉ việc đếm.",120,111,120,111],
+ ["sp_vn_elf_pounding","Gia tinh giã gạo","2x1","Chày kia không có ai cầm mà giã đều hơn.",88,102,88,99],
+ ["sp_vn_elf_pho","Gánh phở đêm của gia tinh","2x1","Nước dùng ninh từ chiều. Rao khẽ kẻo thầy Filch thức.",88,86,88,84],
+ ["sp_vn_elf_basket_boat","Gia tinh lắc thuyền thúng","1x1","Quay mười vòng vẫn đứng vững. Hagrid quay hai vòng thì say.",56,59,56,59],
+ ["sp_vn_elf_cyclo","Gia tinh đạp xích lô chở đào","2x1","Khách là cây đào. Khách không trả tiền, chỉ rụng hoa.",88,96,88,96],
+ ["sp_vn_elf_kite","Gia tinh thả diều sáo","1x1","Ba ống sáo kêu vo vo suốt buổi chiều.",53,88,51,88],
+ ["sp_vn_elf_rice_race","Gia tinh thổi cơm thi","1x1","Vừa đi vừa nấu. Lửa tự chạy theo nồi.",56,54,56,59],
+ ["sp_vn_calf","Nghé con đội nón","1x1","Nón của Hagrid. Nghé không chịu trả.",56,67,56,66],
+ ["sp_vn_puppets","Thủy đình rối nước","3x2","Chú Tễu chào khách trước cả khi đèn sáng. Sau mành không có ai.",152,148,152,149],
+ ["sp_vn_dongho","Sạp tranh Đông Hồ","2x1","Con lợn trong tranh ra ngoài chơi, tới bữa thì về.",82,104,82,104],
+ ["sp_vn_o_an_quan","Bàn ô ăn quan","2x1","Sỏi tự rải. Thua thì đừng đổ cho sỏi.",88,63,88,62],
+ ["sp_vn_bronze_drum","Trống đồng chim Lạc","1x1","Gõ một tiếng, đàn chim trên mặt trống bay ra một vòng.",56,77,56,76],
+ ["sp_vn_dan_bau","Đàn bầu tự gảy","2x1","Một dây thôi mà cả vườn đứng nghe.",87,104,87,104],
+ ["sp_vn_gongs","Giá cồng chiêng","3x1","Năm chiếc, năm giọng. Chiếc to nhất hay mở lời.",106,120,106,120],
+ ["sp_vn_pottery","Bàn xoay gốm Bát Tràng","1x1","Đất tự nặn. Hôm nay nó thích làm cái bình.",56,75,56,69],
+ ["sp_vn_ao_dai","Áo dài phơi sào tre","2x1","Gió chưa tới, hai tà áo đã múa trước.",88,90,88,89],
+ ["sp_vn_tea_stall","Quán nước chõng tre","2x2","Ấm tự rót, kẹo lạc tự tính tiền. Ngồi bao lâu cũng được.",120,149,120,150],
+ ["sp_vn_banh_mi","Xe bánh mì nóng giòn","2x1","Bánh tự nhảy ra khỏi lò, tự rạch, tự chờ khách.",77,104,75,104],
+ ["sp_vn_gate","Cổng làng hai ông nghê","3x1","Một ông thức canh, một ông ngủ. Tối đổi ca.",116,120,120,119],
+ ["sp_vn_cottage","Nhà tranh mái rạ","3x3","Hagrid phải cúi gập người mới chui lọt cửa.",184,182,184,182],
+ ["sp_vn_bamboo","Tre trăm đốt","2x2","Đọc «khắc nhập» thì liền, đọc «khắc xuất» thì rời.",118,150,117,150],
+ ["sp_vn_haystack","Đống rơm gà mái","2x2","Ai đó lái chổi bay đâm vào. Gà mái chưa tha thứ.",115,150,104,150],
+ ["sp_vn_rain_jar","Chum nước gáo dừa","1x1","Đám mây con chỉ mưa đúng vào chum.",56,87,56,85],
+ ["sp_vn_lotus_pond","Ao sen mực đội nón","2x2","Mực khổng lồ mượn nón lá, hẹn chiều trả.",120,116,120,116],
+ ["sp_vn_boat","Ghe chợ nổi cây bẹo","3x1","Treo gì bán nấy. Hai con mắt ghe biết nháy chào khách.",120,117,120,113],
+ ["sp_vn_nghe","Nghê đá gãi tai","1x1","Ngồi yên trăm năm, sáng nay ngứa tai.",56,67,56,67],
+ ["sp_vn_turtle","Rùa vàng giữ gươm","2x1","Rùa cho mượn gươm, nhớ trả đúng hẹn.",88,67,88,65],
+ ["sp_vn_iron_horse","Ngựa sắt phun lửa","2x2","Roi sắt gãy thì nhổ bụi tre. Ngựa vẫn còn hăng.",120,110,120,110],
+ ["sp_vn_cherry","Mai anh đào Đà Lạt","3x3","Ngủ đông nửa tháng rồi nở hồng cả dốc. Cánh rụng gom lại thành cú.",184,198,184,195],
+ ["sp_vn_cherry_scarf","Mai anh đào quàng khăn len","1x1","Đà Lạt lạnh quá. Khăn tự đan, mỗi đêm dài thêm một gang.",56,79,56,88],
  ["sp_mai_old","Cội mai già trăm nụ","3x3","Hagrid bảo cây này già hơn cả lâu đài. Sáng mồng Một, nó nở một lượt.",184,194,176,200],
  ["sp_mai_pot","Mai vàng chậu sứ","1x1","Chậu men xanh, mười hai cánh, đúng ý bà con xứ nóng.",56,74,56,77],
  ["sp_peach_pot","Đào phai trong vạc cũ","1x1","Cái vạc thủng đáy của Hagrid, giờ trổ bông.",56,86,54,88],
@@ -97,10 +129,13 @@ export const SPRING_ROWS=[
 const tiles=size=>size.split('x').map(Number);
 export const SPRING_PRODUCT_ROWS=SPRING_ROWS.map(([id,label,size,lore])=>[id,label,PRICE[size],tiles(size),lore,'spring']);
 const file=(id,right)=>`decor-assets/native/${id}${right?'_right':''}.png`;
+// Pixels a picture stands further back on its tile, so its foot stays on its own ground (overlap.test.mjs).
+const LIFT={sp_vn_elf_pounding:10,sp_vn_elf_swing:8,sp_vn_gate:6,sp_vn_turtle:6,sp_vn_haystack:3,sp_mai_old:14,sp_banhchung_pot:11,sp_goat_swing:11,
+ sp_fang_lion:7,sp_path_round:7,sp_goat_cart:6,sp_stall_owl:6,sp_goat_milk:3,sp_cart_sugarcane:2,sp_stall_toffee:1};
 export const SPRING_ASSETS=SPRING_ROWS.map(([id,label,size,,w,h,rw,rh])=>{
  const [width,height]=CANVAS[size],[long,short]=tiles(size),ink=(w,h)=>({x:Math.floor((width-w)/2),y:height-4-h,w,h});
  return {id,label,kind:'decor',collection:'festival',storeItem:true,rotatable:true,file:file(id),rightFile:file(id,true),width,height,
-  pivotX:width/2,pivotY:height-((long+short)%2?8:16),bounds:ink(w,h),rightBounds:ink(rw,rh),footprintTiles:[long,short]};
+  pivotX:width/2,pivotY:height-((long+short)%2?8:16)+(LIFT[id]||0),bounds:ink(w,h),rightBounds:ink(rw,rh),footprintTiles:[long,short]};
 });
 const hd=(name,width,height)=>({file:`decor-assets/hd/${name}.webp`,density:2,width,height});
 export const SPRING_HD=Object.fromEntries([

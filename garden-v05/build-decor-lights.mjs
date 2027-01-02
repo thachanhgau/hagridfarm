@@ -7,12 +7,13 @@ import {ITEM_ART} from './item-art.mjs';
 import {PLOT_SCENERY_ART} from './plot-scenery-art.mjs';
 import {FESTIVAL_HEROES} from './garden-seasonal-world.mjs';
 import {POND_SCENERY} from './pond-art.mjs';
+import {SPRING_ASSETS,SPRING_HD} from './spring-products.mjs';
 const sharp=createRequire(import.meta.url)('/Users/thachanh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
 const root=new URL('./',import.meta.url),manifest=JSON.parse(await fs.readFile(new URL('decor-assets-manifest.json',root))),scene=JSON.parse(await fs.readFile(new URL('scene-data.json',root)));
-const assets=new Map([...manifest.items,...Object.entries(ITEM_ART).map(([id,a])=>({id,...a})),...Object.values(PLOT_SCENERY_ART),...Object.values(FESTIVAL_HEROES),...scene.props,{id:'pond-nook',...POND_SCENERY['pond-nook']}].map(a=>[a.id,a]));
+const assets=new Map([...manifest.items,...SPRING_ASSETS,...Object.entries(ITEM_ART).map(([id,a])=>({id,...a})),...Object.values(PLOT_SCENERY_ART),...Object.values(FESTIVAL_HEROES),...scene.props,{id:'pond-nook',...POND_SCENERY['pond-nook']}].map(a=>[a.id,a]));
 for(const id of ['decoration-35','decoration-71']){const base=assets.get(id),right=ITEM_ART[id+'_right'];if(right)assets.set(id,{...base,rightFile:right.file,rightBounds:right.bounds});}
 async function points(asset,file,rect,density,limit,kind){
- const hd=density===2&&HD_ART[file],source=hd?.file||file,d=hd?.density||1;
+ const hd=density===2&&(HD_ART[file]||SPRING_HD[file]),source=hd?.file||file,d=hd?.density||1;
  let image=sharp(fileURLToPath(new URL(source,root)));if(rect)image=image.extract({left:rect.x*d,top:rect.y*d,width:rect.w*d,height:rect.h*d});
  const {data,info}=await image.ensureAlpha().raw().toBuffer({resolveWithObject:true}),candidates=[];
  for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++){
@@ -31,6 +32,7 @@ async function points(asset,file,rect,density,limit,kind){
 const out={};
 for(const [id,spec]of Object.entries(DECOR_LIGHTS)){
  const a=assets.get(id);if(!a?.file)throw Error('Missing emitter '+id);const views={};
+ if(spec.at){for(const f of ['default','right']){const p=spec.at[f].map(([x,y])=>[x,y,'255,207,116']);views[f]=[{native:p,hd:p}];}out[id]=views;continue;}
  for(const facing of ['default','right']){
   const right=facing==='right',base=(right&&a.rightFile)||a.file,frames=(right&&a.rightFrames)||a.frames||[base],rects=right?a.rightAtlasRects:a.atlasRects;
   views[facing]=[];

@@ -121,7 +121,7 @@ test('every store decoration bounds cover each drawn frame in both views', async
   const { SPRING_ASSETS } = await import('./spring-products.mjs');
   const runtime = { items: [...JSON.parse(await fs.readFile(runtimePath, 'utf8')).items, ...SPRING_ASSETS.map(a => ({ ...a, frames: [a.file], rightFrames: [a.rightFile] }))] };
   const ids = STORE_CATALOG.filter(item => item.kind === 'decoration').map(item => item.id);
-  assert.equal(ids.length, 387); // + 80 «Mùa xuân 2027»; 4 pieces of «Sổ Việc Rừng Cấm»; 9 weekly pieces of «Tuần lễ của bác Hagrid»; Section 4: four Công trình chung pieces; Kệ kỷ vật; Bảng cân bí: 3 cúp bí rợ; Sổ ma lùm: Tượng ma lùm; Sổ cá: Bể cá sáu loài; 25.0 S2: Lều gia tinh, Góc bếp; S7: six Noel pieces, Cây thông nhà vô địch
+  assert.equal(ids.length, 419); // + 112 «Mùa xuân 2027»; 4 pieces of «Sổ Việc Rừng Cấm»; 9 weekly pieces of «Tuần lễ của bác Hagrid»; Section 4: four Công trình chung pieces; Kệ kỷ vật; Bảng cân bí: 3 cúp bí rợ; Sổ ma lùm: Tượng ma lùm; Sổ cá: Bể cá sáu loài; 25.0 S2: Lều gia tinh, Góc bếp; S7: six Noel pieces, Cây thông nhà vô địch
   for (const id of ids) {
     const item = runtime.items.find(entry => entry.id === id);
     for (const [view, frames, rects, bounds] of [['default', item.frames, item.atlasRects, item.bounds], ['right', item.rightFrames, item.rightAtlasRects, item.rightBounds]]) {

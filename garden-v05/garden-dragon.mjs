@@ -2,8 +2,8 @@
 // This module draws `snapshot.dragon` (a visitor: `visit.dragon`): the egg on its lotus pedestal where December's hearth stands,
 // then the hatchling on the cottage lawn, the grown dragon crossing the sky, and a blessing. Its panel is «Chăm bé» of `ly`
 // (garden-mood-ui.mjs). mobile-game imports it once the server sends a dragon; pictures load the first time they are drawn.
-import {clearStops,elfPose} from './garden-elves.mjs?v=27.1.40';
-import {activeMap} from './garden-maps.mjs?v=27.1.40';
+import {clearStops,elfPose} from './garden-elves.mjs?v=27.1.41';
+import {activeMap} from './garden-maps.mjs?v=27.1.41';
 
 const file=name=>`environment/spring/rong/${name}.png`,GROWN=file('lon');
 export const DRAGON_FILES=Object.freeze(['trung-0','trung-1','trung-2','trung-3','trung-vo','con-idle','con-walk-1','con-walk-2','con-sleep','con-play','con-puff','lon'].map(file));

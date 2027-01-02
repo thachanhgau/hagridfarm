@@ -2,7 +2,10 @@
 // milestone and season has no picture on another's ground. Reads the real PNGs (audit-overlaps.mjs), about 2 s.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {census, MILESTONES, SEASONS} from './audit-overlaps.mjs';
+import {census, MILESTONES, SEASONS, outline, realGround} from './audit-overlaps.mjs';
+import {SPRING_ASSETS} from './spring-products.mjs';
+import {decorFootprintRect} from './decor-runtime.mjs';
+import {decorFootprint} from './garden-object-metrics.mjs';
 
 // The only pictures allowed past their ground line, and why that touches nobody. Anything else is drawn or sized to fit.
 const PAST_ITS_GROUND = {
@@ -32,4 +35,15 @@ test('a picture drawn bigger is caught', async () => {
     const c = await census(500, season, {[id]: scale});
     assert.ok(c.clashes.some(x => x.pair.split(' × ').includes(id)) || !PAST_ITS_GROUND[id] && c.out.some(o => o.id === id), `${id} × ${scale}`);
   }
+});
+
+test('every spring piece keeps its foot on its own ground, both ways round', async () => {
+  const past = [];
+  for (const asset of SPRING_ASSETS) for (const facing of ['default', 'right']) {
+    const rect = decorFootprintRect(0, 0, decorFootprint(asset.id), facing);
+    const real = realGround(rect, [0, 0], await outline({...asset, file: facing === 'right' ? asset.rightFile : asset.file}), asset);
+    const cells = Math.max(...['c0', 'c1', 'r0', 'r1'].map(k => Math.abs(real[k] - rect[k])));
+    if (cells) past.push(`${asset.id} ${facing} ${cells.toFixed(2)}`);
+  }
+  assert.deepEqual(past, [], 'spring-products.mjs LIFT');
 });

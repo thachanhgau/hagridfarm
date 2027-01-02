@@ -2,9 +2,9 @@
 // or in the contest garden (its own gals), the figures stay as they are.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {el, say, purse, coinUnit} from './ui-utils.mjs?v=27.1.40';
-import {shortPrice} from './bag-ui.mjs?v=27.1.40';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.40';
+import {el, say, purse, coinUnit} from './ui-utils.mjs?v=27.1.41';
+import {shortPrice} from './bag-ui.mjs?v=27.1.41';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.41';
 
 const root = {classList: {contest: false, contains(name) { return name === 'contest-garden' && this.contest; }}};
 globalThis.document = {

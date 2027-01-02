@@ -1,13 +1,13 @@
-import {$,el,button,visualItemIcon} from './ui-utils.mjs?v=27.1.40';
-import {pixelIcon,setAction} from './pixel-icons.mjs?v=27.1.40';
-import {baseDecorId,decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=27.1.40';
-import {STORE_CATALOG} from './garden-store-catalog.mjs?v=27.1.40';
-import {defaultDecorChoices,isDefaultDecorHidden} from './default-decor.mjs?v=27.1.40';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.40';
+import {$,el,button,visualItemIcon} from './ui-utils.mjs?v=27.1.41';
+import {pixelIcon,setAction} from './pixel-icons.mjs?v=27.1.41';
+import {baseDecorId,decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=27.1.41';
+import {STORE_CATALOG} from './garden-store-catalog.mjs?v=27.1.41';
+import {defaultDecorChoices,isDefaultDecorHidden} from './default-decor.mjs?v=27.1.41';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.41';
 
 // Owner 02/01/2027 «slide nhiều quá mệt»: the tray shows one set at a time, a festival each; newest festival first.
-export const DECOR_SETS=[['spring','Mùa xuân'],['xmas','Giáng sinh'],['event_halloween','Lễ Hội Ma'],['special','Đặc biệt'],['event','Quà tặng'],['garden','Của vườn']];
-const SET_OF=new Map(STORE_CATALOG.filter(i=>i.kind==='decoration').map(i=>[i.decorationId||i.id,i.season||i.collection]));
+export const DECOR_SETS=[['spring','Mùa xuân'],['village','Làng quê'],['xmas','Giáng sinh'],['event_halloween','Lễ Hội Ma'],['special','Đặc biệt'],['event','Quà tặng'],['garden','Của vườn']];
+const SET_OF=new Map(STORE_CATALOG.filter(i=>i.kind==='decoration').map(i=>[i.decorationId||i.id,/^sp_vn_/.test(i.id)?'village':i.season||i.collection]));
 export const decorSetOf=id=>{const set=SET_OF.get(baseDecorId(id));return DECOR_SETS.some(([s])=>s===set)?set:'garden';};
 /** The tray's order: pieces waiting in storage first, each half as it was. */
 export const trayOrder=rows=>[...rows.filter(r=>!r.placed),...rows.filter(r=>r.placed)];

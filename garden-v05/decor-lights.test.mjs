@@ -5,6 +5,7 @@ import manifest from './decor-assets-manifest.json' with {type:'json'};
 import {DECOR_LIGHTS} from './decor-lights-spec.mjs';
 import {nightDecorFrame,drawDecorIllumination,loadLightPoints} from './decor-lights.mjs';
 import {decorFrameAt} from './scene-animation.mjs';
+import {SPRING_ASSETS} from './spring-products.mjs';
 test('the bulbs\' places come with the first dark draw, not with the page; the piece lights up once they are in',async()=>{
  const src=fs.readFileSync(new URL('./decor-lights.mjs',import.meta.url),'utf8');
  assert.ok(!/^import[^;]*decor-light-points/m.test(src),'a static import puts 102 KB back in the startup code');
@@ -14,7 +15,7 @@ test('the bulbs\' places come with the first dark draw, not with the page; the p
  assert.ok(nightDecorFrame(obj).points.length>0);
 });
 test('all catalog lamps/candles and decorated Christmas trees have explicit night lighting',()=>{
- for(const asset of manifest.items.filter(a=>/lantern|lamp|candle|light/.test(a.id)||['sp_xmas_weasley_tree','ev_champion_tree','nx_dobby_sock_tree','nx_chocolate_frog_tree','nx_hagrid_boot_planter','nx_bowtruckle_fir_perch'].includes(a.id)))assert.ok(DECOR_LIGHTS[asset.id],asset.id);
+ for(const asset of [...manifest.items,...SPRING_ASSETS].filter(a=>/lantern|lamp|candle|light/.test(a.id)||['sp_xmas_weasley_tree','ev_champion_tree','nx_dobby_sock_tree','nx_chocolate_frog_tree','nx_hagrid_boot_planter','nx_bowtruckle_fir_perch'].includes(a.id)))assert.ok(DECOR_LIGHTS[asset.id],asset.id);
  assert.ok(!DECOR_LIGHTS.pine&&!DECOR_LIGHTS.hw_dead_bat_tree);
 });
 test('lighting follows the exact authored animation cell and facing with no kit dependency',()=>{

@@ -1,7 +1,7 @@
 // «Làng quê» (02/01/2027): the second spring backdrop a member may pick, a northern Vietnamese village getting ready for Tết.
 // Everything in the air (petals, birds, rain), the road and the sign are garden-spring.mjs's; only what stands on the ground differs.
-import {crisp,drawBits,hash,lampSpots} from './garden-spring.mjs?v=27.1.40';
-export * from './garden-spring.mjs?v=27.1.40';
+import {crisp,drawBits,hash,lampSpots} from './garden-spring.mjs?v=27.1.41';
+export * from './garden-spring.mjs?v=27.1.41';
 const dir='environment/village/',spring='environment/spring/',LAMP=dir+'den_tre.png',GATE=dir+'cong.png',GLOW=spring+'den.png';
 export const PLACE='lang';
 // Painted 2560x1440 page tile, seamless on all four sides; built by lang.cjs in the spring art folder (lang-que).
