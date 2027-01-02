@@ -764,6 +764,7 @@ export async function createGarden(canvas, options = {}) {
   // Spring sky: spring = garden-spring.mjs from options.springKit; springArt once its pictures are in and the scene wears them.
   const sheet=(w,h)=>makeCanvas(canvas,w,h);
   const lyDragon=new URLSearchParams(globalThis.location?.search).get('rong'); // trial: ?rong=0..4
+  const lyBlessing=lyDragon==='4'&&new URLSearchParams(globalThis.location?.search).get('phuc')==='1'; // trial: &phuc=1
   let spring=null,springArt=false,springWanted=false,springSky=null,springNight=false;
   const springImage=file=>imageFor(springNight?spring.nightFile(file):file);
   const seasonalImages=new Map(),coatImages=new Map();
@@ -2240,7 +2241,7 @@ export async function createGarden(canvas, options = {}) {
         const entry = entryList[slot] || (deadSpecies ? {id: 'dead-' + plotIndex + '-' + slot, type: 'crop', species: deadSpecies, plantedAt: 0, growMs: 1} : null);
         if (!entry) continue;
         const [col,row] = plotCellPosition(map.plots[plotIndex],slot);
-        const crop = actorObject(entry, col, row, logicalNow, clock, {plot: plotIndex, cell: slot});
+        const crop = actorObject(lyBlessing && springArt && entry.type === 'crop' ? spring.blessedEntry(entry, iso(col, row)[0], map.width, clock, logicalNow) : entry, col, row, logicalNow, clock, {plot: plotIndex, cell: slot});
         // Owner 16/11/2026 «nằm giữa các ô vuông»: a water crop's stems meet the water WATERLINE_LIFT px above its foot,
         // so the sprite drops by that much and its stems stand on the cell centre.
         if (WATER_CROPS.includes(entry.species) && Array.isArray(crop.xy)) crop.xy = [crop.xy[0], crop.xy[1] + WATERLINE_LIFT[entry.species]];
@@ -2542,7 +2543,7 @@ export async function createGarden(canvas, options = {}) {
     }
     if (springNight) { spring.drawMoon(context, imageFor); spring.drawLamps(context, imageFor, spring.lampSpots(forestExitTrail(map, boundaryFence.find((piece) => piece.gate)?.cellA[1] ?? currentStage.bottom), 10, map.width)); spring.drawFenceLamps(context, boundaryFence, imageFor); }
     if (springArt && weatherMode === 'rain') spring.drawRain(context, map.width, map.height, clock, springNight);
-    if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock, {night: springNight, rain: weatherMode === 'rain'}); spring.drawSky(context, imageFor, map.width, clock); if (lyDragon === '4') spring.drawDragon(context, imageFor, map.width, clock); }
+    if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock, {night: springNight, rain: weatherMode === 'rain'}); spring.drawSky(context, imageFor, map.width, clock); if (lyBlessing) spring.drawBlessing(context, imageFor, map.width, map.height, clock, iso, springNight); else if (lyDragon === '4') spring.drawDragon(context, imageFor, map.width, clock); }
     if (activeWinter) kit.drawWinterLayer(context, {width: map.width, height: map.height, lanterns: graphics.effects ? lanterns : [], mode: atmosphereMode, clock, fog: graphics.effects});
     for (const {object, glow, lit, box} of statueLights) { kit.drawStatueAura?.(context,object,clock); context.save(); context.globalAlpha=glow.opacity; context.drawImage(lit, box.l, box.t, box.w, box.h); context.restore(); }
     if(atmosphereMode!=='day')for(const object of objects){
