@@ -3,9 +3,9 @@
  * the cobble road, roadside harvest & cider landmarks set cleanly off the road bricks,
  * and fine HD-stepped seasonal ground/canopy details strictly inside the approved PALETTE.
  */
-import {densityOf, fillAt} from './device-pixels.mjs?v=27.1.39';
-import {EDGE_SCENERY} from './edge-art.mjs?v=27.1.39';
-import {worldPhase} from './garden-seasonal-world.mjs?v=27.1.39';
+import {densityOf, fillAt} from './device-pixels.mjs?v=27.1.40';
+import {EDGE_SCENERY} from './edge-art.mjs?v=27.1.40';
+import {worldPhase} from './garden-seasonal-world.mjs?v=27.1.40';
 
 export const ORCHARD_SPOTS = Object.freeze({
   arch: Object.freeze([35.9, 15.9]),

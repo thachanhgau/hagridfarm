@@ -15,7 +15,7 @@ test('spring: snow, falling leaves and the Yule dressing all show the spring gar
 // «Làng quê» stands in for «Tiên cảnh» in the renderer, so it must offer all the renderer asks a backdrop for.
 test('both spring backdrops answer the same calls, each with its own pictures', async () => {
   const tien = await import('./garden-spring.mjs'), lang = await import('./garden-village.mjs');
-  const used = [...new Set(fs.readFileSync(new URL('./scene-renderer.mjs', import.meta.url), 'utf8').match(/(?<=\bspring\.)\w+/g))];
+  const used = [...new Set(fs.readFileSync(new URL('./scene-renderer.mjs', import.meta.url), 'utf8').match(/\bspring\.\w+/g))].map(call => call.slice(7));
   assert.ok(used.length > 15);
   for (const name of used) assert.equal(typeof lang[name], typeof tien[name], name);
   assert.deepEqual(SPRING_PLACES.map(p => p.id), [tien.PLACE, lang.PLACE]);

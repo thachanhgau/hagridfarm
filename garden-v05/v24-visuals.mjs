@@ -1,6 +1,6 @@
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.39';
-import {el,button} from './ui-utils.mjs?v=27.1.39';
-import {springWeather,SPRING_PLACES} from './spring-products.mjs?v=27.1.39';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.40';
+import {el,button} from './ui-utils.mjs?v=27.1.40';
+import {springWeather,SPRING_PLACES} from './spring-products.mjs?v=27.1.40';
 export const V24_ART = Object.freeze({
  tien:'./v24-art/place-tien.webp',lang:'./v24-art/place-lang.webp',
  event_halloween:'./v24-art/event-halloween.webp',event_yule:'./v24-art/event-yule.webp',event_herbology_fair:'./v24-art/event-herbology.webp',

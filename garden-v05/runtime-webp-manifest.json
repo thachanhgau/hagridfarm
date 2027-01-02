@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "6b8855f4637b",
+  "revision": "4ede80901f25",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -26812,6 +26812,46 @@
       "sha256": "2518ab3f13cb38814ea258b85156627c8b5ab1897caaf948802134140789ce4c"
     },
     {
+      "source": "environment/village/cong.png",
+      "file": "runtime-webp/environment/village/cong.webp",
+      "width": 170,
+      "height": 202,
+      "sourceBytes": 7578,
+      "bytes": 5594,
+      "sourceSha256": "89c307263131597873f3e00a778d81869c2146d7dfd62e24c8f1bb5c747e02ec",
+      "sha256": "30fdba07febb302fa78401a8a4cd8a029924c09e0faacbe955fbaba8d55a3cd0"
+    },
+    {
+      "source": "environment/village/den_tre.png",
+      "file": "runtime-webp/environment/village/den_tre.webp",
+      "width": 40,
+      "height": 85,
+      "sourceBytes": 830,
+      "bytes": 560,
+      "sourceSha256": "0a7e65ac875d73dda63716f782d73aa8908efc8c112a465a62b822533e6adbc1",
+      "sha256": "58e5f79c401a8c9517c8e290db5a09cebd7ab8aab9ad774e488b92662d3f5706"
+    },
+    {
+      "source": "environment/village/nen_lang_dem.png",
+      "file": "runtime-webp/environment/village/nen_lang_dem.webp",
+      "width": 2560,
+      "height": 1440,
+      "sourceBytes": 1004357,
+      "bytes": 691066,
+      "sourceSha256": "d781a72597ee844846262b22cb6f1cde6003d0465b7e858cf27991cd5f36d697",
+      "sha256": "5b4ae9337bd3fcb88326ad46db19fbd47517e075ac4d71f0acc370174b17ca35"
+    },
+    {
+      "source": "environment/village/nen_lang.png",
+      "file": "runtime-webp/environment/village/nen_lang.webp",
+      "width": 2560,
+      "height": 1440,
+      "sourceBytes": 973545,
+      "bytes": 667684,
+      "sourceSha256": "8417f38a1736809dce7b31b64499131699809613ca3fd1996363cc8ec8efb20a",
+      "sha256": "1784a027b1db69132f79c4a89d5d795b450ac35291729aa03d298e2470b64f1e"
+    },
+    {
       "source": "environment/visit/floo-hearth.png",
       "file": "runtime-webp/environment/visit/floo-hearth.webp",
       "width": 360,
@@ -39269,6 +39309,16 @@
       "sha256": "329fd5fbd426a4d9031ef9800e15be91b78cf997c67d2eb1612c8dd2b0a5e4b9"
     },
     {
+      "file": "v24-art/place-lang.webp",
+      "bytes": 113820,
+      "sha256": "62a596152753026b341efd289bb830ad327b948bf68bcc794e8793f2b6102b9e"
+    },
+    {
+      "file": "v24-art/place-tien.webp",
+      "bytes": 53886,
+      "sha256": "07de1fc30bbfd4fd189d2b80a7938e3dbf05d2acdcea833d7d4393ec17e03673"
+    },
+    {
       "file": "v24-art/weather-autumn.webp",
       "bytes": 52170,
       "sha256": "1b25e6260558a637186b26de22f51bcd7d01e8b2f171390a019a306b12a203a9"
@@ -39290,11 +39340,11 @@
     }
   ],
   "totals": {
-    "converted": 2770,
-    "existingWebp": 2313,
-    "originalBytes": 41371504,
-    "webpBytes": 35225526,
-    "savedBytes": 6145978,
-    "savedPercent": 14.86
+    "converted": 2774,
+    "existingWebp": 2315,
+    "originalBytes": 43525520,
+    "webpBytes": 36758136,
+    "savedBytes": 6767384,
+    "savedPercent": 15.55
   }
 }

@@ -1,7 +1,7 @@
-import {el,button} from './ui-utils.mjs?v=27.1.39';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.39';
-import {worldToGrid} from './garden-grid.mjs?v=27.1.39';
-import {facedDecorAsset} from './decor-runtime.mjs?v=27.1.39';
+import {el,button} from './ui-utils.mjs?v=27.1.40';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.40';
+import {worldToGrid} from './garden-grid.mjs?v=27.1.40';
+import {facedDecorAsset} from './decor-runtime.mjs?v=27.1.40';
 export function previewHit(point,at,item,facing,project){
  if(!point||!at)return false;
  item=facedDecorAsset(item,facing);
