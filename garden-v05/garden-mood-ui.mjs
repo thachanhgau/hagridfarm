@@ -2,14 +2,14 @@
 // interactions (action tendCreature), its tricks and its rare-coat grooming. The server keeps every number; this
 // panel only shows snapshot.mood. mobile-game imports it on the first «Chăm bé» tap or a tap on Norbert.
 // «Rồng Lý» (species `ly`) is a companion like Norbert; before it hatches the same frame shows its egg and its letters.
-import {$,el,button,icon,num,duration,closeOnBackdrop} from './ui-utils.mjs?v=27.1.36';
-import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.36';
-import {COAT_STEPS,groomLabel} from './garden-winter.mjs?v=27.1.36';
-import {skillCard,skillText,skillTitle,section} from './garden-skills-card.mjs?v=27.1.36';
-import {skillOf} from './garden-skills-ui.mjs?v=27.1.36';
-import {CROP} from './progression-engine.mjs?v=27.1.36';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.36';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.36';
+import {$,el,button,icon,num,duration,closeOnBackdrop} from './ui-utils.mjs?v=27.1.37';
+import {iconButton,pixelIcon} from './pixel-icons.mjs?v=27.1.37';
+import {COAT_STEPS,groomLabel} from './garden-winter.mjs?v=27.1.37';
+import {skillCard,skillText,skillTitle,section} from './garden-skills-card.mjs?v=27.1.37';
+import {skillOf} from './garden-skills-ui.mjs?v=27.1.37';
+import {CROP} from './progression-engine.mjs?v=27.1.37';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.37';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.37';
 
 export const NORBERT='norbert',LY='ly';
 const COMPANIONS=[NORBERT,LY]; // gifts from Hagrid: no pen, no produce, no rare coats

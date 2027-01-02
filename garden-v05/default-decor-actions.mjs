@@ -1,6 +1,6 @@
-import {decorSpot, decorFacingFor} from './decor-runtime.mjs?v=27.1.36';
-import {defaultDecorFootprint, defaultDecorSpot} from './default-decor.mjs?v=27.1.36';
-import {decorSpotProblem, defaultDecorHome} from './decor-placement-ui.mjs?v=27.1.36';
+import {decorSpot, decorFacingFor} from './decor-runtime.mjs?v=27.1.37';
+import {defaultDecorFootprint, defaultDecorSpot} from './default-decor.mjs?v=27.1.37';
+import {decorSpotProblem, defaultDecorHome} from './decor-placement-ui.mjs?v=27.1.37';
 
 export async function changeDefaultDecorationVisibility(ctx, itemId, visible) {
   const decorations = ctx.getDecorations?.() ?? {};

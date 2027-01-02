@@ -35,7 +35,7 @@ export const SEASON_LETTER=Object.freeze({
 // A {title, text} paragraph opens with its title on its own line. Small releases: one paragraph «cập nhật và sửa lỗi».
 export const RELEASE_ID='release-27-1-37';
 // This letter: the seed bags show their plants again, six trees of levels 500–700, the spring garden and its 80 pieces, and the
-// owl letters of the dragon egg (it hints, the egg's own letters tell). DRAFT until the owner approves it.
+// owl letters of the dragon egg (it hints, the egg's own letters tell).
 export const RELEASE_LETTER=Object.freeze({
  paragraphs:Object.freeze([
   'Tuyết tan rồi con ơi. Bác mới soạn lại kho hạt giống, có mấy cây lạ muốn đưa con trồng thử.',
