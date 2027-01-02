@@ -29,10 +29,10 @@ const rgb=GROUND.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
 // Canvas paths are smooth-edged; the garden is not. Draw on a map-size sheet, snap to the ramp, add blades and stones.
 function crisp(c,W,H,make,draw,carve){
  const sheet=make(W,H),s=sheet.getContext('2d',{willReadFrequently:true});draw(s);
- const im=s.getImageData(0,0,W,H),d=im.data;
+ const im=s.getImageData(0,0,W,H),d=im.data,px=new Uint32Array(d.buffer);let last=0,tone=0;
  for(let i=0,n=0;i<d.length;i+=4,n++){
-  if(d[i+3]<128){d[i+3]=0;continue;}
-  let k=0,best=1e9;for(let j=0;j<rgb.length;j++){const e=Math.abs(rgb[j][0]-d[i])+Math.abs(rgb[j][1]-d[i+1])+Math.abs(rgb[j][2]-d[i+2]);if(e<best){best=e;k=j;}}
+  const p=px[n];if(!p)continue;if(d[i+3]<128){px[n]=0;continue;}
+  let k=tone;if(p!==last){let best=1e9;for(let j=0;j<rgb.length;j++){const e=Math.abs(rgb[j][0]-d[i])+Math.abs(rgb[j][1]-d[i+1])+Math.abs(rgb[j][2]-d[i+2]);if(e<best){best=e;k=j;}}last=p;tone=k;}
   const x=n%W,y=(n-x)/W,h=hash(x>>1,y)%23;
   if(k===4)k=h<2?3:h===2?5:4;else if(k<2)k=hash(x>>2,y>>1)%7===0?1-k:k;
   d[i]=rgb[k][0];d[i+1]=rgb[k][1];d[i+2]=rgb[k][2];d[i+3]=255;
@@ -44,32 +44,38 @@ const smooth=v=>v*v*(3-2*v),at=(x,y)=>(hash(x,y)%1024)/1023;
 function noise(x,y){const i=Math.floor(x),j=Math.floor(y),u=smooth(x-i),v=smooth(y-j);return (at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v;}
 const ROCK=['#4b3d4e','#655663','#84747a','#a39394','#bdafa8'],LEAF=['#4f6b3a','#6f8c48','#96b65e'],WATER=['#8cc4de','#b4dcec','#d8eff5','#f4fbfa'];
 const pack=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),rock=ROCK.map(pack),leaf=LEAF.map(pack),water=WATER.map(pack);
-// Where the island's underside ends in each column, for the falls.
-let brink=null,foot=null,falls=[];
+// Where the grass edge and the underside end in each column, and the falls: [left, top, bottom, width].
+let brink=null,foot=null,falls=[];const RIM=20,RIM_DEEP=34;
+const deepAt=(x,l,r)=>(26+150*(1-Math.abs(x-(l+r)/2)/((r-l)/2))**.8)*(.45+.8*noise((x>>1)/21,3)+.3*noise((x>>1)/6,9));
+// A ground taken from the store is never drawn here, so the renderer measures it on its own.
+export function measureRim(points,W,H){
+ brink=new Int32Array(W);foot=new Int32Array(W);falls=[];let l=W,r=0;
+ const edge=(x,y)=>{for(let q=-RIM;q<=RIM;q++){const X=Math.round(x)+q;if(X>=0&&X<W)brink[X]=Math.max(brink[X],Math.min(H-1,Math.round(y+RIM_DEEP+Math.sqrt(RIM*RIM-q*q))-1));}};
+ points.forEach((a,i)=>{const b=points[(i+1)%points.length],n=Math.max(1,Math.ceil(Math.abs(b[0]-a[0])));for(let k=0;k<=n;k++)edge(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n);});
+ for(let x=0;x<W;x++)if(brink[x]){l=Math.min(l,x);r=x;}
+ for(let x=l;x<=r;x++)foot[x]=Math.min(H-26-Math.round(noise((x>>1)/9,13)*16),Math.round(brink[x]+deepAt(x,l,r)));
+ // Each fall slips over the grass edge, so its top follows the slope; none near the front corner, where the cliff is too low.
+ for(const [x,w] of [[640,24],[770,34],[1440,26],[1560,46],[1890,26]])falls.push([x,Math.max(brink[x],brink[x+w])-12,Math.min(H-16,foot[x]+14),w]);
+ return [l,r];
+}
 
 // The farm as a floating island: a grassy rim, then a craggy underside that deepens toward the middle, with falls and cloud.
 export function drawRim(c,points,image,W,H,make,night=false){
  if(night)openMoon(c,image);
- brink=new Int32Array(W);foot=new Int32Array(W);falls=[];
+ const [l,r]=measureRim(points,W,H),mid=(l+r)/2;
  crisp(c,W,H,make,c=>{
   const shape=(dy,grow,color)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y+dy):c.moveTo(x,y+dy));c.closePath();c.fillStyle=c.strokeStyle=color;c.lineWidth=grow*2;c.lineJoin='round';c.stroke();c.fill();};
-  for(let dy=34;dy>0;dy-=2)shape(dy,20,dy>24?GROUND[0]:dy>9?GROUND[1]:GROUND[2]);
-  shape(0,20,GROUND[4]);
+  for(let dy=RIM_DEEP;dy>0;dy-=2)shape(dy,RIM,dy>24?GROUND[0]:dy>9?GROUND[1]:GROUND[2]);
+  shape(0,RIM,GROUND[4]);
  },d=>{
   const put=(x,y,k)=>{if(y>=0&&y<H){const o=(y*W+x)*4;d[o]=k[0];d[o+1]=k[1];d[o+2]=k[2];d[o+3]=255;}};
-  let l=W,r=0;for(let x=0;x<W;x++)for(let y=H-1;y>0;y--)if(d[(y*W+x)*4+3]){brink[x]=y;l=Math.min(l,x);r=x;break;}
-  const mid=(l+r)/2,half=(r-l)/2;
   for(let x=l;x<=r;x++){
-   const q=x>>1,deep=(26+150*(1-Math.abs(x-mid)/half)**.8)*(.45+.8*noise(q/21,3)+.3*noise(q/6,9)),y0=brink[x]-16-Math.round(noise(q/5,5)*9);
-   foot[x]=Math.min(H-26-Math.round(noise(q/9,13)*16),Math.round(brink[x]+deep));
+   const q=x>>1,deep=deepAt(x,l,r),y0=brink[x]-16-Math.round(noise(q/5,5)*9);
    for(let y=y0;y<=foot[x];y++){const e=y>>1,u=(y-y0)/(foot[x]-y0+1),v=noise(q/11+e/40,e/21)*.62+noise(q/4,e/8)*.38+(x<mid?.1:-.1)-u*.3;put(x,y,rock[Math.max(0,Math.min(4,Math.floor(v*5+.35)))]);}
    if(hash(q,77)%17===0){const n=10+hash(q,78)%Math.max(12,Math.round(deep*.55));for(let y=y0;y<Math.min(y0+n,foot[x]-6);y++){put(x,y,leaf[hash(q,y>>2)%3]);if((y>>1)%4===0&&x+2<r)put(x+2,y,leaf[2]);}}
   }
-  // Each fall slips over the grass edge, so its top follows the slope; none near the front corner, where the cliff is too low.
-  for(const [x,w] of [[640,24],[770,34],[1440,26],[1560,46],[1890,26]]){
-   const b=Math.min(H-16,foot[x]+14);falls.push([x,Math.max(brink[x],brink[x+w])-12,b,w]);
+  for(const [x,,b,w] of falls)
    for(let i=0;i<w;i++)for(let y=brink[x+i]-20+(i<3||i>w-4?3:0);y<b;y++)put(x+i,y,water[Math.max(0,Math.min(3,Math.floor((noise(i/2.6+x,y/24)*.75+noise(i*.9+x,y/9)*.25+(i<2||i>w-3?-.18:.12))*4)))]);
-  }
  });
  const puffs=[];
  points.forEach((a,i)=>{const b=points[(i+1)%points.length];if(b[0]<a[0])return;const n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/62));

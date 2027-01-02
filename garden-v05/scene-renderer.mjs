@@ -967,8 +967,10 @@ export async function createGarden(canvas, options = {}) {
     surface.style.backgroundPosition=`0 0,0 0,0 0,0 0,calc(var(--forest-x,0px) + ${moon.x}px * var(--forest-scale,1)) calc(var(--forest-y,0px) + ${moon.y}px * var(--forest-scale,1)),calc(var(--forest-x,0px) - ${map.width}px * var(--forest-scale,1)${springArt?' + 1px':''}) var(--forest-y,0px), var(--forest-x,0px) var(--forest-y,0px)`;
     if(typeof forestBackdrop.toBlob!=='function')return;
     const toUrl=source=>new Promise(resolve=>source.toBlob(blob=>resolve(blob?URL.createObjectURL(blob):null),'image/webp',.9));
+    // The painted day sky is its own page tile: the bytes already here, not a second encode. A plain CSS url would download it again.
+    const skyCopy=src=>fetch(src,{cache:'force-cache'}).then(r=>r.blob()).then(blob=>URL.createObjectURL(blob)).catch(()=>null);
     // Two 2560×1440 WebP encodes: after the first frame is on screen, not before it (tải nhẹ 07/12/2026).
-    afterFirstFrame.then(()=>new Promise(resolve=>setTimeout(resolve,0))).then(()=>revision===backdropRevision?Promise.all([toUrl(westBackdrop),toUrl(forestBackdrop)]):null).then(urls=>{
+    afterFirstFrame.then(()=>new Promise(resolve=>setTimeout(resolve,0))).then(()=>revision===backdropRevision?Promise.all([toUrl(westBackdrop),springArt&&!springNight?skyCopy(springSky.src):toUrl(forestBackdrop)]):null).then(urls=>{
       if(!urls)return;
       if(revision!==backdropRevision){urls.filter(Boolean).forEach(url=>URL.revokeObjectURL(url));return;}
       if(urls.every(Boolean)){
@@ -1012,7 +1014,8 @@ export async function createGarden(canvas, options = {}) {
   function dressSpring(){
     springSky=springImage(spring.SPRING_TILE);
     const ridge=[[map.width+32,seamY],...backgroundTrail];
-    back.drawImage(springSky,0,0);westBack.drawImage(springSky,0,0);
+    if(springNight)back.drawImage(springSky,0,0);else forestBackdrop.width=forestBackdrop.height=0;
+    westBack.drawImage(springSky,0,0);
     spring.drawRidge(westBack,ridge,springImage,map.width,map.height,sheet);drawExitTrail(westBack,ridge,{taperEnd:true,...spring.SPRING_TRAIL});spring.drawShrine(westBack,backgroundTrail,imageFor,0);
     // The night tiles carry their own tint (publishBackdrop clears the page's), so the lanterns on them burn as bright as those on the map.
     if(springNight){for(const brush of [back,westBack]){brush.fillStyle=SPRING_NIGHT_TINT;brush.fillRect(0,0,map.width,map.height);}spring.drawLamps(westBack,imageFor,spring.lampSpots(backgroundTrail,0,map.width));}
@@ -1155,7 +1158,7 @@ export async function createGarden(canvas, options = {}) {
     cachedContext.imageSmoothingEnabled = false;
     if (withForest) {
       drawScenicTerrain(cachedContext, {...map, farmBoundary: pondMeadowOutline(stage)}, {grassImage: imageFor(grassTile.file),backdrop:springArt?springSky:scenicBackdrop});
-      if(springArt)spring.drawRim(cachedContext,pondMeadowOutline(stage).map(([col,row])=>iso(col,row)),springImage,map.width,map.height,sheet,springNight);
+      if(springArt)spring.drawRim(cachedContext,springRim(stage),springImage,map.width,map.height,sheet,springNight);
     } else {
       cachedContext.fillStyle = '#142620';
       cachedContext.fillRect(0, 0, map.width, map.height);
@@ -1256,6 +1259,7 @@ export async function createGarden(canvas, options = {}) {
     .then((r) => (r.ok ? r.json() : null)).then((source) => groundStore(source?.commit, options.groundHost)).catch(() => null)
     .then((store) => { if (!store) groundStoreOff = true; return store; });
   const groundLookups = new Map();
+  const springRim = (stage) => pondMeadowOutline(stage).map(([col, row]) => iso(col, row));
   let farmSignShown = true; // Settings «Tên vườn» (21/11/2026): the «Trang trại của Hagrid» sign is baked into the ground.
   let shownTerrain = null, winterWanted = false, winterAsked = null, springAsked = null, sharpenDue = '', sharpening = false, buildingKey = '';
   const WINTER_WAIT_MS = 3000;
@@ -1277,7 +1281,7 @@ export async function createGarden(canvas, options = {}) {
     if (found === 'miss' && winterWanted && !winterArt && performance.now() - (winterAsked ??= performance.now()) < WINTER_WAIT_MS) return shownTerrain;
     // One cached ground at a time: its memory is reserved against the HD budget.
     terrainCaches.clear();
-    if (found !== 'miss') { groundLookups.delete(stored); sharpenDue = ''; sharpening = false; terrainCaches.set(key, found); return (shownTerrain = found); }
+    if (found !== 'miss') { groundLookups.delete(stored); sharpenDue = ''; sharpening = false; terrainCaches.set(key, found); if (springArt) spring.measureRim(springRim(currentStage), map.width, map.height); return (shownTerrain = found); }
     groundLookups.delete(stored);
     buildingKey = key; sharpenDue = '';
     const built = buildTerrainCache(withGrid, withForest, currentStage);
