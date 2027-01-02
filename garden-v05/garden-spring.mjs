@@ -1,7 +1,7 @@
 // Spring sky (trial, 02/01/2027): the farm is an island floating on a sea of clouds, among cherry trees and smaller islands.
 // Imported only when spring is on; the renderer bakes it into the ground and the page backdrop, so a frame only adds petals.
 const dir='environment/spring/';
-export const SPRING_FILES=Object.freeze(['sakura_big','sakura_small','sakura_weeping','pine','cloud_long','cloud_round','isle_fall','isle_pagoda','torii','toro','crane_up','crane_down'].map(id=>dir+id+'.png'));
+export const SPRING_FILES=Object.freeze(['sakura_big','sakura_small','sakura_weeping','pine','cloud_long','cloud_round','isle_fall','isle_pagoda','torii','toro','crane_up','crane_down','nui_tuyet','nui_da','nui_nhon','nui_tuyet_xa','nui_da_xa','nui_nhon_xa'].map(id=>dir+id+'.png'));
 export const SPRING_SKY='#bed9ef';
 const SKY=[[164,206,232],[176,212,236],[190,217,239],[205,219,240],[221,221,239],[237,223,234],[247,230,229]];
 const hash=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263);h=Math.imul(h^h>>>13,1274126177);return (h^h>>>16)>>>0;};
@@ -23,14 +23,30 @@ export function paintSky(c,W,H){
 }
 
 // Floating islands, as [picture, centre x, foot y] on the page tile; the trees under them make room.
-const ISLES=[['isle_pagoda',2240,470],['isle_fall',300,420],['isle_fall',2170,1320,1]];
+const ISLES=[['isle_pagoda',2420,880],['isle_fall',1610,290],['isle_fall',1960,1350,1]];
+const TILE=[2560,1440],AROUND=[-1,0,1].flatMap(i=>[-1,0,1].map(j=>[i*TILE[0],j*TILE[1]]));
+const meets=(a,b)=>AROUND.some(([x,y])=>a.left+x<b.right&&a.right+x>b.left&&a.top+y<b.bottom&&a.bottom+y>b.top);
+// Mountains rising out of the cloud, same order; the hazy far ones (_xa) stand behind and the nearer ones overlap them.
+const PEAKS=[['nui_nhon_xa',1745,330],['nui_da_xa',1935,310,1],['nui_tuyet_xa',2260,300],['nui_da_xa',2420,350],['nui_da_xa',90,330],['nui_nhon_xa',345,360,1],['nui_tuyet_xa',2130,1270],['nui_da_xa',2290,1290,1],
+ ['nui_da',1862,418],['nui_tuyet',2040,466],['nui_da',2285,440],['nui_nhon',2200,508],['nui_da',2352,540,1],['nui_da',92,450,1],['nui_da',312,446],['nui_nhon',200,500],['nui_nhon',2400,1400,1],['nui_da',2270,1415],['nui_da',2490,1425,1]];
 // The forest's own tree spots, thinned to groves, each tree standing in a puff of cloud. Every picture stays inside the spot's
 // rectangle, so a grove that wraps round the tile still joins up.
 export function springTrees(wallpaper,image){
  const out=ISLES.flatMap(([id,x,y,flip])=>{const a=image(dir+id+'.png'),c=image(dir+'cloud_long.png'),l=x-(a.width>>1);
   return [{rect:{left:l-20,top:y-a.height,right:l+a.width+20,bottom:y+20},bits:[[a,l,y-a.height,!!flip],[c,x-118,y-26,false],[c,x-20,y-14,true]]}];}),isles=[...out];
+ const long=image(dir+'cloud_long.png'),round=image(dir+'cloud_round.png');
+ for(const [id,x,y,flip] of PEAKS){
+  const a=image(dir+id+'.png'),w=a.width,l=x-(w>>1),far=id.endsWith('_xa'),bits=[[a,l,y-a.height,!!flip]];
+  // A bank of cloud over the foot, two rows deep, and one wisp across the face.
+  for(let row=0;row<2;row++)for(let k=-20-row*26;k<w-50;k+=62){const h=hash(l+k,y+row),img=h%3?long:round;bits.push([img,l+k+h%22,y-img.height-16+row*19+(h>>>6)%8+(id.startsWith('nui_tuyet')?16:0),(h>>>9&1)===1]);}
+  if(!far&&id!=='nui_tuyet')bits.push([long,l+(flip?w-120:-30),y-Math.round(a.height*.46),!!flip]);
+  const rect={left:l-46,top:y-a.height,right:l+w+60,bottom:y+34};
+  isles.push({rect:{left:l,top:y-a.height,right:l+w,bottom:y-50}});
+  // One that crosses the tile's edge is drawn again on the other side, so the page repeats without a cut.
+  for(const [dx,dy] of AROUND)if(rect.left+dx<TILE[0]&&rect.right+dx>0&&rect.top+dy<TILE[1]&&rect.bottom+dy>0)out.push({rect:{left:rect.left+dx,top:rect.top+dy,right:rect.right+dx,bottom:rect.bottom+dy},bits:bits.map(([i,bx,by,f])=>[i,bx+dx,by+dy,f])});
+ }
  for(const t of wallpaper){
-  if(isles.some(({rect:r})=>t.rect.left<r.right&&t.rect.right>r.left&&t.rect.top<r.bottom&&t.rect.bottom>r.top))continue;
+  if(isles.some(({rect})=>meets(t.rect,rect)))continue;
   const h=hash(t.x,t.y),big=t.rect.bottom-t.rect.top>=200,wide=t.rect.right-t.rect.left>=170;
   const cloud=image(dir+(wide?'cloud_long':'cloud_round')+'.png');
   const id=t.id==='log'?null:big&&h%5<2?'sakura_weeping':wide?'sakura_big':t.id==='pine'&&h%5===0&&t.rect.bottom-t.rect.top<200?'pine':'sakura_small';
@@ -40,10 +56,9 @@ export function springTrees(wallpaper,image){
   if(cloud)bits.push([cloud,cx-(cloud.width>>1)+(h>>>4)%13-6,b-cloud.height,(h>>>10&1)===1]);
   out.push({...t,bits});
  }
- const long=image(dir+'cloud_long.png'),round=image(dir+'cloud_round.png');
  for(let i=0;i<60;i++){
   const x=hash(i,61)%2340,y=70+hash(i,62)%1320,rect={left:x,top:y-60,right:x+210,bottom:y};
-  if(out.some(({rect:r})=>x<r.right&&rect.right>r.left&&rect.top<r.bottom&&y>r.top))continue;
+  if(out.some(o=>meets(rect,o.rect)))continue;
   out.push({rect,bits:[[round,x+46,y-58,i%2===0],[long,x,y-40,i%3===0],[long,x+66,y-39,i%3!==0]]});
  }
  return out.sort((a,b)=>a.rect.bottom-b.rect.bottom);

@@ -957,9 +957,10 @@ export async function createGarden(canvas, options = {}) {
     const revision=++backdropRevision;
     surface.style.backgroundColor=springArt?spring.SPRING_SKY:activeWeather==='snow'?'#a6b1ae':activeWeather==='autumn'?'#735044':'#142620';
     surface.style.backgroundRepeat='no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat';
+    // In spring the western tile tucks 1 px under the map: rounding left a hairline of bright sky across the path.
     const size=`calc(${map.width}px * var(--forest-scale,1)) calc(${map.height}px * var(--forest-scale,1))`;
     surface.style.backgroundSize='100% 100%,100% 100%,100% 100%,100% 100%,'+size+','+size;
-    surface.style.backgroundPosition=`0 0,0 0,0 0,0 0,calc(var(--forest-x,0px) - ${map.width}px * var(--forest-scale,1)) var(--forest-y,0px), var(--forest-x,0px) var(--forest-y,0px)`;
+    surface.style.backgroundPosition=`0 0,0 0,0 0,0 0,calc(var(--forest-x,0px) - ${map.width}px * var(--forest-scale,1)${springArt?' + 1px':''}) var(--forest-y,0px), var(--forest-x,0px) var(--forest-y,0px)`;
     if(typeof forestBackdrop.toBlob!=='function')return;
     const toUrl=source=>new Promise(resolve=>source.toBlob(blob=>resolve(blob?URL.createObjectURL(blob):null),'image/webp',.9));
     // Two 2560×1440 WebP encodes: after the first frame is on screen, not before it (tải nhẹ 07/12/2026).
