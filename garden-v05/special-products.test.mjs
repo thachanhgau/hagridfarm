@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {SPECIAL_PRODUCTS, SPECIAL_PRICES_APPROVED, FESTIVAL_PRODUCTS} from './special-products.mjs';
+import {SPRING_ASSETS} from './spring-products.mjs';
 import {STORE_CATALOG, storePrice, unlockedCatalog} from './garden-store-catalog.mjs';
 
 const runtime = JSON.parse(fs.readFileSync(new URL('./decor-assets-manifest.json', import.meta.url)));
@@ -37,7 +38,8 @@ test('special runtime art resolves to native images or verified flow atlases, ne
       assert.ok(fs.existsSync(new URL(`./${file}`, import.meta.url)), file);
     }
   }
-  const shipped = fs.readdirSync(new URL('./decor-assets/native/', import.meta.url)).filter(name => name.startsWith('sp_') && !name.startsWith('sp_xmas_')); // the S7 Noel set ships from event-assets
+  const spring = new Set(SPRING_ASSETS.flatMap(a => [a.file, a.rightFile]).map(file => file.split('/').pop()));
+  const shipped = fs.readdirSync(new URL('./decor-assets/native/', import.meta.url)).filter(name => name.startsWith('sp_') && !name.startsWith('sp_xmas_') && !spring.has(name)); // the S7 Noel set ships from event-assets; «Mùa xuân 2027» from spring-products.mjs
   assert.equal(shipped.length, 300 + replacements.filter(x=>x.targetKind==='store-decoration'&&x.id.startsWith('sp_')&&!x.id.startsWith('sp_xmas_')).length);
 });
 
@@ -147,7 +149,7 @@ test('Noel festival store: all 90 nx_/nh_ pieces at festival price (base × 4), 
 
 test('every festival decoration is drawn on the footprint it is sold with (big subjects 21/11/2026)', () => {
   for (const sale of FESTIVAL_PRODUCTS) {
-    const entry = runtime.items.find(item => item.id === sale.id);
+    const entry = [...runtime.items, ...SPRING_ASSETS].find(item => item.id === sale.id);
     assert.deepEqual(entry.footprintTiles, [...sale.footprint], sale.id);
     if (entry.artRevision?.endsWith('-big-20261121')) assert.ok(entry.bounds.w <= entry.width - 4 && entry.bounds.y >= 1, sale.id);
   }

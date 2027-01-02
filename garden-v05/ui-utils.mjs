@@ -438,7 +438,7 @@ export function levelUnlockVisual(levelRow, DB, items, size = 48) {
  const expansion = DB.expansions.find(e => e.level === lv);
  const recipe = DB.recipes.find(r => r.level === lv);
  const earnedDecor = DB.decorations?.find(d => d.level === lv);
- if (/^Bậc Tận Sức/.test(levelRow?.unlock || "")) {
+ if (/^Bậc Tận Sức/.test(levelRow?.unlock || "") && !(crop && lv >= 500)) { // the trees of 500–700 show their own picture
   return {
    visual: el("div", { class: "visual-slot is-tan-suc", style: `width:${size}px;height:${size}px` }, [itemArtVisual("tan_suc", size)]),
    category: "Bậc Tận Sức",

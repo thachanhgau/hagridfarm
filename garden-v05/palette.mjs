@@ -21,4 +21,17 @@ export const SCENE_EXTENSION = Object.freeze([
   '#E07A9E', // hồng: tim, hoa
 ]);
 
-export const PALETTE = Object.freeze([...SPRITE_PALETTE, ...SCENE_EXTENSION]);
+// Mùa xuân 2027: trời ngày và đêm, đồi núi, hoa đào, đường gạch đỏ, vàng của rồng. Only garden-spring.mjs and garden-dragon.mjs draw with these.
+export const SPRING_EXTENSION = Object.freeze([
+  '#BED9EF', '#34457F', '#655663', '#84747A', '#6F8C48', '#84A552', '#96B65E', '#A9C671',
+  '#4B3D4E', '#A39394', '#BDAFA8', '#4F6B3A', '#8CC4DE', '#B4DCEC', '#D8EFF5', '#F4FBFA',
+  '#FDF3C8', '#5F5A58', '#857F76', '#A59D8B', '#C2B99F', '#DCD5BD', '#6E3B34', '#94503F',
+  '#B4654A', '#CB7F5B', '#E0A077', '#7C9A4C', '#B7A582', '#DDD0AC', '#EBE1C4', '#F6BECB',
+  '#F2EEDC', '#DC86A4', '#FFF0F2', '#FFF3B8', '#F4CF5C', '#CF9636', '#EEF3B4', '#B9D06A',
+  '#5F7D33', '#F3C391', '#D98A5A', '#8F4A38', '#A9BBE6', '#FBFDF4', '#8EA4DC', '#EEF7FC',
+  '#C3D0F4', '#FFFFFF', '#F2FAFD', '#68843F', '#8FBAD6', '#BCDCEC', '#6E2638', '#A93440',
+  '#D94F4A', '#F08A6A', '#3A4A22', '#5F6E2C', '#8A9A3A', '#9C4C74', '#5F7D42', '#FFE08A',
+  '#F3B63F', '#6F4A1C',
+]);
+
+export const PALETTE = Object.freeze([...SPRITE_PALETTE, ...SCENE_EXTENSION, ...SPRING_EXTENSION]);

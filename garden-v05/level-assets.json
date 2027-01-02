@@ -14359,10 +14359,574 @@
         "Bản xuất mới 1×: nearest resize, alpha 0/255, bảng màu 24 màu dùng chung.",
         "Idle/action dùng frame trưởng thành tĩnh; không giả chuyển động chưa được minh hoạ."
       ]
+    },
+    {
+      "id": "cotton",
+      "label": "Bông mây",
+      "kind": "crop",
+      "frames": [
+        {
+          "file": "native-levels/cotton/frame-01.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 22,
+            "y": 69,
+            "w": 20,
+            "h": 11
+          }
+        },
+        {
+          "file": "native-levels/cotton/frame-02.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 16,
+            "y": 57,
+            "w": 32,
+            "h": 23
+          }
+        },
+        {
+          "file": "native-levels/cotton/frame-03.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 9,
+            "y": 41,
+            "w": 46,
+            "h": 39
+          }
+        },
+        {
+          "file": "native-levels/cotton/frame-04.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 3,
+            "y": 30,
+            "w": 58,
+            "h": 50
+          }
+        }
+      ],
+      "clips": {
+        "growth": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "durations": [
+            900,
+            900,
+            900,
+            900
+          ],
+          "loop": false
+        },
+        "idle": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        },
+        "action": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        }
+      }
+    },
+    {
+      "id": "starrice",
+      "label": "Lúa sao",
+      "kind": "crop",
+      "frames": [
+        {
+          "file": "native-levels/starrice/frame-01.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 22,
+            "y": 66,
+            "w": 20,
+            "h": 14
+          }
+        },
+        {
+          "file": "native-levels/starrice/frame-02.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 17,
+            "y": 54,
+            "w": 30,
+            "h": 26
+          }
+        },
+        {
+          "file": "native-levels/starrice/frame-03.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 10,
+            "y": 43,
+            "w": 44,
+            "h": 37
+          }
+        },
+        {
+          "file": "native-levels/starrice/frame-04.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 5,
+            "y": 30,
+            "w": 54,
+            "h": 50
+          }
+        }
+      ],
+      "clips": {
+        "growth": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "durations": [
+            900,
+            900,
+            900,
+            900
+          ],
+          "loop": false
+        },
+        "idle": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        },
+        "action": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        }
+      }
+    },
+    {
+      "id": "lotus",
+      "label": "Sen mây",
+      "kind": "crop",
+      "frames": [
+        {
+          "file": "native-levels/lotus/frame-01.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 22,
+            "y": 64,
+            "w": 20,
+            "h": 16
+          }
+        },
+        {
+          "file": "native-levels/lotus/frame-02.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 16,
+            "y": 54,
+            "w": 32,
+            "h": 26
+          }
+        },
+        {
+          "file": "native-levels/lotus/frame-03.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 9,
+            "y": 41,
+            "w": 45,
+            "h": 39
+          }
+        },
+        {
+          "file": "native-levels/lotus/frame-04.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 6,
+            "y": 29,
+            "w": 51,
+            "h": 51
+          }
+        }
+      ],
+      "clips": {
+        "growth": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "durations": [
+            900,
+            900,
+            900,
+            900
+          ],
+          "loop": false
+        },
+        "idle": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        },
+        "action": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        }
+      }
+    },
+    {
+      "id": "gourd",
+      "label": "Bầu hồ lô",
+      "kind": "crop",
+      "frames": [
+        {
+          "file": "native-levels/gourd/frame-01.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 23,
+            "y": 69,
+            "w": 18,
+            "h": 11
+          }
+        },
+        {
+          "file": "native-levels/gourd/frame-02.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 16,
+            "y": 52,
+            "w": 31,
+            "h": 28
+          }
+        },
+        {
+          "file": "native-levels/gourd/frame-03.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 10,
+            "y": 42,
+            "w": 44,
+            "h": 38
+          }
+        },
+        {
+          "file": "native-levels/gourd/frame-04.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 4,
+            "y": 28,
+            "w": 55,
+            "h": 52
+          }
+        }
+      ],
+      "clips": {
+        "growth": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "durations": [
+            900,
+            900,
+            900,
+            900
+          ],
+          "loop": false
+        },
+        "idle": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        },
+        "action": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        }
+      }
+    },
+    {
+      "id": "lingzhi",
+      "label": "Linh chi ngũ sắc",
+      "kind": "crop",
+      "frames": [
+        {
+          "file": "native-levels/lingzhi/frame-01.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 25,
+            "y": 72,
+            "w": 14,
+            "h": 8
+          }
+        },
+        {
+          "file": "native-levels/lingzhi/frame-02.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 19,
+            "y": 60,
+            "w": 25,
+            "h": 20
+          }
+        },
+        {
+          "file": "native-levels/lingzhi/frame-03.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 8,
+            "y": 48,
+            "w": 47,
+            "h": 32
+          }
+        },
+        {
+          "file": "native-levels/lingzhi/frame-04.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 4,
+            "y": 33,
+            "w": 56,
+            "h": 47
+          }
+        }
+      ],
+      "clips": {
+        "growth": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "durations": [
+            900,
+            900,
+            900,
+            900
+          ],
+          "loop": false
+        },
+        "idle": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        },
+        "action": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        }
+      }
+    },
+    {
+      "id": "peach",
+      "label": "Đào tiên",
+      "kind": "crop",
+      "frames": [
+        {
+          "file": "native-levels/peach/frame-01.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 23,
+            "y": 66,
+            "w": 18,
+            "h": 14
+          }
+        },
+        {
+          "file": "native-levels/peach/frame-02.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 17,
+            "y": 51,
+            "w": 30,
+            "h": 29
+          }
+        },
+        {
+          "file": "native-levels/peach/frame-03.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 8,
+            "y": 40,
+            "w": 47,
+            "h": 40
+          }
+        },
+        {
+          "file": "native-levels/peach/frame-04.png",
+          "width": 64,
+          "height": 96,
+          "pivotX": 32,
+          "pivotY": 80,
+          "bounds": {
+            "x": 4,
+            "y": 26,
+            "w": 55,
+            "h": 54
+          }
+        }
+      ],
+      "clips": {
+        "growth": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "durations": [
+            900,
+            900,
+            900,
+            900
+          ],
+          "loop": false
+        },
+        "idle": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        },
+        "action": {
+          "frames": [
+            3
+          ],
+          "durations": [
+            1200
+          ],
+          "loop": true
+        }
+      }
     }
   ],
-  "itemCount": 32,
-  "frameCount": 128,
+  "itemCount": 38,
+  "frameCount": 152,
   "warnings": [],
   "generatedAt": "2026-11-15T15:50:05.648Z"
 }

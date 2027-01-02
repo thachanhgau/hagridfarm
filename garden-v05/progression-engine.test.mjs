@@ -84,7 +84,7 @@ function emptyCreatureProfile(level = 10) {
 }
 
 test('approved balance exposes all crops, creatures, levels, recipes, and Vietnamese labels', () => {
-  assert.equal(DB.crops.length, 32); // level-500 roadmap P3: eight bậc Tận Sức crops
+  assert.equal(DB.crops.length, 38); // + six trees of levels 500–700; level-500 roadmap P3: eight bậc Tận Sức crops
   assert.equal(DB.animals.length, 20); // + Người cá, Nàng tiên; phase 3: Ma da, Ngựa lùn; // garden expansion §2.1: Thủy quái; phase 2: Chó đuôi nĩa, Nhím quậy, Kỳ nhông lửa
   assert.equal(DB.recipes.length, 43); // + Quà của hồ, Mật hoa; the two kit recipes were removed on 18/10/2026; 25.0 S2 added the two knits; + two Thủy quái meals; + two meals each phase 2; + four phase 3 meals
   assert.equal(DB.levels.length, 500);
@@ -489,7 +489,7 @@ test('level-500 P2: levels 100–500 follow the roadmap curve and the simulator 
 });
 
 test('every approved crop completes all lifecycle boundaries and harvests', () => {
-  let state = testProfile(500, NOW);
+  let state = testProfile(700, NOW);
   const line = lineCells('horizontal', 0);
   let expectedXp = state.xp;
 

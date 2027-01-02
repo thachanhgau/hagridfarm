@@ -1,7 +1,5 @@
-// Spring sky (trial, 02/01/2027): the farm is an island floating on a sea of clouds, snow peaks and cherry hills rising out of it.
+// Spring sky (25/01–30/04, 02/01/2027): the farm is an island floating on a sea of clouds, snow peaks and cherry hills rising out of it.
 // Imported only when spring is on; the renderer bakes it into the ground and the page backdrop, so a frame only adds petals.
-import {clearStops,elfPose} from './garden-elves.mjs?v=27.1.36';
-import {activeMap} from './garden-maps.mjs?v=27.1.36';
 const dir='environment/spring/';
 export const SPRING_FILES=Object.freeze(['nen_troi','may_chan','cloud_long','cloud_round','torii','toro','bang_ten','crane_up','crane_down'].map(id=>dir+id+'.png'));
 // One painted 2560x1440 page tile, seamless on all four sides; built by bien-may/nui.cjs in the spring art folder.
@@ -99,64 +97,6 @@ export function drawFalls(c,clock){
   for(let i=0;i<5;i++){const h=hash(x+i,Math.floor(clock/260));c.fillStyle=WATER[3];c.fillRect(x-6+h%(w+12),b-4-(h>>>6)%8,2,2);}
  }
 }
-// The Lý dragon (trial: ?rong=0..3 egg stages, 4 hatched): egg on its lotus pedestal where December's hearth stood, then the
-// hatchling on the cottage lawn, and the grown dragon crossing the sky. Pictures load the first time they are drawn.
-// Its lawn lies between the owl post and the front fence: inside the smallest garden (row 9.5) and off every plot of both maps.
-export const DRAGON={stops:[[2.6,8.5,'idle',2600],[4.4,8.5,'play',3200],[4.4,8.8,'puff',2600],[2.6,8.8,'walk-1',0]],sleep:[2.6,8.5]};
-export function dragonObjects(iso,clock,{stage,night=false,blocked=[]}){
- const put=(id,[col,row],file,box,flip=false)=>{const [x,y]=iso(col,row);return {kind:'elf',id,feet:[col,row],xy:[Math.round(x),Math.round(y)],flip,still:id==='ly-egg',asset:{...box,file:`${dir}rong/${file}.png`}};};
- const egg=put('ly-egg',[activeMap().hearth[0]-1,activeMap().hearth[1]+.5],stage>3?'trung-vo':'trung-'+stage,{width:96,height:96,pivotX:48,pivotY:92,bounds:{x:6,y:8,w:84,h:84}});
- if(stage<4)return [egg];
- const stops=clearStops(DRAGON.stops,blocked);if(!stops)return [egg];
- const [col,row,pose,flip]=night?[...DRAGON.sleep,'sleep',false]:elfPose('ly',clock,stops);
- return [egg,put('ly',[col,row],'con-'+pose,{width:112,height:112,pivotX:56,pivotY:108,bounds:{x:10,y:26,w:92,h:82}},flip)];
-}
-// It swims: the picture goes up and down in strips four pixels wide, a little more towards the tail.
-export function drawDragon(c,image,W,clock){
- const img=image(dir+'rong/lon.png');if(!img)return;
- const x=Math.round(W+40-clock*.05%(W+460)),y=26+Math.round(Math.sin(clock/2600)*10);
- for(let i=0;i<img.width;i+=4)c.drawImage(img,i,0,4,img.height,x+i,y+Math.round(Math.sin(clock/340-i/26)*(1+i/64)),4,img.height);
-}
-// The blessing (trial: ?rong=4&phuc=1, over and over): the sky darkens, the dragon swims low over the garden at twice its size,
-// gold rain follows its pearl, each crop the pearl has passed is ripe, and a small pearl falls on the hatchling's lawn.
-export const BLESSING={ms:22000,from:1800,speed:.215,drop:1500};
-const PEARL=[44,228],GOLD=['#fdf3c8','#ffe08a','#f3b63f'],LAWN=[3.4,9.5];
-const shine=(c,x,y,r,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,214,110,${a})`);g.addColorStop(.35,`rgba(232,158,52,${a*.45})`);g.addColorStop(1,'rgba(232,158,52,0)');c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.globalCompositeOperation='source-over';};
-const pearlX=(W,t)=>W+100-(t-BLESSING.from)*BLESSING.speed;
-export function blessedEntry(entry,x,W,clock,now){
- const grow=entry.growMs||1;return {...entry,growMs:grow,plantedAt:now-grow*(x>pearlX(W,clock%BLESSING.ms)?1:.55)};
-}
-export function drawBlessing(c,image,W,H,clock,iso,night=false){
- const img=image(dir+'rong/lon.png');if(!img)return;
- const t=clock%BLESSING.ms,out=(W+900)/BLESSING.speed+BLESSING.from,near=Math.max(0,Math.min(1,t/1800,(BLESSING.ms-t)/2200));
- const px=Math.round(pearlX(W,t)),py=Math.round(H*.34+Math.sin(t/2500)*120),x=px-PEARL[0],y=py-PEARL[1];
- c.save();c.imageSmoothingEnabled=false;
- // The veil ends before the map does, so the page's own sky shows no edge.
- const veil=c.createRadialGradient(0,0,0,0,0,1);veil.addColorStop(0,'rgba(34,24,66,1)');veil.addColorStop(.6,'rgba(34,24,66,.85)');veil.addColorStop(1,'rgba(34,24,66,0)');
- c.save();c.globalAlpha=near*(night?.3:.56);c.translate(W/2,H/2);c.scale(W/2,H/2);c.fillStyle=veil;c.fillRect(-1,-1,2,2);c.restore();
- // Gold rain: thick right behind the pearl, thinning with distance; it lingers a little when the dragon is gone.
- c.globalAlpha=near;
- for(let i=0;i<900;i++){
-  const a=hash(i,61),gone=(a%2000)/2000,X=px+20+Math.floor(gone*gone*2300);if(X<0||X>=W)continue;
-  const Y=Math.floor((clock*(.62+(a>>>12)%40/100)+(a>>>4)%H)%H),n=14+(a>>>9)%26;c.fillStyle=GOLD[a%3];c.fillRect(X,Y,a%5?2:4,n);
- }
- const k=Math.floor(clock/120);
- for(let i=0;i<110;i++){const s=k+hash(i,71),a=s%14;if(a>4)continue;const X=hash(i,Math.floor(s/14)+300)%W,Y=Math.floor(H*.16)+hash(i,Math.floor(s/14)+1300)%Math.floor(H*.66);if(X<px)continue;
-  const r=a===2?7:a===1||a===3?4:2;c.fillStyle=GOLD[i%2];c.fillRect(X-r,Y-1,r*2+2,2);c.fillRect(X-1,Y-r,2,r*2+2);}
- if(t<out){
-  shine(c,px,py,430+Math.round(Math.sin(clock/300)*20),.8);
-  const dy=Math.round(Math.sin(clock/420-PEARL[0]/52)*1.5)*2;
-  for(let i=0;i<16;i++){const q=i*Math.PI/8+clock/2600,far=i%2?84:130+Math.round(Math.sin(clock/240+i)*14);c.fillStyle=GOLD[i%2];for(let r=52;r<far;r+=6)c.fillRect(Math.round((px+Math.cos(q)*r)/2)*2,Math.round((py+dy+Math.sin(q)*r)/2)*2,r>far-24?2:4,r>far-24?2:4);}
-  for(let i=0;i<img.width;i+=2)c.drawImage(img,i,0,2,img.height,x+i*2,y+Math.round(Math.sin(clock/420-i/26)*(1+i/40))*2,4,img.height*2);
- }
- const [lx,ly]=iso(...LAWN),start=(W+100-lx)/BLESSING.speed+BLESSING.from,d=(t-start)/BLESSING.drop;
- if(d>0){
-  const e=Math.min(1,d)**2,Y=Math.round(H*.34+(ly-14-H*.34)*e+(d>1?Math.sin(clock/420)*3:0)),X=Math.round(lx);
-  shine(c,X,Y,110,.7);
-  for(const [r,f] of [[9,'#6f4a1c'],[7,'#f3b63f'],[5,'#ffe08a'],[3,'#fdf3c8']]){c.fillStyle=f;for(let q=-r;q<r;q++){const h=Math.round(Math.sqrt(r*r-(q+.5)**2));c.fillRect(X-h,Y+q,h*2,1);}}
- }
- c.restore();
-}
 // Cranes crossing above everything, and glints of fairy dust.
 export function drawSky(c,image,W,clock){
  const up=image(dir+'crane_up.png'),down=image(dir+'crane_down.png');
@@ -169,42 +109,35 @@ export function drawSky(c,image,W,clock){
   c.fillStyle='#fdf3c8';c.fillRect(x-r,y,r*2+1,1);c.fillRect(x,y-r,1,r*2+1);}
 }
 
-// Spring road (trial): laid in cell space one map pixel at a time, so stones lie flat like the lawn. kind 1 mossy flagstones, 2 red brick
-// with a stone kerb, 3 pale gravel with stepping stones. Once per ground build.
-const ROAD={stone:['#5f5a58','#857f76','#a59d8b','#c2b99f','#dcd5bd'],brick:['#6e3b34','#94503f','#b4654a','#cb7f5b','#e0a077'],moss:['#4d6a35','#6b8a40'],sand:['#b7a582','#cdbd97','#ddd0ac','#ebe1c4']};
+// Spring road: laid in cell space one map pixel at a time, so stones lie flat like the lawn. Red brick with a stone kerb (owner
+// 02/01/2027), or `step`, the stone slabs under the gate. Once per ground build.
+const ROAD={stone:['#5f5a58','#857f76','#a59d8b','#c2b99f','#dcd5bd'],brick:['#6e3b34','#94503f','#b4654a','#cb7f5b','#e0a077']};
 const TONE=Object.fromEntries(Object.entries(ROAD).map(([k,v])=>[k,v.map(pack)]));
 export const SPRING_ROAD=[[[0,5],[0,14]],[[0,14],[28,14]],[[28,2],[28,24]],[[4,24],[28,24]],[[16,33.5],[16,24]]];
 // Pale gravel for the path along the ridge.
 export const SPRING_TRAIL={edge:'#7c9a4c',bank:'#b7a582',dirt:'#ddd0ac',pebbles:['#b7a582','#ebe1c4']};
 // It stops under the gate at a stone step; the gravel path starts on the other side.
 export const GATE_ROAD=[[[16,32.4],[16,32.9]]],GATE_STEP=[[[15.35,33.5],[16.65,33.5]]];
-export function drawRoad(c,map,segments,make,kind=1){
+export function drawRoad(c,map,segments,make,step=false){
  const boxes=segments.map(([[a,b],[e,f]])=>[Math.min(a,e)-.8,Math.max(a,e)+.8,Math.min(b,f)-.8,Math.max(b,f)+.8]),low=(size,v)=>Math.max(0,Math.min(size,Math.floor(v))),{x:mx,y:my}=map.origin;
  const X=low(map.width,mx+Math.min(...boxes.map(([c0,,,r1])=>c0-r1))*32),Y=low(map.height,my+Math.min(...boxes.map(([c0,,r0])=>c0+r0))*16);
  const W=low(map.width,mx+Math.max(...boxes.map(([,c1,r0])=>c1-r0))*32+1)-X,H=low(map.height,my+Math.max(...boxes.map(([,c1,,r1])=>c1+r1))*16+1)-Y;if(W<1||H<1)return;
  const ox=mx-X,oy=my-Y,sheet=make(W,H),s=sheet.getContext('2d',{willReadFrequently:true}),im=s.createImageData(W,H),d=im.data;
- // what lies at a point: [stone id, ramp, base tone] or null for grass; id 0 = joint or bed
+ // what lies at a point: [stone id, hash, ramp, base tone], or null for grass
  const lane=(u,v)=>{let best=null;for(const [[a,b],[e,f]] of segments){const along=b===f,x=along?u:v,y=along?v:u,lo=Math.min(along?a:b,along?e:f)-.5,hi=Math.max(along?a:b,along?e:f)+.5,m=y-(along?b:a);if(x<lo||x>hi||Math.abs(m)>.72)continue;if(!best||Math.abs(m)<Math.abs(best[1]))best=[x,m,along];}return best;};
- const near=(u,v,step,seed,jit)=>{const i=Math.floor(u/step),j=Math.floor(v/step);let a=[9,0,0,0],b=9;for(let p=i-1;p<=i+1;p++)for(let q=j-1;q<=j+1;q++){const h=hash(p*7+seed,q*13+seed),x=(p+.5+((h&255)/255-.5)*jit)*step,y=(q+.5+((h>>>8&255)/255-.5)*jit)*step,r=Math.hypot(u-x,v-y);if(r<a[0]){b=a[0];a=[r,x,y,h];}else if(r<b)b=r;}return [...a,b-a[0]];};
- const flag=(u,v,step,seed,half)=>{const [,x,y,h,gap]=near(u,v,step,seed,.62),l=lane(x,y);return l&&Math.abs(l[1])<=half?[gap<step*.13?0:1+h%1e6,h]:null;};
- const look=kind===2?(u,v)=>{const l=lane(u,v);if(!l||Math.abs(l[1])>.5)return null;const [x,m,al]=l;
+ const look=!step?(u,v)=>{const l=lane(u,v);if(!l||Math.abs(l[1])>.5)return null;const [x,m,al]=l;
    if(Math.abs(m)>.36){const k=Math.floor(x/.42),h=hash(k*3+(m>0?1:2),al?5:9);return [1+h%1e6,h,'stone',3];}
    const row=Math.floor((m+.36)/.18),k=Math.floor(x/.36+(row&1)*.5),h=hash(k,row*17+(al?3:11));return [1+h%1e6,h,'brick',h%9===0?1:h%3===0?3:2];}
-  :kind===3?(u,v)=>{const l=lane(u,v);if(!l)return null;const e=flag(u,v,.2,41,.53);if(e&&Math.abs(l[1])>.34)return [e[0],e[1],e[0]?'stone':'moss',e[0]?2+e[1]%2:0];if(!e||Math.abs(l[1])>.44)return null;
-   const k=Math.round(l[0]/.62),h=hash(k,l[2]?7:8),dx=l[0]-k*.62,dy=l[1]-((k&1)-.5)*.14,r=Math.hypot(dx/.25,dy/.22);if(r<1)return [1+h%1e6,h,'stone',2+h%2];if(r<1.16)return [0,h,'sand',0];
-   return [0,h,'sand',-1];}
-  :kind===4?(u,v)=>{const l=lane(u,v);if(!l||Math.abs(l[1])>.34)return null;const k=Math.floor((l[0]-.1)/.58),h=hash(k,61);return [1+h%1e6,h,'stone',2+h%2];}
-  :(u,v)=>{const e=flag(u,v,.34,23,.46);return e&&(e[0]?[e[0],e[1],'stone',1+(e[1]>>>4)%3]:[0,e[1],'moss',-1]);};
+  :(u,v)=>{const l=lane(u,v);if(!l||Math.abs(l[1])>.34)return null;const k=Math.floor((l[0]-.1)/.58),h=hash(k,61);return [1+h%1e6,h,'stone',2+h%2];};
  const ids=new Int32Array(W*H).fill(-1),put=(k,rgb)=>{const i=k*4;d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];d[i+3]=255;},info=new Map();
  for(const [c0,c1,r0,r1] of boxes)for(let y=Math.max(0,Math.floor(oy+(c0+r0)*16));y<=Math.min(H-1,oy+(c1+r1)*16);y++){
   const q=(y+.5-oy)/16,p0=Math.max(2*c0-q,q-2*r1),p1=Math.min(2*c1-q,q-2*r0);
   for(let x=Math.max(0,Math.ceil(ox+p0*32-.5));x<=Math.min(W-1,ox+p1*32-.5);x++){
    const k=y*W+x;if(ids[k]!==-1)continue;const p=(x+.5-ox)/32,u=(q+p)/2,v=(q-p)/2;
-   const t=look(u,v);if(!t)continue;ids[k]=t[0];if(t[0]){info.set(t[0],t);continue;}
-   const n=hash(x,y)%17,ramp=TONE[t[2]];put(k,t[3]>=0?ramp[t[3]]:t[2]==='sand'?ramp[n<2?0:n<5?1:n<15?2:3]:ramp[n<12?0:1]);}}
+   const t=look(u,v);if(t){ids[k]=t[0];info.set(t[0],t);}}}
  for(let k=W;k<ids.length-W;k++){const id=ids[k];if(id<=0)continue;const [,h,name,base]=info.get(id),ramp=TONE[name],x=k%W,y=(k-x)/W;
   const up=ids[k-W]!==id,down=ids[k+W]!==id,right=ids[k+1]!==id,left=ids[k-1]!==id,n=hash(x>>1,y)%19;
-  put(k,down||right&&kind%2===0?TONE[name][0]:up||left?ramp[Math.min(4,base+1)]:ramp[n===0?Math.max(1,base-1):n===1?Math.min(4,base+1):base]);}
+  put(k,down||right?TONE[name][0]:up||left?ramp[Math.min(4,base+1)]:ramp[n===0?Math.max(1,base-1):n===1?Math.min(4,base+1):base]);}
  s.putImageData(im,0,0);c.drawImage(sheet,X,Y,W,H);sheet.width=sheet.height=0;
 }
 

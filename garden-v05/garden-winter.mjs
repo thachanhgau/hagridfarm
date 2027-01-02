@@ -164,7 +164,7 @@ export function cycleCoat(coats, species, affinityLevel, winter, coat) {
   return {coats: out, text: coatLabel(next) + ' · chỉ để ngắm.'};
 }
 // Grooming differs by body: scales, quills, moss, fire (not every creature has fur, owner 17/11/2026).
-export const groomLabel=(sp)=>sp==='dragon'||sp==='norbert'?'Chải vảy':sp==='fwooper'||sp==='diricawl'?'Tắm':sp==='grindylow'?'Gỡ rêu':sp==='knarl'?'Gỡ gai':sp==='salamander'?'Thêm củi':sp==='kappa'?'Tưới đĩa nước':sp==='porlock'?'Chải bờm':'Chải lông';
+export const groomLabel=(sp)=>['dragon','norbert','ly'].includes(sp)?'Chải vảy':sp==='fwooper'||sp==='diricawl'?'Tắm':sp==='grindylow'?'Gỡ rêu':sp==='knarl'?'Gỡ gai':sp==='salamander'?'Thêm củi':sp==='kappa'?'Tưới đĩa nước':sp==='porlock'?'Chải bờm':'Chải lông';
 export function coatLabel(id) { return COAT_BY_ID.get(id)?.label || 'Màu thường'; }
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));

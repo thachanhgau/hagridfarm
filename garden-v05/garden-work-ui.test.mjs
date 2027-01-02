@@ -183,3 +183,9 @@ test('«Giao» shows it is working from the tap until the server answers; pond f
   assert.equal(button.attrs['aria-busy'],'false');
  } finally {globalThis.document=previous;}
 });
+
+test('a slot never limits the height of a picture inside a cropping frame (empty seed bags, 02/01/2027)',()=>{
+ const css=readFileSync(new URL('./garden-v27-upgrade.css',import.meta.url),'utf8');
+ for(const [,selector] of css.matchAll(/([^{}]*\.bag-slot[^{}]*)\{[^{}]*max-height/g))
+  if(/[\s(,]img\b/.test(selector))assert.match(selector,/img:not\(:is\(\.visual-slot,\.sprite-icon,\.item-art-visual\) img\)/);
+});

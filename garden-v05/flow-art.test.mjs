@@ -16,7 +16,7 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const palette=new Set(SPRITE_PALETTE.map(h=>h.slice(1).match(/../g).map(v=>parseInt(v,16)).join(',')));
 
 test('harvest representation covers every crop and preserves material identities',()=>{
- assert.equal(Object.keys(FLOW_ITEM_ART).filter(k=>k.startsWith('harvest_')).length,32);
+ assert.equal(Object.keys(FLOW_ITEM_ART).filter(k=>k.startsWith('harvest_')).length,38);
  for(const crop of DB.crops)assert.ok(FLOW_ITEM_ART['harvest_'+crop.id]?.file,crop.id);
  assert.ok(FLOW_ITEM_ART.produce_thestral?.file);
  assert.ok(FLOW_ITEM_ART['produce_three-headed-dog']?.file);

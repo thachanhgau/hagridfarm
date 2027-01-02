@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import scene from './scene-data.json' with {type: 'json'};
 import motion from './motion-data.json' with {type: 'json'};
+import {SPRING_ASSETS} from './spring-products.mjs';
 import {STORE_CATALOG} from './garden-store-catalog.mjs';
 import {CREATURE, DB} from './balance-data.mjs';
 import {GARDEN_STAGES, stageContains} from './garden-growth.mjs';
@@ -17,6 +18,7 @@ const {snapDecorSpot} = await import('./decor-runtime.mjs');
 const {createGarden, iso} = await import('./scene-renderer.mjs');
 
 const manifest = JSON.parse(fs.readFileSync(new URL('./decor-assets-manifest.json', import.meta.url), 'utf8'));
+manifest.items.push(...SPRING_ASSETS);
 const assetOf = id => manifest.items.find(item => item.id === id);
 const storeItems = STORE_CATALOG.filter(item => item.kind === 'decoration');
 const earnedIds = DB.decorations.map(item => item.id);
@@ -81,7 +83,7 @@ test('capacity fixture covers the authored full garden and actual three-hero sav
   assert.equal(scene.pens.length, 6);
   assert.equal(earnedIds.length, 29);
   assert.equal(Object.keys(keepsakes).length, 17); // + Nàng tiên (grove); + one phase 3 keepsake; + Chó đuôi nĩa, Nhím quậy, Kỳ nhông lửa (garden expansion phase 2)
-  assert.equal(storeItems.length, 307); // 4 pieces of «Sổ Việc Rừng Cấm»; 9 weekly pieces of «Tuần lễ của bác Hagrid»; Section 4: four Công trình chung pieces; Kệ kỷ vật; Bảng cân bí: 3 cúp bí rợ; Sổ ma lùm: Tượng ma lùm; Sổ cá: Bể cá sáu loài; 25.0 S2: Lều gia tinh, Góc bếp; S7: the six Noel pieces, Cây thông nhà vô địch
+  assert.equal(storeItems.length, 387); // + 80 «Mùa xuân 2027»; 4 pieces of «Sổ Việc Rừng Cấm»; 9 weekly pieces of «Tuần lễ của bác Hagrid»; Section 4: four Công trình chung pieces; Kệ kỷ vật; Bảng cân bí: 3 cúp bí rợ; Sổ ma lùm: Tượng ma lùm; Sổ cá: Bể cá sáu loài; 25.0 S2: Lều gia tinh, Góc bếp; S7: the six Noel pieces, Cây thông nhà vô địch
   assert.equal(capacitySpots.length, 5132);
   assert.deepEqual(Object.keys(heroDecorations).sort(), ['owned', 'placements', 'positions', 'rotations']);
   assert.deepEqual(heroDecorations.owned, heroIds);
@@ -97,8 +99,8 @@ test('every store decoration and facing has capacity against the full garden wit
   for (const item of storeItems) {
     for (const facing of ['default', 'right']) records.push(evaluateCapacity(item, facing, state, emptyStoreDecorations));
   }
-  assert.equal(records.length, 614); // Section 4: four Công trình chung pieces, two facings each; Kệ kỷ vật, two facings; Bảng cân bí: 3 cúp, two facings each; Sổ ma lùm: Tượng ma lùm, two facings; Sổ cá: Bể cá, two facings; S7 part 2: Cây thông nhà vô địch, two facings
-  assert.equal(new Set(records.map(record => record.id)).size, 307);
+  assert.equal(records.length, 774); // + 80 «Mùa xuân 2027»; Section 4: four Công trình chung pieces, two facings each; Kệ kỷ vật, two facings; Bảng cân bí: 3 cúp, two facings each; Sổ ma lùm: Tượng ma lùm, two facings; Sổ cá: Bể cá, two facings; S7 part 2: Cây thông nhà vô địch, two facings
+  assert.equal(new Set(records.map(record => record.id)).size, 387);
   assert.deepEqual(new Set(records.map(record => record.facing)), new Set(['default', 'right']));
   for (const record of records) {
     const blocked = Object.values(record.blocked).reduce((sum, count) => sum + count, 0);

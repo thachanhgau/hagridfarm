@@ -46,7 +46,8 @@
 Quy tắc dùng:
 - Sprite chỉ dùng 24 màu sprite; 8 màu cảnh dành cho địa hình, thời tiết, hiệu ứng.
 - Một vật dùng tối đa **2–3 dải**; đổ bóng bằng màu tối hơn **trong cùng dải**, không trộn xám.
-- Muốn thêm màu thứ 33 thì phải sửa tài liệu này và `palette.mjs` trước.
+- Muốn thêm màu mới thì phải sửa tài liệu này và `palette.mjs` trước.
+- **66 màu xuân** (`SPRING_EXTENSION`, thêm 02/01/2027) chỉ dành cho cảnh xuân và rồng thời Lý: trời ngày và đêm, đồi núi, hoa đào, rào sơn đỏ, đường gạch đỏ, vàng của rồng. Chỉ `garden-spring.mjs` và `garden-dragon.mjs` dùng.
 - **Món trang trí mới (chủ dự án 01/01/2027):** bộ Halloween là chuẩn cho mọi món, mùa nào cũng vậy. Câu lệnh vẽ, cỡ, số màu và bốn dải thêm cho mùa xuân (vàng mai, đỏ Tết, hồng đào, xanh lá non) nằm ở `docs/garden/item-art-standard.md` trong kho HPVNN. Bốn dải này chỉ dùng trong PNG của món, không dùng trong mã vẽ, nên không thêm vào `palette.mjs`.
 
 **Đã sửa (V24.9.2):** khoảng 300 mã màu lệch trong 17 file vẽ bằng code đã được đưa về màu gần nhất trong bảng 32 (đo OKLab; trung vị lệch 0.039, tối đa 0.119). Riêng tuyết của chuồng và cỏ tuyết quanh chuồng được chỉnh tay để không thành màu nước. `palette.test.mjs` sẽ báo lỗi nếu module nào dùng mã màu ngoài bảng. CSS của giao diện **chưa** chuyển, làm ở bước UI.

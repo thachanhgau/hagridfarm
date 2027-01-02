@@ -145,7 +145,7 @@ test('V21 Direction 1b: createGarden makes keepsake pedestals pickable on the so
   });
 });
 
-test('V21 Direction 2: renderPostcardCanvas composites 960x620 Hogwarts postcard and buildAlmanacChains links all 12 creatures and 32 crops', () => {
+test('V21 Direction 2: renderPostcardCanvas composites 960x620 Hogwarts postcard and buildAlmanacChains links all 12 creatures and 38 crops', () => {
   const state = E.testProfile(60, 1_700_000_000_000);
   state.keepsakes = {puffskein: 2, niffler: 1};
   state.decorations = ['decoration-3', 'decoration-7'];
@@ -189,7 +189,7 @@ test('V21 Direction 2: renderPostcardCanvas composites 960x620 Hogwarts postcard
 
   const almanac = buildAlmanacChains(E.DB, state);
   assert.equal(almanac.creatureChains.length, 20); // + Người cá, Nàng tiên; phase 3: Ma da, Ngựa lùn; // + Thủy quái (garden expansion §2.1); + 3 land species (phase 2)
-  assert.equal(almanac.cropUsages.length, 32);
+  assert.equal(almanac.cropUsages.length, 38);
   for (const chain of almanac.creatureChains) {
     assert.ok(chain.ingredients.length >= 1, `Creature ${chain.creatureId} should list feed ingredients`);
     assert.ok(chain.produceLabel.length > 0);

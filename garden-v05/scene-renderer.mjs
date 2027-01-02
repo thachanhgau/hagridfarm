@@ -19,7 +19,7 @@ import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.36';
 import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.36';
 import {habitatResidents,habitatObjects} from './garden-creature-habitats.mjs?v=27.1.36';
 import {resolveCreatureHomes,spotPoint} from './creature-homes.mjs?v=27.1.36';
-import {drawGardenPathDetails} from './garden-path-details.mjs?v=27.1.36';
+import {drawGardenPathDetails,pathSegments} from './garden-path-details.mjs?v=27.1.36';
 import {drawPenHabitat,penFencePieces,drawPenFence} from './garden-pen-details.mjs?v=27.1.36';
 import {drawRaisedPlotBorder,drawCottageGround,drawPlotOutline} from './garden-cottage-details.mjs?v=27.1.36';
 import {PUMPKIN_ARCH_EAVES,PUMPKIN_BED,PUMPKIN_SPRITE_Y_OFFSET,PUMPKIN_YARD_ART,PUMPKIN_YARD_SPOTS,drawPumpkinYardGround,drawPumpkinSparkles,pumpkinYardObjects} from './garden-pumpkin-yard.mjs?v=27.1.36';
@@ -763,8 +763,6 @@ export async function createGarden(canvas, options = {}) {
   let activeWeather='clear',activeEvent='none',activeSnowDepth=1,winterArt=false,activeWinter=null,kit=null;
   // Spring sky: spring = garden-spring.mjs from options.springKit; springArt once its pictures are in and the scene wears them.
   const sheet=(w,h)=>makeCanvas(canvas,w,h);
-  const lyDragon=new URLSearchParams(globalThis.location?.search).get('rong'); // trial: ?rong=0..4
-  const lyBlessing=lyDragon==='4'&&new URLSearchParams(globalThis.location?.search).get('phuc')==='1'; // trial: &phuc=1
   let spring=null,springArt=false,springWanted=false,springSky=null,springNight=false;
   const springImage=file=>imageFor(springNight?spring.nightFile(file):file);
   const seasonalImages=new Map(),coatImages=new Map();
@@ -1166,12 +1164,12 @@ export async function createGarden(canvas, options = {}) {
       cachedContext.fillStyle = '#142620';
       cachedContext.fillRect(0, 0, map.width, map.height);
     }
-    const springRoad=springArt&&map.layoutMap==='l'&&stage?.bottom===33.5?Number(new URLSearchParams(location.search).get('duong'))||0:0; // trial: ?duong=1|2|3
+    const paths={...map,stageBottom:stage?.bottom,pondPath:Boolean(stage?.pond),edgePath:stage?.id===8},fullSpring=springArt&&stage?.bottom===33.5; // the gate step stands at the full garden's gate
     clipToStage(cachedContext, stage, map, () => {
       drawNaturalMeadow(cachedContext, pondMeadowMap(map,stage), {grid: withGrid, grassImage: imageFor(grassTile.file)});
       cachedContext.save();cachedContext.fillStyle=springArt?'rgba(206,232,120,.3)':'rgba(15,40,38,.14)';cachedContext.fillRect(0,0,map.width,map.height);cachedContext.restore();
-      if(springRoad)spring.drawRoad(cachedContext,map,spring.SPRING_ROAD,sheet,springRoad);
-      else drawGardenPathDetails(cachedContext,{...map,stageBottom:stage?.bottom,pondPath:Boolean(stage?.pond),edgePath:stage?.id===8});
+      if(springArt)spring.drawRoad(cachedContext,map,fullSpring&&map.layoutMap==='l'?[...spring.SPRING_ROAD,...pathSegments(paths).slice(4)]:pathSegments(paths),sheet); // «Chữ L» at full size: its own four lanes, then the pond and forest-edge paths
+      else drawGardenPathDetails(cachedContext,paths);
       if (withForest) drawMeadowDetails(cachedContext, {...map, stageBottom: stage?.bottom}, [...map.plots.map(p=>plotPhysicalBounds(p)), ...decorationPlacements(map), ...keepsakePlacements(map)], (x,y,index) => {
         const frame=items.get(index%2?'clover':'daisy')?.frames?.[3] ?? items.get('daisy')?.frames?.[3];
         const image=frame && imageFor(frame.file);
@@ -1195,7 +1193,7 @@ export async function createGarden(canvas, options = {}) {
       if(springArt)spring.drawRidge(cachedContext,[...trail,[-32,seamY]],springImage,map.width,map.height,sheet,farmSignShown?exitSignFrame(trail):null);
       drawExitTrail(cachedContext,[...trail,[-32,seamY]],{sign:farmSignShown&&!springArt,signImage:imageFor(FARM_SIGN_ART.file),...(springArt&&spring.SPRING_TRAIL)});
       if(springArt&&farmSignShown)spring.drawSign(cachedContext,exitSignFrame(trail),imageFor);
-      if(springArt){if(springRoad){spring.drawRoad(cachedContext,map,spring.GATE_ROAD,sheet,springRoad);spring.drawRoad(cachedContext,map,spring.GATE_STEP,sheet,4);}spring.drawShrine(cachedContext,trail,imageFor);}
+      if(springArt){if(fullSpring){spring.drawRoad(cachedContext,map,spring.GATE_ROAD,sheet);spring.drawRoad(cachedContext,map,spring.GATE_STEP,sheet,true);}spring.drawShrine(cachedContext,trail,imageFor);}
       drawForestLayer(cachedContext,trail,stage);
       if(!springArt){if(stage.pond)drawMeadowEdge(cachedContext);drawFutureGrovesLayer(cachedContext,stage,trail);}
     }
@@ -2047,6 +2045,8 @@ export async function createGarden(canvas, options = {}) {
     if (options.xmasKit && !xmasKit) xmasKit = options.xmasKit;
     if (options.winterKit && !kit) { kit = options.winterKit; if (activeWeather === 'snow') seasonalImages.clear(); }
     if (options.springKit && !spring) spring = options.springKit;
+    // «Trứng rồng thời Lý» (garden-dragon.mjs): options.dragon is this garden's view, or the visited one's (no `bless`).
+    const lyKit = propsVisible && options.dragon ? options.dragonKit : null, blessing = lyKit && options.dragon.bless && graphics.effects ? lyKit.blessingTime(clock) : null;
     activeWinter = kit && options.winter?.active ? options.winter : null;
     // Spring rain falls on the bright spring ground, not on the dark forest one.
     const groundWeather = activeWinter && weatherMode === 'clear' ? 'snow' : spring && weatherMode === 'rain' ? 'clear' : weatherMode;
@@ -2180,9 +2180,9 @@ export async function createGarden(canvas, options = {}) {
     elfList = propsVisible ? elfObjects(iso, clock, {night: atmosphereMode === 'night', cheering, work: options.elfWork, blocked}) : [];
     const norbert = propsVisible && options.norbert && norbertObject(iso, clock, {night: atmosphereMode === 'night', cheering: !!cheering.norbert, blocked});
     if (norbert) elfList.push(norbert);
-    if (propsVisible && springArt && lyDragon !== null) elfList.push(...spring.dragonObjects(iso, clock, {stage: +lyDragon, night: atmosphereMode === 'night', blocked}));
     const fx = propsVisible && friends ? friends.friendObjects(iso, clock, options.now, elfList, {night: atmosphereMode === 'night', winter: !!activeWinter, cheering, all: options.allFriends, blocked}) : [];
     if (propsVisible && xmasKit) fx.push(...xmasKit.hearthObjects(iso, options.xmas, elfList, {clock, decorations: options.decorations, visitSnowman: options.visitSnowman || null}).filter((o) => !(mystery?.away && o.id === 'xmas-carried-tree'))); // December hearth, vớ, egg; S7 part 2 + V27.2 fest by date
+    if (lyKit) elfList.push(...lyKit.dragonObjects(iso, clock, options.dragon, {night: atmosphereMode === 'night', cheering: !!cheering.ly, hearth: elfList.some((o) => o.id === 'xmas-hearth'), blocked}));
     if (mysterySpots) fx.push(...mystery.kit.mysteryObjects(iso, mystery.scene, mysterySpots, elfList, {clock, night: atmosphereMode === 'night', cheering, blocked}));
     const objects = [...boundaryFence, ...(propsVisible ? pumpkinYardObjects(iso, activeWeather) : []), ...(hasEdge && propsVisible && options.orchard ? orchardObjects(options.orchard, logicalNow, clock, activeWeather, atmosphereMode) : []), ...wizList, ...elfList, ...fx, ...storeDecorationObjects];
     if (propsVisible) {
@@ -2241,7 +2241,7 @@ export async function createGarden(canvas, options = {}) {
         const entry = entryList[slot] || (deadSpecies ? {id: 'dead-' + plotIndex + '-' + slot, type: 'crop', species: deadSpecies, plantedAt: 0, growMs: 1} : null);
         if (!entry) continue;
         const [col,row] = plotCellPosition(map.plots[plotIndex],slot);
-        const crop = actorObject(lyBlessing && springArt && entry.type === 'crop' ? spring.blessedEntry(entry, iso(col, row)[0], map.width, clock, logicalNow) : entry, col, row, logicalNow, clock, {plot: plotIndex, cell: slot});
+        const crop = actorObject(blessing !== null && entry.type === 'crop' ? lyKit.blessedEntry(entry, plotIndex, slot, iso(col, row)[0], map.width, blessing) : entry, col, row, logicalNow, clock, {plot: plotIndex, cell: slot});
         // Owner 16/11/2026 «nằm giữa các ô vuông»: a water crop's stems meet the water WATERLINE_LIFT px above its foot,
         // so the sprite drops by that much and its stems stand on the cell centre.
         if (WATER_CROPS.includes(entry.species) && Array.isArray(crop.xy)) crop.xy = [crop.xy[0], crop.xy[1] + WATERLINE_LIFT[entry.species]];
@@ -2543,7 +2543,8 @@ export async function createGarden(canvas, options = {}) {
     }
     if (springNight) { spring.drawMoon(context, imageFor); spring.drawLamps(context, imageFor, spring.lampSpots(forestExitTrail(map, boundaryFence.find((piece) => piece.gate)?.cellA[1] ?? currentStage.bottom), 10, map.width)); spring.drawFenceLamps(context, boundaryFence, imageFor); }
     if (springArt && weatherMode === 'rain') spring.drawRain(context, map.width, map.height, clock, springNight);
-    if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock, {night: springNight, rain: weatherMode === 'rain'}); spring.drawSky(context, imageFor, map.width, clock); if (lyBlessing) spring.drawBlessing(context, imageFor, map.width, map.height, clock, iso, springNight); else if (lyDragon === '4') spring.drawDragon(context, imageFor, map.width, clock); }
+    if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock, {night: springNight, rain: weatherMode === 'rain'}); spring.drawSky(context, imageFor, map.width, clock); }
+    if (blessing !== null) lyKit.drawBlessing(context, imageFor, map.width, map.height, clock, blessing, iso, atmosphereMode === 'night'); else if (lyKit && options.dragon.egg?.hatched && graphics.effects && clock > 0) lyKit.drawDragon(context, imageFor, map.width, clock);
     if (activeWinter) kit.drawWinterLayer(context, {width: map.width, height: map.height, lanterns: graphics.effects ? lanterns : [], mode: atmosphereMode, clock, fog: graphics.effects});
     for (const {object, glow, lit, box} of statueLights) { kit.drawStatueAura?.(context,object,clock); context.save(); context.globalAlpha=glow.opacity; context.drawImage(lit, box.l, box.t, box.w, box.h); context.restore(); }
     if(atmosphereMode!=='day')for(const object of objects){

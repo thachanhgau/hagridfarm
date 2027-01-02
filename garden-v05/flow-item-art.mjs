@@ -441,5 +441,83 @@ export const FLOW_ITEM_ART=Object.freeze({
       "w": 40,
       "h": 37
     }
+  },
+  "harvest_cotton": {
+    "file": "native-items/harvest_cotton/frame-01.png",
+    "width": 64,
+    "height": 64,
+    "pivotX": 32,
+    "pivotY": 56,
+    "bounds": {
+      "x": 16,
+      "y": 32,
+      "w": 32,
+      "h": 24
+    }
+  },
+  "harvest_starrice": {
+    "file": "native-items/harvest_starrice/frame-01.png",
+    "width": 64,
+    "height": 64,
+    "pivotX": 32,
+    "pivotY": 56,
+    "bounds": {
+      "x": 18,
+      "y": 21,
+      "w": 28,
+      "h": 35
+    }
+  },
+  "harvest_lotus": {
+    "file": "native-items/harvest_lotus/frame-01.png",
+    "width": 64,
+    "height": 64,
+    "pivotX": 32,
+    "pivotY": 56,
+    "bounds": {
+      "x": 11,
+      "y": 26,
+      "w": 42,
+      "h": 30
+    }
+  },
+  "harvest_gourd": {
+    "file": "native-items/harvest_gourd/frame-01.png",
+    "width": 64,
+    "height": 64,
+    "pivotX": 32,
+    "pivotY": 56,
+    "bounds": {
+      "x": 22,
+      "y": 22,
+      "w": 20,
+      "h": 34
+    }
+  },
+  "harvest_lingzhi": {
+    "file": "native-items/harvest_lingzhi/frame-01.png",
+    "width": 64,
+    "height": 64,
+    "pivotX": 32,
+    "pivotY": 56,
+    "bounds": {
+      "x": 13,
+      "y": 34,
+      "w": 38,
+      "h": 22
+    }
+  },
+  "harvest_peach": {
+    "file": "native-items/harvest_peach/frame-01.png",
+    "width": 64,
+    "height": 64,
+    "pivotX": 32,
+    "pivotY": 56,
+    "bounds": {
+      "x": 16,
+      "y": 23,
+      "w": 32,
+      "h": 33
+    }
   }
 });

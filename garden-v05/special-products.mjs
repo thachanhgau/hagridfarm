@@ -1,4 +1,5 @@
 import {SOFT_WINTER_ROWS} from './soft-winter-products.mjs?v=27.1.36';
+import {SPRING_PRODUCT_ROWS} from './spring-products.mjs?v=27.1.36';
 // «Sản phẩm đặc biệt»: 30 decorations from the books (art and lore: special-products-assets/manifest.json,
 // runtime sprites in decor-assets-manifest.json). Decoration only: no XP, yield, power or reward.
 // Owner 04/11/2026 (big update 25.0 S1): on sale at the §3 prices (garden-store-catalog storePrice); the HPVN server
@@ -59,7 +60,7 @@ const ROWS = [
   ['sp_xmas_yule_roses', 'Vườn hồng đêm Dạ vũ', 450, 9000, [3, 2], 4, 23, 'Những nàng tiên ngồi trong bụi hoa hồng, quanh tượng ông già Noel và cỗ xe tuần lộc.', 'xmas'],
 ];
 
-export const SEASON_LABELS = Object.freeze({event_halloween: 'Lễ Hội Ma', xmas: 'mùa Giáng sinh (tới 31/12)'});
+export const SEASON_LABELS = Object.freeze({event_halloween: 'Lễ Hội Ma', xmas: 'mùa Giáng sinh (tới 31/12)', spring: 'mùa xuân (tới 30/04)'});
 
 export const SPECIAL_PRODUCTS = Object.freeze(ROWS.map(([id, label, level, price, footprint, book, chapter, lore, season]) => Object.freeze({
   id, kind: 'decoration', collection: SPECIAL_COLLECTION, decorationId: id, icon: id, label, level, price, quantity: 1, dailyLimit: 1,
@@ -198,6 +199,7 @@ const FESTIVAL_ROWS = [
   ["nh_ravenclaw_celestial_globe", "Quả cầu thiên văn lam đồng", 3400, [1, 1], "Quả cầu thiên văn lam đồng trong bộ Noel nhà Ravenclaw.", "xmas", "ravenclaw"],
 
   ...SOFT_WINTER_ROWS,
+  ...SPRING_PRODUCT_ROWS,
 ];
 export const FESTIVAL_PRODUCTS = Object.freeze(FESTIVAL_ROWS.map(([id, label, price, footprint, lore, season, house], index) => Object.freeze({
   id, kind: 'decoration', collection: FESTIVAL_COLLECTION, decorationId: id, icon: id, label, level: 1, price, quantity: 1, dailyLimit: 1,

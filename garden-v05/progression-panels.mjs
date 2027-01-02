@@ -566,6 +566,18 @@ export function createPanels(ctx){
      button("Mở Lò sưởi",()=>ctx.openXmas(),{class:"primary events-xmas-btn"}),
     ]));
    }
+   const dragon=ctx.getDragon?.();
+   if(dragon&&!dragon.bless&&ctx.openDragon){
+    const {egg,letters}=dragon;
+    section.prepend(el("section",{class:"events-xmas-live"},[
+     el("div",{class:"events-xmas-copy"},[
+      el("div",{class:"events-xmas-head"},[el("span",{class:"events-xmas-badge",text:"Đang diễn ra"})]),
+      el("strong",{text:"Trứng rồng thời Lý"}),
+      el("div",{class:"events-xmas-pills"},[el("span",{class:"events-xmas-pill",text:egg?`Tưới sương ${egg.dews}/${egg.need} ngày`:`Thư bác Hagrid ${letters.read}/${letters.total}`})]),
+     ]),
+     button(egg?"Xem trứng":"Xem thư",()=>ctx.openDragon(),{class:"primary events-xmas-btn"}),
+    ]));
+   }
    body.append(section);
   },
 

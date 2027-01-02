@@ -1056,7 +1056,8 @@
 #gameShell :is(#panel,.owl-letter,.store-popover) .bag-slot .skill-icon:not(img){width:32px;height:32px;margin:6px;background-image:url(runtime-webp/native-items/skills-s2.webp);background-size:192px 96px}
 #gameShell :is(#panel,.owl-letter,.store-popover) .bag-open .store-stock-note:not(#_){position:static;width:fit-content}
 @media (min-width:481px){#gameShell :is(#panel,.owl-letter,.store-popover) .is-folded .bag-grid{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}}
-#gameShell :is(#panel,.owl-letter,.store-popover) .bag-slot :is(.visual-slot,img,.skill-icon){max-width:56px;max-height:52px;border:0;background-color:transparent;box-shadow:none}
+/* A picture inside a cropping frame is larger than the frame on purpose: a height limit squashes it out of view (empty seed bags, 02/01/2027). */
+#gameShell :is(#panel,.owl-letter,.store-popover) .bag-slot :is(.visual-slot,img:not(:is(.visual-slot,.sprite-icon,.item-art-visual) img),.skill-icon){max-width:56px;max-height:52px;border:0;background-color:transparent;box-shadow:none}
 #gameShell :is(#panel,.owl-letter,.store-popover) .bag-open{display:block;padding:8px}
 #gameShell :is(#panel,.owl-letter,.store-popover) .bag-open>article:not(#_){margin:0;padding:0;border:0;background:none;box-shadow:none;transform:none}
 #gameShell :is(#panel,.owl-letter,.store-popover) .bag-open>article[hidden]{display:none}

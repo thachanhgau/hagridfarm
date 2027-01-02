@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "c618a7774da1",
+  "revision": "0c0b3c57241b",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -2202,6 +2202,46 @@
       "sha256": "c82ec4fcc56d139b6c0cc6e8be6c211f60755476cd02acfb5c2327d0511b138e"
     },
     {
+      "source": "native-levels/cotton/frame-01.png",
+      "file": "runtime-webp/native-levels/cotton/frame-01.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 249,
+      "bytes": 152,
+      "sourceSha256": "44e6f00d724af3045a410181e5cc50fa4b9f9fbfa77581271592354068c11e0f",
+      "sha256": "efe98a8242d9f9036c21d57020faa07ea809b6674c6b7c80e9194a482323eeb4"
+    },
+    {
+      "source": "native-levels/cotton/frame-02.png",
+      "file": "runtime-webp/native-levels/cotton/frame-02.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 421,
+      "bytes": 252,
+      "sourceSha256": "3ac9c606c59ca81e257c4b2778b188f1a51a4181faeb9703593d27c264688a90",
+      "sha256": "27b271b15f28e115a43509da65604ff90e879b776d61c34fcc0b709f590f7354"
+    },
+    {
+      "source": "native-levels/cotton/frame-03.png",
+      "file": "runtime-webp/native-levels/cotton/frame-03.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 772,
+      "bytes": 492,
+      "sourceSha256": "b0f2c4f431c8d05397ef200fa5c5ceb5f5668f81310dcbe644135095f3f7eee1",
+      "sha256": "82e94d82c1915e5bd39baeba24a6dfba66172efcf837417469d039593d18dc11"
+    },
+    {
+      "source": "native-levels/cotton/frame-04.png",
+      "file": "runtime-webp/native-levels/cotton/frame-04.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 947,
+      "bytes": 638,
+      "sourceSha256": "1ff880f005b59acc8dfc144ad3f3773d5cdd11779e9a234b34274abc7081be3b",
+      "sha256": "cd4db1a4a4054700a3f2c0adcef80a1490fd3a3ecf35d4194125581df56d23dd"
+    },
+    {
       "source": "native-levels/devilssnare/frame-01.png",
       "file": "runtime-webp/native-levels/devilssnare/frame-01.webp",
       "width": 64,
@@ -2562,6 +2602,46 @@
       "sha256": "ed6538026b1209b9e2fd86b55fc9df3b9901117601d924261d8120ad928693e0"
     },
     {
+      "source": "native-levels/gourd/frame-01.png",
+      "file": "runtime-webp/native-levels/gourd/frame-01.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 251,
+      "bytes": 136,
+      "sourceSha256": "f89e2c884bfa1d70a4743ff6e9052aaaf1b2bffe4c9ed7d9cbd9e8eeff808148",
+      "sha256": "16e17a1a491e506b7c06d9dc5f1c223be9c7c4d5afd8c223039e0230f5431237"
+    },
+    {
+      "source": "native-levels/gourd/frame-02.png",
+      "file": "runtime-webp/native-levels/gourd/frame-02.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 523,
+      "bytes": 292,
+      "sourceSha256": "403ce8c30cbdf1a00bb55a2f0ac9113fd3676dc2fe99f8998e4785d4bfdf5849",
+      "sha256": "b7ec345acd2e43a3ab9a7c99520e80c8292328824378e9138f0c83ab3826b2c1"
+    },
+    {
+      "source": "native-levels/gourd/frame-03.png",
+      "file": "runtime-webp/native-levels/gourd/frame-03.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 820,
+      "bytes": 482,
+      "sourceSha256": "10bb79aa59b22a0bf3c9195cba8b4ca7dbe1566693093874b5681849e6eb74fe",
+      "sha256": "c4f1f41e309cdd76ee92e3b509506b092ba231c63cbdf642bf30f53c4f19bf5a"
+    },
+    {
+      "source": "native-levels/gourd/frame-04.png",
+      "file": "runtime-webp/native-levels/gourd/frame-04.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1237,
+      "bytes": 814,
+      "sourceSha256": "193ba49fe52bfd999a188342bed0f42f5f5839648d42b6285504fb93973e5cd4",
+      "sha256": "2ba35b11f9461982ea9a3ba5fc987d962d84075a4e88143d1ae163167e4af828"
+    },
+    {
       "source": "native-levels/kneazle/frame-01.png",
       "file": "runtime-webp/native-levels/kneazle/frame-01.webp",
       "width": 96,
@@ -2750,6 +2830,86 @@
       "bytes": 688,
       "sourceSha256": "6607b884a6399544d98302b51096d7efabca3b06d017dbbc1e2a3fc7936e9e9a",
       "sha256": "d2d9da1e700ce7a4a7181e644e1684768b13e5d2edcbfc127971b97b323e7c7d"
+    },
+    {
+      "source": "native-levels/lingzhi/frame-01.png",
+      "file": "runtime-webp/native-levels/lingzhi/frame-01.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 244,
+      "bytes": 140,
+      "sourceSha256": "085f74150c02271c58b7fe9d4cb5f1de8669f3864a36682fc28ab48f9272b9cf",
+      "sha256": "c463c81ec6a910d45c6d63234f4d7e29d7cd9011ca94654e9f5e6741ab616f76"
+    },
+    {
+      "source": "native-levels/lingzhi/frame-02.png",
+      "file": "runtime-webp/native-levels/lingzhi/frame-02.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 342,
+      "bytes": 198,
+      "sourceSha256": "27004c7e5389b44fce1701100caad9523d69f4993500fd4ab83f8fbc68dd76ef",
+      "sha256": "f3ae793a5a76dd1fc713a8484c9a204d055c41b0fa08ccb8db0bda25ffb619a6"
+    },
+    {
+      "source": "native-levels/lingzhi/frame-03.png",
+      "file": "runtime-webp/native-levels/lingzhi/frame-03.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 522,
+      "bytes": 328,
+      "sourceSha256": "ee487a830230cdb0e8ce8241c767575037194e81c56b4016ce836132cd4d3481",
+      "sha256": "ab6058ff8de1defa8d5d085117453f03f348edcb2087066a681b5709b571d132"
+    },
+    {
+      "source": "native-levels/lingzhi/frame-04.png",
+      "file": "runtime-webp/native-levels/lingzhi/frame-04.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 698,
+      "bytes": 482,
+      "sourceSha256": "21fb791f3bdee039be5efa767ed9038de1f87439a0ec3779f50a04fd0e1d9261",
+      "sha256": "9b73e8d6f193b4216e7cc741a1a275cfad5625ba66d70e6248ecfc88e784a535"
+    },
+    {
+      "source": "native-levels/lotus/frame-01.png",
+      "file": "runtime-webp/native-levels/lotus/frame-01.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 320,
+      "bytes": 184,
+      "sourceSha256": "85d52362603ab15b08eeaf94b1445cf0bfc59af2241c10837919317ad105ed79",
+      "sha256": "4f9ddcd96af6806c14a4474418bc50b3b7c41cc07f0cf82486e9ed90e01b96f1"
+    },
+    {
+      "source": "native-levels/lotus/frame-02.png",
+      "file": "runtime-webp/native-levels/lotus/frame-02.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 492,
+      "bytes": 294,
+      "sourceSha256": "65a437c8f649fa3993ee27b2aab57aada456b878c998ecd3372e8785d0ac0e41",
+      "sha256": "a28141ee69dac1abe5614d27c0b91c2557f47990d3da581c4626223349429f3d"
+    },
+    {
+      "source": "native-levels/lotus/frame-03.png",
+      "file": "runtime-webp/native-levels/lotus/frame-03.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 693,
+      "bytes": 468,
+      "sourceSha256": "fb2a6284fe196fe31d02e1ce7ee9da45d2c27a3936d12b48b9c3586968cdde52",
+      "sha256": "4d56cab0e7bdbe7beb74afc850d44c7261b1ec83899a9071184b265e3436ef22"
+    },
+    {
+      "source": "native-levels/lotus/frame-04.png",
+      "file": "runtime-webp/native-levels/lotus/frame-04.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1003,
+      "bytes": 698,
+      "sourceSha256": "20573ca5c903b5f4bff979546fc7465ae9b6cdf5b3a3e84c93c493b393cf9c57",
+      "sha256": "fb786640d81a21321d012c09dfa351085bf98c6134be71e2dd4f02b78bb27067"
     },
     {
       "source": "native-levels/maize/frame-01.png",
@@ -3142,6 +3302,46 @@
       "sha256": "b2921837a5f538db4df159e5914f35e52049daee7d045fddbcea4728be57b70e"
     },
     {
+      "source": "native-levels/peach/frame-01.png",
+      "file": "runtime-webp/native-levels/peach/frame-01.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 295,
+      "bytes": 174,
+      "sourceSha256": "e47cda150fcc142a568626ce4653d915b0a634e4dfbf33fd91efcb27f7a0d48b",
+      "sha256": "407c57ca7fa9b32d88866511ceef7792c2e80bbb44ca07e3316765fff86abff9"
+    },
+    {
+      "source": "native-levels/peach/frame-02.png",
+      "file": "runtime-webp/native-levels/peach/frame-02.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 510,
+      "bytes": 308,
+      "sourceSha256": "e01a974be1923b904ebc36cab2e9a182b7c4e98d2c49bc56f773f0746a847e0d",
+      "sha256": "1a89d55c00d5ef6d488bda38b93ad2687315f4bd89e7b996a5966014afd75163"
+    },
+    {
+      "source": "native-levels/peach/frame-03.png",
+      "file": "runtime-webp/native-levels/peach/frame-03.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 835,
+      "bytes": 544,
+      "sourceSha256": "41163c442e9523012dc4164b77cb351f094006afb8f005c7dff387507d04b538",
+      "sha256": "056c6d005b3a4dd6839ff22524868b75c6ac10837674f5e4366a91db53373061"
+    },
+    {
+      "source": "native-levels/peach/frame-04.png",
+      "file": "runtime-webp/native-levels/peach/frame-04.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1216,
+      "bytes": 852,
+      "sourceSha256": "d9c5378029b613fcd2c4a91e878ad2939d2b772c90c45c2d5f178fa2904479d4",
+      "sha256": "cf61bc41cc817b5fa6da4f99d33e5e1985ba66dfc86cdb076de2bff03b53e273"
+    },
+    {
       "source": "native-levels/shrivelfig/frame-01.png",
       "file": "runtime-webp/native-levels/shrivelfig/frame-01.webp",
       "width": 64,
@@ -3260,6 +3460,46 @@
       "bytes": 942,
       "sourceSha256": "985b67acca89314a3086b45ca4515f3070280176a4f2bfddcbfd1857560a3bbc",
       "sha256": "cebb570d91d4daadbb91966b050c24a7faa0a305ea4cc6131df251bc0ff8e221"
+    },
+    {
+      "source": "native-levels/starrice/frame-01.png",
+      "file": "runtime-webp/native-levels/starrice/frame-01.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 282,
+      "bytes": 144,
+      "sourceSha256": "0a2658f02a9d965e4aaff7080122e503e186312deb66a09f5ebd7e22e68f2515",
+      "sha256": "328159c0852227820a6d35bdcd934db889d2c7bd0f7b801d93b5e23d37065636"
+    },
+    {
+      "source": "native-levels/starrice/frame-02.png",
+      "file": "runtime-webp/native-levels/starrice/frame-02.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 440,
+      "bytes": 256,
+      "sourceSha256": "bb79b6b798608a807658235acbfb3bb47b018c5246e80c93599b406fdd47079b",
+      "sha256": "6414847f8bc49684cc950421f952e19f7eb95e09836e0752815fd01e246752ee"
+    },
+    {
+      "source": "native-levels/starrice/frame-03.png",
+      "file": "runtime-webp/native-levels/starrice/frame-03.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 740,
+      "bytes": 416,
+      "sourceSha256": "8e57812811273d98119256f337d81861e36e6241c4b2be86ab1e975e8c01fb15",
+      "sha256": "0df383f48a254fb803b7bafd0b1d29094276a7197a0e4346fefce76058c10683"
+    },
+    {
+      "source": "native-levels/starrice/frame-04.png",
+      "file": "runtime-webp/native-levels/starrice/frame-04.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1049,
+      "bytes": 672,
+      "sourceSha256": "0727b5fa14f71caa50e0fdb5a570d30e889133b2860eb07004e5b3b1000253d9",
+      "sha256": "ffa4f5150fad8576b013829aaac39e9ed061c68e108370fd20269968858baa47"
     },
     {
       "source": "native-levels/sunflower/frame-01.png",
@@ -4642,6 +4882,16 @@
       "sha256": "118787d3553d20ca0436d4a368815fcdb23641123cf51a2e712f7980679b4b99"
     },
     {
+      "source": "native-items/harvest_cotton/frame-01.png",
+      "file": "runtime-webp/native-items/harvest_cotton/frame-01.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 337,
+      "bytes": 216,
+      "sourceSha256": "9bbe31041acf6177469d82f35558bffff3f138166413cd2f71bd2378f42323e2",
+      "sha256": "9fcbcd46f7788f51c7dc68b43750461dbcc10b2b360ba2559f0f07dac1c44f16"
+    },
+    {
       "source": "native-items/harvest_daisy/frame-01.png",
       "file": "runtime-webp/native-items/harvest_daisy/frame-01.webp",
       "width": 64,
@@ -4722,6 +4972,16 @@
       "sha256": "e9371cadfbb4d07347bb1606e932eb226708b86d0f0f9c618e5977ad136a4300"
     },
     {
+      "source": "native-items/harvest_gourd/frame-01.png",
+      "file": "runtime-webp/native-items/harvest_gourd/frame-01.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 421,
+      "bytes": 264,
+      "sourceSha256": "8f5de9df4de0290e92e37f7d245874b562107935fc6ccb57872d7d645d1cf6b0",
+      "sha256": "571179d4c6957588074ad67fdd7847cd9ae7e5fc70caf48dae5a35975687d723"
+    },
+    {
       "source": "native-items/harvest_knotgrass/frame-01.png",
       "file": "runtime-webp/native-items/harvest_knotgrass/frame-01.webp",
       "width": 64,
@@ -4740,6 +5000,26 @@
       "bytes": 586,
       "sourceSha256": "3e2ab149de325011045c9e76f77a90c1d5d73575d1f426fe1c0212978a8f6a1d",
       "sha256": "08c51702610d795e47c43186b1eed077ec39dba4035d32ced381f6d9d72791f2"
+    },
+    {
+      "source": "native-items/harvest_lingzhi/frame-01.png",
+      "file": "runtime-webp/native-items/harvest_lingzhi/frame-01.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 369,
+      "bytes": 226,
+      "sourceSha256": "8d4c6ec90cfada146196149e47064582c38a7507cfd9883be2aec2dc2b4ea6dd",
+      "sha256": "c833a36f6fdee534bb414cf5e994c6ab11cfa846b33a56a9c2cc2ef168319eaf"
+    },
+    {
+      "source": "native-items/harvest_lotus/frame-01.png",
+      "file": "runtime-webp/native-items/harvest_lotus/frame-01.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 584,
+      "bytes": 360,
+      "sourceSha256": "9ca06eccb25154e116d315df93bdf44b41e399c428a27848d9dfaed5e633f1fa",
+      "sha256": "513648688387a46b75fd090233451bd9837043fec4f57d9bc13349fd253ffe28"
     },
     {
       "source": "native-items/harvest_maize/frame-01.png",
@@ -4812,6 +5092,16 @@
       "sha256": "948ce4a44b1987ef43955344a39a95f2811251d4e68ca028864b7a1d62afa8d9"
     },
     {
+      "source": "native-items/harvest_peach/frame-01.png",
+      "file": "runtime-webp/native-items/harvest_peach/frame-01.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 529,
+      "bytes": 370,
+      "sourceSha256": "4d98543a7ae51781a7ec5e1587d59ff184de3475cdd525469fb76dc47b19ae40",
+      "sha256": "d7276b296af458fe3949697ddde04a09b43c8d18d3e467f541ae1588b7f3ace8"
+    },
+    {
       "source": "native-items/harvest_puffapod/frame-01.png",
       "file": "runtime-webp/native-items/harvest_puffapod/frame-01.webp",
       "width": 64,
@@ -4860,6 +5150,16 @@
       "bytes": 612,
       "sourceSha256": "19318f1d35467656c0de35cbd05c05ff2ac3ab34b3aa47a18cffcc43360496ff",
       "sha256": "fe1fe013e5678e3b66e3ec43c66a3cf309dcb32cd8cc321c9bf51c7ac65136a0"
+    },
+    {
+      "source": "native-items/harvest_starrice/frame-01.png",
+      "file": "runtime-webp/native-items/harvest_starrice/frame-01.webp",
+      "width": 64,
+      "height": 64,
+      "sourceBytes": 500,
+      "bytes": 306,
+      "sourceSha256": "14e553d9436106ebe3a16362e43e61a5201ab7521447bedca93fef9015fd60f6",
+      "sha256": "425722d4d69509a70dd819be555507fea0a5f42485230aa8bc45b350c13b3908"
     },
     {
       "source": "native-items/harvest_strawberry/frame-01.png",
@@ -17912,6 +18212,126 @@
       "sha256": "024085b96571fd6b3f4ff35d08041cdf33912687e7e14297d4a5ba600892b81c"
     },
     {
+      "source": "decor-assets/native/sp_bamboo_pole_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_bamboo_pole_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1629,
+      "bytes": 1040,
+      "sourceSha256": "3063ba68ea187324e9ae632fb41e4cccebcd022bc3ee99fedf4c48f71b5c4712",
+      "sha256": "814335c5cac3c51c86214002eee8285b2a8a281bc4a7f4c9c2e7e61546cf2303"
+    },
+    {
+      "source": "decor-assets/native/sp_bamboo_pole.png",
+      "file": "runtime-webp/decor-assets/native/sp_bamboo_pole.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1684,
+      "bytes": 1122,
+      "sourceSha256": "b6044dd5c386db96f72dd55a57068f3d109cdcf9ff5b230d9b8ac04f0de2b9ef",
+      "sha256": "e3c5f1a9500346ff91a862499234bb8b693e2fe416af6bb2ce64b9e017948ca5"
+    },
+    {
+      "source": "decor-assets/native/sp_banhchung_pot_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_banhchung_pot_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3736,
+      "bytes": 2526,
+      "sourceSha256": "89568f81360da8dd3f50342df2456ce41c82b297336401ddb8006bae727259a5",
+      "sha256": "7b3aa02dc53279616944c74def8d78cf5339469c528b5133b25068a91a12a2ab"
+    },
+    {
+      "source": "decor-assets/native/sp_banhchung_pot.png",
+      "file": "runtime-webp/decor-assets/native/sp_banhchung_pot.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3881,
+      "bytes": 2634,
+      "sourceSha256": "da139d34f2108f8473e32a837074363eb40bfea072d7b7e11e92982be3441d7c",
+      "sha256": "493139e43715e4fd669c4384f966afa4e29355b8a6f25dd2afab3fc4f1247c5e"
+    },
+    {
+      "source": "decor-assets/native/sp_banhchung_tower_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_banhchung_tower_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1402,
+      "bytes": 928,
+      "sourceSha256": "b947d2f428305b9fc9ab3d54c5071054fa1fff5ce80503b702988e411e0c2e1c",
+      "sha256": "495bc03a0679fa58cc42d6cce6055a231f000f9cdcca9370784cff628bed36d9"
+    },
+    {
+      "source": "decor-assets/native/sp_banhchung_tower.png",
+      "file": "runtime-webp/decor-assets/native/sp_banhchung_tower.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1423,
+      "bytes": 938,
+      "sourceSha256": "73cb1de3b41df77a90f0bc27d83ee8848bc6e7304fe84e5ce16948f9254f6e23",
+      "sha256": "70d75653bb810293539b3669d29fceb0841aebc73db2a2cf68b728d089563a21"
+    },
+    {
+      "source": "decor-assets/native/sp_banhtet_rack_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_banhtet_rack_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2181,
+      "bytes": 1466,
+      "sourceSha256": "e006d2d42127d240af7a6e6dc6f0f794002edf71e5adb206a9d45831079d724b",
+      "sha256": "b9bfce18363dd854b98608cce1930d696dfa53c75ba68fa5e933878b16267ce8"
+    },
+    {
+      "source": "decor-assets/native/sp_banhtet_rack.png",
+      "file": "runtime-webp/decor-assets/native/sp_banhtet_rack.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2157,
+      "bytes": 1406,
+      "sourceSha256": "e17dc581bcf4ea2c1aa1c57f197b3b3b813eededc13fe90826b67b938befbc43",
+      "sha256": "918a3d8b91a8fa21baecd651d08f107ae7c83f3c058afbe6f27d095f357f11ef"
+    },
+    {
+      "source": "decor-assets/native/sp_bench_blossom_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_bench_blossom_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2350,
+      "bytes": 1644,
+      "sourceSha256": "490862289ac28192d0bb4a5f1b182964cdaf496278bfccc4e605f5d51a0bda9a",
+      "sha256": "62b4146ec3562700ebe785844754f78bf406b531bf10d69616a1a274d2e4d1cd"
+    },
+    {
+      "source": "decor-assets/native/sp_bench_blossom.png",
+      "file": "runtime-webp/decor-assets/native/sp_bench_blossom.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2387,
+      "bytes": 1664,
+      "sourceSha256": "fc48022eda95b23f75a64dc2568ded15e5f8411127d2902c7fa9386148d4372e",
+      "sha256": "fd9ca195e94787252ba0db7852a137bc19d7331141affd11d5dede34732b2496"
+    },
+    {
+      "source": "decor-assets/native/sp_bench_stone_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_bench_stone_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2427,
+      "bytes": 1672,
+      "sourceSha256": "0c97bdd25537b421122b102234262d0d2bef8bda4697bfd471d3fe8c8ba32386",
+      "sha256": "d528419c2d3f6a9dd5881edf3b3ca0105fc003e1f73bafd683cff68aff09f27a"
+    },
+    {
+      "source": "decor-assets/native/sp_bench_stone.png",
+      "file": "runtime-webp/decor-assets/native/sp_bench_stone.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2433,
+      "bytes": 1672,
+      "sourceSha256": "21bc34f2aea4d926838eacde8d8e21afab2fabe5cabd81692e4d04b01885897c",
+      "sha256": "efa181605549326991d22cd76d066c255df2a57dd8ab478219c951f8905cd1c8"
+    },
+    {
       "source": "decor-assets/native/sp_buckbeak_pumpkins_f0.png",
       "file": "runtime-webp/decor-assets/native/sp_buckbeak_pumpkins_f0.webp",
       "width": 128,
@@ -18010,6 +18430,46 @@
       "bytes": 2546,
       "sourceSha256": "43358021c31a0edea2159090e3b13cd133c5aa55eaaf73f2e8281ccb30a3d49f",
       "sha256": "99eaff2c62a15f1a20098025f9f88059f8137d902491a63eae245cb0df61f7c5"
+    },
+    {
+      "source": "decor-assets/native/sp_candied_tray_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_candied_tray_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1864,
+      "bytes": 1242,
+      "sourceSha256": "6b06167bf80b6ffdfc679e988059730638ec2c1551d250b8a51ec40320322e60",
+      "sha256": "6be9c7a746d93d75e7dc09fb69a900fd1fa1ca2737806301f684c5f4ee5dc6ff"
+    },
+    {
+      "source": "decor-assets/native/sp_candied_tray.png",
+      "file": "runtime-webp/decor-assets/native/sp_candied_tray.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1886,
+      "bytes": 1280,
+      "sourceSha256": "3a8525055e7f562e84db55ce898461607b00baf7a1ffed061ac5ae66ff27c8a9",
+      "sha256": "0c79ba6073a9c00fdf730fda5fab41d1b893fc852d59f7d53e925c7109113e5f"
+    },
+    {
+      "source": "decor-assets/native/sp_cart_sugarcane_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_cart_sugarcane_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2548,
+      "bytes": 1680,
+      "sourceSha256": "1c1d3f92a3f83e94bf3deeebd0ca8b15ee07f28490a5d731037f73b0c44f2455",
+      "sha256": "78f7f5659df8d56749dd661a44547e562b2771eb82069e078df8b7db395320e1"
+    },
+    {
+      "source": "decor-assets/native/sp_cart_sugarcane.png",
+      "file": "runtime-webp/decor-assets/native/sp_cart_sugarcane.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2466,
+      "bytes": 1602,
+      "sourceSha256": "33375a5d70e23273a97d639adbf739b225193620654f3def67d0e42abeda8107",
+      "sha256": "7ddaedd4e6427cefd57f8eaa5cf6f48021ea1d6660e76f76c024db8c3a19ec87"
     },
     {
       "source": "decor-assets/native/sp_chamber_serpent_door_atlas.png",
@@ -18122,6 +18582,26 @@
       "sha256": "084ab24f200abd9833c70ecb3c61934bcb014710c9e40b4b017bcb262895391b"
     },
     {
+      "source": "decor-assets/native/sp_chrys_tray_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_chrys_tray_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1412,
+      "bytes": 970,
+      "sourceSha256": "8ed513b0cbaf79efaac8e2ea231e2397ffd1b97cbff52652cd0e86313f84ca4a",
+      "sha256": "47b58a983ed1b99b3e3e67366d34b2df67e67c451bf75b0e40ed56861015aab5"
+    },
+    {
+      "source": "decor-assets/native/sp_chrys_tray.png",
+      "file": "runtime-webp/decor-assets/native/sp_chrys_tray.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1416,
+      "bytes": 976,
+      "sourceSha256": "161d3d5dd7f9027d04dfc69d865e1ed5696bb278cbd284bbe2a2dee3872c4eca",
+      "sha256": "a672fa8ab939dc99c94ed43aa6d8ad30d3777a8b0b9b0e2a75c50a73848fc3f9"
+    },
+    {
       "source": "decor-assets/native/sp_cursed_opal_necklace_atlas.png",
       "file": "runtime-webp/decor-assets/native/sp_cursed_opal_necklace_atlas.webp",
       "width": 256,
@@ -18230,6 +18710,26 @@
       "bytes": 1056,
       "sourceSha256": "4ae2b7e50e5c13a9173ef5a07076acb7a96e31d42dd1473c7cc6beb758817bb1",
       "sha256": "ec6d5ba3e24d86b813b80b6c316203053a813b6d1c38b991b4d9921c296695c9"
+    },
+    {
+      "source": "decor-assets/native/sp_dahlia_row_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_dahlia_row_right.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 3297,
+      "bytes": 2294,
+      "sourceSha256": "891bc162dafb75c1eca487a3542778ecb52959b36c9946bd6ebc4a7c22ec6f30",
+      "sha256": "ce6e0acefc11fd24788b319529e068e698df53332b57ad981d665eb47421c3b6"
+    },
+    {
+      "source": "decor-assets/native/sp_dahlia_row.png",
+      "file": "runtime-webp/decor-assets/native/sp_dahlia_row.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 3299,
+      "bytes": 2266,
+      "sourceSha256": "3f7b77d5506bdfcdc6d42f988e7827f30b62d9602099c3d7f34387767bc51131",
+      "sha256": "b8f7495e60ea068e269d37b9426794b7da67a26b9631299ca63e858b711610e8"
     },
     {
       "source": "decor-assets/native/sp_deathday_cake_atlas.png",
@@ -18562,6 +19062,166 @@
       "sha256": "e3be5959050261fd84ae752e00caac847557779794f377c05f479f1ca0d78028"
     },
     {
+      "source": "decor-assets/native/sp_drum_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_drum_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2094,
+      "bytes": 1314,
+      "sourceSha256": "48e004b2a490690647baa40019b951f0741e5197efcbe3def4c41836a7fe7632",
+      "sha256": "a2d3173f68f4be8a4a3a8550fbdd34aeb42c0d91e07ce02f1b4a693740f86285"
+    },
+    {
+      "source": "decor-assets/native/sp_drum.png",
+      "file": "runtime-webp/decor-assets/native/sp_drum.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2130,
+      "bytes": 1412,
+      "sourceSha256": "c51a3d47bec2e34ee993904e714ad91e9d242a1b952293c69fe696098ac51a70",
+      "sha256": "2dfbe11b741c81b9612d29a4b39fee94b1ba065275001e18856daae3e5024213"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_couplet_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_couplet_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1484,
+      "bytes": 974,
+      "sourceSha256": "c2e6881507c88e1a99167ee76bec14295b264ea29cfa66ac6b907acdff4bfe2a",
+      "sha256": "073fe85e37daa57625dfdfe946dd9d9ad0051a5f6820bdc7a2dc729a5574a564"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_couplet.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_couplet.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1491,
+      "bytes": 982,
+      "sourceSha256": "947049c044d899ec8ef72601969469900c9ed1b93bbb57a25d607cbb58006727",
+      "sha256": "efffc825d6583dfc0726fffe1d85504e33ad1b2c66bb40bf6ee7fc91e725983a"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_envelope_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_envelope_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1863,
+      "bytes": 1272,
+      "sourceSha256": "383e501c92f7103e3ec444b9412ed8fe556b654a3761662a98e08440fa214c74",
+      "sha256": "4390fffd819cbf831964e7b9c4ba852108249dfd73f05ed0e7f6fef96382d8c2"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_envelope.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_envelope.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1814,
+      "bytes": 1248,
+      "sourceSha256": "2944b5a82218eade71ada54e1632e09952a677484f6897ee69ee3b1111ce4ec1",
+      "sha256": "e0e0aced60d3b810279be0ed51905c1f9c6db29dbf3baaa59dd6cee45cfafa17"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_kitchen_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_kitchen_right.webp",
+      "width": 160,
+      "height": 192,
+      "sourceBytes": 5216,
+      "bytes": 3690,
+      "sourceSha256": "a91ec2af771ac09f64c317a95a15d9edd02ed5059d345741e6e5928a9f7314df",
+      "sha256": "9508016ad2d4555d0eab228e9417d087e1c873c1ef11b54c8680ab5cf9ae0fb1"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_kitchen.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_kitchen.webp",
+      "width": 160,
+      "height": 192,
+      "sourceBytes": 5163,
+      "bytes": 3698,
+      "sourceSha256": "5600251ce4a4a6bfd4dd8c28d017aa37244b41077b2fe2724cab045a6520e394",
+      "sha256": "6d2e1d2405467ab68d0aeed797d873dc190afc15de7cd13a80257168b3225355"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_nap_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_nap_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1532,
+      "bytes": 1060,
+      "sourceSha256": "785720c3847d44dcc8e4418a2a1a0cd78094c4d262a5924cde532cdc3dd21b76",
+      "sha256": "487eb79d6b17752d6a55022bff253a4fd64626d7bcd4b4cc90ab038075170dd0"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_nap.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_nap.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1441,
+      "bytes": 988,
+      "sourceSha256": "4658e91e165b5d6e3a7e1c61050eabd9231788a089fbe62ff76d5c4068b7eb4d",
+      "sha256": "8deeaecd75b8daf8436905230c02de06ccc2d26a2f4714e5b1ea957105a888e1"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_sweep_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_sweep_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1634,
+      "bytes": 1098,
+      "sourceSha256": "2fa612ebab8cf0aa7b70e3c9fbc906d5a6d8422ba5c2c058349cb6615da1337b",
+      "sha256": "0fd239459d8609102522cf2224ab72f1e3ae411ba7a5d3c9ecb9cb93fca99776"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_sweep.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_sweep.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1683,
+      "bytes": 1144,
+      "sourceSha256": "f0e00204741c99ffe65d02d16bf625a7d006964fe64dc2fd7cdc3c5d8b683997",
+      "sha256": "5bd742db23e0497d6fab1bbb979fa06b92072bf1f8fab83b7c4d9584ac13da66"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_wrap_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_wrap_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3476,
+      "bytes": 2338,
+      "sourceSha256": "5c1dc38ccf2713d4ff763272ba81f1954e4507741e8e1559fb6a8e0b1bfba358",
+      "sha256": "41ba6a94c3e08be916146001d9baa765817f079878dd45b5e4a33aa2e8586f51"
+    },
+    {
+      "source": "decor-assets/native/sp_elf_wrap.png",
+      "file": "runtime-webp/decor-assets/native/sp_elf_wrap.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3432,
+      "bytes": 2344,
+      "sourceSha256": "6aea84fb03758c9dc8f2bdd657793c15d84353a3e4520efa4c023b4e6336178d",
+      "sha256": "910e0770cffc71d622d55f3f5a300f21623bded0a463fd210ea9bb21aa074e1f"
+    },
+    {
+      "source": "decor-assets/native/sp_fang_lion_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_fang_lion_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 4162,
+      "bytes": 2910,
+      "sourceSha256": "faa22f1c35263091f57c0ab5a3da507e149e8615a444b5fc4cb48f8ecead3399",
+      "sha256": "c7669020933bca1b7f2b117ca1501633c92c5a1959f84a252bb02b6f39af0e11"
+    },
+    {
+      "source": "decor-assets/native/sp_fang_lion.png",
+      "file": "runtime-webp/decor-assets/native/sp_fang_lion.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 4174,
+      "bytes": 2838,
+      "sourceSha256": "2b46b7b243ac7c858a2ced9fdfaf2d5f1d5e11025539de02d4731b7a90966da4",
+      "sha256": "0fe0f2d5e744384542631d0d45ec0488922b33dfe1cb4cbbe404da1d3f9a7b52"
+    },
+    {
       "source": "decor-assets/native/sp_fawkes_perch_f0.png",
       "file": "runtime-webp/decor-assets/native/sp_fawkes_perch_f0.webp",
       "width": 64,
@@ -18660,6 +19320,226 @@
       "bytes": 1628,
       "sourceSha256": "66eb1a249d03ea0b40b2a4a7470f7d260ca06724c6989efd6fe9bdd72c517601",
       "sha256": "e20b73d0e047b26e4e228b354412f4c45e306e1c4105faa281a11227b68ac0e3"
+    },
+    {
+      "source": "decor-assets/native/sp_fence_picket_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_fence_picket_right.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2920,
+      "bytes": 1920,
+      "sourceSha256": "0d53156e7a40614bcd3aa588cf28e74c2c94af6a0e9b7ccf0b49e93ca93341df",
+      "sha256": "433fb4a110429d5e8dedb4211c959a4ee5e89d703fda91c2059a80b6ee5bcec5"
+    },
+    {
+      "source": "decor-assets/native/sp_fence_picket.png",
+      "file": "runtime-webp/decor-assets/native/sp_fence_picket.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2856,
+      "bytes": 1882,
+      "sourceSha256": "79d3cf55a345a49d3e95a5a0a9f33aa349f2d7219cfc5dcf47827e8b03380ecf",
+      "sha256": "26734c37c6e5f96e76528ffeef8df649813b052751923aaccd913c359d424d1c"
+    },
+    {
+      "source": "decor-assets/native/sp_fence_willow_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_fence_willow_right.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2879,
+      "bytes": 1904,
+      "sourceSha256": "8f6ff27e1a6b8a908b0d033417cb7fc4e21b5e153fcb580032b9a7b0e512b60d",
+      "sha256": "2cf872cf496d392ae368e22272881f355220201c2f1ae8b0f020d37b3dd734ef"
+    },
+    {
+      "source": "decor-assets/native/sp_fence_willow.png",
+      "file": "runtime-webp/decor-assets/native/sp_fence_willow.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2915,
+      "bytes": 1894,
+      "sourceSha256": "98bd61df90a9c919ebfac34647271b80b28c073201f0589c9043e84df8e93723",
+      "sha256": "4f4ca652e16a809178933cbf25bb3df48b61330affc26a357448f93858b01bab"
+    },
+    {
+      "source": "decor-assets/native/sp_five_fruit_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_five_fruit_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1374,
+      "bytes": 926,
+      "sourceSha256": "46251a4207fca2aa45bcca60f2163b2842c32dbb90d106d6e4e90e71cdcb8b90",
+      "sha256": "f7c0d29efbdb635559d71e9e02d9d518f7cba764563dc93c5285842810bffb84"
+    },
+    {
+      "source": "decor-assets/native/sp_five_fruit.png",
+      "file": "runtime-webp/decor-assets/native/sp_five_fruit.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1496,
+      "bytes": 1038,
+      "sourceSha256": "b47816ea4b3f44b7f8817bc1e50b3f0d99d568d2bfbef10657f3cef389aa5304",
+      "sha256": "36a2b6448e3ad4a5ba2aa334b585b78beb972d9e364f3e0e26296e33f10149ae"
+    },
+    {
+      "source": "decor-assets/native/sp_fountain_petal_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_fountain_petal_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3636,
+      "bytes": 2542,
+      "sourceSha256": "38a7096ee094272aaedf10ee97c7a7a2cb0c9e6625f064255299e3240803a5e6",
+      "sha256": "23789e00e0ac718e16251d0ca1df28d5cd838659f3ee0bd914dcbf9aa0b2d7bf"
+    },
+    {
+      "source": "decor-assets/native/sp_fountain_petal.png",
+      "file": "runtime-webp/decor-assets/native/sp_fountain_petal.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3597,
+      "bytes": 2532,
+      "sourceSha256": "2c120ef6e25b70638e3c18f40df4cf88324c537174763816b6d3668d71759b1f",
+      "sha256": "5112744174042b32b5984f2591ee7d349f5739bb9567e75d1d1f644a7e0c5602"
+    },
+    {
+      "source": "decor-assets/native/sp_fw_dragon_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_fw_dragon_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 5030,
+      "bytes": 3500,
+      "sourceSha256": "195fbcbf708c9aff038161293a535f7878354ca4cf30697d947955c515f7765e",
+      "sha256": "76a08fa32ba57d9aaf094d47a4b513fbb0b51d5308ec4fbad8e8df800dbe276e"
+    },
+    {
+      "source": "decor-assets/native/sp_fw_dragon.png",
+      "file": "runtime-webp/decor-assets/native/sp_fw_dragon.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 5120,
+      "bytes": 3494,
+      "sourceSha256": "176715b4b77f230899b4c1e2c04ffdc757697c17916461622572fad34edfb0f4",
+      "sha256": "08757eadefd2aba4ec9f9d8f4ca6e8c0ace632089ce33beba232def56a312fc8"
+    },
+    {
+      "source": "decor-assets/native/sp_fw_rockets_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_fw_rockets_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1683,
+      "bytes": 1092,
+      "sourceSha256": "434eef7abb90a641e125d51ae477a8f1748c1697341e69d487cef3cb61caee33",
+      "sha256": "d4c75d268cfc0984e03fa1955ddcca653a9bc27298d954df4439a99f4a2171ff"
+    },
+    {
+      "source": "decor-assets/native/sp_fw_rockets.png",
+      "file": "runtime-webp/decor-assets/native/sp_fw_rockets.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1710,
+      "bytes": 1156,
+      "sourceSha256": "c23b0fb1d80f33854da1e67fc3631c772ff69ffe78b40846e71f86f5541c5068",
+      "sha256": "89613353fc119b460d13d8df5d67662d52e9486815eaca57290308b71467159f"
+    },
+    {
+      "source": "decor-assets/native/sp_fw_string_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_fw_string_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1389,
+      "bytes": 904,
+      "sourceSha256": "c304bd6122b346ed1d9f5262fafd37bbb354922bcf73fc2f55e72eb2a4fabcee",
+      "sha256": "b151d31373afbddcf1340d30e644529ab4eaa895282967565b1d900cbaf311c8"
+    },
+    {
+      "source": "decor-assets/native/sp_fw_string.png",
+      "file": "runtime-webp/decor-assets/native/sp_fw_string.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1417,
+      "bytes": 906,
+      "sourceSha256": "e06e1ac79823ec09f02f5ba666a4e10ec148798b1273320e9215c24e084c55f7",
+      "sha256": "5b8375cdd3c37f2174fe7ed3b25c72d2233517e745f722c997af2b09e5d9778e"
+    },
+    {
+      "source": "decor-assets/native/sp_fw_wheel_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_fw_wheel_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1661,
+      "bytes": 1164,
+      "sourceSha256": "88e3321b704ae4231fadfc714a58e992b104a3b12b681a3e477b526c0e7f6506",
+      "sha256": "b3cd427e69955564b36a86bb5347d6815f5dfaa55ec1c401f20bae129ae252b8"
+    },
+    {
+      "source": "decor-assets/native/sp_fw_wheel.png",
+      "file": "runtime-webp/decor-assets/native/sp_fw_wheel.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1604,
+      "bytes": 1166,
+      "sourceSha256": "7c277829681ee55b15ad76df9c071eee13eb64bd365a9350062d687aa0bef97d",
+      "sha256": "1559516213470aca6bd620a39a2caf03d7ec4ae9fa399fcefcf93520979f8909"
+    },
+    {
+      "source": "decor-assets/native/sp_game_hoop_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_game_hoop_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2155,
+      "bytes": 1464,
+      "sourceSha256": "7afe58a5bd79d9d2c8a5dff412c7667e1cadfa3f26d90bf68a30d1af084ec1a8",
+      "sha256": "def7490307aa4af4362a7e9ca1c653e7e2b3d8c01c47d1f02a30319fd3dd3c1a"
+    },
+    {
+      "source": "decor-assets/native/sp_game_hoop.png",
+      "file": "runtime-webp/decor-assets/native/sp_game_hoop.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2273,
+      "bytes": 1470,
+      "sourceSha256": "db65028edc962a300a4317c730b3fa1ce439b47a7669dff8152a47fbce27abd4",
+      "sha256": "138721370bbe954134b2cc31e4cb2f29a5d79b4c5278d9ec8f66438a8f0150f2"
+    },
+    {
+      "source": "decor-assets/native/sp_gate_blossom_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_gate_blossom_right.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 3447,
+      "bytes": 2116,
+      "sourceSha256": "778b9b6fcdbbfc4c108f4911e795d06f0756eacac56d433bed1bfaad7fbe083e",
+      "sha256": "5971fd0d843f8c5971201fab7491b04087d48f9c53469284cb70e2eb4571b187"
+    },
+    {
+      "source": "decor-assets/native/sp_gate_blossom.png",
+      "file": "runtime-webp/decor-assets/native/sp_gate_blossom.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 3524,
+      "bytes": 2166,
+      "sourceSha256": "45dd6cf5c81e47e13c17436197d8a9e93c66b78eee489b631a040616bbe60aeb",
+      "sha256": "1c6b23b8371a3b442dc95e5f38f71ede274990b2673e38e6ae3159fea8f8361c"
+    },
+    {
+      "source": "decor-assets/native/sp_gate_moon_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_gate_moon_right.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2833,
+      "bytes": 1904,
+      "sourceSha256": "3c52f706653be85baa39a7655262f5e8c60db1c484ca9685c3484b50449ae428",
+      "sha256": "ecae952dec5de9ba98db0ee49b64b5d55b82bd568658a82ec7bac53b137c43b7"
+    },
+    {
+      "source": "decor-assets/native/sp_gate_moon.png",
+      "file": "runtime-webp/decor-assets/native/sp_gate_moon.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2788,
+      "bytes": 1868,
+      "sourceSha256": "ab8c79785ca55f4bdbe2080f0a96522605d2e825959a9588e4fd408373817f68",
+      "sha256": "89cdb342350ab0bba4239e24d52840081ec93889cc8315b61a734fd34c3a67cc"
     },
     {
       "source": "decor-assets/native/sp_gaunt_ring_atlas.png",
@@ -18770,6 +19650,226 @@
       "bytes": 1088,
       "sourceSha256": "4e6745c180cc9a64989a96c1210eb2d5c3650d31aefb849b1bd53f7f4e676753",
       "sha256": "95d24f6b499d01bcc0eeb3e60eb9ba1f8439945ae3b01d0a6672db2fbcb8fad8"
+    },
+    {
+      "source": "decor-assets/native/sp_gazebo_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_gazebo_right.webp",
+      "width": 192,
+      "height": 208,
+      "sourceBytes": 7689,
+      "bytes": 5142,
+      "sourceSha256": "ded9ddb2c2762442b4272237f6d53d47b4f42b0f588eb7b0c8344b7274a0f7cc",
+      "sha256": "948437d2c7ddb066ab65e29003ad71f6d97a765b03e223d49d1baea3853a8cc3"
+    },
+    {
+      "source": "decor-assets/native/sp_gazebo.png",
+      "file": "runtime-webp/decor-assets/native/sp_gazebo.webp",
+      "width": 192,
+      "height": 208,
+      "sourceBytes": 7533,
+      "bytes": 5050,
+      "sourceSha256": "30ab8fb6c0d811d05d0c4e087861367aeddd696cec220b235470c391980ebd63",
+      "sha256": "1b85a7608136881761887f450a8ff24f4819aa1fffcbf8f21622f59e8e1b3056"
+    },
+    {
+      "source": "decor-assets/native/sp_gladiolus_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_gladiolus_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1774,
+      "bytes": 1190,
+      "sourceSha256": "fe46950e6b88d813fe8ccf231fbf4a164fb3a6ec4e5649586b12d58794698b69",
+      "sha256": "368f013333b32929aac925cffdb87fb45b1f97f30ef1caa4595ef3fd370b55df"
+    },
+    {
+      "source": "decor-assets/native/sp_gladiolus.png",
+      "file": "runtime-webp/decor-assets/native/sp_gladiolus.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1843,
+      "bytes": 1234,
+      "sourceSha256": "a647e93d0d166daa432dab65c581407659556371d2e43823a9089caf832bdfb5",
+      "sha256": "490bd6be0de1703ccb248f172cbdb25c3ecb5ec3c301bcc975e51551c80f646d"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_cart_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_cart_right.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 4431,
+      "bytes": 2906,
+      "sourceSha256": "e24a8a4191f946091bd84d837723bd10a049cd20700cac862203692b5190ead6",
+      "sha256": "8fc72c4363cfcf78b3a32aa356a46bf50e5bf37b9de4d183a3252232ad0ddf38"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_cart.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_cart.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 4392,
+      "bytes": 2902,
+      "sourceSha256": "082f64e928bb02029fb0b18d307ffa8b3e48b009e416dee602cba2a7c83a4967",
+      "sha256": "9d9d86d26b3b970ce27126a615c97c9d2da0e2512a6e17f77d277fd780d7d991"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_guard_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_guard_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1910,
+      "bytes": 1310,
+      "sourceSha256": "6d9cbc2a1eae216ec4b7366b6fc295a4901aff3a8ff94a1af90ff5441bea169c",
+      "sha256": "12ee70e632ae6f37b0821e75c3d8c7282dad45181264d65ad78b1cd52c124b56"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_guard.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_guard.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1912,
+      "bytes": 1280,
+      "sourceSha256": "ca8a20d4441e7152a04353eb21c2fdaaf7cfd6a08cea0b512efd9f93a500d80c",
+      "sha256": "cd9f5b935a4b0f6c0c939f3c9dd489e7d1a533f156544607eb9a95fec2a93b60"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_kid_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_kid_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1554,
+      "bytes": 1020,
+      "sourceSha256": "d73e5ffc581895628c0bc2db4f8ccb90de19b8cb2b0e7da13b3d1b2b1fd67ee8",
+      "sha256": "c80853be41be8c7fbfd8b1eafa99d2047a725e8c10e71c99ccf8373870088f00"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_kid.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_kid.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1529,
+      "bytes": 1024,
+      "sourceSha256": "ebcd97da573109197d443016ec264e312eee888fa1ca911bf9cf8129d1221f79",
+      "sha256": "25ad998682576fc6bd6e60ed53572d0b38ebf5e74de7589c80d6e59137a7428a"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_lantern_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_lantern_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1618,
+      "bytes": 1044,
+      "sourceSha256": "b582be59808de8cad47b2a96c693eadb63b7be4c9437768506d0582f5a7b3625",
+      "sha256": "4aff43e63460ed7625713a6ebb984a1c5ae86783a0902fdf93f94d0fcd2254d2"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_lantern.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_lantern.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1632,
+      "bytes": 1030,
+      "sourceSha256": "9c3c8f35e0cda6c69b44f066d983799527fd44347785de1283b03156b70c0955",
+      "sha256": "a9352f671e697916576e7d83eb6ce0a282502a5efd771812f2e2d365193ac9fa"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_milk_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_milk_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2307,
+      "bytes": 1550,
+      "sourceSha256": "e4254aaabd794576b05a78a7935b0f3b3b5d9d30a795f823b73b1d1cc66ae4e8",
+      "sha256": "81b07ea56d9021517fb2bf644221789dbb913c58ce995f631b7d796783d0fb2c"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_milk.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_milk.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2258,
+      "bytes": 1546,
+      "sourceSha256": "9f00b309c8c73b34b744c0164cd13a2160cbdc9d048fbbbe12628e8df780b4d1",
+      "sha256": "0ccc8b8391b509a8a391a2584b0e98ec1fa6feec8cfa87dad4b163405aa31713"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_pair_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_pair_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2115,
+      "bytes": 1376,
+      "sourceSha256": "48e4f26107d7b79ebe02939159f4bcb25890318e3d1b18a6b074ced921762d5f",
+      "sha256": "1cec2b8ba62527555a3da1d810b45d60bdccdd2756ec0a251fd5f746b2449220"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_pair.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_pair.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2226,
+      "bytes": 1450,
+      "sourceSha256": "cf2ad6f4b874204115eb5333fa14a773ede38d25f31613457c7f05c26fdd6544",
+      "sha256": "002409914003351a7399728b3e5357af41e9e6b298d41b668f2caf939a2b3ae5"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_roof_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_roof_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 4092,
+      "bytes": 2726,
+      "sourceSha256": "1ca09bab8ee3afbb69712a4ed234a1839e4e228343588fa33b23b5fd878ea513",
+      "sha256": "f2dfb3450e60445529ff7626786f9d66c8426ca84bef15f4fff523ce8af13b89"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_roof.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_roof.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3892,
+      "bytes": 2450,
+      "sourceSha256": "df59894797d7ee03d49111b400f11e7b109c7ce9d58a4f659bb81a89ba441c8c",
+      "sha256": "2bd95d9867738e838d4a8b6b39933d5271ee72c964edd36592920c83da435a56"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_statue_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_statue_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1774,
+      "bytes": 1236,
+      "sourceSha256": "fa166a4e9f794e6a11ff181915cb32840d3e142114947c7427da27bc4ca4cfcb",
+      "sha256": "62262925cfe0c2750ef0b6d8c8c320616363c6d0476505aff9cf77141a14db57"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_statue.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_statue.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1809,
+      "bytes": 1266,
+      "sourceSha256": "b6b50c5f4c268fafedb913890320138d4ef405c1af854a3c52986adc3d805440",
+      "sha256": "87d669448e5c28157759a7d9af47d8b50b9fb0c5b50c283d29bd0408d9f97695"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_swing_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_swing_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3997,
+      "bytes": 2472,
+      "sourceSha256": "d40c87065f4c106e5cf41a3f82ae99c99bf8e75757cb7d52c8dcf3cc8549cffc",
+      "sha256": "cd8d15ba18f265f275c541d647db15e83cb7cfebe63c9e249d2ef1d600a7e48d"
+    },
+    {
+      "source": "decor-assets/native/sp_goat_swing.png",
+      "file": "runtime-webp/decor-assets/native/sp_goat_swing.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3983,
+      "bytes": 2496,
+      "sourceSha256": "0e680708c0c5d416bdfc9117a277482c28546cbcdd3f5f0f91faeb30e62d54cf",
+      "sha256": "ef10de13b756e9e736a2bb25bed2d9e56b9dc0508083186004c2435839d00640"
     },
     {
       "source": "decor-assets/native/sp_goblet_fire_atlas.png",
@@ -19102,6 +20202,26 @@
       "sha256": "34fe92c915cf7bb507789e891fb15e1bc6ed4468eb2a04d9a312c740eb5335d1"
     },
     {
+      "source": "decor-assets/native/sp_hogshead_sign_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_hogshead_sign_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1709,
+      "bytes": 1102,
+      "sourceSha256": "be38e5786d584bb1b894b3b3619be66465d79a32b5a926999f2bf16ab16fe230",
+      "sha256": "c81d0f90945d173a1113feabece9c6809538a94b513da4e992e985c159791d2c"
+    },
+    {
+      "source": "decor-assets/native/sp_hogshead_sign.png",
+      "file": "runtime-webp/decor-assets/native/sp_hogshead_sign.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1784,
+      "bytes": 1146,
+      "sourceSha256": "aebf81e3e2199c5c1ee3d030272639c0a19c99747c1e3b3d6f7c40694c34a856",
+      "sha256": "f6336eab3dc014861f4b401c4c8a4d3845477c1e51c9a0735accb1294929006d"
+    },
+    {
       "source": "decor-assets/native/sp_hufflepuff_cup_atlas.png",
       "file": "runtime-webp/decor-assets/native/sp_hufflepuff_cup_atlas.webp",
       "width": 256,
@@ -19212,6 +20332,26 @@
       "sha256": "72c00781bb7b5efe6e3b03cdbde0aa815dbaa6a2f3db5110fd1bbce012e23e62"
     },
     {
+      "source": "decor-assets/native/sp_kitchen_god_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_kitchen_god_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1857,
+      "bytes": 1322,
+      "sourceSha256": "8cb0591165c48455630c866cd233de693f2ef2592b80aff3c4d4721eb9ffa8bd",
+      "sha256": "698f22d8ff8eb8fd776e03092bcb87d35e5054abeeeebe3145bd86f31154d6d4"
+    },
+    {
+      "source": "decor-assets/native/sp_kitchen_god.png",
+      "file": "runtime-webp/decor-assets/native/sp_kitchen_god.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1839,
+      "bytes": 1298,
+      "sourceSha256": "2d78f09ec9f3078356c4736473df88b41609260c2444ca2e4372ef201739143f",
+      "sha256": "e82ee749b29730fa613981a072adf9ff74a9ed1d62ba85cf47d6b2afff1757ad"
+    },
+    {
       "source": "decor-assets/native/sp_knight_bus_atlas.png",
       "file": "runtime-webp/decor-assets/native/sp_knight_bus_atlas.webp",
       "width": 512,
@@ -19320,6 +20460,266 @@
       "bytes": 2066,
       "sourceSha256": "ecdf1474b0d34a299f4b2e5602e868fe007c30dfd2c4fb442b8f8272886c63ef",
       "sha256": "ea7561c2c70be906981f410a52f238c5c89e0ef36604a2e00b1b0e0f90174b1d"
+    },
+    {
+      "source": "decor-assets/native/sp_kumquat_dragon_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_kumquat_dragon_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1779,
+      "bytes": 1200,
+      "sourceSha256": "39ac6108b0b88c8d309d98176951c350daa921da7d5173c436d9970585a8ae9f",
+      "sha256": "b5cb4a20f92ec8623cadbebd7804811f365f17ba5a0fcb227044c761b8d1f0d5"
+    },
+    {
+      "source": "decor-assets/native/sp_kumquat_dragon.png",
+      "file": "runtime-webp/decor-assets/native/sp_kumquat_dragon.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1807,
+      "bytes": 1276,
+      "sourceSha256": "729e429312b36ce343b11d55a6d434807f0da65e03e58325b16a5d833fd15a4e",
+      "sha256": "fd319973d3208caf1c062f391d984ad624c8c5831fcd213c09a1c5ae2539ee74"
+    },
+    {
+      "source": "decor-assets/native/sp_kumquat_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_kumquat_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1713,
+      "bytes": 1178,
+      "sourceSha256": "06ce4ca28a8c1af2cb34469ac3e226d86f8b7d8e8badd51427cbe4f6bfd0caef",
+      "sha256": "9a52acd47dec50ead8b88c3ad49d8901de786a1940c917780983c04906e292d3"
+    },
+    {
+      "source": "decor-assets/native/sp_kumquat.png",
+      "file": "runtime-webp/decor-assets/native/sp_kumquat.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1731,
+      "bytes": 1200,
+      "sourceSha256": "587c76b7879cd9f7ad1edad122ce462613a4517a3daf13c3512603d799d3d1a6",
+      "sha256": "b42ba914c243e7935a9a4f79359dbc39f7b42c18994374a79120d73d74e2cc9e"
+    },
+    {
+      "source": "decor-assets/native/sp_lamp_firefly_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_lamp_firefly_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1942,
+      "bytes": 1322,
+      "sourceSha256": "786345ee1d75eb02bb357285660c4c7e93efe7cfc9b752e02ddbe2708bb028c0",
+      "sha256": "a70ae5da8535728796f273a2c733f507c0728992503ed92ce35f5057f346b9c4"
+    },
+    {
+      "source": "decor-assets/native/sp_lamp_firefly.png",
+      "file": "runtime-webp/decor-assets/native/sp_lamp_firefly.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1958,
+      "bytes": 1288,
+      "sourceSha256": "dfd2f3e001ffbe0a49bd3cf6e8b0c3ed6b1d861234ed379a9f5832b53b249ce0",
+      "sha256": "4fb1b7e8852b9f2649bd5590f693d4bb938a190b5ad7aaeb49628c70a20f9305"
+    },
+    {
+      "source": "decor-assets/native/sp_lamp_mushroom_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_lamp_mushroom_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1638,
+      "bytes": 1164,
+      "sourceSha256": "090310e748279cc5bf6a6c80d490dd6ea7613b55c44a3fabfb9a5c3d7ca225fb",
+      "sha256": "99052d8e0ad29756de901824e21ed649fa5922a17792335efc63be705a724b5f"
+    },
+    {
+      "source": "decor-assets/native/sp_lamp_mushroom.png",
+      "file": "runtime-webp/decor-assets/native/sp_lamp_mushroom.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1674,
+      "bytes": 1206,
+      "sourceSha256": "fd599c5e97751b47d68200e901045ed539c9a8665cf5488a9bdcd0eda2dc1daf",
+      "sha256": "318f1dd01e1f2a0d0d6cee6deebcc93040e3762d6b660b92120a52f6d069c2cc"
+    },
+    {
+      "source": "decor-assets/native/sp_lamp_tulip_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_lamp_tulip_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1520,
+      "bytes": 1074,
+      "sourceSha256": "03d9d78fc054901a4a1e6dad5550405a41d8bfab894c96dbdab852736e6ca0e6",
+      "sha256": "1dcf00094cfc3ddce2102516e1412d5612945b3ec2021e2976fd29ea716b837a"
+    },
+    {
+      "source": "decor-assets/native/sp_lamp_tulip.png",
+      "file": "runtime-webp/decor-assets/native/sp_lamp_tulip.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1542,
+      "bytes": 1112,
+      "sourceSha256": "ae118e10a5b9ae562f1cf21a6a46ae23b07146dd00421bf8a0274c743290ee59",
+      "sha256": "fe93d3f85c930426651510abd9ff6596634f021bb8bbb4374f6426dad95f7bfc"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_carp_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_carp_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1308,
+      "bytes": 814,
+      "sourceSha256": "ce7937e2352560f0ebc5c71a28f0ff31af6ca1b19d38b0d6bb0a2f2ad33c782a",
+      "sha256": "b50bfa71467eba3737cf4e647cc3f8ca2711929770a270f0e174d5ca7d7132a7"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_carp.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_carp.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1278,
+      "bytes": 810,
+      "sourceSha256": "d0cd5f8eec063781785f586367d1a629ba1a690fa54c679a2aae728000f68aa7",
+      "sha256": "b55f630547d8f8eaace2be05fdf139ac7bd7598fdbf83825137baf22e5a274aa"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_lotus_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_lotus_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3226,
+      "bytes": 2300,
+      "sourceSha256": "2ae834f0c8396f467d6d7dc49c6d0b9e5354c41038fbdcbd043d6e70ff71a13f",
+      "sha256": "3649ef7a887f725ae16db163e9b7c316469933737a6b4c8fd4504d2e852242f6"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_lotus.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_lotus.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3163,
+      "bytes": 2316,
+      "sourceSha256": "660a7b18fc89fb6eeaa4f19bfa9f9b268857bd49c9bfcd3237a9b3ecc84dbaf3",
+      "sha256": "73bd948fba1412c42aa305f568ba01cf4d52aff502e3072f41fc21d309d6afa7"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_revolving_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_revolving_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1720,
+      "bytes": 1156,
+      "sourceSha256": "379d61ce9ae5d53c0b460ab4e7a00b13b9d8526299c4dddca452d16a218c1851",
+      "sha256": "4e8d4754e7ed204aab8f68392bb0649ee3be810be4d5e473c87f33f640c5a32f"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_revolving.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_revolving.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1707,
+      "bytes": 1122,
+      "sourceSha256": "8348d5094934c36f8ff76ce7a0b47f216bd0aefc0a84b56d6c10c0641871b54c",
+      "sha256": "c197c85859d0c0a99bf446f319159d27b2058088802922e3a354751cac02426c"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_star_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_star_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1477,
+      "bytes": 930,
+      "sourceSha256": "30145ad35a93e436c6c131eb18cd1d26b2f154dc95b635f048697b1d44120bc2",
+      "sha256": "c536bbdcc036ecb3be737e402229c0c94718dad2cf291ca1eb2a209f61c22330"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_star.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_star.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1512,
+      "bytes": 970,
+      "sourceSha256": "12e62b018c9b6359f48d48b6c7fc9baed45a8d6035b096c9a0cae6202dfd633b",
+      "sha256": "c5d561e7853fd7bb3b8f6ac7668a4887d5a65c5ebb219f2d64ee1baac06d0804"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_string_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_string_right.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2768,
+      "bytes": 1766,
+      "sourceSha256": "29cad987253b3f9d4e25656c6fa129c97375b096993fbdeac4d21d28a90629a1",
+      "sha256": "cdf696ef9ea4e35fea515a82cd4675a5e29ee62483421bf14271eb711aadc225"
+    },
+    {
+      "source": "decor-assets/native/sp_lantern_string.png",
+      "file": "runtime-webp/decor-assets/native/sp_lantern_string.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 2724,
+      "bytes": 1710,
+      "sourceSha256": "d2af2d68723b1abeeb8188a77e78ba61dee3a37ffa4dc54aa7a112c9cb4c86fc",
+      "sha256": "24fdd28cfd34c0d1035fd178cbe8eafc85b3377ffb8078f5c97574d3675abc01"
+    },
+    {
+      "source": "decor-assets/native/sp_lucky_tree_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_lucky_tree_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1872,
+      "bytes": 1214,
+      "sourceSha256": "51075d06f8914b46ed10475f795048a9bdd6686191b3fb2e8363b173a07100d4",
+      "sha256": "1d21e03553cd23e88eaac4db4afc7fca51f9a91a72b03843abfb7955a4f97625"
+    },
+    {
+      "source": "decor-assets/native/sp_lucky_tree.png",
+      "file": "runtime-webp/decor-assets/native/sp_lucky_tree.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1811,
+      "bytes": 1134,
+      "sourceSha256": "6fa0f0ecd629a2c5f97b2f7195432ba152ce3930826bdf153224d88ecbc34a15",
+      "sha256": "1e50b9bc485f5c0dde3bf93db268928ac8a5d3d3c7cc68ce3de61e1ba96cf989"
+    },
+    {
+      "source": "decor-assets/native/sp_mai_old_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_mai_old_right.webp",
+      "width": 192,
+      "height": 208,
+      "sourceBytes": 9206,
+      "bytes": 6674,
+      "sourceSha256": "fc2d9ea7fb129702cb30b39679dec2597c572b7850cd99b204147222a427a79c",
+      "sha256": "9a74784660de20da551430055c74bca74700f650349f50a5655adfd44472c4ed"
+    },
+    {
+      "source": "decor-assets/native/sp_mai_old.png",
+      "file": "runtime-webp/decor-assets/native/sp_mai_old.webp",
+      "width": 192,
+      "height": 208,
+      "sourceBytes": 9446,
+      "bytes": 6862,
+      "sourceSha256": "d2341e623275595fe60f9acfc61a23088f17aa579a1897bc3a33aed2e548295d",
+      "sha256": "7dbd92d17af77f8d143de7ea5fbe957a572e83d46631e05ad349c1b67f311de2"
+    },
+    {
+      "source": "decor-assets/native/sp_mai_pot_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_mai_pot_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1716,
+      "bytes": 1160,
+      "sourceSha256": "95085bd70f17d0fd3ea68885c07da444f8e0671c3b653579580bc674488bf657",
+      "sha256": "1a56abf42913ca99b52bcf7dd0e17d4994313f004dababed9af3068fd3e0c62d"
+    },
+    {
+      "source": "decor-assets/native/sp_mai_pot.png",
+      "file": "runtime-webp/decor-assets/native/sp_mai_pot.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1758,
+      "bytes": 1204,
+      "sourceSha256": "f3e0fba5bd1db33b0057bb0874d16ea0299f01701b83ce396e1e59db331f5478",
+      "sha256": "0d14d5bb9317765f6803e4b9dc69ba2fa39d3ffe323e5812e43ae1ce1f74ef6d"
     },
     {
       "source": "decor-assets/native/sp_marauders_map_atlas.png",
@@ -19652,6 +21052,46 @@
       "sha256": "6e5a84dc072fed0499b2982455de7ecb606e35f1d28642f716fb9f4f894a3473"
     },
     {
+      "source": "decor-assets/native/sp_narcissus_bowl_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_narcissus_bowl_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1669,
+      "bytes": 1156,
+      "sourceSha256": "02f711909a4abbd8ba6ce2dea1bc46405b254565a8d475658ded56a3a10a6bf1",
+      "sha256": "5bcfc06fe8469193bb9757288e8fb5655efbd224e8b83b4f979deb2ab679bde8"
+    },
+    {
+      "source": "decor-assets/native/sp_narcissus_bowl.png",
+      "file": "runtime-webp/decor-assets/native/sp_narcissus_bowl.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1687,
+      "bytes": 1140,
+      "sourceSha256": "81dc3b4c4b9dc95844c5048f5260b9cc496ddea5398652ad52f74d0d249eab65",
+      "sha256": "6fc0fd69d05afda0b2882bd18783ecaa977f82cd55a42ffa1d53687086827b21"
+    },
+    {
+      "source": "decor-assets/native/sp_niffler_gold_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_niffler_gold_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1461,
+      "bytes": 1014,
+      "sourceSha256": "48b30ba487a27902820131288b77c6783dae2073a534f9dc27b4915b7ea5d916",
+      "sha256": "46709748b6c1dc0940aba250b2f15a3f994abf567a4645f49662a70165036962"
+    },
+    {
+      "source": "decor-assets/native/sp_niffler_gold.png",
+      "file": "runtime-webp/decor-assets/native/sp_niffler_gold.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1415,
+      "bytes": 1004,
+      "sourceSha256": "09bf8f32b1e99398bb7ebfc1c8838153a2e1c12d67fb3ae6056bfa5ac49190da",
+      "sha256": "ae7be0ff1aba497ef9ac0149c8c9c71fc0886888009ef3a81883d643cf36bab8"
+    },
+    {
       "source": "decor-assets/native/sp_norbert_egg_atlas.png",
       "file": "runtime-webp/decor-assets/native/sp_norbert_egg_atlas.webp",
       "width": 384,
@@ -19760,6 +21200,146 @@
       "bytes": 2064,
       "sourceSha256": "980c4e4c424efdb22874752b6cb29760357ec523e32aea3b2cdb744ba2dd8526",
       "sha256": "166109376ef1e4fe4202f46ef78931b1f0bc6ee327f69d67e10f38feea2b241a"
+    },
+    {
+      "source": "decor-assets/native/sp_owl_envelope_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_owl_envelope_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1822,
+      "bytes": 1210,
+      "sourceSha256": "3181874d6d6a1436fad86444008fe927b165dcf7542bdfdc429f6cecb786f073",
+      "sha256": "34f1fad615d3a8f07912c9575e959c0e70c21e9a3dc9a91e82bc0d60c1220321"
+    },
+    {
+      "source": "decor-assets/native/sp_owl_envelope.png",
+      "file": "runtime-webp/decor-assets/native/sp_owl_envelope.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1854,
+      "bytes": 1242,
+      "sourceSha256": "79cb95de4ac1996956cc0dfb8af498984f58079f8f16017e1ce3d3783aa929e1",
+      "sha256": "0eb6a44a04dca4656888dc686840f662dafa6d2deb7f3ee39a8aba093f885049"
+    },
+    {
+      "source": "decor-assets/native/sp_owl_family_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_owl_family_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2011,
+      "bytes": 1374,
+      "sourceSha256": "dde6f40ec4d1e49ee44afcf7d0fae8ccf057182446d4654168cb7862d0b82e04",
+      "sha256": "af3db6bea8c503a6f1223d41e14986de8edeba1c1b7271a0bfefdbba9b614842"
+    },
+    {
+      "source": "decor-assets/native/sp_owl_family.png",
+      "file": "runtime-webp/decor-assets/native/sp_owl_family.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 1981,
+      "bytes": 1358,
+      "sourceSha256": "cb34f43dec8dcb57ccf602b7bb1a5b407730d3ff8b8670f848cbec8809b25bae",
+      "sha256": "97f58c441de865d2d0ef939b731cfd2f25dd9f81fb08fafa83d35fe2562c43c9"
+    },
+    {
+      "source": "decor-assets/native/sp_path_petal_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_path_petal_right.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 1556,
+      "bytes": 1070,
+      "sourceSha256": "7a7a199e794a7fc34ad5872fef6df630fbdc59d99106540d1fa8615e578270f1",
+      "sha256": "9982887ee62ad88b7140b677db0b1441d5cac12a090079525a381a895e0d5088"
+    },
+    {
+      "source": "decor-assets/native/sp_path_petal.png",
+      "file": "runtime-webp/decor-assets/native/sp_path_petal.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 1579,
+      "bytes": 1072,
+      "sourceSha256": "7d6f61da07d4f7e23e88169c90ff2da046432d613c6bf256e622a2427f88ce2b",
+      "sha256": "4c8534c7241f3804b3892fdcc695bf233efc38b91d8a6d139865924d1fcfa9fe"
+    },
+    {
+      "source": "decor-assets/native/sp_path_plank_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_path_plank_right.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 1928,
+      "bytes": 1184,
+      "sourceSha256": "ec7093bc780fff3612fefaa40042344c137da4ff413d6ecf46dd4a7315c84ea6",
+      "sha256": "b08092922c324fe4d2e26646d538e4e4fc6200c0349d948b3ba7b0fab0c5bee3"
+    },
+    {
+      "source": "decor-assets/native/sp_path_plank.png",
+      "file": "runtime-webp/decor-assets/native/sp_path_plank.webp",
+      "width": 128,
+      "height": 128,
+      "sourceBytes": 1855,
+      "bytes": 1130,
+      "sourceSha256": "7587f14e0891493e6f73dafa7f3f77654a90c4f602788e3aecde15a0b887a61f",
+      "sha256": "5e555ac3f820403591ffc35276f1b364b7be4bfd586f33e58e18fc8eadfedd7e"
+    },
+    {
+      "source": "decor-assets/native/sp_path_round_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_path_round_right.webp",
+      "width": 192,
+      "height": 208,
+      "sourceBytes": 4780,
+      "bytes": 3164,
+      "sourceSha256": "f37352278ae5f9b2ca6548a773cb057d9e639fc3bc6afec2f18d994784ecd182",
+      "sha256": "51e645d3852fb83e1fda95defca09ead7147566234fe19b567a07bea0414039b"
+    },
+    {
+      "source": "decor-assets/native/sp_path_round.png",
+      "file": "runtime-webp/decor-assets/native/sp_path_round.webp",
+      "width": 192,
+      "height": 208,
+      "sourceBytes": 4844,
+      "bytes": 3188,
+      "sourceSha256": "d233f5aa19c79c937fdb221417bdea43b8ff55cbf6ca8bdc4aff022c12f2188c",
+      "sha256": "ec99767793c75029cc560eda23619c7cbdffca0492f876cceb296384041a3abb"
+    },
+    {
+      "source": "decor-assets/native/sp_peach_bow_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_peach_bow_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 4396,
+      "bytes": 3052,
+      "sourceSha256": "ca6ab2e4a656be4cee4f5223f8f130c1814a489ddb27319768954a03b0d2f701",
+      "sha256": "74c4930e3b973f336ba59dfa44551d496519aa10fcd4f61ce7f8924ca6a70e7a"
+    },
+    {
+      "source": "decor-assets/native/sp_peach_bow.png",
+      "file": "runtime-webp/decor-assets/native/sp_peach_bow.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 4566,
+      "bytes": 3142,
+      "sourceSha256": "70993c4f1af441f4b685bd217d2ca4a68b350f5e860533ff8c162171ea475d60",
+      "sha256": "1836bf8a07812ed6677edb9a2917241f9cb4bb6d20d8a71371eee2abdb56915e"
+    },
+    {
+      "source": "decor-assets/native/sp_peach_pot_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_peach_pot_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1890,
+      "bytes": 1274,
+      "sourceSha256": "87458a654e64547d84632cf0ca18352e05291266acac6a39faf3901631b0eae6",
+      "sha256": "0d5d296b6e8364883244dfa2d3dd58e105a9ade6c28e3cb8a5fd1645fb487703"
+    },
+    {
+      "source": "decor-assets/native/sp_peach_pot.png",
+      "file": "runtime-webp/decor-assets/native/sp_peach_pot.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1858,
+      "bytes": 1282,
+      "sourceSha256": "c5e56d253fae6562d9e638d37b600334b6585bd132e6ba199bc0ee157c2e2b56",
+      "sha256": "3c512502ba52e478a4d8fc15c32f6e02ca29cd10ab338460a3e4b58eb71f00df"
     },
     {
       "source": "decor-assets/native/sp_pensieve_atlas.png",
@@ -19872,6 +21452,46 @@
       "sha256": "2e7576b660897099e5df5a60118c53ea0145f7386d01ed908add2f4de60bbb55"
     },
     {
+      "source": "decor-assets/native/sp_pickle_jars_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_pickle_jars_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 2044,
+      "bytes": 1394,
+      "sourceSha256": "bd50003be12952e8d73997540bd22fd7a9b05276b53c5e8310e0dd233c45d171",
+      "sha256": "b611648990eda6994b7458b1192b247a35eaacc661b28bca61ab6894349ccd1c"
+    },
+    {
+      "source": "decor-assets/native/sp_pickle_jars.png",
+      "file": "runtime-webp/decor-assets/native/sp_pickle_jars.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1964,
+      "bytes": 1344,
+      "sourceSha256": "e46dd065ee732b180ad38df3be42f9fb0bef65b3437ffd7a210eb2be74f34064",
+      "sha256": "525a69fa0346a92f5e3ebdbc6f6b5ddd351db64795f84626997fbea8348d2a0e"
+    },
+    {
+      "source": "decor-assets/native/sp_post_owl_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_post_owl_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1600,
+      "bytes": 1056,
+      "sourceSha256": "62a27bc9a2439336b53d23d0da4cfff3dab65f640c0ec4265799ceca7b17aabd",
+      "sha256": "fd054f7628af6498d24ab9bce49cf36761d40005d8a4c9e803551d1d7deefd54"
+    },
+    {
+      "source": "decor-assets/native/sp_post_owl.png",
+      "file": "runtime-webp/decor-assets/native/sp_post_owl.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1635,
+      "bytes": 1084,
+      "sourceSha256": "7698e0851c38faa9f4fd07536ede18ab02b6f9839bf53150705b7dc99cdd0f2b",
+      "sha256": "616cdd75e60e51506070124e6b924531b7cb7f201f6ccd234288bfea882e373b"
+    },
+    {
       "source": "decor-assets/native/sp_ravenclaw_diadem_atlas.png",
       "file": "runtime-webp/decor-assets/native/sp_ravenclaw_diadem_atlas.webp",
       "width": 256,
@@ -19982,6 +21602,26 @@
       "sha256": "3e3ead6d632ba78fb67e159efac4fe73fd368ca0a048b5bf6b43a419064b7e81"
     },
     {
+      "source": "decor-assets/native/sp_rice_cooker_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_rice_cooker_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2244,
+      "bytes": 1538,
+      "sourceSha256": "cb7420ad3ba47c4d34255037ef7c2acbc6f38149e0b4d685a57d6c77ede18ef9",
+      "sha256": "c15b44503d78601a13650ff4f1052c960eeadc90b7690b5ce2f189736bdbbc3b"
+    },
+    {
+      "source": "decor-assets/native/sp_rice_cooker.png",
+      "file": "runtime-webp/decor-assets/native/sp_rice_cooker.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2297,
+      "bytes": 1572,
+      "sourceSha256": "e577293d7c03c7d09f67513de56b61a7ef0ec6e24f5f41b9c4e2d7e688827078",
+      "sha256": "0a015331d1c29f48b6320801c5d0ffccf9bb2d2543cc2d87251fe2f32db473ad"
+    },
+    {
       "source": "decor-assets/native/sp_riddle_diary_atlas.png",
       "file": "runtime-webp/decor-assets/native/sp_riddle_diary_atlas.webp",
       "width": 256,
@@ -20090,6 +21730,26 @@
       "bytes": 610,
       "sourceSha256": "85f4515c9b148b7a123d631c00a92f8559ee1cb437c8e933e27454b0360ac8ec",
       "sha256": "d698a7198ff83879135094c0b4bb9b14613a399a8c05cfd2b1af2f4e8e6fd02a"
+    },
+    {
+      "source": "decor-assets/native/sp_signpost_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_signpost_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1491,
+      "bytes": 962,
+      "sourceSha256": "aa4a77b6feb8770d8b5a728a096711d5339587b34823b1b17a3a767eeab7e4a0",
+      "sha256": "3e4ac314249e96d939c6c08610659dfa6353f2a120eb983c0a5740cbfa69b725"
+    },
+    {
+      "source": "decor-assets/native/sp_signpost.png",
+      "file": "runtime-webp/decor-assets/native/sp_signpost.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1540,
+      "bytes": 1018,
+      "sourceSha256": "0d89700b219845171008cbec9ea08cc32f0ca12f52fd214ad8611b72f8992f26",
+      "sha256": "32ef0182be01a6c431e19204d5fa8376b1b13ebeecebb84bcf91f6f9b5588fa4"
     },
     {
       "source": "decor-assets/native/sp_sirius_motorbike_f0.png",
@@ -20522,6 +22182,146 @@
       "sha256": "e14d2ef5184a4977c3324030800664f0f889c4a93efbcae15cb5320e7daa4fb2"
     },
     {
+      "source": "decor-assets/native/sp_stall_calligraphy_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_calligraphy_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3319,
+      "bytes": 1966,
+      "sourceSha256": "dad6b5613a4f3f0e2dc28eda5951d2588433d42163abb9dfb214a9bc8ccfed34",
+      "sha256": "646d4d2d1ac1fb87de6bd833cfa2b665a17addb3de4d8041c47daba4c57b899c"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_calligraphy.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_calligraphy.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3131,
+      "bytes": 1826,
+      "sourceSha256": "f73bc73d73be53e4bec8a1b11da231728e2d71c8bf732e25cf7b2d6a9474551b",
+      "sha256": "a0747afcb2bec10c2b191a76e7edd96c1bd810998b857079d9903deddb84ece3"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_flower_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_flower_right.webp",
+      "width": 160,
+      "height": 192,
+      "sourceBytes": 5527,
+      "bytes": 3556,
+      "sourceSha256": "3929e5441a48c41e3a767402c9615b7c74ab5599b71d26afe9a0bbb36dff8883",
+      "sha256": "434e916f0af1ae0907e5b3d5b71c00bf0e14c861c96fa07bb57a3895dc4b474b"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_flower.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_flower.webp",
+      "width": 160,
+      "height": 192,
+      "sourceBytes": 5483,
+      "bytes": 3520,
+      "sourceSha256": "d8e473e0f77fffcf5deeac6596a68bdd73da33d322a1d26f2f80d96bfa2ef148",
+      "sha256": "c3d71e6e8ecd0dc002e7260495e5ecd5eedbfee96d0cf9a638340050f727f1be"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_owl_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_owl_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 5205,
+      "bytes": 3630,
+      "sourceSha256": "47ee79af8c8eb5218922fffb7f835779c8e6d8c4273631e53bdcee54d321eaed",
+      "sha256": "8f29bb1d02b6ee7393998291542c4c7dc3801c1ce8f27213a7913703cd2a78a0"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_owl.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_owl.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 5168,
+      "bytes": 3604,
+      "sourceSha256": "4d5cc5c0a11b6722758e90257b10828ae81a57e5d9a1be2c773c0f5e24cf3377",
+      "sha256": "57dec133e4672ee982458924eb53126b81db12510bf212eb536c636c52e218df"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_quill_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_quill_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1442,
+      "bytes": 936,
+      "sourceSha256": "a5dd7e4fb0166077523ee2401ba2ab1e96c3971e2e416728b7cfbf6c9838b2ca",
+      "sha256": "5b45a49d9e9ac40c1d1bc53c0b348933f12d5d24794ff3d39e0b7d214e5d0466"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_quill.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_quill.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1467,
+      "bytes": 960,
+      "sourceSha256": "8b6aa3abb8c17a7f768eebee0a1a8286bca0aa6dacdecb1433479069cfa4ca25",
+      "sha256": "f6e97a6256c7c4c335645712b7c849c203cda63f5c55ae1882de2c14423ff724"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_toffee_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_toffee_right.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2521,
+      "bytes": 1698,
+      "sourceSha256": "3b0c2ee64e9748789129bd233a21512472fb01543781771bbb7629b23e93ece2",
+      "sha256": "b92a91535e3682f76d0d2227065c20451bdc1a36cf923b1f845fe238dd8f9570"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_toffee.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_toffee.webp",
+      "width": 96,
+      "height": 112,
+      "sourceBytes": 2634,
+      "bytes": 1714,
+      "sourceSha256": "ff30810e1df52e5decf7555e3275ec8fdcc95d6cf142ff3a0a7302da8d12e3d2",
+      "sha256": "3cb00fdea4139390743ece4fa8509a7c2f048f180036919694c1a24c69fa2eae"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_toy_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_toy_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1503,
+      "bytes": 1008,
+      "sourceSha256": "e3f3fd08b91508a7b3f878e03f8d4fd6ad110097a3a9d274c9bb4570644ff6c5",
+      "sha256": "6b9adffab9a4b90b0f7f102991b6464e13af0fe277e79ae56989ca54f100f1a7"
+    },
+    {
+      "source": "decor-assets/native/sp_stall_toy.png",
+      "file": "runtime-webp/decor-assets/native/sp_stall_toy.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1513,
+      "bytes": 994,
+      "sourceSha256": "ce72046500c1071eadf14de53c53faf110cf7b170a08eff17ec9e84cab83984c",
+      "sha256": "8817a35ab6b4e2195251e2ecdb08acaf01d775c907c1854ec9c23f6e2646240c"
+    },
+    {
+      "source": "decor-assets/native/sp_sundial_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_sundial_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1567,
+      "bytes": 1092,
+      "sourceSha256": "980b121f6ca26e3de2ab8ad453966d6dc698fd03e2369d41f0b3b6807ee519c0",
+      "sha256": "6e6c8f639fcc50c30c5349bacb146daddd3761c4a69aabd03608939674f0ff18"
+    },
+    {
+      "source": "decor-assets/native/sp_sundial.png",
+      "file": "runtime-webp/decor-assets/native/sp_sundial.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1593,
+      "bytes": 1112,
+      "sourceSha256": "83ada5597a0cda5c816a2187dc8c7cb65305490f64ead4129b8e75f933a1f31c",
+      "sha256": "00c1c258564ae0434cc3fee7b594704157b6cf4f45c978315e2f8363fccdd718"
+    },
+    {
       "source": "decor-assets/native/sp_sword_gryffindor_atlas.png",
       "file": "runtime-webp/decor-assets/native/sp_sword_gryffindor_atlas.webp",
       "width": 256,
@@ -20630,6 +22430,26 @@
       "bytes": 826,
       "sourceSha256": "047d1a424410441d8a6b5091c3d0506376de8409daad37778cd9078375ed6413",
       "sha256": "943dc62d5087d13a3fac9b18b8ad26b703fc060ddb53fb05c3c1b04e53de56eb"
+    },
+    {
+      "source": "decor-assets/native/sp_tea_set_tet_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_tea_set_tet_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3320,
+      "bytes": 2270,
+      "sourceSha256": "590de354e2e1973e7d0ef4520a7f6d98fbde814c9c3e58e5fbc46847a5fff8de",
+      "sha256": "f45a896919a5aca46fdbe7b66b4d00da754fc2f02bae5e18c85ff7ae234b3f8b"
+    },
+    {
+      "source": "decor-assets/native/sp_tea_set_tet.png",
+      "file": "runtime-webp/decor-assets/native/sp_tea_set_tet.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 3332,
+      "bytes": 2288,
+      "sourceSha256": "892069b3441cb29a3466cb323b0c7f4eb5e6e6997db8e2fdf4c0796b4b8ef742",
+      "sha256": "7afb7feec67406e5b93917c2c2365cb69de4245147a85a06866543b745d7d4e6"
     },
     {
       "source": "decor-assets/native/sp_time_turner_atlas.png",
@@ -20742,6 +22562,26 @@
       "sha256": "b805109da71444ecfe114eabe18d9615d7e03cb198334c864909ff0cfdfbe5ff"
     },
     {
+      "source": "decor-assets/native/sp_urn_spring_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_urn_spring_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1627,
+      "bytes": 1128,
+      "sourceSha256": "cd017b87d8f7e0670caa603820565f5aa59e36339088ec7959b3dd95376cdef4",
+      "sha256": "49d83d4d3cba5d17673f013747e47439ec6fee83bf78113405f92dbf4be6cd37"
+    },
+    {
+      "source": "decor-assets/native/sp_urn_spring.png",
+      "file": "runtime-webp/decor-assets/native/sp_urn_spring.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1656,
+      "bytes": 1156,
+      "sourceSha256": "1fb1f66ed182b1f9233496190dffda4129e0cccb89309b8d104e8baffb89951e",
+      "sha256": "7a5336427bc57a0154ecfd3b3c22c8a4f382104ddc823605becef45931c07cf1"
+    },
+    {
       "source": "decor-assets/native/sp_vanishing_cabinet_atlas.png",
       "file": "runtime-webp/decor-assets/native/sp_vanishing_cabinet_atlas.webp",
       "width": 384,
@@ -20850,6 +22690,66 @@
       "bytes": 2556,
       "sourceSha256": "e14b5ea17988981d6589f2fcdd8a59870bcc97a205426fc0a89ed98937cd5272",
       "sha256": "e695c8165045f9eba693511c48e8d3d06efba50d88226001cdcd032c8597916a"
+    },
+    {
+      "source": "decor-assets/native/sp_watermelon_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_watermelon_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1483,
+      "bytes": 974,
+      "sourceSha256": "ecb27304692214a81c78efecea71c045de659646a004754065c88352957f2727",
+      "sha256": "f897d65a1bed1f9ed2fc0f44c9c95a7e3d23cd0e6f804c0fa06a63847a49b9a2"
+    },
+    {
+      "source": "decor-assets/native/sp_watermelon.png",
+      "file": "runtime-webp/decor-assets/native/sp_watermelon.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1504,
+      "bytes": 1028,
+      "sourceSha256": "f378e4e8e4d4f40f8ad5b7bb7ebc9c4061927043498adec6619eb866820c3917",
+      "sha256": "86f60ce46221383ce11d6bb1eb24bdbdb41676cbec2f6a840a6aa4cf4b2623e0"
+    },
+    {
+      "source": "decor-assets/native/sp_well_wish_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_well_wish_right.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 4233,
+      "bytes": 2856,
+      "sourceSha256": "8b54b2bc001ca68fdd1f6c40ca52c146ce9762b1d5c979d52977330db98d45ea",
+      "sha256": "25b3161e8ed6536a9e18aaf26f090ab8e2ac99727f8dfc178a1d22aa26635868"
+    },
+    {
+      "source": "decor-assets/native/sp_well_wish.png",
+      "file": "runtime-webp/decor-assets/native/sp_well_wish.webp",
+      "width": 128,
+      "height": 160,
+      "sourceBytes": 4258,
+      "bytes": 2892,
+      "sourceSha256": "a684b9306f0bd84ea0dc0a45683e00c702bb87b40899472c4d11fc49c45fc7b9",
+      "sha256": "794605b6b3df2a973d487579e0330517e6a82fccdaa5b6a717cbc8c3e3d96c11"
+    },
+    {
+      "source": "decor-assets/native/sp_wheel_planter_right.png",
+      "file": "runtime-webp/decor-assets/native/sp_wheel_planter_right.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1629,
+      "bytes": 1068,
+      "sourceSha256": "92e74fc0760d42b07b64da005d0eafa774af427ce84dd7a0bbc971bf85b1799b",
+      "sha256": "be50ba1cc24180edd323bd0d011ead8cc7c6282f8162f95709bb9be8e075bbda"
+    },
+    {
+      "source": "decor-assets/native/sp_wheel_planter.png",
+      "file": "runtime-webp/decor-assets/native/sp_wheel_planter.webp",
+      "width": 64,
+      "height": 96,
+      "sourceBytes": 1615,
+      "bytes": 1066,
+      "sourceSha256": "e73aa66479a03d8c735e611c6be1133fee20314498591636d8502fb26fd8b7d0",
+      "sha256": "aa109c896717d8747b4135ed5a7212dbc122897d4b96a36eb27143ac3647e2bb"
     },
     {
       "source": "decor-assets/native/sp_whomping_anglia_f0.png",
@@ -33724,6 +35624,26 @@
       "sha256": "cff700f9cd6939c0fd5d5337ce064d9c9bb841948a43d8b7c8a187839e35ec57"
     },
     {
+      "file": "decor-assets/hd/cotton-1.webp",
+      "bytes": 208,
+      "sha256": "413cb8236db9b34a088a787c9c4431f6dc04e49f18eb4b70cdd5ca2354fdd4f4"
+    },
+    {
+      "file": "decor-assets/hd/cotton-2.webp",
+      "bytes": 436,
+      "sha256": "b26090abb72947d233f970f0b0df021243ab8105bfd4df4dc3e00441f9cf683d"
+    },
+    {
+      "file": "decor-assets/hd/cotton-3.webp",
+      "bytes": 908,
+      "sha256": "94f4326e32f52a32cc638c18897512713d687990d45f9673a8606bd1246b0c7c"
+    },
+    {
+      "file": "decor-assets/hd/cotton-4.webp",
+      "bytes": 1260,
+      "sha256": "ba8451e0b3e94f8a7e9b09e55e7f8a8d48f66664ac969ab1752070132cd29dc6"
+    },
+    {
       "file": "decor-assets/hd/d00c088c4ecafcfb0b22f88d.webp",
       "bytes": 29022,
       "sha256": "d00c088c4ecafcfb0b22f88d0ee6c728fca15565c796191b9e93bcc73f69a300"
@@ -35634,6 +37554,936 @@
       "sha256": "ffed71bcd4ea43fd7886540a3496206c9e63a8c11083c4852e1afed5437fe18f"
     },
     {
+      "file": "decor-assets/hd/gourd-1.webp",
+      "bytes": 216,
+      "sha256": "73e9eada29711930d4822996d9f8d164b230b3cba66b2ddf9d7f38f574dda5e5"
+    },
+    {
+      "file": "decor-assets/hd/gourd-2.webp",
+      "bytes": 628,
+      "sha256": "97186466f04cf52ce5f15407a0c893f04902ea629c3b52eb979032fe4f3ada52"
+    },
+    {
+      "file": "decor-assets/hd/gourd-3.webp",
+      "bytes": 1166,
+      "sha256": "664ef45b289b4cc5fdc2f11fa286a8623890469ca09ed812a5c6eb62885976e2"
+    },
+    {
+      "file": "decor-assets/hd/gourd-4.webp",
+      "bytes": 1872,
+      "sha256": "4b705b2ef7c4c434a277c801665038d2838c955cf70704617ec1176158a62473"
+    },
+    {
+      "file": "decor-assets/hd/harvest_cotton.webp",
+      "bytes": 306,
+      "sha256": "d0e3aa898fc79c28ac6297f06b3c4d443c1a20ba282a17e36a0d1516e0875614"
+    },
+    {
+      "file": "decor-assets/hd/harvest_gourd.webp",
+      "bytes": 472,
+      "sha256": "f17579c5a2e830cf3ef9a20cb279acd2c751f151e799e79c0b8c488a988b1f33"
+    },
+    {
+      "file": "decor-assets/hd/harvest_lingzhi.webp",
+      "bytes": 330,
+      "sha256": "f4cde9faad9a4756e9118f6eaefbaa48d0e59a6621fe84521a1d9ed9f59a8296"
+    },
+    {
+      "file": "decor-assets/hd/harvest_lotus.webp",
+      "bytes": 748,
+      "sha256": "f81b926a3cee7b71b677965456d10baad6cab19a78300e77ae1e6537811a6ab1"
+    },
+    {
+      "file": "decor-assets/hd/harvest_peach.webp",
+      "bytes": 616,
+      "sha256": "f280ec053a2b1a5db27ccafdfa1f0770af4c93c7718731ddeb1216f7c560e78a"
+    },
+    {
+      "file": "decor-assets/hd/harvest_starrice.webp",
+      "bytes": 646,
+      "sha256": "632ad3410f8372829e34c855780c85767656902d498da28d7d48e37d70e98007"
+    },
+    {
+      "file": "decor-assets/hd/lingzhi-1.webp",
+      "bytes": 192,
+      "sha256": "cc5f91325508b39965dd12a95cb47686f7330ccaffbc69eb76aa985dd53d8470"
+    },
+    {
+      "file": "decor-assets/hd/lingzhi-2.webp",
+      "bytes": 326,
+      "sha256": "8642f251b13b75f3d936540be148f250b0d9476444214ba7e287f0c21a1d17c2"
+    },
+    {
+      "file": "decor-assets/hd/lingzhi-3.webp",
+      "bytes": 544,
+      "sha256": "f2945ab7adaf0449757649e3acbb715f69819eda294067cf371f9325832ad5fe"
+    },
+    {
+      "file": "decor-assets/hd/lingzhi-4.webp",
+      "bytes": 858,
+      "sha256": "07aaadb3e44c34d8d22cefc06cd8ad001bcb2588ce57211094af59eeba9961a9"
+    },
+    {
+      "file": "decor-assets/hd/lotus-1.webp",
+      "bytes": 330,
+      "sha256": "3b538e3f7a953177947e91236c78897d3b9419696d92ee0da01f8523fc6c9ca5"
+    },
+    {
+      "file": "decor-assets/hd/lotus-2.webp",
+      "bytes": 626,
+      "sha256": "9beeaa65fc2a604895d537f2eb9950b8995d28393c7cf37f29735f97885af245"
+    },
+    {
+      "file": "decor-assets/hd/lotus-3.webp",
+      "bytes": 940,
+      "sha256": "a0a669de59748b695b3d7a2f2063b4984a41eab6b4fa6b3a32b234133b5ca7cd"
+    },
+    {
+      "file": "decor-assets/hd/lotus-4.webp",
+      "bytes": 1436,
+      "sha256": "46aa19c30666be59ab86320c8bb5e2fb73601b15820e3f06749aa6d128159bb5"
+    },
+    {
+      "file": "decor-assets/hd/peach-1.webp",
+      "bytes": 286,
+      "sha256": "9bbbc585720173833a264a8b084e55693fbc58cce12adb06850a5aa3ed28cf84"
+    },
+    {
+      "file": "decor-assets/hd/peach-2.webp",
+      "bytes": 592,
+      "sha256": "584ba64b6c183e9401330812df160c266621878b6f5129533fe5153479a61f0e"
+    },
+    {
+      "file": "decor-assets/hd/peach-3.webp",
+      "bytes": 1294,
+      "sha256": "50a48c05aa7171ea1f6803438b05b83caca573793d30730c1f21584d2d276746"
+    },
+    {
+      "file": "decor-assets/hd/peach-4.webp",
+      "bytes": 1730,
+      "sha256": "fc095b228e1d7a19bdff576f3bff267d8876c9eb9ec6aaaab7ad3e2393d59f71"
+    },
+    {
+      "file": "decor-assets/hd/sp_bamboo_pole_right.webp",
+      "bytes": 2610,
+      "sha256": "e1700ea8fec5b18b3af9a84110cfe33f1ccd5a66a08b0f38f55a11c407cc25d2"
+    },
+    {
+      "file": "decor-assets/hd/sp_bamboo_pole.webp",
+      "bytes": 2754,
+      "sha256": "300eb2e28f9967115cad597f3fbbae69c4ae0b7b867c5f80d6bcbd1a9099adc0"
+    },
+    {
+      "file": "decor-assets/hd/sp_banhchung_pot_right.webp",
+      "bytes": 5848,
+      "sha256": "21521bedeb8573fefd996de1bd4186c25d96115b587e8fb60c5deddcc3c44aef"
+    },
+    {
+      "file": "decor-assets/hd/sp_banhchung_pot.webp",
+      "bytes": 6136,
+      "sha256": "0d9f38ed0dfe9c11eb81d94939d51134a7af6b1fd81fb2dad8976b6b0d16ff4c"
+    },
+    {
+      "file": "decor-assets/hd/sp_banhchung_tower_right.webp",
+      "bytes": 2606,
+      "sha256": "a2f961359b38781a730912abf0f9a6f34e162182c915d2033eb841711f6aa7ba"
+    },
+    {
+      "file": "decor-assets/hd/sp_banhchung_tower.webp",
+      "bytes": 2564,
+      "sha256": "7586db544c1a4dcc6fdfe543fed41714f1619db925de8e53cef3498993b7a4c2"
+    },
+    {
+      "file": "decor-assets/hd/sp_banhtet_rack_right.webp",
+      "bytes": 4080,
+      "sha256": "14fada2e644f09524c9c14ce695b0478cc4803245d7fbc3c28fb7c126779d042"
+    },
+    {
+      "file": "decor-assets/hd/sp_banhtet_rack.webp",
+      "bytes": 4092,
+      "sha256": "92242280a21c11223b75b761c3b1aca6dc8e507ccf8356aa1422fa4015316370"
+    },
+    {
+      "file": "decor-assets/hd/sp_bench_blossom_right.webp",
+      "bytes": 4166,
+      "sha256": "b2e2cb48ace516dbd0db8ccdd29b5333832091021a3fd5724ff8ad3f58f6da33"
+    },
+    {
+      "file": "decor-assets/hd/sp_bench_blossom.webp",
+      "bytes": 4164,
+      "sha256": "094da852661c8da18b8bac0c0a79ad738431bdd2d82607c4d85ceeb1a497edb2"
+    },
+    {
+      "file": "decor-assets/hd/sp_bench_stone_right.webp",
+      "bytes": 4506,
+      "sha256": "363eb7dda89eb135385100452a675952556405353588ef5a2f223ea19753b606"
+    },
+    {
+      "file": "decor-assets/hd/sp_bench_stone.webp",
+      "bytes": 4550,
+      "sha256": "5158a40045e3f88ac45558302d2243a4a57c7ed07bcfd94e796b7ff14015f8f7"
+    },
+    {
+      "file": "decor-assets/hd/sp_candied_tray_right.webp",
+      "bytes": 3256,
+      "sha256": "96c79c64c75af857d060bd3c0d68c8875908df0966bd0aca06410b6c9faf3bcf"
+    },
+    {
+      "file": "decor-assets/hd/sp_candied_tray.webp",
+      "bytes": 3510,
+      "sha256": "a83bf8f720d4bab19e14fbea43e53acd8c6459983202055ba8b30d584762752a"
+    },
+    {
+      "file": "decor-assets/hd/sp_cart_sugarcane_right.webp",
+      "bytes": 4326,
+      "sha256": "adb5ff3efc81f9300cc33ce8b3ff986007ee86aa9f40a3b6b57fdde38fb52abe"
+    },
+    {
+      "file": "decor-assets/hd/sp_cart_sugarcane.webp",
+      "bytes": 4228,
+      "sha256": "006192c1ecd8074970b6393cd3b36ebe77c8566a8d0711b6e82d1c71365d2d38"
+    },
+    {
+      "file": "decor-assets/hd/sp_chrys_tray_right.webp",
+      "bytes": 2576,
+      "sha256": "b4bf6dc612f131f88e3cc996a2ed8d9028a8d3751041a52e5b612da122c75ff6"
+    },
+    {
+      "file": "decor-assets/hd/sp_chrys_tray.webp",
+      "bytes": 2594,
+      "sha256": "2dbb91484388f215304f3386eea12dd4d98e81153f2046b03cf54d429db6af6c"
+    },
+    {
+      "file": "decor-assets/hd/sp_dahlia_row_right.webp",
+      "bytes": 5672,
+      "sha256": "49d11665adaf1caae82f5e689c9ebd04e6666cfb98a939926a87803a52059790"
+    },
+    {
+      "file": "decor-assets/hd/sp_dahlia_row.webp",
+      "bytes": 5746,
+      "sha256": "c0dea582fa2adae595411addb88e461a46a7e1dfbb9b67ac9812b52f412aaef1"
+    },
+    {
+      "file": "decor-assets/hd/sp_drum_right.webp",
+      "bytes": 3168,
+      "sha256": "087d670a9cdc05e193ea80c13c73ee3d2f7467914b1786cd7e86036d4a5377ee"
+    },
+    {
+      "file": "decor-assets/hd/sp_drum.webp",
+      "bytes": 3088,
+      "sha256": "9f02b040f55f91b6f2796d7d832d292c557d6a8eac44139270de0600987cac22"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_couplet_right.webp",
+      "bytes": 2414,
+      "sha256": "f26e93bc3edc32dea6e9dd05d3289ef5d84f1d3dab3eb9df5514b43d0e12b57f"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_couplet.webp",
+      "bytes": 2410,
+      "sha256": "326e4238251509f32318b4dd792a21386af78ddecb47712cb660b9d2438f82f5"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_envelope_right.webp",
+      "bytes": 3484,
+      "sha256": "64c88554ea1c3ea22701ec8a03669135999531d3505b862617e2c1ebaacd91b0"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_envelope.webp",
+      "bytes": 3214,
+      "sha256": "87db7100eae2766e52356959133a1977951ff9d79f0ef94c13c1e8cf869fb08b"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_kitchen_right.webp",
+      "bytes": 8936,
+      "sha256": "0e5d21f24b1f55232982b2acfdb5241a3a8b733fc954bbacad48d529ede9f116"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_kitchen.webp",
+      "bytes": 8924,
+      "sha256": "af5f1769049b3a7837f56f23877d22b3687ddab5da3f964ba7f1ad4dc8a7b157"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_nap_right.webp",
+      "bytes": 2810,
+      "sha256": "419bdfe9fee565d01af95b5833d162460cf9e104648cf43cba19b135f8051ca5"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_nap.webp",
+      "bytes": 2660,
+      "sha256": "14ee6904dbd2a944bc7e937e5599ad4df31911af1849848d954773a318133893"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_sweep_right.webp",
+      "bytes": 2922,
+      "sha256": "29b9861301da5da006c8f765ded906f69dcc728d18739768f071d65c83590317"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_sweep.webp",
+      "bytes": 3066,
+      "sha256": "e6a4c225b07977dd1d0ee27c7e6ede7bb7272fd9518309026bc01b387fcb7002"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_wrap_right.webp",
+      "bytes": 6066,
+      "sha256": "09741ac8032c69f60eb49a437c16ceaa5dd0afbaffcf2a3ca5431e601de32094"
+    },
+    {
+      "file": "decor-assets/hd/sp_elf_wrap.webp",
+      "bytes": 6658,
+      "sha256": "2b2b7e29e8999758597e876082a8ac81e402fb0d6fa3f3e1664a8996cff9d12e"
+    },
+    {
+      "file": "decor-assets/hd/sp_fang_lion_right.webp",
+      "bytes": 6884,
+      "sha256": "b2da635472aafaf04081eb3b157762d933c7499a6b20594e86a6daf6645d3d8d"
+    },
+    {
+      "file": "decor-assets/hd/sp_fang_lion.webp",
+      "bytes": 7034,
+      "sha256": "e7b97597ead3c0caddfc8e64c747dd790ae4515f183f18950f49f022d7ec2e14"
+    },
+    {
+      "file": "decor-assets/hd/sp_fence_picket_right.webp",
+      "bytes": 5120,
+      "sha256": "52422a83bb5a83c504da016c50d0fc4b33981b03e0ffa2e74a087ff72ebc9a49"
+    },
+    {
+      "file": "decor-assets/hd/sp_fence_picket.webp",
+      "bytes": 4968,
+      "sha256": "8801627d4895bd3e30e3f05016bc8223b01195332db2a2df5500970287a2920a"
+    },
+    {
+      "file": "decor-assets/hd/sp_fence_willow_right.webp",
+      "bytes": 5500,
+      "sha256": "fe50d217823880db85b13d4598b1ab2f991c247683c75f61558605f31e606512"
+    },
+    {
+      "file": "decor-assets/hd/sp_fence_willow.webp",
+      "bytes": 5420,
+      "sha256": "5b49d183804b9a2d61bbc746e6d38db4046623eb73faaf7ceb6711ebeac0133d"
+    },
+    {
+      "file": "decor-assets/hd/sp_five_fruit_right.webp",
+      "bytes": 2504,
+      "sha256": "d7674de07cb57f82e1005d956fbd2f0ca0824d399628ae780f9b8465fff53c02"
+    },
+    {
+      "file": "decor-assets/hd/sp_five_fruit.webp",
+      "bytes": 2538,
+      "sha256": "fb533852673cd739ec381f5271cd32f1758ead119766a7831b9309772b623064"
+    },
+    {
+      "file": "decor-assets/hd/sp_fountain_petal_right.webp",
+      "bytes": 6254,
+      "sha256": "f0a1ee83b6623ddbca338867a0c66535059be03e0f381764e873cd0e82425275"
+    },
+    {
+      "file": "decor-assets/hd/sp_fountain_petal.webp",
+      "bytes": 6270,
+      "sha256": "d1f491605f304279100527c9f6fdd1bfea372ae46ef9ec5a008324afc684b9c6"
+    },
+    {
+      "file": "decor-assets/hd/sp_fw_dragon_right.webp",
+      "bytes": 9404,
+      "sha256": "de3b25484dea19fd73ebf9ccf611582c8d1ffad234cdc25a46336b8c148d5349"
+    },
+    {
+      "file": "decor-assets/hd/sp_fw_dragon.webp",
+      "bytes": 9142,
+      "sha256": "173692ac83f0c89cb1bee2b81d25a8aeee1e49336bb84cea71dea721e9634f20"
+    },
+    {
+      "file": "decor-assets/hd/sp_fw_rockets_right.webp",
+      "bytes": 2536,
+      "sha256": "06eb0bb545af2ca33c62ad9fa77d52ac0663b16ce22e730102f8c71e541a88f8"
+    },
+    {
+      "file": "decor-assets/hd/sp_fw_rockets.webp",
+      "bytes": 2658,
+      "sha256": "8511531f24dc667b12ad5ebfa9c516ef60e13edff5317a24c7cd68836b130f75"
+    },
+    {
+      "file": "decor-assets/hd/sp_fw_string_right.webp",
+      "bytes": 2384,
+      "sha256": "8e59e2d197044bc7ec27db9881a69fd64d2d8d6b01300b867cc0186cfb41614f"
+    },
+    {
+      "file": "decor-assets/hd/sp_fw_string.webp",
+      "bytes": 2338,
+      "sha256": "cd4233994fe702f95861d35ee418a53f70ccf632d863f94b9f4180784391f810"
+    },
+    {
+      "file": "decor-assets/hd/sp_fw_wheel_right.webp",
+      "bytes": 2754,
+      "sha256": "6986f2bab7551ae4bd1c4698331163af9a065a44140631a5342496c4287d751b"
+    },
+    {
+      "file": "decor-assets/hd/sp_fw_wheel.webp",
+      "bytes": 2652,
+      "sha256": "b4745c0a84ff0ac50ed9c239f646a85a28a2ef5eb25bc7f62aa364efb6bc29b0"
+    },
+    {
+      "file": "decor-assets/hd/sp_game_hoop_right.webp",
+      "bytes": 3430,
+      "sha256": "d5083a58226765901e2c0449c0a1ae190f0b59bf0a029696bf28f8bdcb5385be"
+    },
+    {
+      "file": "decor-assets/hd/sp_game_hoop.webp",
+      "bytes": 3414,
+      "sha256": "46191b03a9b10a1ec9eb27fdb33cf9cb03367cf615a75f0a58ea81dbd7e0744f"
+    },
+    {
+      "file": "decor-assets/hd/sp_gate_blossom_right.webp",
+      "bytes": 6118,
+      "sha256": "7d452f21d5526109a2d80b6b34389c5770d321ec3c8b160cdbdc364bcf7fa318"
+    },
+    {
+      "file": "decor-assets/hd/sp_gate_blossom.webp",
+      "bytes": 6394,
+      "sha256": "e03bf5afd411de038628a55df7cf716156c04c2527be7a5bda9f11b17a466b89"
+    },
+    {
+      "file": "decor-assets/hd/sp_gate_moon_right.webp",
+      "bytes": 4758,
+      "sha256": "33768d20fe08e31edfead8753d93ebc7b4ed21ac2c4cffae591181dd54ce90da"
+    },
+    {
+      "file": "decor-assets/hd/sp_gate_moon.webp",
+      "bytes": 4740,
+      "sha256": "95f48728cdc6daf98965ab064d0760060886fe5decdd932656c1e10b91e2ac56"
+    },
+    {
+      "file": "decor-assets/hd/sp_gazebo_right.webp",
+      "bytes": 14136,
+      "sha256": "57af86f5ed05253e2e6cf4ffe7f7de68686197ff2e082bdc49e527f46ad92395"
+    },
+    {
+      "file": "decor-assets/hd/sp_gazebo.webp",
+      "bytes": 13440,
+      "sha256": "d0b3467470f85143b4ed80f4d4b1d25aaba8737c988fffc63f23fde7ba45fa6d"
+    },
+    {
+      "file": "decor-assets/hd/sp_gladiolus_right.webp",
+      "bytes": 3060,
+      "sha256": "e28b79b0a6ec80243094325ceb87eb89c11e4327b1418d2a2bf125313071c5b3"
+    },
+    {
+      "file": "decor-assets/hd/sp_gladiolus.webp",
+      "bytes": 3314,
+      "sha256": "ddecf88d1f15d63fbdcb102215b98115c933842db329165e1361c6d928adcabd"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_cart_right.webp",
+      "bytes": 8788,
+      "sha256": "4021ba581dc56c6fa337a1e77b608b1205a6d287f9ef3cbe0863e739bdcd79b8"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_cart.webp",
+      "bytes": 8790,
+      "sha256": "2722741c5902591b09b2730a643671dd1490a0bb10388ed2d6d39aadae648caf"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_guard_right.webp",
+      "bytes": 3456,
+      "sha256": "8d71c3c3001eaa6f150e951dc872c6c5817cf66057f0b0cd2f93360231ace198"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_guard.webp",
+      "bytes": 3482,
+      "sha256": "c14e31c7baa148f18c57bda1739fb0dea51b1a8a48855db7686fa9c6b0d3a69b"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_kid_right.webp",
+      "bytes": 2406,
+      "sha256": "1497fd3a16f5b95ccfa0c7d648bae0b013d5d87f1ef7adef3f9c6cf019f7906d"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_kid.webp",
+      "bytes": 2390,
+      "sha256": "8bc68819f886fff9d6405625365146f26d445edd28b7ba4f5ae06e6be5c6ce7f"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_lantern_right.webp",
+      "bytes": 2644,
+      "sha256": "3fa79a471e5e974ca13462a7784206c4b91f7dc6094a19707ddc66595bf272ee"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_lantern.webp",
+      "bytes": 2576,
+      "sha256": "1c565aa1bb904b21ae044ea44df5c6740c822e0d11f94ff9f8dc57fe015132b3"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_milk_right.webp",
+      "bytes": 3680,
+      "sha256": "ea778355caa2b1d506eef87d82555c05cb84daa289cfb7f095b954eed31416bf"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_milk.webp",
+      "bytes": 3720,
+      "sha256": "f748d28a33e6bce89a77683a16f69f7483e7f03ae3828ea8169bcf4faf98088e"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_pair_right.webp",
+      "bytes": 3704,
+      "sha256": "446233848528887ef0d5456cffb4be26bf075e72f8c8680d34cc991e370f8108"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_pair.webp",
+      "bytes": 4008,
+      "sha256": "11157e56542e63de026af9137c594c73beb7527b579d49a8ab3186b9f5deba94"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_roof_right.webp",
+      "bytes": 7554,
+      "sha256": "375b045b74f4ec075b19cef99fb040c04c0759f4668981269478a14413be5682"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_roof.webp",
+      "bytes": 6940,
+      "sha256": "75bca4e0446d62b6626713c5d4159003ad126ea211a14dd7e49f464449fea8c5"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_statue_right.webp",
+      "bytes": 3162,
+      "sha256": "3f3b38b92de41d3708501ebffb0037c3e1bbbdcf3a42f97b790ad40153536c7d"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_statue.webp",
+      "bytes": 3234,
+      "sha256": "a87573360ce1643f923b1d23fb47778405954bd9884e14c5d795400641ea7e60"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_swing_right.webp",
+      "bytes": 7068,
+      "sha256": "ae6ee0db77f18efc33b1ea03267c9566a1a24053cc84e64d4add122c72bc4d6e"
+    },
+    {
+      "file": "decor-assets/hd/sp_goat_swing.webp",
+      "bytes": 6994,
+      "sha256": "7a75f24568520f76bc4be406366d65b894eb667d4ca09369f625259223f547d9"
+    },
+    {
+      "file": "decor-assets/hd/sp_hogshead_sign_right.webp",
+      "bytes": 3086,
+      "sha256": "076250cac7f08598bdaecb5e3a85d10d29b7fce69216e24b3d7e121f2f6c70cc"
+    },
+    {
+      "file": "decor-assets/hd/sp_hogshead_sign.webp",
+      "bytes": 3198,
+      "sha256": "fa8e15329f409d11793447ad7ee5f358277dad47d199d6b374bdc11a2de9c894"
+    },
+    {
+      "file": "decor-assets/hd/sp_kitchen_god_right.webp",
+      "bytes": 3460,
+      "sha256": "f0fc59f90eed9cb5cba376161c23c42516fc033bfc3bdd1f51099cfebcb3aade"
+    },
+    {
+      "file": "decor-assets/hd/sp_kitchen_god.webp",
+      "bytes": 3404,
+      "sha256": "202f75375337ea5a9ac086cb33b1004da2336da5012be9f6a41f2e1fc1127d88"
+    },
+    {
+      "file": "decor-assets/hd/sp_kumquat_dragon_right.webp",
+      "bytes": 3268,
+      "sha256": "8ce88150b558b34b00b051504db1897e1c0de9e13f7bfedc0730eb96fb9da0dd"
+    },
+    {
+      "file": "decor-assets/hd/sp_kumquat_dragon.webp",
+      "bytes": 3302,
+      "sha256": "438775d856af63d75bdc98bc1a1d86b3968d213a8b6f530610c40ce70bce2ce2"
+    },
+    {
+      "file": "decor-assets/hd/sp_kumquat_right.webp",
+      "bytes": 2876,
+      "sha256": "b6c9bbfdf36b7d536f1da619b7989208a13017779c8cbf766de505296228b677"
+    },
+    {
+      "file": "decor-assets/hd/sp_kumquat.webp",
+      "bytes": 3034,
+      "sha256": "6c8dac8db9901d12466ea32c73fe1031bad148306ee377e5462af3f8468de275"
+    },
+    {
+      "file": "decor-assets/hd/sp_lamp_firefly_right.webp",
+      "bytes": 3662,
+      "sha256": "e8417bc22aa97bb7ef2480d992d079e29ad8f8f9c360bdd65def1cab12edaf41"
+    },
+    {
+      "file": "decor-assets/hd/sp_lamp_firefly.webp",
+      "bytes": 3596,
+      "sha256": "a780c0889274606b4da185fa5ee67aed1097166cde79a96c208ba0ba9fc5dadf"
+    },
+    {
+      "file": "decor-assets/hd/sp_lamp_mushroom_right.webp",
+      "bytes": 2604,
+      "sha256": "ef3ee44b88510b2c55b8023d92192648a170645b4514bdfdcc098f9840400654"
+    },
+    {
+      "file": "decor-assets/hd/sp_lamp_mushroom.webp",
+      "bytes": 2740,
+      "sha256": "2ba5b9feb47e4b9b3114da17b63b36d59b421a2fec2eaf32178804b19d439561"
+    },
+    {
+      "file": "decor-assets/hd/sp_lamp_tulip_right.webp",
+      "bytes": 2378,
+      "sha256": "649ebd3f6a2839dbcf01e9699bf94c35a969c06d88aef9cb10e2e24710d65d63"
+    },
+    {
+      "file": "decor-assets/hd/sp_lamp_tulip.webp",
+      "bytes": 2526,
+      "sha256": "bd37442d1a047a200884d24f566e4eb8472cc041787054aca69e8bbcc66f7674"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_carp_right.webp",
+      "bytes": 1990,
+      "sha256": "9f6a23a6f0887cb37127bf9112fec344dd80428b358bf0abd7b00d88f339bef6"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_carp.webp",
+      "bytes": 1942,
+      "sha256": "61636d868ad4ee97008a339ff5f105b6022ea831002689f16c4d91207f6b3ca3"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_lotus_right.webp",
+      "bytes": 4860,
+      "sha256": "5278b5c98f82853a1913544ec6e491ebe1cad6685a77a4d5f6b511beb2a9035d"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_lotus.webp",
+      "bytes": 5012,
+      "sha256": "60b60db7718de5777fe67e4d08aca1f1714376a04084bbc96b284f338fe3101d"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_revolving_right.webp",
+      "bytes": 3030,
+      "sha256": "41e025934ffd6e895e56023e5928cff9a00d9ca59d6012aaf0049dc628a88673"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_revolving.webp",
+      "bytes": 2992,
+      "sha256": "16b48ef7e868967c92ccf2b2797502ce21124817e16c776033692bd32e871233"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_star_right.webp",
+      "bytes": 2478,
+      "sha256": "b13e705a666ef16518d62c03810c23f1e741d74ad937b95d682f13184ed1e7ca"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_star.webp",
+      "bytes": 2574,
+      "sha256": "7e15a990f5307c75b839c723968805a24ea5e28fbb4ccd788b0b1ce919e33080"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_string_right.webp",
+      "bytes": 5186,
+      "sha256": "04f4dc230ef4720481ffc51ec9f530f78e5096bb1628a604f9f019aa1ab81786"
+    },
+    {
+      "file": "decor-assets/hd/sp_lantern_string.webp",
+      "bytes": 4908,
+      "sha256": "2753cbf637ec5fb1d0b0373d12e663a0f3067b0ad37e1b3e002a9ec0b2f2eb44"
+    },
+    {
+      "file": "decor-assets/hd/sp_lucky_tree_right.webp",
+      "bytes": 3446,
+      "sha256": "4357ac7e72bef42c454eaaebbb55a1b1ae054f4a8339661ebb37dc21d3fa71a3"
+    },
+    {
+      "file": "decor-assets/hd/sp_lucky_tree.webp",
+      "bytes": 3326,
+      "sha256": "4de9009992a15c78979dde214273cfebd5ba4db9786371d8f02763fa0f37723e"
+    },
+    {
+      "file": "decor-assets/hd/sp_mai_old_right.webp",
+      "bytes": 18074,
+      "sha256": "9e98549429c400dafd06a4e3a8c9f0d08fa9c6cbd9e8e01a54378cdfc6bf135d"
+    },
+    {
+      "file": "decor-assets/hd/sp_mai_old.webp",
+      "bytes": 19086,
+      "sha256": "03aff1b73a67c84c045edb15ad2bdffcb467ce188c0afc65b6bfe97259b83a6d"
+    },
+    {
+      "file": "decor-assets/hd/sp_mai_pot_right.webp",
+      "bytes": 3114,
+      "sha256": "a7b335c4a3271ed67d2650bacaad32b57ccd81b4a19a70c8a0276117fddedf3c"
+    },
+    {
+      "file": "decor-assets/hd/sp_mai_pot.webp",
+      "bytes": 3176,
+      "sha256": "f73f18ad945211b4888cb2e2ba5c0ab8916b6d588671fb47b465808af1012693"
+    },
+    {
+      "file": "decor-assets/hd/sp_narcissus_bowl_right.webp",
+      "bytes": 2840,
+      "sha256": "954fe784f9f44affa47fc728bb98ba231ed4719677002140f1d82900382f0ae5"
+    },
+    {
+      "file": "decor-assets/hd/sp_narcissus_bowl.webp",
+      "bytes": 3108,
+      "sha256": "ffff957a88dda927d5b3547135dfa85633883635e977e687b1eb0500651baec7"
+    },
+    {
+      "file": "decor-assets/hd/sp_niffler_gold_right.webp",
+      "bytes": 2388,
+      "sha256": "2b8f468fd6813ed4cbfd4c032e6160b1216a6d5349c99f8b8b631de7b9336f56"
+    },
+    {
+      "file": "decor-assets/hd/sp_niffler_gold.webp",
+      "bytes": 2384,
+      "sha256": "6933d455288e19dec389b7e70ab0ae3e85a83dcfa7385dd069c0c16d22060a83"
+    },
+    {
+      "file": "decor-assets/hd/sp_owl_envelope_right.webp",
+      "bytes": 3272,
+      "sha256": "3c86b3ddabaf580656f362df44873050a2ef6397a3cc3b328a767172c82ed7ad"
+    },
+    {
+      "file": "decor-assets/hd/sp_owl_envelope.webp",
+      "bytes": 3250,
+      "sha256": "0d1fee7a398620e9bd69c57f092800c0ede4004444c55d0cd5b551814f5d5a69"
+    },
+    {
+      "file": "decor-assets/hd/sp_owl_family_right.webp",
+      "bytes": 3654,
+      "sha256": "ddb300c2336a9130d88c13b3b4c1e7731f8f44cb4d5bfca3bac945a63447a0b8"
+    },
+    {
+      "file": "decor-assets/hd/sp_owl_family.webp",
+      "bytes": 3668,
+      "sha256": "21d8e2495b2149de5f64aa2265f9728499e726c3b9ee89e4e04669163c8a91f2"
+    },
+    {
+      "file": "decor-assets/hd/sp_path_petal_right.webp",
+      "bytes": 2304,
+      "sha256": "9b813a4c63ad2263dc2545a23fd8b4a44f218b44b1201315ac4854b37a895377"
+    },
+    {
+      "file": "decor-assets/hd/sp_path_petal.webp",
+      "bytes": 2316,
+      "sha256": "e29a36895119dc95fbc32c39bc3f6802fbaf894e233674e6ac167830403b2fed"
+    },
+    {
+      "file": "decor-assets/hd/sp_path_plank_right.webp",
+      "bytes": 3178,
+      "sha256": "b642e4ffc5563a65fa8cd6989945cd7dead3d1cc6d536c875149101bef661203"
+    },
+    {
+      "file": "decor-assets/hd/sp_path_plank.webp",
+      "bytes": 3062,
+      "sha256": "82e36ab138da64bb669d58e3688958987eac5ff9656431e2931cb8c5c94ef2a6"
+    },
+    {
+      "file": "decor-assets/hd/sp_path_round_right.webp",
+      "bytes": 7112,
+      "sha256": "cd809a1344a08379462525caddce42111ed930b7baf5aff3ca1a35faf93fcc23"
+    },
+    {
+      "file": "decor-assets/hd/sp_path_round.webp",
+      "bytes": 7052,
+      "sha256": "852e3eef454df66c70d23ff1e5fc5340d8470b9f3928f1d95c471e96f96218d8"
+    },
+    {
+      "file": "decor-assets/hd/sp_peach_bow_right.webp",
+      "bytes": 7894,
+      "sha256": "4eddd648081f46b34dd66684062fd1b62c4deca4f3a409911217bc731e65d0f4"
+    },
+    {
+      "file": "decor-assets/hd/sp_peach_bow.webp",
+      "bytes": 7688,
+      "sha256": "2c497a444a465dd99129d7af533365ed8d718c20dd43a240da7584666fb09880"
+    },
+    {
+      "file": "decor-assets/hd/sp_peach_pot_right.webp",
+      "bytes": 3290,
+      "sha256": "5c881186d88b32f3f9e4e84cc32151d198b59d83cef0b75ade4e2672f43a81c1"
+    },
+    {
+      "file": "decor-assets/hd/sp_peach_pot.webp",
+      "bytes": 3340,
+      "sha256": "ba842911fcb347e887fef2079b6a6358dc2e4b4a6adc22646106cf0f94fbdfc9"
+    },
+    {
+      "file": "decor-assets/hd/sp_pickle_jars_right.webp",
+      "bytes": 3798,
+      "sha256": "243f0c0ebce05406fd4a349575c13dd24c93f3fe4588b8f5524c36f71c340632"
+    },
+    {
+      "file": "decor-assets/hd/sp_pickle_jars.webp",
+      "bytes": 3706,
+      "sha256": "7da573c601d7755159fa48568c038c4a75748cf00b766def646c3fdd33342d71"
+    },
+    {
+      "file": "decor-assets/hd/sp_post_owl_right.webp",
+      "bytes": 2672,
+      "sha256": "184c4f64ec96879723f678f69983ddc49135f0da619b1fa0981114a7336722cf"
+    },
+    {
+      "file": "decor-assets/hd/sp_post_owl.webp",
+      "bytes": 2702,
+      "sha256": "9e7a34d1be60a8a6b195c5b307094fbc7d2bb33765e14281d2bc791300dfdb14"
+    },
+    {
+      "file": "decor-assets/hd/sp_rice_cooker_right.webp",
+      "bytes": 3974,
+      "sha256": "c6efcb2bfe3423617597d8c6044e647a114afe0d92c36f65698191094628087f"
+    },
+    {
+      "file": "decor-assets/hd/sp_rice_cooker.webp",
+      "bytes": 3700,
+      "sha256": "28411d8cdfda253cfbaa3778323d3a2b100d16890541fb89952d3bcc6c8bb24f"
+    },
+    {
+      "file": "decor-assets/hd/sp_signpost_right.webp",
+      "bytes": 2556,
+      "sha256": "c0511557f1034e59029f832d33caeb2373b08706e65ae423ac5f12dd050919a8"
+    },
+    {
+      "file": "decor-assets/hd/sp_signpost.webp",
+      "bytes": 2624,
+      "sha256": "984a3c1efdee5fa742e74bf2e32c7c1da6dc43cf4ab9bd84491a68a347ff7e48"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_calligraphy_right.webp",
+      "bytes": 4868,
+      "sha256": "bc48f193dd2f9b2469872a4912aded411eac000b53154bf2f9ab3d8fa48caf76"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_calligraphy.webp",
+      "bytes": 4538,
+      "sha256": "b05463ba3d1e58b4136adb6b9ea249785f09ee7bfe895aea3ae2c5c015791346"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_flower_right.webp",
+      "bytes": 9626,
+      "sha256": "43bc11b79130a76ce99437277084729b2df6ff32e580ed70720b09a7c598a581"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_flower.webp",
+      "bytes": 9682,
+      "sha256": "54d7de0e4aebd7435626dbf3d4400d5a8e9eb016f5237499749219cafd6139d1"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_owl_right.webp",
+      "bytes": 9756,
+      "sha256": "0fc1a664d9a2358e8afcef801dedb993fc5ef83154d893270afb3ae7723b90b9"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_owl.webp",
+      "bytes": 11098,
+      "sha256": "8e66684c027d734385058103bf153ec0de508c6f6d55cdbf70b5f24d08fbd98b"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_quill_right.webp",
+      "bytes": 2354,
+      "sha256": "e8f8280f275d6d76a4204e681e0c79b8027b447048d344ea0434b875fcfa65f3"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_quill.webp",
+      "bytes": 2396,
+      "sha256": "13a465a5081e3641b91b60fa977cd819a2910eaed01ce059c9e520c7fca7aff3"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_toffee_right.webp",
+      "bytes": 4160,
+      "sha256": "079290e1220fdf8ed5ac754ebf96ec97b45d5e16682c5c15f85bffba0f3f1775"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_toffee.webp",
+      "bytes": 4218,
+      "sha256": "57be000869dd90b992387e76ef110a74ea84708a71ea5a5524793a9c9979394d"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_toy_right.webp",
+      "bytes": 2532,
+      "sha256": "5498d0613b42c0cba75c40db134e4943f37338d75a85a04929665a5cf7f773a9"
+    },
+    {
+      "file": "decor-assets/hd/sp_stall_toy.webp",
+      "bytes": 2496,
+      "sha256": "8df8a7ca4abd78c0ce60967d5577f03d73186484b4a8f2c942edb43f9ade33d6"
+    },
+    {
+      "file": "decor-assets/hd/sp_sundial_right.webp",
+      "bytes": 2746,
+      "sha256": "4512fca23672ed4ef9e1421f4697a9953c949b3ee1387558b97c74e69ff87a66"
+    },
+    {
+      "file": "decor-assets/hd/sp_sundial.webp",
+      "bytes": 2836,
+      "sha256": "9124d8041adfba49352da5fbb5beb92f9004bc646b84609f9d23d5f5a3b3c341"
+    },
+    {
+      "file": "decor-assets/hd/sp_tea_set_tet_right.webp",
+      "bytes": 5682,
+      "sha256": "acd23e9f76c44aa7ce59821166e40e68eb93939a038a3f3760836db67e327e10"
+    },
+    {
+      "file": "decor-assets/hd/sp_tea_set_tet.webp",
+      "bytes": 5682,
+      "sha256": "7d1ab52afc213fa69c3e3ef5bfcaf3f6a8eececb6ed5536b922be97f35e59560"
+    },
+    {
+      "file": "decor-assets/hd/sp_urn_spring_right.webp",
+      "bytes": 2970,
+      "sha256": "fa063f5b969ef2ca52777bc6fd353be66feea2f3bec1b91931fe341e95778c6a"
+    },
+    {
+      "file": "decor-assets/hd/sp_urn_spring.webp",
+      "bytes": 2972,
+      "sha256": "f5ace218eeacddf6bfe42f0ece122eb5db1933b10aa03fbd8d3b0bb25273e344"
+    },
+    {
+      "file": "decor-assets/hd/sp_watermelon_right.webp",
+      "bytes": 2470,
+      "sha256": "6e03f9ae6b98453934cfc2bc1107125eeeedfbd18be78b2dc016293aa541ff47"
+    },
+    {
+      "file": "decor-assets/hd/sp_watermelon.webp",
+      "bytes": 2488,
+      "sha256": "9bc4f8eb4012ea06ad90f1eca6c7ded299439ef3d198fd17db9e6ce9d041a417"
+    },
+    {
+      "file": "decor-assets/hd/sp_well_wish_right.webp",
+      "bytes": 6970,
+      "sha256": "a9df79dc34b66ac3b181a2be9a537b3168285be3dc9fced4d1b80f0a0839f7b5"
+    },
+    {
+      "file": "decor-assets/hd/sp_well_wish.webp",
+      "bytes": 7094,
+      "sha256": "1096aaa3877ef4df3b33351a4d2a72e9a1a955ac533cd64c69fcf05c2e9f5b90"
+    },
+    {
+      "file": "decor-assets/hd/sp_wheel_planter_right.webp",
+      "bytes": 2924,
+      "sha256": "f15372c8792817fcde37b3fbc25f8fb3b9eb9df4c4943597cf4af8463971bd9a"
+    },
+    {
+      "file": "decor-assets/hd/sp_wheel_planter.webp",
+      "bytes": 2918,
+      "sha256": "4da4e284c0833bdde3849259fc4d2b89de359582f78af57dac786580edff55b9"
+    },
+    {
+      "file": "decor-assets/hd/starrice-1.webp",
+      "bytes": 258,
+      "sha256": "5e266093ca3f4890360b775a792205145dc0f7f228fd2da87cab19a50512963d"
+    },
+    {
+      "file": "decor-assets/hd/starrice-2.webp",
+      "bytes": 492,
+      "sha256": "7b60207ad36432f02f4f2a63cb90c571402ae33a9ebf6209eb7252fd5024e28d"
+    },
+    {
+      "file": "decor-assets/hd/starrice-3.webp",
+      "bytes": 954,
+      "sha256": "9e966f8943ce98e7e09478ac100c032adff583228211b74051773ac4197461a6"
+    },
+    {
+      "file": "decor-assets/hd/starrice-4.webp",
+      "bytes": 1560,
+      "sha256": "dc1b78f3b7be0ef4c695d999b9f3e62f48784cb33db2b58615d975d882063f8a"
+    },
+    {
       "file": "decor-assets/mystery/box.webp",
       "bytes": 4894,
       "sha256": "39130c439d1b8b63071d32a7b1edcf0c76fc71f683b1cb208eb510cb8583665f"
@@ -36160,11 +39010,11 @@
     }
   ],
   "totals": {
-    "converted": 2552,
-    "existingWebp": 2123,
-    "originalBytes": 39555281,
-    "webpBytes": 33779010,
-    "savedBytes": 5776271,
-    "savedPercent": 14.6
+    "converted": 2742,
+    "existingWebp": 2313,
+    "originalBytes": 40719178,
+    "webpBytes": 34802734,
+    "savedBytes": 5916444,
+    "savedPercent": 14.53
   }
 }

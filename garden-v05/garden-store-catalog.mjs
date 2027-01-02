@@ -1,6 +1,7 @@
 // Generated preview mirror of the local emulator catalog. Prices are provisional.
 import {EVENT_PRODUCTS,FESTIVAL_PRODUCTS,SPECIAL_PRODUCTS} from "./special-products.mjs?v=27.1.36";
 import {festivalStatus,vnDayKey} from "./garden-events.mjs?v=27.1.36";
+import {SPRING_OPENS,inSpring} from "./spring-products.mjs?v=27.1.36";
 import {TAN_SUC_LEVEL} from "./balance-data.mjs?v=27.1.36";
 import {PREMIUM_PRODUCTS} from "./premium-products.mjs?v=27.1.36";
 export const CATALOG_VERSION="garden-2026-11-28-orchard-overhaul";
@@ -426,6 +427,84 @@ export const STORE_CATALOG=Object.freeze([
     "cropId": "devilssnare",
     "label": "Hạt Bẫy Quỷ",
     "level": 450,
+    "price": 1,
+    "quantity": 3,
+    "dailyLimit": 1000,
+    "overflowMultiplier": 5,
+    "description": "Gói 3 hạt · gieo một hàng. Cần thêm 3 phần nước."
+  },
+  {
+    "id": "seed_cotton",
+    "kind": "seed",
+    "icon": "cotton",
+    "cropId": "cotton",
+    "label": "Hạt Bông mây",
+    "level": 500,
+    "price": 1,
+    "quantity": 3,
+    "dailyLimit": 1000,
+    "overflowMultiplier": 5,
+    "description": "Gói 3 hạt · gieo một hàng. Cần thêm 3 phần nước."
+  },
+  {
+    "id": "seed_starrice",
+    "kind": "seed",
+    "icon": "starrice",
+    "cropId": "starrice",
+    "label": "Hạt Lúa sao",
+    "level": 540,
+    "price": 1,
+    "quantity": 3,
+    "dailyLimit": 1000,
+    "overflowMultiplier": 5,
+    "description": "Gói 3 hạt · gieo một hàng. Cần thêm 3 phần nước."
+  },
+  {
+    "id": "seed_lotus",
+    "kind": "seed",
+    "icon": "lotus",
+    "cropId": "lotus",
+    "label": "Hạt Sen mây",
+    "level": 580,
+    "price": 1,
+    "quantity": 3,
+    "dailyLimit": 1000,
+    "overflowMultiplier": 5,
+    "description": "Gói 3 hạt · gieo một hàng. Cần thêm 3 phần nước."
+  },
+  {
+    "id": "seed_gourd",
+    "kind": "seed",
+    "icon": "gourd",
+    "cropId": "gourd",
+    "label": "Hạt Bầu hồ lô",
+    "level": 620,
+    "price": 1,
+    "quantity": 3,
+    "dailyLimit": 1000,
+    "overflowMultiplier": 5,
+    "description": "Gói 3 hạt · gieo một hàng. Cần thêm 3 phần nước."
+  },
+  {
+    "id": "seed_lingzhi",
+    "kind": "seed",
+    "icon": "lingzhi",
+    "cropId": "lingzhi",
+    "label": "Hạt Linh chi ngũ sắc",
+    "level": 660,
+    "price": 1,
+    "quantity": 3,
+    "dailyLimit": 1000,
+    "overflowMultiplier": 5,
+    "description": "Gói 3 hạt · gieo một hàng. Cần thêm 3 phần nước."
+  },
+  {
+    "id": "seed_peach",
+    "kind": "seed",
+    "icon": "peach",
+    "cropId": "peach",
+    "label": "Hạt Đào tiên",
+    "level": 700,
     "price": 1,
     "quantity": 3,
     "dailyLimit": 1000,
@@ -879,10 +958,11 @@ export const STORE_CATALOG=Object.freeze([
 // A seasonal item (`season`: festival id) is on sale only while that festival runs, at any level (server garden-wallet-catalog inSeason).
 // Noel pieces (season 'xmas'), any level too (owner 16/11/2026 «mở giới hạn cho ai cũng mua được»): owner 15/11/2026 «đưa toàn bộ đồ noel lên store lễ hội» —
 // on sale with the Noel hearth until 31/12: 2026 from 06/11, later years from 01/12 (server garden-xmas-core inXmasSeason).
+// Spring pieces (season 'spring', «Mùa xuân 2027»), any level: owner 02/01/2027, 25/01–30/04/2027 (server garden-spring-rows inSpringSeason).
 const xmasOpens=dayKey=>dayKey.startsWith('2026-')?'2026-11-06':`${dayKey.slice(0,4)}-12-01`;
-export const inSeason=(item,dayKey=vnDayKey(),nowMs=Date.now())=>item.season==='xmas'?dayKey>=xmasOpens(dayKey):!item.season||festivalStatus(dayKey,'',nowMs).active?.id===item.season;
+export const inSeason=(item,dayKey=vnDayKey(),nowMs=Date.now())=>item.season==='xmas'?dayKey>=xmasOpens(dayKey):item.season==='spring'?inSpring(dayKey):!item.season||festivalStatus(dayKey,'',nowMs).active?.id===item.season;
 // The first day (YYYY-MM-DD) a seasonal item goes on sale again.
-export const seasonOpens=(item,dayKey=vnDayKey())=>{if(item.season==='xmas')return xmasOpens(dayKey);let d=dayKey;for(let i=0;i<6;i++){const n=festivalStatus(d).next;if(n.id===item.season)return n.start;d=n.start;}return null;};
+export const seasonOpens=(item,dayKey=vnDayKey())=>{if(item.season==='xmas')return xmasOpens(dayKey);if(item.season==='spring')return dayKey<SPRING_OPENS?SPRING_OPENS:null;let d=dayKey;for(let i=0;i<6;i++){const n=festivalStatus(d).next;if(n.id===item.season)return n.start;d=n.start;}return null;};
 // Why an item cannot be bought yet ('' when it can): out of season (seasonal items ignore the level), else below its level.
 export const storeLock=(item,level,dayKey=vnDayKey())=>{
  if(item.season&&!inSeason(item,dayKey)){const d=seasonOpens(item,dayKey);return d?`Mở bán ${d.slice(8)}/${d.slice(5,7)}`:'Ngoài mùa lễ hội';}
