@@ -73,9 +73,11 @@ export function normalizeAtmosphereMode(value) {
 
 // Canvas tints that must also lie on the surface behind the canvas, or its edge shows as a rectangle (portrait, zoomed out).
 export const WINTER_NIGHT_TINT = 'rgba(62,59,112,.18)';
+// Moonlight over the spring sky: thinner and bluer than the plain night; the night tile is painted for exactly this tint (TINT in bien-may/nui.cjs).
+export const SPRING_NIGHT_TINT = 'rgba(14, 26, 96, 0.34)';
 /** Top first, the order the canvas paints them last to first: event, winter night, weather, time of day. */
-export function backdropTints({atmosphere, weather, eventTint = null, winter = false}) {
-  return [eventTint, winter && atmosphere === 'night' ? WINTER_NIGHT_TINT : null, weatherConfig(weather).tint, atmosphereConfig(atmosphere).tint].map((tint) => tint || 'transparent');
+export function backdropTints({atmosphere, weather, eventTint = null, winter = false, spring = false}) {
+  return [eventTint, winter && atmosphere === 'night' ? WINTER_NIGHT_TINT : null, weatherConfig(weather).tint, spring && atmosphere === 'night' ? `var(--spring-night,${SPRING_NIGHT_TINT})` : atmosphereConfig(atmosphere).tint].map((tint) => tint || 'transparent');
 }
 
 export function atmosphereConfig(mode) {
@@ -303,7 +305,7 @@ export function drawWeatherOverlay(ctx, width, height, { weatherMode = 'clear', 
 }
 
 // effects false (graphics «Nhẹ»): the night tint only; no glows, fireflies or falling weather.
-export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weatherMode = 'clear', clock = 0, objects = [], stageBounds = null, effects = true } = {}) {
+export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weatherMode = 'clear', clock = 0, objects = [], stageBounds = null, effects = true, spring = false } = {}) {
   const cfg = atmosphereConfig(mode);
   const wCfg = weatherConfig(weatherMode);
   let lightCount = 0;
@@ -311,9 +313,13 @@ export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weathe
 
   if (ctx && cfg.id !== 'day') {
     ctx.save?.();
-    if (cfg.tint) {
-      ctx.fillStyle = cfg.tint;
+    const moonlit = spring && cfg.id === 'night', tint = moonlit ? SPRING_NIGHT_TINT : cfg.tint;
+    if (tint) {
+      ctx.fillStyle = tint;
+      // The moon's disc is a hole in the ground picture (garden-spring.mjs): tint what is painted, leave the hole open.
+      if (moonlit) ctx.globalCompositeOperation = 'source-atop';
       ctx.fillRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'source-over';
     }
 
     const lights = effects ? collectLightSources(objects) : [];

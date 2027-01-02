@@ -1,5 +1,5 @@
 import {wizardTargets} from "./wizard-scenery.mjs?v=27.1.36";
-export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onPick,onTap,getSelectedPlot,notify,getDragTarget}) {
+export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onPick,onTap,getSelectedPlot,notify,getDragTarget,skyRoom=()=>0}) {
  const camera={x:0,y:0,scale:1},pointers=new Map();let gesture=null,previousSize=null,frameFirstPlot=false,frameOverview=false;
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
  let fitScale=.05;
@@ -22,6 +22,7 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   const {bounds:ob,left,right,top,bottom}=overviewFrame();
   camera.scale=clamp(camera.scale,fitScale,2.4);
   const b=getRenderer()?.growthBounds?.()??{left:0,top:0,right:map.width,bottom:map.height};
+  const sky=skyRoom()*camera.scale; // page sky shown above the map, in map px (the spring moon)
   if(frameOverview||camera.scale<=fitScale+1e-4){
    camera.scale=fitScale;
    camera.x=(left+right)/2-(ob.left+ob.right)/2*camera.scale;
@@ -30,14 +31,14 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
    const cx=(left+right)/2-(b.left+b.right)/2*camera.scale;
    const cy=(top+bottom)/2-(b.top+b.bottom)/2*camera.scale;
    const minX=Math.min(cx,w-b.right*camera.scale-24),maxX=Math.max(cx,24-b.left*camera.scale);
-   const minY=Math.min(cy,bottom-b.bottom*camera.scale-12),maxY=Math.max(cy,top-b.top*camera.scale+12);
+   const minY=Math.min(cy,bottom-b.bottom*camera.scale-12),maxY=Math.max(cy,top-b.top*camera.scale+12)+sky;
    camera.x=clamp(camera.x,minX,maxX);
    camera.y=clamp(camera.y,minY,maxY);
   }
   if(map.width*camera.scale>=w-1)camera.x=clamp(camera.x,w-map.width*camera.scale,0);
   // Owner 13/11/2026: the map's edges may come out from under the HUD and the dock (pet dock, store tray), so a pen or
   // plot at the edge can always be dragged into the open part of the screen; past the map the forest backdrop shows.
-  if(map.height*camera.scale>=(bottom-top)-1)camera.y=clamp(camera.y,bottom-map.height*camera.scale,top);
+  if(map.height*camera.scale>=(bottom-top)-1)camera.y=clamp(camera.y,bottom-map.height*camera.scale,top+sky);
   canvas.style.transform=`translate(${camera.x}px,${camera.y}px) scale(${camera.scale})`;
   viewport.style.setProperty("--forest-scale",camera.scale);
   viewport.style.setProperty("--forest-x",camera.x+"px");

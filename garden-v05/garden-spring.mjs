@@ -5,6 +5,21 @@ export const SPRING_FILES=Object.freeze(['nen_troi','may_chan','cloud_long','clo
 // One painted 2560x1440 page tile, seamless on all four sides; built by bien-may/nui.cjs in the spring art folder.
 export const SPRING_TILE=dir+'nen_troi.png';
 export const SPRING_SKY='#bed9ef';
+// Moonlit night: the same pictures in the night palette, and the moon itself.
+const NIGHT_SKY='#34457f',MOON=dir+'trang.png',MOON_BED=dir+'trang_nen.png',GLOW=dir+'den.png',DEM=new Set(['nen_troi','may_chan','cloud_long','cloud_round'].map(id=>dir+id+'.png'));
+export const nightFile=file=>DEM.has(file)?file.replace('.png','_dem.png'):file;
+export const springFiles=night=>night?[...SPRING_FILES.map(nightFile),MOON,MOON_BED,GLOW]:SPRING_FILES;
+export const skyColor=night=>night?NIGHT_SKY:SPRING_SKY;
+// The great moon stands over the hut, its top above the map's edge: a page layer shows it whole behind the canvas, and its
+// disc is a hole in the ground picture. So hut and fence stand in front of it and the night tint never dulls it. Halo and
+// clouds inside the map are baked into the sky (MOON_BED); each frame also slides the moon under the hole, for the postcards.
+const MOON_AT=[984,118],MOON_R=150;
+export const moonBox=image=>{const img=image(MOON);return {src:img.src,x:MOON_AT[0]-img.width/2,y:MOON_AT[1]-img.height/2,w:img.width,h:img.height};};
+function openMoon(c,image){
+ const img=image(MOON_BED),[x,y]=MOON_AT;c.drawImage(img,x-img.width/2,y-img.height/2);
+ for(let dy=1-MOON_R;dy<MOON_R-1;dy++){const half=Math.floor(Math.sqrt((MOON_R-1)**2-(dy+.5)**2));c.clearRect(x-half,y+dy,half*2,1);}
+}
+export function drawMoon(c,image){const img=image(MOON);c.save();c.globalCompositeOperation='destination-over';c.drawImage(img,MOON_AT[0]-img.width/2,MOON_AT[1]-img.height/2);c.restore();}
 const hash=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263);h=Math.imul(h^h>>>13,1274126177);return (h^h>>>16)>>>0;};
 
 export function drawBits(c,bits){for(const [img,x,y,flip] of bits){if(flip){c.save();c.translate(x+img.width,y);c.scale(-1,1);c.drawImage(img,0,0);c.restore();}else c.drawImage(img,x,y);}}
@@ -33,7 +48,8 @@ const pack=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),rock=ROCK.map(pack),le
 let brink=null,foot=null,falls=[];
 
 // The farm as a floating island: a grassy rim, then a craggy underside that deepens toward the middle, with falls and cloud.
-export function drawRim(c,points,image,W,H,make){
+export function drawRim(c,points,image,W,H,make,night=false){
+ if(night)openMoon(c,image);
  brink=new Int32Array(W);foot=new Int32Array(W);falls=[];
  crisp(c,W,H,make,c=>{
   const shape=(dy,grow,color)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y+dy):c.moveTo(x,y+dy));c.closePath();c.fillStyle=c.strokeStyle=color;c.lineWidth=grow*2;c.lineJoin='round';c.stroke();c.fill();};
@@ -122,10 +138,18 @@ function ridgePuffs(trail,image,W){
  const join=trail.find(([x])=>x<0||x>W),img=image(dir+'cloud_long.png');if(join&&img)for(const dx of [-96,96,0])bits.push([img,Math.round((join[0]<0?0:W)+dx-img.width/2),join[1]+(dx?60:72)-img.height,false]);
  return bits;
 }
-// The gate across the path and a stone lantern every few steps, standing on the ridge.
+// A stone lantern every few steps along the path: [left, top] of each.
+const LAMP=[45,85];
+export function lampSpots(trail,first,W){
+ const out=[];let last=first?trail[first]:[1e9,0];
+ for(const [x,y] of trail.slice(first)){if(x<40||x>W-40||Math.hypot(x-last[0],y-last[1])<210)continue;last=[x,y];out.push([Math.round(x-LAMP[0]/2),Math.round(y-26-LAMP[1])]);}
+ return out;
+}
+// The gate across the path and its lanterns, standing on the ridge.
 export function drawShrine(c,trail,image,first=10){
- const lamp=image(dir+'toro.png'),gate=image(dir+'torii.png');
- const bits=[];let last=first?trail[first]:[1e9,0];for(const [x,y] of trail.slice(first)){if(x<40||x>c.canvas.width-40||Math.hypot(x-last[0],y-last[1])<210)continue;last=[x,y];bits.push([lamp,Math.round(x-lamp.width/2),Math.round(y-36-lamp.height+10),false]);}
+ const lamp=image(dir+'toro.png'),gate=image(dir+'torii.png'),bits=lampSpots(trail,first,c.canvas.width).map(([x,y])=>[lamp,x,y,false]);
  if(first){const [x,y]=trail[first];bits.push([gate,Math.round(x-gate.width*.47),Math.round(y-gate.height*.9+8),false]);}
  drawBits(c,bits);
 }
+// Their light at night, drawn over the night tint.
+export function drawLamps(c,image,spots){const img=image(GLOW);for(const [x,y] of spots)c.drawImage(img,x+22-75,y+34-58);}

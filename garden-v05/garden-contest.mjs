@@ -135,6 +135,8 @@ export async function captureView(viewport,world,frame=null){
   const [west,forest]=await Promise.all(urls.slice(-2).map(loadImage));
   if(forest)for(let y=cr.top-Math.ceil((cr.top-vr.top)/cr.height)*cr.height;y<vr.bottom;y+=cr.height)for(let l=cr.left-Math.ceil((cr.left-vr.left)/cr.width)*cr.width;l<vr.right;l+=cr.width)x.drawImage(forest,l,y,cr.width,cr.height);
   if(west)x.drawImage(west,cr.left-cr.width,cr.top,cr.width,cr.height);
+  // The spring moon is its own page layer, just above the two tiles (scene-renderer publishBackdrop).
+  if(urls.length>2){const moon=await loadImage(urls.at(-3)),at=key=>st[key].split(',').at(-3).trim().split(' ').map(parseFloat),[l,t]=at('backgroundPosition'),[w,h]=at('backgroundSize');if(moon)x.drawImage(moon,vr.left+l,vr.top+t,w,h);}
  }
  for(const [,tint] of [...st.backgroundImage.matchAll(/linear-gradient\((rgba?\([^)]*\)|[^,)]+)/g)].reverse()){x.fillStyle=tint;x.fillRect(vr.left,vr.top,vr.width,vr.height);}
  x.drawImage(world,cr.left,cr.top,cr.width,cr.height);
