@@ -85,15 +85,15 @@ function stamp(ctx,x,y,r,color){
  ctx.fillStyle=color;
  for(let dy=-r*.45;dy<=r*.45;dy+=2){const half=Math.sqrt(Math.max(0,1-(dy/(r*.5))**2))*r;ctx.fillRect(Math.round(x-half),Math.round(y+dy),Math.ceil(half*2),2);}
 }
-export function drawExitTrail(ctx,trail,{sign=false,signImage=null,taperEnd=false,edge='#24483f'}={}){
+export function drawExitTrail(ctx,trail,{sign=false,signImage=null,taperEnd=false,edge='#24483f',bank='#5d6046',dirt='#777044',pebbles=['#b49a66','#5d6046']}={}){
  ctx.save();ctx.globalAlpha=1;
  const weight=i=>taperEnd&&i>trail.length*.6?Math.max(.32,1-(i-trail.length*.6)/(trail.length*.4)*.68):1;
  for(let i=0;i<trail.length;i++){const [x,y]=trail[i];stamp(ctx,x,y,31*weight(i),edge);}
- for(let i=0;i<trail.length;i++){const [x,y]=trail[i];stamp(ctx,x,y,24*weight(i),'#5d6046');}
+ for(let i=0;i<trail.length;i++){const [x,y]=trail[i];stamp(ctx,x,y,24*weight(i),bank);}
  for(let i=0;i<trail.length;i++){
-  const [x,y]=trail[i],w=weight(i);stamp(ctx,x,y,(16+Math.sin(i*.23)*2)*w,'#777044');
-  if(i%4===0&&densityOf(ctx)>1){const d=densityOf(ctx),sx=x+Math.sin(i*3)*12*w,sy=y+Math.cos(i)*5*w,p=1/d,c=i%8?'#b49a66':'#5d6046';fillAt(ctx,sx+p,sy,4-2*p,2,c,d);fillAt(ctx,sx,sy+p,4,2-2*p,c,d);fillAt(ctx,sx+p,sy+2-p,4-2*p,p,'#4a3c2c',d);}
-  else if(i%4===0){ctx.fillStyle=i%8?'#b49a66':'#5d6046';ctx.fillRect(Math.round(x+Math.sin(i*3)*12*w),Math.round(y+Math.cos(i)*5*w),4,2);}
+  const [x,y]=trail[i],w=weight(i);stamp(ctx,x,y,(16+Math.sin(i*.23)*2)*w,dirt);
+  if(i%4===0&&densityOf(ctx)>1){const d=densityOf(ctx),sx=x+Math.sin(i*3)*12*w,sy=y+Math.cos(i)*5*w,p=1/d,c=pebbles[i%8?0:1];fillAt(ctx,sx+p,sy,4-2*p,2,c,d);fillAt(ctx,sx,sy+p,4,2-2*p,c,d);fillAt(ctx,sx+p,sy+2-p,4-2*p,p,'#4a3c2c',d);}
+  else if(i%4===0){ctx.fillStyle=pebbles[i%8?0:1];ctx.fillRect(Math.round(x+Math.sin(i*3)*12*w),Math.round(y+Math.cos(i)*5*w),4,2);}
  }
  if(sign&&trail.length>42){
   if(!signImage)throw Error('Farm sign sprite is required');

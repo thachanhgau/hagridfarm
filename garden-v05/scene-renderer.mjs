@@ -830,11 +830,12 @@ export async function createGarden(canvas, options = {}) {
   function rebuildBoundaryFence(stage) {
     const baked = resolution.layer() > 1;
     boundaryFence = createBoundaryFence(map, stageBoundary(stage, {fence: true}), fenceOpenings(stage)).map((piece) => {
-      const left = Math.floor(Math.min(piece.a[0], piece.b[0]) - (piece.gate?40:6));
-      const top = Math.floor(Math.min(piece.a[1], piece.b[1]) - (piece.gate?80:51));
-      const [layer, brush] = denseLayer(Math.ceil(Math.abs(piece.a[0] - piece.b[0])) + (piece.gate?80:14), Math.ceil(Math.abs(piece.a[1] - piece.b[1])) + (piece.gate?108:58));
+      const [padX, padY, extraX, extraY] = springArt ? spring.fenceBox(piece) : piece.gate ? [40, 80, 80, 108] : [6, 51, 14, 58];
+      const left = Math.floor(Math.min(piece.a[0], piece.b[0]) - padX);
+      const top = Math.floor(Math.min(piece.a[1], piece.b[1]) - padY);
+      const [layer, brush] = denseLayer(Math.ceil(Math.abs(piece.a[0] - piece.b[0])) + extraX, Math.ceil(Math.abs(piece.a[1] - piece.b[1])) + extraY);
       const local = {...piece, a: [piece.a[0] - left, piece.a[1] - top], b: [piece.b[0] - left, piece.b[1] - top]};
-      drawBoundaryFence(brush, local, springArt ? '#5f7d42' : undefined);
+      if (springArt) spring.drawFence(brush, local, imageFor); else drawBoundaryFence(brush, local);
       // HD: snow and garland rope step per device pixel, too many rects for every frame, so they live in the layer.
       if (baked) drawSeasonalFence(brush, local, activeWeather, activeEvent, 0, 'static');
       return {...piece, layer, left, top, baked};
@@ -1012,7 +1013,7 @@ export async function createGarden(canvas, options = {}) {
     springSky=springImage(spring.SPRING_TILE);
     const ridge=[[map.width+32,seamY],...backgroundTrail];
     back.drawImage(springSky,0,0);westBack.drawImage(springSky,0,0);
-    spring.drawRidge(westBack,ridge,springImage,map.width,map.height,sheet);drawExitTrail(westBack,ridge,{taperEnd:true,edge:'#7c9a4c'});spring.drawShrine(westBack,backgroundTrail,imageFor,0);
+    spring.drawRidge(westBack,ridge,springImage,map.width,map.height,sheet);drawExitTrail(westBack,ridge,{taperEnd:true,...spring.SPRING_TRAIL});spring.drawShrine(westBack,backgroundTrail,imageFor,0);
     // The night tiles carry their own tint (publishBackdrop clears the page's), so the lanterns on them burn as bright as those on the map.
     if(springNight){for(const brush of [back,westBack]){brush.fillStyle=SPRING_NIGHT_TINT;brush.fillRect(0,0,map.width,map.height);}spring.drawLamps(westBack,imageFor,spring.lampSpots(backgroundTrail,0,map.width));}
   }
@@ -1159,11 +1160,11 @@ export async function createGarden(canvas, options = {}) {
       cachedContext.fillStyle = '#142620';
       cachedContext.fillRect(0, 0, map.width, map.height);
     }
+    const springRoad=springArt&&map.layoutMap==='l'&&stage?.bottom===33.5?Number(new URLSearchParams(location.search).get('duong'))||0:0; // trial: ?duong=1|2|3
     clipToStage(cachedContext, stage, map, () => {
       drawNaturalMeadow(cachedContext, pondMeadowMap(map,stage), {grid: withGrid, grassImage: imageFor(grassTile.file)});
       cachedContext.save();cachedContext.fillStyle=springArt?'rgba(206,232,120,.3)':'rgba(15,40,38,.14)';cachedContext.fillRect(0,0,map.width,map.height);cachedContext.restore();
-      const road=springArt&&map.layoutMap==='l'&&stage?.bottom===33.5?Number(new URLSearchParams(location.search).get('duong'))||0:0; // trial: ?duong=1|2|3
-      if(road)spring.drawRoad(cachedContext,map,spring.SPRING_ROAD,sheet,road);
+      if(springRoad)spring.drawRoad(cachedContext,map,spring.SPRING_ROAD,sheet,springRoad);
       else drawGardenPathDetails(cachedContext,{...map,stageBottom:stage?.bottom,pondPath:Boolean(stage?.pond),edgePath:stage?.id===8});
       if (withForest) drawMeadowDetails(cachedContext, {...map, stageBottom: stage?.bottom}, [...map.plots.map(p=>plotPhysicalBounds(p)), ...decorationPlacements(map), ...keepsakePlacements(map)], (x,y,index) => {
         const frame=items.get(index%2?'clover':'daisy')?.frames?.[3] ?? items.get('daisy')?.frames?.[3];
@@ -1186,8 +1187,9 @@ export async function createGarden(canvas, options = {}) {
       const fence=createBoundaryFence(map,stageBoundary(stage,{fence:true}),fenceOpenings(stage)),gate=fence.find(piece=>piece.gate);
       const trail=forestExitTrail(map,gate?.cellA[1]??stage.bottom);
       if(springArt)spring.drawRidge(cachedContext,[...trail,[-32,seamY]],springImage,map.width,map.height,sheet,farmSignShown?exitSignFrame(trail):null);
-      drawExitTrail(cachedContext,[...trail,[-32,seamY]],{sign:farmSignShown,signImage:imageFor(FARM_SIGN_ART.file),...(springArt&&{edge:'#7c9a4c'})});
-      if(springArt)spring.drawShrine(cachedContext,trail,imageFor);
+      drawExitTrail(cachedContext,[...trail,[-32,seamY]],{sign:farmSignShown&&!springArt,signImage:imageFor(FARM_SIGN_ART.file),...(springArt&&spring.SPRING_TRAIL)});
+      if(springArt&&farmSignShown)spring.drawSign(cachedContext,exitSignFrame(trail),imageFor);
+      if(springArt){if(springRoad){spring.drawRoad(cachedContext,map,spring.GATE_ROAD,sheet,springRoad);spring.drawRoad(cachedContext,map,spring.GATE_STEP,sheet,4);}spring.drawShrine(cachedContext,trail,imageFor);}
       drawForestLayer(cachedContext,trail,stage);
       if(!springArt){if(stage.pond)drawMeadowEdge(cachedContext);drawFutureGrovesLayer(cachedContext,stage,trail);}
     }

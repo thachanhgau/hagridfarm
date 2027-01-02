@@ -1,7 +1,7 @@
 // Spring sky (trial, 02/01/2027): the farm is an island floating on a sea of clouds, snow peaks and cherry hills rising out of it.
 // Imported only when spring is on; the renderer bakes it into the ground and the page backdrop, so a frame only adds petals.
 const dir='environment/spring/';
-export const SPRING_FILES=Object.freeze(['nen_troi','may_chan','cloud_long','cloud_round','torii','toro','crane_up','crane_down'].map(id=>dir+id+'.png'));
+export const SPRING_FILES=Object.freeze(['nen_troi','may_chan','cloud_long','cloud_round','torii','toro','bang_ten','crane_up','crane_down'].map(id=>dir+id+'.png'));
 // One painted 2560x1440 page tile, seamless on all four sides; built by bien-may/nui.cjs in the spring art folder.
 export const SPRING_TILE=dir+'nen_troi.png';
 export const SPRING_SKY='#bed9ef';
@@ -108,8 +108,15 @@ export function drawSky(c,image,W,clock){
 const ROAD={stone:['#5f5a58','#857f76','#a59d8b','#c2b99f','#dcd5bd'],brick:['#6e3b34','#94503f','#b4654a','#cb7f5b','#e0a077'],moss:['#4d6a35','#6b8a40'],sand:['#b7a582','#cdbd97','#ddd0ac','#ebe1c4']};
 const TONE=Object.fromEntries(Object.entries(ROAD).map(([k,v])=>[k,v.map(pack)]));
 export const SPRING_ROAD=[[[0,5],[0,14]],[[0,14],[28,14]],[[28,2],[28,24]],[[4,24],[28,24]],[[16,33.5],[16,24]]];
+// Pale gravel for the path along the ridge.
+export const SPRING_TRAIL={edge:'#7c9a4c',bank:'#b7a582',dirt:'#ddd0ac',pebbles:['#b7a582','#ebe1c4']};
+// It stops under the gate at a stone step; the gravel path starts on the other side.
+export const GATE_ROAD=[[[16,32.4],[16,32.9]]],GATE_STEP=[[[15.35,33.5],[16.65,33.5]]];
 export function drawRoad(c,map,segments,make,kind=1){
- const W=map.width,H=map.height,ox=map.origin.x,oy=map.origin.y,sheet=make(W,H),s=sheet.getContext('2d',{willReadFrequently:true}),im=s.createImageData(W,H),d=im.data;
+ const boxes=segments.map(([[a,b],[e,f]])=>[Math.min(a,e)-.8,Math.max(a,e)+.8,Math.min(b,f)-.8,Math.max(b,f)+.8]),low=(size,v)=>Math.max(0,Math.min(size,Math.floor(v))),{x:mx,y:my}=map.origin;
+ const X=low(map.width,mx+Math.min(...boxes.map(([c0,,,r1])=>c0-r1))*32),Y=low(map.height,my+Math.min(...boxes.map(([c0,,r0])=>c0+r0))*16);
+ const W=low(map.width,mx+Math.max(...boxes.map(([,c1,r0])=>c1-r0))*32+1)-X,H=low(map.height,my+Math.max(...boxes.map(([,c1,,r1])=>c1+r1))*16+1)-Y;if(W<1||H<1)return;
+ const ox=mx-X,oy=my-Y,sheet=make(W,H),s=sheet.getContext('2d',{willReadFrequently:true}),im=s.createImageData(W,H),d=im.data;
  // what lies at a point: [stone id, ramp, base tone] or null for grass; id 0 = joint or bed
  const lane=(u,v)=>{let best=null;for(const [[a,b],[e,f]] of segments){const along=b===f,x=along?u:v,y=along?v:u,lo=Math.min(along?a:b,along?e:f)-.5,hi=Math.max(along?a:b,along?e:f)+.5,m=y-(along?b:a);if(x<lo||x>hi||Math.abs(m)>.72)continue;if(!best||Math.abs(m)<Math.abs(best[1]))best=[x,m,along];}return best;};
  const near=(u,v,step,seed,jit)=>{const i=Math.floor(u/step),j=Math.floor(v/step);let a=[9,0,0,0],b=9;for(let p=i-1;p<=i+1;p++)for(let q=j-1;q<=j+1;q++){const h=hash(p*7+seed,q*13+seed),x=(p+.5+((h&255)/255-.5)*jit)*step,y=(q+.5+((h>>>8&255)/255-.5)*jit)*step,r=Math.hypot(u-x,v-y);if(r<a[0]){b=a[0];a=[r,x,y,h];}else if(r<b)b=r;}return [...a,b-a[0]];};
@@ -120,17 +127,19 @@ export function drawRoad(c,map,segments,make,kind=1){
   :kind===3?(u,v)=>{const l=lane(u,v);if(!l)return null;const e=flag(u,v,.2,41,.53);if(e&&Math.abs(l[1])>.34)return [e[0],e[1],e[0]?'stone':'moss',e[0]?2+e[1]%2:0];if(!e||Math.abs(l[1])>.44)return null;
    const k=Math.round(l[0]/.62),h=hash(k,l[2]?7:8),dx=l[0]-k*.62,dy=l[1]-((k&1)-.5)*.14,r=Math.hypot(dx/.25,dy/.22);if(r<1)return [1+h%1e6,h,'stone',2+h%2];if(r<1.16)return [0,h,'sand',0];
    return [0,h,'sand',-1];}
+  :kind===4?(u,v)=>{const l=lane(u,v);if(!l||Math.abs(l[1])>.34)return null;const k=Math.floor((l[0]-.1)/.58),h=hash(k,61);return [1+h%1e6,h,'stone',2+h%2];}
   :(u,v)=>{const e=flag(u,v,.34,23,.46);return e&&(e[0]?[e[0],e[1],'stone',1+(e[1]>>>4)%3]:[0,e[1],'moss',-1]);};
  const ids=new Int32Array(W*H).fill(-1),put=(k,rgb)=>{const i=k*4;d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];d[i+3]=255;},info=new Map();
- for(const [[a,b],[e,f]] of segments){const xs=[a,e],ys=[b,f],c0=Math.min(...xs)-.8,c1=Math.max(...xs)+.8,r0=Math.min(...ys)-.8,r1=Math.max(...ys)+.8;
-  for(let y=Math.max(0,Math.floor(oy+(c0+r0)*16));y<=Math.min(H-1,oy+(c1+r1)*16);y++)for(let x=Math.max(0,Math.floor(ox+(c0-r1)*32));x<=Math.min(W-1,ox+(c1-r0)*32);x++){
-   const k=y*W+x;if(ids[k]!==-1)continue;const p=(x+.5-ox)/32,q=(y+.5-oy)/16,u=(q+p)/2,v=(q-p)/2;if(u<c0||u>c1||v<r0||v>r1)continue;
+ for(const [c0,c1,r0,r1] of boxes)for(let y=Math.max(0,Math.floor(oy+(c0+r0)*16));y<=Math.min(H-1,oy+(c1+r1)*16);y++){
+  const q=(y+.5-oy)/16,p0=Math.max(2*c0-q,q-2*r1),p1=Math.min(2*c1-q,q-2*r0);
+  for(let x=Math.max(0,Math.ceil(ox+p0*32-.5));x<=Math.min(W-1,ox+p1*32-.5);x++){
+   const k=y*W+x;if(ids[k]!==-1)continue;const p=(x+.5-ox)/32,u=(q+p)/2,v=(q-p)/2;
    const t=look(u,v);if(!t)continue;ids[k]=t[0];if(t[0]){info.set(t[0],t);continue;}
    const n=hash(x,y)%17,ramp=TONE[t[2]];put(k,t[3]>=0?ramp[t[3]]:t[2]==='sand'?ramp[n<2?0:n<5?1:n<15?2:3]:ramp[n<12?0:1]);}}
  for(let k=W;k<ids.length-W;k++){const id=ids[k];if(id<=0)continue;const [,h,name,base]=info.get(id),ramp=TONE[name],x=k%W,y=(k-x)/W;
   const up=ids[k-W]!==id,down=ids[k+W]!==id,right=ids[k+1]!==id,left=ids[k-1]!==id,n=hash(x>>1,y)%19;
-  put(k,down||right&&kind===2?TONE[name][0]:up||left?ramp[Math.min(4,base+1)]:ramp[n===0?Math.max(1,base-1):n===1?Math.min(4,base+1):base]);}
- s.putImageData(im,0,0);c.drawImage(sheet,0,0,W,H);sheet.width=sheet.height=0;
+  put(k,down||right&&kind%2===0?TONE[name][0]:up||left?ramp[Math.min(4,base+1)]:ramp[n===0?Math.max(1,base-1):n===1?Math.min(4,base+1):base]);}
+ s.putImageData(im,0,0);c.drawImage(sheet,X,Y,W,H);sheet.width=sheet.height=0;
 }
 
 // Petals lying on the grass: small drifts, baked into the ground.
@@ -240,6 +249,8 @@ function ridgePuffs(trail,image,W){
  const join=trail.find(([x])=>x<0||x>W),img=image(dir+'cloud_long.png');if(join&&img)for(const dx of [-96,96,0])bits.push([img,Math.round((join[0]<0?0:W)+dx-img.width/2),join[1]+(dx?60:72)-img.height,false]);
  return bits;
 }
+// The name sign stands where the wooden one does in other seasons; its lettering is part of the picture.
+export function drawSign(c,frame,image){const img=image(dir+'bang_ten.png');c.drawImage(img,frame.left+40,frame.bottom-16-img.height);}
 // A stone lantern every few steps along the path: [left, top] of each.
 const LAMP=[45,85];
 export function lampSpots(trail,first,W){
@@ -247,11 +258,35 @@ export function lampSpots(trail,first,W){
  for(const [x,y] of trail.slice(first)){if(x<40||x>W-40||Math.hypot(x-last[0],y-last[1])<210)continue;last=[x,y];out.push([Math.round(x-LAMP[0]/2),Math.round(y-26-LAMP[1])]);}
  return out;
 }
-// The gate across the path and its lanterns, standing on the ridge.
+// The spring fence and the red gate. [left, top, extra width, extra height] of a piece's own layer:
+export const fenceBox=piece=>piece.gate?[40,190,96,200]:[20,60,40,74];
+const INK='#231f2e',RED=['#6e2638','#a93440','#d94f4a','#f08a6a'];
+// An azalea at the foot of a post: three leafy clumps lit from the upper left, big blossoms on top.
+function azalea(c,x,y,flip){
+ const R=(dx,dy,w,h,col)=>{c.fillStyle=col;c.fillRect(flip?x-dx-w:x+dx,y+dy,w,h);},ball=(cx,cy,r,col)=>{for(let dy=-r;dy<=r;dy++){const half=Math.round(Math.sqrt(r*r+r-dy*dy));R(cx-half,cy+dy,half*2+1,1,col);}},clumps=[[-9,-6,6],[9,-5,5],[0,-10,8]];
+ for(const [dx,dy,r] of clumps)ball(dx,dy,r+1,INK);
+ for(const [dx,dy,r] of clumps){ball(dx,dy,r,'#3a4a22');ball(dx-1,dy-1,r-1,'#5f6e2c');ball(dx-2,dy-2,r-3,'#8a9a3a');}
+ for(const [dx,dy] of [[-13,-8],[-7,-5],[-4,-14],[2,-17],[1,-9],[6,-12],[10,-7],[-9,-11],[-1,-4]]){R(dx,dy+1,5,3,'#9c4c74');R(dx+1,dy,3,5,'#9c4c74');R(dx,dy+1,4,2,'#dc86a4');R(dx+1,dy,2,4,'#dc86a4');R(dx+1,dy+1,2,1,'#f6becb');}
+}
+export function drawFence(c,piece,image){
+ const turn=piece.a[0]>piece.b[0],[a,b]=turn?[piece.b,piece.a]:[piece.a,piece.b],[from,to]=turn?[piece.cellB,piece.cellA]:[piece.cellA,piece.cellB];
+ const [x0,y0]=a.map(Math.round),[x1,y1]=b.map(Math.round),s=(y1-y0)/(x1-x0),at=x=>Math.floor(y0+(x-x0)*s),R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h);};
+ // Both legs of the painted gate stand on the two fence ends, so the fence has no post of its own there.
+ if(piece.gate){c.drawImage(image(dir+'torii.png'),x0-36,y0-176);return;}
+ const leg=([col,row])=>row>0&&(Math.abs(col-14.5)<.01||Math.abs(col-17.5)<.01),start=leg(from)?x0+13:x0;
+ for(let x=start;x<=x1;x++)R(x,at(x)-1,1,5,'#5f7d42');
+ for(const h of [28,13])for(let x=start;x<=x1;x++)[INK,RED[3],RED[2],RED[1],RED[0],INK].forEach((col,k)=>R(x,at(x)-h+k,1,1,col));
+ for(let x=x0+10;x<x1-7;x+=10)if(x>start+2){const y=at(x);R(x-1,y-22,5,9,INK);R(x,y-22,3,9,RED[1]);R(x,y-22,1,9,RED[2]);}
+ for(const [x,cell] of [[x0,from],[x1,to]])if(!leg(cell)){const y=at(x);
+  R(x-4,y-36,8,38,INK);R(x-3,y-36,6,37,RED[1]);R(x-3,y-36,2,37,RED[2]);R(x+1,y-36,2,37,RED[0]);
+  R(x-4,y-5,8,7,INK);R(x-3,y-4,6,5,'#687486');R(x-3,y-4,3,2,'#a6b1ae');
+  R(x-5,y-41,10,6,INK);R(x-4,y-40,8,3,'#41465c');R(x-4,y-40,7,1,'#687486');}
+ if(piece.lantern&&!leg(from)){const y=at(x0)-41;R(x0-6,y-11,12,12,INK);R(x0-4,y-9,8,8,'#e7ae73');R(x0-3,y-9,3,7,'#f5d69a');R(x0-1,y-9,1,8,'#8b4a3f');R(x0-8,y-13,16,3,INK);R(x0-6,y-15,12,2,INK);R(x0-6,y-13,11,1,'#687486');}
+ if(!piece.lantern&&hash(Math.round(from[0]*9),Math.round(from[1]*9))%3===0&&!leg(from)&&!leg(to))azalea(c,x0+16,at(x0+16)+4,s<0);
+}
+// The lanterns along the path, standing on the ridge.
 export function drawShrine(c,trail,image,first=10){
- const lamp=image(dir+'toro.png'),gate=image(dir+'torii.png'),bits=lampSpots(trail,first,c.canvas.width).map(([x,y])=>[lamp,x,y,false]);
- if(first){const [x,y]=trail[first];bits.push([gate,Math.round(x-gate.width*.47),Math.round(y-gate.height*.9+8),false]);}
- drawBits(c,bits);
+ const lamp=image(dir+'toro.png');drawBits(c,lampSpots(trail,first,c.canvas.width).map(([x,y])=>[lamp,x,y,false]));
 }
 // Their light at night, drawn over the night tint.
 export function drawLamps(c,image,spots){const img=image(GLOW);for(const [x,y] of spots)c.drawImage(img,x+22-75,y+34-58);}
