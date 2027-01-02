@@ -68,6 +68,7 @@ test('fishing bar: the server triangle wave, bands and result labels', () => {
  assert.deepEqual([0.5, 0.35, 0.9].map(pos => P.castBand(token, pos)), ['sweet', 'zone', 'miss']);
  assert.deepEqual(P.receiptItems({fish: 3, goldfish: 0}), [['fish', 3, 'Cá nhỏ']]);
  assert.equal(P.pondReceiptText({items: {goldfish: 1, fish: 3}}), 'Cá vàng ×1 · Cá nhỏ ×3');
+ assert.equal(P.pondReceiptText({kind: 'net', items: {fish: 12, goldfish: 1}}), 'Cá nhỏ từ cá chép ×12 · Cá vàng ×1');
  for (const text of Object.values(P.CAST_RESULT)) assert.doesNotMatch(text, /\p{Extended_Pictographic}|!/u);
 });
 
