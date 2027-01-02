@@ -97,11 +97,11 @@ function drawExitGate(ctx,{a,b}){
     ctx.fillStyle='#24483f';ctx.fillRect(Math.round(x-7),Math.round(y+1),14,4);
   }
 }
-export function drawBoundaryFence(ctx,piece){
+export function drawBoundaryFence(ctx,piece,shade='#24483f'){
   const d=densityOf(ctx);if(d>1)ctx=snapRects(ctx,d);
   if(piece.gate){drawExitGate(ctx,piece);return;}
   const {a,b}=piece;
-  pixelLine(ctx,[a[0],a[1]+2],[b[0],b[1]+2],'#24483f',7);
+  pixelLine(ctx,[a[0],a[1]+2],[b[0],b[1]+2],shade,7);
   for(const h of [12,25]){
     pixelLine(ctx,[a[0],a[1]-h],[b[0],b[1]-h],'#4a3c2c',6);
     pixelLine(ctx,[a[0],a[1]-h-1],[b[0],b[1]-h-1],'#a57554',3);

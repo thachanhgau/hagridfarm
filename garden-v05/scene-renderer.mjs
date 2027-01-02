@@ -28,7 +28,7 @@ import {groundStore} from './ground-store.mjs?v=27.1.36';
 import {festivalObjects,weatherizeCanvas,drawSeasonalFence,drawRoofWeather,drawArchWeather,drawHeroMotion} from './garden-seasonal-world.mjs?v=27.1.36';
 import {drawV24Ground} from './garden-v24-scenery.mjs?v=27.1.36';
 import {WATER_CROPS,WATERLINE_LIFT,isWaterPlot,drawWaterBed} from './water-crop-art.mjs?v=27.1.36';
-import {FARM_SIGN_ART,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=27.1.36';
+import {FARM_SIGN_ART,exitSignFrame,canopyWallpaper,canopyInsideWorld,forestExitTrail,backdropExitTrail,overlapsTrail,drawExitTrail} from './forest-composition.mjs?v=27.1.36';
 import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=27.1.36';
 import {drawToyEffects} from './garden-toys.mjs?v=27.1.36';
 import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=27.1.36';
@@ -760,6 +760,9 @@ export async function createGarden(canvas, options = {}) {
   // 25.0 S3: kit = garden-winter.mjs from options.winterKit (import() after the first frame).
   let nightRest=false;
   let activeWeather='clear',activeEvent='none',activeSnowDepth=1,winterArt=false,activeWinter=null,kit=null;
+  // Spring sky: spring = garden-spring.mjs from options.springKit; springArt once its pictures are in and the scene wears them.
+  const sheet=(w,h)=>makeCanvas(canvas,w,h);
+  let spring=null,springArt=false,springWanted=false,springSky=null,springWood=null;
   const seasonalImages=new Map(),coatImages=new Map();
   // 25.0 S5: a wilted or dried-out crop is its own sprite snapped to a palette ramp (garden-duty-art).
   // Pixel effects read back, so they run on a CPU canvas; the result is copied once onto a GPU canvas, because Safari
@@ -822,7 +825,7 @@ export async function createGarden(canvas, options = {}) {
     target.drawImage(layer, left, top, width, height);
   }
 
-  const fenceKey = (stage) => stageKey(stage) + (resolution.layer() > 1 ? `@${resolution.layer()}:${activeWeather}:${activeEvent}` : '');
+  const fenceKey = (stage) => stageKey(stage) + (springArt ? ':spring' : '') + (resolution.layer() > 1 ? `@${resolution.layer()}:${activeWeather}:${activeEvent}` : '');
   function rebuildBoundaryFence(stage) {
     const baked = resolution.layer() > 1;
     boundaryFence = createBoundaryFence(map, stageBoundary(stage, {fence: true}), fenceOpenings(stage)).map((piece) => {
@@ -830,7 +833,7 @@ export async function createGarden(canvas, options = {}) {
       const top = Math.floor(Math.min(piece.a[1], piece.b[1]) - (piece.gate?80:51));
       const [layer, brush] = denseLayer(Math.ceil(Math.abs(piece.a[0] - piece.b[0])) + (piece.gate?80:14), Math.ceil(Math.abs(piece.a[1] - piece.b[1])) + (piece.gate?108:58));
       const local = {...piece, a: [piece.a[0] - left, piece.a[1] - top], b: [piece.b[0] - left, piece.b[1] - top]};
-      drawBoundaryFence(brush, local);
+      drawBoundaryFence(brush, local, springArt ? '#5f7d42' : undefined);
       // HD: snow and garland rope step per device pixel, too many rects for every frame, so they live in the layer.
       if (baked) drawSeasonalFence(brush, local, activeWeather, activeEvent, 0, 'static');
       return {...piece, layer, left, top, baked};
@@ -952,7 +955,7 @@ export async function createGarden(canvas, options = {}) {
   function publishBackdrop(){
     const surface=canvas.parentElement;if(!surface?.style)return;
     const revision=++backdropRevision;
-    surface.style.backgroundColor=activeWeather==='snow'?'#a6b1ae':activeWeather==='autumn'?'#735044':'#142620';
+    surface.style.backgroundColor=springArt?spring.SPRING_SKY:activeWeather==='snow'?'#a6b1ae':activeWeather==='autumn'?'#735044':'#142620';
     surface.style.backgroundRepeat='no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat';
     const size=`calc(${map.width}px * var(--forest-scale,1)) calc(${map.height}px * var(--forest-scale,1))`;
     surface.style.backgroundSize='100% 100%,100% 100%,100% 100%,100% 100%,'+size+','+size;
@@ -972,10 +975,12 @@ export async function createGarden(canvas, options = {}) {
     });
   }
   publishBackdrop();
-  function prepareWeather(weather,depth=1,winter=false){
+  function prepareWeather(weather,depth=1,winter=false,bloom=false){
+    if(bloom)for(const file of spring.SPRING_FILES)imageFor(file);
+    const dressed=bloom&&spring.SPRING_FILES.every(file=>images.has(file));springWanted=bloom;
     if(winter)for(const file of kit.WINTER_FILES)imageFor(file);
     const art=winter&&kit.WINTER_FILES.every(file=>images.has(file));winterWanted=winter;
-    if(weather===activeWeather&&depth===activeSnowDepth&&art===winterArt)return;
+    if(weather===activeWeather&&depth===activeSnowDepth&&art===winterArt&&dressed===springArt)return;springArt=dressed;
     activeWeather=weather;activeSnowDepth=depth;winterArt=art;seasonalImages.clear();terrainCaches.clear();
     // Bound memory to the current season. Never retain four world-size caches.
     for(const asset of FOREST_ASSETS){
@@ -984,6 +989,8 @@ export async function createGarden(canvas, options = {}) {
     }
     for(const tree of wallpaper)tree.img=forestImages.get(tree.id);
     for(const [copy,brush] of [[forestBackdrop,back],[westBackdrop,westBack]])if(copy.width!==map.width){copy.width=map.width;copy.height=map.height;brush.imageSmoothingEnabled=false;}
+    if(springArt){dressSpring();publishBackdrop();return;}
+    springSky=springWood=null;
     back.clearRect(0,0,map.width,map.height);back.drawImage(scenicBackdrop,0,0);
     weatherizeCanvas(forestBackdrop,'ground',weather,depth,kit);
     westBack.clearRect(0,0,map.width,map.height);westBack.drawImage(forestBackdrop,0,0);
@@ -993,6 +1000,19 @@ export async function createGarden(canvas, options = {}) {
       if(!overlapsTrail(tree.rect,westClearTrail)&&!overlapsTrail({left:tree.rect.left-map.width,top:tree.rect.top,right:tree.rect.right-map.width,bottom:tree.rect.bottom},[[0,seamY],[80,seamY]]))drawCanopy(westBack,tree);
     }
     publishBackdrop();
+  }
+
+  // The two page tiles in spring: sky, then the thinned groves standing in cloud; the western one carries the path.
+  function dressSpring(){
+    springSky??=makeCanvas(canvas,map.width,map.height);spring.paintSky(springSky.getContext('2d'),map.width,map.height);
+    springWood=spring.springTrees(wallpaper,imageFor);
+    const ridge=[[map.width+32,seamY],...backgroundTrail];
+    back.drawImage(springSky,0,0);westBack.drawImage(springSky,0,0);
+    spring.drawRidge(westBack,ridge,imageFor,map.width,map.height,sheet);drawExitTrail(westBack,ridge,{taperEnd:true,edge:'#7c9a4c'});
+    for(const tree of springWood){
+      spring.drawBits(back,tree.bits);
+      if(!overlapsTrail(tree.rect,westClearTrail)&&!overlapsTrail({left:tree.rect.left-map.width,top:tree.rect.top,right:tree.rect.right-map.width,bottom:tree.rect.bottom},[[0,seamY],[80,seamY]]))spring.drawBits(westBack,tree.bits);
+    }
   }
 
   function drawTile(target, tile, col, row, scale = 1) {
@@ -1065,9 +1085,10 @@ export async function createGarden(canvas, options = {}) {
 
   function drawForestLayer(target,trail,stage) {
     const westEdgeTrail=westClearTrail.map(([x,y])=>[x-map.width,y]);
-    for(const tree of wallpaper)if(outsideActiveStage(tree.rect,stage)&&!overlapsTrail(tree.rect,trail)&&!overlapsTrail(tree.rect,westEdgeTrail)){
-      drawCanopy(target,tree);
+    for(const tree of springArt?springWood:wallpaper)if(outsideActiveStage(tree.rect,stage)&&!overlapsTrail(tree.rect,trail)&&!overlapsTrail(tree.rect,westEdgeTrail)){
+      if(springArt)spring.drawBits(target,tree.bits);else drawCanopy(target,tree);
     }
+    if(springArt)return;
     for (const placement of forestDrawOrder) {
       if(!canopyInsideWorld(placement.rect,map)||!outsideActiveStage(placement.rect,stage)||overlapsTrail(placement.rect,trail))continue;
       const asset = forestAssets.get(placement.assetId);
@@ -1130,14 +1151,15 @@ export async function createGarden(canvas, options = {}) {
     cachedContext.setTransform?.(layerDensity, 0, 0, layerDensity, 0, 0);
     cachedContext.imageSmoothingEnabled = false;
     if (withForest) {
-      drawScenicTerrain(cachedContext, {...map, farmBoundary: pondMeadowOutline(stage)}, {grassImage: imageFor(grassTile.file),backdrop:scenicBackdrop});
+      drawScenicTerrain(cachedContext, {...map, farmBoundary: pondMeadowOutline(stage)}, {grassImage: imageFor(grassTile.file),backdrop:springArt?springSky:scenicBackdrop});
+      if(springArt)spring.drawRim(cachedContext,pondMeadowOutline(stage).map(([col,row])=>iso(col,row)),imageFor,map.width,map.height,sheet);
     } else {
       cachedContext.fillStyle = '#142620';
       cachedContext.fillRect(0, 0, map.width, map.height);
     }
     clipToStage(cachedContext, stage, map, () => {
       drawNaturalMeadow(cachedContext, pondMeadowMap(map,stage), {grid: withGrid, grassImage: imageFor(grassTile.file)});
-      cachedContext.save();cachedContext.fillStyle='rgba(15,40,38,.14)';cachedContext.fillRect(0,0,map.width,map.height);cachedContext.restore();
+      cachedContext.save();cachedContext.fillStyle=springArt?'rgba(206,232,120,.3)':'rgba(15,40,38,.14)';cachedContext.fillRect(0,0,map.width,map.height);cachedContext.restore();
       drawGardenPathDetails(cachedContext,{...map,stageBottom:stage?.bottom,pondPath:Boolean(stage?.pond),edgePath:stage?.id===8});
       if (withForest) drawMeadowDetails(cachedContext, {...map, stageBottom: stage?.bottom}, [...map.plots.map(p=>plotPhysicalBounds(p)), ...decorationPlacements(map), ...keepsakePlacements(map)], (x,y,index) => {
         const frame=items.get(index%2?'clover':'daisy')?.frames?.[3] ?? items.get('daisy')?.frames?.[3];
@@ -1151,6 +1173,7 @@ export async function createGarden(canvas, options = {}) {
     });
     // Ground snow on the GPU, same pixels: Chrome ~1 s → ~50 ms. Safari (GestureEvent: every iOS browser) keeps the CPU
     // loop, measured faster there (iPhone 17 Simulator, 16/11/2026). ponytail: re-measure on a real iPhone if Safari lags.
+    if(springArt)clipToStage(cachedContext,stage,map,()=>spring.drawFallenPetals(cachedContext,map.width,map.height));
     weatherizeCanvas(cachedCanvas,'ground',activeWeather,activeSnowDepth,kit,layerDensity,typeof GestureEvent==='undefined');
     if(withForest){drawCottageGround(cachedContext,{iso,weatherMode:activeWeather});drawPumpkinYardGround(cachedContext,{iso,weatherMode:activeWeather});}
     if (withForest) {
@@ -1158,10 +1181,10 @@ export async function createGarden(canvas, options = {}) {
       // live on the forest floor, outside the clipped active meadow.
       const fence=createBoundaryFence(map,stageBoundary(stage,{fence:true}),fenceOpenings(stage)),gate=fence.find(piece=>piece.gate);
       const trail=forestExitTrail(map,gate?.cellA[1]??stage.bottom);
-      drawExitTrail(cachedContext,[...trail,[-32,seamY]],{sign:farmSignShown,signImage:imageFor(FARM_SIGN_ART.file)});
+      if(springArt)spring.drawRidge(cachedContext,[...trail,[-32,seamY]],imageFor,map.width,map.height,sheet,farmSignShown?exitSignFrame(trail):null);
+      drawExitTrail(cachedContext,[...trail,[-32,seamY]],{sign:farmSignShown,signImage:imageFor(FARM_SIGN_ART.file),...(springArt&&{edge:'#7c9a4c'})});
       drawForestLayer(cachedContext,trail,stage);
-      if(stage.pond)drawMeadowEdge(cachedContext);
-      drawFutureGrovesLayer(cachedContext,stage,trail);
+      if(!springArt){if(stage.pond)drawMeadowEdge(cachedContext);drawFutureGrovesLayer(cachedContext,stage,trail);}
     }
     const shown = makeCanvas(canvas, cachedCanvas.width, cachedCanvas.height), shownContext = shown.getContext('2d');
     if (!shownContext) return cachedCanvas;
@@ -1227,10 +1250,11 @@ export async function createGarden(canvas, options = {}) {
     .then((store) => { if (!store) groundStoreOff = true; return store; });
   const groundLookups = new Map();
   let farmSignShown = true; // Settings «Tên vườn» (21/11/2026): the «Trang trại của Hagrid» sign is baked into the ground.
-  let shownTerrain = null, winterWanted = false, winterAsked = null, sharpenDue = '', sharpening = false, buildingKey = '';
+  let shownTerrain = null, winterWanted = false, winterAsked = null, springAsked = null, sharpenDue = '', sharpening = false, buildingKey = '';
   const WINTER_WAIT_MS = 3000;
   function terrainCache(withGrid, withForest) {
-    const key = `${stageKey(currentStage)}:${activeWeather}:${withGrid ? 'grid' : 'plain'}:${withForest ? 'forest' : 'bare'}${farmSignShown ? '' : ':nosign'}`;
+    if (springWanted && !springArt && performance.now() - (springAsked ??= performance.now()) < WINTER_WAIT_MS) return shownTerrain;
+    const key = `${stageKey(currentStage)}:${activeWeather}${springArt ? ':spring' : ''}:${withGrid ? 'grid' : 'plain'}:${withForest ? 'forest' : 'bare'}${farmSignShown ? '' : ':nosign'}`;
     if (sharpenDue === key && !canvas.closest?.('.dragging')) { sharpening = true; terrainCaches.clear(); }
     if (terrainCaches.has(key)) return (shownTerrain = terrainCaches.get(key));
     // The stored ground is the finished one (winter art in when winter wants it), so it is found before that art arrives.
@@ -2008,9 +2032,10 @@ export async function createGarden(canvas, options = {}) {
     if (options.friendsKit && !friends) friends = options.friendsKit;
     if (options.xmasKit && !xmasKit) xmasKit = options.xmasKit;
     if (options.winterKit && !kit) { kit = options.winterKit; if (activeWeather === 'snow') seasonalImages.clear(); }
+    if (options.springKit && !spring) spring = options.springKit;
     activeWinter = kit && options.winter?.active ? options.winter : null;
     const groundWeather = activeWinter && weatherMode === 'clear' ? 'snow' : weatherMode;
-    prepareWeather(groundWeather, activeWinter && groundWeather === 'snow' ? activeWinter.depth : 1, Boolean(kit) && (Boolean(activeWinter) || groundWeather === 'snow'));syncBackdropLighting(atmosphereMode,weatherMode,eventMode,Boolean(activeWinter));activeEvent=eventMode;
+    prepareWeather(groundWeather, activeWinter && groundWeather === 'snow' ? activeWinter.depth : 1, Boolean(kit) && (Boolean(activeWinter) || groundWeather === 'snow'), Boolean(spring) && groundWeather === 'clear');syncBackdropLighting(atmosphereMode,weatherMode,eventMode,Boolean(activeWinter));activeEvent=eventMode;
     const creatureFacings = options.creatureFacings ?? state?.creatureFacings ?? {};
     const creatureAffinities = options.creatureAffinities ?? {};
     applyLayout(state?.layout);
@@ -2498,6 +2523,7 @@ export async function createGarden(canvas, options = {}) {
         stageBounds: sBounds,
       });
     }
+    if (springArt && graphics.effects) spring.drawPetals(context, sBounds, clock);
     if (activeWinter) kit.drawWinterLayer(context, {width: map.width, height: map.height, lanterns: graphics.effects ? lanterns : [], mode: atmosphereMode, clock, fog: graphics.effects});
     for (const {object, glow, lit, box} of statueLights) { kit.drawStatueAura?.(context,object,clock); context.save(); context.globalAlpha=glow.opacity; context.drawImage(lit, box.l, box.t, box.w, box.h); context.restore(); }
     if(atmosphereMode!=='day')for(const object of objects){

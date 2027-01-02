@@ -85,10 +85,10 @@ function stamp(ctx,x,y,r,color){
  ctx.fillStyle=color;
  for(let dy=-r*.45;dy<=r*.45;dy+=2){const half=Math.sqrt(Math.max(0,1-(dy/(r*.5))**2))*r;ctx.fillRect(Math.round(x-half),Math.round(y+dy),Math.ceil(half*2),2);}
 }
-export function drawExitTrail(ctx,trail,{sign=false,signImage=null,taperEnd=false}={}){
+export function drawExitTrail(ctx,trail,{sign=false,signImage=null,taperEnd=false,edge='#24483f'}={}){
  ctx.save();ctx.globalAlpha=1;
  const weight=i=>taperEnd&&i>trail.length*.6?Math.max(.32,1-(i-trail.length*.6)/(trail.length*.4)*.68):1;
- for(let i=0;i<trail.length;i++){const [x,y]=trail[i];stamp(ctx,x,y,31*weight(i),'#24483f');}
+ for(let i=0;i<trail.length;i++){const [x,y]=trail[i];stamp(ctx,x,y,31*weight(i),edge);}
  for(let i=0;i<trail.length;i++){const [x,y]=trail[i];stamp(ctx,x,y,24*weight(i),'#5d6046');}
  for(let i=0;i<trail.length;i++){
   const [x,y]=trail[i],w=weight(i);stamp(ctx,x,y,(16+Math.sin(i*.23)*2)*w,'#777044');
