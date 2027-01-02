@@ -105,16 +105,16 @@ export function drawFalls(c,clock){
 export const DRAGON={stops:[[2.6,8.5,'idle',2600],[4.4,8.5,'play',3200],[4.4,8.8,'puff',2600],[2.6,8.8,'walk-1',0]],sleep:[2.6,8.5]};
 export function dragonObjects(iso,clock,{stage,night=false,blocked=[]}){
  const put=(id,[col,row],file,box,flip=false)=>{const [x,y]=iso(col,row);return {kind:'elf',id,feet:[col,row],xy:[Math.round(x),Math.round(y)],flip,still:id==='ly-egg',asset:{...box,file:`${dir}rong/${file}.png`}};};
- const egg=put('ly-egg',[activeMap().hearth[0]-1,activeMap().hearth[1]+.5],stage>3?'trung-vo':'trung-'+stage,{width:64,height:64,pivotX:32,pivotY:60,bounds:{x:4,y:6,w:56,h:54}});
+ const egg=put('ly-egg',[activeMap().hearth[0]-1,activeMap().hearth[1]+.5],stage>3?'trung-vo':'trung-'+stage,{width:96,height:96,pivotX:48,pivotY:92,bounds:{x:6,y:8,w:84,h:84}});
  if(stage<4)return [egg];
  const stops=clearStops(DRAGON.stops,blocked);if(!stops)return [egg];
  const [col,row,pose,flip]=night?[...DRAGON.sleep,'sleep',false]:elfPose('ly',clock,stops);
- return [egg,put('ly',[col,row],'con-'+pose,{width:80,height:80,pivotX:40,pivotY:76,bounds:{x:10,y:24,w:60,h:52}},flip)];
+ return [egg,put('ly',[col,row],'con-'+pose,{width:112,height:112,pivotX:56,pivotY:108,bounds:{x:10,y:26,w:92,h:82}},flip)];
 }
 // It swims: the picture goes up and down in strips four pixels wide, a little more towards the tail.
 export function drawDragon(c,image,W,clock){
  const img=image(dir+'rong/lon.png');if(!img)return;
- const x=Math.round(W+40-clock*.05%(W+300)),y=26+Math.round(Math.sin(clock/2600)*10);
+ const x=Math.round(W+40-clock*.05%(W+460)),y=26+Math.round(Math.sin(clock/2600)*10);
  for(let i=0;i<img.width;i+=4)c.drawImage(img,i,0,4,img.height,x+i,y+Math.round(Math.sin(clock/340-i/26)*(1+i/64)),4,img.height);
 }
 // Cranes crossing above everything, and glints of fairy dust.
