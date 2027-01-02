@@ -1008,7 +1008,7 @@ export async function createGarden(canvas, options = {}) {
     springWood=spring.springTrees(wallpaper,imageFor);
     const ridge=[[map.width+32,seamY],...backgroundTrail];
     back.drawImage(springSky,0,0);westBack.drawImage(springSky,0,0);
-    spring.drawRidge(westBack,ridge,imageFor,map.width,map.height,sheet);drawExitTrail(westBack,ridge,{taperEnd:true,edge:'#7c9a4c'});
+    spring.drawRidge(westBack,ridge,imageFor,map.width,map.height,sheet);drawExitTrail(westBack,ridge,{taperEnd:true,edge:'#7c9a4c'});spring.drawShrine(westBack,backgroundTrail,imageFor,0);
     for(const tree of springWood){
       spring.drawBits(back,tree.bits);
       if(!overlapsTrail(tree.rect,westClearTrail)&&!overlapsTrail({left:tree.rect.left-map.width,top:tree.rect.top,right:tree.rect.right-map.width,bottom:tree.rect.bottom},[[0,seamY],[80,seamY]]))spring.drawBits(westBack,tree.bits);
@@ -1085,7 +1085,7 @@ export async function createGarden(canvas, options = {}) {
 
   function drawForestLayer(target,trail,stage) {
     const westEdgeTrail=westClearTrail.map(([x,y])=>[x-map.width,y]);
-    for(const tree of springArt?springWood:wallpaper)if(outsideActiveStage(tree.rect,stage)&&!overlapsTrail(tree.rect,trail)&&!overlapsTrail(tree.rect,westEdgeTrail)){
+    for(const tree of springArt?springWood:wallpaper)if(outsideActiveStage(tree.rect,stage)&&!(springArt&&spring.onCliff(tree))&&!overlapsTrail(tree.rect,trail)&&!overlapsTrail(tree.rect,westEdgeTrail)){
       if(springArt)spring.drawBits(target,tree.bits);else drawCanopy(target,tree);
     }
     if(springArt)return;
@@ -1183,6 +1183,7 @@ export async function createGarden(canvas, options = {}) {
       const trail=forestExitTrail(map,gate?.cellA[1]??stage.bottom);
       if(springArt)spring.drawRidge(cachedContext,[...trail,[-32,seamY]],imageFor,map.width,map.height,sheet,farmSignShown?exitSignFrame(trail):null);
       drawExitTrail(cachedContext,[...trail,[-32,seamY]],{sign:farmSignShown,signImage:imageFor(FARM_SIGN_ART.file),...(springArt&&{edge:'#7c9a4c'})});
+      if(springArt)spring.drawShrine(cachedContext,trail,imageFor);
       drawForestLayer(cachedContext,trail,stage);
       if(!springArt){if(stage.pond)drawMeadowEdge(cachedContext);drawFutureGrovesLayer(cachedContext,stage,trail);}
     }
@@ -2523,7 +2524,7 @@ export async function createGarden(canvas, options = {}) {
         stageBounds: sBounds,
       });
     }
-    if (springArt && graphics.effects) spring.drawPetals(context, sBounds, clock);
+    if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock); spring.drawSky(context, imageFor, map.width, clock); }
     if (activeWinter) kit.drawWinterLayer(context, {width: map.width, height: map.height, lanterns: graphics.effects ? lanterns : [], mode: atmosphereMode, clock, fog: graphics.effects});
     for (const {object, glow, lit, box} of statueLights) { kit.drawStatueAura?.(context,object,clock); context.save(); context.globalAlpha=glow.opacity; context.drawImage(lit, box.l, box.t, box.w, box.h); context.restore(); }
     if(atmosphereMode!=='day')for(const object of objects){

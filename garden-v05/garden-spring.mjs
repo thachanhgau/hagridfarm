@@ -1,12 +1,12 @@
-// Spring sky (trial, 02/01/2027): the farm stands on a hilltop above a sea of clouds, among cherry trees.
+// Spring sky (trial, 02/01/2027): the farm is an island floating on a sea of clouds, among cherry trees and smaller islands.
 // Imported only when spring is on; the renderer bakes it into the ground and the page backdrop, so a frame only adds petals.
 const dir='environment/spring/';
-export const SPRING_FILES=Object.freeze(['sakura_big','sakura_small','sakura_weeping','pine','cloud_long','cloud_round'].map(id=>dir+id+'.png'));
-export const SPRING_SKY='#b8deea';
-const SKY=[[168,214,232],[176,218,234],[185,223,236],[196,228,238],[208,233,239],[222,238,240]];
+export const SPRING_FILES=Object.freeze(['sakura_big','sakura_small','sakura_weeping','pine','cloud_long','cloud_round','isle_fall','isle_pagoda','torii','toro','crane_up','crane_down'].map(id=>dir+id+'.png'));
+export const SPRING_SKY='#bed9ef';
+const SKY=[[164,206,232],[176,212,236],[190,217,239],[205,219,240],[221,221,239],[237,223,234],[247,230,229]];
 const hash=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263);h=Math.imul(h^h>>>13,1274126177);return (h^h>>>16)>>>0;};
 
-// Long flat bands of mist in six flat tones. Every wave has a whole number of turns across the tile, so it repeats cleanly.
+// Long flat bands of mist in seven flat tones, blue to rose. Every wave has a whole number of turns across the tile, so it repeats cleanly.
 export function paintSky(c,W,H){
  const waves=[[1,2,1,.3],[1,-3,1,2.1],[1,6,.8,4.4],[-1,8,.55,1.2],[2,11,.3,5.3],[-3,13,.2,.8],[5,10,.12,3.6],[-7,19,.08,2.7]];
  const im=c.createImageData(W,H),d=im.data,tau=Math.PI*2,total=waves.reduce((s,w)=>s+w[2],0);
@@ -15,18 +15,22 @@ export function paintSky(c,W,H){
   const py=waves.map(([,b,k,p])=>{const t=tau*b*y/H+p;return [Math.cos(t)*k,Math.sin(t)*k];});
   for(let x=0;x<W;x++){
    let v=0;for(let i=0;i<waves.length;i++)v+=X[i][x]*py[i][0]-X[i][W+x]*py[i][1];
-   const s=SKY[Math.max(0,Math.min(5,Math.floor((v/total*2+1)*3)))],o=(y*W+x)*4;
+   const s=SKY[Math.max(0,Math.min(6,Math.floor((v/total*2+.94)*3.5)))],o=(y*W+x)*4;
    d[o]=s[0];d[o+1]=s[1];d[o+2]=s[2];d[o+3]=255;
   }
  }
  c.putImageData(im,0,0);
 }
 
+// Floating islands, as [picture, centre x, foot y] on the page tile; the trees under them make room.
+const ISLES=[['isle_pagoda',2240,470],['isle_fall',300,420],['isle_fall',2170,1320,1]];
 // The forest's own tree spots, thinned to groves, each tree standing in a puff of cloud. Every picture stays inside the spot's
 // rectangle, so a grove that wraps round the tile still joins up.
 export function springTrees(wallpaper,image){
- const out=[];
+ const out=ISLES.flatMap(([id,x,y,flip])=>{const a=image(dir+id+'.png'),c=image(dir+'cloud_long.png'),l=x-(a.width>>1);
+  return [{rect:{left:l-20,top:y-a.height,right:l+a.width+20,bottom:y+20},bits:[[a,l,y-a.height,!!flip],[c,x-118,y-26,false],[c,x-20,y-14,true]]}];}),isles=[...out];
  for(const t of wallpaper){
+  if(isles.some(({rect:r})=>t.rect.left<r.right&&t.rect.right>r.left&&t.rect.top<r.bottom&&t.rect.bottom>r.top))continue;
   const h=hash(t.x,t.y),big=t.rect.bottom-t.rect.top>=200,wide=t.rect.right-t.rect.left>=170;
   const cloud=image(dir+(wide?'cloud_long':'cloud_round')+'.png');
   const id=t.id==='log'?null:big&&h%5<2?'sakura_weeping':wide?'sakura_big':t.id==='pine'&&h%5===0&&t.rect.bottom-t.rect.top<200?'pine':'sakura_small';
@@ -36,14 +40,20 @@ export function springTrees(wallpaper,image){
   if(cloud)bits.push([cloud,cx-(cloud.width>>1)+(h>>>4)%13-6,b-cloud.height,(h>>>10&1)===1]);
   out.push({...t,bits});
  }
- return out;
+ const long=image(dir+'cloud_long.png'),round=image(dir+'cloud_round.png');
+ for(let i=0;i<60;i++){
+  const x=hash(i,61)%2340,y=70+hash(i,62)%1320,rect={left:x,top:y-60,right:x+210,bottom:y};
+  if(out.some(({rect:r})=>x<r.right&&rect.right>r.left&&rect.top<r.bottom&&y>r.top))continue;
+  out.push({rect,bits:[[round,x+46,y-58,i%2===0],[long,x,y-40,i%3===0],[long,x+66,y-39,i%3!==0]]});
+ }
+ return out.sort((a,b)=>a.rect.bottom-b.rect.bottom);
 }
 export function drawBits(c,bits){for(const [img,x,y,flip] of bits){if(flip){c.save();c.translate(x+img.width,y);c.scale(-1,1);c.drawImage(img,0,0);c.restore();}else c.drawImage(img,x,y);}}
 
-const GROUND=['#9a8468','#b39b7c','#6f8c48','#84a552','#96b65e','#a9c671'];
+const GROUND=['#655663','#84747a','#6f8c48','#84a552','#96b65e','#a9c671'];
 const rgb=GROUND.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
 // Canvas paths are smooth-edged; the garden is not. Draw on a map-size sheet, snap to the ramp, add blades and stones.
-function crisp(c,W,H,make,draw){
+function crisp(c,W,H,make,draw,carve){
  const sheet=make(W,H),s=sheet.getContext('2d',{willReadFrequently:true});draw(s);
  const im=s.getImageData(0,0,W,H),d=im.data;
  for(let i=0,n=0;i<d.length;i+=4,n++){
@@ -53,21 +63,69 @@ function crisp(c,W,H,make,draw){
   if(k===4)k=h<2?3:h===2?5:4;else if(k<2)k=hash(x>>2,y>>1)%7===0?1-k:k;
   d[i]=rgb[k][0];d[i+1]=rgb[k][1];d[i+2]=rgb[k][2];d[i+3]=255;
  }
+ carve?.(d);
  s.putImageData(im,0,0);c.drawImage(sheet,0,0,W,H);sheet.width=sheet.height=0;
 }
-// The hilltop's rim outside the fence: grass, then a low bank on the two sides that face us, its foot lost in cloud.
+const smooth=v=>v*v*(3-2*v),at=(x,y)=>(hash(x,y)%1024)/1023;
+function noise(x,y){const i=Math.floor(x),j=Math.floor(y),u=smooth(x-i),v=smooth(y-j);return (at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v;}
+const ROCK=['#4b3d4e','#655663','#84747a','#a39394','#bdafa8'],LEAF=['#4f6b3a','#6f8c48','#96b65e'],WATER=['#8cc4de','#b4dcec','#d8eff5','#f4fbfa'];
+const pack=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),rock=ROCK.map(pack),leaf=LEAF.map(pack),water=WATER.map(pack);
+// Where the island's underside ends in each column, for the trees in front and the falls.
+let brink=null,foot=null,falls=[];
+export const onCliff=({rect})=>{const x=Math.round((rect.left+rect.right)/2);return Boolean(foot?.[x])&&rect.bottom>brink[x]-30&&rect.bottom<foot[x]+30;};
+
+// The farm as a floating island: a grassy rim, then a craggy underside that deepens toward the middle, with falls and cloud.
 export function drawRim(c,points,image,W,H,make){
+ brink=new Int32Array(W);foot=new Int32Array(W);falls=[];
  crisp(c,W,H,make,c=>{
- const shape=(dy,grow,color)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y+dy):c.moveTo(x,y+dy));c.closePath();c.fillStyle=c.strokeStyle=color;c.lineWidth=grow*2;c.lineJoin='round';c.stroke();c.fill();};
- for(let dy=34;dy>0;dy-=2)shape(dy,20,dy>24?GROUND[0]:dy>9?GROUND[1]:GROUND[2]);
- shape(0,20,GROUND[4]);
+  const shape=(dy,grow,color)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y+dy):c.moveTo(x,y+dy));c.closePath();c.fillStyle=c.strokeStyle=color;c.lineWidth=grow*2;c.lineJoin='round';c.stroke();c.fill();};
+  for(let dy=34;dy>0;dy-=2)shape(dy,20,dy>24?GROUND[0]:dy>9?GROUND[1]:GROUND[2]);
+  shape(0,20,GROUND[4]);
+ },d=>{
+  const put=(x,y,k)=>{if(y>=0&&y<H){const o=(y*W+x)*4;d[o]=k[0];d[o+1]=k[1];d[o+2]=k[2];d[o+3]=255;}};
+  let l=W,r=0;for(let x=0;x<W;x++)for(let y=H-1;y>0;y--)if(d[(y*W+x)*4+3]){brink[x]=y;l=Math.min(l,x);r=x;break;}
+  const mid=(l+r)/2,half=(r-l)/2;
+  for(let x=l;x<=r;x++){
+   const q=x>>1,deep=(26+150*(1-Math.abs(x-mid)/half)**.8)*(.45+.8*noise(q/21,3)+.3*noise(q/6,9)),y0=brink[x]-16-Math.round(noise(q/5,5)*9);
+   foot[x]=Math.min(H-26-Math.round(noise(q/9,13)*16),Math.round(brink[x]+deep));
+   for(let y=y0;y<=foot[x];y++){const e=y>>1,u=(y-y0)/(foot[x]-y0+1),v=noise(q/11+e/40,e/21)*.62+noise(q/4,e/8)*.38+(x<mid?.1:-.1)-u*.3;put(x,y,rock[Math.max(0,Math.min(4,Math.floor(v*5+.35)))]);}
+   if(hash(q,77)%17===0){const n=10+hash(q,78)%Math.max(12,Math.round(deep*.55));for(let y=y0;y<Math.min(y0+n,foot[x]-6);y++){put(x,y,leaf[hash(q,y>>2)%3]);if((y>>1)%4===0&&x+2<r)put(x+2,y,leaf[2]);}}
+  }
+  for(const [x,w] of [[730,26],[1020,38],[1262,22],[1520,48],[1890,26]]){
+   const a=brink[x]-30,b=Math.min(H-16,foot[x]+14);falls.push([x,a,b,w]);
+   for(let i=0;i<w;i++)for(let y=a+(i<2||i>w-3?4:0);y<b;y++)put(x+i,y,water[Math.max(0,Math.min(3,Math.floor((noise(i/2.6+x,y/24)*.75+noise(i*.9+x,y/9)*.25+(i<2||i>w-3?-.18:.12))*4)))]);
+  }
  });
  const puffs=[];
- points.forEach((a,i)=>{const b=points[(i+1)%points.length],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/62)),front=b[0]<a[0];
-  for(let k=0;k<n;k++){const h=hash(Math.round(a[0])+k*31,Math.round(a[1])+i*17),t=(k+(h%50)/100)/n;if(h%7===0)continue;
-   puffs.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+(front?66+(h>>>5)%16:-8-(h>>>5)%10),h]);}});
+ points.forEach((a,i)=>{const b=points[(i+1)%points.length];if(b[0]<a[0])return;const n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/62));
+  for(let k=0;k<n;k++){const h=hash(Math.round(a[0])+k*31,Math.round(a[1])+i*17),t=(k+(h%50)/100)/n;if(h%7)puffs.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-8-(h>>>5)%10,h]);}});
+ // Cloud at the island's foot: a thin far row, a full near row, and one puff where each fall lands.
+ for(let x=0;x<W;x+=46){const h=hash(x,41);if(foot[x]&&h%4)puffs.push([x+h%30,foot[x]+12+(h>>>5)%34,h]);}
+ for(const [x,,b,w] of falls)puffs.push([x+w/2,b+16,2],[x+w/2-34,b+24,3]);
+ // The map sheet ends just below the front corner, so the last row of cloud hides the rock's foot there.
+ for(let x=0;x<W;x+=34)if(foot[x]>H-60)puffs.push([x+hash(x,7)%20,H-3-hash(x,8)%16,hash(x,9)]);
+ for(const p of puffs)p[1]=Math.min(p[1],H-3);
  puffs.sort((p,q)=>p[1]-q[1]);
- for(const [x,y,h] of puffs){const img=image(dir+(h%3?'cloud_long':'cloud_round')+'.png');if(img)drawBits(c,[[img,Math.round(x-img.width/2),Math.round(y-img.height),(h>>>8&1)===1]]);}
+ for(const [x,y,h] of puffs){const img=image(dir+(h%3?'cloud_long':'cloud_round')+'.png');drawBits(c,[[img,Math.round(x-img.width/2),Math.round(y-img.height),(h>>>8&1)===1]]);}
+}
+
+// Water sliding down the falls, specks of foam at the bottom.
+export function drawFalls(c,clock){
+ for(const [x,a,b,w] of falls){const n=b-a;
+  for(let i=0;i<w/2;i++){const h=hash(x+i,5),y=a+Math.floor(clock*.07+h%n)%n;c.fillStyle=i%3?WATER[3]:WATER[0];c.fillRect(x+1+h%(w-3),y,2,Math.min(5+h%9,b-y));}
+  for(let i=0;i<5;i++){const h=hash(x+i,Math.floor(clock/260));c.fillStyle=WATER[3];c.fillRect(x-6+h%(w+12),b-4-(h>>>6)%8,2,2);}
+ }
+}
+// Cranes crossing above everything, and glints of fairy dust.
+export function drawSky(c,image,W,clock){
+ const up=image(dir+'crane_up.png'),down=image(dir+'crane_down.png');
+ for(let i=0;i<4;i++){
+  const t=clock*.045+[0,90,150,1500][i],x=Math.round(t%(W+200)-120),y=Math.round([250,286,222,980][i]+Math.sin(clock/1700+i)*8),beat=Math.floor(clock/260+i*1.7)%8;
+  c.drawImage(beat===1||beat===3?down:up,x,y);
+ }
+ const k=Math.floor(clock/170);
+ for(let i=0;i<34;i++){const a=(k+hash(i,31))%22;if(a>4)continue;const turn=Math.floor((k+hash(i,31))/22),x=hash(i,turn+900)%W,y=hash(i,turn+1900)%1400,r=a===2?3:a===1||a===3?2:1;
+  c.fillStyle='#fdf3c8';c.fillRect(x-r,y,r*2+1,1);c.fillRect(x,y-r,1,r*2+1);}
 }
 
 // Petals lying on the grass: small drifts, baked into the ground.
@@ -102,4 +160,11 @@ export function drawRidge(c,trail,image,W,H,make,sign){
 function ridgePuffs(trail,image){
  const bits=[];for(let i=8;i<trail.length;i+=16){const [x,y]=trail[i],h=hash(Math.round(x),i),img=image(dir+(h%2?'cloud_long':'cloud_round')+'.png');if(img)bits.push([img,Math.round(x-img.width/2)+h%21-10,Math.round(y+62+(h>>>5)%12-img.height),(h>>>8&1)===1]);}
  return bits;
+}
+// The gate across the path and a stone lantern every few steps, standing on the ridge.
+export function drawShrine(c,trail,image,first=10){
+ const lamp=image(dir+'toro.png'),gate=image(dir+'torii.png');
+ const bits=[];let last=first?trail[first]:[1e9,0];for(const [x,y] of trail.slice(first)){if(x<40||x>c.canvas.width-40||Math.hypot(x-last[0],y-last[1])<210)continue;last=[x,y];bits.push([lamp,Math.round(x-lamp.width/2),Math.round(y-36-lamp.height+10),false]);}
+ if(first){const [x,y]=trail[first];bits.push([gate,Math.round(x-gate.width*.47),Math.round(y-gate.height*.9+8),false]);}
+ drawBits(c,bits);
 }
