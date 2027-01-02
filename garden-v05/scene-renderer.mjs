@@ -762,7 +762,7 @@ export async function createGarden(canvas, options = {}) {
   let activeWeather='clear',activeEvent='none',activeSnowDepth=1,winterArt=false,activeWinter=null,kit=null;
   // Spring sky: spring = garden-spring.mjs from options.springKit; springArt once its pictures are in and the scene wears them.
   const sheet=(w,h)=>makeCanvas(canvas,w,h);
-  let spring=null,springArt=false,springWanted=false,springSky=null,springWood=null;
+  let spring=null,springArt=false,springWanted=false,springSky=null;
   const seasonalImages=new Map(),coatImages=new Map();
   // 25.0 S5: a wilted or dried-out crop is its own sprite snapped to a palette ramp (garden-duty-art).
   // Pixel effects read back, so they run on a CPU canvas; the result is copied once onto a GPU canvas, because Safari
@@ -991,7 +991,7 @@ export async function createGarden(canvas, options = {}) {
     for(const tree of wallpaper)tree.img=forestImages.get(tree.id);
     for(const [copy,brush] of [[forestBackdrop,back],[westBackdrop,westBack]])if(copy.width!==map.width){copy.width=map.width;copy.height=map.height;brush.imageSmoothingEnabled=false;}
     if(springArt){dressSpring();publishBackdrop();return;}
-    springSky=springWood=null;
+    springSky=null;
     back.clearRect(0,0,map.width,map.height);back.drawImage(scenicBackdrop,0,0);
     weatherizeCanvas(forestBackdrop,'ground',weather,depth,kit);
     westBack.clearRect(0,0,map.width,map.height);westBack.drawImage(forestBackdrop,0,0);
@@ -1003,17 +1003,12 @@ export async function createGarden(canvas, options = {}) {
     publishBackdrop();
   }
 
-  // The two page tiles in spring: sky, then the thinned groves standing in cloud; the western one carries the path.
+  // The two page tiles in spring: the painted sea of clouds; the western one carries the path.
   function dressSpring(){
-    springSky??=makeCanvas(canvas,map.width,map.height);spring.paintSky(springSky.getContext('2d'),map.width,map.height);
-    springWood=spring.springTrees(wallpaper,imageFor);
+    springSky=imageFor(spring.SPRING_TILE);
     const ridge=[[map.width+32,seamY],...backgroundTrail];
     back.drawImage(springSky,0,0);westBack.drawImage(springSky,0,0);
     spring.drawRidge(westBack,ridge,imageFor,map.width,map.height,sheet);drawExitTrail(westBack,ridge,{taperEnd:true,edge:'#7c9a4c'});spring.drawShrine(westBack,backgroundTrail,imageFor,0);
-    for(const tree of springWood){
-      spring.drawBits(back,tree.bits);
-      if(!overlapsTrail(tree.rect,westClearTrail)&&!overlapsTrail({left:tree.rect.left-map.width,top:tree.rect.top,right:tree.rect.right-map.width,bottom:tree.rect.bottom},[[0,seamY],[80,seamY]]))spring.drawBits(westBack,tree.bits);
-    }
   }
 
   function drawTile(target, tile, col, row, scale = 1) {
@@ -1086,8 +1081,8 @@ export async function createGarden(canvas, options = {}) {
 
   function drawForestLayer(target,trail,stage) {
     const westEdgeTrail=westClearTrail.map(([x,y])=>[x-map.width,y]);
-    for(const tree of springArt?springWood:wallpaper)if(outsideActiveStage(tree.rect,stage)&&!(springArt&&spring.onCliff(tree))&&!overlapsTrail(tree.rect,trail)&&!overlapsTrail(tree.rect,westEdgeTrail)){
-      if(springArt)spring.drawBits(target,tree.bits);else drawCanopy(target,tree);
+    if(!springArt)for(const tree of wallpaper)if(outsideActiveStage(tree.rect,stage)&&!overlapsTrail(tree.rect,trail)&&!overlapsTrail(tree.rect,westEdgeTrail)){
+      drawCanopy(target,tree);
     }
     if(springArt)return;
     for (const placement of forestDrawOrder) {
