@@ -1110,7 +1110,7 @@
 /* ---- Trên điện thoại mọi nút cao ít nhất 44 px ---- */
 @media (max-width:767px),(pointer:coarse){
  #gameShell :is(#panel,.owl-letter,.store-popover) :is(.primary,.gp-tile-actions .icon-btn,.owl-chest .icon-btn,.mission-skip-btn,.qskill-all-btn,.rename-idea-chip,.rename-reset,.rename-cancel,.postcard-rename-btn,.postcard-tool-btn,.postcard-save-btn,.work-frame button):not(#_){min-width:44px;min-height:44px}
- #playDock :is(.build-decor-tabs button,.orchard-pick button):not(#_),#gameShell #playDock #craftDock :is(#craftLess,#craftMore,#craftAction,#craftDetails,#craftBuy):not(#_){min-width:44px;min-height:44px}
+ #playDock :is(.build-decor-tabs button,.decor-sets button,.orchard-pick button):not(#_),#gameShell #playDock #craftDock :is(#craftLess,#craftMore,#craftAction,#craftDetails,#craftBuy):not(#_){min-width:44px;min-height:44px}
  #gameShell #playDock #craftDock .work-stepper:not(#_){height:auto}
  #gameShell .trade-sheet :is(.trade-new,.trade-seg button):not(#_){min-height:44px!important}
 }

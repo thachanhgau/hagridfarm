@@ -23,3 +23,12 @@ test('garden defaults join the tray with their stash state and facing',async()=>
  assert.deepEqual(rows.map(r=>[r.id,r.placed,r.facing]),[['scene:pond',false,'default'],['decoration-3',true,'right'],['keepsake:puffskein',true,'default']]);
  assert.ok(rows.every(r=>r.isDefault));
 });
+test('the tray splits by festival, stored pieces first',async()=>{
+ const {decorSetOf,trayOrder,DECOR_SETS}=await import('./build-decor-dock.mjs'),{STORE_CATALOG}=await import('./garden-store-catalog.mjs');
+ const set=(id)=>DECOR_SETS.find(([s])=>s===decorSetOf(id))[1];
+ assert.deepEqual(['sp_mai_old','sp_mai_old~2','nx_snitch_wreath','sp_xmas_firebolt','ev_week_tet','decor_cauldron','scene:pond','keepsake:dragon'].map(set),
+  ['Mùa xuân','Mùa xuân','Giáng sinh','Giáng sinh','Quà tặng','Của vườn','Của vườn','Của vườn']);
+ // A new festival needs its line in DECOR_SETS, or its pieces fall in with the garden's own.
+ for(const season of new Set(STORE_CATALOG.map(i=>i.season).filter(Boolean)))assert.ok(DECOR_SETS.some(([s])=>s===season),season);
+ assert.deepEqual(trayOrder([{id:'a',placed:true},{id:'b'},{id:'c',placed:true},{id:'d'}]).map(r=>r.id),['b','d','a','c']);
+});

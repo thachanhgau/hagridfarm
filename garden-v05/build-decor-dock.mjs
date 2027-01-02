@@ -1,8 +1,16 @@
 import {$,el,button,visualItemIcon} from './ui-utils.mjs?v=27.1.39';
 import {pixelIcon,setAction} from './pixel-icons.mjs?v=27.1.39';
-import {decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=27.1.39';
+import {baseDecorId,decorLabelFor,decorSpot,decorFacingFor,decorPlaceFields} from './decor-runtime.mjs?v=27.1.39';
+import {STORE_CATALOG} from './garden-store-catalog.mjs?v=27.1.39';
 import {defaultDecorChoices,isDefaultDecorHidden} from './default-decor.mjs?v=27.1.39';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.39';
+
+// Owner 02/01/2027 «slide nhiều quá mệt»: the tray shows one set at a time, a festival each; newest festival first.
+export const DECOR_SETS=[['spring','Mùa xuân'],['xmas','Giáng sinh'],['event_halloween','Lễ Hội Ma'],['special','Đặc biệt'],['event','Quà tặng'],['garden','Của vườn']];
+const SET_OF=new Map(STORE_CATALOG.filter(i=>i.kind==='decoration').map(i=>[i.decorationId||i.id,i.season||i.collection]));
+export const decorSetOf=id=>{const set=SET_OF.get(baseDecorId(id));return DECOR_SETS.some(([s])=>s===set)?set:'garden';};
+/** The tray's order: pieces waiting in storage first, each half as it was. */
+export const trayOrder=rows=>[...rows.filter(r=>!r.placed),...rows.filter(r=>r.placed)];
 
 export function ownedDecorChoices(decorations,assets) {
  return [...new Set(decorations?.owned||[])].filter(id=>assets.has(id)).map(id=>({
@@ -37,7 +45,7 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  const root=$('buildDock'),buildPane=el('div',{id:'buildWorkPane',class:'work-dock'});
  const pane=el('div',{id:'decorWorkPane',class:'decor-work-pane',hidden:true});
  const tabs=el('div',{class:'build-decor-tabs',role:'group','aria-label':'Xây dựng và trang trí'});
- let section='build',selected=null;
+ let section='build',selected=null,set=null,picked=null;
  // Nothing left to build: the tray opens on «Trang trí», and the other tab is «Bố trí» (owner 26/12/2026).
  const shown=()=>nothingToBuild()?'decor':section;
  const entries=new Map();
@@ -54,6 +62,7 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  const conflictStash=button('Cất vào kho',()=>{if(onResolveOverlaps&&getReady())act(()=>onResolveOverlaps('stash'));},{class:'decor-conflict-btn'});
  conflictBar.append(conflictText,el('div',{class:'decor-conflict-actions'},[conflictRelocate,conflictStash]));
  const tray=el('div',{id:'ownedDecorTray',class:'item-tray owned-decor-tray',role:'group','aria-label':'Trang trí của con · cuộn ngang'});
+ const sets=el('div',{class:'decor-sets',role:'group','aria-label':'Bộ trang trí'});
  const empty=el('p',{class:'decor-dock-empty',text:'Chưa có món trang trí. Ghé cửa hàng để chọn thêm.'});
  const title=el('strong',{id:'decorDockName'}),status=el('span',{id:'decorDockStatus'});
  // A stashed garden default opens the placement bar too, so it can go anywhere, not only back home (owner 06/11/2026).
@@ -96,7 +105,7 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  const copy=button('',()=>{
   const row=current();
   if(!row||row.isDefault||!getReady())return;
-  act(async()=>{const id=await addCopy(row);if(id){selected=id;section='decor';}});
+  act(async()=>{const id=await addCopy(row);if(id){selected=id;picked=decorSetOf(id);section='decor';}});
  },{id:'decorDockCopy','aria-label':'Thêm một bản của món đang chọn',title:'Thêm bản'});
  copy.append(pixelIcon('plus',1),el('span',{text:'Thêm bản'}));copy.hidden=true;
  const detail=el('div',{class:'decor-dock-detail'},[el('div',{class:'decor-dock-copy'},[title,status]),place,stash,copy]);
@@ -109,12 +118,31 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  const tidy=openTidy&&button('',()=>{if(getReady())openTidy();},{id:'decorDockTidy',hidden:true});
  if(tidy)tabs.append(tidy); // the whole garden's button, beside the two halves of the tray
  const footer=el('div',{class:'decor-dock-footer'},[collection,...(send?[shop,send]:[shop])]);
- pane.append(conflictBar,tray,empty,detail,footer);
+ pane.append(conflictBar,sets,tray,empty,detail,footer);
  root.classList.remove('work-dock');root.classList.add('build-decor-dock');
  root.setAttribute('aria-label','Xây dựng và trang trí');root.replaceChildren(tabs,buildPane,pane);
  function currentRows(){
   const decorations=getDecorations();
-  return [...ownedDecorChoices(decorations,getAssets()),...(getState?defaultDecorRows(getState(),decorations,getRotations()):[])];
+  return trayOrder([...ownedDecorChoices(decorations,getAssets()),...(getState?defaultDecorRows(getState(),decorations,getRotations()):[])]);
+ }
+ // One button per set the garden has pieces of, with their number; a garden with one set needs no buttons.
+ function paintSets(rows){
+  const counts=new Map();
+  for(const r of rows){const id=decorSetOf(r.id);counts.set(id,(counts.get(id)||0)+1);}
+  const has=DECOR_SETS.filter(([id])=>counts.has(id));
+  set=counts.has(picked)?picked:has[0]?.[0]??null; // until one is picked: the newest festival (the pieces' art lands after the first draw)
+  sets.hidden=has.length<2;
+  const key=JSON.stringify([set,...counts]);
+  if(sets.dataset.key===key)return;
+  sets.dataset.key=key;
+  const focused=sets.contains(document.activeElement);
+  sets.replaceChildren(...has.map(([id,label])=>{
+   const chip=button('',()=>{picked=id;refresh();tray.scrollLeft=0;},{'data-decor-set':id,'aria-pressed':String(id===set),'aria-label':`${label} · ${counts.get(id)} món`});
+   chip.append(el('span',{text:label}),el('b',{text:String(counts.get(id))}));
+   return chip;
+  }));
+  const on=sets.querySelector('[aria-pressed=true]');
+  on?.scrollIntoView({block:'nearest',inline:'nearest'});if(focused)on?.focus({preventScroll:true});
  }
  function refresh(){
   const rows=currentRows(),ids=new Set(rows.map(r=>r.id));
@@ -124,19 +152,24 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
   buildTab.setAttribute('aria-pressed',section==='build');decorTab.setAttribute('aria-pressed',section==='decor');
   decorTab.setAttribute('aria-label',`Trang trí · ${rows.length} món`);
   for(const [id,entry] of entries)if(!ids.has(id)){entry.control.remove();entries.delete(id);}
-  if(!ids.has(selected))selected=(rows.find(r=>!r.placed&&!r.isDefault)||rows[0])?.id||null;
-  for(const row of rows){
+  paintSets(rows);
+  const shownRows=rows.filter(r=>decorSetOf(r.id)===set);
+  tray.classList.toggle('is-two-rows',shownRows.length>10);
+  if(!shownRows.some(r=>r.id===selected))selected=(shownRows.find(r=>!r.placed&&!r.isDefault)||shownRows[0])?.id||null;
+  for(const [i,row] of rows.entries()){
    if(!entries.has(row.id)){
     const state=el('span',{class:'decor-choice-state'});
     // Owner 13/11/2026: a piece in the garden → the camera goes to it; a stored one → placing starts at once, mid-screen.
     const control=button('',()=>{selected=row.id;refresh();const now=current();if(!now||!getReady())return;if(now.placed)focusDecor?.(now);else place.click();},{'data-decor-id':row.id,class:'decor-dock-choice'});
     control.append(rowIcon(items,row,getAssets()),el('span',{class:'decor-choice-name',text:row.label}),state);
-    tray.append(control);entries.set(row.id,{control,state,art:artKey(row)});
+    entries.set(row.id,{control,state,art:artKey(row)});
    }
    const entry=entries.get(row.id);
    // Earned decor turns in place, and the manifest may land after the tray was drawn (owner 16/11/2026: a tall piece
    // drawn before it shrank to a dot at the frame's foot): swap only the icon so focus/scroll stay put.
    if(entry.art!==artKey(row)){entry.control.firstElementChild.replaceWith(rowIcon(items,row,getAssets()));entry.art=artKey(row);}
+   if(tray.children[i]!==entry.control)tray.insertBefore(entry.control,tray.children[i]||null);
+   entry.control.hidden=decorSetOf(row.id)!==set;
    entry.control.setAttribute('aria-pressed',row.id===selected);
    entry.control.setAttribute('aria-label',`${row.label} · ${row.placed?'Đang bày':'Đang cất'}`);
    entry.state.textContent=row.placed?'Đang bày':'Đang cất';
@@ -165,7 +198,7 @@ export function setupBuildDecorDock({items,getDecorations,getAssets,getReady,ope
  // Tapping a piece in the garden selects it here, ready to move or stash.
  function select(id){
   section='decor';
-  if(currentRows().some(r=>r.id===id))selected=id;
+  if(currentRows().some(r=>r.id===id)){selected=id;picked=decorSetOf(id);}
   refresh();entries.get(selected)?.control.scrollIntoView({block:'nearest',inline:'nearest'});
  }
  refresh();
