@@ -1162,7 +1162,9 @@ export async function createGarden(canvas, options = {}) {
     clipToStage(cachedContext, stage, map, () => {
       drawNaturalMeadow(cachedContext, pondMeadowMap(map,stage), {grid: withGrid, grassImage: imageFor(grassTile.file)});
       cachedContext.save();cachedContext.fillStyle=springArt?'rgba(206,232,120,.3)':'rgba(15,40,38,.14)';cachedContext.fillRect(0,0,map.width,map.height);cachedContext.restore();
-      drawGardenPathDetails(cachedContext,{...map,stageBottom:stage?.bottom,pondPath:Boolean(stage?.pond),edgePath:stage?.id===8});
+      const road=springArt&&map.layoutMap==='l'&&stage?.bottom===33.5?Number(new URLSearchParams(location.search).get('duong'))||0:0; // trial: ?duong=1|2|3
+      if(road)spring.drawRoad(cachedContext,map,spring.SPRING_ROAD,sheet,road);
+      else drawGardenPathDetails(cachedContext,{...map,stageBottom:stage?.bottom,pondPath:Boolean(stage?.pond),edgePath:stage?.id===8});
       if (withForest) drawMeadowDetails(cachedContext, {...map, stageBottom: stage?.bottom}, [...map.plots.map(p=>plotPhysicalBounds(p)), ...decorationPlacements(map), ...keepsakePlacements(map)], (x,y,index) => {
         const frame=items.get(index%2?'clover':'daisy')?.frames?.[3] ?? items.get('daisy')?.frames?.[3];
         const image=frame && imageFor(frame.file);

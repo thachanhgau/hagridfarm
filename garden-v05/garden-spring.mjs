@@ -103,6 +103,36 @@ export function drawSky(c,image,W,clock){
   c.fillStyle='#fdf3c8';c.fillRect(x-r,y,r*2+1,1);c.fillRect(x,y-r,1,r*2+1);}
 }
 
+// Spring road (trial): laid in cell space one map pixel at a time, so stones lie flat like the lawn. kind 1 mossy flagstones, 2 red brick
+// with a stone kerb, 3 pale gravel with stepping stones. Once per ground build.
+const ROAD={stone:['#5f5a58','#857f76','#a59d8b','#c2b99f','#dcd5bd'],brick:['#6e3b34','#94503f','#b4654a','#cb7f5b','#e0a077'],moss:['#4d6a35','#6b8a40'],sand:['#b7a582','#cdbd97','#ddd0ac','#ebe1c4']};
+const TONE=Object.fromEntries(Object.entries(ROAD).map(([k,v])=>[k,v.map(pack)]));
+export const SPRING_ROAD=[[[0,5],[0,14]],[[0,14],[28,14]],[[28,2],[28,24]],[[4,24],[28,24]],[[16,33.5],[16,24]]];
+export function drawRoad(c,map,segments,make,kind=1){
+ const W=map.width,H=map.height,ox=map.origin.x,oy=map.origin.y,sheet=make(W,H),s=sheet.getContext('2d',{willReadFrequently:true}),im=s.createImageData(W,H),d=im.data;
+ // what lies at a point: [stone id, ramp, base tone] or null for grass; id 0 = joint or bed
+ const lane=(u,v)=>{let best=null;for(const [[a,b],[e,f]] of segments){const along=b===f,x=along?u:v,y=along?v:u,lo=Math.min(along?a:b,along?e:f)-.5,hi=Math.max(along?a:b,along?e:f)+.5,m=y-(along?b:a);if(x<lo||x>hi||Math.abs(m)>.72)continue;if(!best||Math.abs(m)<Math.abs(best[1]))best=[x,m,along];}return best;};
+ const near=(u,v,step,seed,jit)=>{const i=Math.floor(u/step),j=Math.floor(v/step);let a=[9,0,0,0],b=9;for(let p=i-1;p<=i+1;p++)for(let q=j-1;q<=j+1;q++){const h=hash(p*7+seed,q*13+seed),x=(p+.5+((h&255)/255-.5)*jit)*step,y=(q+.5+((h>>>8&255)/255-.5)*jit)*step,r=Math.hypot(u-x,v-y);if(r<a[0]){b=a[0];a=[r,x,y,h];}else if(r<b)b=r;}return [...a,b-a[0]];};
+ const flag=(u,v,step,seed,half)=>{const [,x,y,h,gap]=near(u,v,step,seed,.62),l=lane(x,y);return l&&Math.abs(l[1])<=half?[gap<step*.13?0:1+h%1e6,h]:null;};
+ const look=kind===2?(u,v)=>{const l=lane(u,v);if(!l||Math.abs(l[1])>.5)return null;const [x,m,al]=l;
+   if(Math.abs(m)>.36){const k=Math.floor(x/.42),h=hash(k*3+(m>0?1:2),al?5:9);return [1+h%1e6,h,'stone',3];}
+   const row=Math.floor((m+.36)/.18),k=Math.floor(x/.36+(row&1)*.5),h=hash(k,row*17+(al?3:11));return [1+h%1e6,h,'brick',h%9===0?1:h%3===0?3:2];}
+  :kind===3?(u,v)=>{const l=lane(u,v);if(!l)return null;const e=flag(u,v,.2,41,.53);if(e&&Math.abs(l[1])>.34)return [e[0],e[1],e[0]?'stone':'moss',e[0]?2+e[1]%2:0];if(!e||Math.abs(l[1])>.44)return null;
+   const k=Math.round(l[0]/.62),h=hash(k,l[2]?7:8),dx=l[0]-k*.62,dy=l[1]-((k&1)-.5)*.14,r=Math.hypot(dx/.25,dy/.22);if(r<1)return [1+h%1e6,h,'stone',2+h%2];if(r<1.16)return [0,h,'sand',0];
+   return [0,h,'sand',-1];}
+  :(u,v)=>{const e=flag(u,v,.34,23,.46);return e&&(e[0]?[e[0],e[1],'stone',1+(e[1]>>>4)%3]:[0,e[1],'moss',-1]);};
+ const ids=new Int32Array(W*H).fill(-1),put=(k,rgb)=>{const i=k*4;d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];d[i+3]=255;},info=new Map();
+ for(const [[a,b],[e,f]] of segments){const xs=[a,e],ys=[b,f],c0=Math.min(...xs)-.8,c1=Math.max(...xs)+.8,r0=Math.min(...ys)-.8,r1=Math.max(...ys)+.8;
+  for(let y=Math.max(0,Math.floor(oy+(c0+r0)*16));y<=Math.min(H-1,oy+(c1+r1)*16);y++)for(let x=Math.max(0,Math.floor(ox+(c0-r1)*32));x<=Math.min(W-1,ox+(c1-r0)*32);x++){
+   const k=y*W+x;if(ids[k]!==-1)continue;const p=(x+.5-ox)/32,q=(y+.5-oy)/16,u=(q+p)/2,v=(q-p)/2;if(u<c0||u>c1||v<r0||v>r1)continue;
+   const t=look(u,v);if(!t)continue;ids[k]=t[0];if(t[0]){info.set(t[0],t);continue;}
+   const n=hash(x,y)%17,ramp=TONE[t[2]];put(k,t[3]>=0?ramp[t[3]]:t[2]==='sand'?ramp[n<2?0:n<5?1:n<15?2:3]:ramp[n<12?0:1]);}}
+ for(let k=W;k<ids.length-W;k++){const id=ids[k];if(id<=0)continue;const [,h,name,base]=info.get(id),ramp=TONE[name],x=k%W,y=(k-x)/W;
+  const up=ids[k-W]!==id,down=ids[k+W]!==id,right=ids[k+1]!==id,left=ids[k-1]!==id,n=hash(x>>1,y)%19;
+  put(k,down||right&&kind===2?TONE[name][0]:up||left?ramp[Math.min(4,base+1)]:ramp[n===0?Math.max(1,base-1):n===1?Math.min(4,base+1):base]);}
+ s.putImageData(im,0,0);c.drawImage(sheet,0,0,W,H);sheet.width=sheet.height=0;
+}
+
 // Petals lying on the grass: small drifts, baked into the ground.
 export function drawFallenPetals(c,W,H){
  const tones=['#f6becb','#f2eedc','#dc86a4','#f6becb'];
