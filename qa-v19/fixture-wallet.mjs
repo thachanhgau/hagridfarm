@@ -639,8 +639,8 @@ export function createFixtureServer({charm=false,level=100,scenario="empty",simu
   // Server setScene (garden-scene.js): the owner's «Khung cảnh» in decorations.scene, no revision or points.
   else if(c.action==="setScene"){
    const s=c.scene,ok=(ids,v)=>ids.some(x=>x.id===v);
-   if(!s||Object.keys(s).length!==3||!ok(WEATHER_MODES,s.weather)||!ok(ATMOSPHERE_MODES,s.atmosphere)||!ok(HOGWARTS_EVENTS,s.event))fail("invalid-action-input","Khung cảnh không hợp lệ.");
-   next.decorations.scene={weather:s.weather,atmosphere:s.atmosphere,event:s.event};
+   if(!s||Object.keys(s).some(k=>!['weather','atmosphere','event','place'].includes(k))||![undefined,'tien','lang'].includes(s.place)||!ok(WEATHER_MODES,s.weather)||!ok(ATMOSPHERE_MODES,s.atmosphere)||!ok(HOGWARTS_EVENTS,s.event))fail("invalid-action-input","Khung cảnh không hợp lệ.");
+   next.decorations.scene={weather:s.weather,atmosphere:s.atmosphere,event:s.event,...(s.place&&{place:s.place})};
   }
   else if(c.action==="care"){if(!LINES.some(r=>c.cells?.length===3&&r.every(i=>c.cells.includes(i))))fail("invalid-action-input","Chăm cây cho một hàng, cột hoặc đường chéo đủ ba ô.");if((d.free.care||0)>=FREE_CAPS.care)fail("care-limit",`Hôm nay đã chăm đủ ${FREE_CAPS.care} lượt; mai bác Hagrid lại nhờ nhé.`);care(c,next);}
   else if(c.action==="placeDecoration")place(c,next);

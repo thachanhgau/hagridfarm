@@ -761,7 +761,7 @@ export async function createGarden(canvas, options = {}) {
   // 25.0 S3: kit = garden-winter.mjs from options.winterKit (import() after the first frame).
   let nightRest=false;
   let activeWeather='clear',activeEvent='none',activeSnowDepth=1,winterArt=false,activeWinter=null,kit=null;
-  // Spring sky: spring = garden-spring.mjs from options.springKit; springArt once its pictures are in and the scene wears them.
+  // Spring sky: spring = garden-spring.mjs or garden-village.mjs from options.springKit; springArt once its pictures are in and the scene wears them.
   const sheet=(w,h)=>makeCanvas(canvas,w,h);
   let spring=null,springArt=false,springWanted=false,springSky=null,springNight=false;
   const springImage=file=>imageFor(springNight?spring.nightFile(file):file);
@@ -827,7 +827,7 @@ export async function createGarden(canvas, options = {}) {
     target.drawImage(layer, left, top, width, height);
   }
 
-  const fenceKey = (stage) => stageKey(stage) + (springArt ? ':spring' : '') + (resolution.layer() > 1 ? `@${resolution.layer()}:${activeWeather}:${activeEvent}` : '');
+  const fenceKey = (stage) => stageKey(stage) + (springArt ? ':spring-' + spring.PLACE : '') + (resolution.layer() > 1 ? `@${resolution.layer()}:${activeWeather}:${activeEvent}` : '');
   function rebuildBoundaryFence(stage) {
     const baked = resolution.layer() > 1;
     boundaryFence = createBoundaryFence(map, stageBoundary(stage, {fence: true}), fenceOpenings(stage)).map((piece) => {
@@ -1266,7 +1266,7 @@ export async function createGarden(canvas, options = {}) {
   const WINTER_WAIT_MS = 3000;
   function terrainCache(withGrid, withForest) {
     if (springWanted && !springArt && performance.now() - (springAsked ??= performance.now()) < WINTER_WAIT_MS) return shownTerrain;
-    const key = `${stageKey(currentStage)}:${activeWeather}${springArt ? springNight ? ':spring-night' : ':spring' : ''}:${withGrid ? 'grid' : 'plain'}:${withForest ? 'forest' : 'bare'}${farmSignShown ? '' : ':nosign'}`;
+    const key = `${stageKey(currentStage)}:${activeWeather}${springArt ? `:spring-${spring.PLACE}${springNight ? '-night' : ''}` : ''}:${withGrid ? 'grid' : 'plain'}:${withForest ? 'forest' : 'bare'}${farmSignShown ? '' : ':nosign'}`;
     if (sharpenDue === key && !canvas.closest?.('.dragging')) { sharpening = true; terrainCaches.clear(); }
     if (terrainCaches.has(key)) return (shownTerrain = terrainCaches.get(key));
     // The stored ground is the finished one (winter art in when winter wants it), so it is found before that art arrives.
@@ -2044,7 +2044,13 @@ export async function createGarden(canvas, options = {}) {
     if (options.friendsKit && !friends) friends = options.friendsKit;
     if (options.xmasKit && !xmasKit) xmasKit = options.xmasKit;
     if (options.winterKit && !kit) { kit = options.winterKit; if (activeWeather === 'snow') seasonalImages.clear(); }
-    if (options.springKit && !spring) spring = options.springKit;
+    // The owner picked the other spring backdrop (or this is a visit): the garden keeps the one it wears until all its pictures are in.
+    const nextSpring = options.springKit;
+    if (nextSpring && nextSpring !== spring) {
+      const files = nextSpring.springFiles(options.atmosphereMode === 'night');
+      for (const file of files) imageFor(file);
+      if (!springArt || files.every(file => images.has(file))) { spring = nextSpring; springArt = false; }
+    }
     // «Trứng rồng thời Lý» (garden-dragon.mjs): options.dragon is this garden's view, or the visited one's (no `bless`).
     const lyKit = propsVisible && options.dragon ? options.dragonKit : null, blessing = lyKit && options.dragon.bless && graphics.effects ? lyKit.blessingTime(clock) : null;
     activeWinter = kit && options.winter?.active ? options.winter : null;

@@ -1,6 +1,7 @@
 import {getGardenStorage} from './garden-storage.mjs?v=27.1.39';
 import {normalizeGraphics} from './graphics-quality.mjs?v=27.1.39';
 import {levelLabel} from './progression-engine.mjs?v=27.1.39';
+import {springPlace} from './spring-products.mjs?v=27.1.39';
 import { normalizeDecorFacing } from './decor-runtime.mjs?v=27.1.39';
 import {
   normalizeAtmosphereMode,
@@ -42,6 +43,7 @@ export function loadVisualPrefs(storage = getGardenStorage()) {
     atmosphereMode: 'day',
     weatherMode: 'clear',
     eventMode: 'event_halloween',
+    place: 'tien',
     soundEnabled: true,
     motionEnabled: true,
     propsVisible: true,
@@ -74,6 +76,7 @@ export function loadVisualPrefs(storage = getGardenStorage()) {
       atmosphereMode: normalizeAtmosphereMode(parsed.atmosphereMode),
       weatherMode: normalizeWeatherMode(parsed.weatherMode),
       eventMode: normalizeEventMode(parsed.eventMode),
+      place: springPlace(parsed.place),
       soundEnabled: parsed.soundEnabled !== false,
       motionEnabled: parsed.motionEnabled !== false,
       propsVisible: parsed.propsVisible !== false,
@@ -97,6 +100,7 @@ export function saveVisualPrefs(prefs = {}, storage = getGardenStorage()) {
     atmosphereMode: normalizeAtmosphereMode(prefs.atmosphereMode),
     weatherMode: normalizeWeatherMode(prefs.weatherMode),
     eventMode: normalizeEventMode(prefs.eventMode),
+    place: springPlace(prefs.place),
     soundEnabled: prefs.soundEnabled !== false,
     motionEnabled: prefs.motionEnabled !== false,
     propsVisible: prefs.propsVisible !== false,

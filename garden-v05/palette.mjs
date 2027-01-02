@@ -34,4 +34,9 @@ export const SPRING_EXTENSION = Object.freeze([
   '#F3B63F', '#6F4A1C',
 ]);
 
-export const PALETTE = Object.freeze([...SPRITE_PALETTE, ...SCENE_EXTENSION, ...SPRING_EXTENSION]);
+// Làng quê ngày Tết: đất đường làng, mương nước, màu trời quanh nền. Only garden-village.mjs draws with these.
+export const VILLAGE_EXTENSION = Object.freeze([
+  '#7A5A41', '#93704F', '#AB875F', '#C2A077', '#D9BD92', '#5F8F93', '#8CB7B2', '#8DB45A', '#33465F',
+]);
+
+export const PALETTE = Object.freeze([...SPRITE_PALETTE, ...SCENE_EXTENSION, ...SPRING_EXTENSION, ...VILLAGE_EXTENSION]);

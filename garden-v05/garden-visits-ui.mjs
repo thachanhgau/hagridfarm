@@ -7,6 +7,7 @@ import {el, button, closeOnBackdrop, num} from './ui-utils.mjs?v=27.1.39';
 import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=27.1.39';
 import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.39';
 import {pixelIcon} from './pixel-icons.mjs?v=27.1.39';
+import {springPlace} from './spring-products.mjs?v=27.1.39';
 
 export const VISIT_ART = Object.freeze({hearth: 'environment/visit/floo-hearth.png', ring: 'environment/visit/portal-ring.png'});
 
@@ -25,6 +26,7 @@ export function buildVisitSnapshot(visit) {
     atmosphereMode: scene?.atmosphere || 'day',
     weatherMode: scene?.weather || 'clear',
     eventMode: scene?.event || null,
+    place: springPlace(scene?.place),
   };
 }
 

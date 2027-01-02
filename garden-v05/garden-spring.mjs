@@ -1,6 +1,7 @@
 // Spring sky (02/01–30/04, 02/01/2027): the farm is an island floating on a sea of clouds, snow peaks and cherry hills rising out of it.
 // Imported only when spring is on; the renderer bakes it into the ground and the page backdrop, so a frame only adds petals.
 const dir='environment/spring/';
+export const PLACE='tien'; // «Tiên cảnh»; the other backdrop a member may pick is garden-village.mjs
 export const SPRING_FILES=Object.freeze(['nen_troi','may_chan','cloud_long','cloud_round','torii','toro','bang_ten','crane_up','crane_down'].map(id=>dir+id+'.png'));
 // One painted 2560x1440 page tile, seamless on all four sides; built by bien-may/nui.cjs in the spring art folder.
 export const SPRING_TILE=dir+'nen_troi.png';
@@ -20,14 +21,15 @@ function openMoon(c,image){
  for(let dy=1-MOON_R;dy<MOON_R-1;dy++){const half=Math.floor(Math.sqrt((MOON_R-1)**2-(dy+.5)**2));c.clearRect(x-half,y+dy,half*2,1);}
 }
 export function drawMoon(c,image){const img=image(MOON);c.save();c.globalCompositeOperation='destination-over';c.drawImage(img,MOON_AT[0]-img.width/2,MOON_AT[1]-img.height/2);c.restore();}
-const hash=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263);h=Math.imul(h^h>>>13,1274126177);return (h^h>>>16)>>>0;};
+export const hash=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263);h=Math.imul(h^h>>>13,1274126177);return (h^h>>>16)>>>0;};
 
 export function drawBits(c,bits){for(const [img,x,y,flip] of bits){if(flip){c.save();c.translate(x+img.width,y);c.scale(-1,1);c.drawImage(img,0,0);c.restore();}else c.drawImage(img,x,y);}}
 
 const GROUND=['#655663','#84747a','#6f8c48','#84a552','#96b65e','#a9c671'];
-const rgb=GROUND.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
 // Canvas paths are smooth-edged; the garden is not. Draw on a map-size sheet, snap to the ramp, add blades and stones.
-function crisp(c,W,H,make,draw,carve){
+// Of the ramp, 0 and 1 are earth and 3 to 5 the lawn.
+export function crisp(c,W,H,make,draw,carve,ramp=GROUND){
+ const rgb=ramp.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
  const sheet=make(W,H),s=sheet.getContext('2d',{willReadFrequently:true});draw(s);
  const im=s.getImageData(0,0,W,H),d=im.data,px=new Uint32Array(d.buffer);let last=0,tone=0;
  for(let i=0,n=0;i<d.length;i+=4,n++){

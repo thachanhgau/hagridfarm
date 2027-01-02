@@ -6,6 +6,8 @@ const CANVAS={'1x1':[64,96],'2x1':[96,112],'3x1':[128,128],'2x2':[128,160],'3x2'
 const PRICE={'1x1':2400,'2x1':3400,'2x2':4800,'3x1':5600,'3x2':6600,'3x3':7000};
 /** The season, VN days: these pieces on sale and the spring sky over the garden. */
 export const SPRING_OPENS='2027-01-02',inSpring=dayKey=>dayKey>=SPRING_OPENS&&dayKey<='2027-04-30';
+// The two spring backdrops a member picks in «Khung cảnh»; ids as in the server's garden-scene.js.
+export const SPRING_PLACES=Object.freeze([{id:'tien',label:'Tiên cảnh'},{id:'lang',label:'Làng quê'}]),springPlace=id=>id==='lang'?'lang':'tien';
 /** Snow, falling leaves and the Yule dressing wait for their own season: every garden, one's own or a visited one, shows spring (owner 02/01/2027). */
 export const springWeather=weather=>weather==='rain'?'rain':'clear',springEvent=event=>event==='event_yule'?'none':event;
 export const SPRING_TREES=['cotton','starrice','lotus','gourd','lingzhi','peach'];

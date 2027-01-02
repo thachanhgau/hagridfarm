@@ -57,7 +57,7 @@ test('one lost image still draws the garden (it used to stop it with «Không m�
 test('outside winter the garden opens with no winter art to preload', async () => {
   class Image { naturalWidth = 64; naturalHeight = 64; set src(value) { this.source = value; queueMicrotask(() => this.onload?.()); } }
   const page = fs.readFileSync(new URL('./mobile-game.mjs', import.meta.url), 'utf8').match(/winterFiles:(\(\)=>.+?),groundHost:/)[1];
-  const winterFiles = vm.runInNewContext(`const winterSoon=false,winterKit=null,springKit=null,moonlit=()=>false;${page}`);
+  const winterFiles = vm.runInNewContext(`const winterSoon=false,winterKit=null,springNow=()=>null,atmosphereMode='day';${page}`);
   await assert.doesNotReject(createGarden(canvasWith(Image).canvas, {decorAssets: manifest.items, winterFiles}));
 });
 

@@ -19,6 +19,8 @@ test('the scene is saved with the garden, without a revision, and a fresh client
   assert.equal(saved.garden.progression.revision, revision);
   const reload = createGardenClient(async (name, data) => server.handle(name, data));
   assert.equal((await reload.read()).garden.decorations.scene.weather, 'rain');
+  assert.equal((await client.scene({weather: 'clear', atmosphere: 'day', event: 'none', place: 'lang'})).garden.decorations.scene.place, 'lang');
+  await assert.rejects(client.scene({...SNOW_NIGHT, place: 'moon'}), e => e.reason === 'invalid-action-input');
   await assert.rejects(client.scene({...SNOW_NIGHT, weather: 'fog'}), e => e.reason === 'invalid-action-input');
 });
 
@@ -30,7 +32,8 @@ test('a visit draws the host scene, never the visitor one', async () => {
   const host = buildVisitSnapshot((await client.visit({hostUid: 'm1'})).visit);
   assert.deepEqual([host.weatherMode, host.atmosphereMode, host.eventMode], ['snow', 'night', 'event_yule']);
   const unset = buildVisitSnapshot((await client.visit({hostUid: 'm2'})).visit);
-  assert.deepEqual([unset.weatherMode, unset.atmosphereMode, unset.eventMode], ['clear', 'day', null]);
+  assert.deepEqual([unset.weatherMode, unset.atmosphereMode, unset.eventMode, unset.place], ['clear', 'day', null, 'tien']);
+  assert.equal(buildVisitSnapshot({uid: 'x', decorations: {scene: {...SNOW_NIGHT, place: 'lang'}}}).place, 'lang');
 });
 
 test('the visit banner has no empty parts (they printed as «nullnull»)', () => {
