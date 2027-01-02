@@ -762,6 +762,7 @@ export async function createGarden(canvas, options = {}) {
   let activeWeather='clear',activeEvent='none',activeSnowDepth=1,winterArt=false,activeWinter=null,kit=null;
   // Spring sky: spring = garden-spring.mjs from options.springKit; springArt once its pictures are in and the scene wears them.
   const sheet=(w,h)=>makeCanvas(canvas,w,h);
+  const lyDragon=new URLSearchParams(globalThis.location?.search).get('rong'); // trial: ?rong=0..4
   let spring=null,springArt=false,springWanted=false,springSky=null,springNight=false;
   const springImage=file=>imageFor(springNight?spring.nightFile(file):file);
   const seasonalImages=new Map(),coatImages=new Map();
@@ -2177,6 +2178,7 @@ export async function createGarden(canvas, options = {}) {
     elfList = propsVisible ? elfObjects(iso, clock, {night: atmosphereMode === 'night', cheering, work: options.elfWork, blocked}) : [];
     const norbert = propsVisible && options.norbert && norbertObject(iso, clock, {night: atmosphereMode === 'night', cheering: !!cheering.norbert, blocked});
     if (norbert) elfList.push(norbert);
+    if (propsVisible && springArt && lyDragon !== null) elfList.push(...spring.dragonObjects(iso, clock, {stage: +lyDragon, night: atmosphereMode === 'night', blocked}));
     const fx = propsVisible && friends ? friends.friendObjects(iso, clock, options.now, elfList, {night: atmosphereMode === 'night', winter: !!activeWinter, cheering, all: options.allFriends, blocked}) : [];
     if (propsVisible && xmasKit) fx.push(...xmasKit.hearthObjects(iso, options.xmas, elfList, {clock, decorations: options.decorations, visitSnowman: options.visitSnowman || null}).filter((o) => !(mystery?.away && o.id === 'xmas-carried-tree'))); // December hearth, vớ, egg; S7 part 2 + V27.2 fest by date
     if (mysterySpots) fx.push(...mystery.kit.mysteryObjects(iso, mystery.scene, mysterySpots, elfList, {clock, night: atmosphereMode === 'night', cheering, blocked}));
@@ -2539,7 +2541,7 @@ export async function createGarden(canvas, options = {}) {
     }
     if (springNight) { spring.drawMoon(context, imageFor); spring.drawLamps(context, imageFor, spring.lampSpots(forestExitTrail(map, boundaryFence.find((piece) => piece.gate)?.cellA[1] ?? currentStage.bottom), 10, map.width)); }
     if (springArt && weatherMode === 'rain') spring.drawRain(context, map.width, map.height, clock, springNight);
-    if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock, {night: springNight, rain: weatherMode === 'rain'}); spring.drawSky(context, imageFor, map.width, clock); }
+    if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock, {night: springNight, rain: weatherMode === 'rain'}); spring.drawSky(context, imageFor, map.width, clock); if (lyDragon === '4') spring.drawDragon(context, imageFor, map.width, clock); }
     if (activeWinter) kit.drawWinterLayer(context, {width: map.width, height: map.height, lanterns: graphics.effects ? lanterns : [], mode: atmosphereMode, clock, fog: graphics.effects});
     for (const {object, glow, lit, box} of statueLights) { kit.drawStatueAura?.(context,object,clock); context.save(); context.globalAlpha=glow.opacity; context.drawImage(lit, box.l, box.t, box.w, box.h); context.restore(); }
     if(atmosphereMode!=='day')for(const object of objects){

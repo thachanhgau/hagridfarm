@@ -1,5 +1,7 @@
 // Spring sky (trial, 02/01/2027): the farm is an island floating on a sea of clouds, snow peaks and cherry hills rising out of it.
 // Imported only when spring is on; the renderer bakes it into the ground and the page backdrop, so a frame only adds petals.
+import {clearStops,elfPose} from './garden-elves.mjs?v=27.1.36';
+import {activeMap} from './garden-maps.mjs?v=27.1.36';
 const dir='environment/spring/';
 export const SPRING_FILES=Object.freeze(['nen_troi','may_chan','cloud_long','cloud_round','torii','toro','bang_ten','crane_up','crane_down'].map(id=>dir+id+'.png'));
 // One painted 2560x1440 page tile, seamless on all four sides; built by bien-may/nui.cjs in the spring art folder.
@@ -96,6 +98,23 @@ export function drawFalls(c,clock){
   for(let i=0;i<w/2;i++){const h=hash(x+i,5),y=a+Math.floor(clock*.07+h%n)%n;c.fillStyle=i%3?WATER[3]:WATER[0];c.fillRect(x+1+h%(w-3),y,2,Math.min(5+h%9,b-y));}
   for(let i=0;i<5;i++){const h=hash(x+i,Math.floor(clock/260));c.fillStyle=WATER[3];c.fillRect(x-6+h%(w+12),b-4-(h>>>6)%8,2,2);}
  }
+}
+// The Lý dragon (trial: ?rong=0..3 egg stages, 4 hatched): egg on its lotus pedestal where December's hearth stood, then the
+// hatchling on the cottage lawn, and the grown dragon crossing the sky. Pictures load the first time they are drawn.
+const DRAGON={stops:[[4,9.4,'idle',2600],[1,9.4,'play',3200],[1,11,'puff',2600],[4,11,'walk-1',0]],sleep:[4,9.4]};
+export function dragonObjects(iso,clock,{stage,night=false,blocked=[]}){
+ const put=(id,[col,row],file,box,flip=false)=>{const [x,y]=iso(col,row);return {kind:'elf',id,feet:[col,row],xy:[Math.round(x),Math.round(y)],flip,still:id==='ly-egg',asset:{...box,file:`${dir}rong/${file}.png`}};};
+ const egg=put('ly-egg',[activeMap().hearth[0]-1,activeMap().hearth[1]+.5],stage>3?'trung-vo':'trung-'+stage,{width:64,height:64,pivotX:32,pivotY:60,bounds:{x:4,y:6,w:56,h:54}});
+ if(stage<4)return [egg];
+ const stops=clearStops(DRAGON.stops,blocked);if(!stops)return [egg];
+ const [col,row,pose,flip]=night?[...DRAGON.sleep,'sleep',false]:elfPose('ly',clock,stops);
+ return [egg,put('ly',[col,row],'con-'+pose,{width:80,height:80,pivotX:40,pivotY:76,bounds:{x:10,y:24,w:60,h:52}},flip)];
+}
+// It swims: the picture goes up and down in strips four pixels wide, a little more towards the tail.
+export function drawDragon(c,image,W,clock){
+ const img=image(dir+'rong/lon.png');if(!img)return;
+ const x=Math.round(W+40-clock*.05%(W+300)),y=26+Math.round(Math.sin(clock/2600)*10);
+ for(let i=0;i<img.width;i+=4)c.drawImage(img,i,0,4,img.height,x+i,y+Math.round(Math.sin(clock/340-i/26)*(1+i/64)),4,img.height);
 }
 // Cranes crossing above everything, and glints of fairy dust.
 export function drawSky(c,image,W,clock){
