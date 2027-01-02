@@ -1,11 +1,11 @@
-import {FOREST_ASSETS} from './forest-surround.mjs?v=27.1.37';
-import {FESTIVAL_HEROES} from './garden-seasonal-world.mjs?v=27.1.37';
-import {spriteGridMetrics, footprintPixels} from './garden-grid.mjs?v=27.1.37';
-import {STORE_CATALOG} from './garden-store-catalog.mjs?v=27.1.37';
-import {COMPLETE_SCENERY, HABITAT_ART, KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.37';
-import {ITEM_ART} from './item-art.mjs?v=27.1.37';
-import {baseDecorId} from './decor-runtime.mjs?v=27.1.37';
-import {FIXED_GROUNDS, fixedGround} from './fixed-grounds.mjs?v=27.1.37';
+import {FOREST_ASSETS} from './forest-surround.mjs?v=27.1.38';
+import {FESTIVAL_HEROES} from './garden-seasonal-world.mjs?v=27.1.38';
+import {spriteGridMetrics, footprintPixels} from './garden-grid.mjs?v=27.1.38';
+import {STORE_CATALOG} from './garden-store-catalog.mjs?v=27.1.38';
+import {COMPLETE_SCENERY, HABITAT_ART, KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.38';
+import {ITEM_ART} from './item-art.mjs?v=27.1.38';
+import {baseDecorId} from './decor-runtime.mjs?v=27.1.38';
+import {FIXED_GROUNDS, fixedGround} from './fixed-grounds.mjs?v=27.1.38';
 
 // Ground dimensions; the canopy, roof or head can overhang this base. Native
 // raster bounds remain a separate screen-occlusion check during placement.

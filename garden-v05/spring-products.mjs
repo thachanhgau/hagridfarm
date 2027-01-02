@@ -1,11 +1,11 @@
-// «Mùa xuân 2027»: 80 decorations (Tết ở Hogsmeade, lối đi và đèn), on sale 25/01–30/04/2027 (garden-store-catalog inSeason),
+// «Mùa xuân 2027»: 80 decorations (Tết ở Hogsmeade, lối đi và đèn), on sale 02/01–30/04/2027 (garden-store-catalog inSeason),
 // and the 2× pictures of the six trees of levels 500–700. Art and rows: build-spring-art.mjs. Still pieces: one picture a view,
 // the foot by rule (bottom 4 px above the ground's front corner), so a row holds only what differs.
 // Server copy: HPVNN functions/games/garden-wallet-catalog.js SPRING_ROWS (a parity test compares both).
 const CANVAS={'1x1':[64,96],'2x1':[96,112],'3x1':[128,128],'2x2':[128,160],'3x2':[160,192],'3x3':[192,208]};
 const PRICE={'1x1':2400,'2x1':3400,'2x2':4800,'3x1':5600,'3x2':6600,'3x3':7000};
 /** The season, VN days: these pieces on sale and the spring sky over the garden. */
-export const SPRING_OPENS='2027-01-25',inSpring=dayKey=>dayKey>=SPRING_OPENS&&dayKey<='2027-04-30';
+export const SPRING_OPENS='2027-01-02',inSpring=dayKey=>dayKey>=SPRING_OPENS&&dayKey<='2027-04-30';
 export const SPRING_TREES=['cotton','starrice','lotus','gourd','lingzhi','peach'];
 // [id, label, footprint long×short, lore, ink width and height of the left view, of the right view]
 export const SPRING_ROWS=[

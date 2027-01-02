@@ -1,4 +1,4 @@
-// Spring sky (25/01–30/04, 02/01/2027): the farm is an island floating on a sea of clouds, snow peaks and cherry hills rising out of it.
+// Spring sky (02/01–30/04, 02/01/2027): the farm is an island floating on a sea of clouds, snow peaks and cherry hills rising out of it.
 // Imported only when spring is on; the renderer bakes it into the ground and the page backdrop, so a frame only adds petals.
 const dir='environment/spring/';
 export const SPRING_FILES=Object.freeze(['nen_troi','may_chan','cloud_long','cloud_round','torii','toro','bang_ten','crane_up','crane_down'].map(id=>dir+id+'.png'));

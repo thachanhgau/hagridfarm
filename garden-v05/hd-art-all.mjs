@@ -1,7 +1,7 @@
 // HD_ART plus the Người cá / Nàng tiên 2× files (mer-fairy-art keeps its HD paths inline, build-hd-art does not list them).
-import {HD_ART as BASE} from './hd-art.mjs?v=27.1.37';
-import {SPRING_HD} from './spring-products.mjs?v=27.1.37';
-import * as M from './mer-fairy-art.mjs?v=27.1.37';
+import {HD_ART as BASE} from './hd-art.mjs?v=27.1.38';
+import {SPRING_HD} from './spring-products.mjs?v=27.1.38';
+import * as M from './mer-fairy-art.mjs?v=27.1.38';
 const hd={};
 for(const set of [M.MER_FAIRY_CREATURES,M.MER_FAIRY_SUBMERGED])for(const a of Object.values(set))for(const side of ['right','left'])
  a.frames[side].forEach((f,i)=>{const h=a.hd?.[side]?.[i];if(h)hd[f.file]={file:h.file,density:2,width:f.width,height:f.height};});

@@ -1,6 +1,6 @@
-import {el, button, num, hours, realHours, cropVisualKind, visualItemIcon} from './ui-utils.mjs?v=27.1.37';
-import {levelLabel} from './progression-engine.mjs?v=27.1.37';
-import {pixelIcon, iconButton, lockBadge} from './pixel-icons.mjs?v=27.1.37';
+import {el, button, num, hours, realHours, cropVisualKind, visualItemIcon} from './ui-utils.mjs?v=27.1.38';
+import {levelLabel} from './progression-engine.mjs?v=27.1.38';
+import {pixelIcon, iconButton, lockBadge} from './pixel-icons.mjs?v=27.1.38';
 
 /**
  * V21.0 Direction 2:

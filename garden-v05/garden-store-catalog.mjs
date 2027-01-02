@@ -1,9 +1,9 @@
 // Generated preview mirror of the local emulator catalog. Prices are provisional.
-import {EVENT_PRODUCTS,FESTIVAL_PRODUCTS,SPECIAL_PRODUCTS} from "./special-products.mjs?v=27.1.37";
-import {festivalStatus,vnDayKey} from "./garden-events.mjs?v=27.1.37";
-import {SPRING_OPENS,inSpring} from "./spring-products.mjs?v=27.1.37";
-import {TAN_SUC_LEVEL} from "./balance-data.mjs?v=27.1.37";
-import {PREMIUM_PRODUCTS} from "./premium-products.mjs?v=27.1.37";
+import {EVENT_PRODUCTS,FESTIVAL_PRODUCTS,SPECIAL_PRODUCTS} from "./special-products.mjs?v=27.1.38";
+import {festivalStatus,vnDayKey} from "./garden-events.mjs?v=27.1.38";
+import {SPRING_OPENS,inSpring} from "./spring-products.mjs?v=27.1.38";
+import {TAN_SUC_LEVEL} from "./balance-data.mjs?v=27.1.38";
+import {PREMIUM_PRODUCTS} from "./premium-products.mjs?v=27.1.38";
 export const CATALOG_VERSION="garden-2026-11-28-orchard-overhaul";
 // Big update 25.0 §3 (owner 04/11/2026): prices below are the 24.x base; the store sells at base × min(8, 3 + level / 50),
 // festival goods × 4, rounded to 1 G under 100, 10 G under 1,000, else 100 G. Water up to level 24 stays at
@@ -958,7 +958,7 @@ export const STORE_CATALOG=Object.freeze([
 // A seasonal item (`season`: festival id) is on sale only while that festival runs, at any level (server garden-wallet-catalog inSeason).
 // Noel pieces (season 'xmas'), any level too (owner 16/11/2026 «mở giới hạn cho ai cũng mua được»): owner 15/11/2026 «đưa toàn bộ đồ noel lên store lễ hội» —
 // on sale with the Noel hearth until 31/12: 2026 from 06/11, later years from 01/12 (server garden-xmas-core inXmasSeason).
-// Spring pieces (season 'spring', «Mùa xuân 2027»), any level: owner 02/01/2027, 25/01–30/04/2027 (server garden-spring-rows inSpringSeason).
+// Spring pieces (season 'spring', «Mùa xuân 2027»), any level: owner 02/01/2027, 02/01–30/04/2027 (server garden-spring-rows inSpringSeason).
 const xmasOpens=dayKey=>dayKey.startsWith('2026-')?'2026-11-06':`${dayKey.slice(0,4)}-12-01`;
 export const inSeason=(item,dayKey=vnDayKey(),nowMs=Date.now())=>item.season==='xmas'?dayKey>=xmasOpens(dayKey):item.season==='spring'?inSpring(dayKey):!item.season||festivalStatus(dayKey,'',nowMs).active?.id===item.season;
 // The first day (YYYY-MM-DD) a seasonal item goes on sale again.

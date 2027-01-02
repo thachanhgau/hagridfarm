@@ -2,12 +2,12 @@
 // The server counts the garden work behind each clue, says when one is ready and judges the answers. This draws what the
 // story leaves in the garden (the henhouse, a clue to pick up, the rooster, Ginny, the spiders) and «Sổ điều tra».
 // Loaded once a snapshot carries the story.
-import {el, closeOnBackdrop} from './ui-utils.mjs?v=27.1.37';
-import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.37';
-import {clearStops, elfPose} from './garden-elves.mjs?v=27.1.37';
-import {guestSpot} from './garden-guests.mjs?v=27.1.37';
-import {friendFile} from './garden-friends.mjs?v=27.1.37';
-import {MYSTERY_SCENE, mysteryPicture} from './mystery-art.mjs?v=27.1.37';
+import {el, closeOnBackdrop} from './ui-utils.mjs?v=27.1.38';
+import {iconButton, pixelIcon} from './pixel-icons.mjs?v=27.1.38';
+import {clearStops, elfPose} from './garden-elves.mjs?v=27.1.38';
+import {guestSpot} from './garden-guests.mjs?v=27.1.38';
+import {friendFile} from './garden-friends.mjs?v=27.1.38';
+import {MYSTERY_SCENE, mysteryPicture} from './mystery-art.mjs?v=27.1.38';
 
 const GINNY_ASKS = 2; // from chapter 3 on it is Ginny who stands there when the question comes
 const GINNY_CLUES = ['ginny', 'lamp']; // the clues that are a meeting with her
