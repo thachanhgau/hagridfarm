@@ -2039,7 +2039,8 @@ export async function createGarden(canvas, options = {}) {
     if (options.winterKit && !kit) { kit = options.winterKit; if (activeWeather === 'snow') seasonalImages.clear(); }
     if (options.springKit && !spring) spring = options.springKit;
     activeWinter = kit && options.winter?.active ? options.winter : null;
-    const groundWeather = activeWinter && weatherMode === 'clear' ? 'snow' : weatherMode;
+    // Spring rain falls on the bright spring ground, not on the dark forest one.
+    const groundWeather = activeWinter && weatherMode === 'clear' ? 'snow' : spring && weatherMode === 'rain' ? 'clear' : weatherMode;
     prepareWeather(groundWeather, activeWinter && groundWeather === 'snow' ? activeWinter.depth : 1, Boolean(kit) && (Boolean(activeWinter) || groundWeather === 'snow'), Boolean(spring) && groundWeather === 'clear', atmosphereMode === 'night');syncBackdropLighting(atmosphereMode,weatherMode,eventMode,Boolean(activeWinter),springWanted);activeEvent=eventMode;
     const creatureFacings = options.creatureFacings ?? state?.creatureFacings ?? {};
     const creatureAffinities = options.creatureAffinities ?? {};
@@ -2114,7 +2115,7 @@ export async function createGarden(canvas, options = {}) {
     const terrain = terrainCache(grid, propsVisible);
     if (terrain) context.drawImage(terrain, 0, 0, map.width, map.height);
     drawPlotSoil(state, logicalNow, grid);
-    drawV24Ground(context,{weatherMode,clock,iso,stage:currentStage,map});
+    drawV24Ground(context,{weatherMode,clock,iso,stage:currentStage,map,puddle:springArt?spring.drawPuddle:null});
     const hasEdge = currentStage.id === 8, builtIds = openBuiltIds(state);
     resolveCreaturePoints(state, options.decorations, builtIds);
     map.columns = hasEdge ? 46 : 34;
@@ -2522,6 +2523,7 @@ export async function createGarden(canvas, options = {}) {
       drawAtmosphereOverlay(context, map.width, map.height, {
         mode: atmosphereMode,
         spring: springWanted,
+        drops: !springArt,
         effects: graphics.effects,
         weatherMode,
         clock,
@@ -2530,7 +2532,8 @@ export async function createGarden(canvas, options = {}) {
       });
     }
     if (springNight) { spring.drawMoon(context, imageFor); spring.drawLamps(context, imageFor, spring.lampSpots(forestExitTrail(map, boundaryFence.find((piece) => piece.gate)?.cellA[1] ?? currentStage.bottom), 10, map.width)); }
-    if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock); spring.drawSky(context, imageFor, map.width, clock); }
+    if (springArt && weatherMode === 'rain') spring.drawRain(context, map.width, map.height, clock, springNight);
+    if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock, {night: springNight, rain: weatherMode === 'rain'}); spring.drawSky(context, imageFor, map.width, clock); }
     if (activeWinter) kit.drawWinterLayer(context, {width: map.width, height: map.height, lanterns: graphics.effects ? lanterns : [], mode: atmosphereMode, clock, fog: graphics.effects});
     for (const {object, glow, lit, box} of statueLights) { kit.drawStatueAura?.(context,object,clock); context.save(); context.globalAlpha=glow.opacity; context.drawImage(lit, box.l, box.t, box.w, box.h); context.restore(); }
     if(atmosphereMode!=='day')for(const object of objects){

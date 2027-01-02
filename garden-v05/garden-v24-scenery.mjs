@@ -34,12 +34,13 @@ function hdLeaves(c,x,y,seed,d){
   fillAt(c,lx+p,ly+1,w-2*p,p,veins[j%4],d);
  }
 }
-export function drawV24Ground(c,{weatherMode='clear',clock=0,iso,stage,map}){
+export function drawV24Ground(c,{weatherMode='clear',clock=0,iso,stage,map,puddle=null}){
  if(!c||!iso||weatherMode==='clear')return;c.save();const d=densityOf(c);
  for(let row=1.1;row<28;row+=3.15)for(let col=1;col<31;col+=3.2){
   if(stage&&!stageContains(stage,col,row)||map&&!clearOfBuildings(col,row,map))continue;
   const [x,y]=iso(col,row),seed=Math.floor(col*17+row*31),phase=worldPhase(clock+ (clock>0?seed*11:0),1440);
-  if(weatherMode==='rain'){
+  if(weatherMode==='rain'&&puddle)puddle(c,x,y,col,row,seed,clock);
+  else if(weatherMode==='rain'){
    const w=22+seed%19;c.fillStyle='#24483f';
    if(d>1){hdRain(c,x,y,w,phase,d);continue;}
    for(let dy=-7;dy<=7;dy+=2)c.fillRect(Math.round(x-w+Math.abs(dy)*2),Math.round(y+dy),w*2-Math.abs(dy)*4,2);

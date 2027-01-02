@@ -254,7 +254,7 @@ export function computeWeatherParticles(
   return particles;
 }
 
-export function drawWeatherOverlay(ctx, width, height, { weatherMode = 'clear', clock = 0, stageBounds = null } = {}) {
+export function drawWeatherOverlay(ctx, width, height, { weatherMode = 'clear', clock = 0, stageBounds = null, drops = true } = {}) {
   const cfg = weatherConfig(weatherMode);
   if (!ctx || cfg.id === 'clear') return { weatherMode: 'clear', particles: 0 };
 
@@ -265,7 +265,8 @@ export function drawWeatherOverlay(ctx, width, height, { weatherMode = 'clear', 
   if (cfg.id === 'rain') {
     ctx.fillStyle = cfg.tint;
     ctx.fillRect?.(0, 0, width, height);
-    for (const p of list) {
+    // Spring draws its own finer rain (garden-spring.mjs).
+    if (drops) for (const p of list) {
       ctx.strokeStyle = p.color;
       ctx.lineWidth = 2;
       ctx.beginPath?.();
@@ -305,7 +306,7 @@ export function drawWeatherOverlay(ctx, width, height, { weatherMode = 'clear', 
 }
 
 // effects false (graphics «Nhẹ»): the night tint only; no glows, fireflies or falling weather.
-export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weatherMode = 'clear', clock = 0, objects = [], stageBounds = null, effects = true, spring = false } = {}) {
+export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weatherMode = 'clear', clock = 0, objects = [], stageBounds = null, effects = true, spring = false, drops = true } = {}) {
   const cfg = atmosphereConfig(mode);
   const wCfg = weatherConfig(weatherMode);
   let lightCount = 0;
@@ -359,7 +360,7 @@ export function drawAtmosphereOverlay(ctx, width, height, { mode = 'day', weathe
 
   let weatherParticles = 0;
   if (ctx && effects && wCfg.id !== 'clear') {
-    const wRes = drawWeatherOverlay(ctx, width, height, { weatherMode: wCfg.id, clock, stageBounds });
+    const wRes = drawWeatherOverlay(ctx, width, height, { weatherMode: wCfg.id, clock, stageBounds, drops });
     weatherParticles = wRes.particles;
   }
 

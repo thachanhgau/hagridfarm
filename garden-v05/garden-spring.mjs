@@ -141,14 +141,86 @@ export function drawFallenPetals(c,W,H){
 }
 
 // Falling petals, drawn over the farm each frame.
-export function drawPetals(c,bounds,clock){
- const w=bounds.right-bounds.left,h=bounds.bottom-bounds.top;
- for(let i=0;i<80;i++){
-  const a=hash(i,11),b=hash(i,12),speed=.012+(a%7)*.0016,t=clock*speed;
-  const y=((b%h)+t)%h,x=((a%w)+t*1.3+Math.sin(clock/1100+i)*12)%w,turn=Math.floor(clock/320+i)%4;
-  c.fillStyle=i%4?'#f6becb':'#f2eedc';const px=Math.round(bounds.left+x),py=Math.round(bounds.top+y);
-  c.fillRect(px,py,turn===1?3:5,turn===3?2:3);if(turn===0){c.fillStyle='#dc86a4';c.fillRect(px+3,py+2,2,1);}
+// Spring wind: an 18 s breath that crosses the garden from the left. Everything in the air rides its running total, so a gust
+// carries petals and leaves further and tumbles them faster instead of jerking them.
+const BREATH=18000,turnRate=2*Math.PI/BREATH,drift=t=>t+.9*(t-Math.sin(t*turnRate)/turnRate);
+const FAR=[['..aa.|.abba|abbc.|.cc..','.....|.aab.|bbc..|.....','aa...|abba.|.bbc.|..cc.','..a..|..b..|.bb..|.c...'],
+ ['......aa|...bbac.|.bbabc..|babcc...|cc......','........|..bbaac.|babbcc..|cc......|........','aa......|cbab....|.cbbab..|..ccbab.|....ccc.','...a....|..bac...|..bac...|.bac....|.cc.....']];
+const NEAR=[['..aaa...|.aabbb..|aabbbbb.|abbbbbc.|.bbbbcc.|..bccc..','......aa|...aabb.|.aabbbc.|abbbcc..|.ccc....|........','.aa.....|aabb....|abbbb...|.bbbbbc.|..bbbcc.|....cc..','...aa...|...ab...|..abb...|..abc...|..bbc...|...c....'],
+ ['..........aa.|.......aabba.|.....aabbbb..|...aabbcbbc..|..abbcbbbc...|.abcbbbcc....|.bcccc.......|c............','.............|....aaaaa....|..aabbbbbbaa.|.ccccccccccca|c.bbbbbbbbb..|....cccc.....','c............|.cbaa........|.abcbbaa.....|..abbcbbba...|...bbbbcbba..|....bbbbbcba.|......ccbbbc.|.........ccc.','.....a.......|....aba......|....abb......|....bcb......|....bcb......|....bcc......|.....c.......|.....c.......']];
+// Cherry petals, yellow mai petals, young green leaves and the bronze ones cherry trees open with.
+const AIR=[[0,['#fff0f2','#f6becb','#dc86a4'],9],[0,['#fff3b8','#f4cf5c','#cf9636'],4],[1,['#eef3b4','#b9d06a','#5f7d33'],4],[1,['#f3c391','#d98a5a','#8f4a38'],2]];
+const MIX=AIR.flatMap(([,,n],kind)=>Array(n).fill(kind)),sheets={};
+function airSprites(night){
+ return sheets[night]||=[FAR,NEAR].map(size=>AIR.map(([shape,ramp])=>size[shape].map(frame=>{
+  const rows=frame.split('|'),img=document.createElement('canvas'),c=img.getContext('2d');img.width=rows[0].length;img.height=rows.length;
+  rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.'){c.fillStyle=ramp['abc'.indexOf(ch)];c.fillRect(x,y,1,1);}}));
+  if(night){c.globalCompositeOperation='source-atop';c.fillStyle='rgba(44,58,118,.4)';c.fillRect(0,0,img.width,img.height);}
+  return img;})));
+}
+export function drawPetals(c,bounds,clock,{night=false,rain=false}={}){
+ const sprites=airSprites(night),left=bounds.left-260,top=bounds.top-120,w=bounds.right-left+260,h=bounds.bottom-top+160;
+ for(let i=0;i<(rain?52:150);i++){
+  const a=hash(i,11),b=hash(i,12),x0=a%w,t=drift(Math.max(0,clock-x0*2.4)),speed=(i%5<3?.03:.021)+(a>>>12)%9*.0016;
+  const x=(x0+t*speed)%w,y=(b%h+clock*(rain?.03:.011)+(b>>>12)%5*clock*.0014+Math.sin(clock/1300+i*1.7)*16)%h;
+  c.drawImage(sprites[i%5<3?1:0][MIX[i%MIX.length]][Math.floor(t/620+i)%4],Math.round(left+x),Math.round(top+(y+h)%h));
  }
+ if(!rain)drawBreeze(c,bounds,clock,night,sprites);
+}
+// At the height of each breath two streams of petals and leaves cross the garden behind a thin curl of air.
+const STREAMS=[[3200,.3],[7400,.56]],STREAM_SPEED=.2;
+function drawBreeze(c,bounds,clock,night,sprites){
+ const breath=Math.floor(clock/BREATH),left=bounds.left-320,w=bounds.right-bounds.left+560,h=bounds.bottom-bounds.top;
+ // The last breath's petals are still on their way out when the next one begins.
+ for(const n of [breath-1,breath])STREAMS.forEach(([start,level],k)=>{
+  const age=clock-n*BREATH-start,bend=hash(n,k+41)%7,path=x=>bounds.top+h*(level-.1)+(x-left)*.16+Math.sin(x/230+bend)*44;
+  if(age<=0)return;
+  for(let j=0;j<120;j++){
+   const a=hash(n*120+j,k+91),run=(age-j*22-a%500)*STREAM_SPEED*(1+(a>>>9)%8*.02);if(run<0||run>w)continue;
+   const x=left+run,spread=((a>>>13)%100/50-1)*((a>>>20)%100/100)*64,lift=Math.sin(age/420+j)*5;
+   c.drawImage(sprites[j%4?1:0][MIX[(a>>>5)%MIX.length]][Math.floor(age/170+j)%4],Math.round(x),Math.round(path(x)+spread+lift));
+  }
+  const head=(age-900)/3000;if(head<=0||head>=1.7)return;
+  c.save();c.fillStyle=night?'#a9bbe6':'#fbfdf4';
+  const x0=left+360,y0=path(x0)-34;
+  for(let s=Math.max(0,head-.7);s<Math.min(1,head);s+=.005){
+   const end=Math.min(s-head+.7,head-s),turn=Math.max(0,s-.76)/.24,r=22-turn*14,angle=turn*5,along=Math.min(s,.76);
+   const x=x0+along*620+Math.sin(angle)*r,y=y0+path(x0+along*620)-path(x0)+(turn?(Math.cos(angle)-1)*r:0);
+   c.globalAlpha=end<.12?.25:night?.42:.62;c.fillRect(Math.round(x),Math.round(y),3,end<.2?1:2);
+  }
+  c.restore();
+ });
+}
+// Spring drizzle: fine slanting threads over the whole scene, thinning towards the picture's edge, and small rings where they land.
+export function drawRain(c,W,H,clock,night=false){
+ c.save();
+ for(const [from,to,colour,alpha] of [[0,420,night?'#8ea4dc':'#eef7fc',.5],[420,620,night?'#c3d0f4':'#ffffff',.8]]){
+  c.fillStyle=colour;c.globalAlpha=alpha;c.beginPath();
+  for(let i=from;i<to;i++){
+   const a=hash(i,61),b=hash(i,62),near=i>=420,fall=clock*((near?.5:.36)+(a>>>14)%6*.02),y=Math.round((b%H+fall)%H),x=Math.round((a%W+fall*.2)%W),len=(near?5:3)+(b>>>14)%3;
+   if(Math.min(x,W-x,y+60,H-y)<(a>>>6)%260)continue;
+   for(let k=0;k<4;k++)c.rect(x+k,y+k*len,1,len);
+  }
+  c.fill();
+ }
+ c.fillStyle=night?'#a9bbe6':'#f2fafd';c.globalAlpha=night?.5:.75;
+ for(let i=0;i<110;i++){
+  const a=hash(i,71),life=(clock+a%1400)%1400;if(life>380)continue;
+  const at=hash(i,Math.floor((clock+a%1400)/1400)+72),col=at%340/10,row=(at>>>10)%330/10,x=Math.round(1120+(col-row)*32),y=Math.round(300+(col+row)*16);
+  if(life<90)c.fillRect(x,y-3,1,4);else if(life<210){c.fillRect(x-2,y-1,5,1);c.fillRect(x-2,y+1,5,1);c.fillRect(x-3,y,1,1);c.fillRect(x+3,y,1,1);}
+  else{c.fillRect(x-3,y-2,7,1);c.fillRect(x-3,y+2,7,1);c.fillRect(x-6,y-1,2,1);c.fillRect(x+5,y-1,2,1);c.fillRect(x-6,y+1,2,1);c.fillRect(x+5,y+1,2,1);}
+ }
+ c.restore();
+}
+// Shallow puddles holding the pale sky, a few on open lawn, none on the road.
+export function drawPuddle(c,x,y,col,row,seed,clock){
+ if(seed%3||SPRING_ROAD.some(([a,b])=>col>Math.min(a[0],b[0])-1.4&&col<Math.max(a[0],b[0])+1.4&&row>Math.min(a[1],b[1])-1.4&&row<Math.max(a[1],b[1])+1.4))return;
+ x=Math.round(x);y=Math.round(y);const w=17+seed%13,half=(dy,grow)=>{const r=1-(dy/(7+grow))**2;return r<=0?0:Math.round((w+grow*2)*Math.sqrt(r)*(dy>1?.82:1))+hash(seed,dy+20)%3;};
+ for(const [grow,colour] of [[1,'#68843f'],[0,'#8fbad6']])for(let dy=-8;dy<=8;dy++){const r=half(dy,grow);if(r>2){c.fillStyle=colour;c.fillRect(x-r,y+dy,r*2,1);}}
+ c.fillStyle='#bcdcec';for(let dy=-5;dy<-1;dy++){const r=half(dy,0)-4;c.fillRect(x-r,y+dy,Math.round(r*1.3),1);}
+ c.fillStyle='#f2fafd';c.fillRect(x-Math.round(w*.5),y-4,7,1);c.fillRect(x-Math.round(w*.5)+9,y-4,2,1);
+ const age=(clock+seed*97)%1600/1600,r=3+Math.round(age*(w-7)),ry=Math.max(1,Math.round(r*.32));
+ if(age<.8){c.fillRect(x-Math.round(r*.6),y+1-ry,Math.round(r*1.2),1);c.fillRect(x-Math.round(r*.6),y+1+ry,Math.round(r*1.2),1);c.fillRect(x-r,y+1,2,1);c.fillRect(x+r-2,y+1,2,1);}
 }
 
 // The path to the gate runs along a narrow grassy ridge instead of hanging in the sky.
