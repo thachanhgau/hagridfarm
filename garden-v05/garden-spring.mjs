@@ -5,6 +5,8 @@ export const PLACE='tien'; // «Tiên cảnh»; the other backdrop a member may 
 export const SPRING_FILES=Object.freeze(['nen_troi','may_chan','cloud_long','cloud_round','torii','toro','bang_ten','crane_up','crane_down'].map(id=>dir+id+'.png'));
 // One painted 2560x1440 page tile, seamless on all four sides; built by bien-may/nui.cjs in the spring art folder.
 export const SPRING_TILE=dir+'nen_troi.png';
+// Scene pictures this backdrop redraws, old file to new; the lake stays as it is here.
+export const SWAP=Object.freeze({});
 export const SPRING_SKY='#bed9ef';
 // Moonlit night: the same pictures in the night palette, and the moon itself.
 const NIGHT_SKY='#34457f',MOON=dir+'trang.png',MOON_BED=dir+'trang_nen.png',GLOW=dir+'den.png',DEM=new Set(['nen_troi','may_chan','cloud_long','cloud_round'].map(id=>dir+id+'.png'));

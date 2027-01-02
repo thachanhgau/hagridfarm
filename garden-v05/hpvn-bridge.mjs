@@ -1,18 +1,18 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1.41';
-import {normalizeGraphics} from './graphics-quality.mjs?v=27.1.41';
-import {levelLabel} from './progression-engine.mjs?v=27.1.41';
-import {springPlace} from './spring-products.mjs?v=27.1.41';
-import { normalizeDecorFacing } from './decor-runtime.mjs?v=27.1.41';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.42';
+import {normalizeGraphics} from './graphics-quality.mjs?v=27.1.42';
+import {levelLabel} from './progression-engine.mjs?v=27.1.42';
+import {springPlace} from './spring-products.mjs?v=27.1.42';
+import { normalizeDecorFacing } from './decor-runtime.mjs?v=27.1.42';
 import {
   normalizeAtmosphereMode,
   atmosphereConfig,
   normalizeWeatherMode,
   weatherConfig,
-} from './garden-atmosphere.mjs?v=27.1.41';
+} from './garden-atmosphere.mjs?v=27.1.42';
 import {
   normalizeEventMode,
   eventConfig,
-} from './garden-events.mjs?v=27.1.41';
+} from './garden-events.mjs?v=27.1.42';
 
 export const VISUAL_PREFS_STORAGE_KEY = 'hpvn-garden-v20-visual-prefs';
 export const LEGACY_DECOR_STORAGE_KEY = 'hpvn-garden-v18-decor-layout';

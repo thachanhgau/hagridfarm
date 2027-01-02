@@ -34,14 +34,14 @@ export const SEASON_LETTER=Object.freeze({
 // Shown once per account: its id goes into the server's «Sổ tay» done list (guideDone), where a newer release id replaces it.
 // A {title, text} paragraph opens with its title on its own line. Small releases: one paragraph «cập nhật và sửa lỗi».
 export const RELEASE_ID='release-27-1-38';
-// This letter: the seed bags show their plants again, six trees of levels 500–700, the spring garden and its 80 pieces, and the
+// This letter: the seed bags show their plants again, six trees of levels 500–700, the spring garden and its 112 pieces, and the
 // owl letters of the dragon egg (it hints, the egg's own letters tell).
 export const RELEASE_LETTER=Object.freeze({
  paragraphs:Object.freeze([
   'Tuyết tan rồi con ơi. Bác mới soạn lại kho hạt giống, có mấy cây lạ muốn đưa con trồng thử.',
   {title:'Gói hạt',text:'Nhiều gói hạt ngoài Cửa hàng bị mất hình cây, bác dán lại đủ hết rồi. Giờ nhìn gói là con biết hạt gì.'},
   {title:'Sáu cây mới',text:'Bông mây trồng được từ cấp 500, rồi tới Lúa sao 540, Sen mây 580, Bầu hồ lô 620, Linh chi ngũ sắc 660, Đào tiên 700. Lúa sao với Bầu hồ lô ba giờ là chín, mấy cây kia tám giờ.'},
-  {title:'Vườn mùa xuân',text:'Từ nay tới hết 30/04, vườn mình nằm giữa biển mây, hàng rào sơn đỏ, đường lát gạch đỏ. Cửa hàng có thêm 80 món xuân, nào mai, nào đào, nào nồi bánh chưng, giá từ 1.900 tới 5.600 Galleons.'},
+  {title:'Vườn mùa xuân',text:'Từ nay tới hết 30/04, vườn mình nằm giữa biển mây, hàng rào sơn đỏ, đường lát gạch đỏ. Cửa hàng có thêm 112 món xuân, nào mai, nào đào, nào nồi bánh chưng, giá từ 1.900 tới 5.600 Galleons.'},
   {title:'Thư cú',text:'Từ nay mỗi ngày bác gửi con một lá thư, con mở Lễ hội ra đọc. Lá thứ ba có quà, mà quà này phải chăm đủ 21 ngày.'},
  ]),
  postscript:'Tái bút: Bác không được nói trước quà là trứng rồng. Thôi, coi như con chưa đọc câu này.',

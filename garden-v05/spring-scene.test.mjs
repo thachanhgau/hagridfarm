@@ -22,3 +22,11 @@ test('both spring backdrops answer the same calls, each with its own pictures', 
   const shipped = new Set(JSON.parse(fs.readFileSync(new URL('./runtime-webp-manifest.json', import.meta.url))).images.map(i => i.source));
   for (const kit of [tien, lang]) for (const night of [false, true]) for (const file of kit.springFiles(night)) assert.ok(shipped.has(file), file);
 });
+
+// The village pond, bamboo and haystack corner are drawn at the forest lake's place, so each needs the old picture's canvas.
+test('«Làng quê» redraws the lake on the same canvases', async () => {
+  const {SWAP} = await import('./garden-village.mjs');
+  const size = file => {const b = fs.readFileSync(new URL('./' + file, import.meta.url)); return [b.readUInt32BE(16), b.readUInt32BE(20)];};
+  assert.ok(Object.keys(SWAP).length);
+  for (const [old, now] of Object.entries(SWAP)) assert.deepEqual(size(now), size(old), now);
+});

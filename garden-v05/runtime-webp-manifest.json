@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "5a8a17594a5c",
+  "revision": "5e2edae2643a",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -27452,6 +27452,16 @@
       "sha256": "2518ab3f13cb38814ea258b85156627c8b5ab1897caaf948802134140789ce4c"
     },
     {
+      "source": "environment/village/bui.png",
+      "file": "runtime-webp/environment/village/bui.webp",
+      "width": 160,
+      "height": 144,
+      "sourceBytes": 4606,
+      "bytes": 3160,
+      "sourceSha256": "2a4faf296a2922cfd46bd1dd75bc0aba87ddf79483b36d2cb7292ec713ec78fc",
+      "sha256": "bd096b1da33714926a8be7761af9c20f29a28ac3333084b8634e9e48bec4c58e"
+    },
+    {
       "source": "environment/village/cong.png",
       "file": "runtime-webp/environment/village/cong.webp",
       "width": 170,
@@ -27472,24 +27482,44 @@
       "sha256": "58e5f79c401a8c9517c8e290db5a09cebd7ab8aab9ad774e488b92662d3f5706"
     },
     {
+      "source": "environment/village/goc.png",
+      "file": "runtime-webp/environment/village/goc.webp",
+      "width": 224,
+      "height": 248,
+      "sourceBytes": 9463,
+      "bytes": 6854,
+      "sourceSha256": "3f5f3f61f9010e1a1a363b71d6b602dbe4b148cd75038d0303d4a44657620dd3",
+      "sha256": "a2df729768c3689933a0f237b92702905bf868df72fa40bc4c5a38f25e8cfde8"
+    },
+    {
+      "source": "environment/village/ho.png",
+      "file": "runtime-webp/environment/village/ho.webp",
+      "width": 608,
+      "height": 486,
+      "sourceBytes": 37697,
+      "bytes": 22606,
+      "sourceSha256": "e46ff602d6aea04cc4314cfc67facd64e68639e6657f9bf656db006a1c198140",
+      "sha256": "5d58504972a670bbecadee06f1d4ab0d9e15dee67de21fae46a89700821f4685"
+    },
+    {
       "source": "environment/village/nen_lang_dem.png",
       "file": "runtime-webp/environment/village/nen_lang_dem.webp",
       "width": 2560,
       "height": 1440,
-      "sourceBytes": 1004357,
-      "bytes": 691066,
-      "sourceSha256": "d781a72597ee844846262b22cb6f1cde6003d0465b7e858cf27991cd5f36d697",
-      "sha256": "5b4ae9337bd3fcb88326ad46db19fbd47517e075ac4d71f0acc370174b17ca35"
+      "sourceBytes": 1050909,
+      "bytes": 699208,
+      "sourceSha256": "cd6d11b807f224412a676dd8b73e434deb051087e65dea55b8601184b8952152",
+      "sha256": "bb51d83894de17e30e68def52529059bfbe8d733c75f2c1a6357b26dee7aaa1f"
     },
     {
       "source": "environment/village/nen_lang.png",
       "file": "runtime-webp/environment/village/nen_lang.webp",
       "width": 2560,
       "height": 1440,
-      "sourceBytes": 973545,
-      "bytes": 667684,
-      "sourceSha256": "8417f38a1736809dce7b31b64499131699809613ca3fd1996363cc8ec8efb20a",
-      "sha256": "1784a027b1db69132f79c4a89d5d795b450ac35291729aa03d298e2470b64f1e"
+      "sourceBytes": 1019613,
+      "bytes": 673988,
+      "sourceSha256": "5be606dac86fdfa793d6ca10f17bca318bc62f09ab52b5ce7728f3b9a49c3ee2",
+      "sha256": "f7fcee66d2e9176497f53be0fd3272d841a8568748fa0b40696f00b069f3ad0e"
     },
     {
       "source": "environment/visit/floo-hearth.png",
@@ -40300,11 +40330,11 @@
     }
   ],
   "totals": {
-    "converted": 2838,
+    "converted": 2841,
     "existingWebp": 2379,
-    "originalBytes": 44079637,
-    "webpBytes": 37246166,
-    "savedBytes": 6833471,
-    "savedPercent": 15.5
+    "originalBytes": 44224023,
+    "webpBytes": 37293232,
+    "savedBytes": 6930791,
+    "savedPercent": 15.67
   }
 }

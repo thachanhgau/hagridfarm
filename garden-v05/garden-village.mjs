@@ -1,12 +1,14 @@
 // «Làng quê» (02/01/2027): the second spring backdrop a member may pick, a northern Vietnamese village getting ready for Tết.
 // Everything in the air (petals, birds, rain), the road and the sign are garden-spring.mjs's; only what stands on the ground differs.
-import {crisp,drawBits,hash,lampSpots} from './garden-spring.mjs?v=27.1.41';
-export * from './garden-spring.mjs?v=27.1.41';
+import {crisp,drawBits,hash,lampSpots} from './garden-spring.mjs?v=27.1.42';
+export * from './garden-spring.mjs?v=27.1.42';
 const dir='environment/village/',spring='environment/spring/',LAMP=dir+'den_tre.png',GATE=dir+'cong.png',GLOW=spring+'den.png';
 export const PLACE='lang';
 // Painted 2560x1440 page tile, seamless on all four sides; built by lang.cjs in the spring art folder (lang-que).
 export const SPRING_TILE=dir+'nen_lang.png';
-export const SPRING_FILES=Object.freeze([SPRING_TILE,GATE,LAMP,...['bang_ten','crane_up','crane_down'].map(id=>spring+id+'.png')]);
+// The forest lake, its thickets and its nook become a village pond, bamboo and a haystack corner: same canvas, same pivot.
+export const SWAP=Object.freeze({...Object.fromEntries([1,2,3].map(n=>[`environment/pond/pond-${n}.png`,dir+'ho.png'])),'environment/pond/shore-thicket.png':dir+'bui.png','environment/pond/pond-nook.png':dir+'goc.png'});
+export const SPRING_FILES=Object.freeze([SPRING_TILE,GATE,LAMP,...new Set(Object.values(SWAP)),...['bang_ten','crane_up','crane_down'].map(id=>spring+id+'.png')]);
 export const nightFile=file=>file===SPRING_TILE?dir+'nen_lang_dem.png':file;
 export const springFiles=night=>night?[...SPRING_FILES.map(nightFile),GLOW]:SPRING_FILES;
 export const skyColor=night=>night?'#33465f':'#8db45a';
