@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "5b6210550536",
+  "revision": "8ab500ebb248",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -27172,74 +27172,254 @@
       "sha256": "77993f49ce548a66b2001e402d55b9f0a29b0918f23bad0a511e54395b75f5cc"
     },
     {
+      "source": "environment/spring/rong/bay-0.png",
+      "file": "runtime-webp/environment/spring/rong/bay-0.webp",
+      "width": 384,
+      "height": 256,
+      "sourceBytes": 17999,
+      "bytes": 12056,
+      "sourceSha256": "495468cb7edf3c9f04bbcabe05f5f1bf8e46990701cbc998995110df283bb36b",
+      "sha256": "995e48aa6299ddecad5bac9dc85fa2977e1c9b047b6a77d14bd57354366d12bb"
+    },
+    {
+      "source": "environment/spring/rong/bay-1.png",
+      "file": "runtime-webp/environment/spring/rong/bay-1.webp",
+      "width": 384,
+      "height": 256,
+      "sourceBytes": 18570,
+      "bytes": 12412,
+      "sourceSha256": "1c4e1fbc8c61544b403d65c893a85a754068749cd1b9182cf4e925b6aeede51c",
+      "sha256": "6a4fe5f3f05b5be35da12e14265afff3314744ecd5d22ecbad4ca55354ffd2de"
+    },
+    {
+      "source": "environment/spring/rong/bay-2.png",
+      "file": "runtime-webp/environment/spring/rong/bay-2.webp",
+      "width": 384,
+      "height": 256,
+      "sourceBytes": 17659,
+      "bytes": 11720,
+      "sourceSha256": "7d3e65ef665115d8a0747ba555e988978194bd769035215f7bcebf2e2f89ce45",
+      "sha256": "ddbbc9a64d1946d02b2d3dc21831fbda0ef53032c2e86299f78b1dae69ee1d1e"
+    },
+    {
+      "source": "environment/spring/rong/bay-3.png",
+      "file": "runtime-webp/environment/spring/rong/bay-3.webp",
+      "width": 384,
+      "height": 256,
+      "sourceBytes": 16854,
+      "bytes": 11200,
+      "sourceSha256": "96393ba56e09c7c182e87d6482c5e8b6ce0bba7e772b686a4ae15d748d5c28e2",
+      "sha256": "2f992381641a9507c9d8d9cb176ce5c3ef1f4a5c100042ee2f6d122b670a8059"
+    },
+    {
+      "source": "environment/spring/rong/con-back-1.png",
+      "file": "runtime-webp/environment/spring/rong/con-back-1.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2384,
+      "bytes": 1498,
+      "sourceSha256": "a3709e17b3b8a6139c5b675e628beda20ace7317cfcfdfd6f06508e5d4de9acd",
+      "sha256": "83800768ba12064f1a19ed51971803b40fa396a5b470507df00c1f009f50fa6b"
+    },
+    {
+      "source": "environment/spring/rong/con-back-2.png",
+      "file": "runtime-webp/environment/spring/rong/con-back-2.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2285,
+      "bytes": 1414,
+      "sourceSha256": "8c787e59127b12a2430fb4d3d35d2128f892e2eae9be82c4434a684a3f39d51d",
+      "sha256": "81c191fb2c276ece627da5464bafb86aab88fa3e1baa86af545c184369b3b388"
+    },
+    {
+      "source": "environment/spring/rong/con-back-3.png",
+      "file": "runtime-webp/environment/spring/rong/con-back-3.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2405,
+      "bytes": 1490,
+      "sourceSha256": "c3be72a9dbac69daa7531b9e1ebd0e1aaea5d30db37dce3bd8ea08307e392c0b",
+      "sha256": "8847ce08d7eeb5a1d447bd4e291ee16bef0a9613d087131e729fff0e083a2c30"
+    },
+    {
+      "source": "environment/spring/rong/con-back-4.png",
+      "file": "runtime-webp/environment/spring/rong/con-back-4.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2299,
+      "bytes": 1374,
+      "sourceSha256": "d16a046f715894b3e4965bf68fd444fb589ebbde5498ecd1c095a196a3f6933a",
+      "sha256": "52daea87770cd35b4852b2891057c5b69936e6081e718f0c89a7bc17c5a497ac"
+    },
+    {
+      "source": "environment/spring/rong/con-bay-2.png",
+      "file": "runtime-webp/environment/spring/rong/con-bay-2.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2358,
+      "bytes": 1504,
+      "sourceSha256": "8966f28214966e107208e55408c6087b5872fbfdd984c455f223192632e20e4b",
+      "sha256": "1138ca2c2ec15cce818eab94562032db0bb71ec0fa9c45c534ea8895045a67cb"
+    },
+    {
+      "source": "environment/spring/rong/con-bay.png",
+      "file": "runtime-webp/environment/spring/rong/con-bay.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2431,
+      "bytes": 1494,
+      "sourceSha256": "e12dcb6dd973af87e3172865d8346ef86e77e522c63af9729c4a32681b671a71",
+      "sha256": "a356ddcc6b4bb1ff6e7c2ab53d1312bf3d7166b1c17ba70068c7de4e1cbe46fc"
+    },
+    {
+      "source": "environment/spring/rong/con-blink.png",
+      "file": "runtime-webp/environment/spring/rong/con-blink.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2928,
+      "bytes": 1862,
+      "sourceSha256": "872400eb36d9a072be353af2993bb63f7506bbf3c8e5273a20cdc2d1c9f8fa7a",
+      "sha256": "072cef79b6f91b197a9678b0dc6650dd6cf29e9c82e1e7d0de9e254ee4d353b2"
+    },
+    {
+      "source": "environment/spring/rong/con-happy.png",
+      "file": "runtime-webp/environment/spring/rong/con-happy.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2391,
+      "bytes": 1446,
+      "sourceSha256": "229c423a9c5816a6cfc7a68a136131fd41ccbac82c8aad88f4433f99602acf67",
+      "sha256": "e12253b035a065033424db8a1ff3fd6fb34a960af62f74d3165b821918ef7420"
+    },
+    {
       "source": "environment/spring/rong/con-idle.png",
       "file": "runtime-webp/environment/spring/rong/con-idle.webp",
       "width": 112,
       "height": 112,
-      "sourceBytes": 1760,
-      "bytes": 1300,
-      "sourceSha256": "649e5be393353c03c1855557641ed82a63378fe81cb5631258fbc498ddb4c8a0",
-      "sha256": "a30acb70c13437ea6ff5c405675182f48ae52bf4de9de2a401ccbe31cec018d3"
+      "sourceBytes": 3070,
+      "bytes": 1950,
+      "sourceSha256": "9f958c4a6731618998d621ea09990cebbb2d8d822f7a352357d2fa30f5eaf07d",
+      "sha256": "bb572942f262f463f5bf3ee1a258e9ce3e60e0aaba31dd39a2278a7241149abb"
+    },
+    {
+      "source": "environment/spring/rong/con-play-2.png",
+      "file": "runtime-webp/environment/spring/rong/con-play-2.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2490,
+      "bytes": 1580,
+      "sourceSha256": "e945695e0b45819ffce1248be16dc176600a8c9a9326d50eeb9ef8dbc02981af",
+      "sha256": "70e518f28e11dabe829303f52c0964caf125f3f210df5eea4d455be6d08da2c2"
     },
     {
       "source": "environment/spring/rong/con-play.png",
       "file": "runtime-webp/environment/spring/rong/con-play.webp",
       "width": 112,
       "height": 112,
-      "sourceBytes": 1910,
-      "bytes": 1302,
-      "sourceSha256": "5d388e3761bf9e984dc9ad1ad222331ac8b96dc64eecb910d7f4f91e4d610f8f",
-      "sha256": "d43c05138c8ffa4f45f834335b346ec376c722d45edd5190ae383c3d0abfc1dd"
+      "sourceBytes": 2583,
+      "bytes": 1614,
+      "sourceSha256": "12d8a24d794c18125812dc988418c090fad8b8193bdb6862eef518ef299b1b39",
+      "sha256": "420f310cb827a135ba2d733ea60dee4ef0109cdc2c2d468580cddfcd7a5b1a86"
+    },
+    {
+      "source": "environment/spring/rong/con-puff-2.png",
+      "file": "runtime-webp/environment/spring/rong/con-puff-2.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2579,
+      "bytes": 1676,
+      "sourceSha256": "5a8b020bcf3982bdbe0c2e01e6005088ac0c25e7bcd46bc51d75555a4e7c835d",
+      "sha256": "39bea40fbb07921cc9fddaaad616c0139d4a84d637d0047fd039a59820c05cb3"
     },
     {
       "source": "environment/spring/rong/con-puff.png",
       "file": "runtime-webp/environment/spring/rong/con-puff.webp",
       "width": 112,
       "height": 112,
-      "sourceBytes": 1742,
-      "bytes": 1218,
-      "sourceSha256": "851b997901c78071c5726c7552a3586a5f9e823edf6c27c8978b7b74e19c7fc7",
-      "sha256": "556ec8624c6e0db9c3d8f1f0edecbe8c5a26e72998a3c383cdb0b975fa1317b2"
+      "sourceBytes": 2555,
+      "bytes": 1612,
+      "sourceSha256": "3d1297c8c6fdbbd8e95ddea55f473627f72ea0b68f055975c9141c30abc2d8f8",
+      "sha256": "7442bf179a53929d975f77aabdabc39ff2e9ff8aad1f848d19210f6126b10fc2"
+    },
+    {
+      "source": "environment/spring/rong/con-sleep-2.png",
+      "file": "runtime-webp/environment/spring/rong/con-sleep-2.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2026,
+      "bytes": 1250,
+      "sourceSha256": "926ecd8dee44e3d0af4937e1822a73b2960efbfc3653f9e1528108abc5525d43",
+      "sha256": "e0acaabc8cbd0e8bf5ef387455a767a578fc72810884f71740467cb060bb5b9d"
     },
     {
       "source": "environment/spring/rong/con-sleep.png",
       "file": "runtime-webp/environment/spring/rong/con-sleep.webp",
       "width": 112,
       "height": 112,
-      "sourceBytes": 1608,
-      "bytes": 1154,
-      "sourceSha256": "50b04ff033ecff131f612ceac4d877d52d910e12373929c81bcb89a8db7d2eea",
-      "sha256": "8485e7a648bd9941f6c643f515e77d11804b966f5808e6605f1b2fe8ecf9def4"
+      "sourceBytes": 1997,
+      "bytes": 1214,
+      "sourceSha256": "a0c1bfab9b1be471aeb6d65bed6385f7c056b6e743415ae03de8276c1905b3bf",
+      "sha256": "f65deb62a6fb50041d058f9bf490cf2ae9045538e8a99b8c995b206ec52ad83c"
     },
     {
       "source": "environment/spring/rong/con-walk-1.png",
       "file": "runtime-webp/environment/spring/rong/con-walk-1.webp",
       "width": 112,
       "height": 112,
-      "sourceBytes": 1749,
-      "bytes": 1330,
-      "sourceSha256": "c92af4c24178b85d15703dadc3c5cf21617aba963410affe2065bbd1abf9cad0",
-      "sha256": "e0402a7d0cfa54281fb547cd0060f64ebc5ab3357b110f693ab7124c58e49461"
+      "sourceBytes": 3038,
+      "bytes": 1978,
+      "sourceSha256": "2d179cbd284148dc6485d78015c8592ae0015e574c0e9f456cc3de483f4e251b",
+      "sha256": "40facf7491d635a0ab356df2c16c2a6c9552f26a63a6753e4aee8e702714f90d"
     },
     {
       "source": "environment/spring/rong/con-walk-2.png",
       "file": "runtime-webp/environment/spring/rong/con-walk-2.webp",
       "width": 112,
       "height": 112,
-      "sourceBytes": 1740,
-      "bytes": 1322,
-      "sourceSha256": "7312d5db751bcdd8e7bfa59bf5a3ee0a4a811538bbb85de9702506adf7413649",
-      "sha256": "98981c02bc7e8f03f1f177bb7424623c2d60dbf2c0f84c8f4b8bdff3f207e91b"
+      "sourceBytes": 2856,
+      "bytes": 1834,
+      "sourceSha256": "463224f59046eae38d33f5f4d33287929f119170026e873159b748a19f4588bc",
+      "sha256": "d0bbf1f1bf673e316a2d59be2e8f63e1a58ea105fd3fb64f95109dfe9e5ab181"
     },
     {
-      "source": "environment/spring/rong/lon.png",
-      "file": "runtime-webp/environment/spring/rong/lon.webp",
+      "source": "environment/spring/rong/con-walk-3.png",
+      "file": "runtime-webp/environment/spring/rong/con-walk-3.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2855,
+      "bytes": 1842,
+      "sourceSha256": "e62dc0439b7f417fa488bf078eec396a8a418960115c4ae3ce5876b0166fa94f",
+      "sha256": "d6dcf4eff439f9189131e32e171efd64475bf276f9673fdd62c93cda04b3d8cd"
+    },
+    {
+      "source": "environment/spring/rong/con-walk-4.png",
+      "file": "runtime-webp/environment/spring/rong/con-walk-4.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 2912,
+      "bytes": 1858,
+      "sourceSha256": "aaa006d96f4877f6edd0f1b6a2792d3abfc081e55fe709aef9aa1e0cff9cddb0",
+      "sha256": "44b9078a44de6e3067660da0a592871830c6f01ee8904799354f19ec64d0cd4f"
+    },
+    {
+      "source": "environment/spring/rong/lung.png",
+      "file": "runtime-webp/environment/spring/rong/lung.webp",
       "width": 384,
       "height": 256,
-      "sourceBytes": 7554,
-      "bytes": 4824,
-      "sourceSha256": "7058f0389bad9560d186a2195c517589a95975c9f0bf60cafaef35e88cf56681",
-      "sha256": "9a0d4d00a0ec013b15788360c4a2a45f99a8768e81fd8158d32e350a5304e64c"
+      "sourceBytes": 16374,
+      "bytes": 10578,
+      "sourceSha256": "1b1c0bad3fd562a17f56a23f13426faa61910f713195ccd650ab8a07388a8e2c",
+      "sha256": "3e87f01441a0656d5baa8d1934b49164468a42562bfafe64e088066e2e691db4"
+    },
+    {
+      "source": "environment/spring/rong/quay.png",
+      "file": "runtime-webp/environment/spring/rong/quay.webp",
+      "width": 384,
+      "height": 256,
+      "sourceBytes": 15792,
+      "bytes": 10436,
+      "sourceSha256": "a166e85b51491849d0a1a7ad9a4ef94b7250b3c3dafad13345e60cec949b17da",
+      "sha256": "2773e77da8d3ff289218191f3e250d445c34270ead2c69d6ca4115b0f3810ffd"
     },
     {
       "source": "environment/spring/rong/trung-0.png",
@@ -27276,10 +27456,10 @@
       "file": "runtime-webp/environment/spring/rong/trung-3.webp",
       "width": 96,
       "height": 96,
-      "sourceBytes": 1625,
-      "bytes": 1084,
-      "sourceSha256": "74393ac5e9358cea023d4a26a50a19c23bed59a47343569b82818ec58a876675",
-      "sha256": "f4c2c8cf1b1fd58f4425c60cccf580cf7cc6e65f9ebb00e34c474469c1481d6f"
+      "sourceBytes": 2311,
+      "bytes": 1502,
+      "sourceSha256": "f4b924f8eb0f35c966cc90e1c6f08cbdcb8e541c28c1149f7f555614c67117ed",
+      "sha256": "d007dcf09137a9f66f4d9761f438fad3037586f15d7a8cd75bac9ef020f796c1"
     },
     {
       "source": "environment/spring/rong/trung-vo.png",
@@ -38634,6 +38814,101 @@
       "sha256": "46aa19c30666be59ab86320c8bb5e2fb73601b15820e3f06749aa6d128159bb5"
     },
     {
+      "file": "decor-assets/hd/ly-back-1.webp",
+      "bytes": 4400,
+      "sha256": "5745d64302a1f793bf67edf3964c1167ee9411d4902b4569a8f32d8c92f1efd0"
+    },
+    {
+      "file": "decor-assets/hd/ly-back-2.webp",
+      "bytes": 4194,
+      "sha256": "dd7bec13d73b24f1a6938abbb02e11e812c103cc119cce6fb1727344df23a64a"
+    },
+    {
+      "file": "decor-assets/hd/ly-back-3.webp",
+      "bytes": 4308,
+      "sha256": "195fc7cdd4e26da561bba215288a4b60e7331a0cf01161511c55214703dd6c51"
+    },
+    {
+      "file": "decor-assets/hd/ly-back-4.webp",
+      "bytes": 4106,
+      "sha256": "53f12013d922ffb5eeb517e5bfd6bfdee6854e8c840fe29a560d0a949d26d5b0"
+    },
+    {
+      "file": "decor-assets/hd/ly-bay-2.webp",
+      "bytes": 4354,
+      "sha256": "f5dec338b91764332afd97a42decfd7a6eb08ea690ad069b69773ed08ddac153"
+    },
+    {
+      "file": "decor-assets/hd/ly-bay.webp",
+      "bytes": 4432,
+      "sha256": "216b075e6a1867df4240d88b2df1fbb473a6cf8f1a2dec5614792fa907307c53"
+    },
+    {
+      "file": "decor-assets/hd/ly-blink.webp",
+      "bytes": 5388,
+      "sha256": "b7b1b5921cd0fcd8f76ce06e5c6877993a9218adb9461b08135b5719e1ce9779"
+    },
+    {
+      "file": "decor-assets/hd/ly-happy.webp",
+      "bytes": 4236,
+      "sha256": "85ad5974ef10821ae6ab032645aa23451d110278dfca0dab12b3e82f5e08d70f"
+    },
+    {
+      "file": "decor-assets/hd/ly-idle.webp",
+      "bytes": 5772,
+      "sha256": "5bcdcefd3a5d8b1d1cad1f14f167a354b563c02657f2b3a0accaf89c1dc9a101"
+    },
+    {
+      "file": "decor-assets/hd/ly-play-2.webp",
+      "bytes": 4618,
+      "sha256": "f428be0cf87da7e87b3cbb31e081e28a3d3512eb7dd9b66a9a7a0d03605d9450"
+    },
+    {
+      "file": "decor-assets/hd/ly-play.webp",
+      "bytes": 4688,
+      "sha256": "78a14f6983c4290dc694ffd5be359ff0ba435240940cefe1a038c27aa1254562"
+    },
+    {
+      "file": "decor-assets/hd/ly-puff-2.webp",
+      "bytes": 4830,
+      "sha256": "1363b0585ceb7fbc75915d5c17c71495fc506d34abd3def60791b7dd74865560"
+    },
+    {
+      "file": "decor-assets/hd/ly-puff.webp",
+      "bytes": 4742,
+      "sha256": "eb8fcbb64033973db7a33c2bf18b4d262ec07659d197b2a053afc236954759f0"
+    },
+    {
+      "file": "decor-assets/hd/ly-sleep-2.webp",
+      "bytes": 3690,
+      "sha256": "e1a580ff9380b412d07fdb7b5596951fb5d207d01170488b558907655f7084c8"
+    },
+    {
+      "file": "decor-assets/hd/ly-sleep.webp",
+      "bytes": 3594,
+      "sha256": "a4dee0269ce3355f743851d7ec62dbf02d622322bd7dfef220160976dec27e29"
+    },
+    {
+      "file": "decor-assets/hd/ly-walk-1.webp",
+      "bytes": 5412,
+      "sha256": "0bcae16edbbdba8f5970d198d94536f223c5191331dd574bdd63bb4e6df3c545"
+    },
+    {
+      "file": "decor-assets/hd/ly-walk-2.webp",
+      "bytes": 5488,
+      "sha256": "1f6ed065759c4dd70bdd62d2743bd949f8c5c8d787a77661cb089bdb065e496d"
+    },
+    {
+      "file": "decor-assets/hd/ly-walk-3.webp",
+      "bytes": 5062,
+      "sha256": "9ac31762cc38f7a2a237b486e0c6a6e28c66ff4db6ccd4f556b8a5f7b736f861"
+    },
+    {
+      "file": "decor-assets/hd/ly-walk-4.webp",
+      "bytes": 5528,
+      "sha256": "d207521c33d3412fb4ec23dc0bbd5cbe4d3aeec65e2453d021d3c1667b039996"
+    },
+    {
       "file": "decor-assets/hd/peach-1.webp",
       "bytes": 286,
       "sha256": "9bbbc585720173833a264a8b084e55693fbc58cce12adb06850a5aa3ed28cf84"
@@ -40330,11 +40605,11 @@
     }
   ],
   "totals": {
-    "converted": 2841,
-    "existingWebp": 2379,
-    "originalBytes": 44765071,
-    "webpBytes": 37750318,
-    "savedBytes": 7014753,
-    "savedPercent": 15.67
+    "converted": 2859,
+    "existingWebp": 2398,
+    "originalBytes": 44988226,
+    "webpBytes": 37926020,
+    "savedBytes": 7062206,
+    "savedPercent": 15.7
   }
 }

@@ -2195,7 +2195,7 @@ export async function createGarden(canvas, options = {}) {
     if (norbert) elfList.push(norbert);
     const fx = propsVisible && friends ? friends.friendObjects(iso, clock, options.now, elfList, {night: atmosphereMode === 'night', winter: !!activeWinter, cheering, all: options.allFriends, blocked}) : [];
     if (propsVisible && xmasKit) fx.push(...xmasKit.hearthObjects(iso, options.xmas, elfList, {clock, decorations: options.decorations, visitSnowman: options.visitSnowman || null}).filter((o) => !(mystery?.away && o.id === 'xmas-carried-tree'))); // December hearth, vớ, egg; S7 part 2 + V27.2 fest by date
-    if (lyKit) elfList.push(...lyKit.dragonObjects(iso, clock, options.dragon, {night: atmosphereMode === 'night', cheering: !!cheering.ly, hearth: elfList.some((o) => o.id === 'xmas-hearth'), blocked}));
+    if (lyKit) elfList.push(...lyKit.dragonObjects(iso, clock, options.dragon, {night: atmosphereMode === 'night', cheering: !!cheering.ly, hearth: elfList.some((o) => o.id === 'xmas-hearth'), blocked, image: imageFor}));
     if (mysterySpots) fx.push(...mystery.kit.mysteryObjects(iso, mystery.scene, mysterySpots, elfList, {clock, night: atmosphereMode === 'night', cheering, blocked}));
     const objects = [...boundaryFence, ...(propsVisible ? pumpkinYardObjects(iso, activeWeather) : []), ...(hasEdge && propsVisible && options.orchard ? orchardObjects(options.orchard, logicalNow, clock, activeWeather, atmosphereMode) : []), ...wizList, ...elfList, ...fx, ...storeDecorationObjects];
     if (propsVisible) {
