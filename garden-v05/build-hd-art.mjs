@@ -1,6 +1,6 @@
 // Recover detail from current authored masters; never upscale native sprites and call that new detail.
 import fs from 'node:fs/promises';import path from 'node:path';import {createHash} from 'node:crypto';import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';
-import {quantize,inkBox} from './build-pond-art.mjs';import {authoredCells} from './authored-atlas.mjs';import {renderElf,ELF_SOURCES,FRIEND_SOURCES} from './build-elf-art.mjs';import {renderSign,SIGN_SOURCE} from './build-sign-art.mjs';
+import {quantize,inkBox} from './build-pond-art.mjs';import {authoredCells} from './authored-atlas.mjs';import {snapTo} from './native-atlas.mjs';import {CREATURE_PALETTES,creaturePalette} from './creature-palettes.mjs';import {renderElf,ELF_SOURCES,FRIEND_SOURCES} from './build-elf-art.mjs';import {renderSign,SIGN_SOURCE} from './build-sign-art.mjs';
 import {TRAY_ART,cutTray} from './water-crop-art.mjs';import {packAsset,provenance as waterGarden} from './build-water-garden-refresh.mjs';import {POND_SPECS,sceneryPixels as pondScenery} from './build-pond-art.mjs';import {EDGE_SPECS,sceneryPixels as edgeScenery} from './build-edge-art.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),sharp=createRequire(import.meta.url)('/Users/thachanh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
 const read=async f=>JSON.parse(await fs.readFile(path.join(root,f),'utf8')),sha=b=>createHash('sha256').update(b).digest('hex'),density=2;
@@ -19,8 +19,6 @@ async function save(native,raw,width,height,source){
 }
 // Pack items (special/Halloween/event) were exported with their own 12-colour subset (item-palettes.json → manifest `palette.colors`),
 // snapped with the pack builder's weighted distance (2,3,1); their HD snaps to that same subset so hues match the 1× art.
-function snapTo(colors){const pal=colors.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))),cache=new Map();
- return buf=>{for(let i=0;i<buf.length;i+=4){if(buf[i+3]<192){buf.fill(0,i,i+4);continue;}const k=buf.readUIntBE(i,3);if(!cache.has(k))cache.set(k,pal.reduce((a,p)=>{const d=2*(buf[i]-p[0])**2+3*(buf[i+1]-p[1])**2+(buf[i+2]-p[2])**2;return d<a[1]?[p,d]:a;},[pal[0],Infinity])[0]);buf.set(cache.get(k),i);buf[i+3]=255;}return buf;};}
 async function recover(master,frame){
  let native=frame.file;try{await fs.access(path.join(root,native));}catch{if(master.startsWith('creature-motion-assets/'))native='creature-motion-assets/'+native;else return;try{await fs.access(path.join(root,native));}catch{return;}}
  const input=await fs.readFile(path.join(root,native));if(frame.sha256&&sha(input)!==frame.sha256){skipped.push({native,reason:'stale frame record'});return;}
@@ -61,7 +59,7 @@ for(const item of creatures.items){
 // Pond creatures were redrawn on 08/11 from refresh masters; left poses are mirrors of the right ones.
 const pondCreatures=await read('creature-motion-assets/pond-creatures.json');walk(pondCreatures);
 for(const item of pondCreatures.items){const master=item.refresh?.master;if(!master)continue;if(sha(await fs.readFile(path.join(root,master)))!==item.refresh.sha256)throw Error('Master changed '+master);
- for(const direction of ['right','left'])for(const frame of item.frames?.[direction]||[])await recover(master,{...frame,file:'creature-motion-assets/'+frame.file,flop:direction==='left'});}
+ for(const direction of ['right','left'])for(const frame of item.frames?.[direction]||[])await recover(master,{...frame,file:'creature-motion-assets/'+frame.file,flop:direction==='left',palette:CREATURE_PALETTES[item.id]});}
 // Existing special/Halloween/event masters have two authored views and localized native motion effects.
 function inkBounds(raw){let x=raw.info.width,y=raw.info.height,r=-1,b=-1;for(let v=0;v<raw.info.height;v++)for(let u=0;u<raw.info.width;u++)if(raw.data[(v*raw.info.width+u)*4+3]){x=Math.min(x,u);y=Math.min(y,v);r=Math.max(r,u);b=Math.max(b,v);}return {x,y,w:r-x+1,h:b-y+1};}
 // Animated variants = the recovered base plus the native frame's own effect pixels, after any rigid vertical bob
@@ -191,7 +189,7 @@ const mismatch=async(file,raw)=>{const now=(await rgba(file)).data;let n=0;for(l
  for(const spec of sub.species){const bytes=await fs.readFile(path.join(root,spec.master));if(sha(bytes)!==spec.masterSha256)throw Error('Master changed '+spec.master);
   const poses=authoredCells(await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true}),[4,4]),median=a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)],adult=poses.slice(4);
   const scale=Math.min(76/median(adult.map(p=>p.mainBounds.w)),52/median(adult.map(p=>p.mainBounds.h))),growthScale=Math.min(76/poses[3].mainBounds.w,52/poses[3].mainBounds.h);
-  for(const [index,pose]of poses.entries()){const render=d=>rasterize(pose,{width:128*d,height:96*d,pivotX:64*d,pivotY:64*d},{w:80*d,h:56*d},(index<4?growthScale:scale)*d,new Map()).output;
+  for(const [index,pose]of poses.entries()){const render=d=>rasterize(pose,{width:128*d,height:96*d,pivotX:64*d,pivotY:64*d},{w:80*d,h:56*d},(index<4?growthScale:scale)*d,new Map(),creaturePalette(spec.id)).output;
    const right=`creature-motion-assets/submerged-native/${spec.id}/right-${index}.png`,off=await mismatch(right,render(1));if(off){skipped.push({native:right,reason:'builder no longer reproduces',pixels:off});continue;}
    const hd=render(density),source={master:spec.master,masterSha256:spec.masterSha256,pose:index,method:'build-submerged-creatures rasterize at density 2'};
    await save(right,hd,128*density,96*density,source);await save(`creature-motion-assets/submerged-native/${spec.id}/left-${index}.png`,await sharp(hd,{raw:{width:128*density,height:96*density,channels:4}}).flop().raw().toBuffer(),128*density,96*density,{...source,flop:true});}}}

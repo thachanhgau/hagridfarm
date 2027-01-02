@@ -1,18 +1,19 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1.42';
-import {normalizeGraphics} from './graphics-quality.mjs?v=27.1.42';
-import {levelLabel} from './progression-engine.mjs?v=27.1.42';
-import {springPlace} from './spring-products.mjs?v=27.1.42';
-import { normalizeDecorFacing } from './decor-runtime.mjs?v=27.1.42';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.43';
+import {normalizeGraphics} from './graphics-quality.mjs?v=27.1.43';
+import {levelLabel} from './progression-engine.mjs?v=27.1.43';
+import {springPlace} from './spring-products.mjs?v=27.1.43';
+import { normalizeDecorFacing } from './decor-runtime.mjs?v=27.1.43';
 import {
   normalizeAtmosphereMode,
   atmosphereConfig,
   normalizeWeatherMode,
   weatherConfig,
-} from './garden-atmosphere.mjs?v=27.1.42';
+} from './garden-atmosphere.mjs?v=27.1.43';
 import {
   normalizeEventMode,
   eventConfig,
-} from './garden-events.mjs?v=27.1.42';
+  sceneEvent,
+} from './garden-events.mjs?v=27.1.43';
 
 export const VISUAL_PREFS_STORAGE_KEY = 'hpvn-garden-v20-visual-prefs';
 export const LEGACY_DECOR_STORAGE_KEY = 'hpvn-garden-v18-decor-layout';
@@ -34,6 +35,9 @@ function normalizeCoatMap(raw) {
   return Object.fromEntries(Object.entries(raw).filter(([key, val]) => key && ['winter', 'noel', 'silver'].includes(val)));
 }
 
+// Parts of «Công trình chung» the player put away on this device: `<project>-<1..3>`.
+const normalizeWorksAway = list => (Array.isArray(list) ? [...new Set(list.filter(id => /^[a-z]{1,20}-[1-3]$/.test(id)))].slice(0, 30) : []);
+
 export function loadVisualPrefs(storage = getGardenStorage()) {
   const defaults = {
     storeRotations: {},
@@ -42,7 +46,8 @@ export function loadVisualPrefs(storage = getGardenStorage()) {
     creatureCoats: {},
     atmosphereMode: 'day',
     weatherMode: 'clear',
-    eventMode: 'event_halloween',
+    eventMode: 'none',
+    sceneV: 1,
     place: 'tien',
     soundEnabled: true,
     motionEnabled: true,
@@ -52,6 +57,7 @@ export function loadVisualPrefs(storage = getGardenStorage()) {
     plotNames: true,
     autoZoom: false,
     graphics: 'auto',
+    worksAway: [],
   };
   if (!storage || typeof storage.getItem !== 'function') return defaults;
   try {
@@ -69,13 +75,14 @@ export function loadVisualPrefs(storage = getGardenStorage()) {
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return defaults;
     return {
+      sceneV: parsed.sceneV ? 1 : 0,
       storeRotations: { ...defaults.storeRotations, ...normalizeFacingMap(parsed.storeRotations) },
       earnedRotations: normalizeFacingMap(parsed.earnedRotations),
       creatureFacings: normalizeFacingMap(parsed.creatureFacings),
       creatureCoats: normalizeCoatMap(parsed.creatureCoats),
       atmosphereMode: normalizeAtmosphereMode(parsed.atmosphereMode),
       weatherMode: normalizeWeatherMode(parsed.weatherMode),
-      eventMode: normalizeEventMode(parsed.eventMode),
+      eventMode: normalizeEventMode(sceneEvent({event: parsed.eventMode, atmosphere: parsed.atmosphereMode, weather: parsed.weatherMode}, !parsed.sceneV)),
       place: springPlace(parsed.place),
       soundEnabled: parsed.soundEnabled !== false,
       motionEnabled: parsed.motionEnabled !== false,
@@ -85,6 +92,7 @@ export function loadVisualPrefs(storage = getGardenStorage()) {
       plotNames: parsed.plotNames !== false,
       autoZoom: parsed.autoZoom === true,
       graphics: normalizeGraphics(parsed.graphics),
+      worksAway: normalizeWorksAway(parsed.worksAway),
     };
   } catch {
     return defaults;
@@ -93,6 +101,7 @@ export function loadVisualPrefs(storage = getGardenStorage()) {
 
 export function saveVisualPrefs(prefs = {}, storage = getGardenStorage()) {
   const normalized = {
+    sceneV: 1, // saved by V27.1.43 or later: its festival is a real choice (sceneEvent)
     storeRotations: normalizeFacingMap(prefs.storeRotations),
     earnedRotations: normalizeFacingMap(prefs.earnedRotations),
     creatureFacings: normalizeFacingMap(prefs.creatureFacings),
@@ -110,6 +119,7 @@ export function saveVisualPrefs(prefs = {}, storage = getGardenStorage()) {
     // Camera glides to a creature or a placed piece when it is chosen: opt-in (owner 17/11/2026).
     autoZoom: prefs.autoZoom === true,
     graphics: normalizeGraphics(prefs.graphics),
+    worksAway: normalizeWorksAway(prefs.worksAway),
   };
   if (!storage || typeof storage.setItem !== 'function') return normalized;
   try {

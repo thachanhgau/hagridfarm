@@ -4,9 +4,11 @@ import fs from 'node:fs';
 import scene from './scene-data.json' with {type: 'json'};
 import motion from './motion-data.json' with {type: 'json'};
 import {GARDEN_STAGES} from './garden-growth.mjs';
+import {EXTENSION_PENS} from './garden-grid.mjs';
+import {sceneOnMap} from './garden-maps.mjs';
 globalThis.FARM_SCENE = structuredClone(scene);
 globalThis.FARM_MOTION = motion;
-const {decorSpotProblem, decorSpotGrid, decorOnGround, groundRect} = await import('./decor-placement-ui.mjs');
+const {decorSpotProblem, decorSpotGrid, decorOnGround, groundRect, evaluateDecorSpot} = await import('./decor-placement-ui.mjs');
 
 const {iso} = await import('./scene-renderer.mjs');
 const {decorFootprintRect, snapDecorSpot} = await import('./decor-runtime.mjs');
@@ -34,11 +36,12 @@ test('free placement: open ground is free; plots, pens, buildings, locked land a
   // Owner 18/11/2026: a plot or pen put away (level 200, decorations.storedBuildings) is free ground again.
   assert.equal(at(29, 1, {state: {decorations: [], built: ['pen_1']}, decorations: {...decorations, storedBuildings: ['pen_1']}}), '');
   assert.equal(at(3, 4, {decorations: {...decorations, storedBuildings: ['plot_1']}}), '');
-  // Owner 18/11/2026: the greenhouse's bay in the north fence opens only once the greenhouse is put away.
+  // Owner 02/01/2027: the lawn round the greenhouse takes decorations; its own ground only once it is put away (18/11/2026).
+  assert.equal(at(5, -2), '');
   assert.notEqual(at(2, -2), '');
   assert.equal(at(2, -2, {decorations: {...decorations, storedBuildings: ['greenhouse']}}), '');
   assert.ok(decorSpotGrid(last, () => '', s => s, {storedBuildings: ['greenhouse']}).some(g => g.at[0] === 2 && g.at[1] === -2));
-  assert.ok(!decorSpotGrid(last, () => '').some(g => g.at[1] < -1));
+  assert.ok(!decorSpotGrid(last, () => '').some(g => g.at[1] < -1 && (g.at[0] < -0.5 || g.at[0] > 5.5)), 'nothing past the fence but the bay');
   assert.match(at(0, 4), /cảnh vật/);
   assert.match(at(1, 8), /công trình/);
   assert.match(at(12.5, 8.5), /Chồng/);
@@ -61,9 +64,10 @@ test('large pieces: the whole footprint counts, turned with the facing, off path
   // A 1×1 may sit at the aisle edge; a 2×2 there would cover the path.
   assert.equal(at(7, 8), '');
   assert.match(at(7, 8, {itemId: 'sp_aragog_hollow'}), /lối đi/);
-  // Large pieces keep 0.9 tile off the fence: the north-west corner is open ground but too close.
+  // Owner 02/01/2027: every piece may stand flush against the fence, none may reach past it.
   assert.equal(at(-4, 1), '');
-  assert.match(at(-3, 1, {itemId: 'sp_buckbeak_pumpkins'}), /rào/);
+  assert.equal(at(-3, 1, {itemId: 'sp_buckbeak_pumpkins'}), '');
+  assert.match(at(-4.5, 1, {itemId: 'sp_buckbeak_pumpkins'}), /rào/);
   // A placed Knight Bus reaches back along the rows in its default view; turned right, it lies along the columns.
   const bus = {owned: ['sp_knight_bus'], placements: ['sp_knight_bus'], positions: {sp_knight_bus: [5, 24]}, rotations: {}};
   const near = (col, row, rotations) => decorSpotProblem(col, row, {map: scene, stage: last, state: {decorations: []}, decorations: {...bus, rotations}, itemId: 'decor_mandrake_planter'});
@@ -164,7 +168,7 @@ test('Bờ hồ meadow takes decorations once the pond is dug, off the lake, pad
   assert.notEqual(on(13, -2, last), '', 'no meadow before the pond');
   assert.match(on(20, -8), /hồ/);
   assert.match(on(7, -10), /ruộng nước/);
-  assert.notEqual(on(4, -9), '', 'the willow nook at the forest edge');
+  assert.notEqual(on(3, -9), '', 'the willow nook at the forest edge');
   assert.match(on(13, -0.5), /rào/);
 });
 
@@ -174,4 +178,44 @@ test('gates and arches may stand on a path; other large pieces may not (owner 16
   const on = id => decorSpotProblem(20, 23, {map: scene, stage: last, state: {decorations: []}, decorations: {}, itemId: id, footprint: [2, 2]});
   assert.match(on('nh_gryffindor_commonroom_hearth'), /lối đi/);
   assert.doesNotMatch(on('sp_department_veil'), /lối đi/);
+});
+
+// Owner 02/01/2027, screenshot of a sundial refused on bare lawn: «fix những chỗ có ô trống mà không thể trang trí được».
+test('no bare cell refuses a small piece: fence side, meadow edge, lake ring, aisles, old tree spots, Noel spots', () => {
+  const pond = {...last, pond: true}, built = ['pond_1', 'pond_2', 'pond_3'];
+  for (const id of ['classic', 'l']) {
+    const map = {...sceneOnMap(scene, id), layoutMap: id};
+    globalThis.FARM_SCENE = map;
+    try {
+      const why = (c, r) => decorSpotProblem(c, r, {map, stage: pond, state: {decorations: [], built}, decorations: {}, itemId: 'decor_mandrake_planter'});
+      const ground = [...map.plots.map(g => groundRect('plot', g, map))], on = (c, r) => ground.some(g => c > g.c0 && c < g.c1 && r > g.r0 && r < g.r1);
+      const refused = [];
+      const bare = (c, r) => { if (!on(c, r) && why(c, r)) refused.push(`${c},${r}: ${why(c, r)}`); };
+      for (let c = 4; c <= 28; c++) bare(c, -13); // the row by the meadow's far edge, but for the bush at 12–14
+      for (let r = -11; r <= -7; r++) bare(4, r); // between the nook and the paddies
+      for (let r = -13; r <= -2; r++) bare(14, r); // beside the lake
+      for (let c = 6; c <= 33; c++) bare(c, 0); // along the north fence
+      for (let r = 15; r <= 33; r++) bare(33, r); // along the east fence
+      for (const at of [[16, 1], [12, 0], [19, 1]]) bare(...at); // Noel spots, out of season
+      assert.deepEqual(refused.filter(s => !/Bụi|cảnh vật/.test(s)), [], id);
+      assert.ok(refused.length < 12, `${id}: ${refused.join(' | ')}`); // only the bushes' own cells
+    } finally { globalThis.FARM_SCENE = structuredClone(scene); }
+  }
+});
+
+// Owner 02/01/2027: the path runs under «Chuồng mở rộng 2», so a put-away pen there still refused every big piece.
+test('a big piece stands on the ground of a pen put away, path or not; beside it the path still counts', () => {
+  for (const id of ['classic', 'l']) {
+    const pens = [...scene.pens, ...EXTENSION_PENS.filter(e => !scene.pens.some(p => p.id === e.id))];
+    const map = {...sceneOnMap({...scene, pens}, id), layoutMap: id};
+    const ids = pens.map(p => p.id);
+    for (const pen of map.pens) {
+      const spot = snapDecorSpot([pen.col + 3, pen.row + 3], [2, 2]);
+      const put = storedBuildings => evaluateDecorSpot(...spot, {map, stage: last, state: {decorations: [], built: ids}, decorations: {storedBuildings}, itemId: 'x', footprint: [2, 2]});
+      assert.equal(put(ids).reason, '', `${id} ${pen.id}`);
+      assert.match(put([]).reason, /nền chuồng/, `${id} ${pen.id}`);
+    }
+  }
+  const beside = {map: scene, stage: last, state: {decorations: []}, decorations: {storedBuildings: ['pen_4']}, itemId: 'x', footprint: [2, 2]};
+  assert.match(evaluateDecorSpot(...snapDecorSpot([27, 15], [2, 2]), beside).reason, /lối đi/);
 });

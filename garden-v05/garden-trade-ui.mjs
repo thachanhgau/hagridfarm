@@ -2,9 +2,9 @@
 // members post offers from Kho — đổi đồ (items for items) or bán (items for Galleons). The server holds the
 // goods while an offer is open, checks every count and moves both sides in one transaction; this only draws.
 // One sheet: guild ledger strip + segmented Chợ · Của tôi · Hướng dẫn, visual exchange cards, «Treo món» composer.
-import {el,button,num,purse,say,coinUnit,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=27.1.42';
-import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.42';
-import {CROP,CREATURE} from './balance-data.mjs?v=27.1.42';
+import {el,button,num,purse,say,coinUnit,closeOnBackdrop,visualItemIcon,itemDisplayName} from './ui-utils.mjs?v=27.1.43';
+import {pixelIcon,iconButton} from './pixel-icons.mjs?v=27.1.43';
+import {CROP,CREATURE} from './balance-data.mjs?v=27.1.43';
 
 const TABS=[['board','Chợ','shop'],['mine','Của tôi','chest'],['guide','Hướng dẫn','book']];
 const BOARD_FILTERS=[['all','Tất cả'],['barter','Đổi đồ'],['sale','Bán lấy tiền']];
@@ -186,6 +186,9 @@ const compactG=n=>{
  return num(v);
 };
 
+// Owner 02/01/2027: a member's own offers stay on «Chợ» too («Bạn treo», «Gỡ món»); hidden, the only seller saw an empty market.
+export const boardRows=(rows,filter)=>filter==='all'?rows:rows.filter(t=>t.kind===filter);
+
 /** The Thương hội sheet. `client`: tradeList({tab,after}) and trade(mode, fields) (garden-emulator-client.mjs);
  * `snapshot()`: the wallet snapshot now; `onChanged(reply)`: after a post, accept or cancel (the reply is the new snapshot). */
 export function openTradeHall({client,snapshot,items,labels={},onChanged=()=>{},now=()=>Date.now()}){
@@ -267,13 +270,12 @@ export function openTradeHall({client,snapshot,items,labels={},onChanged=()=>{},
    more.hidden=true;
    return;
   }
-  const baseShown=tab==='board'?rows.filter(t=>!t.mine):rows;
-  if(tab==='board')seg.setCount('board',baseShown.length);
-  filterBar.hidden=tab!=='board'||baseShown.length===0;
-  const shown=tab==='board'&&boardFilter!=='all'?baseShown.filter(t=>t.kind===boardFilter):baseShown;
+  if(tab==='board')seg.setCount('board',rows.length);
+  filterBar.hidden=tab!=='board'||rows.length===0;
+  const shown=boardRows(rows,tab==='board'?boardFilter:'all');
   list.replaceChildren(...(shown.length
    ? shown.map(t=>tradeCell(t,{items,labels,busy,block:acceptBlock(t,ctx()),onAccept,onCancel,now:now()}))
-   : [emptyCard(tab==='board',tab==='board'&&baseShown.length>0&&boardFilter!=='all')]));
+   : [emptyCard(tab==='board',tab==='board'&&rows.length>0&&boardFilter!=='all')]));
   more.hidden=!next;
  }
  async function load(append=false){

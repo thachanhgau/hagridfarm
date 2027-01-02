@@ -1,17 +1,17 @@
-import {lKeepsakeAt} from './garden-maps.mjs?v=27.1.42';
-import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=27.1.42';
-import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.42';
-import {MER_FAIRY_KEEPSAKES} from './mer-fairy-art.mjs?v=27.1.42';
+import {lKeepsakeAt} from './garden-maps.mjs?v=27.1.43';
+import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=27.1.43';
+import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.43';
+import {MER_FAIRY_KEEPSAKES} from './mer-fairy-art.mjs?v=27.1.43';
 // Người cá / Nàng tiên statues join KEEPSAKE_ART (complete-object-art is generated; flow-item-ui does the same, idempotent).
 Object.assign(KEEPSAKE_ART, MER_FAIRY_KEEPSAKES);
-import {inEdgeStrip,inPondLand,stageContains} from './garden-growth.mjs?v=27.1.42';
+import {inEdgeStrip,inPondLand,stageContains} from './garden-growth.mjs?v=27.1.43';
 
 // The scene opens one half-tile beyond the old server adapter. Keep this small
 // contract in one client module so placement, rendering and tests do not each
 // invent a different final edge.
 export const DECORATION_SPACE = Object.freeze({
   minCol: -5,
-  maxCol: 33,
+  maxCol: 33.5,
   minRow: -13.5, // «Bờ hồ» meadow back row (garden-growth POND_LAND), owner 16/11/2026
   maxRow: 33.5,
 });
@@ -66,14 +66,6 @@ export const KEEPSAKE_LEGACY_LAYOUT = Object.freeze([
   {species: 'dragon', col: 23.5, row: 25, width: 1, height: 1},
 ].map(Object.freeze));
 
-// This is deliberately narrower than a garden tile so a person can walk from
-// the existing horizontal path down the east side of the plaza. It is a real
-// reservation, not a full-width keepsake strip. A quarter-tile gap remains
-// between the route and the east-hand pedestals.
-export const KEEPSAKE_ACCESS_PATHS = Object.freeze([
-  Object.freeze({c0: 15.5, c1: 16.5, r0: 22.5, r1: 28.5}),
-]);
-
 const FINAL_BOTTOM = DECORATION_SPACE.maxRow;
 const FINAL_STAGE_LEVEL = 100;
 const LEGACY_BY_SPECIES = new Map(KEEPSAKE_LEGACY_LAYOUT.map((placement) => [placement.species, placement]));
@@ -83,9 +75,6 @@ export function decorationSpaceContains(col, row) {
     && col >= DECORATION_SPACE.minCol && col <= DECORATION_SPACE.maxCol
     && row >= DECORATION_SPACE.minRow && row <= DECORATION_SPACE.maxRow;
 }
-
-/** The walk kept free through the statue plaza; «Chữ L» has its statue court beside the fence, with no walk through it. */
-const keepsakeAccess = stage => (isFinalKeepsakeStage(stage) && stage?.layoutMap !== 'l' ? KEEPSAKE_ACCESS_PATHS : []);
 
 function isFinalKeepsakeStage(stage) {
   if (!stage) return true;
@@ -149,7 +138,7 @@ export function keepsakeSpriteRect(placement, iso, stage = null, anchorRow = nul
 export function keepsakeObstacles(state, stage, iso, anchorRow = null, decorations = null, skip = null) {
   const source = state?.keepsakes;
   if (!source || typeof source !== 'object' || Array.isArray(source)) {
-    return {placements: [], ground: [], screen: [], access: keepsakeAccess(stage)};
+    return {placements: [], ground: [], screen: []};
   }
   const placements = keepsakeDisplayPlacements(stage, anchorRow)
     .filter((placement) => Number(source[placement.species]) > 0 && 'keepsake:' + placement.species !== skip && !isDefaultDecorHidden(decorations, 'keepsake:' + placement.species))
@@ -158,7 +147,6 @@ export function keepsakeObstacles(state, stage, iso, anchorRow = null, decoratio
     placements,
     ground: placements.map((placement) => placement.moved ? {c0: placement.moved[0] - 0.5, c1: placement.moved[0] + 0.5, r0: placement.moved[1] - 0.5, r1: placement.moved[1] + 0.5} : keepsakeGroundRect(placement, stage, anchorRow)),
     screen: iso ? placements.map((placement) => keepsakeSpriteRect(placement, iso, stage, anchorRow)) : [],
-    access: keepsakeAccess(stage),
   };
 }
 

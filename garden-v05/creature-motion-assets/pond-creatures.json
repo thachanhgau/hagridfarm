@@ -63,22 +63,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 35,
-              "y": 52,
-              "w": 28,
-              "h": 28,
-              "count": 510,
+              "x": 32,
+              "y": 45,
+              "w": 34,
+              "h": 35,
+              "count": 704,
               "edge": false
             },
-            "sha256": "1d9bc001ccc864f3bf0d218788fc3d4de361dbf1bd77addf388912a1d0b5e1b8",
+            "sha256": "c6bccb9626cdc2ad97cea6b9a4796fcf5f16921af50a08f08f09843d1ae074b2",
             "clip": "growth",
             "sourceRect": {
-              "x": 100,
-              "y": 150,
-              "w": 89,
-              "h": 92
+              "x": 78,
+              "y": 145,
+              "w": 122,
+              "h": 126
             },
-            "scale": 0.3069306930693069
+            "scale": 0.27312775330396477
           },
           {
             "file": "native/grindylow/right-growth-02.png",
@@ -87,22 +87,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 29,
-              "y": 40,
-              "w": 38,
-              "h": 40,
-              "count": 891,
+              "x": 26,
+              "y": 36,
+              "w": 45,
+              "h": 44,
+              "count": 1196,
               "edge": false
             },
-            "sha256": "ef3fe4ac50c29b843875345ca932a01ff7744b38f6914accf541dd6f1d0e6416",
+            "sha256": "baaff3712f930fa58f0f28ef69eefc84b163d5730bb39bd6095dec90a483b641",
             "clip": "growth",
             "sourceRect": {
-              "x": 350,
-              "y": 116,
-              "w": 124,
-              "h": 130
+              "x": 331,
+              "y": 110,
+              "w": 163,
+              "h": 162
             },
-            "scale": 0.3069306930693069
+            "scale": 0.27312775330396477
           },
           {
             "file": "native/grindylow/right-growth-03.png",
@@ -111,22 +111,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 25,
-              "y": 27,
-              "w": 47,
-              "h": 53,
-              "count": 1219,
+              "x": 23,
+              "y": 26,
+              "w": 51,
+              "h": 54,
+              "count": 1692,
               "edge": false
             },
-            "sha256": "40e750df732db88eb7942d362eaa422ca60046dc1881a39305b79c44b3b810d0",
+            "sha256": "3f879edc820a247071101dabcec3a78dca09f3a619197061340183240e4d6b7b",
             "clip": "growth",
             "sourceRect": {
-              "x": 623,
-              "y": 78,
-              "w": 152,
-              "h": 171
+              "x": 597,
+              "y": 75,
+              "w": 187,
+              "h": 198
             },
-            "scale": 0.3069306930693069
+            "scale": 0.27312775330396477
           },
           {
             "file": "native/grindylow/right-growth-04.png",
@@ -139,18 +139,18 @@
               "y": 18,
               "w": 59,
               "h": 62,
-              "count": 1691,
+              "count": 2252,
               "edge": false
             },
-            "sha256": "d6c2eb4b6d6c88af5ebdba26106456009504c824bf089bf2c42c8a3c84becc11",
+            "sha256": "035a088873618da6ea7f6690a1ba5b3861465ac48e5a152a6eb0a31af82cf9da",
             "clip": "growth",
             "sourceRect": {
-              "x": 882,
-              "y": 56,
-              "w": 190,
-              "h": 202
+              "x": 874,
+              "y": 47,
+              "w": 217,
+              "h": 227
             },
-            "scale": 0.3069306930693069
+            "scale": 0.27312775330396477
           },
           {
             "file": "native/grindylow/right-idle-01.png",
@@ -159,22 +159,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 22,
+              "x": 19,
               "y": 17,
-              "w": 54,
+              "w": 58,
               "h": 63,
-              "count": 1722,
+              "count": 2232,
               "edge": false
             },
-            "sha256": "bae9a5ea035c22258170def06b5522d9d6da6da144edd58ff3fff5df715569c8",
+            "sha256": "2ffc1b73e46544d3c7b50df271f0047b40f67de6d8ef3fbe3497f9e9dd611442",
             "clip": "idle",
             "sourceRect": {
-              "x": 77,
-              "y": 343,
-              "w": 157,
-              "h": 185
+              "x": 55,
+              "y": 323,
+              "w": 206,
+              "h": 222
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-idle-02.png",
@@ -184,21 +184,21 @@
             "pivotY": 80,
             "bounds": {
               "x": 20,
-              "y": 16,
-              "w": 56,
-              "h": 64,
-              "count": 1793,
+              "y": 18,
+              "w": 57,
+              "h": 62,
+              "count": 2158,
               "edge": false
             },
-            "sha256": "bd9dff22e44817a9fce9737daa71b8f9ca79f223c1f76bb89787d065f78e80be",
+            "sha256": "355077833dc8e48e99215025898d874c49675f24c9ef2f0b4ab4765eabce978f",
             "clip": "idle",
             "sourceRect": {
-              "x": 345,
-              "y": 344,
-              "w": 163,
-              "h": 186
+              "x": 328,
+              "y": 322,
+              "w": 201,
+              "h": 221
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-idle-03.png",
@@ -207,22 +207,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
-              "y": 15,
-              "w": 55,
-              "h": 65,
-              "count": 1799,
+              "x": 19,
+              "y": 17,
+              "w": 58,
+              "h": 63,
+              "count": 2221,
               "edge": false
             },
-            "sha256": "645ea9afcbd5e4defcbf1afe00c4953ae7615136b36ff87eb01612b6c664ca2f",
+            "sha256": "0c6e10a023d4cff9bc9914f41aa8965e5a125bcf2a5177e4ea04f5ba12fc407d",
             "clip": "idle",
             "sourceRect": {
-              "x": 624,
-              "y": 341,
-              "w": 160,
-              "h": 190
+              "x": 595,
+              "y": 322,
+              "w": 206,
+              "h": 222
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-idle-04.png",
@@ -231,22 +231,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 20,
-              "y": 14,
-              "w": 56,
-              "h": 66,
-              "count": 1919,
+              "x": 19,
+              "y": 18,
+              "w": 59,
+              "h": 62,
+              "count": 2234,
               "edge": false
             },
-            "sha256": "f848e46b4e4a7811bd0cf438a54a6af3311ebb9843fb5f539fe4e16fcfc0e8c1",
+            "sha256": "ae8da06f6cf85c4a9fef969942ee7f46afc9cd8cf4c2ddcdff5ecfd039c50c0b",
             "clip": "idle",
             "sourceRect": {
-              "x": 906,
-              "y": 341,
-              "w": 164,
-              "h": 192
+              "x": 868,
+              "y": 322,
+              "w": 207,
+              "h": 221
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-action-01.png",
@@ -255,22 +255,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 16,
-              "y": 35,
-              "w": 65,
-              "h": 45,
-              "count": 1748,
+              "x": 20,
+              "y": 29,
+              "w": 56,
+              "h": 51,
+              "count": 1897,
               "edge": false
             },
-            "sha256": "71827b34110464a650dd2383f7f8d3656268ae1f71a4b78e1bee615e4fc3459e",
+            "sha256": "45d76f7557270be36449e2b96d1dd1ab0e9aba6b513fd3ec39789f913a580652",
             "clip": "action",
             "sourceRect": {
-              "x": 49,
-              "y": 658,
-              "w": 190,
-              "h": 131
+              "x": 67,
+              "y": 641,
+              "w": 197,
+              "h": 180
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-action-02.png",
@@ -279,22 +279,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 5,
-              "y": 20,
-              "w": 86,
-              "h": 60,
-              "count": 2057,
+              "x": 21,
+              "y": 17,
+              "w": 54,
+              "h": 63,
+              "count": 2144,
               "edge": false
             },
-            "sha256": "f913ee3d668a8137b72e5fd425f11843d45855e318c506264ec5c5d5b572765b",
+            "sha256": "e41ea9d68d0448a96e71400a2cbde0185b305b27698efab668c76489345e3c03",
             "clip": "action",
             "sourceRect": {
-              "x": 295,
-              "y": 597,
-              "w": 253,
-              "h": 177
+              "x": 331,
+              "y": 580,
+              "w": 191,
+              "h": 224
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-action-03.png",
@@ -303,22 +303,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 15,
-              "y": 26,
-              "w": 66,
-              "h": 54,
-              "count": 1806,
+              "x": 20,
+              "y": 24,
+              "w": 56,
+              "h": 56,
+              "count": 2078,
               "edge": false
             },
-            "sha256": "cf81f416cff3f54a78522da6c752c05286ae9a717e4f58160e8cd8cc1a97ed70",
+            "sha256": "73aef6f9d8a742a432c55b85cd4afd95bf3c59602ea066c9b8525d3e67ae3786",
             "clip": "action",
             "sourceRect": {
-              "x": 602,
-              "y": 633,
-              "w": 194,
-              "h": 157
+              "x": 604,
+              "y": 621,
+              "w": 198,
+              "h": 199
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-action-04.png",
@@ -327,22 +327,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 19,
-              "y": 18,
-              "w": 58,
-              "h": 62,
-              "count": 1826,
+              "x": 20,
+              "y": 16,
+              "w": 57,
+              "h": 64,
+              "count": 2300,
               "edge": false
             },
-            "sha256": "68aae56abe54fca95f49702dae65a229f9e0babd811710736508e679d7573c35",
+            "sha256": "448ca88a254090316606417c6eca9a8b4d01735d371e21a6b83ad83e6aae8876",
             "clip": "action",
             "sourceRect": {
-              "x": 903,
-              "y": 607,
-              "w": 171,
-              "h": 182
+              "x": 874,
+              "y": 594,
+              "w": 201,
+              "h": 227
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-eat-01.png",
@@ -351,22 +351,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 14,
-              "y": 33,
-              "w": 69,
-              "h": 47,
-              "count": 1884,
+              "x": 20,
+              "y": 20,
+              "w": 56,
+              "h": 60,
+              "count": 2193,
               "edge": false
             },
-            "sha256": "691be5d08e5135d3c7c47e83231fa72818632664db8c1361ec64c9ac141d393d",
+            "sha256": "4ca6c5acc7b90aaa2ea9e74820272eac7e5113d76fa1fddba2daad78d9d66a54",
             "clip": "eat",
             "sourceRect": {
-              "x": 48,
-              "y": 904,
-              "w": 201,
-              "h": 138
+              "x": 56,
+              "y": 857,
+              "w": 199,
+              "h": 213
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-eat-02.png",
@@ -375,22 +375,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 16,
-              "y": 39,
-              "w": 64,
-              "h": 41,
-              "count": 1655,
+              "x": 21,
+              "y": 19,
+              "w": 55,
+              "h": 61,
+              "count": 2112,
               "edge": false
             },
-            "sha256": "265e0dc4b092d5f2c3114aea931368493b13c66a3d2e13498dd59d9dca973ee6",
+            "sha256": "502a392873c97f8af1520f02d5d5e284f60fe0d16308f1ab298fe878ff39cad8",
             "clip": "eat",
             "sourceRect": {
-              "x": 319,
-              "y": 922,
-              "w": 187,
-              "h": 121
+              "x": 331,
+              "y": 855,
+              "w": 193,
+              "h": 215
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-eat-03.png",
@@ -399,22 +399,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 19,
-              "y": 36,
-              "w": 58,
-              "h": 44,
-              "count": 1673,
+              "x": 20,
+              "y": 20,
+              "w": 57,
+              "h": 60,
+              "count": 2116,
               "edge": false
             },
-            "sha256": "e284fb83e5cbd0042f6163c1d8ee10645fcc6d37c3b3aacb42070c036794d412",
+            "sha256": "195a959ec0d59dc8d45c95f37201e48911823b1434014859bb23678a42a83fbe",
             "clip": "eat",
             "sourceRect": {
-              "x": 610,
-              "y": 916,
-              "w": 171,
-              "h": 128
+              "x": 596,
+              "y": 858,
+              "w": 200,
+              "h": 212
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-eat-04.png",
@@ -423,22 +423,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 18,
-              "y": 24,
-              "w": 60,
-              "h": 56,
-              "count": 1823,
+              "x": 20,
+              "y": 18,
+              "w": 57,
+              "h": 62,
+              "count": 2154,
               "edge": false
             },
-            "sha256": "79fe9ae95542c766ef6cd91dcf75b7ff124bd5cf5f8d73a2a635169b882e704e",
+            "sha256": "daffada9a8dc46bde90c9ddaed4be405c5b3cc096a27c753d0af7bc8aa0e1f39",
             "clip": "eat",
             "sourceRect": {
-              "x": 895,
-              "y": 881,
-              "w": 175,
-              "h": 165
+              "x": 872,
+              "y": 849,
+              "w": 203,
+              "h": 221
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-care-01.png",
@@ -448,21 +448,21 @@
             "pivotY": 80,
             "bounds": {
               "x": 20,
-              "y": 15,
+              "y": 18,
               "w": 56,
-              "h": 65,
-              "count": 1812,
+              "h": 62,
+              "count": 2197,
               "edge": false
             },
-            "sha256": "46c711d3bfd99b37c0d328499f84f70802f2b2bffc4d49aa46b60540d91ac139",
+            "sha256": "c1d38a0ad16e0903e05c0473efd09e4137d4eb450d2b42384152e5f40c1019ab",
             "clip": "care",
             "sourceRect": {
-              "x": 71,
-              "y": 1123,
-              "w": 164,
-              "h": 191
+              "x": 51,
+              "y": 1119,
+              "w": 198,
+              "h": 220
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-care-02.png",
@@ -471,22 +471,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 22,
+              "x": 20,
               "y": 18,
-              "w": 53,
+              "w": 56,
               "h": 62,
-              "count": 1735,
+              "count": 2165,
               "edge": false
             },
-            "sha256": "4281ae0928c2f2eb1e878af246d7e5acdb02acc2ca8fd55a6e96ec46d723acb9",
+            "sha256": "bf866480ba2bcf74f2b35fe71d804a13225401b586cf9c2615bc27571aafe6e1",
             "clip": "care",
             "sourceRect": {
-              "x": 349,
-              "y": 1129,
-              "w": 155,
-              "h": 181
+              "x": 323,
+              "y": 1121,
+              "w": 198,
+              "h": 218
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-care-03.png",
@@ -495,22 +495,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 19,
+              "x": 21,
               "y": 18,
-              "w": 58,
+              "w": 55,
               "h": 62,
-              "count": 1734,
+              "count": 2124,
               "edge": false
             },
-            "sha256": "04f56341070b2973de808d59c70d7cb4c609d454aa3838d0432ed71cbf0482cc",
+            "sha256": "6120bf375e4cf0af4e5c30657216058e435fd984ca5224b18faa43f3b793123b",
             "clip": "care",
             "sourceRect": {
-              "x": 622,
-              "y": 1134,
-              "w": 169,
-              "h": 182
+              "x": 591,
+              "y": 1121,
+              "w": 195,
+              "h": 218
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/right-care-04.png",
@@ -519,22 +519,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 18,
-              "y": 10,
-              "w": 61,
-              "h": 70,
-              "count": 2027,
+              "x": 20,
+              "y": 18,
+              "w": 58,
+              "h": 62,
+              "count": 2225,
               "edge": false
             },
-            "sha256": "e9b82063b41441909a7eb57602bcb514fc3f6ee869912dbdaf9b92d035787b5d",
+            "sha256": "4c08eb989378d51cc66baee745bb11d14d3ce26ee89cc5f91be897866a66dc7d",
             "clip": "care",
             "sourceRect": {
-              "x": 901,
-              "y": 1116,
-              "w": 179,
-              "h": 205
+              "x": 870,
+              "y": 1121,
+              "w": 204,
+              "h": 218
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           }
         ],
         "left": [
@@ -545,22 +545,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 33,
-              "y": 52,
-              "w": 28,
-              "h": 28,
-              "count": 510,
+              "x": 30,
+              "y": 45,
+              "w": 34,
+              "h": 35,
+              "count": 704,
               "edge": false
             },
-            "sha256": "645100ddb3e2981428f006f2bf3cda1d51f5ca2bb1e23767359026d145836cf1",
+            "sha256": "83bab111ed4c73d99525f598de3b28d174c4f0e74ecbebc4176829aee5b3abec",
             "clip": "growth",
             "sourceRect": {
-              "x": 100,
-              "y": 150,
-              "w": 89,
-              "h": 92
+              "x": 78,
+              "y": 145,
+              "w": 122,
+              "h": 126
             },
-            "scale": 0.3069306930693069
+            "scale": 0.27312775330396477
           },
           {
             "file": "native/grindylow/left-growth-02.png",
@@ -569,22 +569,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 29,
-              "y": 40,
-              "w": 38,
-              "h": 40,
-              "count": 891,
+              "x": 25,
+              "y": 36,
+              "w": 45,
+              "h": 44,
+              "count": 1196,
               "edge": false
             },
-            "sha256": "74fb1db5c91b45a438dabf3a63742502d24ec2fb3cbbe1c8f4930ea18bf82483",
+            "sha256": "98e8dbc0117ed9d4d80fc2ff9913d043b37da97ae7b8db5b9cc07ca36429d716",
             "clip": "growth",
             "sourceRect": {
-              "x": 350,
-              "y": 116,
-              "w": 124,
-              "h": 130
+              "x": 331,
+              "y": 110,
+              "w": 163,
+              "h": 162
             },
-            "scale": 0.3069306930693069
+            "scale": 0.27312775330396477
           },
           {
             "file": "native/grindylow/left-growth-03.png",
@@ -593,22 +593,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 24,
-              "y": 27,
-              "w": 47,
-              "h": 53,
-              "count": 1219,
+              "x": 22,
+              "y": 26,
+              "w": 51,
+              "h": 54,
+              "count": 1692,
               "edge": false
             },
-            "sha256": "aaa0c96f24c6a3466a6502c3f97161593ccb5c81125c05363851dd616d852571",
+            "sha256": "eb833330f224ff0a81bdaca6b991b340de37b302921b1ad11e181407e9a2d751",
             "clip": "growth",
             "sourceRect": {
-              "x": 623,
-              "y": 78,
-              "w": 152,
-              "h": 171
+              "x": 597,
+              "y": 75,
+              "w": 187,
+              "h": 198
             },
-            "scale": 0.3069306930693069
+            "scale": 0.27312775330396477
           },
           {
             "file": "native/grindylow/left-growth-04.png",
@@ -621,18 +621,18 @@
               "y": 18,
               "w": 59,
               "h": 62,
-              "count": 1691,
+              "count": 2252,
               "edge": false
             },
-            "sha256": "cdfc201cfdf17386746bdcbe4a07594eb49aa99ed8b1fbb86c8a09d8c8fa527c",
+            "sha256": "f3d1c56800d9cbb675453dbff38195bafcb062ec9cad4735ec2bff9a76488608",
             "clip": "growth",
             "sourceRect": {
-              "x": 882,
-              "y": 56,
-              "w": 190,
-              "h": 202
+              "x": 874,
+              "y": 47,
+              "w": 217,
+              "h": 227
             },
-            "scale": 0.3069306930693069
+            "scale": 0.27312775330396477
           },
           {
             "file": "native/grindylow/left-idle-01.png",
@@ -641,22 +641,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 20,
+              "x": 19,
               "y": 17,
-              "w": 54,
+              "w": 58,
               "h": 63,
-              "count": 1722,
+              "count": 2232,
               "edge": false
             },
-            "sha256": "817ef25cb3db5365f0cd5f1e6a1b369352a01c05c11fb1b77f17b29162957ec1",
+            "sha256": "bd757715129d0f582c080cb83fd00515d66f25ddbee4d1438de1d375d553cc61",
             "clip": "idle",
             "sourceRect": {
-              "x": 77,
-              "y": 343,
-              "w": 157,
-              "h": 185
+              "x": 55,
+              "y": 323,
+              "w": 206,
+              "h": 222
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-idle-02.png",
@@ -665,22 +665,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 20,
-              "y": 16,
-              "w": 56,
-              "h": 64,
-              "count": 1793,
+              "x": 19,
+              "y": 18,
+              "w": 57,
+              "h": 62,
+              "count": 2158,
               "edge": false
             },
-            "sha256": "d3668b60e857d64a511b7ef5cd8460752738f0175657d5f902c387b10164a342",
+            "sha256": "9a4d603b21f6b768395e57096a953ea576d7d50788eef12adacbcb50d96031b9",
             "clip": "idle",
             "sourceRect": {
-              "x": 345,
-              "y": 344,
-              "w": 163,
-              "h": 186
+              "x": 328,
+              "y": 322,
+              "w": 201,
+              "h": 221
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-idle-03.png",
@@ -689,22 +689,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 20,
-              "y": 15,
-              "w": 55,
-              "h": 65,
-              "count": 1799,
+              "x": 19,
+              "y": 17,
+              "w": 58,
+              "h": 63,
+              "count": 2221,
               "edge": false
             },
-            "sha256": "615359cbb1fba84149b9ee059b6a995fa440f50c8be856cefb99088fb278884e",
+            "sha256": "131090d5648ebbc28fc27893bac5225e897dcda90b99d032b8c4807d595c9ceb",
             "clip": "idle",
             "sourceRect": {
-              "x": 624,
-              "y": 341,
-              "w": 160,
-              "h": 190
+              "x": 595,
+              "y": 322,
+              "w": 206,
+              "h": 222
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-idle-04.png",
@@ -713,22 +713,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 20,
-              "y": 14,
-              "w": 56,
-              "h": 66,
-              "count": 1919,
+              "x": 18,
+              "y": 18,
+              "w": 59,
+              "h": 62,
+              "count": 2234,
               "edge": false
             },
-            "sha256": "2dc26e5c2faab542c26eacc12119a89ee658293aae93403714f436c2d3eea0e7",
+            "sha256": "55e68f618278930a8c223a7331497b0318a2cb594af839bd63f4c481660d052c",
             "clip": "idle",
             "sourceRect": {
-              "x": 906,
-              "y": 341,
-              "w": 164,
-              "h": 192
+              "x": 868,
+              "y": 322,
+              "w": 207,
+              "h": 221
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-action-01.png",
@@ -737,22 +737,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 15,
-              "y": 35,
-              "w": 65,
-              "h": 45,
-              "count": 1748,
+              "x": 20,
+              "y": 29,
+              "w": 56,
+              "h": 51,
+              "count": 1897,
               "edge": false
             },
-            "sha256": "c24feebac689fc6fbf2751a38bc0ce66d4d23e0d5afc882fc608e01d12a8db8a",
+            "sha256": "b7f688889e77ad138c48d17e1102b59a51209db675e56b399d28e3c6aa390534",
             "clip": "action",
             "sourceRect": {
-              "x": 49,
-              "y": 658,
-              "w": 190,
-              "h": 131
+              "x": 67,
+              "y": 641,
+              "w": 197,
+              "h": 180
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-action-02.png",
@@ -761,22 +761,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 5,
-              "y": 20,
-              "w": 86,
-              "h": 60,
-              "count": 2057,
+              "x": 21,
+              "y": 17,
+              "w": 54,
+              "h": 63,
+              "count": 2144,
               "edge": false
             },
-            "sha256": "63178b0bc6926a5876589baafef65ea9fe4b8ad983f9de8963d79ee5d58e8153",
+            "sha256": "0c359c7f69ffb8858add8311df42103d44b96c965e94d9bf0dd7c168339c5442",
             "clip": "action",
             "sourceRect": {
-              "x": 295,
-              "y": 597,
-              "w": 253,
-              "h": 177
+              "x": 331,
+              "y": 580,
+              "w": 191,
+              "h": 224
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-action-03.png",
@@ -785,22 +785,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 15,
-              "y": 26,
-              "w": 66,
-              "h": 54,
-              "count": 1806,
+              "x": 20,
+              "y": 24,
+              "w": 56,
+              "h": 56,
+              "count": 2078,
               "edge": false
             },
-            "sha256": "18b36bf213885542637ff809ae57603481dfee57e33e89261202f4bc7ea081cc",
+            "sha256": "e5abe5c632964ced9049323845bb419a71dbdd26248975b268e37176dafaf5b0",
             "clip": "action",
             "sourceRect": {
-              "x": 602,
-              "y": 633,
-              "w": 194,
-              "h": 157
+              "x": 604,
+              "y": 621,
+              "w": 198,
+              "h": 199
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-action-04.png",
@@ -810,21 +810,21 @@
             "pivotY": 80,
             "bounds": {
               "x": 19,
-              "y": 18,
-              "w": 58,
-              "h": 62,
-              "count": 1826,
+              "y": 16,
+              "w": 57,
+              "h": 64,
+              "count": 2300,
               "edge": false
             },
-            "sha256": "c2a34c84a527d273628ce5789881575710d49439c98a86a375d0158da87e1001",
+            "sha256": "a614d2b3087c173b5dc2706f848fb141ec6c10c424704c4faa64eb6c6cc127c7",
             "clip": "action",
             "sourceRect": {
-              "x": 903,
-              "y": 607,
-              "w": 171,
-              "h": 182
+              "x": 874,
+              "y": 594,
+              "w": 201,
+              "h": 227
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-eat-01.png",
@@ -833,22 +833,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 13,
-              "y": 33,
-              "w": 69,
-              "h": 47,
-              "count": 1884,
+              "x": 20,
+              "y": 20,
+              "w": 56,
+              "h": 60,
+              "count": 2193,
               "edge": false
             },
-            "sha256": "fb8191e8ead54c40f433e7d435c7725f1ac47951bd1f9ad26e9c28f9fa852423",
+            "sha256": "5943e8feeead5868902679ab7b29542550557ff4e9809b4097f18eae8354b254",
             "clip": "eat",
             "sourceRect": {
-              "x": 48,
-              "y": 904,
-              "w": 201,
-              "h": 138
+              "x": 56,
+              "y": 857,
+              "w": 199,
+              "h": 213
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-eat-02.png",
@@ -857,22 +857,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 16,
-              "y": 39,
-              "w": 64,
-              "h": 41,
-              "count": 1655,
+              "x": 20,
+              "y": 19,
+              "w": 55,
+              "h": 61,
+              "count": 2112,
               "edge": false
             },
-            "sha256": "e50ee73a98b11baea7e65dcecefcb3d51a276379f8ec44bce0359ce333cd4e2f",
+            "sha256": "9c6da41c1cda0ad081ec3a563e6ba24debbb15a82f9782b32819fcd9de8b2b5b",
             "clip": "eat",
             "sourceRect": {
-              "x": 319,
-              "y": 922,
-              "w": 187,
-              "h": 121
+              "x": 331,
+              "y": 855,
+              "w": 193,
+              "h": 215
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-eat-03.png",
@@ -882,21 +882,21 @@
             "pivotY": 80,
             "bounds": {
               "x": 19,
-              "y": 36,
-              "w": 58,
-              "h": 44,
-              "count": 1673,
+              "y": 20,
+              "w": 57,
+              "h": 60,
+              "count": 2116,
               "edge": false
             },
-            "sha256": "7cda8d463d2ccedb431c02a5324d590470ae028ade6c9f1a6d63495f3ed87f5b",
+            "sha256": "dc7c0a096a00164729cea7edaefa8b1cacf1b111536aaf3f18fc251940a2eac6",
             "clip": "eat",
             "sourceRect": {
-              "x": 610,
-              "y": 916,
-              "w": 171,
-              "h": 128
+              "x": 596,
+              "y": 858,
+              "w": 200,
+              "h": 212
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-eat-04.png",
@@ -905,22 +905,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 18,
-              "y": 24,
-              "w": 60,
-              "h": 56,
-              "count": 1823,
+              "x": 19,
+              "y": 18,
+              "w": 57,
+              "h": 62,
+              "count": 2154,
               "edge": false
             },
-            "sha256": "169145c9019a6df282b08b441ba337bae302647bd02bf03e4b580e92df21b443",
+            "sha256": "03389cae46a8e41a6fde7bf7ae763850f4735996058ed54029d2f276f892c997",
             "clip": "eat",
             "sourceRect": {
-              "x": 895,
-              "y": 881,
-              "w": 175,
-              "h": 165
+              "x": 872,
+              "y": 849,
+              "w": 203,
+              "h": 221
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-care-01.png",
@@ -930,21 +930,21 @@
             "pivotY": 80,
             "bounds": {
               "x": 20,
-              "y": 15,
+              "y": 18,
               "w": 56,
-              "h": 65,
-              "count": 1812,
+              "h": 62,
+              "count": 2197,
               "edge": false
             },
-            "sha256": "8e4b0105a838dae8830e6142929ba8f824f303c29bac527776d57cee026a3fe1",
+            "sha256": "7e1151975aa4f1f1ad305103c302d9ff4f838cbecb9a1fa53f8d6137161fda85",
             "clip": "care",
             "sourceRect": {
-              "x": 71,
-              "y": 1123,
-              "w": 164,
-              "h": 191
+              "x": 51,
+              "y": 1119,
+              "w": 198,
+              "h": 220
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-care-02.png",
@@ -953,22 +953,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
+              "x": 20,
               "y": 18,
-              "w": 53,
+              "w": 56,
               "h": 62,
-              "count": 1735,
+              "count": 2165,
               "edge": false
             },
-            "sha256": "6f1445802592d9ca7faff5ced1dcd3f5d6dda46073c86ed31e748247481c5a9d",
+            "sha256": "e983fb1e2bc60fd7be1b9834ce8f4a312c86a105b15ecaec7cd182a541eafacd",
             "clip": "care",
             "sourceRect": {
-              "x": 349,
-              "y": 1129,
-              "w": 155,
-              "h": 181
+              "x": 323,
+              "y": 1121,
+              "w": 198,
+              "h": 218
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-care-03.png",
@@ -977,22 +977,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 19,
+              "x": 20,
               "y": 18,
-              "w": 58,
+              "w": 55,
               "h": 62,
-              "count": 1734,
+              "count": 2124,
               "edge": false
             },
-            "sha256": "7fdad1beea3feda9b866ea55394e21399974cfa2ddad88fbf0f99f9b5e3a6258",
+            "sha256": "3b25452e868742ae6ef9d258793581ab85e7754a3c2525987f222683bb69af59",
             "clip": "care",
             "sourceRect": {
-              "x": 622,
-              "y": 1134,
-              "w": 169,
-              "h": 182
+              "x": 591,
+              "y": 1121,
+              "w": 195,
+              "h": 218
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           },
           {
             "file": "native/grindylow/left-care-04.png",
@@ -1001,22 +1001,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 17,
-              "y": 10,
-              "w": 61,
-              "h": 70,
-              "count": 2027,
+              "x": 18,
+              "y": 18,
+              "w": 58,
+              "h": 62,
+              "count": 2225,
               "edge": false
             },
-            "sha256": "633ef5e386ddb450d3e8d20d164d611d984daf420e3ecbd0930ca309536d7f97",
+            "sha256": "34cc84570453dbf3a19186c18e231fc565683f9052509fa9c2f34858c0b49cd2",
             "clip": "care",
             "sourceRect": {
-              "x": 901,
-              "y": 1116,
-              "w": 179,
-              "h": 205
+              "x": 870,
+              "y": 1121,
+              "w": 204,
+              "h": 218
             },
-            "scale": 0.34065934065934067
+            "scale": 0.2818181818181818
           }
         ]
       },
@@ -1100,7 +1100,7 @@
       "runtimeAtlases": {
         "right": {
           "file": "creature-motion-assets/native/grindylow/right-atlas.png",
-          "sha256": "5286358f6b30f12ee560c3987594bd47f46e1cfbc04ecfe8ad1b11e18a6b3e02",
+          "sha256": "7fc6b18366fb13be4ddc99e310f8e1870890f0b3ebbafc404f23ea41b8d40166",
           "width": 384,
           "height": 480,
           "frames": [
@@ -1111,11 +1111,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 35,
-                "y": 52,
-                "w": 28,
-                "h": 28,
-                "count": 510,
+                "x": 32,
+                "y": 45,
+                "w": 34,
+                "h": 35,
+                "count": 704,
                 "edge": false
               },
               "atlasRect": {
@@ -1132,11 +1132,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 29,
-                "y": 40,
-                "w": 38,
-                "h": 40,
-                "count": 891,
+                "x": 26,
+                "y": 36,
+                "w": 45,
+                "h": 44,
+                "count": 1196,
                 "edge": false
               },
               "atlasRect": {
@@ -1153,11 +1153,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 25,
-                "y": 27,
-                "w": 47,
-                "h": 53,
-                "count": 1219,
+                "x": 23,
+                "y": 26,
+                "w": 51,
+                "h": 54,
+                "count": 1692,
                 "edge": false
               },
               "atlasRect": {
@@ -1178,7 +1178,7 @@
                 "y": 18,
                 "w": 59,
                 "h": 62,
-                "count": 1691,
+                "count": 2252,
                 "edge": false
               },
               "atlasRect": {
@@ -1195,16 +1195,142 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 22,
+                "x": 19,
                 "y": 17,
-                "w": 54,
+                "w": 58,
                 "h": 63,
-                "count": 1722,
+                "count": 2232,
                 "edge": false
               },
               "atlasRect": {
                 "x": 0,
                 "y": 96,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 18,
+                "w": 57,
+                "h": 62,
+                "count": 2158,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 96,
+                "y": 96,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 19,
+                "y": 17,
+                "w": 58,
+                "h": 63,
+                "count": 2221,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 192,
+                "y": 96,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 19,
+                "y": 18,
+                "w": 59,
+                "h": 62,
+                "count": 2234,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 288,
+                "y": 96,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 29,
+                "w": 56,
+                "h": 51,
+                "count": 1897,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 0,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 21,
+                "y": 17,
+                "w": 54,
+                "h": 63,
+                "count": 2144,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 96,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 24,
+                "w": 56,
+                "h": 56,
+                "count": 2078,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 192,
+                "y": 192,
                 "w": 96,
                 "h": 96
               }
@@ -1218,14 +1344,35 @@
               "bounds": {
                 "x": 20,
                 "y": 16,
-                "w": 56,
+                "w": 57,
                 "h": 64,
-                "count": 1793,
+                "count": 2300,
                 "edge": false
               },
               "atlasRect": {
-                "x": 96,
-                "y": 96,
+                "x": 288,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 20,
+                "w": 56,
+                "h": 60,
+                "count": 2193,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 0,
+                "y": 288,
                 "w": 96,
                 "h": 96
               }
@@ -1238,15 +1385,15 @@
               "pivotY": 80,
               "bounds": {
                 "x": 21,
-                "y": 15,
+                "y": 19,
                 "w": 55,
-                "h": 65,
-                "count": 1799,
+                "h": 61,
+                "count": 2112,
                 "edge": false
               },
               "atlasRect": {
-                "x": 192,
-                "y": 96,
+                "x": 96,
+                "y": 288,
                 "w": 96,
                 "h": 96
               }
@@ -1259,78 +1406,15 @@
               "pivotY": 80,
               "bounds": {
                 "x": 20,
-                "y": 14,
-                "w": 56,
-                "h": 66,
-                "count": 1919,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 288,
-                "y": 96,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 16,
-                "y": 35,
-                "w": 65,
-                "h": 45,
-                "count": 1748,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 0,
-                "y": 192,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 5,
                 "y": 20,
-                "w": 86,
+                "w": 57,
                 "h": 60,
-                "count": 2057,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 96,
-                "y": 192,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 15,
-                "y": 26,
-                "w": 66,
-                "h": 54,
-                "count": 1806,
+                "count": 2116,
                 "edge": false
               },
               "atlasRect": {
                 "x": 192,
-                "y": 192,
+                "y": 288,
                 "w": 96,
                 "h": 96
               }
@@ -1342,95 +1426,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 19,
+                "x": 20,
                 "y": 18,
-                "w": 58,
+                "w": 57,
                 "h": 62,
-                "count": 1826,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 288,
-                "y": 192,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 14,
-                "y": 33,
-                "w": 69,
-                "h": 47,
-                "count": 1884,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 0,
-                "y": 288,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 16,
-                "y": 39,
-                "w": 64,
-                "h": 41,
-                "count": 1655,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 96,
-                "y": 288,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 19,
-                "y": 36,
-                "w": 58,
-                "h": 44,
-                "count": 1673,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 192,
-                "y": 288,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 18,
-                "y": 24,
-                "w": 60,
-                "h": 56,
-                "count": 1823,
+                "count": 2154,
                 "edge": false
               },
               "atlasRect": {
@@ -1448,10 +1448,10 @@
               "pivotY": 80,
               "bounds": {
                 "x": 20,
-                "y": 15,
+                "y": 18,
                 "w": 56,
-                "h": 65,
-                "count": 1812,
+                "h": 62,
+                "count": 2197,
                 "edge": false
               },
               "atlasRect": {
@@ -1468,11 +1468,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 22,
+                "x": 20,
                 "y": 18,
-                "w": 53,
+                "w": 56,
                 "h": 62,
-                "count": 1735,
+                "count": 2165,
                 "edge": false
               },
               "atlasRect": {
@@ -1489,11 +1489,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 19,
+                "x": 21,
                 "y": 18,
-                "w": 58,
+                "w": 55,
                 "h": 62,
-                "count": 1734,
+                "count": 2124,
                 "edge": false
               },
               "atlasRect": {
@@ -1510,11 +1510,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 18,
-                "y": 10,
-                "w": 61,
-                "h": 70,
-                "count": 2027,
+                "x": 20,
+                "y": 18,
+                "w": 58,
+                "h": 62,
+                "count": 2225,
                 "edge": false
               },
               "atlasRect": {
@@ -1528,7 +1528,7 @@
         },
         "left": {
           "file": "creature-motion-assets/native/grindylow/left-atlas.png",
-          "sha256": "0b9790ef660c374ccdb08aca992aa9084f80346f5a27cd38a03f7eb5a8995851",
+          "sha256": "d7663b24b5fd471818e95de3e7b4ef4eb97114f60c59d4365d778325a57910ee",
           "width": 384,
           "height": 480,
           "frames": [
@@ -1539,11 +1539,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 33,
-                "y": 52,
-                "w": 28,
-                "h": 28,
-                "count": 510,
+                "x": 30,
+                "y": 45,
+                "w": 34,
+                "h": 35,
+                "count": 704,
                 "edge": false
               },
               "atlasRect": {
@@ -1560,11 +1560,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 29,
-                "y": 40,
-                "w": 38,
-                "h": 40,
-                "count": 891,
+                "x": 25,
+                "y": 36,
+                "w": 45,
+                "h": 44,
+                "count": 1196,
                 "edge": false
               },
               "atlasRect": {
@@ -1581,11 +1581,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 24,
-                "y": 27,
-                "w": 47,
-                "h": 53,
-                "count": 1219,
+                "x": 22,
+                "y": 26,
+                "w": 51,
+                "h": 54,
+                "count": 1692,
                 "edge": false
               },
               "atlasRect": {
@@ -1606,7 +1606,7 @@
                 "y": 18,
                 "w": 59,
                 "h": 62,
-                "count": 1691,
+                "count": 2252,
                 "edge": false
               },
               "atlasRect": {
@@ -1623,142 +1623,16 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 20,
+                "x": 19,
                 "y": 17,
-                "w": 54,
+                "w": 58,
                 "h": 63,
-                "count": 1722,
+                "count": 2232,
                 "edge": false
               },
               "atlasRect": {
                 "x": 0,
                 "y": 96,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 20,
-                "y": 16,
-                "w": 56,
-                "h": 64,
-                "count": 1793,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 96,
-                "y": 96,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 20,
-                "y": 15,
-                "w": 55,
-                "h": 65,
-                "count": 1799,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 192,
-                "y": 96,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 20,
-                "y": 14,
-                "w": 56,
-                "h": 66,
-                "count": 1919,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 288,
-                "y": 96,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 15,
-                "y": 35,
-                "w": 65,
-                "h": 45,
-                "count": 1748,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 0,
-                "y": 192,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 5,
-                "y": 20,
-                "w": 86,
-                "h": 60,
-                "count": 2057,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 96,
-                "y": 192,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 15,
-                "y": 26,
-                "w": 66,
-                "h": 54,
-                "count": 1806,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 192,
-                "y": 192,
                 "w": 96,
                 "h": 96
               }
@@ -1772,56 +1646,14 @@
               "bounds": {
                 "x": 19,
                 "y": 18,
-                "w": 58,
+                "w": 57,
                 "h": 62,
-                "count": 1826,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 288,
-                "y": 192,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 13,
-                "y": 33,
-                "w": 69,
-                "h": 47,
-                "count": 1884,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 0,
-                "y": 288,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 16,
-                "y": 39,
-                "w": 64,
-                "h": 41,
-                "count": 1655,
+                "count": 2158,
                 "edge": false
               },
               "atlasRect": {
                 "x": 96,
-                "y": 288,
+                "y": 96,
                 "w": 96,
                 "h": 96
               }
@@ -1834,15 +1666,15 @@
               "pivotY": 80,
               "bounds": {
                 "x": 19,
-                "y": 36,
+                "y": 17,
                 "w": 58,
-                "h": 44,
-                "count": 1673,
+                "h": 63,
+                "count": 2221,
                 "edge": false
               },
               "atlasRect": {
                 "x": 192,
-                "y": 288,
+                "y": 96,
                 "w": 96,
                 "h": 96
               }
@@ -1855,10 +1687,178 @@
               "pivotY": 80,
               "bounds": {
                 "x": 18,
+                "y": 18,
+                "w": 59,
+                "h": 62,
+                "count": 2234,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 288,
+                "y": 96,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 29,
+                "w": 56,
+                "h": 51,
+                "count": 1897,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 0,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 21,
+                "y": 17,
+                "w": 54,
+                "h": 63,
+                "count": 2144,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 96,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
                 "y": 24,
-                "w": 60,
+                "w": 56,
                 "h": 56,
-                "count": 1823,
+                "count": 2078,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 192,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 19,
+                "y": 16,
+                "w": 57,
+                "h": 64,
+                "count": 2300,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 288,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 20,
+                "w": 56,
+                "h": 60,
+                "count": 2193,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 0,
+                "y": 288,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 19,
+                "w": 55,
+                "h": 61,
+                "count": 2112,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 96,
+                "y": 288,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 19,
+                "y": 20,
+                "w": 57,
+                "h": 60,
+                "count": 2116,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 192,
+                "y": 288,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/grindylow/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 19,
+                "y": 18,
+                "w": 57,
+                "h": 62,
+                "count": 2154,
                 "edge": false
               },
               "atlasRect": {
@@ -1876,10 +1876,10 @@
               "pivotY": 80,
               "bounds": {
                 "x": 20,
-                "y": 15,
+                "y": 18,
                 "w": 56,
-                "h": 65,
-                "count": 1812,
+                "h": 62,
+                "count": 2197,
                 "edge": false
               },
               "atlasRect": {
@@ -1896,11 +1896,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 21,
+                "x": 20,
                 "y": 18,
-                "w": 53,
+                "w": 56,
                 "h": 62,
-                "count": 1735,
+                "count": 2165,
                 "edge": false
               },
               "atlasRect": {
@@ -1917,11 +1917,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 19,
+                "x": 20,
                 "y": 18,
-                "w": 58,
+                "w": 55,
                 "h": 62,
-                "count": 1734,
+                "count": 2124,
                 "edge": false
               },
               "atlasRect": {
@@ -1938,11 +1938,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 17,
-                "y": 10,
-                "w": 61,
-                "h": 70,
-                "count": 2027,
+                "x": 18,
+                "y": 18,
+                "w": 58,
+                "h": 62,
+                "count": 2225,
                 "edge": false
               },
               "atlasRect": {
@@ -1958,8 +1958,9 @@
       "refresh": {
         "id": "grindylow",
         "master": "creature-motion-assets/masters/refresh-20261108/grindylow.png",
-        "sha256": "3686ccb144c442c748de5be67f7da5bbffe9bdfd14119fba1d410a955fb94bcf",
-        "prompt": "Production fantasy pixel-art GAME SPRITE ATLAS: a small magical aquatic grindylow, olive jade green water demon with a horned round head, long slender grasping fingers, expressive mischievous face, sinuous trailing aquatic limbs, subtle teal highlights, creature fully visible above no water. Style reference attached: match the existing Kneazle's fine pixel clusters, dark aubergine outlines, rich colors and exquisite crafted detail. NOT smooth painting, NOT flat cartoon. TRUE TRANSPARENT background, clean alpha edges without colored matte. EXACTLY 4 columns x 5 rows of isolated sprites in equal cells on 4:5 canvas. Each adult fits within 70% cell width and 65% cell height, centered horizontally, feet baseline 83% down EACH cell. All face RIGHT 3/4 side view, slight overhead perspective. Row1: four growth ages tiny baby, juvenile, adolescent, adult. Row2: four adult idle breathing poses, subtle changes. Row3: four adult playful action poses anticipation/action/landing/recovery. Row4: four adult eat poses lean down/bite/chew/head up, tiny food. Row5: four adult care poses alert/happy/relaxed/proud. Same adult size rows2-5. No text, labels, grid, border, shadows or scenery. Entire limbs, tail, flames contained in each equal cell. Charming beautiful detailed character, polished pixel art with high silhouette readability.\nCorrection: Correct creature anatomy in EVERY one of the 20 poses: Grindylow has TWO thin hind LEGS and TWO thin ARMS ending in very long spindly grasping fingers, a small round horned head, green body. REMOVE ALL octopus tentacles, long curling tails, giant ear fins, feather fins. It is a creepy cute horned freshwater demon, not an octopus or dragon. Keep same beautiful olive/jade rendering, expressive face and 4x5 grid. All face right.",
+        "sha256": "3dca4fe77a6d9beffc88d145fcfe848e7f02624217628808d3f9facfff1aa576",
+        "prompt": "Use the image generation tool. Production sprite atlas for the cosy wizarding garden game Hagrid Farm. Attached images: image 1 = my first draft of this creature: keep its grid, cell order, poses and cute mood, but REDESIGN the character because it looks like a baby COW. Image 2 = its finished pond friend: match exactly its pixel art style, outline thickness, head size, eye style, shading and adult sprite size.\n\nCHARACTER: «Thủy quái», a baby-faced grindylow, a tiny mischievous freshwater imp. It must read at once as a WATER IMP, never as a cow, calf, goat, frog, dragon or goblin.\n- Very big round head like a dumpling, half of the whole height, FLAT baby face, no snout and no muzzle patch, only a tiny nose dot.\n- Huge round glossy dark eyes with one big white highlight each, pink blush on the cheeks, wide cheeky smile with exactly ONE tiny snaggle tooth.\n- TWO very small smooth rounded horn nubs, soft coral-cream, set wide apart on top of the head, like two little candy drops, NOT curved, NOT bull horns.\n- Instead of cow ears: on each side of the head one small FAN-SHAPED FISH FIN in bright teal with two darker rays, pointing up and out.\n- One little wavy sprig of dark green water weed with two leaves growing on top of the head between the horns.\n- Skin fresh aqua mint green (#2F7F73 #55B79B #9BE0BE), clearly bluer and lighter than grass, pale cream round belly.\n- Body: small, chubby, UPRIGHT. It SITS or stands on two short legs like a toddler, never on all fours. Two short arms ending in big webbed hands with three long soft fingers and teal tips. Round webbed feet. A tiny rounded tadpole tail peeking out behind.\n- NO claws, NO scales, NO wrinkles, NO ribs, NO angry brows, NO clothes.\n\nGRID: EXACTLY 4 columns x 5 rows, 20 isolated poses in equal cells, portrait canvas 4:5. Each adult fits inside 70% of the cell width and 65% of the cell height, centred, feet on one baseline 83% down EVERY cell. All face RIGHT in three-quarter view so BOTH eyes are visible. Adult size identical in rows 2 to 5.\nRow 1: four ages: tiny baby, toddler, youngster, adult (only bigger each time).\nRow 2: adult idle: rest with hands on belly, breathe in, BLINK with eyes closed, settle.\nRow 3: adult playing: crouch ready to jump, happy jump with both webbed hands up, landing, standing proud waving one hand.\nRow 4: adult eating a small silver fish held in both hands: looks at the fish, bites it, chews with full cheeks, content with closed eyes. The fish TOUCHES its hands or mouth.\nRow 5: adult being petted: looks up curious, laughs with closed eyes, melts with closed eyes, beams proudly.\n\nOUTPUT: fully TRANSPARENT background, clean hard alpha edges, no matte or halo, no cast shadow, no ground, no water, no text, no labels, no grid lines, no border, no loose sparkles or hearts. Wide clear gaps between all cells. Same character, colours and proportions in all 20 cells.",
+        "redrawn": "2027-01-02",
         "tool": "built-in image_gen",
         "leftView": "offline horizontal mirror of authored right poses"
       }
@@ -7909,22 +7910,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 34,
-              "y": 55,
-              "w": 28,
-              "h": 25,
-              "count": 489,
+              "x": 33,
+              "y": 48,
+              "w": 31,
+              "h": 32,
+              "count": 828,
               "edge": false
             },
-            "sha256": "b8466be87b35e8ac24e29f3d8d216f72ee145fb98c20a3d741a664b817346681",
+            "sha256": "78d9fa6bd030c9a1de7f7f4626323b2c87b0c35a2751dc77d894aa4e6676a071",
             "clip": "growth",
             "sourceRect": {
-              "x": 107,
-              "y": 159,
-              "w": 90,
-              "h": 80
+              "x": 104,
+              "y": 156,
+              "w": 105,
+              "h": 107
             },
-            "scale": 0.31
+            "scale": 0.29523809523809524
           },
           {
             "file": "native/kappa/right-growth-02.png",
@@ -7933,22 +7934,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 30,
-              "y": 44,
-              "w": 37,
-              "h": 36,
-              "count": 889,
+              "x": 28,
+              "y": 39,
+              "w": 40,
+              "h": 41,
+              "count": 1353,
               "edge": false
             },
-            "sha256": "a341e1c26b04fab8217efe1e91fce91166a92ca0d8a0b7b672b30ace33da6856",
+            "sha256": "b98070a74cfa00af9f3eecce99b1ec6d9eba69af803f05095937e1fb2881c301",
             "clip": "growth",
             "sourceRect": {
-              "x": 380,
-              "y": 123,
-              "w": 119,
-              "h": 115
+              "x": 352,
+              "y": 124,
+              "w": 136,
+              "h": 138
             },
-            "scale": 0.31
+            "scale": 0.29523809523809524
           },
           {
             "file": "native/kappa/right-growth-03.png",
@@ -7957,22 +7958,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 25,
-              "y": 33,
-              "w": 47,
-              "h": 47,
-              "count": 1363,
+              "x": 24,
+              "y": 28,
+              "w": 48,
+              "h": 52,
+              "count": 2022,
               "edge": false
             },
-            "sha256": "9fee2d737fe757817bfdf42aa2ea83a28935368e050feb77b764542c09937117",
+            "sha256": "a83a01717240d34e70f4043bddb946d4f628950ce4a82960b36e5fa2fa9c8d5c",
             "clip": "growth",
             "sourceRect": {
-              "x": 641,
-              "y": 89,
-              "w": 150,
-              "h": 152
+              "x": 610,
+              "y": 86,
+              "w": 163,
+              "h": 176
             },
-            "scale": 0.31
+            "scale": 0.29523809523809524
           },
           {
             "file": "native/kappa/right-growth-04.png",
@@ -7981,22 +7982,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 22,
+              "x": 20,
               "y": 18,
-              "w": 53,
+              "w": 57,
               "h": 62,
-              "count": 2106,
+              "count": 2839,
               "edge": false
             },
-            "sha256": "d53567fed9b6c763342b656f69a3952a1d279abda25ef2cbefde41fc3071327a",
+            "sha256": "8639e9fe04b2f99a92e75e146c530fb7f55ce7b41136ce7f9e3a13e5023f7b80",
             "clip": "growth",
             "sourceRect": {
-              "x": 912,
-              "y": 42,
-              "w": 171,
-              "h": 200
+              "x": 874,
+              "y": 54,
+              "w": 192,
+              "h": 210
             },
-            "scale": 0.31
+            "scale": 0.29523809523809524
           },
           {
             "file": "native/kappa/right-idle-01.png",
@@ -8005,22 +8006,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 23,
-              "y": 15,
-              "w": 50,
-              "h": 65,
-              "count": 2058,
+              "x": 20,
+              "y": 17,
+              "w": 57,
+              "h": 63,
+              "count": 2814,
               "edge": false
             },
-            "sha256": "764e7ccbaf459385946ab69b198be95fbd446d5d624bc30e5f6c23def79bb70e",
+            "sha256": "0ba9b8ca8c7be0a28be2c9fda0564b1b6624c0779f6065df1aa3b3f5200e9113",
             "clip": "idle",
             "sourceRect": {
-              "x": 74,
-              "y": 310,
-              "w": 159,
-              "h": 209
+              "x": 56,
+              "y": 323,
+              "w": 186,
+              "h": 208
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-idle-02.png",
@@ -8029,22 +8030,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 25,
-              "y": 13,
-              "w": 48,
-              "h": 67,
-              "count": 2068,
+              "x": 20,
+              "y": 16,
+              "w": 56,
+              "h": 64,
+              "count": 2851,
               "edge": false
             },
-            "sha256": "926e49ef58cfdddc2e4e400d6fa943b4f4f22103df9e68e780cc3f1ddf7981f9",
+            "sha256": "57e22a8cd96843822d0e8ba3b4e5f0ff8ace7459f705905cd1f1a6c7f3d4983a",
             "clip": "idle",
             "sourceRect": {
-              "x": 352,
-              "y": 305,
-              "w": 152,
-              "h": 214
+              "x": 330,
+              "y": 321,
+              "w": 185,
+              "h": 210
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-idle-03.png",
@@ -8053,22 +8054,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 24,
+              "x": 20,
               "y": 17,
-              "w": 49,
+              "w": 57,
               "h": 63,
-              "count": 2016,
+              "count": 2801,
               "edge": false
             },
-            "sha256": "6aae2b0f2b03142e28a64673bc3d838321667346b00e4fa1e95e8eba25b1077b",
+            "sha256": "bac456a09f8b674d6b3b9ede54618ab72bdabc3eed454883e0a5591f3c4ef6b3",
             "clip": "idle",
             "sourceRect": {
-              "x": 633,
-              "y": 316,
-              "w": 157,
-              "h": 203
+              "x": 602,
+              "y": 323,
+              "w": 188,
+              "h": 208
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-idle-04.png",
@@ -8077,22 +8078,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 24,
-              "y": 14,
-              "w": 49,
-              "h": 66,
-              "count": 2042,
+              "x": 20,
+              "y": 17,
+              "w": 57,
+              "h": 63,
+              "count": 2832,
               "edge": false
             },
-            "sha256": "561aab7b13cbb653f03aef6fc0a00a5f272d12cbb0ee578162a8dd9fed08a886",
+            "sha256": "1e4c53d79bb7639120a57116cdafcaf78853b6e9daa5c051c4343672349da2a7",
             "clip": "idle",
             "sourceRect": {
-              "x": 915,
-              "y": 309,
-              "w": 156,
-              "h": 210
+              "x": 878,
+              "y": 323,
+              "w": 187,
+              "h": 208
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-action-01.png",
@@ -8101,22 +8102,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
-              "y": 28,
-              "w": 54,
-              "h": 52,
-              "count": 1844,
+              "x": 18,
+              "y": 23,
+              "w": 61,
+              "h": 57,
+              "count": 2648,
               "edge": false
             },
-            "sha256": "7b703ab3bf2416720deb849b20b717de177fd6c49013df7a423ae6dcd05197b6",
+            "sha256": "6c4ed0a1cdbb39ff58a67ece50929064bcc58876150004b507c2a926fe63316a",
             "clip": "action",
             "sourceRect": {
-              "x": 64,
-              "y": 616,
-              "w": 174,
-              "h": 167
+              "x": 48,
+              "y": 613,
+              "w": 200,
+              "h": 188
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-action-02.png",
@@ -8126,21 +8127,21 @@
             "pivotY": 80,
             "bounds": {
               "x": 19,
-              "y": 19,
-              "w": 56,
-              "h": 61,
-              "count": 1949,
+              "y": 17,
+              "w": 59,
+              "h": 63,
+              "count": 2721,
               "edge": false
             },
-            "sha256": "abd554179dbe05c7891f339799d2fd0f26baea857556b694aea462d21a0938c7",
+            "sha256": "4f4b67351efb252b9c8efd39d75df8377ca4bdb83af4ec1a1ff4d0e28543a319",
             "clip": "action",
             "sourceRect": {
-              "x": 334,
-              "y": 570,
-              "w": 178,
-              "h": 196
+              "x": 331,
+              "y": 578,
+              "w": 192,
+              "h": 208
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-action-03.png",
@@ -8149,22 +8150,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
-              "y": 23,
-              "w": 56,
-              "h": 57,
-              "count": 1952,
+              "x": 17,
+              "y": 27,
+              "w": 63,
+              "h": 53,
+              "count": 2549,
               "edge": false
             },
-            "sha256": "1f9c13390cd4f9e2bbb2c334c1ac9419b3b59dced3fd50303b07bdff072ef914",
+            "sha256": "3745b7cc2a155175a01b15a6ef15458137050b5624ecdb3ecbde31f9f31e0a17",
             "clip": "action",
             "sourceRect": {
-              "x": 634,
-              "y": 603,
-              "w": 178,
-              "h": 181
+              "x": 596,
+              "y": 627,
+              "w": 206,
+              "h": 174
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-action-04.png",
@@ -8173,22 +8174,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 24,
-              "y": 17,
-              "w": 48,
-              "h": 63,
-              "count": 1950,
+              "x": 20,
+              "y": 13,
+              "w": 57,
+              "h": 67,
+              "count": 2970,
               "edge": false
             },
-            "sha256": "4895ff2ebaf9ceed1039d80d911a6a89c667109059973c07e1276002bec4955b",
+            "sha256": "522814bb740f9a5a5774c4a0ab3e23519ab3f8504f6e13bccda8f3f6cc190247",
             "clip": "action",
             "sourceRect": {
-              "x": 915,
-              "y": 583,
-              "w": 155,
-              "h": 201
+              "x": 878,
+              "y": 582,
+              "w": 187,
+              "h": 219
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-eat-01.png",
@@ -8197,22 +8198,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
-              "y": 32,
-              "w": 62,
-              "h": 48,
-              "count": 2039,
+              "x": 15,
+              "y": 26,
+              "w": 66,
+              "h": 54,
+              "count": 2782,
               "edge": false
             },
-            "sha256": "2ee15e30e737e19c36bff051a21bfea4d1bc0bb22a253d5ffadb8282733d44fc",
+            "sha256": "3f598b1474b539db7c47003726e53fad9360ade438bf33fa98a706a9a5607284",
             "clip": "eat",
             "sourceRect": {
-              "x": 53,
-              "y": 884,
-              "w": 198,
-              "h": 152
+              "x": 37,
+              "y": 876,
+              "w": 217,
+              "h": 176
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-eat-02.png",
@@ -8221,22 +8222,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
-              "y": 36,
-              "w": 55,
-              "h": 44,
-              "count": 1782,
+              "x": 17,
+              "y": 26,
+              "w": 63,
+              "h": 54,
+              "count": 2668,
               "edge": false
             },
-            "sha256": "01e997f2306a79c7f475140f18a3d2f14a9fd2abd6143a9bb069329059d95ab2",
+            "sha256": "9f89b7e4f2264e9266c93e57595af610e09afac5f9f374c28ac25bbc0fff30a4",
             "clip": "eat",
             "sourceRect": {
-              "x": 341,
-              "y": 893,
-              "w": 176,
-              "h": 140
+              "x": 316,
+              "y": 874,
+              "w": 207,
+              "h": 178
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-eat-03.png",
@@ -8245,22 +8246,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 22,
-              "y": 27,
-              "w": 53,
-              "h": 53,
-              "count": 1905,
+              "x": 18,
+              "y": 24,
+              "w": 60,
+              "h": 56,
+              "count": 2656,
               "edge": false
             },
-            "sha256": "2290acf805b2b45bcf1ed12e85497f7a09cd4204ae006fe9783e406d1698525a",
+            "sha256": "230daccde7ff7b0e28718db1baedf72d4606c059b77da7254c9fa83f29bd7b4b",
             "clip": "eat",
             "sourceRect": {
-              "x": 618,
-              "y": 867,
-              "w": 170,
-              "h": 169
+              "x": 589,
+              "y": 868,
+              "w": 197,
+              "h": 184
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-eat-04.png",
@@ -8269,22 +8270,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 24,
-              "y": 19,
-              "w": 48,
-              "h": 61,
-              "count": 1932,
+              "x": 20,
+              "y": 18,
+              "w": 58,
+              "h": 62,
+              "count": 2806,
               "edge": false
             },
-            "sha256": "6f237eb3fdfbd831b044f2ccba127593ea8e46dd34a78c986aac04ae91f4b845",
+            "sha256": "82650d2ca4b2285b6e41371a6bbfad7acbf8b4dac7b77e577050dfa59ec53ae8",
             "clip": "eat",
             "sourceRect": {
-              "x": 914,
-              "y": 838,
-              "w": 155,
-              "h": 196
+              "x": 878,
+              "y": 851,
+              "w": 189,
+              "h": 202
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-care-01.png",
@@ -8293,22 +8294,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 24,
-              "y": 17,
-              "w": 48,
-              "h": 63,
-              "count": 2013,
+              "x": 21,
+              "y": 19,
+              "w": 54,
+              "h": 61,
+              "count": 2668,
               "edge": false
             },
-            "sha256": "20c3ff6cbb401b943b7990ac344479698dc469f30942c6b848a49d0ca04c61eb",
+            "sha256": "23d89d4a58f0bdaf167c288c14a56e7b6c78955ead06fc820b385b361f4a6e0d",
             "clip": "care",
             "sourceRect": {
-              "x": 67,
-              "y": 1121,
-              "w": 154,
+              "x": 56,
+              "y": 1116,
+              "w": 178,
               "h": 200
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-care-02.png",
@@ -8317,22 +8318,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 23,
+              "x": 21,
               "y": 18,
-              "w": 51,
+              "w": 56,
               "h": 62,
-              "count": 2032,
+              "count": 2749,
               "edge": false
             },
-            "sha256": "57f68933b934dd4598627f0ab1ffc6ba294a21587f441f7fa987a12827813bdc",
+            "sha256": "a904d9b508a52fb6d0d5f12e52063b79a8f56bbb2f5ca4e63b0a065c8d752912",
             "clip": "care",
             "sourceRect": {
-              "x": 348,
-              "y": 1122,
-              "w": 163,
-              "h": 199
+              "x": 330,
+              "y": 1113,
+              "w": 182,
+              "h": 204
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-care-03.png",
@@ -8341,22 +8342,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 23,
-              "y": 20,
-              "w": 50,
-              "h": 60,
-              "count": 1937,
+              "x": 20,
+              "y": 19,
+              "w": 56,
+              "h": 61,
+              "count": 2739,
               "edge": false
             },
-            "sha256": "f3acfd896810a4aec78a333567590eeab9640485d05a0d213de6b0fd5df71e68",
+            "sha256": "1f93343480e5085cdc6e7cfe04de83da99c8945167fe60108bf8064edf2acc3b",
             "clip": "care",
             "sourceRect": {
-              "x": 627,
-              "y": 1129,
-              "w": 160,
-              "h": 193
+              "x": 603,
+              "y": 1117,
+              "w": 183,
+              "h": 200
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/right-care-04.png",
@@ -8365,22 +8366,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 26,
-              "y": 12,
-              "w": 45,
-              "h": 68,
-              "count": 2178,
+              "x": 20,
+              "y": 16,
+              "w": 57,
+              "h": 64,
+              "count": 2891,
               "edge": false
             },
-            "sha256": "4f8460e053dbcad052819a818157d5e4d30393e1d5a68544e918225752a695b1",
+            "sha256": "8a20b59342172356aaf5472236ea56bf2527f3fb6124f6323ec7ed3eb0a5aeb3",
             "clip": "care",
             "sourceRect": {
-              "x": 913,
-              "y": 1105,
-              "w": 143,
-              "h": 217
+              "x": 874,
+              "y": 1108,
+              "w": 187,
+              "h": 209
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           }
         ],
         "left": [
@@ -8391,22 +8392,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 34,
-              "y": 55,
-              "w": 28,
-              "h": 25,
-              "count": 489,
+              "x": 32,
+              "y": 48,
+              "w": 31,
+              "h": 32,
+              "count": 828,
               "edge": false
             },
-            "sha256": "2b8eade7133832488634497a6bb7745c748631b55ede4364a8466d62fc4097d2",
+            "sha256": "95eaf518d2efaa7e38da96183c028de4c7c5311a377ee2e61e06634484a0ea17",
             "clip": "growth",
             "sourceRect": {
-              "x": 107,
-              "y": 159,
-              "w": 90,
-              "h": 80
+              "x": 104,
+              "y": 156,
+              "w": 105,
+              "h": 107
             },
-            "scale": 0.31
+            "scale": 0.29523809523809524
           },
           {
             "file": "native/kappa/left-growth-02.png",
@@ -8415,22 +8416,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 29,
-              "y": 44,
-              "w": 37,
-              "h": 36,
-              "count": 889,
+              "x": 28,
+              "y": 39,
+              "w": 40,
+              "h": 41,
+              "count": 1353,
               "edge": false
             },
-            "sha256": "99d1a057638547fcf8d810a6015ade022a2c3ac60c1208e2320116e40303417f",
+            "sha256": "1b60cd26203df8d2aa65b1e88bf7603a3ceb38c36d56ba82768e4824f01ed987",
             "clip": "growth",
             "sourceRect": {
-              "x": 380,
-              "y": 123,
-              "w": 119,
-              "h": 115
+              "x": 352,
+              "y": 124,
+              "w": 136,
+              "h": 138
             },
-            "scale": 0.31
+            "scale": 0.29523809523809524
           },
           {
             "file": "native/kappa/left-growth-03.png",
@@ -8440,21 +8441,21 @@
             "pivotY": 80,
             "bounds": {
               "x": 24,
-              "y": 33,
-              "w": 47,
-              "h": 47,
-              "count": 1363,
+              "y": 28,
+              "w": 48,
+              "h": 52,
+              "count": 2022,
               "edge": false
             },
-            "sha256": "ef6af401450648477d7120b5231f5d036432b9ca881afee5dc9b621c553d73e6",
+            "sha256": "bb77da01c0e5c2f578b4ef2b8b04a7e0403f870fa2e50f43b670f1268d930fae",
             "clip": "growth",
             "sourceRect": {
-              "x": 641,
-              "y": 89,
-              "w": 150,
-              "h": 152
+              "x": 610,
+              "y": 86,
+              "w": 163,
+              "h": 176
             },
-            "scale": 0.31
+            "scale": 0.29523809523809524
           },
           {
             "file": "native/kappa/left-growth-04.png",
@@ -8463,22 +8464,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
+              "x": 19,
               "y": 18,
-              "w": 53,
+              "w": 57,
               "h": 62,
-              "count": 2106,
+              "count": 2839,
               "edge": false
             },
-            "sha256": "dfe4a715a4ac6f5d3765ef5c1ca7e9874920fa138b909f6eed44d3b1fad32ff3",
+            "sha256": "df65d3e01d5a8089e20937a5833bfee77f6b611653419a1fba19e84095ab4c87",
             "clip": "growth",
             "sourceRect": {
-              "x": 912,
-              "y": 42,
-              "w": 171,
-              "h": 200
+              "x": 874,
+              "y": 54,
+              "w": 192,
+              "h": 210
             },
-            "scale": 0.31
+            "scale": 0.29523809523809524
           },
           {
             "file": "native/kappa/left-idle-01.png",
@@ -8487,22 +8488,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 23,
-              "y": 15,
-              "w": 50,
-              "h": 65,
-              "count": 2058,
+              "x": 19,
+              "y": 17,
+              "w": 57,
+              "h": 63,
+              "count": 2814,
               "edge": false
             },
-            "sha256": "2fc459eae34c20c228f4d7aeee15961b82267add444a75399c3fd7e05266d1c0",
+            "sha256": "fbd1343d843fdafaad442e362f9a75a13e738a397b99f2cceb8d5b0a171dcef3",
             "clip": "idle",
             "sourceRect": {
-              "x": 74,
-              "y": 310,
-              "w": 159,
-              "h": 209
+              "x": 56,
+              "y": 323,
+              "w": 186,
+              "h": 208
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-idle-02.png",
@@ -8511,22 +8512,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 23,
-              "y": 13,
-              "w": 48,
-              "h": 67,
-              "count": 2068,
+              "x": 20,
+              "y": 16,
+              "w": 56,
+              "h": 64,
+              "count": 2851,
               "edge": false
             },
-            "sha256": "20584c89d2d3bee67ee6c3ce34e98d831eb5e64cc2ce641dc5f18523c7e10e0c",
+            "sha256": "1654f2dc7395992f95356f56b9e78850ad413aae0b6199bd8e54737d71df8c33",
             "clip": "idle",
             "sourceRect": {
-              "x": 352,
-              "y": 305,
-              "w": 152,
-              "h": 214
+              "x": 330,
+              "y": 321,
+              "w": 185,
+              "h": 210
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-idle-03.png",
@@ -8535,22 +8536,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 23,
+              "x": 19,
               "y": 17,
-              "w": 49,
+              "w": 57,
               "h": 63,
-              "count": 2016,
+              "count": 2801,
               "edge": false
             },
-            "sha256": "4137664f0c6aa997f8eceab60a5709a2431309ad90b133b2621bf6db3eb45218",
+            "sha256": "725cc5490e6f7b48a28b926f62662b1b2f8222c9929b1036a07088791e40d047",
             "clip": "idle",
             "sourceRect": {
-              "x": 633,
-              "y": 316,
-              "w": 157,
-              "h": 203
+              "x": 602,
+              "y": 323,
+              "w": 188,
+              "h": 208
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-idle-04.png",
@@ -8559,22 +8560,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 23,
-              "y": 14,
-              "w": 49,
-              "h": 66,
-              "count": 2042,
+              "x": 19,
+              "y": 17,
+              "w": 57,
+              "h": 63,
+              "count": 2832,
               "edge": false
             },
-            "sha256": "6c4b381cd0f3c9a02514675f300ff542c89fbbb06ef7af39049464e86e580ca2",
+            "sha256": "b9ca533d4aa00762a3309619829222e731b53481aa0776a65edf18965ec5aaa8",
             "clip": "idle",
             "sourceRect": {
-              "x": 915,
-              "y": 309,
-              "w": 156,
-              "h": 210
+              "x": 878,
+              "y": 323,
+              "w": 187,
+              "h": 208
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-action-01.png",
@@ -8583,22 +8584,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
-              "y": 28,
-              "w": 54,
-              "h": 52,
-              "count": 1844,
+              "x": 17,
+              "y": 23,
+              "w": 61,
+              "h": 57,
+              "count": 2648,
               "edge": false
             },
-            "sha256": "08a664208848c260b665c0e99b58feefb8e90fdf4b005093c5b32a6710c9e97c",
+            "sha256": "5bd39b7d093d1287d400140e3e6f8ae1adfe30f38c7d67545845eba59922a4b1",
             "clip": "action",
             "sourceRect": {
-              "x": 64,
-              "y": 616,
-              "w": 174,
-              "h": 167
+              "x": 48,
+              "y": 613,
+              "w": 200,
+              "h": 188
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-action-02.png",
@@ -8607,22 +8608,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
-              "y": 19,
-              "w": 56,
-              "h": 61,
-              "count": 1949,
+              "x": 18,
+              "y": 17,
+              "w": 59,
+              "h": 63,
+              "count": 2721,
               "edge": false
             },
-            "sha256": "606f2ddb1d3f319f6584659a248bb2b0334ee7fc7079f478fa004780f399c792",
+            "sha256": "bd4058ad13c667b9ae19a10690e49542f4a6124a5f8183b8b892fef8e4bb00bb",
             "clip": "action",
             "sourceRect": {
-              "x": 334,
-              "y": 570,
-              "w": 178,
-              "h": 196
+              "x": 331,
+              "y": 578,
+              "w": 192,
+              "h": 208
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-action-03.png",
@@ -8631,22 +8632,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 19,
-              "y": 23,
-              "w": 56,
-              "h": 57,
-              "count": 1952,
+              "x": 16,
+              "y": 27,
+              "w": 63,
+              "h": 53,
+              "count": 2549,
               "edge": false
             },
-            "sha256": "0a13f17626c909369958decda004633429f2f831af765fad46e3c5ed7839ccb4",
+            "sha256": "b53babf0919285e587f4539023db612b5237675567fb5913a4500b1c785e2530",
             "clip": "action",
             "sourceRect": {
-              "x": 634,
-              "y": 603,
-              "w": 178,
-              "h": 181
+              "x": 596,
+              "y": 627,
+              "w": 206,
+              "h": 174
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-action-04.png",
@@ -8655,22 +8656,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 24,
-              "y": 17,
-              "w": 48,
-              "h": 63,
-              "count": 1950,
+              "x": 19,
+              "y": 13,
+              "w": 57,
+              "h": 67,
+              "count": 2970,
               "edge": false
             },
-            "sha256": "2bbfc480574c56b394cae28488c03d99df46866d3b0050ee55f6a24d88925d8e",
+            "sha256": "912395e927c908bafe1db405cc2dcfc41bfc5b88a6f99ab6bc945cd76af0583f",
             "clip": "action",
             "sourceRect": {
-              "x": 915,
-              "y": 583,
-              "w": 155,
-              "h": 201
+              "x": 878,
+              "y": 582,
+              "w": 187,
+              "h": 219
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-eat-01.png",
@@ -8679,22 +8680,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 13,
-              "y": 32,
-              "w": 62,
-              "h": 48,
-              "count": 2039,
+              "x": 15,
+              "y": 26,
+              "w": 66,
+              "h": 54,
+              "count": 2782,
               "edge": false
             },
-            "sha256": "82151061da9c049fc6ae25f675eb47e14ab83e4fa4ab839e7478f9996f6116ca",
+            "sha256": "3e4095eb7cf3b42ce818ae8500e5fa3093a20901dd0e8795fc427e9b3ddaa398",
             "clip": "eat",
             "sourceRect": {
-              "x": 53,
-              "y": 884,
-              "w": 198,
-              "h": 152
+              "x": 37,
+              "y": 876,
+              "w": 217,
+              "h": 176
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-eat-02.png",
@@ -8703,22 +8704,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 20,
-              "y": 36,
-              "w": 55,
-              "h": 44,
-              "count": 1782,
+              "x": 16,
+              "y": 26,
+              "w": 63,
+              "h": 54,
+              "count": 2668,
               "edge": false
             },
-            "sha256": "6f8a49ea017cafd814174998f4dcc1a3a1aa3cff6f5470f86c3275ca74e287a9",
+            "sha256": "5bf36d25afff6c0166d2b570fb423d11d58fc00c9fc871de053088d819ed5629",
             "clip": "eat",
             "sourceRect": {
-              "x": 341,
-              "y": 893,
-              "w": 176,
-              "h": 140
+              "x": 316,
+              "y": 874,
+              "w": 207,
+              "h": 178
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-eat-03.png",
@@ -8727,22 +8728,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 21,
-              "y": 27,
-              "w": 53,
-              "h": 53,
-              "count": 1905,
+              "x": 18,
+              "y": 24,
+              "w": 60,
+              "h": 56,
+              "count": 2656,
               "edge": false
             },
-            "sha256": "530056e9defb825edb9a24278c2e5f36878b1392bfb564dfdc1d8a5f0983200b",
+            "sha256": "c9827747f21e9ddf7e421e32952633d919e53dee61e29738a44452af3fbce88b",
             "clip": "eat",
             "sourceRect": {
-              "x": 618,
-              "y": 867,
-              "w": 170,
-              "h": 169
+              "x": 589,
+              "y": 868,
+              "w": 197,
+              "h": 184
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-eat-04.png",
@@ -8751,22 +8752,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 24,
-              "y": 19,
-              "w": 48,
-              "h": 61,
-              "count": 1932,
+              "x": 18,
+              "y": 18,
+              "w": 58,
+              "h": 62,
+              "count": 2806,
               "edge": false
             },
-            "sha256": "03b27f46c663111f67cd56b40fd0c40af0ca8ba7b65f24c375282c03a4e1a091",
+            "sha256": "307b2932a5b73e3a1fcf7d597e13d10ab645c5a296eb1ec25c2e53a7acd02b83",
             "clip": "eat",
             "sourceRect": {
-              "x": 914,
-              "y": 838,
-              "w": 155,
-              "h": 196
+              "x": 878,
+              "y": 851,
+              "w": 189,
+              "h": 202
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-care-01.png",
@@ -8775,22 +8776,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 24,
-              "y": 17,
-              "w": 48,
-              "h": 63,
-              "count": 2013,
+              "x": 21,
+              "y": 19,
+              "w": 54,
+              "h": 61,
+              "count": 2668,
               "edge": false
             },
-            "sha256": "0bfde9153e070949aafc0211c5d2fb090128697c689ea14f2748ad777cd80e77",
+            "sha256": "019b1450b3842c9d1beb807faf773b0803ab0e5746b4eb6036313eb7c7612ca9",
             "clip": "care",
             "sourceRect": {
-              "x": 67,
-              "y": 1121,
-              "w": 154,
+              "x": 56,
+              "y": 1116,
+              "w": 178,
               "h": 200
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-care-02.png",
@@ -8799,22 +8800,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 22,
+              "x": 19,
               "y": 18,
-              "w": 51,
+              "w": 56,
               "h": 62,
-              "count": 2032,
+              "count": 2749,
               "edge": false
             },
-            "sha256": "a73fa0930795f6667604785bb7faba78b740d565ee2a03ab47681957f096fb2d",
+            "sha256": "66cba886fd9a0b8fb78f8297e6a37821493c0f2244317eac5d47559566bad718",
             "clip": "care",
             "sourceRect": {
-              "x": 348,
-              "y": 1122,
-              "w": 163,
-              "h": 199
+              "x": 330,
+              "y": 1113,
+              "w": 182,
+              "h": 204
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-care-03.png",
@@ -8823,22 +8824,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 23,
-              "y": 20,
-              "w": 50,
-              "h": 60,
-              "count": 1937,
+              "x": 20,
+              "y": 19,
+              "w": 56,
+              "h": 61,
+              "count": 2739,
               "edge": false
             },
-            "sha256": "cf6fccbf4f85664cc21ec5049c4e928fb82b3932609ff5b888a6ff8ff27aeaff",
+            "sha256": "799e441cec34f712526379d9ace7e5c0fa2dd29f320ebbe59ce6215767e02f28",
             "clip": "care",
             "sourceRect": {
-              "x": 627,
-              "y": 1129,
-              "w": 160,
-              "h": 193
+              "x": 603,
+              "y": 1117,
+              "w": 183,
+              "h": 200
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           },
           {
             "file": "native/kappa/left-care-04.png",
@@ -8847,22 +8848,22 @@
             "pivotX": 48,
             "pivotY": 80,
             "bounds": {
-              "x": 25,
-              "y": 12,
-              "w": 45,
-              "h": 68,
-              "count": 2178,
+              "x": 19,
+              "y": 16,
+              "w": 57,
+              "h": 64,
+              "count": 2891,
               "edge": false
             },
-            "sha256": "3ffbf54845dd493a2a1a751412aac3c038324190eb12c232495ca6ec3fbd99c0",
+            "sha256": "7e79bd1b15029b1333efdb94eb4fed42a306216daaa36bb2a2c7fa89f2040021",
             "clip": "care",
             "sourceRect": {
-              "x": 913,
-              "y": 1105,
-              "w": 143,
-              "h": 217
+              "x": 874,
+              "y": 1108,
+              "w": 187,
+              "h": 209
             },
-            "scale": 0.31155778894472363
+            "scale": 0.30392156862745096
           }
         ]
       },
@@ -8946,7 +8947,7 @@
       "runtimeAtlases": {
         "right": {
           "file": "creature-motion-assets/native/kappa/right-atlas.png",
-          "sha256": "38bf5c07441846e2c3a476be1365e51a4dc1231e5510374e534de9649ef8acc4",
+          "sha256": "722b11c6ac72911d3aecf1e81938ecc0d8207029d6ba36153e4bf5437ee0cbe3",
           "width": 384,
           "height": 480,
           "frames": [
@@ -8957,11 +8958,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 34,
-                "y": 55,
-                "w": 28,
-                "h": 25,
-                "count": 489,
+                "x": 33,
+                "y": 48,
+                "w": 31,
+                "h": 32,
+                "count": 828,
                 "edge": false
               },
               "atlasRect": {
@@ -8978,11 +8979,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 30,
-                "y": 44,
-                "w": 37,
-                "h": 36,
-                "count": 889,
+                "x": 28,
+                "y": 39,
+                "w": 40,
+                "h": 41,
+                "count": 1353,
                 "edge": false
               },
               "atlasRect": {
@@ -8999,137 +9000,137 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 25,
-                "y": 33,
-                "w": 47,
-                "h": 47,
-                "count": 1363,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 192,
-                "y": 0,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 22,
-                "y": 18,
-                "w": 53,
-                "h": 62,
-                "count": 2106,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 288,
-                "y": 0,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 23,
-                "y": 15,
-                "w": 50,
-                "h": 65,
-                "count": 2058,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 0,
-                "y": 96,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 25,
-                "y": 13,
-                "w": 48,
-                "h": 67,
-                "count": 2068,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 96,
-                "y": 96,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
                 "x": 24,
-                "y": 17,
-                "w": 49,
-                "h": 63,
-                "count": 2016,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 192,
-                "y": 96,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 24,
-                "y": 14,
-                "w": 49,
-                "h": 66,
-                "count": 2042,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 288,
-                "y": 96,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 21,
                 "y": 28,
-                "w": 54,
+                "w": 48,
                 "h": 52,
-                "count": 1844,
+                "count": 2022,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 192,
+                "y": 0,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 18,
+                "w": 57,
+                "h": 62,
+                "count": 2839,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 288,
+                "y": 0,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 17,
+                "w": 57,
+                "h": 63,
+                "count": 2814,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 0,
+                "y": 96,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 16,
+                "w": 56,
+                "h": 64,
+                "count": 2851,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 96,
+                "y": 96,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 17,
+                "w": 57,
+                "h": 63,
+                "count": 2801,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 192,
+                "y": 96,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 17,
+                "w": 57,
+                "h": 63,
+                "count": 2832,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 288,
+                "y": 96,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 18,
+                "y": 23,
+                "w": 61,
+                "h": 57,
+                "count": 2648,
                 "edge": false
               },
               "atlasRect": {
@@ -9147,56 +9148,14 @@
               "pivotY": 80,
               "bounds": {
                 "x": 19,
-                "y": 19,
-                "w": 56,
-                "h": 61,
-                "count": 1949,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 96,
-                "y": 192,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 21,
-                "y": 23,
-                "w": 56,
-                "h": 57,
-                "count": 1952,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 192,
-                "y": 192,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 24,
                 "y": 17,
-                "w": 48,
+                "w": 59,
                 "h": 63,
-                "count": 1950,
+                "count": 2721,
                 "edge": false
               },
               "atlasRect": {
-                "x": 288,
+                "x": 96,
                 "y": 192,
                 "w": 96,
                 "h": 96
@@ -9209,53 +9168,95 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 21,
-                "y": 32,
-                "w": 62,
-                "h": 48,
-                "count": 2039,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 0,
-                "y": 288,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 21,
-                "y": 36,
-                "w": 55,
-                "h": 44,
-                "count": 1782,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 96,
-                "y": 288,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/right-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 22,
+                "x": 17,
                 "y": 27,
-                "w": 53,
+                "w": 63,
                 "h": 53,
-                "count": 1905,
+                "count": 2549,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 192,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 20,
+                "y": 13,
+                "w": 57,
+                "h": 67,
+                "count": 2970,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 288,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 15,
+                "y": 26,
+                "w": 66,
+                "h": 54,
+                "count": 2782,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 0,
+                "y": 288,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 17,
+                "y": 26,
+                "w": 63,
+                "h": 54,
+                "count": 2668,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 96,
+                "y": 288,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/right-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 18,
+                "y": 24,
+                "w": 60,
+                "h": 56,
+                "count": 2656,
                 "edge": false
               },
               "atlasRect": {
@@ -9272,11 +9273,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 24,
-                "y": 19,
-                "w": 48,
-                "h": 61,
-                "count": 1932,
+                "x": 20,
+                "y": 18,
+                "w": 58,
+                "h": 62,
+                "count": 2806,
                 "edge": false
               },
               "atlasRect": {
@@ -9293,11 +9294,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 24,
-                "y": 17,
-                "w": 48,
-                "h": 63,
-                "count": 2013,
+                "x": 21,
+                "y": 19,
+                "w": 54,
+                "h": 61,
+                "count": 2668,
                 "edge": false
               },
               "atlasRect": {
@@ -9314,11 +9315,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 23,
+                "x": 21,
                 "y": 18,
-                "w": 51,
+                "w": 56,
                 "h": 62,
-                "count": 2032,
+                "count": 2749,
                 "edge": false
               },
               "atlasRect": {
@@ -9335,11 +9336,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 23,
-                "y": 20,
-                "w": 50,
-                "h": 60,
-                "count": 1937,
+                "x": 20,
+                "y": 19,
+                "w": 56,
+                "h": 61,
+                "count": 2739,
                 "edge": false
               },
               "atlasRect": {
@@ -9356,11 +9357,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 26,
-                "y": 12,
-                "w": 45,
-                "h": 68,
-                "count": 2178,
+                "x": 20,
+                "y": 16,
+                "w": 57,
+                "h": 64,
+                "count": 2891,
                 "edge": false
               },
               "atlasRect": {
@@ -9374,7 +9375,7 @@
         },
         "left": {
           "file": "creature-motion-assets/native/kappa/left-atlas.png",
-          "sha256": "0c82ae834faac8eddb12260e4fb749952a6f6c4eeeb3b00b03e099c19e105715",
+          "sha256": "7114fc93ce84eb51596a5198cbc2acf305e4a2be9f67a90bd22a9615873ecf32",
           "width": 384,
           "height": 480,
           "frames": [
@@ -9385,11 +9386,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 34,
-                "y": 55,
-                "w": 28,
-                "h": 25,
-                "count": 489,
+                "x": 32,
+                "y": 48,
+                "w": 31,
+                "h": 32,
+                "count": 828,
                 "edge": false
               },
               "atlasRect": {
@@ -9406,11 +9407,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 29,
-                "y": 44,
-                "w": 37,
-                "h": 36,
-                "count": 889,
+                "x": 28,
+                "y": 39,
+                "w": 40,
+                "h": 41,
+                "count": 1353,
                 "edge": false
               },
               "atlasRect": {
@@ -9428,10 +9429,10 @@
               "pivotY": 80,
               "bounds": {
                 "x": 24,
-                "y": 33,
-                "w": 47,
-                "h": 47,
-                "count": 1363,
+                "y": 28,
+                "w": 48,
+                "h": 52,
+                "count": 2022,
                 "edge": false
               },
               "atlasRect": {
@@ -9448,11 +9449,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 21,
+                "x": 19,
                 "y": 18,
-                "w": 53,
+                "w": 57,
                 "h": 62,
-                "count": 2106,
+                "count": 2839,
                 "edge": false
               },
               "atlasRect": {
@@ -9469,11 +9470,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 23,
-                "y": 15,
-                "w": 50,
-                "h": 65,
-                "count": 2058,
+                "x": 19,
+                "y": 17,
+                "w": 57,
+                "h": 63,
+                "count": 2814,
                 "edge": false
               },
               "atlasRect": {
@@ -9490,11 +9491,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 23,
-                "y": 13,
-                "w": 48,
-                "h": 67,
-                "count": 2068,
+                "x": 20,
+                "y": 16,
+                "w": 56,
+                "h": 64,
+                "count": 2851,
                 "edge": false
               },
               "atlasRect": {
@@ -9511,11 +9512,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 23,
+                "x": 19,
                 "y": 17,
-                "w": 49,
+                "w": 57,
                 "h": 63,
-                "count": 2016,
+                "count": 2801,
                 "edge": false
               },
               "atlasRect": {
@@ -9532,11 +9533,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 23,
-                "y": 14,
-                "w": 49,
-                "h": 66,
-                "count": 2042,
+                "x": 19,
+                "y": 17,
+                "w": 57,
+                "h": 63,
+                "count": 2832,
                 "edge": false
               },
               "atlasRect": {
@@ -9553,11 +9554,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 21,
-                "y": 28,
-                "w": 54,
-                "h": 52,
-                "count": 1844,
+                "x": 17,
+                "y": 23,
+                "w": 61,
+                "h": 57,
+                "count": 2648,
                 "edge": false
               },
               "atlasRect": {
@@ -9574,15 +9575,36 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 21,
-                "y": 19,
-                "w": 56,
-                "h": 61,
-                "count": 1949,
+                "x": 18,
+                "y": 17,
+                "w": 59,
+                "h": 63,
+                "count": 2721,
                 "edge": false
               },
               "atlasRect": {
                 "x": 96,
+                "y": 192,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 16,
+                "y": 27,
+                "w": 63,
+                "h": 53,
+                "count": 2549,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 192,
                 "y": 192,
                 "w": 96,
                 "h": 96
@@ -9596,31 +9618,10 @@
               "pivotY": 80,
               "bounds": {
                 "x": 19,
-                "y": 23,
-                "w": 56,
-                "h": 57,
-                "count": 1952,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 192,
-                "y": 192,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 24,
-                "y": 17,
-                "w": 48,
-                "h": 63,
-                "count": 1950,
+                "y": 13,
+                "w": 57,
+                "h": 67,
+                "count": 2970,
                 "edge": false
               },
               "atlasRect": {
@@ -9637,11 +9638,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 13,
-                "y": 32,
-                "w": 62,
-                "h": 48,
-                "count": 2039,
+                "x": 15,
+                "y": 26,
+                "w": 66,
+                "h": 54,
+                "count": 2782,
                 "edge": false
               },
               "atlasRect": {
@@ -9658,15 +9659,57 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 20,
-                "y": 36,
-                "w": 55,
-                "h": 44,
-                "count": 1782,
+                "x": 16,
+                "y": 26,
+                "w": 63,
+                "h": 54,
+                "count": 2668,
                 "edge": false
               },
               "atlasRect": {
                 "x": 96,
+                "y": 288,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 18,
+                "y": 24,
+                "w": 60,
+                "h": 56,
+                "count": 2656,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 192,
+                "y": 288,
+                "w": 96,
+                "h": 96
+              }
+            },
+            {
+              "file": "creature-motion-assets/native/kappa/left-atlas.png",
+              "width": 96,
+              "height": 96,
+              "pivotX": 48,
+              "pivotY": 80,
+              "bounds": {
+                "x": 18,
+                "y": 18,
+                "w": 58,
+                "h": 62,
+                "count": 2806,
+                "edge": false
+              },
+              "atlasRect": {
+                "x": 288,
                 "y": 288,
                 "w": 96,
                 "h": 96
@@ -9680,52 +9723,10 @@
               "pivotY": 80,
               "bounds": {
                 "x": 21,
-                "y": 27,
-                "w": 53,
-                "h": 53,
-                "count": 1905,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 192,
-                "y": 288,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 24,
                 "y": 19,
-                "w": 48,
+                "w": 54,
                 "h": 61,
-                "count": 1932,
-                "edge": false
-              },
-              "atlasRect": {
-                "x": 288,
-                "y": 288,
-                "w": 96,
-                "h": 96
-              }
-            },
-            {
-              "file": "creature-motion-assets/native/kappa/left-atlas.png",
-              "width": 96,
-              "height": 96,
-              "pivotX": 48,
-              "pivotY": 80,
-              "bounds": {
-                "x": 24,
-                "y": 17,
-                "w": 48,
-                "h": 63,
-                "count": 2013,
+                "count": 2668,
                 "edge": false
               },
               "atlasRect": {
@@ -9742,11 +9743,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 22,
+                "x": 19,
                 "y": 18,
-                "w": 51,
+                "w": 56,
                 "h": 62,
-                "count": 2032,
+                "count": 2749,
                 "edge": false
               },
               "atlasRect": {
@@ -9763,11 +9764,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 23,
-                "y": 20,
-                "w": 50,
-                "h": 60,
-                "count": 1937,
+                "x": 20,
+                "y": 19,
+                "w": 56,
+                "h": 61,
+                "count": 2739,
                 "edge": false
               },
               "atlasRect": {
@@ -9784,11 +9785,11 @@
               "pivotX": 48,
               "pivotY": 80,
               "bounds": {
-                "x": 25,
-                "y": 12,
-                "w": 45,
-                "h": 68,
-                "count": 2178,
+                "x": 19,
+                "y": 16,
+                "w": 57,
+                "h": 64,
+                "count": 2891,
                 "edge": false
               },
               "atlasRect": {
@@ -9804,8 +9805,9 @@
       "refresh": {
         "id": "kappa",
         "master": "creature-motion-assets/masters/refresh-20261108/kappa.png",
-        "sha256": "ebd373c3cca19b79e3954b08cdf4a0a191dc447a4217b50219505408c933cc16",
-        "prompt": "Production fantasy pixel-art GAME SPRITE ATLAS: a magical Japanese river kappa, handsome moss green turtle-like humanoid water sprite with small beak, water-filled bowl depression atop head, shaggy reed hair ring, ridged turtle shell, webbed hands and feet, expressive intelligent eyes. Style reference attached: match the existing Kneazle's fine pixel clusters, dark aubergine outlines, rich colors and exquisite crafted detail. NOT smooth painting, NOT flat cartoon. TRUE TRANSPARENT background, clean alpha edges without colored matte. EXACTLY 4 columns x 5 rows of isolated sprites in equal cells on 4:5 canvas. Each adult fits within 70% cell width and 65% cell height, centered horizontally, feet baseline 83% down EACH cell. All face RIGHT 3/4 side view, slight overhead perspective. Row1: four growth ages tiny baby, juvenile, adolescent, adult. Row2: four adult idle breathing poses, subtle changes. Row3: four adult playful action poses anticipation/action/landing/recovery. Row4: four adult eat poses lean down/bite/chew/head up, tiny food. Row5: four adult care poses alert/happy/relaxed/proud. Same adult size rows2-5. No text, labels, grid, border, shadows or scenery. Entire limbs, tail, flames contained in each equal cell. Charming beautiful detailed character, polished pixel art with high silhouette readability.",
+        "sha256": "03c92110a3a601c8eeda63db442314fbbb2577741b9bf6fb9d51dd12af03f71e",
+        "prompt": "Use the image generation tool. Production sprite atlas for the cosy wizarding garden game Hagrid Farm. Attached images: image 1 = the OLD atlas of this creature: copy ONLY its grid layout, facing direction, baseline and the meaning of each pose, NOT its look. Images 2 and 3 = two other creatures of the same garden: match their crisp chunky pixel art, fine dark aubergine #231F2E outline, warm palette and light from the top left.\n\nSTYLE: adorable chibi pixel art. Clear big flat pixel clusters, 3 to 4 shades per material, no gradients, no blur, no noise, no tiny scales or speckles. The sprite will be shown only about 60 pixels tall, so shapes must be simple and the face must read at that size.\n\nGRID: EXACTLY 4 columns x 5 rows, 20 isolated poses in equal cells, portrait canvas 4:5. Each adult fits inside 70% of the cell width and 65% of the cell height, centred horizontally, feet on one baseline 83% down EVERY cell. All face RIGHT in three-quarter view so BOTH eyes are visible, slight overhead view. Adult size identical in rows 2 to 5.\nRow 1: four ages: tiny baby, toddler, youngster, adult (all equally cute, only bigger).\nRow 2: adult idle: rest, breathe in, BLINK with eyes closed, settle.\nRow 3: adult playing: crouch, happy jump with arms up, landing, standing proud.\nRow 4: adult eating a small silver fish: sniff the fish on the ground, bite, chew with full cheeks, head up content. The fish TOUCHES its hand or mouth.\nRow 5: adult being petted: looks up curious, laughs with closed eyes, melts with closed eyes, beams proudly.\n\nOUTPUT: fully TRANSPARENT background, clean hard alpha edges, no coloured matte or halo, no cast shadow, no ground, no water, no text, no labels, no grid lines, no border, no loose sparkles or hearts. Wide clear gaps between all cells.\nSame character, same colours and same proportions in all 20 cells.\n\nCHARACTER: «Ma da», a baby-faced kappa, a shy gentle river sprite. Very big round head (half of its whole height), small chubby body standing on two short legs. Huge round glossy brown eyes with one big white highlight each, pink blush on the cheeks, a tiny rounded soft yellow beak that curves up in a smile. On top of the head a shallow round dish of clear blue water with one small white highlight, ringed by a short neat fringe of soft leaf-green reeds like a bowl haircut that never covers the eyes. Smooth rounded turtle shell on the back, warm caramel brown with FIVE or SIX big simple plates and a cream rim. Soft sea-green skin (#3F7F6E #63AE96 #9AD6B8), cream belly. Short arms, little round webbed hands and feet. NO warts, NO speckles, NO claws, NO muscles, NO hooked beak, NO straggly hair. Not a ninja turtle, no clothes, no weapon.",
+        "redrawn": "2027-01-02",
         "tool": "built-in image_gen",
         "leftView": "offline horizontal mirror of authored right poses"
       }

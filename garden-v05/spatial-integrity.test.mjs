@@ -13,7 +13,7 @@ const {EXTENSION_PENS, plotPhysicalBounds} = await import('./garden-grid.mjs?v=2
 const {WIZARD_LAYOUT} = await import('./wizard-scenery.mjs?v=27.1.11');
 const {sceneryGroundRect} = await import('./garden-object-metrics.mjs?v=27.1.11');
 const {decorFootprintRect, rectsOverlap} = await import('./decor-runtime.mjs?v=27.1.11');
-const {KEEPSAKE_DISPLAY_LAYOUT, KEEPSAKE_ACCESS_PATHS, keepsakeGroundRect} = await import('./decor-placement-geometry.mjs?v=27.1.11');
+const {KEEPSAKE_DISPLAY_LAYOUT, keepsakeGroundRect} = await import('./decor-placement-geometry.mjs?v=27.1.11');
 const {pondHome, pondFootprint, pondBedRects, POND_NOOK, POND_FACING} = await import('./default-decor.mjs?v=27.1.11');
 const {
   RESERVED_ZONES,
@@ -24,6 +24,7 @@ const {
   blockingDecorOnGround,
   auditGardenOverlaps,
   planOverlapResolution,
+  seasonalZones,
 } = await import('./garden-spatial-registry.mjs?v=27.1.11');
 const {worksSpots} = await import('./garden-works.mjs?v=27.1.11');
 const {festivalObjects} = await import('./garden-seasonal-world.mjs?v=27.1.11');
@@ -46,7 +47,6 @@ test('update guard: zero pairwise overlap among all structural plots, pens, keep
     fixed.push({id: `wizard:${w.id}`, rect: sceneryGroundRect(sid, w.col, w.row)});
   }
   for (const k of KEEPSAKE_DISPLAY_LAYOUT) fixed.push({id: `keepsake:${k.species}`, rect: keepsakeGroundRect(k, {level: 500})});
-  fixed.push({id: 'keepsake_aisle', rect: KEEPSAKE_ACCESS_PATHS[0]});
   const built = ['pond_1', 'pond_2', 'pond_3'];
   fixed.push({id: 'pond:lake', rect: decorFootprintRect(...pondHome(null, built), pondFootprint(built), POND_FACING)});
   pondBedRects(null, built, 10).forEach((r, i) => fixed.push({id: `pond:bed:${i}`, rect: r}));
@@ -67,12 +67,17 @@ test('evaluateDecorSpot blocks Vườn Bí Rợ archway, seasonal zones, and dyn
   assert.equal(archHit.ok, false);
   assert.match(archHit.reason, /Cổng Vườn Bí Rợ|rào/);
 
-  const hearthHit = evaluateDecorSpot(16, 1.5, base);
+  // The Noel spots are plain lawn until their props stand (owner 02/01/2027).
+  for (const spot of [[16, 1.5], [12, 0.5], [19, 1]]) assert.equal(evaluateDecorSpot(...spot, base).ok, true, String(spot));
+  assert.deepEqual(seasonalZones(scene), []);
+  const noel = {...base, dynamicObstacles: seasonalZones(scene, {eve: true, fest: {snowman: true}})};
+  assert.equal(evaluateDecorSpot(19, 1, noel).obstacle?.id, 'zone:snowman');
+  const hearthHit = evaluateDecorSpot(16, 1.5, noel);
   assert.equal(hearthHit.ok, false);
   assert.equal(hearthHit.obstacle?.id, 'zone:hearth');
   assert.deepEqual(hearthHit.obstacle?.rect, HEARTH_GROUND);
 
-  const feastHit = evaluateDecorSpot(12, 0.5, base);
+  const feastHit = evaluateDecorSpot(12, 0.5, noel);
   assert.equal(feastHit.ok, false);
   assert.equal(feastHit.obstacle?.id, 'zone:feast');
   assert.deepEqual(feastHit.obstacle?.rect, FEAST_GROUND);
@@ -106,9 +111,10 @@ test('auditGardenOverlaps + planOverlapResolution resolve update-introduced over
     rotations: {},
     defaultPositions: {'keepsake:puffskein': [12, 0.5]},
   };
-  const conflicts = auditGardenOverlaps({map: scene, stage, state, decorations});
+  const dynamicObstacles = seasonalZones(scene, {eve: true});
+  const conflicts = auditGardenOverlaps({map: scene, stage, state, decorations, dynamicObstacles});
   assert.equal(conflicts.length, 3);
-  const moves = planOverlapResolution({conflicts, map: scene, stage, state, decorations, mode: 'relocate'});
+  const moves = planOverlapResolution({conflicts, map: scene, stage, state, decorations, mode: 'relocate', dynamicObstacles});
   assert.equal(moves.length, 3);
   assert.ok(moves.every(m => Array.isArray(m.to)), 'all three items should relocate to free cells');
 
@@ -118,7 +124,7 @@ test('auditGardenOverlaps + planOverlapResolution resolve update-introduced over
     if (m.isDefault) after.defaultPositions[m.itemId] = [...m.to];
     else { after.positions[m.itemId] = [...m.to]; after.rotations[m.itemId] = m.facing; }
   }
-  assert.deepEqual(auditGardenOverlaps({map: scene, stage, state, decorations: after}), []);
+  assert.deepEqual(auditGardenOverlaps({map: scene, stage, state, decorations: after, dynamicObstacles}), []);
 });
 
 test('worksSpots never draws over blocked ground and festivalObjects respects blockedRects', () => {

@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import {createRequire} from 'node:module';
 import {POND_SPECIES} from './progression-engine.mjs';
 import {SPRITE_PALETTE} from './palette.mjs';
+import {CREATURE_PALETTES} from './creature-palettes.mjs';
 import {SUBMERGED_CREATURE_ART,submergedCreatureFrame} from './pond-creature-art.mjs';
 const require=createRequire(import.meta.url),sharp=require(process.env.SHARP_MODULE||'/Users/thachanh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
 const read=p=>fs.readFile(new URL(p,import.meta.url)),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -20,8 +21,9 @@ test('every water species has all submerged growth ages and a stationary idle in
 });
 test('submerged master provenance, palette, alpha and atlas rectangles preserve the authored poses',async()=>{
  const provenance=JSON.parse(await read('creature-motion-assets/masters/submerged-20261108/provenance.json'));
- const palette=new Set(SPRITE_PALETTE.map(h=>parseInt(h.slice(1),16)));
  for(const spec of provenance.species){
+  // Grindylow and kappa (02/01/2027) keep the colours of their own sheets.
+  const palette=new Set((CREATURE_PALETTES[spec.id]||SPRITE_PALETTE).map(h=>parseInt(h.replace('#',''),16)));
   assert.equal(hash(await read(spec.master)),spec.masterSha256);
   for(const direction of ['left','right']){
    const bytes=await read(spec.atlases[direction].file);assert.equal(hash(bytes),spec.atlases[direction].sha256);

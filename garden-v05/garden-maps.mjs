@@ -33,7 +33,7 @@ export const GARDEN_MAPS = deepFreeze({
     extensionPens: [[27.5, 24.5], [21.5, 20.5], [21.5, 24.5]],
     pondOpenings: [[6.5, 8.5], [19.5, 21.5]],
     hearth: [16, 1.3], feast: [12, 0.4], snowman: [19, 1],
-    future: null, homes: {}, // classic homes stay where they were: default-decor.mjs, server garden-spatial-zones.json
+    homes: {}, // classic homes stay where they were: default-decor.mjs, server garden-spatial-zones.json
   },
   l: {
     // Six beds of three fields, two free cells between beds, all against the north fence.
@@ -43,7 +43,6 @@ export const GARDEN_MAPS = deepFreeze({
     pondOpenings: [[6, 8], [16.5, 18.5]],
     // Between the greenhouse and the first bed, off the lawn beside the cottage.
     hearth: [6, 1], feast: [7, 3], snowman: [4, 0],
-    future: {c0: 21.5, c1: 26.5, r0: 18.5, r1: 21.5}, // kept free for a building still to come
     homes: lHomes(),
     // Who stands where: gia tinh and the visitors keep to the lawn between the cottage and the first bed.
     stand: {

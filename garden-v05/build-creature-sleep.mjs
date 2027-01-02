@@ -5,6 +5,8 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {quantize,inkBox} from './build-pond-art.mjs';
+import {CREATURE_PALETTES} from './creature-palettes.mjs';
+import {snapTo} from './native-atlas.mjs';
 const sharp=createRequire(import.meta.url)('/Users/thachanh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp'),root=path.dirname(fileURLToPath(import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex');
 const window={FARM_MOTION:JSON.parse(await fs.readFile(path.join(root,'motion-data.json'),'utf8'))};
 for(const f of ['level-assets.js','motion-care-data.js','motion-idle-data.js','creature-motion-data.js'])vm.runInNewContext(await fs.readFile(path.join(root,f),'utf8'),{window});
@@ -18,7 +20,7 @@ for(const item of window.FARM_MOTION.items.filter(a=>a.kind==='creature')){
   const scale=Math.min((Math.min(W-4,b.w*1.15))/box.w,Math.min(pivotY-2,b.h*.86)/box.h),w=Math.max(3,Math.round(box.w*scale)),h=Math.max(3,Math.round(box.h*scale)),left=Math.max(2,Math.min(W-2-w,Math.round(pivotX-w/2))),top=pivotY-h;
   const file=`environment/creature-sleep/${item.id}-${age}.png`,hdFile=`environment/creature-sleep/${item.id}-${age}-hd.webp`;
   const render=async d=>{
-   const ink=quantize(await sharp(bytes).extract({left:box.x,top:box.y,width:box.w,height:box.h}).resize(w*d,h*d,{kernel:'nearest'}).ensureAlpha().raw().toBuffer()),out=Buffer.alloc(W*H*d*d*4);
+   const ink=(CREATURE_PALETTES[item.id]?snapTo(CREATURE_PALETTES[item.id]):quantize)(await sharp(bytes).extract({left:box.x,top:box.y,width:box.w,height:box.h}).resize(w*d,h*d,{kernel:'nearest'}).ensureAlpha().raw().toBuffer()),out=Buffer.alloc(W*H*d*d*4);
    for(let y=0;y<h*d;y++)ink.copy(out,((top*d+y)*W*d+left*d)*4,y*w*d*4,(y+1)*w*d*4);
    return out;
   };

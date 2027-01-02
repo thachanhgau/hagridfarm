@@ -16,3 +16,6 @@ export async function packNativeAtlas(root,file,frames,columns=4){
  }
  return {file,sha256:crypto.createHash('sha256').update(png).digest('hex'),width:width*columns,height:height*rows,frames:runtime};
 }
+/** buf → the same RGBA pixels on `colors` (hex, with or without #): alpha below 192 is cleared, weighted distance (2, 3, 1). */
+export function snapTo(colors){const pal=colors.map(h=>[0,2,4].map(i=>parseInt(h.replace('#','').slice(i,i+2),16))),cache=new Map();
+ return buf=>{for(let i=0;i<buf.length;i+=4){if(buf[i+3]<192){buf.fill(0,i,i+4);continue;}const k=buf.readUIntBE(i,3);if(!cache.has(k))cache.set(k,pal.reduce((a,p)=>{const d=2*(buf[i]-p[0])**2+3*(buf[i+1]-p[1])**2+(buf[i+2]-p[2])**2;return d<a[1]?[p,d]:a;},[pal[0],Infinity])[0]);buf.set(cache.get(k),i);buf[i+3]=255;}return buf;};}

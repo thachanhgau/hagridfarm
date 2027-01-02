@@ -9388,36 +9388,36 @@
       "sha256": "adaa8d6465270bb0baae598bf446a5a26015ca9ce196872352579cf394b21a06"
     },
     "environment/creature-sleep/grindylow-0.png": {
-      "file": "decor-assets/hd/baf32007e4f90acebdf664b6.webp",
+      "file": "decor-assets/hd/1ce6ef48f51e37c2c91bd2e5.webp",
       "density": 2,
       "width": 96,
       "height": 96,
-      "bytes": 906,
-      "sha256": "baf32007e4f90acebdf664b66daea6a30f0fe3432a0edc330d24392e7be96c0d"
+      "bytes": 690,
+      "sha256": "1ce6ef48f51e37c2c91bd2e5c7040887db241796309972dadb0720a92e77287d"
     },
     "environment/creature-sleep/grindylow-1.png": {
-      "file": "decor-assets/hd/fe39da9171c4cc10fdca225a.webp",
+      "file": "decor-assets/hd/694c398387e3c7afab5817e9.webp",
       "density": 2,
       "width": 96,
       "height": 96,
-      "bytes": 1462,
-      "sha256": "fe39da9171c4cc10fdca225a87442cafeb5081099e2151e8b3a7259763399b43"
+      "bytes": 1004,
+      "sha256": "694c398387e3c7afab5817e99194cd7ad065f7ac8f29c659d4ecc996731d9ecf"
     },
     "environment/creature-sleep/grindylow-2.png": {
-      "file": "decor-assets/hd/5c37ae208f7b52a2df3bd0cc.webp",
+      "file": "decor-assets/hd/c9eb1f9b0f425415fdfa0337.webp",
       "density": 2,
       "width": 96,
       "height": 96,
-      "bytes": 2062,
-      "sha256": "5c37ae208f7b52a2df3bd0cc9e50a6e7bc69b0c7bc5982667d8fa8f0416ecc6e"
+      "bytes": 1276,
+      "sha256": "c9eb1f9b0f425415fdfa0337dff99a7dc2a89e02bb09db13384e14cef8461917"
     },
     "environment/creature-sleep/grindylow-3.png": {
-      "file": "decor-assets/hd/3c3e6427ff446eb5b0edd402.webp",
+      "file": "decor-assets/hd/71e893b738cee37bb80c3dc8.webp",
       "density": 2,
       "width": 96,
       "height": 96,
-      "bytes": 3002,
-      "sha256": "3c3e6427ff446eb5b0edd402909ea078ef2adea1f7435383da1739f6c01c3f4d"
+      "bytes": 1688,
+      "sha256": "71e893b738cee37bb80c3dc86c97b0cb57552f308e4b9b1b0651cb3ae361d78b"
     },
     "environment/creature-sleep/hippogriff-0.png": {
       "file": "decor-assets/hd/d79a58bdb5419f10a9b87352.webp",
@@ -9452,36 +9452,36 @@
       "sha256": "7b87fa601924ed1813136d91fb84f49eaae9caab1ce01ce546177990bec5acc2"
     },
     "environment/creature-sleep/kappa-0.png": {
-      "file": "decor-assets/hd/b02b3294344006b94e1c636c.webp",
+      "file": "decor-assets/hd/7532d02d4cfc318577525ad3.webp",
       "density": 2,
       "width": 96,
       "height": 96,
-      "bytes": 814,
-      "sha256": "b02b3294344006b94e1c636cad2e7085d38535167b96860b4f6decff8d0be918"
+      "bytes": 820,
+      "sha256": "7532d02d4cfc318577525ad39750497ad627f1d991354ba467c649c42d3ed850"
     },
     "environment/creature-sleep/kappa-1.png": {
-      "file": "decor-assets/hd/89f5150fabd1764dab703af6.webp",
+      "file": "decor-assets/hd/10561203c14ceecd6f3f8fef.webp",
       "density": 2,
       "width": 96,
       "height": 96,
-      "bytes": 1290,
-      "sha256": "89f5150fabd1764dab703af6b284910fef8ee20cc0f78b6fcbcb754907dcebed"
+      "bytes": 1136,
+      "sha256": "10561203c14ceecd6f3f8feff882fe123a04647d5fcf6fabb6763c882aafec5a"
     },
     "environment/creature-sleep/kappa-2.png": {
-      "file": "decor-assets/hd/329a75f380c092be9907f82f.webp",
+      "file": "decor-assets/hd/7e22c7d9eccdad81fc1a6117.webp",
       "density": 2,
       "width": 96,
       "height": 96,
-      "bytes": 1816,
-      "sha256": "329a75f380c092be9907f82f1353d9eb5c413e18ff183bef373abc36f65ec473"
+      "bytes": 1492,
+      "sha256": "7e22c7d9eccdad81fc1a6117c0fedaf057b240c0d828967b51ba60bfbeda2f16"
     },
     "environment/creature-sleep/kappa-3.png": {
-      "file": "decor-assets/hd/11b8e9107034ccf8ee2cf86f.webp",
+      "file": "decor-assets/hd/afcd8fc98b6f90c750a8cbe6.webp",
       "density": 2,
       "width": 96,
       "height": 96,
-      "bytes": 2188,
-      "sha256": "11b8e9107034ccf8ee2cf86fc9cefd21d4e05178bac40fd0ded4de63bcfeb911"
+      "bytes": 1762,
+      "sha256": "afcd8fc98b6f90c750a8cbe6825601d6b96486d60e5b7c21234cf064a8bf61a2"
     },
     "environment/creature-sleep/knarl-0.png": {
       "file": "decor-assets/hd/61b96a504b8ef2697058ab07.webp",
@@ -12684,22 +12684,22 @@
       "totalFrames": 12
     },
     "creature-motion-assets/native/grindylow/right-atlas.png": {
-      "file": "decor-assets/hd/947e5e79a31044717b089e1f-atlas.webp",
+      "file": "decor-assets/hd/c26dcdac1b822086c608912f-atlas.webp",
       "density": 2,
       "width": 384,
       "height": 480,
-      "bytes": 55828,
-      "sha256": "947e5e79a31044717b089e1f9378ab06885d5cca0bf69e9e2ca010e704a50a56",
+      "bytes": 49244,
+      "sha256": "c26dcdac1b822086c608912f90b3f45b75b260ad6a9d9fb81157f3e91d498306",
       "recoveredFrames": 20,
       "totalFrames": 20
     },
     "creature-motion-assets/native/grindylow/left-atlas.png": {
-      "file": "decor-assets/hd/52141be55cf9e6d27d37913b-atlas.webp",
+      "file": "decor-assets/hd/8edf194b4e0d55e026e4b348-atlas.webp",
       "density": 2,
       "width": 384,
       "height": 480,
-      "bytes": 55852,
-      "sha256": "52141be55cf9e6d27d37913b89f7c84e5eaacebba11554e9841055342032fe8e",
+      "bytes": 49072,
+      "sha256": "8edf194b4e0d55e026e4b348f29373e65bc1213b2015758443eedaca118e1a2a",
       "recoveredFrames": 20,
       "totalFrames": 20
     },
@@ -12764,22 +12764,22 @@
       "totalFrames": 20
     },
     "creature-motion-assets/native/kappa/right-atlas.png": {
-      "file": "decor-assets/hd/83dd0d33f35d6a3c9a1745da-atlas.webp",
+      "file": "decor-assets/hd/706be93d15bc670d0fa81942-atlas.webp",
       "density": 2,
       "width": 384,
       "height": 480,
-      "bytes": 61722,
-      "sha256": "83dd0d33f35d6a3c9a1745da6e33f168804b2f9c70e7621c207a3bc6fe5b395e",
+      "bytes": 54356,
+      "sha256": "706be93d15bc670d0fa8194292b0366b766b896ca700773e9bd6ee11429b1d56",
       "recoveredFrames": 20,
       "totalFrames": 20
     },
     "creature-motion-assets/native/kappa/left-atlas.png": {
-      "file": "decor-assets/hd/b970bced78f81ac532d88332-atlas.webp",
+      "file": "decor-assets/hd/6905cc25ccc09d5faa540300-atlas.webp",
       "density": 2,
       "width": 384,
       "height": 480,
-      "bytes": 61348,
-      "sha256": "b970bced78f81ac532d88332e8ba3b7b11195faceef5bb0320bf89dc1dc7bb73",
+      "bytes": 53808,
+      "sha256": "6905cc25ccc09d5faa540300c07b315341faa4b731544f9b66702aad429b8f48",
       "recoveredFrames": 20,
       "totalFrames": 20
     },
@@ -12804,42 +12804,42 @@
       "totalFrames": 20
     },
     "creature-motion-assets/native/kappa/submerged-left-atlas.png": {
-      "file": "decor-assets/hd/cb2ff5233b808194f1c7e1ee-atlas.webp",
+      "file": "decor-assets/hd/939892f282b1c7db238342e9-atlas.webp",
       "density": 2,
       "width": 512,
       "height": 192,
-      "bytes": 17974,
-      "sha256": "cb2ff5233b808194f1c7e1ee41be63b2de377a038dec4030776bded8c38974fc",
+      "bytes": 17530,
+      "sha256": "939892f282b1c7db238342e9ea1f49ce7dad7e8bcc9cced3e675d05f1e5ee2be",
       "recoveredFrames": 8,
       "totalFrames": 8
     },
     "creature-motion-assets/native/kappa/submerged-right-atlas.png": {
-      "file": "decor-assets/hd/02014acd44ff0017b4c6567c-atlas.webp",
+      "file": "decor-assets/hd/6f76cd3c72b56370b5b95400-atlas.webp",
       "density": 2,
       "width": 512,
       "height": 192,
-      "bytes": 18166,
-      "sha256": "02014acd44ff0017b4c6567cf3faf7630983ad7f73946c04be2691475960b5ab",
+      "bytes": 18336,
+      "sha256": "6f76cd3c72b56370b5b954001d8fb5e0c95ed3dc8d024dac0b8b6c6ed7a2b46f",
       "recoveredFrames": 8,
       "totalFrames": 8
     },
     "creature-motion-assets/native/grindylow/submerged-left-atlas.png": {
-      "file": "decor-assets/hd/60d3afd3a0cd0c991323f6eb-atlas.webp",
+      "file": "decor-assets/hd/278289bb356f7bf0ac51e516-atlas.webp",
       "density": 2,
       "width": 512,
       "height": 192,
-      "bytes": 15852,
-      "sha256": "60d3afd3a0cd0c991323f6eb7d2e4623142ca70ecd2521bc3f8a57dcd96e24e2",
+      "bytes": 12872,
+      "sha256": "278289bb356f7bf0ac51e5166a2970e72e2afdbee7c459c0802ee6cd8ef375b6",
       "recoveredFrames": 8,
       "totalFrames": 8
     },
     "creature-motion-assets/native/grindylow/submerged-right-atlas.png": {
-      "file": "decor-assets/hd/a77bd354edb7cccc7b371c32-atlas.webp",
+      "file": "decor-assets/hd/f4b6299ee7bb651f3fccd1fb-atlas.webp",
       "density": 2,
       "width": 512,
       "height": 192,
-      "bytes": 15678,
-      "sha256": "a77bd354edb7cccc7b371c3260c462ce1c2ed6afcadb0d307a93811a1aa31fcc",
+      "bytes": 12782,
+      "sha256": "f4b6299ee7bb651f3fccd1fb23197e9239fb372e3e8804619be9068e096bbe97",
       "recoveredFrames": 8,
       "totalFrames": 8
     },
@@ -13498,7 +13498,7 @@
       "totalFrames": 8
     }
   },
-  "runtimeBytes": 11341834,
+  "runtimeBytes": 11303742,
   "provenance": [
     {
       "native": "isometric-hd-assets/published-native/decor_pumpkin_lantern/frame-0.png",
@@ -24115,70 +24115,6 @@
       "silhouetteIoU": 0.977
     },
     {
-      "native": "environment/creature-sleep/grindylow-0.png",
-      "file": "decor-assets/hd/baf32007e4f90acebdf664b6.webp",
-      "master": "environment/creature-sleep/masters/grindylow.png",
-      "masterSha256": "076a2590e62e770a600d528603e871d21a44937af3e997b4fcd1c422b3fb1e2a",
-      "sourceRect": {
-        "x": 400,
-        "y": 161,
-        "w": 874,
-        "h": 506
-      },
-      "method": "same uniform master export at density 2",
-      "hdFile": "environment/creature-sleep/grindylow-0-hd.webp",
-      "hdSha256": "baf32007e4f90acebdf664b66daea6a30f0fe3432a0edc330d24392e7be96c0d",
-      "silhouetteIoU": 0.934
-    },
-    {
-      "native": "environment/creature-sleep/grindylow-1.png",
-      "file": "decor-assets/hd/fe39da9171c4cc10fdca225a.webp",
-      "master": "environment/creature-sleep/masters/grindylow.png",
-      "masterSha256": "076a2590e62e770a600d528603e871d21a44937af3e997b4fcd1c422b3fb1e2a",
-      "sourceRect": {
-        "x": 400,
-        "y": 161,
-        "w": 874,
-        "h": 506
-      },
-      "method": "same uniform master export at density 2",
-      "hdFile": "environment/creature-sleep/grindylow-1-hd.webp",
-      "hdSha256": "fe39da9171c4cc10fdca225a87442cafeb5081099e2151e8b3a7259763399b43",
-      "silhouetteIoU": 0.926
-    },
-    {
-      "native": "environment/creature-sleep/grindylow-2.png",
-      "file": "decor-assets/hd/5c37ae208f7b52a2df3bd0cc.webp",
-      "master": "environment/creature-sleep/masters/grindylow.png",
-      "masterSha256": "076a2590e62e770a600d528603e871d21a44937af3e997b4fcd1c422b3fb1e2a",
-      "sourceRect": {
-        "x": 400,
-        "y": 161,
-        "w": 874,
-        "h": 506
-      },
-      "method": "same uniform master export at density 2",
-      "hdFile": "environment/creature-sleep/grindylow-2-hd.webp",
-      "hdSha256": "5c37ae208f7b52a2df3bd0cc9e50a6e7bc69b0c7bc5982667d8fa8f0416ecc6e",
-      "silhouetteIoU": 0.979
-    },
-    {
-      "native": "environment/creature-sleep/grindylow-3.png",
-      "file": "decor-assets/hd/3c3e6427ff446eb5b0edd402.webp",
-      "master": "environment/creature-sleep/masters/grindylow.png",
-      "masterSha256": "076a2590e62e770a600d528603e871d21a44937af3e997b4fcd1c422b3fb1e2a",
-      "sourceRect": {
-        "x": 400,
-        "y": 161,
-        "w": 874,
-        "h": 506
-      },
-      "method": "same uniform master export at density 2",
-      "hdFile": "environment/creature-sleep/grindylow-3-hd.webp",
-      "hdSha256": "3c3e6427ff446eb5b0edd402909ea078ef2adea1f7435383da1739f6c01c3f4d",
-      "silhouetteIoU": 0.966
-    },
-    {
       "native": "environment/creature-sleep/crup-0.png",
       "file": "decor-assets/hd/30deafced0ad43cbfca64bbd.webp",
       "master": "environment/creature-sleep/masters/crup.png",
@@ -24369,70 +24305,6 @@
       "hdFile": "environment/creature-sleep/salamander-3-hd.webp",
       "hdSha256": "34b3932a7cad453a864c5f3e577ced30bb0f5d42a7e63aecbd8664cffcc7d0c7",
       "silhouetteIoU": 0.954
-    },
-    {
-      "native": "environment/creature-sleep/kappa-0.png",
-      "file": "decor-assets/hd/b02b3294344006b94e1c636c.webp",
-      "master": "environment/creature-sleep/masters/kappa.png",
-      "masterSha256": "bb0bfa8795db7e2215da6daabca9734b79d009ea47b2326a36b90bfe9fb9a7ea",
-      "sourceRect": {
-        "x": 327,
-        "y": 151,
-        "w": 1051,
-        "h": 525
-      },
-      "method": "same uniform master export at density 2",
-      "hdFile": "environment/creature-sleep/kappa-0-hd.webp",
-      "hdSha256": "b02b3294344006b94e1c636cad2e7085d38535167b96860b4f6decff8d0be918",
-      "silhouetteIoU": 0.941
-    },
-    {
-      "native": "environment/creature-sleep/kappa-1.png",
-      "file": "decor-assets/hd/89f5150fabd1764dab703af6.webp",
-      "master": "environment/creature-sleep/masters/kappa.png",
-      "masterSha256": "bb0bfa8795db7e2215da6daabca9734b79d009ea47b2326a36b90bfe9fb9a7ea",
-      "sourceRect": {
-        "x": 327,
-        "y": 151,
-        "w": 1051,
-        "h": 525
-      },
-      "method": "same uniform master export at density 2",
-      "hdFile": "environment/creature-sleep/kappa-1-hd.webp",
-      "hdSha256": "89f5150fabd1764dab703af6b284910fef8ee20cc0f78b6fcbcb754907dcebed",
-      "silhouetteIoU": 0.928
-    },
-    {
-      "native": "environment/creature-sleep/kappa-2.png",
-      "file": "decor-assets/hd/329a75f380c092be9907f82f.webp",
-      "master": "environment/creature-sleep/masters/kappa.png",
-      "masterSha256": "bb0bfa8795db7e2215da6daabca9734b79d009ea47b2326a36b90bfe9fb9a7ea",
-      "sourceRect": {
-        "x": 327,
-        "y": 151,
-        "w": 1051,
-        "h": 525
-      },
-      "method": "same uniform master export at density 2",
-      "hdFile": "environment/creature-sleep/kappa-2-hd.webp",
-      "hdSha256": "329a75f380c092be9907f82f1353d9eb5c413e18ff183bef373abc36f65ec473",
-      "silhouetteIoU": 0.955
-    },
-    {
-      "native": "environment/creature-sleep/kappa-3.png",
-      "file": "decor-assets/hd/11b8e9107034ccf8ee2cf86f.webp",
-      "master": "environment/creature-sleep/masters/kappa.png",
-      "masterSha256": "bb0bfa8795db7e2215da6daabca9734b79d009ea47b2326a36b90bfe9fb9a7ea",
-      "sourceRect": {
-        "x": 327,
-        "y": 151,
-        "w": 1051,
-        "h": 525
-      },
-      "method": "same uniform master export at density 2",
-      "hdFile": "environment/creature-sleep/kappa-3-hd.webp",
-      "hdSha256": "11b8e9107034ccf8ee2cf86fc9cefd21d4e05178bac40fd0ded4de63bcfeb911",
-      "silhouetteIoU": 0.949
     },
     {
       "native": "environment/creature-sleep/porlock-0.png",
@@ -70848,6 +70720,134 @@
       "method": "build-submerged-creatures rasterize at density 2",
       "flop": true,
       "silhouetteIoU": 0.951
+    },
+    {
+      "native": "creature-motion-assets/native/grindylow/right-atlas.png",
+      "file": "decor-assets/hd/c26dcdac1b822086c608912f-atlas.webp",
+      "master": "creature-motion-assets/masters/refresh-20261108/grindylow.png",
+      "masterSha256": "3dca4fe77a6d9beffc88d145fcfe848e7f02624217628808d3f9facfff1aa576",
+      "frames": 20,
+      "method": "1× builder formulas at density 2"
+    },
+    {
+      "native": "creature-motion-assets/native/grindylow/left-atlas.png",
+      "file": "decor-assets/hd/8edf194b4e0d55e026e4b348-atlas.webp",
+      "master": "creature-motion-assets/masters/refresh-20261108/grindylow.png",
+      "masterSha256": "3dca4fe77a6d9beffc88d145fcfe848e7f02624217628808d3f9facfff1aa576",
+      "frames": 20,
+      "method": "1× builder formulas at density 2"
+    },
+    {
+      "native": "creature-motion-assets/native/grindylow/submerged-right-atlas.png",
+      "file": "decor-assets/hd/f4b6299ee7bb651f3fccd1fb-atlas.webp",
+      "master": "creature-motion-assets/masters/submerged-20261108/grindylow.png",
+      "masterSha256": "cde2d03eb193a8e7b16bd92822ee24a5e246cefa40ab146aa86f8ad4cbe0835e",
+      "frames": 8,
+      "method": "1× builder formulas at density 2"
+    },
+    {
+      "native": "creature-motion-assets/native/grindylow/submerged-left-atlas.png",
+      "file": "decor-assets/hd/278289bb356f7bf0ac51e516-atlas.webp",
+      "master": "creature-motion-assets/masters/submerged-20261108/grindylow.png",
+      "masterSha256": "cde2d03eb193a8e7b16bd92822ee24a5e246cefa40ab146aa86f8ad4cbe0835e",
+      "frames": 8,
+      "method": "1× builder formulas at density 2"
+    },
+    {
+      "native": "environment/creature-sleep/grindylow-0.png",
+      "file": "decor-assets/hd/1ce6ef48f51e37c2c91bd2e5.webp",
+      "master": "environment/creature-sleep/masters/grindylow.png",
+      "masterSha256": "3e561eb770eeb0eaab1a691522949476c172d4df6f05555fdb3d49118a61eef6",
+      "frames": 1,
+      "method": "build-creature-sleep at density 2"
+    },
+    {
+      "native": "environment/creature-sleep/grindylow-1.png",
+      "file": "decor-assets/hd/694c398387e3c7afab5817e9.webp",
+      "master": "environment/creature-sleep/masters/grindylow.png",
+      "masterSha256": "3e561eb770eeb0eaab1a691522949476c172d4df6f05555fdb3d49118a61eef6",
+      "frames": 1,
+      "method": "build-creature-sleep at density 2"
+    },
+    {
+      "native": "environment/creature-sleep/grindylow-2.png",
+      "file": "decor-assets/hd/c9eb1f9b0f425415fdfa0337.webp",
+      "master": "environment/creature-sleep/masters/grindylow.png",
+      "masterSha256": "3e561eb770eeb0eaab1a691522949476c172d4df6f05555fdb3d49118a61eef6",
+      "frames": 1,
+      "method": "build-creature-sleep at density 2"
+    },
+    {
+      "native": "environment/creature-sleep/grindylow-3.png",
+      "file": "decor-assets/hd/71e893b738cee37bb80c3dc8.webp",
+      "master": "environment/creature-sleep/masters/grindylow.png",
+      "masterSha256": "3e561eb770eeb0eaab1a691522949476c172d4df6f05555fdb3d49118a61eef6",
+      "frames": 1,
+      "method": "build-creature-sleep at density 2"
+    },
+    {
+      "native": "creature-motion-assets/native/kappa/right-atlas.png",
+      "file": "decor-assets/hd/706be93d15bc670d0fa81942-atlas.webp",
+      "master": "creature-motion-assets/masters/refresh-20261108/kappa.png",
+      "masterSha256": "03c92110a3a601c8eeda63db442314fbbb2577741b9bf6fb9d51dd12af03f71e",
+      "frames": 20,
+      "method": "1× builder formulas at density 2"
+    },
+    {
+      "native": "creature-motion-assets/native/kappa/left-atlas.png",
+      "file": "decor-assets/hd/6905cc25ccc09d5faa540300-atlas.webp",
+      "master": "creature-motion-assets/masters/refresh-20261108/kappa.png",
+      "masterSha256": "03c92110a3a601c8eeda63db442314fbbb2577741b9bf6fb9d51dd12af03f71e",
+      "frames": 20,
+      "method": "1× builder formulas at density 2"
+    },
+    {
+      "native": "creature-motion-assets/native/kappa/submerged-right-atlas.png",
+      "file": "decor-assets/hd/6f76cd3c72b56370b5b95400-atlas.webp",
+      "master": "creature-motion-assets/masters/submerged-20261108/kappa.png",
+      "masterSha256": "7fbae4e3672f0fc407d2605d81bd9d252229f0371e2e5e6176f82090daf33969",
+      "frames": 8,
+      "method": "1× builder formulas at density 2"
+    },
+    {
+      "native": "creature-motion-assets/native/kappa/submerged-left-atlas.png",
+      "file": "decor-assets/hd/939892f282b1c7db238342e9-atlas.webp",
+      "master": "creature-motion-assets/masters/submerged-20261108/kappa.png",
+      "masterSha256": "7fbae4e3672f0fc407d2605d81bd9d252229f0371e2e5e6176f82090daf33969",
+      "frames": 8,
+      "method": "1× builder formulas at density 2"
+    },
+    {
+      "native": "environment/creature-sleep/kappa-0.png",
+      "file": "decor-assets/hd/7532d02d4cfc318577525ad3.webp",
+      "master": "environment/creature-sleep/masters/kappa.png",
+      "masterSha256": "90e038900b2c0a03da046662d2b800b2bd4ed11b4ac59ff6f12df482308986b9",
+      "frames": 1,
+      "method": "build-creature-sleep at density 2"
+    },
+    {
+      "native": "environment/creature-sleep/kappa-1.png",
+      "file": "decor-assets/hd/10561203c14ceecd6f3f8fef.webp",
+      "master": "environment/creature-sleep/masters/kappa.png",
+      "masterSha256": "90e038900b2c0a03da046662d2b800b2bd4ed11b4ac59ff6f12df482308986b9",
+      "frames": 1,
+      "method": "build-creature-sleep at density 2"
+    },
+    {
+      "native": "environment/creature-sleep/kappa-2.png",
+      "file": "decor-assets/hd/7e22c7d9eccdad81fc1a6117.webp",
+      "master": "environment/creature-sleep/masters/kappa.png",
+      "masterSha256": "90e038900b2c0a03da046662d2b800b2bd4ed11b4ac59ff6f12df482308986b9",
+      "frames": 1,
+      "method": "build-creature-sleep at density 2"
+    },
+    {
+      "native": "environment/creature-sleep/kappa-3.png",
+      "file": "decor-assets/hd/afcd8fc98b6f90c750a8cbe6.webp",
+      "master": "environment/creature-sleep/masters/kappa.png",
+      "masterSha256": "90e038900b2c0a03da046662d2b800b2bd4ed11b4ac59ff6f12df482308986b9",
+      "frames": 1,
+      "method": "build-creature-sleep at density 2"
     }
   ],
   "skipped": [

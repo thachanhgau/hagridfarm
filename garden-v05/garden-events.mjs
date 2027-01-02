@@ -1,9 +1,9 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1.42';
-import {cropVisualKind, el, button, num, visualItemIcon} from './ui-utils.mjs?v=27.1.42';
-import {stableHash} from './scene-animation.mjs?v=27.1.42';
-import {dayKeyFor} from './garden-quests.mjs?v=27.1.42';
-import {pixelIcon, rewardChips} from './pixel-icons.mjs?v=27.1.42';
-import {slot} from './bag-ui.mjs?v=27.1.42';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.43';
+import {cropVisualKind, el, button, num, visualItemIcon} from './ui-utils.mjs?v=27.1.43';
+import {stableHash} from './scene-animation.mjs?v=27.1.43';
+import {dayKeyFor} from './garden-quests.mjs?v=27.1.43';
+import {pixelIcon, rewardChips} from './pixel-icons.mjs?v=27.1.43';
+import {slot} from './bag-ui.mjs?v=27.1.43';
 
 export const EVENT_STORAGE_KEY = 'hpvn-garden-v23-events';
 export const AFFINITY_STORAGE_KEY = 'hpvn-garden-v23-affinity';
@@ -135,7 +135,13 @@ const SEASONAL_EVENTS = HOGWARTS_EVENTS.filter((e) => e.season);
 
 export function normalizeEventMode(value) {
   const key = String(value ?? '').trim().toLowerCase();
-  return EVENT_MAP.has(key) ? key : 'event_halloween';
+  return EVENT_MAP.has(key) ? key : 'none';
+}
+
+/** The festival of a saved scene. Until V27.1.42 a garden that had never picked one was saved as day, clear, «Lễ Hội Ma»;
+ * a scene saved since then always names its `place`, so that trio without one (`old`) is nobody's choice. */
+export function sceneEvent(scene, old = !scene?.place) {
+  return old && scene?.event === 'event_halloween' && scene.atmosphere === 'day' && scene.weather === 'clear' ? 'none' : scene?.event;
 }
 
 export function eventConfig(mode) {
@@ -247,11 +253,13 @@ export const LEGACY_MILESTONES = Object.freeze({
 const count = (v) => Math.max(0, Number(v) || 0);
 const strings = (list) => (Array.isArray(list) ? [...new Set(list.filter((id) => typeof id === 'string'))] : []);
 
+// Saves before V25 counted points under no known festival as «Lễ Hội Ma».
+const legacyEventId = id => (EVENT_MAP.has(String(id ?? '').trim().toLowerCase()) ? normalizeEventMode(id) : 'event_halloween');
 function legacyPoints(src) {
-  const activeEventId = normalizeEventMode(src.activeEventId);
+  const activeEventId = legacyEventId(src.activeEventId);
   if (!src.pointsByEvent || typeof src.pointsByEvent !== 'object') return {[activeEventId]: count(src.points)};
   const out = {};
-  for (const [id, value] of Object.entries(src.pointsByEvent)) out[normalizeEventMode(id)] = count(value);
+  for (const [id, value] of Object.entries(src.pointsByEvent)) out[legacyEventId(id)] = count(value);
   return out;
 }
 

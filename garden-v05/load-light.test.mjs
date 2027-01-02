@@ -99,3 +99,24 @@ test('tray images wait for the first frame: shown ones, then the closed trays\''
     assert.ok(hidden.attrs.src, 'its tray opened'); assert.equal(taken.attrs.src, 'other.png');
   } finally { delete globalThis.document; }
 });
+
+// Ticket #161 (02/01/2027): one failed copy of the sky left the pine forest around the cloud scene for the whole visit.
+test('the picture around the garden follows its scene even when the sky copy or a tile fails', async () => {
+  class Image { naturalWidth = 64; naturalHeight = 64; set src(value) { this.source = value; this.currentSrc = value; queueMicrotask(() => this.onload?.()); } get src() { return this.source; } }
+  const {canvas} = canvasWith(Image), props = {}, realFetch = globalThis.fetch, {createObjectURL, revokeObjectURL} = URL;
+  canvas.parentElement = {style: {setProperty: (name, value) => { props[name] = value; }}};
+  const make = canvas.ownerDocument.createElement; let encodes = true, n = 0;
+  canvas.ownerDocument.createElement = () => Object.assign(make(), {toBlob: (done) => done(encodes ? {} : null)});
+  globalThis.fetch = () => Promise.reject(new TypeError('offline')); URL.createObjectURL = () => 'blob:' + ++n; URL.revokeObjectURL = () => {};
+  const ground = () => props['--scenic-ground'], wait = () => new Promise((resolve) => setTimeout(resolve, 20));
+  try {
+    const garden = await createGarden(canvas, {decorAssets: manifest.items}), {now, state} = level500();
+    const show = (extra) => garden.render(state, {now, clock: 0, propsVisible: true, ...extra});
+    show({}); await wait();
+    const forest = ground(); assert.match(forest, /^url\("blob:\d+"\), url\("blob:\d+"\)$/);
+    const spring = await import('./garden-spring.mjs'), sky = runtimeImageUrl(spring.SPRING_TILE), springKit = {...spring, drawRoad() {}, drawPetals() {}}; // the pretend canvas has no pixels
+    encodes = false; show({springKit}); await settle(); show({springKit});
+    assert.equal(ground(), 'none', 'the forest goes at once, before the sky tiles are in');
+    await wait(); assert.equal(ground(), `none, url("${sky}")`);
+  } finally { globalThis.fetch = realFetch; Object.assign(URL, {createObjectURL, revokeObjectURL}); }
+});

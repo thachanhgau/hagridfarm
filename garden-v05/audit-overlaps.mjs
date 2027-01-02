@@ -106,7 +106,7 @@ export async function gardenThings(level, season, mapId, {probe} = {}) {
     now: NOW, clock: 0, propsVisible: true, decorations, winterKit, xmasKit, eventMode: season.eventMode, weatherMode: season.snow ? 'snow' : 'clear',
     winter: {active: Boolean(season.snow)}, xmas: season.snow ? {eve: true, chapter: {socks: []}} : null,
     pumpkin: level >= 30 ? {kit: pumpkinKit, kg: 200, cracked: false, gnome: false, place: () => pumpkinKit.PUMPKIN_PATCH} : null,
-    works: {kit: worksKit, files: worksKit.worksFiles('hut', 3), place: (...a) => {const at = worksKit.worksSpots(3, free('works_part')(...a), [pumpkinKit.PUMPKIN_PATCH, ...taken]); taken.push(...at); return at;}},
+    works: {kit: worksKit, files: worksKit.worksFiles('hut', 3), place: (...a) => {const problem = free('works_part')(...a), at = worksKit.worksSpots(3, (c, r) => (worksKit.worksByScenery(c, r) ? 'busy' : problem(c, r)), [pumpkinKit.PUMPKIN_PATCH, ...taken]); taken.push(...at); return at;}},
     mystery: level >= 10 ? {kit: mysteryKit, scene: mysteryKit.mysteryScene({over: true}), place: (...a) => {
       probe?.(...a);
       const at = mysteryKit.mysterySpots(mysteryKit.mysteryScene({over: true}), (c, r, n) => decorSpotProblem(c, r, {map: a[0], stage: a[1], state: a[2], decorations: a[3], itemId: 'mystery', footprint: [n, n]}), [pumpkinKit.PUMPKIN_PATCH]);

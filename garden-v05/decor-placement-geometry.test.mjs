@@ -13,7 +13,6 @@ import {earnedDecorArt} from './earned-decor-sprites.mjs';
 import {
   DECORATION_SPACE,
   KEEPSAKE_LEGACY_LAYOUT,
-  KEEPSAKE_ACCESS_PATHS,
   KEEPSAKE_DISPLAY_LAYOUT,
   decorationSpaceContains,
   keepsakeGroundRect,
@@ -89,7 +88,7 @@ const findCanonicalServerModule = () => {
 };
 
 test('placement space matches the final 33.5-row scene edge', () => {
-  assert.deepEqual(DECORATION_SPACE, {minCol: -5, maxCol: 33, minRow: -13.5, maxRow: 33.5});
+  assert.deepEqual(DECORATION_SPACE, {minCol: -5, maxCol: 33.5, minRow: -13.5, maxRow: 33.5});
   // Every species has a final-plaza statue spot (garden expansion phase 2 added Thủy quái and the three land species).
   assert.equal(KEEPSAKE_DISPLAY_LAYOUT.length, Object.keys(CREATURE).length);
   assert.deepEqual(KEEPSAKE_DISPLAY_LAYOUT.map(entry => entry.species), Object.keys(CREATURE));
@@ -108,8 +107,8 @@ test('client decoration space stays in parity with the canonical Functions bound
   assert.ok(server.DECORATION_SPACE, `${serverPath}: canonical DECORATION_SPACE export is required`);
   assert.deepEqual(DECORATION_SPACE, server.DECORATION_SPACE);
   assert.strictEqual(server.DECORATION_BOUNDS, server.DECORATION_SPACE);
-  for (const point of [[-5, -1], [33, 33.5]]) assert.equal(server.isDecorationSpot(point), true);
-  for (const point of [[33.5, 33.5], [33, 34], [33, 33.25]]) assert.equal(server.isDecorationSpot(point), false);
+  for (const point of [[-5, -1], [33.5, 33.5]]) assert.equal(server.isDecorationSpot(point), true);
+  for (const point of [[34, 33.5], [33, 34], [33, 33.25]]) assert.equal(server.isDecorationSpot(point), false);
 });
 
 test('pre-final keepsakes retain the legacy one-row frontier without paired overlaps', () => {
@@ -122,20 +121,19 @@ test('pre-final keepsakes retain the legacy one-row frontier without paired over
     assert.deepEqual(obstacles.placements.map(entry => entry.anchor[0]), Array.from({length: expectedCount}, (_, index) => 2 + index * 2));
     assert.equal(new Set(obstacles.placements.map(entry => entry.anchor.join(','))).size, expectedCount, `level ${level}: unique anchors`);
     assert.ok(obstacles.placements.every(entry => stageContains(stage, ...entry.anchor)), `level ${level}: stage-contained anchors`);
-    assert.deepEqual(obstacles.access, [], `level ${level}: final-plaza path is not reserved early`);
     for (let left = 0; left < obstacles.ground.length; left += 1) {
       for (let right = left + 1; right < obstacles.ground.length; right += 1) {
         assert.equal(rectIntersects(obstacles.ground[left], obstacles.ground[right]), false, `level ${level}: ground overlap ${left}/${right}`);
       }
     }
   }
-  // Chapter 6 (level 100) already holds the whole plaza and its access path.
+  // Chapter 6 (level 100) already holds the whole plaza.
   for (const stage of GARDEN_STAGES.filter(entry => entry.level >= 100)) {
     const final = keepsakeDisplayPlacements(stage, keepsakeAnchorRow);
     assert.equal(final.length, KEEPSAKE_DISPLAY_LAYOUT.length, `level ${stage.level}: plaza`); // every species (phase 2: 16)
     assert.deepEqual([...new Set(final.map(entry => entry.anchor[1]))], [25, 27]);
-    const {ground, access} = keepsakeObstacles({keepsakes: allKeepsakes}, stage, (...at) => iso(...at), keepsakeAnchorRow);
-    for (const rect of [...ground, ...access]) {
+    const {ground} = keepsakeObstacles({keepsakes: allKeepsakes}, stage, (...at) => iso(...at), keepsakeAnchorRow);
+    for (const rect of ground) {
       for (const [col, row] of [[rect.c0, rect.r0], [rect.c1, rect.r0], [rect.c0, rect.r1], [rect.c1, rect.r1]]) {
         assert.ok(stageContains(stage, col, row), `level ${stage.level}: plaza inside the opened land`);
       }
@@ -155,7 +153,6 @@ test('keepsake plaza uses real bases, authored silhouettes, and a reachable side
     assert.equal(scene.pens.some(pen => rectIntersects(ground, {
       c0: pen.col, c1: pen.col + pen.width, r0: pen.row, r1: pen.row + pen.height,
     })), false);
-    assert.equal(obstacles.access.some(access => rectIntersects(ground, access)), false);
   }
   for (let left = 0; left < obstacles.screen.length; left += 1) {
     for (let right = left + 1; right < obstacles.screen.length; right += 1) {
@@ -163,7 +160,6 @@ test('keepsake plaza uses real bases, authored silhouettes, and a reachable side
         <= 0.1 * Math.min(area(obstacles.screen[left]), area(obstacles.screen[right])));
     }
   }
-  assert.ok(KEEPSAKE_ACCESS_PATHS.some(path => path.c0 <= 16 && path.c1 >= 16 && path.r0 <= 22.5 && path.r1 >= 23));
   assert.ok(GARDEN_PATHS.some(path => path.some(([col, row]) => col === 16 && row === 23)));
 });
 

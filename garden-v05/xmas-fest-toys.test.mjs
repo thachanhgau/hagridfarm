@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {GARDEN_STAGES, stageContains} from './garden-growth.mjs';
 import {SNOWMAN_GROUND, RESERVED_ZONES, decorSpotProblem} from './decor-placement-ui.mjs';
+import {seasonalZones} from './garden-spatial-registry.mjs';
 import {hearthObjects, xmasNudge} from './garden-xmas.mjs';
 import {
   SNOWMAN_SPOT, SNOWDRIFT_SPOTS, SANTA_GNOME_SPOT,
@@ -36,12 +37,12 @@ function mockCtx() {
   };
 }
 
-test('Snowman zone [19, 1] is registered in RESERVED_ZONES and blocks decoration placement', () => {
+test('Snowman zone [19, 1] is registered in RESERVED_ZONES and blocks decoration placement while he stands', () => {
   assert.ok(RESERVED_ZONES.some((z) => z.id === 'zone:snowman'));
   assert.deepEqual(SNOWMAN_GROUND, {c0: 18.5, c1: 19.5, r0: 0.5, r1: 1.5});
   const map = JSON.parse(fs.readFileSync(new URL('./scene-data.json', import.meta.url), 'utf8'));
   const reason = decorSpotProblem(19, 1, {
-    map, stage: GARDEN_STAGES.at(-1), state: {decorations: []}, decorations: {}, itemId: 'decor_cauldron',
+    map, stage: GARDEN_STAGES.at(-1), state: {decorations: []}, decorations: {}, itemId: 'decor_cauldron', dynamicObstacles: seasonalZones(map, {fest: {snowman: true}}),
   });
   assert.equal(reason, 'Chỗ này là Người Tuyết Giáng sinh.');
   for (const spot of [SNOWMAN_SPOT, ...SNOWDRIFT_SPOTS, SANTA_GNOME_SPOT]) {

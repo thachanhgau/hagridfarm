@@ -48,7 +48,7 @@ function createMemoryStorage() {
 test('V23.0 Hogwarts Seasonal Festivals cycle, persist, and grant 3-tier milestone rewards', () => {
   assert.equal(HOGWARTS_EVENTS.length, 5);
   assert.equal(normalizeEventMode('event_yule'), 'event_yule');
-  assert.equal(normalizeEventMode('invalid'), 'event_halloween');
+  assert.equal(normalizeEventMode('invalid'), 'none');
 
   assert.equal(nextEventMode('event_halloween'), 'event_yule');
   assert.equal(nextEventMode('event_yule'), 'event_herbology_fair');

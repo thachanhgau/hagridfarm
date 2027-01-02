@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WORKS_HOMES, worksFiles, worksReceiptText, worksSpots, mineLine} from './garden-works.mjs?v=27.1.11';
+import {WORKS_HOMES, worksAwayOf, worksFiles, worksReceiptText, worksSpots, mineLine} from './garden-works.mjs?v=27.1.11';
+import {loadVisualPrefs, saveVisualPrefs} from './hpvn-bridge.mjs';
 import {nextGoal, todayRows} from './next-goal.mjs?v=27.1.11';
 
 // Section 4 «Công trình chung» + «Thẻ tem cú» (server functions/games/garden-works-core.js).
@@ -17,6 +18,19 @@ test('finished parts: one file per tier reached, each on its own free 2×2 by th
  const clash = (a, b) => a.col < b.col + b.cols && b.col < a.col + a.cols && a.row < b.row + b.rows && b.row < a.row + a.rows;
  assert.notDeepEqual(spots[0], WORKS_HOMES[0]);
  assert.ok(!clash(spots[0], spots[1]) && !clash(spots[0], pumpkin));
+});
+
+// Owner 02/01/2027: «các món này không xài có thể cất».
+test('a finished part put away leaves its spot; the others stay where they are, and the choice survives a reload', () => {
+ const away = worksAwayOf('buckbeak', ['buckbeak-3', 'hut-1']);
+ assert.deepEqual(away, [2]);
+ assert.deepEqual(worksFiles('buckbeak', 3, away), ['environment/works/buckbeak-1.png', 'environment/works/buckbeak-2.png']);
+ assert.deepEqual(worksFiles('buckbeak', 3, [0, 1, 2]), []);
+ assert.deepEqual(worksSpots(3, () => '', [], [0]), WORKS_HOMES.slice(1));
+ const m = new Map(), storage = {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v)};
+ saveVisualPrefs({worksAway: ['buckbeak-3', 'buckbeak-3', '<b>', 7]}, storage);
+ assert.deepEqual(loadVisualPrefs(storage).worksAway, ['buckbeak-3']);
+ assert.deepEqual(loadVisualPrefs({getItem: () => null}).worksAway, []);
 });
 
 test('receipts read as one line with no emoji', () => {

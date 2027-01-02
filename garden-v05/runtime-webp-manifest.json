@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "ec9398c73176",
+  "revision": "5b6210550536",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -7346,40 +7346,40 @@
       "file": "runtime-webp/creature-motion-assets/native/grindylow/left-atlas.webp",
       "width": 384,
       "height": 480,
-      "sourceBytes": 29642,
-      "bytes": 17690,
-      "sourceSha256": "0b9790ef660c374ccdb08aca992aa9084f80346f5a27cd38a03f7eb5a8995851",
-      "sha256": "9a013f3cdf6ac20701e3f60862790d337fc8ae8e759480066d47d5636bd086ca"
+      "sourceBytes": 28917,
+      "bytes": 17576,
+      "sourceSha256": "d7663b24b5fd471818e95de3e7b4ef4eb97114f60c59d4365d778325a57910ee",
+      "sha256": "80397c037cce19097f30f90d0561d72af0f1c5dbff6bcaeda2658c6a229d9a58"
     },
     {
       "source": "creature-motion-assets/native/grindylow/right-atlas.png",
       "file": "runtime-webp/creature-motion-assets/native/grindylow/right-atlas.webp",
       "width": 384,
       "height": 480,
-      "sourceBytes": 29340,
-      "bytes": 17750,
-      "sourceSha256": "5286358f6b30f12ee560c3987594bd47f46e1cfbc04ecfe8ad1b11e18a6b3e02",
-      "sha256": "69a3512d8f24bf3d737129c353df46a9612eec1df6cf15ae97524ee660d738d7"
+      "sourceBytes": 28916,
+      "bytes": 17626,
+      "sourceSha256": "7fc6b18366fb13be4ddc99e310f8e1870890f0b3ebbafc404f23ea41b8d40166",
+      "sha256": "153c534a490f5b306e7d7b27e1e2898beaf270bbaa279829b039f8ac5c0731a7"
     },
     {
       "source": "creature-motion-assets/native/grindylow/submerged-left-atlas.png",
       "file": "runtime-webp/creature-motion-assets/native/grindylow/submerged-left-atlas.webp",
       "width": 512,
       "height": 192,
-      "sourceBytes": 9526,
-      "bytes": 5988,
-      "sourceSha256": "4a8ebf3e09794a57fc2e5d93cac144a09c4c441bfdeb1acecabad2687b1ee67a",
-      "sha256": "42c92fe38d683f7255705b04f2ff738c05d6e568d62b9662a6dbfdff2b4046ae"
+      "sourceBytes": 8670,
+      "bytes": 5304,
+      "sourceSha256": "ef625dd48c32ddd739dc541e047e2af944a5f1a4ca123e090213c77fd5c3597f",
+      "sha256": "042745de89603d8c47ea0bd794d98a689077d35bd423d8d24dd9c2443fb80ea9"
     },
     {
       "source": "creature-motion-assets/native/grindylow/submerged-right-atlas.png",
       "file": "runtime-webp/creature-motion-assets/native/grindylow/submerged-right-atlas.webp",
       "width": 512,
       "height": 192,
-      "sourceBytes": 9550,
-      "bytes": 6022,
-      "sourceSha256": "38d27ebc95ebc2bdf3c407697221a91c10502ee0ed3666fbdddbe2dd46a261f4",
-      "sha256": "e99a5bd843248145cc46a0f87cbb2dea694bd890822aad67728a954d489375c1"
+      "sourceBytes": 8683,
+      "bytes": 5308,
+      "sourceSha256": "ca3d801ebb0e6f6b0ced3b01286cb1c9cf27eaf2795320937f160beb0c94eecd",
+      "sha256": "40d2cd21efbc3001f121acb36021d5c1272ddb58ae3c01dd0b482d3d0f9a9f22"
     },
     {
       "source": "creature-motion-assets/native/hippogriff/left-atlas.png",
@@ -7406,40 +7406,40 @@
       "file": "runtime-webp/creature-motion-assets/native/kappa/left-atlas.webp",
       "width": 384,
       "height": 480,
-      "sourceBytes": 32414,
-      "bytes": 18860,
-      "sourceSha256": "0c82ae834faac8eddb12260e4fb749952a6f6c4eeeb3b00b03e099c19e105715",
-      "sha256": "d2e05259bd962ea2a4ded8bae80c223564712b6de152f0c8f6ac6a08ff2a8a50"
+      "sourceBytes": 32402,
+      "bytes": 20588,
+      "sourceSha256": "7114fc93ce84eb51596a5198cbc2acf305e4a2be9f67a90bd22a9615873ecf32",
+      "sha256": "e8923b71e1ceabaa67f769c221da20743b48884b7cc1d878912c01adb9c34cf5"
     },
     {
       "source": "creature-motion-assets/native/kappa/right-atlas.png",
       "file": "runtime-webp/creature-motion-assets/native/kappa/right-atlas.webp",
       "width": 384,
       "height": 480,
-      "sourceBytes": 32344,
-      "bytes": 19080,
-      "sourceSha256": "38bf5c07441846e2c3a476be1365e51a4dc1231e5510374e534de9649ef8acc4",
-      "sha256": "840a995d2366d57fe627c727a90038952c2c3fe5f172570713d3a04a49721820"
+      "sourceBytes": 32401,
+      "bytes": 20830,
+      "sourceSha256": "722b11c6ac72911d3aecf1e81938ecc0d8207029d6ba36153e4bf5437ee0cbe3",
+      "sha256": "7b66228357444e92738e6e903920c6379caba7d972dc42246bcf1681db4d8028"
     },
     {
       "source": "creature-motion-assets/native/kappa/submerged-left-atlas.png",
       "file": "runtime-webp/creature-motion-assets/native/kappa/submerged-left-atlas.webp",
       "width": 512,
       "height": 192,
-      "sourceBytes": 12314,
-      "bytes": 7514,
-      "sourceSha256": "1f4aed5e86c806f493414fbc5a7f8e27da072d8be50b1247bb6f8671214c8f47",
-      "sha256": "aaa4f4d59424bafc6f1e34a2a0e579792745d40191d1029335a3e4ac0dcb7c82"
+      "sourceBytes": 11268,
+      "bytes": 7218,
+      "sourceSha256": "90293ca9baba9067ae0dc8ecb44ba3dd1954103ec7bd994e885fa39209f429a7",
+      "sha256": "7864874ccf851f440a170341f9399f8810fae1564ff8a54a93c26ec43ef292b1"
     },
     {
       "source": "creature-motion-assets/native/kappa/submerged-right-atlas.png",
       "file": "runtime-webp/creature-motion-assets/native/kappa/submerged-right-atlas.webp",
       "width": 512,
       "height": 192,
-      "sourceBytes": 12281,
-      "bytes": 7562,
-      "sourceSha256": "7e08c0266ed67293dd33694302cf3ca3ddc73a926105477e59d329d028d04d2f",
-      "sha256": "d5a3c923011fac9004a60500358933355e5dd5893c6069566530cf9786ac8853"
+      "sourceBytes": 11258,
+      "bytes": 7248,
+      "sourceSha256": "fc62dadc368d135e2c527079262d87f6c0dd157e99d628e1f298ae5885c709a7",
+      "sha256": "279d58a674b142dee6fe55d93edade57d9bf822d3577cea4bb8a0dfebd953234"
     },
     {
       "source": "creature-motion-assets/native/knarl/left-atlas.png",
@@ -24276,40 +24276,40 @@
       "file": "runtime-webp/environment/creature-sleep/grindylow-0.webp",
       "width": 96,
       "height": 96,
-      "sourceBytes": 677,
-      "bytes": 370,
-      "sourceSha256": "5830d7e5ea01f336783391f1a41cde55354da38a772da2f4d163935596e8ad39",
-      "sha256": "70657a99fd8e56a65c8d80345d8e206ed11e318376b3386dcb15bddb9a18ffa7"
+      "sourceBytes": 632,
+      "bytes": 334,
+      "sourceSha256": "bf39ed75ceb1c7c46ebe7af50d9b29ead9a62f1b1a0247c2fa9065d7e93ab27c",
+      "sha256": "c719a9c48e1a58621c65fab4e5ce1c006ca09481d450e3b34d780d11082c2a5b"
     },
     {
       "source": "environment/creature-sleep/grindylow-1.png",
       "file": "runtime-webp/environment/creature-sleep/grindylow-1.webp",
       "width": 96,
       "height": 96,
-      "sourceBytes": 964,
-      "bytes": 504,
-      "sourceSha256": "cf7b0e8b8bd5696b69c094fb20cc69563ca34e276df69b465fd52567879db904",
-      "sha256": "77081b09edc8ac47ac6727d25c63d8cd3c835d40148eb62f1c82a4c4bb8101a2"
+      "sourceBytes": 799,
+      "bytes": 458,
+      "sourceSha256": "00368b5d3b7f2241ea8e5908b1a96de9de3e1ad05d32f7eefc338dbf2dbd61df",
+      "sha256": "f4e5c03042ffbd3b113ba5638db7e9c4df02407583f28e17534c0bc5a97c1333"
     },
     {
       "source": "environment/creature-sleep/grindylow-2.png",
       "file": "runtime-webp/environment/creature-sleep/grindylow-2.webp",
       "width": 96,
       "height": 96,
-      "sourceBytes": 1225,
-      "bytes": 678,
-      "sourceSha256": "19d0267310828d901ea48fa2c297b64acf4a757a79ca1b90cb0680c6b6617b9f",
-      "sha256": "5e7152e0dc2a0b935d01f8fb3b8a6c79f61500eebdf8b9ca2eb69d098158dd47"
+      "sourceBytes": 964,
+      "bytes": 576,
+      "sourceSha256": "c2c4e48ddc82b1350de36af335ea86afb87804a62b6a60b681bd28b9167a2fbd",
+      "sha256": "f22eb90903bcebb25397cc67ecbfee49454222765a11a24ac3d5dcff864ed538"
     },
     {
       "source": "environment/creature-sleep/grindylow-3.png",
       "file": "runtime-webp/environment/creature-sleep/grindylow-3.webp",
       "width": 96,
       "height": 96,
-      "sourceBytes": 1657,
-      "bytes": 946,
-      "sourceSha256": "4b3d63b81b56688f957e96eb0f7eaa95b23a7ac6d28349a3d19393a011902a52",
-      "sha256": "6dafa96f6e11e332708e8888e116d8911b9ac51d226e83bf9174cfaf63d3ed3d"
+      "sourceBytes": 1263,
+      "bytes": 744,
+      "sourceSha256": "dcfd968b53c866f150e63325e950f7683f0fbc949f31c2ec691610407484c4c1",
+      "sha256": "fb149ae7adcb0e89c83c0ee2174f8d49c69ebc04a4572ae87596dc0cc3170046"
     },
     {
       "source": "environment/creature-sleep/hippogriff-0.png",
@@ -24356,40 +24356,40 @@
       "file": "runtime-webp/environment/creature-sleep/kappa-0.webp",
       "width": 96,
       "height": 96,
-      "sourceBytes": 632,
-      "bytes": 346,
-      "sourceSha256": "e030b77113a5042919f1ba7b6815ccd43dcb3fd09c5fb9c0daa0734c2863781e",
-      "sha256": "8ae5a784a626157eaad14453f3999b76a852482507cc2e9475c8a160b2f625aa"
+      "sourceBytes": 658,
+      "bytes": 384,
+      "sourceSha256": "26195cac1e14dba4c0956255388d718849e8713900a44ad649a48a45be66f857",
+      "sha256": "b68e793a1b02968a0dfa60a6ca6d3b4cf2ec59b48c74a26c3dd9460391fc9d0b"
     },
     {
       "source": "environment/creature-sleep/kappa-1.png",
       "file": "runtime-webp/environment/creature-sleep/kappa-1.webp",
       "width": 96,
       "height": 96,
-      "sourceBytes": 872,
-      "bytes": 462,
-      "sourceSha256": "e73f4016be301a5f339d9f6a1a147bdfb0d7a17046f01262570899ca7b55e72b",
-      "sha256": "4c40e686048ecd2f747d9c099164cdb8d507d9d7442970cef27e66f760cae5cb"
+      "sourceBytes": 857,
+      "bytes": 514,
+      "sourceSha256": "44be7c350b9ff1566d8e0407d9d5dee90fbf267cae3df69f7dbd18763c026699",
+      "sha256": "8270a338a4f04d369864f159e7cd224d3880c50addf79943b571246c12cccf11"
     },
     {
       "source": "environment/creature-sleep/kappa-2.png",
       "file": "runtime-webp/environment/creature-sleep/kappa-2.webp",
       "width": 96,
       "height": 96,
-      "sourceBytes": 1113,
-      "bytes": 630,
-      "sourceSha256": "601fcc57b3369ee6c0fafa0e247f6737362bd462a745b754d98d05cafeec6595",
-      "sha256": "a81d9ae8797c9f140236467e99a207733f416386a909bedd34202bdcca393bb5"
+      "sourceBytes": 1033,
+      "bytes": 640,
+      "sourceSha256": "320ac0e7cf2a7ffe53dc6ba8e3bdacb5e15c8ca6ad803197559a0035d6040974",
+      "sha256": "08c832922bd30c8d83731789371d7508a002da3fafbec27acac47be3a505e306"
     },
     {
       "source": "environment/creature-sleep/kappa-3.png",
       "file": "runtime-webp/environment/creature-sleep/kappa-3.webp",
       "width": 96,
       "height": 96,
-      "sourceBytes": 1336,
-      "bytes": 770,
-      "sourceSha256": "5fc15633afe479c8bf4708e4b105e1bb71b80d0297dcbb18fb9bfef958928bc8",
-      "sha256": "3720e85d59e895df12d6c7205623008b3a02d0b4d26ca109e09c208261dad73f"
+      "sourceBytes": 1230,
+      "bytes": 750,
+      "sourceSha256": "1b1b92021f6d8365ee86c8a202df9c360ab7976c5813b4df91d7fb7546ea522f",
+      "sha256": "926f376c5c3ca9cdbfb0202265d1997407836edd7ff3bb305ae94a7bf1cfbf67"
     },
     {
       "source": "environment/creature-sleep/knarl-0.png",
@@ -27456,10 +27456,10 @@
       "file": "runtime-webp/environment/village/bui.webp",
       "width": 160,
       "height": 144,
-      "sourceBytes": 4606,
-      "bytes": 3160,
-      "sourceSha256": "2a4faf296a2922cfd46bd1dd75bc0aba87ddf79483b36d2cb7292ec713ec78fc",
-      "sha256": "bd096b1da33714926a8be7761af9c20f29a28ac3333084b8634e9e48bec4c58e"
+      "sourceBytes": 5814,
+      "bytes": 4188,
+      "sourceSha256": "f771271033cf1a7ca1491d95b6bf9f1a2a595ca36f431df19e84f13a70f29817",
+      "sha256": "436166426b34b452ab6acc76e3d9134420e27ad7a03306d1809589654b9c7916"
     },
     {
       "source": "environment/village/cong.png",
@@ -27496,10 +27496,10 @@
       "file": "runtime-webp/environment/village/ho.webp",
       "width": 608,
       "height": 486,
-      "sourceBytes": 37697,
-      "bytes": 22606,
-      "sourceSha256": "e46ff602d6aea04cc4314cfc67facd64e68639e6657f9bf656db006a1c198140",
-      "sha256": "5d58504972a670bbecadee06f1d4ab0d9e15dee67de21fae46a89700821f4685"
+      "sourceBytes": 37990,
+      "bytes": 22354,
+      "sourceSha256": "ea84831a1082f39492716ad571ab249ce611546f1900ef86e0085918b05a00ec",
+      "sha256": "d1a6cefd71aac16cbd3f6bf270032f36a42fb786368081147c0b45b0da35b6f7"
     },
     {
       "source": "environment/village/nen_lang_dem.png",
@@ -28509,11 +28509,6 @@
       "sha256": "01ebafbbba77aa6b7b63ee5f85803f89a291ff9c50bb18988c2bbc64f400d0f9"
     },
     {
-      "file": "decor-assets/hd/02014acd44ff0017b4c6567c-atlas.webp",
-      "bytes": 18166,
-      "sha256": "02014acd44ff0017b4c6567cf3faf7630983ad7f73946c04be2691475960b5ab"
-    },
-    {
       "file": "decor-assets/hd/0214d92a92ac136ecb98b52d.webp",
       "bytes": 8720,
       "sha256": "0214d92a92ac136ecb98b52da5671e01ffd85eb7fc577187781cf9ca78c6146c"
@@ -29109,6 +29104,11 @@
       "sha256": "104fde5075bea443c265cd22372fd5e9b2e0ee6bc02ac9f4c73e3ca79dd3f84b"
     },
     {
+      "file": "decor-assets/hd/10561203c14ceecd6f3f8fef.webp",
+      "bytes": 1136,
+      "sha256": "10561203c14ceecd6f3f8feff882fe123a04647d5fcf6fabb6763c882aafec5a"
+    },
+    {
       "file": "decor-assets/hd/105948f7aa0c027117079079.webp",
       "bytes": 5652,
       "sha256": "105948f7aa0c027117079079e9ae339a88c5f53840297fe040c7fe972e3c95c3"
@@ -29162,11 +29162,6 @@
       "file": "decor-assets/hd/117e3d8d325cf47a5276e7f0.webp",
       "bytes": 9876,
       "sha256": "117e3d8d325cf47a5276e7f097958cee8569ed8ab5d19e60075acfeaa3f0c0ab"
-    },
-    {
-      "file": "decor-assets/hd/11b8e9107034ccf8ee2cf86f.webp",
-      "bytes": 2188,
-      "sha256": "11b8e9107034ccf8ee2cf86fc9cefd21d4e05178bac40fd0ded4de63bcfeb911"
     },
     {
       "file": "decor-assets/hd/11dfd5f34d71e46002d3faf6-atlas.webp",
@@ -29574,6 +29569,11 @@
       "sha256": "1cd5d40ba358a85991254bbc56325f481c82c01fa452f06e133d6e27ff033dcc"
     },
     {
+      "file": "decor-assets/hd/1ce6ef48f51e37c2c91bd2e5.webp",
+      "bytes": 690,
+      "sha256": "1ce6ef48f51e37c2c91bd2e5c7040887db241796309972dadb0720a92e77287d"
+    },
+    {
       "file": "decor-assets/hd/1ce9ef64083344f3d66ca6b0.webp",
       "bytes": 304,
       "sha256": "1ce9ef64083344f3d66ca6b04ae56d67c497eb078999bb9dc8e8f5fb4b7351be"
@@ -29977,6 +29977,11 @@
       "file": "decor-assets/hd/27488ae483e0d0a998cd981b.webp",
       "bytes": 1484,
       "sha256": "27488ae483e0d0a998cd981bed18f52182919b5914d71fb11a701ae4ba802633"
+    },
+    {
+      "file": "decor-assets/hd/278289bb356f7bf0ac51e516-atlas.webp",
+      "bytes": 12872,
+      "sha256": "278289bb356f7bf0ac51e5166a2970e72e2afdbee7c459c0802ee6cd8ef375b6"
     },
     {
       "file": "decor-assets/hd/2788d93f5423ba59f200f65d.webp",
@@ -30454,11 +30459,6 @@
       "sha256": "32993fe42c405eea5f2595ee153e4a5be66e339ca3dfd549eea6b09024b39b3a"
     },
     {
-      "file": "decor-assets/hd/329a75f380c092be9907f82f.webp",
-      "bytes": 1816,
-      "sha256": "329a75f380c092be9907f82f1353d9eb5c413e18ff183bef373abc36f65ec473"
-    },
-    {
       "file": "decor-assets/hd/32a5f5fbb001c1a6ca42f25c.webp",
       "bytes": 2112,
       "sha256": "32a5f5fbb001c1a6ca42f25c76f13e0f3d151174954ab3b4412c1e571919ccb1"
@@ -30872,11 +30872,6 @@
       "file": "decor-assets/hd/3c2340ce7449688d7855c8f7.webp",
       "bytes": 4602,
       "sha256": "3c2340ce7449688d7855c8f7f222c2574e484983b9bc42a8a116badc89613ac0"
-    },
-    {
-      "file": "decor-assets/hd/3c3e6427ff446eb5b0edd402.webp",
-      "bytes": 3002,
-      "sha256": "3c3e6427ff446eb5b0edd402909ea078ef2adea1f7435383da1739f6c01c3f4d"
     },
     {
       "file": "decor-assets/hd/3c85b88773f713d759496e21.webp",
@@ -31714,11 +31709,6 @@
       "sha256": "51bcaf70ab44bf91065647e6e164dfd41210b5478e8d5925b5790984e5e05052"
     },
     {
-      "file": "decor-assets/hd/52141be55cf9e6d27d37913b-atlas.webp",
-      "bytes": 55852,
-      "sha256": "52141be55cf9e6d27d37913b89f7c84e5eaacebba11554e9841055342032fe8e"
-    },
-    {
       "file": "decor-assets/hd/52773c7436509e8eec3bb4c5.webp",
       "bytes": 1428,
       "sha256": "52773c7436509e8eec3bb4c55f6cd5032739b90c92be11a2748b96dc2dcd0015"
@@ -32139,11 +32129,6 @@
       "sha256": "5c2947b676efd4dae600fc032a2b0f764fddd9dd45e9c9165ce86640ca1de0a7"
     },
     {
-      "file": "decor-assets/hd/5c37ae208f7b52a2df3bd0cc.webp",
-      "bytes": 2062,
-      "sha256": "5c37ae208f7b52a2df3bd0cc9e50a6e7bc69b0c7bc5982667d8fa8f0416ecc6e"
-    },
-    {
       "file": "decor-assets/hd/5c4f7b3a4a227ac0a4061a68.webp",
       "bytes": 2986,
       "sha256": "5c4f7b3a4a227ac0a4061a68e0b7404aa7f67038139aef5aecd4bc42bd963647"
@@ -32292,11 +32277,6 @@
       "file": "decor-assets/hd/609eb851ce79686dc4a68688-atlas.webp",
       "bytes": 8784,
       "sha256": "609eb851ce79686dc4a686889873e6880905be5ad27d4855e238d753045d6089"
-    },
-    {
-      "file": "decor-assets/hd/60d3afd3a0cd0c991323f6eb-atlas.webp",
-      "bytes": 15852,
-      "sha256": "60d3afd3a0cd0c991323f6eb7d2e4623142ca70ecd2521bc3f8a57dcd96e24e2"
     },
     {
       "file": "decor-assets/hd/60e4632ac1811fc33b270112.webp",
@@ -32549,9 +32529,19 @@
       "sha256": "68dae0e15cd8dfd9e4763fd000cb970add1dc2a5a72a77e26c87ab17fda0a39d"
     },
     {
+      "file": "decor-assets/hd/6905cc25ccc09d5faa540300-atlas.webp",
+      "bytes": 53808,
+      "sha256": "6905cc25ccc09d5faa540300c07b315341faa4b731544f9b66702aad429b8f48"
+    },
+    {
       "file": "decor-assets/hd/693c232f941a14d142c980b2-atlas.webp",
       "bytes": 14830,
       "sha256": "693c232f941a14d142c980b2b7a7543ce1eb61d776961afb803142988b19d158"
+    },
+    {
+      "file": "decor-assets/hd/694c398387e3c7afab5817e9.webp",
+      "bytes": 1004,
+      "sha256": "694c398387e3c7afab5817e99194cd7ad065f7ac8f29c659d4ecc996731d9ecf"
     },
     {
       "file": "decor-assets/hd/6951f1b9c9e91b71be58d12f.webp",
@@ -32759,6 +32749,11 @@
       "sha256": "6f6bae37b295d468579d474765d6245693d744c9bf0996c6a848c0c8d244cf42"
     },
     {
+      "file": "decor-assets/hd/6f76cd3c72b56370b5b95400-atlas.webp",
+      "bytes": 18336,
+      "sha256": "6f76cd3c72b56370b5b954001d8fb5e0c95ed3dc8d024dac0b8b6c6ed7a2b46f"
+    },
+    {
       "file": "decor-assets/hd/6fd3ba29d57c75ec58ad9ec1-atlas.webp",
       "bytes": 16108,
       "sha256": "6fd3ba29d57c75ec58ad9ec1dcd49b76681c802cc146a796ed29b8de7732d8b6"
@@ -32782,6 +32777,11 @@
       "file": "decor-assets/hd/705750aad1135134b8b9b0a4.webp",
       "bytes": 2156,
       "sha256": "705750aad1135134b8b9b0a441e66199949aaabfcedf34a63a7ed921be46a11b"
+    },
+    {
+      "file": "decor-assets/hd/706be93d15bc670d0fa81942-atlas.webp",
+      "bytes": 54356,
+      "sha256": "706be93d15bc670d0fa8194292b0366b766b896ca700773e9bd6ee11429b1d56"
     },
     {
       "file": "decor-assets/hd/70feb969bb827f3a2b0a068f.webp",
@@ -32817,6 +32817,11 @@
       "file": "decor-assets/hd/71cdee60052e9d253283e4a0-atlas.webp",
       "bytes": 17530,
       "sha256": "71cdee60052e9d253283e4a006683544bcb47a8498e600a33c3f5937a26a9b20"
+    },
+    {
+      "file": "decor-assets/hd/71e893b738cee37bb80c3dc8.webp",
+      "bytes": 1688,
+      "sha256": "71e893b738cee37bb80c3dc86c97b0cb57552f308e4b9b1b0651cb3ae361d78b"
     },
     {
       "file": "decor-assets/hd/71f703b904eec13dd1149d1e-atlas.webp",
@@ -32942,6 +32947,11 @@
       "file": "decor-assets/hd/7527deaaa697f422d859261d-atlas.webp",
       "bytes": 22676,
       "sha256": "7527deaaa697f422d859261d84e72bf34c4f325841c83472c58b56f3f077393c"
+    },
+    {
+      "file": "decor-assets/hd/7532d02d4cfc318577525ad3.webp",
+      "bytes": 820,
+      "sha256": "7532d02d4cfc318577525ad39750497ad627f1d991354ba467c649c42d3ed850"
     },
     {
       "file": "decor-assets/hd/75349fdb37bed0fefe469e9f.webp",
@@ -33304,6 +33314,11 @@
       "sha256": "7e0e61c8b6f1ad3f9fce40c2f403e9776cba02cf7f0856f30de726f80cbcbb5a"
     },
     {
+      "file": "decor-assets/hd/7e22c7d9eccdad81fc1a6117.webp",
+      "bytes": 1492,
+      "sha256": "7e22c7d9eccdad81fc1a6117c0fedaf057b240c0d828967b51ba60bfbeda2f16"
+    },
+    {
       "file": "decor-assets/hd/7e4e232654a8478991ccfd7b.webp",
       "bytes": 2260,
       "sha256": "7e4e232654a8478991ccfd7b09af2418244953418b16055fda1f7ce6f3db3b4f"
@@ -33512,11 +33527,6 @@
       "file": "decor-assets/hd/83aa13735a432e708b21150c-atlas.webp",
       "bytes": 15948,
       "sha256": "83aa13735a432e708b21150cbdb07a3e1cbe0c285d915100cdebf33f1e7bc2e9"
-    },
-    {
-      "file": "decor-assets/hd/83dd0d33f35d6a3c9a1745da-atlas.webp",
-      "bytes": 61722,
-      "sha256": "83dd0d33f35d6a3c9a1745da6e33f168804b2f9c70e7621c207a3bc6fe5b395e"
     },
     {
       "file": "decor-assets/hd/84382dadc3d404412e0dcdb2.webp",
@@ -33794,11 +33804,6 @@
       "sha256": "89f317964fdde9c6ed30b9d3161f4b1a464c174b4c52ebdd6882786a53a17d23"
     },
     {
-      "file": "decor-assets/hd/89f5150fabd1764dab703af6.webp",
-      "bytes": 1290,
-      "sha256": "89f5150fabd1764dab703af6b284910fef8ee20cc0f78b6fcbcb754907dcebed"
-    },
-    {
       "file": "decor-assets/hd/8a2a2d681eaae9710589d45b.webp",
       "bytes": 13680,
       "sha256": "8a2a2d681eaae9710589d45b424ce917635735c167f810a9490304a6eb7bc2cb"
@@ -33989,6 +33994,11 @@
       "sha256": "8ecbca753c6daa5da166c75a011c229c76ddff20f778cda38d828b81cc4cf28e"
     },
     {
+      "file": "decor-assets/hd/8edf194b4e0d55e026e4b348-atlas.webp",
+      "bytes": 49072,
+      "sha256": "8edf194b4e0d55e026e4b348f29373e65bc1213b2015758443eedaca118e1a2a"
+    },
+    {
       "file": "decor-assets/hd/8ee25e215ea964b575c48542.webp",
       "bytes": 5878,
       "sha256": "8ee25e215ea964b575c485422125b3f6eb3e711de49593c72824fd886f7af78a"
@@ -34159,6 +34169,11 @@
       "sha256": "930c6170719268d615b2653b0f4c7765abe921f419ac458cf1c0c7a8a2fca3d1"
     },
     {
+      "file": "decor-assets/hd/939892f282b1c7db238342e9-atlas.webp",
+      "bytes": 17530,
+      "sha256": "939892f282b1c7db238342e9ea1f49ce7dad7e8bcc9cced3e675d05f1e5ee2be"
+    },
+    {
       "file": "decor-assets/hd/93a407c01978afd40337c35b.webp",
       "bytes": 152030,
       "sha256": "93a407c01978afd40337c35b0994888ad89584630b04721c44f33b77251769fc"
@@ -34207,11 +34222,6 @@
       "file": "decor-assets/hd/9463cf081e57de3cbbefdd64.webp",
       "bytes": 26058,
       "sha256": "9463cf081e57de3cbbefdd64cf9dc849f1db057fa5d3eaad59489a2d775df3b0"
-    },
-    {
-      "file": "decor-assets/hd/947e5e79a31044717b089e1f-atlas.webp",
-      "bytes": 55828,
-      "sha256": "947e5e79a31044717b089e1f9378ab06885d5cca0bf69e9e2ca010e704a50a56"
     },
     {
       "file": "decor-assets/hd/949785a7eb73af1994913c37.webp",
@@ -34864,11 +34874,6 @@
       "sha256": "a77300e4c24fba61516417ae3dcc6f9425c79f8f9adb14910d8f4f3833e4f5fd"
     },
     {
-      "file": "decor-assets/hd/a77bd354edb7cccc7b371c32-atlas.webp",
-      "bytes": 15678,
-      "sha256": "a77bd354edb7cccc7b371c3260c462ce1c2ed6afcadb0d307a93811a1aa31fcc"
-    },
-    {
       "file": "decor-assets/hd/a79fab53563171798d1db49d.webp",
       "bytes": 2462,
       "sha256": "a79fab53563171798d1db49d6ba51553f7e72a55e7b3f7cff083cf73afd64e1e"
@@ -35189,6 +35194,11 @@
       "sha256": "afbe2c4fa490562c5a900285cef2aa958e66ddba13d8c288e197669b9d7f4b76"
     },
     {
+      "file": "decor-assets/hd/afcd8fc98b6f90c750a8cbe6.webp",
+      "bytes": 1762,
+      "sha256": "afcd8fc98b6f90c750a8cbe6825601d6b96486d60e5b7c21234cf064a8bf61a2"
+    },
+    {
       "file": "decor-assets/hd/aff6698a297ba24bf05c6557.webp",
       "bytes": 5972,
       "sha256": "aff6698a297ba24bf05c65570295da7f34f56f8444bcc95228180620859e883d"
@@ -35202,11 +35212,6 @@
       "file": "decor-assets/hd/b0282862fdd5a21f37ed5adf-atlas.webp",
       "bytes": 54870,
       "sha256": "b0282862fdd5a21f37ed5adfd1b5986bb954b87710b1d300f5902f4fe2d8fd5e"
-    },
-    {
-      "file": "decor-assets/hd/b02b3294344006b94e1c636c.webp",
-      "bytes": 814,
-      "sha256": "b02b3294344006b94e1c636cad2e7085d38535167b96860b4f6decff8d0be918"
     },
     {
       "file": "decor-assets/hd/b040c6979c97614a6ac002bf.webp",
@@ -35639,11 +35644,6 @@
       "sha256": "b96a65ca06a82351025c976e85280ff94112ecf41ebbd9a415a25e73dffefa00"
     },
     {
-      "file": "decor-assets/hd/b970bced78f81ac532d88332-atlas.webp",
-      "bytes": 61348,
-      "sha256": "b970bced78f81ac532d88332e8ba3b7b11195faceef5bb0320bf89dc1dc7bb73"
-    },
-    {
       "file": "decor-assets/hd/b9b9b9398375ee04bf249743.webp",
       "bytes": 7734,
       "sha256": "b9b9b9398375ee04bf24974350193dad0096b52e5814edd6c26d87e54810cee0"
@@ -35707,11 +35707,6 @@
       "file": "decor-assets/hd/baf2051ae72cfd6b30bb05ea.webp",
       "bytes": 570,
       "sha256": "baf2051ae72cfd6b30bb05eacc80fa66ae57cf0acc151f226591831a9b98b057"
-    },
-    {
-      "file": "decor-assets/hd/baf32007e4f90acebdf664b6.webp",
-      "bytes": 906,
-      "sha256": "baf32007e4f90acebdf664b66daea6a30f0fe3432a0edc330d24392e7be96c0d"
     },
     {
       "file": "decor-assets/hd/baf3ae35ae3e08913a429889-atlas.webp",
@@ -36012,6 +36007,11 @@
       "file": "decor-assets/hd/c25fcae548b439ddc5705fc8.webp",
       "bytes": 3046,
       "sha256": "c25fcae548b439ddc5705fc819f4dd30eb572ec1d971acbaae7f5cdbc2044b62"
+    },
+    {
+      "file": "decor-assets/hd/c26dcdac1b822086c608912f-atlas.webp",
+      "bytes": 49244,
+      "sha256": "c26dcdac1b822086c608912f90b3f45b75b260ad6a9d9fb81157f3e91d498306"
     },
     {
       "file": "decor-assets/hd/c2744ff935db58e3d455c762.webp",
@@ -36354,6 +36354,11 @@
       "sha256": "c9e98f5b3a416c67468b1f9377e50d3f1c24a6a2b6cd5fba4e258a42ae6b2e14"
     },
     {
+      "file": "decor-assets/hd/c9eb1f9b0f425415fdfa0337.webp",
+      "bytes": 1276,
+      "sha256": "c9eb1f9b0f425415fdfa0337dff99a7dc2a89e02bb09db13384e14cef8461917"
+    },
+    {
       "file": "decor-assets/hd/ca0d0574fade52933401ec9a.webp",
       "bytes": 3034,
       "sha256": "ca0d0574fade52933401ec9ac9f16ed9a43dacfd66cc4abd9106e1918a34910d"
@@ -36432,11 +36437,6 @@
       "file": "decor-assets/hd/cb2e0c8f1f1a19670254088f-atlas.webp",
       "bytes": 17604,
       "sha256": "cb2e0c8f1f1a19670254088f29f32db672eab00fb9dc63eda0c8d24578d9cd5c"
-    },
-    {
-      "file": "decor-assets/hd/cb2ff5233b808194f1c7e1ee-atlas.webp",
-      "bytes": 17974,
-      "sha256": "cb2ff5233b808194f1c7e1ee41be63b2de377a038dec4030776bded8c38974fc"
     },
     {
       "file": "decor-assets/hd/cb3d2ea409a3c14fd32d12b6.webp",
@@ -38169,6 +38169,11 @@
       "sha256": "f4b2e5bdd12d69e01301ff7880ff6582a873b4727ebf3f792d5a88e797a8eec0"
     },
     {
+      "file": "decor-assets/hd/f4b6299ee7bb651f3fccd1fb-atlas.webp",
+      "bytes": 12782,
+      "sha256": "f4b6299ee7bb651f3fccd1fb23197e9239fb372e3e8804619be9068e096bbe97"
+    },
+    {
       "file": "decor-assets/hd/f53112a6a39e0dafb5dc0d8b.webp",
       "bytes": 3424,
       "sha256": "f53112a6a39e0dafb5dc0d8b2297d3bca772fefe6ae6179efea0e8d2a51d46ed"
@@ -38467,11 +38472,6 @@
       "file": "decor-assets/hd/fe34ba44e727bf07775624d2.webp",
       "bytes": 9734,
       "sha256": "fe34ba44e727bf07775624d2cac873170ef51063c5e720b690144ceac77ff2cd"
-    },
-    {
-      "file": "decor-assets/hd/fe39da9171c4cc10fdca225a.webp",
-      "bytes": 1462,
-      "sha256": "fe39da9171c4cc10fdca225a87442cafeb5081099e2151e8b3a7259763399b43"
     },
     {
       "file": "decor-assets/hd/fe5821f668af7612c0da05b1.webp",
@@ -40020,23 +40020,23 @@
     },
     {
       "file": "environment/creature-sleep/grindylow-0-hd.webp",
-      "bytes": 906,
-      "sha256": "baf32007e4f90acebdf664b66daea6a30f0fe3432a0edc330d24392e7be96c0d"
+      "bytes": 690,
+      "sha256": "1ce6ef48f51e37c2c91bd2e5c7040887db241796309972dadb0720a92e77287d"
     },
     {
       "file": "environment/creature-sleep/grindylow-1-hd.webp",
-      "bytes": 1462,
-      "sha256": "fe39da9171c4cc10fdca225a87442cafeb5081099e2151e8b3a7259763399b43"
+      "bytes": 1004,
+      "sha256": "694c398387e3c7afab5817e99194cd7ad065f7ac8f29c659d4ecc996731d9ecf"
     },
     {
       "file": "environment/creature-sleep/grindylow-2-hd.webp",
-      "bytes": 2062,
-      "sha256": "5c37ae208f7b52a2df3bd0cc9e50a6e7bc69b0c7bc5982667d8fa8f0416ecc6e"
+      "bytes": 1276,
+      "sha256": "c9eb1f9b0f425415fdfa0337dff99a7dc2a89e02bb09db13384e14cef8461917"
     },
     {
       "file": "environment/creature-sleep/grindylow-3-hd.webp",
-      "bytes": 3002,
-      "sha256": "3c3e6427ff446eb5b0edd402909ea078ef2adea1f7435383da1739f6c01c3f4d"
+      "bytes": 1688,
+      "sha256": "71e893b738cee37bb80c3dc86c97b0cb57552f308e4b9b1b0651cb3ae361d78b"
     },
     {
       "file": "environment/creature-sleep/hippogriff-0-hd.webp",
@@ -40060,23 +40060,23 @@
     },
     {
       "file": "environment/creature-sleep/kappa-0-hd.webp",
-      "bytes": 814,
-      "sha256": "b02b3294344006b94e1c636cad2e7085d38535167b96860b4f6decff8d0be918"
+      "bytes": 820,
+      "sha256": "7532d02d4cfc318577525ad39750497ad627f1d991354ba467c649c42d3ed850"
     },
     {
       "file": "environment/creature-sleep/kappa-1-hd.webp",
-      "bytes": 1290,
-      "sha256": "89f5150fabd1764dab703af6b284910fef8ee20cc0f78b6fcbcb754907dcebed"
+      "bytes": 1136,
+      "sha256": "10561203c14ceecd6f3f8feff882fe123a04647d5fcf6fabb6763c882aafec5a"
     },
     {
       "file": "environment/creature-sleep/kappa-2-hd.webp",
-      "bytes": 1816,
-      "sha256": "329a75f380c092be9907f82f1353d9eb5c413e18ff183bef373abc36f65ec473"
+      "bytes": 1492,
+      "sha256": "7e22c7d9eccdad81fc1a6117c0fedaf057b240c0d828967b51ba60bfbeda2f16"
     },
     {
       "file": "environment/creature-sleep/kappa-3-hd.webp",
-      "bytes": 2188,
-      "sha256": "11b8e9107034ccf8ee2cf86fc9cefd21d4e05178bac40fd0ded4de63bcfeb911"
+      "bytes": 1762,
+      "sha256": "afcd8fc98b6f90c750a8cbe6825601d6b96486d60e5b7c21234cf064a8bf61a2"
     },
     {
       "file": "environment/creature-sleep/knarl-0-hd.webp",
@@ -40332,9 +40332,9 @@
   "totals": {
     "converted": 2841,
     "existingWebp": 2379,
-    "originalBytes": 44811270,
-    "webpBytes": 37790380,
-    "savedBytes": 7020890,
+    "originalBytes": 44765071,
+    "webpBytes": 37750318,
+    "savedBytes": 7014753,
     "savedPercent": 15.67
   }
 }

@@ -871,6 +871,7 @@ body:not([data-slot=garden]) #gameShell .hud-chips,body[data-slot=tray] #gameShe
 #gameShell .works-item b{font-size:13px;font-variant-numeric:tabular-nums}
 #gameShell .works-give{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:#9A4F22;color:#FFF;font:inherit;font-size:13px;font-weight:700}
 #gameShell .works-give.is-open{background:#7A5229}
+#gameShell .works-cell.is-done>.works-cell-head{align-items:center}#gameShell .works-cell.is-done>.works-cell-head small{margin-left:auto}#gameShell .works-stow{position:relative;min-width:56px}#gameShell .works-stow::after{content:"";position:absolute;inset:-6px}
 #gameShell .works-qty{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px}
 #gameShell .works-qty button{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:#1F9A66;color:#FFF;font:inherit;font-size:13px;font-weight:700}
 #gameShell .works-qty button:disabled,#gameShell .works-chest:disabled{opacity:.6}

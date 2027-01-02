@@ -954,79 +954,79 @@
     {
       "id": "grindylow",
       "master": "environment/creature-sleep/masters/grindylow.png",
-      "masterSha256": "076a2590e62e770a600d528603e871d21a44937af3e997b4fcd1c422b3fb1e2a",
+      "masterSha256": "3e561eb770eeb0eaab1a691522949476c172d4df6f05555fdb3d49118a61eef6",
       "frameRecords": [
         {
           "file": "environment/creature-sleep/grindylow-0.png",
-          "sha256": "5830d7e5ea01f336783391f1a41cde55354da38a772da2f4d163935596e8ad39",
+          "sha256": "bf39ed75ceb1c7c46ebe7af50d9b29ead9a62f1b1a0247c2fa9065d7e93ab27c",
           "width": 96,
           "height": 96,
           "pivotX": 48,
           "pivotY": 80,
           "sourceRect": {
-            "x": 400,
-            "y": 161,
-            "w": 874,
-            "h": 506
+            "x": 402,
+            "y": 203,
+            "w": 877,
+            "h": 475
           },
           "hdFile": "environment/creature-sleep/grindylow-0-hd.webp",
-          "hdSha256": "baf32007e4f90acebdf664b66daea6a30f0fe3432a0edc330d24392e7be96c0d",
+          "hdSha256": "1ce6ef48f51e37c2c91bd2e5c7040887db241796309972dadb0720a92e77287d",
           "age": 0,
-          "uniformScale": 0.03684210526315789
+          "uniformScale": 0.03671607753705815
         },
         {
           "file": "environment/creature-sleep/grindylow-1.png",
-          "sha256": "cf7b0e8b8bd5696b69c094fb20cc69563ca34e276df69b465fd52567879db904",
+          "sha256": "00368b5d3b7f2241ea8e5908b1a96de9de3e1ad05d32f7eefc338dbf2dbd61df",
           "width": 96,
           "height": 96,
           "pivotX": 48,
           "pivotY": 80,
           "sourceRect": {
-            "x": 400,
-            "y": 161,
-            "w": 874,
-            "h": 506
+            "x": 402,
+            "y": 203,
+            "w": 877,
+            "h": 475
           },
           "hdFile": "environment/creature-sleep/grindylow-1-hd.webp",
-          "hdSha256": "fe39da9171c4cc10fdca225a87442cafeb5081099e2151e8b3a7259763399b43",
+          "hdSha256": "694c398387e3c7afab5817e99194cd7ad065f7ac8f29c659d4ecc996731d9ecf",
           "age": 1,
-          "uniformScale": 0.049999999999999996
+          "uniformScale": 0.049828962371721776
         },
         {
           "file": "environment/creature-sleep/grindylow-2.png",
-          "sha256": "19d0267310828d901ea48fa2c297b64acf4a757a79ca1b90cb0680c6b6617b9f",
+          "sha256": "c2c4e48ddc82b1350de36af335ea86afb87804a62b6a60b681bd28b9167a2fbd",
           "width": 96,
           "height": 96,
           "pivotX": 48,
           "pivotY": 80,
           "sourceRect": {
-            "x": 400,
-            "y": 161,
-            "w": 874,
-            "h": 506
+            "x": 402,
+            "y": 203,
+            "w": 877,
+            "h": 475
           },
           "hdFile": "environment/creature-sleep/grindylow-2-hd.webp",
-          "hdSha256": "5c37ae208f7b52a2df3bd0cc9e50a6e7bc69b0c7bc5982667d8fa8f0416ecc6e",
+          "hdSha256": "c9eb1f9b0f425415fdfa0337dff99a7dc2a89e02bb09db13384e14cef8461917",
           "age": 2,
-          "uniformScale": 0.06184210526315789
+          "uniformScale": 0.06163055872291904
         },
         {
           "file": "environment/creature-sleep/grindylow-3.png",
-          "sha256": "4b3d63b81b56688f957e96eb0f7eaa95b23a7ac6d28349a3d19393a011902a52",
+          "sha256": "dcfd968b53c866f150e63325e950f7683f0fbc949f31c2ec691610407484c4c1",
           "width": 96,
           "height": 96,
           "pivotX": 48,
           "pivotY": 80,
           "sourceRect": {
-            "x": 400,
-            "y": 161,
-            "w": 874,
-            "h": 506
+            "x": 402,
+            "y": 203,
+            "w": 877,
+            "h": 475
           },
           "hdFile": "environment/creature-sleep/grindylow-3-hd.webp",
-          "hdSha256": "3c3e6427ff446eb5b0edd402909ea078ef2adea1f7435383da1739f6c01c3f4d",
+          "hdSha256": "71e893b738cee37bb80c3dc86c97b0cb57552f308e4b9b1b0651cb3ae361d78b",
           "age": 3,
-          "uniformScale": 0.07763157894736841
+          "uniformScale": 0.07736602052451538
         }
       ]
     },
@@ -1270,79 +1270,79 @@
     {
       "id": "kappa",
       "master": "environment/creature-sleep/masters/kappa.png",
-      "masterSha256": "bb0bfa8795db7e2215da6daabca9734b79d009ea47b2326a36b90bfe9fb9a7ea",
+      "masterSha256": "90e038900b2c0a03da046662d2b800b2bd4ed11b4ac59ff6f12df482308986b9",
       "frameRecords": [
         {
           "file": "environment/creature-sleep/kappa-0.png",
-          "sha256": "e030b77113a5042919f1ba7b6815ccd43dcb3fd09c5fb9c0daa0734c2863781e",
+          "sha256": "26195cac1e14dba4c0956255388d718849e8713900a44ad649a48a45be66f857",
           "width": 96,
           "height": 96,
           "pivotX": 48,
           "pivotY": 80,
           "sourceRect": {
-            "x": 327,
-            "y": 151,
-            "w": 1051,
-            "h": 525
+            "x": 420,
+            "y": 225,
+            "w": 929,
+            "h": 477
           },
           "hdFile": "environment/creature-sleep/kappa-0-hd.webp",
-          "hdSha256": "b02b3294344006b94e1c636cad2e7085d38535167b96860b4f6decff8d0be918",
+          "hdSha256": "7532d02d4cfc318577525ad39750497ad627f1d991354ba467c649c42d3ed850",
           "age": 0,
-          "uniformScale": 0.03063748810656517
+          "uniformScale": 0.03466092572658772
         },
         {
           "file": "environment/creature-sleep/kappa-1.png",
-          "sha256": "e73f4016be301a5f339d9f6a1a147bdfb0d7a17046f01262570899ca7b55e72b",
+          "sha256": "44be7c350b9ff1566d8e0407d9d5dee90fbf267cae3df69f7dbd18763c026699",
           "width": 96,
           "height": 96,
           "pivotX": 48,
           "pivotY": 80,
           "sourceRect": {
-            "x": 327,
-            "y": 151,
-            "w": 1051,
-            "h": 525
+            "x": 420,
+            "y": 225,
+            "w": 929,
+            "h": 477
           },
           "hdFile": "environment/creature-sleep/kappa-1-hd.webp",
-          "hdSha256": "89f5150fabd1764dab703af6b284910fef8ee20cc0f78b6fcbcb754907dcebed",
+          "hdSha256": "10561203c14ceecd6f3f8feff882fe123a04647d5fcf6fabb6763c882aafec5a",
           "age": 1,
-          "uniformScale": 0.040485252140818266
+          "uniformScale": 0.045801937567276636
         },
         {
           "file": "environment/creature-sleep/kappa-2.png",
-          "sha256": "601fcc57b3369ee6c0fafa0e247f6737362bd462a745b754d98d05cafeec6595",
+          "sha256": "320ac0e7cf2a7ffe53dc6ba8e3bdacb5e15c8ca6ad803197559a0035d6040974",
           "width": 96,
           "height": 96,
           "pivotX": 48,
           "pivotY": 80,
           "sourceRect": {
-            "x": 327,
-            "y": 151,
-            "w": 1051,
-            "h": 525
+            "x": 420,
+            "y": 225,
+            "w": 929,
+            "h": 477
           },
           "hdFile": "environment/creature-sleep/kappa-2-hd.webp",
-          "hdSha256": "329a75f380c092be9907f82f1353d9eb5c413e18ff183bef373abc36f65ec473",
+          "hdSha256": "7e22c7d9eccdad81fc1a6117c0fedaf057b240c0d828967b51ba60bfbeda2f16",
           "age": 2,
-          "uniformScale": 0.05142721217887726
+          "uniformScale": 0.05818083961248654
         },
         {
           "file": "environment/creature-sleep/kappa-3.png",
-          "sha256": "5fc15633afe479c8bf4708e4b105e1bb71b80d0297dcbb18fb9bfef958928bc8",
+          "sha256": "1b1b92021f6d8365ee86c8a202df9c360ab7976c5813b4df91d7fb7546ea522f",
           "width": 96,
           "height": 96,
           "pivotX": 48,
           "pivotY": 80,
           "sourceRect": {
-            "x": 327,
-            "y": 151,
-            "w": 1051,
-            "h": 525
+            "x": 420,
+            "y": 225,
+            "w": 929,
+            "h": 477
           },
           "hdFile": "environment/creature-sleep/kappa-3-hd.webp",
-          "hdSha256": "11b8e9107034ccf8ee2cf86fc9cefd21d4e05178bac40fd0ded4de63bcfeb911",
+          "hdSha256": "afcd8fc98b6f90c750a8cbe6825601d6b96486d60e5b7c21234cf064a8bf61a2",
           "age": 3,
-          "uniformScale": 0.05799238820171265
+          "uniformScale": 0.06560818083961248
         }
       ]
     },

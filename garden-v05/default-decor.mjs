@@ -1,8 +1,8 @@
-import {DB} from './balance-data.mjs?v=27.1.42';
-import {iso} from './garden-grid.mjs?v=27.1.42';
-import {fixedGround} from './fixed-grounds.mjs?v=27.1.42';
-import {snapDecorSpot,footLift,orientedFootprint,decorFootprintRect} from './decor-runtime.mjs?v=27.1.42';
-import {activeMap} from './garden-maps.mjs?v=27.1.42';
+import {DB} from './balance-data.mjs?v=27.1.43';
+import {iso} from './garden-grid.mjs?v=27.1.43';
+import {fixedGround} from './fixed-grounds.mjs?v=27.1.43';
+import {snapDecorSpot,footLift,orientedFootprint,decorFootprintRect} from './decor-runtime.mjs?v=27.1.43';
+import {activeMap} from './garden-maps.mjs?v=27.1.43';
 export const DEFAULT_DECOR_IDS = Object.freeze(['scene:pond', ...DB.decorations.map(d => d.id), ...DB.animals.map(a => 'keepsake:' + a.id)]);
 export const isDefaultDecorHidden = (decorations, id) => Array.isArray(decorations?.hiddenDefaults) && decorations.hiddenDefaults.includes(id);
 export function defaultDecorChoices(state) {
@@ -88,7 +88,7 @@ export function pondBedRects(at, built = [], count = 0) {
 /** «Góc nghỉ» (owner 16/11/2026 «để ko che hết mấy cái hồ nhỏ», then «dời cái cây lên đây»): in the gap of the meadow's
  *  north-west treeline, behind the paddies, so its canopy overhangs none of them; no further north, or the scene's top
  *  edge (origin y 300) cuts the crown («cây bị cắt»; garden-pond-ui.test). */
-export const POND_NOOK = Object.freeze({at: Object.freeze([3, -8]), ground: Object.freeze(fixedGround('pond-nook', 3, -8))}); // cols 0–4 × rows −11…−7: off the seven paddies of «Hồ rong» too (24/12/2026)
+export const POND_NOOK = Object.freeze({at: Object.freeze([3, -8]), ground: Object.freeze({...fixedGround('pond-nook', 3, -8), c1: 3.5})}); // ends where the land starts, so col 4 is open lawn (02/01/2027)
 /** Pond beds by tier (server garden-pond-core): 4 at «Ao cá», 7 at «Hồ rong», 10 at «Hồ sâu». */
 export const pondBedCount = built => (built?.includes?.('pond_3') ? 10 : built?.includes?.('pond_2') ? 7 : built?.includes?.('pond_1') ? 4 : 0);
 

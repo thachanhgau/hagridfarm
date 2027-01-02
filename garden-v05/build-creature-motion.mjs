@@ -25,7 +25,7 @@ const paletteHex = [
   '8B4A3F', 'C97952', 'E7AE73', 'F5D69A', '874056', 'C75B4B',
   'ED8A45', 'FFC36B', '3E3B70', '6961A6', '70A8B6', 'B7DEE0'
 ];
-const palette = paletteHex.map((hex) => [0, 2, 4].map((offset) => parseInt(hex.slice(offset, offset + 2), 16)));
+const gardenPalette = paletteHex.map((hex) => [0, 2, 4].map((offset) => parseInt(hex.slice(offset, offset + 2), 16)));
 
 const CLIPS = {
   idle: {row: 0, phases: ['rest', 'breathe', 'blink', 'settle'], durations: [600, 240, 180, 240], loop: true},
@@ -106,7 +106,7 @@ function largestComponent(data, width, height) {
 const atlasCells=new WeakMap();
 function extractCell(raw,row,column){if(!atlasCells.has(raw))atlasCells.set(raw,authoredCells(raw,[4,4,4,4]));return atlasCells.get(raw)[row*4+column];}
 
-function nearestPaletteIndex(r, g, b, cache) {
+function nearestPaletteIndex(r, g, b, cache, palette) {
   const key = (r << 16) | (g << 8) | b;
   if (cache.has(key)) return cache.get(key);
   let best = 0, distance = Infinity;
@@ -130,7 +130,7 @@ function shiftOpaque(buffer, width, height, dx, dy) {
   copy.copy(buffer);
 }
 
-export function rasterize(cell, canvas, targetBounds, sharedScale, paletteCache) {
+export function rasterize(cell, canvas, targetBounds, sharedScale, paletteCache, palette = gardenPalette) {
   const all = cell.bounds, main = cell.mainBounds;
   if (!all.count || !main.count) throw new Error('Cell has no opaque creature pixels');
   let scale = Math.max(0.01, Math.min(sharedScale, (canvas.width - 2) / all.w, (canvas.height - 2) / all.h));
@@ -154,7 +154,7 @@ export function rasterize(cell, canvas, targetBounds, sharedScale, paletteCache)
       const dx = originX + Math.floor((x - all.x) * scale);
       const dy = originY + Math.floor((y - all.y) * scale);
       if (dx < 0 || dx >= canvas.width || dy < 0 || dy >= canvas.height) { clippedPixels += 1; continue; }
-      const color = palette[nearestPaletteIndex(cell.data[sourceIndex], cell.data[sourceIndex + 1], cell.data[sourceIndex + 2], paletteCache)];
+      const color = palette[nearestPaletteIndex(cell.data[sourceIndex], cell.data[sourceIndex + 1], cell.data[sourceIndex + 2], paletteCache, palette)];
       const targetIndex = (dy * canvas.width + dx) * 4;
       output[targetIndex] = color[0]; output[targetIndex + 1] = color[1]; output[targetIndex + 2] = color[2]; output[targetIndex + 3] = 255;
     }

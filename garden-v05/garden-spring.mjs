@@ -82,8 +82,9 @@ export function drawRim(c,points,image,W,H,make,night=false){
    for(let i=0;i<w;i++)for(let y=brink[x+i]-20+(i<3||i>w-4?3:0);y<b;y++)put(x+i,y,water[Math.max(0,Math.min(3,Math.floor((noise(i/2.6+x,y/24)*.75+noise(i*.9+x,y/9)*.25+(i<2||i>w-3?-.18:.12))*4)))]);
  });
  const puffs=[];
- points.forEach((a,i)=>{const b=points[(i+1)%points.length];if(b[0]<a[0])return;const n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/62));
-  for(let k=0;k<n;k++){const h=hash(Math.round(a[0])+k*31,Math.round(a[1])+i*17),t=(k+(h%50)/100)/n;if(h%7)puffs.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-8-(h>>>5)%10,h]);}});
+ points.forEach((a,i)=>{const b=points[(i+1)%points.length];if(b[0]<a[0])return;const len=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(len/62)),low=len<40?16:0; // the meadow's short steps: cloud down to the lawn, or flat green scraps show between the two
+
+  for(let k=0;k<n;k++){const h=hash(Math.round(a[0])+k*31,Math.round(a[1])+i*17),t=(k+(h%50)/100)/n;if(h%7)puffs.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-8+low-(h>>>5)%10,h]);}});
  // Cloud at the island's foot: a thin far row, a full near row, and one puff where each fall lands.
  for(let x=0;x<W;x+=46){const h=hash(x,41);if(foot[x]&&h%4)puffs.push([x+h%30,foot[x]+12+(h>>>5)%34,h]);}
  for(const [x,,b,w] of falls)puffs.push([x+w/2,b+16,2],[x+w/2-34,b+24,3]);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pondMeadowOutline, pondMeadowTrees, pondMeadowMap} from './pond-meadow.mjs';
-import {EDGE_STAGE,stageBoundary,POND_LAND} from './garden-growth.mjs';
+import {EDGE_STAGE,stageBoundary,inPondLand,POND_LAND} from './garden-growth.mjs';
 const stage={...EDGE_STAGE,pond:true};
 test('scenic shoreline is deterministic and irregular without moving fenced land',()=>{
  const outline=pondMeadowOutline(stage);
@@ -13,6 +13,18 @@ test('scenic shoreline is deterministic and irregular without moving fenced land
  assert.ok(new Set(north.map(([,r])=>r.toFixed(2))).size>10);
  assert.ok(outline.every(([c,r])=>c>=-11.5&&c<=45.5&&r>=-16&&r<=33.5));
  assert.ok(outline.some(([c,r])=>c===-11.5&&r===3.5)&&outline.some(([c,r])=>c===-11.5&&r===9.5),'keeps Vườn Bí Rợ bay');
+});
+// Owner 02/01/2027: where no edge trees stand (spring scenes) bare lawn past the land looked placeable and was not.
+test('bare lawn stops within a cell of the land that takes decorations',()=>{
+ const inside=(c,r,out)=>{let hit=false;for(let i=0,j=out.length-1;i<out.length;j=i++){const [x,y]=out[i],[u,v]=out[j];if((y>r)!==(v>r)&&c<(u-x)*(r-y)/(v-y)+x)hit=!hit;}return hit;};
+ const bare=pondMeadowOutline(stage,true);
+ const over=(c,r)=>inside(c,r,bare)&&inPondLand(c,r);
+ for(let c=POND_LAND.col+2;c<=POND_LAND.right-2;c++){
+  assert.ok(inside(c,Math.ceil(POND_LAND.rowTop),bare),`land cell ${c} is drawn`);
+  assert.ok(!inside(c,POND_LAND.rowTop-.5,bare)||over(c,POND_LAND.rowTop),`no whole bare cell past row ${POND_LAND.rowTop} at ${c}`);
+ }
+ const reach=out=>POND_LAND.rowTop-Math.min(...out.map(p=>p[1]));
+ assert.ok(reach(bare)<.5&&reach(bare)<reach(pondMeadowOutline(stage)));
 });
 test('pond ground texture reaches the whole scenic skirt instead of stopping at the old rectangular extension',()=>{
  const map={terrainExtensions:[{col:-3,row:-3,width:39,height:40}]};

@@ -7,17 +7,20 @@ const require=createRequire(import.meta.url),sharp=require('/Users/thachanh/.cac
 const {authoredCells}=await import(path.join(game,'authored-atlas.mjs'));
 const {rasterize}=await import(path.join(game,'build-creature-motion.mjs'));
 const {packNativeAtlas}=await import(path.join(game,'native-atlas.mjs'));
+// node build-art-refresh.mjs [root] [id…]: with ids only those are drawn again, the other records stay as they are.
+const only=process.argv.slice(3),{creaturePalette}=await import(path.join(game,'creature-palettes.mjs'));
 const inputs=JSON.parse(await fs.readFile(path.join(game,'creature-motion-assets/masters/refresh-20261108/provenance.json'),'utf8')).records.map(r=>({...r,file:path.join(game,r.master)}));
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const records=[];
 const pondFile=path.join(game,'creature-motion-assets/pond-creatures.json');
 const pond=JSON.parse(await fs.readFile(pondFile,'utf8'));
 for(const input of inputs){
+ if(only.length&&!only.includes(input.id)){const {file,...record}=input;records.push(record);continue;}
  const master=input.master;
  await fs.mkdir(path.dirname(path.join(game,master)),{recursive:true});
  if(path.resolve(input.file)!==path.join(game,master))await fs.copyFile(input.file,path.join(game,master));
  const raw=await sharp(input.file).ensureAlpha().raw().toBuffer({resolveWithObject:true});
- records.push({id:input.id,master,sha256:hash(await fs.readFile(input.file)),prompt:input.prompt,tool:'built-in image_gen',leftView:'offline horizontal mirror of authored right poses'});
+ records.push({id:input.id,master,sha256:hash(await fs.readFile(input.file)),prompt:input.prompt,...input.redrawn&&{redrawn:input.redrawn},tool:'built-in image_gen',leftView:'offline horizontal mirror of authored right poses'});
  if(input.id==='pond-bed'){
   // Same palette and binary alpha as garden sprites; a 64×44 logical grid keeps the pond's pixel scale coarse.
   const [pose]=authoredCells(raw,[1]);
@@ -36,7 +39,7 @@ for(const input of inputs){
  const growthScale=Math.min((target.w-2)/poses[3].mainBounds.w,(target.h-2)/poses[3].mainBounds.h);
  const frames={right:[],left:[]};
  for(const [index,pose]of poses.entries()){
-  const rendered=rasterize(pose,item.canvas,target,index<4?growthScale:scale,new Map());
+  const rendered=rasterize(pose,item.canvas,target,index<4?growthScale:scale,new Map(),creaturePalette(input.id));
   if(rendered.clippedPixels)throw Error(`${input.id} frame ${index} clips`);
   const clip=['growth','idle','action','eat','care'][Math.floor(index/4)];
   const right=await sharp(rendered.output,{raw:{width:item.canvas.width,height:item.canvas.height,channels:4}}).png().toBuffer();

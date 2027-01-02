@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import {createFixtureServer} from '../qa-v19/fixture-wallet.mjs';
 import {createGardenClient} from './garden-emulator-client.mjs';
 import {buildVisitSnapshot, visitBannerParts} from './garden-visits-ui.mjs';
+import {loadVisualPrefs, saveVisualPrefs} from './hpvn-bridge.mjs';
+import {sceneEvent} from './garden-events.mjs';
 
 const SNOW_NIGHT = {weather: 'snow', atmosphere: 'night', event: 'event_yule'};
 
@@ -32,7 +34,7 @@ test('a visit draws the host scene, never the visitor one', async () => {
   const host = buildVisitSnapshot((await client.visit({hostUid: 'm1'})).visit);
   assert.deepEqual([host.weatherMode, host.atmosphereMode, host.eventMode], ['snow', 'night', 'event_yule']);
   const unset = buildVisitSnapshot((await client.visit({hostUid: 'm2'})).visit);
-  assert.deepEqual([unset.weatherMode, unset.atmosphereMode, unset.eventMode, unset.place], ['clear', 'day', null, 'tien']);
+  assert.deepEqual([unset.weatherMode, unset.atmosphereMode, unset.eventMode, unset.place], ['clear', 'day', 'none', 'tien']);
   assert.equal(buildVisitSnapshot({uid: 'x', decorations: {scene: {...SNOW_NIGHT, place: 'lang'}}}).place, 'lang');
 });
 
@@ -54,9 +56,9 @@ test('the game adopts the server scene once, pushes changes, and draws a visit w
 test('the server scene wins over an older quick-open copy, and a choice made meanwhile wins over both', () => {
   const src = fs.readFileSync(new URL('./mobile-game.mjs', import.meta.url), 'utf8');
   const line = start => src.split('\n').find(l => l.startsWith(start));
-  const run = new Function('pick', `
+  const run = new Function('pick', 'sceneEvent', `
     const springPlace=p=>p==='lang'?'lang':'tien',pass=id=>({id}),atmosphereConfig=pass,weatherConfig=pass,eventConfig=pass,seasonWeather=w=>w,seasonEvent=e=>e;
-    const connected=true,query=new Map(),winterKit={},syncHudV20Buttons=()=>{};let saves=0;const sent=[],saveGardenCache=()=>{saves++;},loadWinterKit=()=>{};
+    const savedPrefs={sceneV:1},connected=true,query=new Map(),winterKit={},syncHudV20Buttons=()=>{};let saves=0;const sent=[],saveGardenCache=()=>{saves++;},loadWinterKit=()=>{};
     let weatherMode='clear',atmosphereMode='day',eventMode='none',place='tien',walletReady=false,walletFresh=false;
     const at=scene=>({garden:{decorations:{scene}}}),wallet={snapshot:null,scene:s=>{sent.push(s.place||'tien');return Promise.resolve();}};
     ${line("let sentScene=")}
@@ -69,7 +71,26 @@ test('the server scene wins over an older quick-open copy, and a choice made mea
     walletFresh=true;wallet.snapshot=at({...old,place:'lang',weather:'rain'});accept();
     return Promise.resolve().then(()=>({first,early,place,weatherMode,sent,saves}));`);
   return Promise.all([
-    run(null).then(r => assert.deepEqual(r, {first: 'tien', early: 0, place: 'lang', weatherMode: 'rain', sent: [], saves: 0})),
-    run('lang').then(r => assert.deepEqual([r.early, r.place, r.weatherMode, r.sent, r.saves], [0, 'lang', 'clear', ['lang'], 1])),
+    run(null, sceneEvent).then(r => assert.deepEqual(r, {first: 'tien', early: 0, place: 'lang', weatherMode: 'rain', sent: [], saves: 0})),
+    run('lang', sceneEvent).then(r => assert.deepEqual([r.early, r.place, r.weatherMode, r.sent, r.saves], [0, 'lang', 'clear', ['lang'], 1])),
   ]);
+});
+
+// Owner 02/01/2027: a garden that never picked a scene must not open on «Lễ Hội Ma»; one that picked it keeps it.
+test('«Lễ Hội Ma» shows only where somebody chose it', () => {
+  const store = () => { const m = new Map(); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v)}; };
+  const key = 'hpvn-garden-v20-visual-prefs', old = (o, s = store()) => { s.setItem(key, JSON.stringify(o)); return loadVisualPrefs(s).eventMode; };
+  assert.equal(loadVisualPrefs(store()).eventMode, 'none');
+  // Until V27.1.42 every untouched garden was saved as day, clear, «Lễ Hội Ma».
+  assert.equal(old({atmosphereMode: 'day', weatherMode: 'clear', eventMode: 'event_halloween'}), 'none');
+  assert.equal(old({atmosphereMode: 'night', weatherMode: 'clear', eventMode: 'event_halloween'}), 'event_halloween');
+  assert.equal(old({atmosphereMode: 'day', weatherMode: 'clear', eventMode: 'event_yule'}), 'event_yule');
+  const s = store();
+  saveVisualPrefs({atmosphereMode: 'day', weatherMode: 'clear', eventMode: 'event_halloween'}, s);
+  assert.equal(loadVisualPrefs(s).eventMode, 'event_halloween');
+  const trio = {weather: 'clear', atmosphere: 'day', event: 'event_halloween'};
+  assert.equal(sceneEvent(trio), 'none');
+  assert.equal(sceneEvent({...trio, place: 'tien'}), 'event_halloween');
+  assert.equal(sceneEvent({...trio, weather: 'rain'}), 'event_halloween');
+  assert.equal(buildVisitSnapshot({uid: 'x', decorations: {scene: trio}}).eventMode, 'none');
 });

@@ -82,7 +82,7 @@ for (const level of LEVELS) for (const build of ['none', 'building', 'full']) fo
     const asset = assetOf(item.id);
     const grid = decorSpotGrid(stage, at => decorSpotProblem(at[0], at[1], {map: scene, stage, state, decorations, itemId: item.id, facing, asset, iso, assetOf}));
     const free = grid.filter(spot => spot.ok);
-    const fault = {serverReject: 0, offGrid: 0, outsideLand: 0, onPlotOrPen: 0, onKeepsakeOrAisle: 0, onSavedPiece: 0};
+    const fault = {serverReject: 0, offGrid: 0, outsideLand: 0, onPlotOrPen: 0, onKeepsake: 0, onSavedPiece: 0};
     const taps = {};
     for (const {at} of free) {
       if (!server.isDecorationSpot(at)) fault.serverReject++;
@@ -90,7 +90,7 @@ for (const level of LEVELS) for (const build of ['none', 'building', 'full']) fo
       const rect = decorFootprintRect(at[0], at[1], item.footprint ?? [1, 1], facing);
       if (![[rect.c0, rect.r0], [rect.c1, rect.r0], [rect.c0, rect.r1], [rect.c1, rect.r1]].every(([c, r]) => stageContains(stage, c, r))) fault.outsideLand++;
       if ([...plotGround, ...penGround].some(g => rectsOverlap(rect, g))) fault.onPlotOrPen++;
-      if ([...keep.ground, ...keep.access].some(g => rectsOverlap(rect, g))) fault.onKeepsakeOrAisle++;
+      if (keep.ground.some(g => rectsOverlap(rect, g))) fault.onKeepsake++;
       if (saved.some(g => rectsOverlap(rect, g))) fault.onSavedPiece++;
       const [x, y] = iso(...at), b = facing === 'right' && asset.rightBounds ? asset.rightBounds : asset.bounds;
       const left = x - asset.pivotX + b.x - 5, top = y - asset.pivotY + b.y - 5, right = left + b.w + 10, bottom = top + b.h + 10;

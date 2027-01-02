@@ -3,11 +3,12 @@
 // tour mode (read only) and «Chăm giúp» takes 15 minutes off its growing crops, 3 gardens a day.
 // Owner 01/11/2026: one grid of bare rows, gardens that can be helped first, «Thăm liên tục» walks
 // them one after another from the banner (‹ ›), the host is told who helped, and a burning garden shows it.
-import {el, button, closeOnBackdrop, num} from './ui-utils.mjs?v=27.1.42';
-import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=27.1.42';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.42';
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.42';
-import {springPlace} from './spring-products.mjs?v=27.1.42';
+import {el, button, closeOnBackdrop, num} from './ui-utils.mjs?v=27.1.43';
+import {FIRE_SHEETS,fireTimeLeft} from './garden-fire.mjs?v=27.1.43';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.43';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.43';
+import {sceneEvent} from './garden-events.mjs?v=27.1.43';
+import {springPlace} from './spring-products.mjs?v=27.1.43';
 
 export const VISIT_ART = Object.freeze({hearth: 'environment/visit/floo-hearth.png', ring: 'environment/visit/portal-ring.png'});
 
@@ -25,7 +26,7 @@ export function buildVisitSnapshot(visit) {
     creatureFacings: {},
     atmosphereMode: scene?.atmosphere || 'day',
     weatherMode: scene?.weather || 'clear',
-    eventMode: scene?.event || null,
+    eventMode: sceneEvent(scene) || 'none',
     place: springPlace(scene?.place),
   };
 }

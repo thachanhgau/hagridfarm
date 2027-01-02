@@ -59,13 +59,16 @@ test('every hearth, feast and house-tree frame exists', () => {
 });
 
 // 05/11/2026 owner: a decoration could stand inside the hearth (the placement rule did not know it).
+// 02/01/2027: only while it stands there; the rest of the year the spot is lawn.
 test('no decoration may stand on the December hearth', async () => {
-  const {HEARTH_GROUND, decorSpotProblem} = await import('./decor-placement-ui.mjs');
+  const {HEARTH_GROUND, decorSpotProblem} = await import('./decor-placement-ui.mjs'), {seasonalZones} = await import('./garden-spatial-registry.mjs');
   const {decorFootprintRect} = await import('./decor-runtime.mjs');
   assert.deepEqual(HEARTH_GROUND, {...decorFootprintRect(...HEARTH_SPOT, [2, 2])});
   const scene = JSON.parse(fs.readFileSync(new URL('./scene-data.json', import.meta.url)));
-  const reason = decorSpotProblem(16, 1.5, {map: scene, stage: GARDEN_STAGES.at(-1), state: {decorations: []}, decorations: {}, itemId: 'decor_cauldron'});
-  assert.equal(reason, 'Chỗ này là lò sưởi Giáng sinh.');
+  const reason = xmas => decorSpotProblem(16, 1.5, {map: scene, stage: GARDEN_STAGES.at(-1), state: {decorations: []}, decorations: {}, itemId: 'decor_cauldron', dynamicObstacles: seasonalZones(scene, xmas)});
+  assert.equal(reason({hearth: true}), 'Chỗ này là lò sưởi Giáng sinh.');
+  assert.equal(reason(null), '');
+  assert.equal(reason({hearth: false}), '');
 });
 
 // S7 part 2: the Đêm Noel feast stands off every plot, off the hearth, and behind every visitor and gia tinh stop.
@@ -87,8 +90,8 @@ test('the feast spot clears every plot and the hearth; decorations may not stand
   const {FRIENDS} = await import('./garden-friends.mjs');
   const rows = Object.values(FRIENDS).flatMap((f) => (f.stops ?? []).map((s) => s[1]));
   assert.ok(rows.length > 0 && rows.every((r) => r > FEAST_SPOT[1]), 'a visitor stops behind the feast');
-  const {decorSpotProblem} = await import('./decor-placement-ui.mjs');
-  const reason = decorSpotProblem(12, 0.6, {map: scene, stage: GARDEN_STAGES.at(-1), state: {decorations: []}, decorations: {}, itemId: 'decor_cauldron'});
+  const {decorSpotProblem} = await import('./decor-placement-ui.mjs'), {seasonalZones} = await import('./garden-spatial-registry.mjs');
+  const reason = decorSpotProblem(12, 0.6, {map: scene, stage: GARDEN_STAGES.at(-1), state: {decorations: []}, decorations: {}, itemId: 'decor_cauldron', dynamicObstacles: seasonalZones(scene, {eve: true})});
   assert.equal(reason, 'Chỗ này là bàn tiệc Đêm Noel.');
 });
 

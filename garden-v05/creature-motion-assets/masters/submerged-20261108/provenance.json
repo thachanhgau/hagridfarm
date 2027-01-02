@@ -5,8 +5,8 @@
     {
       "id": "kappa",
       "master": "creature-motion-assets/masters/submerged-20261108/kappa.png",
-      "masterSha256": "3ad82113089d870fde1816adbf7dcfaf58534393ccf6ec11a04453f7263b7dd9",
-      "prompt": "Production fantasy pixel-game sprite sheet, SUBJECT: Kappa, the moss-green turtle-shell water sprite in the reference, with a small beak, water-filled head bowl and shaggy reed hair ring. Preserve its face, head bowl and shell design. Create dedicated HALF-SUBMERGED IN WATER poses, NOT standing on water. Body, legs and most arms are BELOW the surface and invisible. Only head, a little shoulder/shell and occasional fingertip emerge above a clearly readable waterline. A few thin muted blue-grey ripple arcs hug the body at waterline; ripple arcs TOUCH the wrist/body so sprites are connected. NO opaque oval pool of water, NO large splash, NO legs/feet above the water, no ground, no shore. TRUE TRANSPARENT background around all parts, no background scene. EXACT grid FOUR columns by TWO rows, 8 isolated sprites with generous transparent gutters. Row1: baby, juvenile, adolescent, adult, increasing visible head size; same waterline across all cells. Row2: FOUR same-size adult floating-at-rest poses: eyes open, breathing, blink, settle with slight ripple variation; SAME body position, no movement through water. ALL face RIGHT in clear three-quarter view. Each logical cell 128x96, waterline near local y64, adult visible head/shoulder silhouette about 52x40, ripple spread max 78x15, leave at least 16px transparent margins. Style MATCHES existing garden sprite reference: crisp large flat pixel clusters, fine dark aubergine outlines, restrained 24-color garden palette; 2-3 shades per material. No antialiasing, gradients, painted texture, blur, neon, text or labels. A clear convincing surface cuts across the body: partially submerged creature, not a dry full-body sprite with a ring under its feet.",
+      "masterSha256": "7fbae4e3672f0fc407d2605d81bd9d252229f0371e2e5e6176f82090daf33969",
+      "prompt": "Redrawn 2027-01-02 from the full-body sheet of the same day: the same character swimming, cut at the waterline; row 1 four ages, row 2 rest, breathe, blink, settle.",
       "frames": {
         "left": [
           {
@@ -16,14 +16,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 38,
+              "x": 41,
               "y": 31,
-              "w": 53,
+              "w": 45,
               "h": 33,
-              "count": 818,
+              "count": 830,
               "edge": false
             },
-            "sha256": "b2e370ff923dd45c07b845a01a973a36176d387e9b7f54723656629652a77c19"
+            "sha256": "ef854e0a7e0f48953764f4f6b7494dcd377522cb2b57a7ea2c18a7beff9fd059"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/left-1.png",
@@ -32,14 +32,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 34,
+              "x": 38,
               "y": 22,
-              "w": 66,
+              "w": 56,
               "h": 42,
-              "count": 1402,
+              "count": 1400,
               "edge": false
             },
-            "sha256": "a2fa8e10d0446c80a99d38520d6f33feca54dd18e2e5dbf12c3f7540d5109e4a"
+            "sha256": "ba25bc15a6484be21cdfddd05bfaca500cf889e44919896e23c1dbc8968ff9e4"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/left-2.png",
@@ -48,14 +48,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 32,
-              "y": 13,
-              "w": 71,
-              "h": 51,
-              "count": 1975,
+              "x": 33,
+              "y": 14,
+              "w": 65,
+              "h": 50,
+              "count": 2045,
               "edge": false
             },
-            "sha256": "e9f409a431396e6537a320aab99a0e0a394afde47963abfa9ed97a791bb98429"
+            "sha256": "b0fcef06ddc9c3432e0504d3c245184158389f546f5661a6ab251a2413891881"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/left-3.png",
@@ -64,14 +64,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 26,
-              "y": 4,
-              "w": 83,
-              "h": 60,
-              "count": 2748,
+              "x": 28,
+              "y": 5,
+              "w": 74,
+              "h": 59,
+              "count": 2820,
               "edge": false
             },
-            "sha256": "71b86c8f5710f8d08b5b612119091707e0468f24451fc58d0e98447c17457a96"
+            "sha256": "2af813be70d9c2daa415755c8d9ead083636a5c683cb53b367269d8e0fd2a5a0"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/left-4.png",
@@ -80,14 +80,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 24,
-              "y": 4,
-              "w": 84,
-              "h": 60,
-              "count": 2723,
+              "x": 29,
+              "y": 5,
+              "w": 75,
+              "h": 59,
+              "count": 2851,
               "edge": false
             },
-            "sha256": "8662979222d57933cfba962cb1049e3f59c2fd7482298f107357da7c910b1948"
+            "sha256": "5c927c3257dc84b6bbccc6c908a02bb63fb8c190117179bcb0fa5de65cdb263f"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/left-5.png",
@@ -96,14 +96,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 24,
-              "y": 5,
-              "w": 87,
-              "h": 59,
-              "count": 2694,
+              "x": 29,
+              "y": 4,
+              "w": 75,
+              "h": 60,
+              "count": 2919,
               "edge": false
             },
-            "sha256": "1f261a2c046c23564d69e176f055fd73c2bb42fcd46b540ac72f13253a1dfb13"
+            "sha256": "e695b1a8d7df8999317f93ce1b3cbbc2d963c26177f5f650eb365e2f5dd86420"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/left-6.png",
@@ -112,14 +112,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 29,
+              "x": 30,
               "y": 5,
-              "w": 79,
+              "w": 75,
               "h": 59,
-              "count": 2686,
+              "count": 2848,
               "edge": false
             },
-            "sha256": "6bf7964d995f0430d04d98c9b8da22aecf89b5086627568652ff29bbbebe1af2"
+            "sha256": "30894f9d72f6a1ae59242bf31dff35e34402886193af9e4ce1d2d1cd770d7f33"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/left-7.png",
@@ -130,12 +130,12 @@
             "bounds": {
               "x": 29,
               "y": 5,
-              "w": 79,
+              "w": 75,
               "h": 59,
-              "count": 2676,
+              "count": 2841,
               "edge": false
             },
-            "sha256": "0c175917718f37cd46c7ac0bae96f01c2863fd5c2880790c92e4c471cede5534"
+            "sha256": "6cb8b824e32cec1e567f8c0dcb5030930cafaad22759e222ec7153178295843c"
           }
         ],
         "right": [
@@ -146,14 +146,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 37,
+              "x": 42,
               "y": 31,
-              "w": 53,
+              "w": 45,
               "h": 33,
-              "count": 818,
+              "count": 830,
               "edge": false
             },
-            "sha256": "0c87ea442b0cadabacbeceade618b279b89bbcd2a8e629e414cc58461570e1c3"
+            "sha256": "49cf27c9200c0b31b4b563f90378fecf9a40a231e6ce4826e59223a01256724a"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/right-1.png",
@@ -162,14 +162,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 28,
+              "x": 34,
               "y": 22,
-              "w": 66,
+              "w": 56,
               "h": 42,
-              "count": 1402,
+              "count": 1400,
               "edge": false
             },
-            "sha256": "b77468cb459713d77e652b613aefb37e77ec166a49c087554a147bfab60cf35e"
+            "sha256": "344fd9b979412248b244201c3ce0d11c05e11b0a16f7918639c5efc0cb8dc91b"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/right-2.png",
@@ -178,14 +178,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 25,
-              "y": 13,
-              "w": 71,
-              "h": 51,
-              "count": 1975,
+              "x": 30,
+              "y": 14,
+              "w": 65,
+              "h": 50,
+              "count": 2045,
               "edge": false
             },
-            "sha256": "5274158ee06255992ceb43266a5764f188dbe826c05d3a224c19f32bbd942bb5"
+            "sha256": "53ea109e2c3e54912a5e94037b3392f8c258580ca673b756b0cb11ebd1dbe6a3"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/right-3.png",
@@ -194,14 +194,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 19,
-              "y": 4,
-              "w": 83,
-              "h": 60,
-              "count": 2748,
+              "x": 26,
+              "y": 5,
+              "w": 74,
+              "h": 59,
+              "count": 2820,
               "edge": false
             },
-            "sha256": "8e3c58cabed45410851b83c8b97e4679ab500b5d584058fd31efe30f6eac5cb4"
+            "sha256": "2b648d37782f696287c5ceececb0c74b872049cbb20f2e5d21f947070a6c1e81"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/right-4.png",
@@ -210,14 +210,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 20,
-              "y": 4,
-              "w": 84,
-              "h": 60,
-              "count": 2723,
+              "x": 24,
+              "y": 5,
+              "w": 75,
+              "h": 59,
+              "count": 2851,
               "edge": false
             },
-            "sha256": "510d36efc336828d408c089aff6a5e2cd87c123ef57fe892b4c929b571e9152d"
+            "sha256": "44dadec8f017f12fff45ef352b42c375a39b139bcf4fa48880d123fade8ae0a1"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/right-5.png",
@@ -226,14 +226,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 17,
-              "y": 5,
-              "w": 87,
-              "h": 59,
-              "count": 2694,
+              "x": 24,
+              "y": 4,
+              "w": 75,
+              "h": 60,
+              "count": 2919,
               "edge": false
             },
-            "sha256": "95b86d693420f4b353cd12d003320031d385889be95508943000cc62a8952b57"
+            "sha256": "0a3369badd943051b6f8563760328220e20c94ccf6c9658ab170b287ec147417"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/right-6.png",
@@ -242,14 +242,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 20,
+              "x": 23,
               "y": 5,
-              "w": 79,
+              "w": 75,
               "h": 59,
-              "count": 2686,
+              "count": 2848,
               "edge": false
             },
-            "sha256": "3dfcbc7699fe56d2a5622baea8d67b318b614c5636714219944706dc4d889eb3"
+            "sha256": "9369e471ef38a8ae6c1756594ca2cd2bc1e4584bdcc0bfe8d2e735ef2235570a"
           },
           {
             "file": "creature-motion-assets/submerged-native/kappa/right-7.png",
@@ -258,33 +258,33 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 20,
+              "x": 24,
               "y": 5,
-              "w": 79,
+              "w": 75,
               "h": 59,
-              "count": 2676,
+              "count": 2841,
               "edge": false
             },
-            "sha256": "f124940946f76841e78a8c3a0c31ec0c4e529e20770fbf5c2ea2248567927cab"
+            "sha256": "67e0218f714966016f9749e90d2dc69745195e737d73dcca2acedc7fa880d366"
           }
         ]
       },
       "atlases": {
         "left": {
           "file": "creature-motion-assets/native/kappa/submerged-left-atlas.png",
-          "sha256": "1f4aed5e86c806f493414fbc5a7f8e27da072d8be50b1247bb6f8671214c8f47"
+          "sha256": "90293ca9baba9067ae0dc8ecb44ba3dd1954103ec7bd994e885fa39209f429a7"
         },
         "right": {
           "file": "creature-motion-assets/native/kappa/submerged-right-atlas.png",
-          "sha256": "7e08c0266ed67293dd33694302cf3ca3ddc73a926105477e59d329d028d04d2f"
+          "sha256": "fc62dadc368d135e2c527079262d87f6c0dd157e99d628e1f298ae5885c709a7"
         }
       }
     },
     {
       "id": "grindylow",
       "master": "creature-motion-assets/masters/submerged-20261108/grindylow.png",
-      "masterSha256": "c069df5aa3e9d6c3043f64a4530d2ca0ba40bf1771a3fc5551522cef262f6e42",
-      "prompt": "Production fantasy pixel-game sprite sheet, SUBJECT: Grindylow, the olive-jade horned freshwater demon in the reference, with TWO small horns and extremely long thin fingers. Preserve its face and character identity; NO tentacles, tail or new fins. Create dedicated HALF-SUBMERGED IN WATER poses, NOT standing on water. Body, legs and most arms are BELOW the surface and invisible. Only head, a little shoulder/shell and occasional fingertip emerge above a clearly readable waterline. A few thin muted blue-grey ripple arcs hug the body at waterline; ripple arcs TOUCH the wrist/body so sprites are connected. NO opaque oval pool of water, NO large splash, NO legs/feet above the water, no ground, no shore. TRUE TRANSPARENT background around all parts, no background scene. EXACT grid FOUR columns by TWO rows, 8 isolated sprites with generous transparent gutters. Row1: baby, juvenile, adolescent, adult, increasing visible head size; same waterline across all cells. Row2: FOUR same-size adult floating-at-rest poses: eyes open, breathing, blink, settle with slight ripple variation; SAME body position, no movement through water. ALL face RIGHT in clear three-quarter view. Each logical cell 128x96, waterline near local y64, adult visible head/shoulder silhouette about 52x40, ripple spread max 78x15, leave at least 16px transparent margins. Style MATCHES existing garden sprite reference: crisp large flat pixel clusters, fine dark aubergine outlines, restrained 24-color garden palette; 2-3 shades per material. No antialiasing, gradients, painted texture, blur, neon, text or labels. A clear convincing surface cuts across the body: partially submerged creature, not a dry full-body sprite with a ring under its feet.",
+      "masterSha256": "cde2d03eb193a8e7b16bd92822ee24a5e246cefa40ab146aa86f8ad4cbe0835e",
+      "prompt": "Redrawn 2027-01-02 from the full-body sheet of the same day: the same character swimming, cut at the waterline; row 1 four ages, row 2 rest, breathe, blink, settle.",
       "frames": {
         "left": [
           {
@@ -294,14 +294,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 37,
-              "y": 35,
-              "w": 52,
-              "h": 29,
-              "count": 616,
+              "x": 46,
+              "y": 37,
+              "w": 35,
+              "h": 27,
+              "count": 580,
               "edge": false
             },
-            "sha256": "377d379bbc02a552f3db857f5807c38bb772f26933931e83b1236f8c5b572488"
+            "sha256": "728d3777c26975a6200e3ec55b62486a8180a2a01d5a5f9155be4ad74de8ffc7"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/left-1.png",
@@ -310,14 +310,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 29,
-              "y": 25,
-              "w": 68,
-              "h": 39,
-              "count": 1085,
+              "x": 39,
+              "y": 27,
+              "w": 49,
+              "h": 37,
+              "count": 1037,
               "edge": false
             },
-            "sha256": "800cded2319a9b4e88b6a26e8c6a1650bc7682af31032a5f94b40bcec27de2b1"
+            "sha256": "42f08760dd3c8f430297638e5b257152ca6066d597e8ad474b6b7e1d64fa4d99"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/left-2.png",
@@ -326,14 +326,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 26,
-              "y": 14,
-              "w": 80,
-              "h": 50,
-              "count": 1707,
+              "x": 38,
+              "y": 19,
+              "w": 53,
+              "h": 45,
+              "count": 1442,
               "edge": false
             },
-            "sha256": "30f34ca8f1507895bec50104d8c540d5d075aa3c770f8aa6c953ed41b135ab85"
+            "sha256": "b879fa052342018b21acbe88482431ee3915fd0330f279237656dbd8dcb4c8c4"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/left-3.png",
@@ -342,14 +342,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 19,
-              "y": 6,
-              "w": 94,
-              "h": 58,
-              "count": 2308,
+              "x": 35,
+              "y": 11,
+              "w": 58,
+              "h": 53,
+              "count": 1934,
               "edge": false
             },
-            "sha256": "2a370075e2c7a4d82ccb97cb54bc4b4331a228cf47e7985f7cd86b98b55dd562"
+            "sha256": "ced8b17151e940117d520d85311514876c1fc210450ccc3c77305763542c142a"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/left-4.png",
@@ -358,14 +358,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 19,
-              "y": 7,
-              "w": 93,
-              "h": 57,
-              "count": 2225,
+              "x": 32,
+              "y": 11,
+              "w": 64,
+              "h": 53,
+              "count": 2000,
               "edge": false
             },
-            "sha256": "f20eee345054f715a01ac59e4e21f62ce94e17d7bb752360bd892860048800c6"
+            "sha256": "c04467267c5ece50c8950aee6abb897851f99f6b8306a4f519b852579a769856"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/left-5.png",
@@ -374,14 +374,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 19,
-              "y": 7,
-              "w": 94,
-              "h": 57,
-              "count": 2214,
+              "x": 31,
+              "y": 10,
+              "w": 63,
+              "h": 54,
+              "count": 2050,
               "edge": false
             },
-            "sha256": "e4dc4ad50eeff0d7b56c101e19fd2e0912aad5b976863a113c293d21c983c5ea"
+            "sha256": "1a858afdb465ede0095138c2cf99380a14134979ca79573c097b4d3591987918"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/left-6.png",
@@ -390,14 +390,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 22,
-              "y": 7,
-              "w": 88,
-              "h": 57,
-              "count": 2211,
+              "x": 31,
+              "y": 11,
+              "w": 64,
+              "h": 53,
+              "count": 2021,
               "edge": false
             },
-            "sha256": "d1901b854245a2bcfb668dc56eea3726d54d3ff57d1238cd0fb460d3f9523ac0"
+            "sha256": "a09a195661aa3c841adfc11e85114cad7d5ceec2c3b62aacc136fa4bf6c81b87"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/left-7.png",
@@ -406,14 +406,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 19,
-              "y": 7,
-              "w": 93,
-              "h": 57,
-              "count": 2216,
+              "x": 32,
+              "y": 11,
+              "w": 64,
+              "h": 53,
+              "count": 2061,
               "edge": false
             },
-            "sha256": "cfc75279b237a21a964142adb3adadd9428b4a6e153ebae920703f1959b6bb44"
+            "sha256": "afc938d3aa4f0f8adadf6fd4f70a02ea80e2f82d49481d7b80be41ebe557c816"
           }
         ],
         "right": [
@@ -424,14 +424,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 39,
-              "y": 35,
-              "w": 52,
-              "h": 29,
-              "count": 616,
+              "x": 47,
+              "y": 37,
+              "w": 35,
+              "h": 27,
+              "count": 580,
               "edge": false
             },
-            "sha256": "52bd0d500f0e5b4cca83d7bbdb8a4fb3118819af3d7987c675b639a90b10f3be"
+            "sha256": "adf94b01148c1bf3a5cd816f79243be78f30f7d136b7bb2334bc914778e383ca"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/right-1.png",
@@ -440,14 +440,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 31,
-              "y": 25,
-              "w": 68,
-              "h": 39,
-              "count": 1085,
+              "x": 40,
+              "y": 27,
+              "w": 49,
+              "h": 37,
+              "count": 1037,
               "edge": false
             },
-            "sha256": "2a504fa3095646f3aa1f2d9e0e58b7e252387a46405cba99f911dd928656cbd6"
+            "sha256": "d71ffe7a0376e93f042e3554a91dfae5cff077decb2bafca06d9c29dd077584f"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/right-2.png",
@@ -456,14 +456,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 22,
-              "y": 14,
-              "w": 80,
-              "h": 50,
-              "count": 1707,
+              "x": 37,
+              "y": 19,
+              "w": 53,
+              "h": 45,
+              "count": 1442,
               "edge": false
             },
-            "sha256": "4065ee096c3b363864074815ef9ad80613e00e1875eb57f5d78a08d80ce39709"
+            "sha256": "798d2d9767fbaf498e75b6534f0b0c8cef88312594b307ccb61ebfddf37101d5"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/right-3.png",
@@ -472,14 +472,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 15,
-              "y": 6,
-              "w": 94,
-              "h": 58,
-              "count": 2308,
+              "x": 35,
+              "y": 11,
+              "w": 58,
+              "h": 53,
+              "count": 1934,
               "edge": false
             },
-            "sha256": "e0ac627221512f56119ec3420bbce7d9181d464b771d161503c4307427a28781"
+            "sha256": "933161e1002cb8fdd34c116b64a9becf23007ade3d56c65bef3cac54a90551fe"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/right-4.png",
@@ -488,14 +488,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 16,
-              "y": 7,
-              "w": 93,
-              "h": 57,
-              "count": 2225,
+              "x": 32,
+              "y": 11,
+              "w": 64,
+              "h": 53,
+              "count": 2000,
               "edge": false
             },
-            "sha256": "d5e6790a676462b00b26e3af4471325745fb3ac27d2d076b81ecb18d793a322a"
+            "sha256": "d782070506c574229d0e3f8d245be46b1ddd431b8846b4ead36ff13e82a9bb2d"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/right-5.png",
@@ -504,14 +504,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 15,
-              "y": 7,
-              "w": 94,
-              "h": 57,
-              "count": 2214,
+              "x": 34,
+              "y": 10,
+              "w": 63,
+              "h": 54,
+              "count": 2050,
               "edge": false
             },
-            "sha256": "005c87a0c9352524d838c737883ab7d67cf7c40fc68568b34ca5170567749834"
+            "sha256": "032d087bb495c85926df0574dbf6e7e38146a0af7fcbcb98841b35aaa7fe0e0f"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/right-6.png",
@@ -520,14 +520,14 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 18,
-              "y": 7,
-              "w": 88,
-              "h": 57,
-              "count": 2211,
+              "x": 33,
+              "y": 11,
+              "w": 64,
+              "h": 53,
+              "count": 2021,
               "edge": false
             },
-            "sha256": "95dd448dde29a12f63cb7cb276b07b373b6f145075326cd35fc74173f048d12c"
+            "sha256": "a239da20ebfcce4f0ee70a69e858b0619c0f476646e6c3d3b5f6c8570599f03d"
           },
           {
             "file": "creature-motion-assets/submerged-native/grindylow/right-7.png",
@@ -536,25 +536,25 @@
             "pivotX": 64,
             "pivotY": 64,
             "bounds": {
-              "x": 16,
-              "y": 7,
-              "w": 93,
-              "h": 57,
-              "count": 2216,
+              "x": 32,
+              "y": 11,
+              "w": 64,
+              "h": 53,
+              "count": 2061,
               "edge": false
             },
-            "sha256": "a305e49c23aa80721c245d1ca7cb09244161dde56139289a72c11da9ef721424"
+            "sha256": "0792433783898fe7bffd5ccb28f6e7ebab3320b2dc3a6beefee5dc34ce839e24"
           }
         ]
       },
       "atlases": {
         "left": {
           "file": "creature-motion-assets/native/grindylow/submerged-left-atlas.png",
-          "sha256": "4a8ebf3e09794a57fc2e5d93cac144a09c4c441bfdeb1acecabad2687b1ee67a"
+          "sha256": "ef625dd48c32ddd739dc541e047e2af944a5f1a4ca123e090213c77fd5c3597f"
         },
         "right": {
           "file": "creature-motion-assets/native/grindylow/submerged-right-atlas.png",
-          "sha256": "38d27ebc95ebc2bdf3c407697221a91c10502ee0ed3666fbdddbe2dd46a261f4"
+          "sha256": "ca3d801ebb0e6f6b0ced3b01286cb1c9cf27eaf2795320937f160beb0c94eecd"
         }
       }
     }

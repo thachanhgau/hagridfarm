@@ -1,26 +1,25 @@
-import {createPlacementInput} from './placement-input.mjs?v=27.1.42';
-import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint} from './default-decor.mjs?v=27.1.42';
-import {GRID_STEP,spriteGridMetrics,worldToGrid} from './garden-grid.mjs?v=27.1.42';
-import {decorFootprint} from './garden-object-metrics.mjs?v=27.1.42';
-export {decorFootprint} from './garden-object-metrics.mjs?v=27.1.42';
-import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.42';
-import {hdSrcset} from './render-resolution.mjs?v=27.1.42';
-import {HD_ART} from './hd-art-all.mjs?v=27.1.42';
-import {GARDEN_STAGES,GREENHOUSE_BAY,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.42';
-import {el,button} from './ui-utils.mjs?v=27.1.42';
-import {iconButton} from './pixel-icons.mjs?v=27.1.42';
-import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,snapDecorSpot} from './decor-runtime.mjs?v=27.1.42';
-import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.42';
-import {earnedDecorArt} from './earned-decor-sprites.mjs?v=27.1.42';
-import {keepsakeDisplayPlacements,placementSuggestions} from './decor-placement-geometry.mjs?v=27.1.42';
+import {createPlacementInput} from './placement-input.mjs?v=27.1.43';
+import {isDefaultDecorHidden,decorationPlacements,defaultDecorFootprint} from './default-decor.mjs?v=27.1.43';
+import {GRID_STEP,spriteGridMetrics,worldToGrid} from './garden-grid.mjs?v=27.1.43';
+import {decorFootprint} from './garden-object-metrics.mjs?v=27.1.43';
+export {decorFootprint} from './garden-object-metrics.mjs?v=27.1.43';
+import {runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.43';
+import {hdSrcset} from './render-resolution.mjs?v=27.1.43';
+import {HD_ART} from './hd-art-all.mjs?v=27.1.43';
+import {GARDEN_STAGES,stageContains,keepsakeAnchorRow} from './garden-growth.mjs?v=27.1.43';
+import {el,button} from './ui-utils.mjs?v=27.1.43';
+import {iconButton} from './pixel-icons.mjs?v=27.1.43';
+import {decorFacingFor,decorFootprintRect,decorLabelFor,decorSpot,snapDecorSpot} from './decor-runtime.mjs?v=27.1.43';
+import {KEEPSAKE_ART} from './complete-object-art.mjs?v=27.1.43';
+import {earnedDecorArt} from './earned-decor-sprites.mjs?v=27.1.43';
+import {keepsakeDisplayPlacements,placementSuggestions} from './decor-placement-geometry.mjs?v=27.1.43';
 import {
   HEARTH_GROUND,FEAST_GROUND,SNOWMAN_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,reservedZones,zoneRect,
-  walksThrough,bayOpen,openLand,groundRect,
+  walksThrough,landTop,openLand,groundRect,
   collectSpatialObstacles,evaluateDecorSpot,blockingDecorOnGround,
-} from './garden-spatial-registry.mjs?v=27.1.42';
+} from './garden-spatial-registry.mjs?v=27.1.43';
 export {HEARTH_GROUND,FEAST_GROUND,SNOWMAN_GROUND,PUMPKIN_ARCH_GROUND,RESERVED_ZONES,reservedZones,zoneRect,walksThrough,groundRect,blockingDecorOnGround,collectSpatialObstacles,evaluateDecorSpot};
 
-const [,[,BAY_R0]]=GREENHOUSE_BAY;
 
 /** The first placed store decoration or moved default standing on this ground, or null. */
 export function decorOnGround(rect,decorations,opts={}){
@@ -37,12 +36,12 @@ export function decorSpotProblem(col,row,ctx){
 }
 
 /** Every foot spot on opened ground whose footprint fills whole cells (`snap`), and whether the item may stand there. */
-export function decorSpotGrid(stage,problemAt,snap=at=>at,decorations=null){
+export function decorSpotGrid(stage,problemAt,snap=at=>at){
  const list=[];
  if(!stage)return list;
- for(let row=stage.pond?-13.5:bayOpen(decorations)?BAY_R0:-1;row<=stage.bottom;row+=GRID_STEP)for(let col=-5;col<=stage.right;col+=GRID_STEP){
+ for(let row=landTop(stage);row<=stage.bottom;row+=GRID_STEP)for(let col=-5;col<=stage.right;col+=GRID_STEP){
   const [c,r]=snap([col,row]);
-  if(c===col&&r===row&&openLand(stage,col,row,decorations))list.push({at:[col,row],ok:!problemAt([col,row])});
+  if(c===col&&r===row&&openLand(stage,col,row))list.push({at:[col,row],ok:!problemAt([col,row])});
  }
  return list;
 }
@@ -90,7 +89,7 @@ export function showDecorationPlacement({item,map,assetOf,getState,getStage,getD
  const evalAt=spot=>spot?evaluateDecorSpot(spot[0],spot[1],evalCtx()):{ok:true,rect:null,obstacle:null,reason:''};
  const problemAt=spot=>evalAt(spot).reason;
  let grid=[],obstacles=[];
- const regrid=()=>{const c=evalCtx();obstacles=collectSpatialObstacles({...c,skipId:item.id});grid=decorSpotGrid(c.stage,problemAt,snap,c.decorations);freeCursor=0;};
+ const regrid=()=>{const c=evalCtx();obstacles=collectSpatialObstacles({...c,skipId:item.id});grid=decorSpotGrid(c.stage,problemAt,snap);freeCursor=0;};
  regrid();
  // A new item starts on the free spot nearest the middle of the opened garden.
  if(at&&problemAt(at)&&!savedSpot())at=nearestFree(grid,at,Infinity)??at;
