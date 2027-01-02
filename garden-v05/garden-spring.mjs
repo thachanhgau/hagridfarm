@@ -101,7 +101,8 @@ export function drawFalls(c,clock){
 }
 // The Lý dragon (trial: ?rong=0..3 egg stages, 4 hatched): egg on its lotus pedestal where December's hearth stood, then the
 // hatchling on the cottage lawn, and the grown dragon crossing the sky. Pictures load the first time they are drawn.
-const DRAGON={stops:[[4,9.4,'idle',2600],[1,9.4,'play',3200],[1,11,'puff',2600],[4,11,'walk-1',0]],sleep:[4,9.4]};
+// Its lawn lies between the owl post and the front fence: inside the smallest garden (row 9.5) and off every plot of both maps.
+export const DRAGON={stops:[[2.6,8.5,'idle',2600],[4.4,8.5,'play',3200],[4.4,8.8,'puff',2600],[2.6,8.8,'walk-1',0]],sleep:[2.6,8.5]};
 export function dragonObjects(iso,clock,{stage,night=false,blocked=[]}){
  const put=(id,[col,row],file,box,flip=false)=>{const [x,y]=iso(col,row);return {kind:'elf',id,feet:[col,row],xy:[Math.round(x),Math.round(y)],flip,still:id==='ly-egg',asset:{...box,file:`${dir}rong/${file}.png`}};};
  const egg=put('ly-egg',[activeMap().hearth[0]-1,activeMap().hearth[1]+.5],stage>3?'trung-vo':'trung-'+stage,{width:64,height:64,pivotX:32,pivotY:60,bounds:{x:4,y:6,w:56,h:54}});
@@ -293,12 +294,13 @@ function azalea(c,x,y,flip){
  for(const [dx,dy,r] of clumps){ball(dx,dy,r,'#3a4a22');ball(dx-1,dy-1,r-1,'#5f6e2c');ball(dx-2,dy-2,r-3,'#8a9a3a');}
  for(const [dx,dy] of [[-13,-8],[-7,-5],[-4,-14],[2,-17],[1,-9],[6,-12],[10,-7],[-9,-11],[-1,-4]]){R(dx,dy+1,5,3,'#9c4c74');R(dx+1,dy,3,5,'#9c4c74');R(dx,dy+1,4,2,'#dc86a4');R(dx+1,dy,2,4,'#dc86a4');R(dx+1,dy+1,2,1,'#f6becb');}
 }
+const gateLeg=(col,row)=>row>0&&(Math.abs(col-14.5)<.01||Math.abs(col-17.5)<.01);
 export function drawFence(c,piece,image){
  const turn=piece.a[0]>piece.b[0],[a,b]=turn?[piece.b,piece.a]:[piece.a,piece.b],[from,to]=turn?[piece.cellB,piece.cellA]:[piece.cellA,piece.cellB];
  const [x0,y0]=a.map(Math.round),[x1,y1]=b.map(Math.round),s=(y1-y0)/(x1-x0),at=x=>Math.floor(y0+(x-x0)*s),R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h);};
  // Both legs of the painted gate stand on the two fence ends, so the fence has no post of its own there.
  if(piece.gate){c.drawImage(image(dir+'torii.png'),x0-36,y0-176);return;}
- const leg=([col,row])=>row>0&&(Math.abs(col-14.5)<.01||Math.abs(col-17.5)<.01),start=leg(from)?x0+13:x0;
+ const leg=([col,row])=>gateLeg(col,row),start=leg(from)?x0+13:x0;
  for(let x=start;x<=x1;x++)R(x,at(x)-1,1,5,'#5f7d42');
  for(const h of [28,13])for(let x=start;x<=x1;x++)[INK,RED[3],RED[2],RED[1],RED[0],INK].forEach((col,k)=>R(x,at(x)-h+k,1,1,col));
  for(let x=x0+10;x<x1-7;x+=10)if(x>start+2){const y=at(x);R(x-1,y-22,5,9,INK);R(x,y-22,3,9,RED[1]);R(x,y-22,1,9,RED[2]);}
@@ -315,3 +317,8 @@ export function drawShrine(c,trail,image,first=10){
 }
 // Their light at night, drawn over the night tint.
 export function drawLamps(c,image,spots){const img=image(GLOW);for(const [x,y] of spots)c.drawImage(img,x+22-75,y+34-58);}
+// The little lanterns on the fence posts, lit at night: the same glow at half size.
+export function drawFenceLamps(c,pieces,image){
+ const img=image(GLOW),w=img.width/2,h=img.height/2;
+ for(const p of pieces){if(!p.lantern||p.gate)continue;const turn=p.a[0]>p.b[0],[x,y]=(turn?p.b:p.a).map(Math.round),[col,row]=turn?p.cellB:p.cellA;if(!gateLeg(col,row))c.drawImage(img,x-w/2,y-46-h/2,w,h);}
+}

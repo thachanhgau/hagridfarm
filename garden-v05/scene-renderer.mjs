@@ -2540,7 +2540,7 @@ export async function createGarden(canvas, options = {}) {
         stageBounds: sBounds,
       });
     }
-    if (springNight) { spring.drawMoon(context, imageFor); spring.drawLamps(context, imageFor, spring.lampSpots(forestExitTrail(map, boundaryFence.find((piece) => piece.gate)?.cellA[1] ?? currentStage.bottom), 10, map.width)); }
+    if (springNight) { spring.drawMoon(context, imageFor); spring.drawLamps(context, imageFor, spring.lampSpots(forestExitTrail(map, boundaryFence.find((piece) => piece.gate)?.cellA[1] ?? currentStage.bottom), 10, map.width)); spring.drawFenceLamps(context, boundaryFence, imageFor); }
     if (springArt && weatherMode === 'rain') spring.drawRain(context, map.width, map.height, clock, springNight);
     if (springArt && graphics.effects) { spring.drawFalls(context, clock); spring.drawPetals(context, sBounds, clock, {night: springNight, rain: weatherMode === 'rain'}); spring.drawSky(context, imageFor, map.width, clock); if (lyDragon === '4') spring.drawDragon(context, imageFor, map.width, clock); }
     if (activeWinter) kit.drawWinterLayer(context, {width: map.width, height: map.height, lanterns: graphics.effects ? lanterns : [], mode: atmosphereMode, clock, fog: graphics.effects});
