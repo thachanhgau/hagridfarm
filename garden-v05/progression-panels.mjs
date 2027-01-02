@@ -1,21 +1,21 @@
-import {previewable} from "./art-preview.mjs?v=27.1.38";
-import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=27.1.38';
-import {edgeStepText} from './garden-orchard-ui.mjs?v=27.1.38';
-import {renderGardenSettings} from './garden-settings-ui.mjs?v=27.1.38';
-import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=27.1.38";
-import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=27.1.38";
-import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=27.1.38";
-import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=27.1.38";
-import {renderTourSection} from "./garden-tour.mjs?v=27.1.38";
-import {renderAchievementsSection} from "./garden-achievements.mjs?v=27.1.38";
-import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection} from "./garden-events.mjs?v=27.1.38";
-import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=27.1.38";
-import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=27.1.38";
-import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=27.1.38";
-import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=27.1.38";
-import {craftBuyUnitPrice} from "./work-trays.mjs?v=27.1.38";
-import {runtimeImageUrl} from "./runtime-image-url.mjs?v=27.1.38";
-import {pic,slot,shelfHead,fillBar,shortNum,asSlot,foldCards} from "./bag-ui.mjs?v=27.1.38";
+import {previewable} from "./art-preview.mjs?v=27.1.39";
+import {defaultDecorToggle,renderGardenDefaults} from './default-decor-ui.mjs?v=27.1.39';
+import {edgeStepText} from './garden-orchard-ui.mjs?v=27.1.39';
+import {renderGardenSettings} from './garden-settings-ui.mjs?v=27.1.39';
+import {GARDEN_STAGES,gardenStage,stageContains} from "./garden-growth.mjs?v=27.1.39";
+import {DECOR_SLOTS,decorFacingFor,decorLabelFor} from "./decor-runtime.mjs?v=27.1.39";
+import {$,el,button,icon,num,duration,hours,levelName,realHours,timer,visualItemIcon,stageVisualIcon,levelUnlockVisual,FEED_CREATURE_MAP,itemDisplayName} from "./ui-utils.mjs?v=27.1.39";
+import {renderAlmanacSection,renderPostcardSection} from "./garden-postcard.mjs?v=27.1.39";
+import {renderTourSection} from "./garden-tour.mjs?v=27.1.39";
+import {renderAchievementsSection} from "./garden-achievements.mjs?v=27.1.39";
+import {renderEventsAndTasksSection,evaluateCreatureAffinity,renderGuestbookSection} from "./garden-events.mjs?v=27.1.39";
+import {renderSceneryPicker,navIcon} from "./v24-visuals.mjs?v=27.1.39";
+import {costChips,pixelIcon,iconButton,lockBadge,tanSucMark} from "./pixel-icons.mjs?v=27.1.39";
+import {STORE_BUILDING_LEVEL,storableBuildings,storedSet} from "./stored-buildings.mjs?v=27.1.39";
+import {CREATURE_HOMES_LEVEL} from "./creature-homes.mjs?v=27.1.39";
+import {craftBuyUnitPrice} from "./work-trays.mjs?v=27.1.39";
+import {runtimeImageUrl} from "./runtime-image-url.mjs?v=27.1.39";
+import {pic,slot,shelfHead,fillBar,shortNum,asSlot,foldCards} from "./bag-ui.mjs?v=27.1.39";
 export function createPanels(ctx){
  const {E,items,labels,getState,run,notify,selectCrop,selectCreature,focusPlot,getSelection,getSession,switchSession,exportSave,exportPlaytest,tickTimers}=ctx,{DB}=E;
  const panel=$("panel"),body=$("panelBody"),shade=$("popoverShade");
@@ -523,6 +523,7 @@ export function createPanels(ctx){
     state:s,
     extra:ctx.getAchievementExtra?.()??{},
     eventMode:ev.id,
+    springOn:ctx.springOn,
     onSelectEvent:eventId=>{ctx.onSelectEvent?.(eventId);refresh();},
     onApplyEventTheme:cfg=>{ctx.onApplyEventTheme?.(cfg);refresh();},
     onClaimEventMilestone:mId=>{ctx.onClaimEventMilestone?.(mId);refresh();},

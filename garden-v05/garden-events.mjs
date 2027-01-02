@@ -1,9 +1,9 @@
-import {getGardenStorage} from './garden-storage.mjs?v=27.1.38';
-import {cropVisualKind, el, button, num, visualItemIcon} from './ui-utils.mjs?v=27.1.38';
-import {stableHash} from './scene-animation.mjs?v=27.1.38';
-import {dayKeyFor} from './garden-quests.mjs?v=27.1.38';
-import {pixelIcon, rewardChips} from './pixel-icons.mjs?v=27.1.38';
-import {slot} from './bag-ui.mjs?v=27.1.38';
+import {getGardenStorage} from './garden-storage.mjs?v=27.1.39';
+import {cropVisualKind, el, button, num, visualItemIcon} from './ui-utils.mjs?v=27.1.39';
+import {stableHash} from './scene-animation.mjs?v=27.1.39';
+import {dayKeyFor} from './garden-quests.mjs?v=27.1.39';
+import {pixelIcon, rewardChips} from './pixel-icons.mjs?v=27.1.39';
+import {slot} from './bag-ui.mjs?v=27.1.39';
 
 export const EVENT_STORAGE_KEY = 'hpvn-garden-v23-events';
 export const AFFINITY_STORAGE_KEY = 'hpvn-garden-v23-affinity';
@@ -1015,6 +1015,7 @@ export function renderEventsAndTasksSection({
   eventMode = 'event_halloween',
   onSelectEvent,
   onApplyEventTheme,
+  springOn = false,
   onClaimEventMilestone,
   // Keep the daily callback surface for callers that still pass it. Daily work
   // is rendered by the Owl letter only in V24.
@@ -1119,6 +1120,7 @@ export function renderEventsAndTasksSection({
     'aria-label': 'Chọn cảnh lễ hội',
   });
   for (const ev of HOGWARTS_EVENTS) {
+    if (springOn && ev.id === 'event_yule') continue; // back with the winter
     const label = THEME_LABELS[ev.id];
     const apply = () => {
       if (typeof onApplyEventTheme === 'function') onApplyEventTheme(ev);

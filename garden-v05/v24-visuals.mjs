@@ -1,5 +1,6 @@
-import {pixelIcon} from './pixel-icons.mjs?v=27.1.38';
-import {el,button} from './ui-utils.mjs?v=27.1.38';
+import {pixelIcon} from './pixel-icons.mjs?v=27.1.39';
+import {el,button} from './ui-utils.mjs?v=27.1.39';
+import {springWeather} from './spring-products.mjs?v=27.1.39';
 export const V24_ART = Object.freeze({
  event_halloween:'./v24-art/event-halloween.webp',event_yule:'./v24-art/event-yule.webp',event_herbology_fair:'./v24-art/event-herbology.webp',
  clear:'./v24-art/weather-clear.webp',rain:'./v24-art/weather-rain.webp',autumn:'./v24-art/weather-autumn.webp',snow:'./v24-art/weather-snow.webp',
@@ -10,7 +11,7 @@ export function renderSceneryPicker(ctx){
  function paint(){
   const weather=ctx.getWeather?.()?.id||'clear',atmosphere=ctx.getAtmosphere?.()?.id||'day',visiting=!!ctx.getActiveTourId?.();
   const choices=el('div',{class:'v24-weather-grid',role:'group','aria-label':'Thời tiết'});
-  for(const c of WEATHER_CHOICES){const b=button('',()=>{ctx.onSetWeather?.(c.id);paint();root.querySelector(`[data-weather="${c.id}"]`)?.focus();},{class:'v24-art-choice','aria-label':c.label,'aria-pressed':String(c.id===weather),'data-weather':c.id,disabled:visiting});b.append(el('img',{src:V24_ART[c.id],alt:'',width:640,height:360,decoding:'async'}),el('span',{text:c.label}),c.id===weather?el('i',{'aria-hidden':'true'},pixelIcon('check',1)):'');choices.append(b);}
+  for(const c of WEATHER_CHOICES){if(ctx.springOn&&springWeather(c.id)!==c.id)continue;const b=button('',()=>{ctx.onSetWeather?.(c.id);paint();root.querySelector(`[data-weather="${c.id}"]`)?.focus();},{class:'v24-art-choice','aria-label':c.label,'aria-pressed':String(c.id===weather),'data-weather':c.id,disabled:visiting});b.append(el('img',{src:V24_ART[c.id],alt:'',width:640,height:360,decoding:'async'}),el('span',{text:c.label}),c.id===weather?el('i',{'aria-hidden':'true'},pixelIcon('check',1)):'');choices.append(b);}
   const times=el('div',{class:'v24-time-grid',role:'group','aria-label':'Thời gian'});
   for(const [id,label] of [['day','Ngày'],['dusk','Chiều'],['night','Đêm']]){const b=button('',()=>{ctx.onSetAtmosphere?.(id);paint();root.querySelector(`[data-atmosphere="${id}"]`)?.focus();},{class:'v24-art-choice v24-time-'+id,'aria-label':label,'aria-pressed':String(id===atmosphere),'data-atmosphere':id,disabled:visiting});b.append(el('img',{src:V24_ART.clear,alt:'',width:640,height:360,decoding:'async'}),el('span',{text:label}),id===atmosphere?el('i',{'aria-hidden':'true'},pixelIcon('check',1)):'');times.append(b);}
   root.replaceChildren(choices,el('h3',{text:'Ánh sáng'}),times);

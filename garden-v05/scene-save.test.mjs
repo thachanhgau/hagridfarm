@@ -44,5 +44,5 @@ test('the game adopts the server scene once, pushes changes, and draws a visit w
   assert.match(src, /const first=!walletReady;walletReady=true;if\(first\)adoptServerScene\(\);/);
   assert.match(src, /function persistPrefs\(\)\{[^\n]*pushScene\(\);\}/);
   assert.doesNotMatch(src, /buildVisitSnapshot\(res\.visit,/);
-  assert.match(src, /eventMode:activeTourSnapshot\?\.eventMode\|\|eventMode/);
+  assert.match(src, /weatherMode:seasonWeather\(renderWeather\),eventMode:seasonEvent\(activeTourSnapshot\?\.eventMode\|\|eventMode\)/);
 });

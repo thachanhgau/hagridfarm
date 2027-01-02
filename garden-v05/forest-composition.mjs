@@ -1,7 +1,7 @@
-import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.38';
-import {nativePixelScale} from './garden-grid.mjs?v=27.1.38';
-import {FARM_SIGN_ART} from './farm-sign-art.mjs?v=27.1.38';
-import {densityOf,fillAt} from './device-pixels.mjs?v=27.1.38';
+import {forestRectOutsideBoundary} from './forest-clearance.mjs?v=27.1.39';
+import {nativePixelScale} from './garden-grid.mjs?v=27.1.39';
+import {FARM_SIGN_ART} from './farm-sign-art.mjs?v=27.1.39';
+import {densityOf,fillAt} from './device-pixels.mjs?v=27.1.39';
 export {FARM_SIGN_ART};
 // Scenic-only composition: deterministic groves and a walkable-looking exit.
 // Never changes authored slots, collision data, or game state.

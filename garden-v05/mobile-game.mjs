@@ -1,67 +1,67 @@
-import {refreshPremiumControls} from './garden-premium-controls.mjs?v=27.1.38';
-import * as liveWallet from './garden-emulator-client.mjs?v=27.1.38';
-import {setupPetControls,renderPetCareButtons,petControlState,petIcon} from './pet-controls.mjs?v=27.1.38';
-import {openGardenLayout} from './garden-layout-ui.mjs?v=27.1.38';
-import {changeDefaultDecorationVisibility} from './default-decor-actions.mjs?v=27.1.38';
-import {CREATURE_HOMES_LEVEL,resolveCreatureHomes,spotPoint,swapHome,homeChoices,openCreatureHomes} from './creature-homes.mjs?v=27.1.38';
-import {GREENHOUSE_GROUND,openPlot,storedSet} from './stored-buildings.mjs?v=27.1.38';
-import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=27.1.38';
-import {setupGardenControls} from './garden-controls-ui.mjs?v=27.1.38';
-import {configureGardenStorage,applyGardenReward} from './garden-storage.mjs?v=27.1.38';
-import {setupWorkTrays,buildChoice,fillPlotPlan} from './work-trays.mjs?v=27.1.38';
-import {createOrchardDock,edgeProgress,harvestText as orchardHarvestText,harvestSummaryText as orchardHarvestSummary,ripeCount as orchardRipeCount} from './garden-orchard-ui.mjs?v=27.1.38';
-import {createOrchardShakeModal,createOrchardBrewModal,brewResultText as orchardBrewText} from './garden-orchard-modals.mjs?v=27.1.38';
-import {createPondDock,createCastGame,POND_LEVEL,POND_TIERS,pondReceiptText,px as pondPx} from './garden-pond-ui.mjs?v=27.1.38';
-import {decorOnGround,decorSpotProblem,groundRect,showDecorationPlacement,showVisualLayoutModal,defaultDecorItem,defaultDecorHome,decorFootprint} from './decor-placement-ui.mjs?v=27.1.38';
-import {auditGardenOverlaps,blockingDecorOnGround,planOverlapResolution} from './garden-spatial-registry.mjs?v=27.1.38';
-import {decorLabelFor,decorPlaceFields,decorSpot,decorUndoFields,decorFootprintRect,withDecorCopies} from './decor-runtime.mjs?v=27.1.38';
-import {setupWizardUI} from './wizard-ui.mjs?v=27.1.38';
-import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=27.1.38';
-import {SPRING_ASSETS,inSpring} from './spring-products.mjs?v=27.1.38';
-import {showStore} from './garden-store-ui.mjs?v=27.1.38';
-import {setupProfile} from './profile-ui.mjs?v=27.1.38';
-import * as E from './progression-engine.mjs?v=27.1.38';
-import {createGarden,iso,plotCorners,plotCellPosition,clientToWorld} from './scene-renderer.mjs?v=27.1.38';
-import {elfLine,elfShiftText} from './garden-elves.mjs?v=27.1.38';
-import {setupCamera} from './camera.mjs?v=27.1.38';
-import {createPanels} from './progression-panels.mjs?v=27.1.38';
-import {openGardenRenameDialog,cleanGardenName} from './garden-menu-ui.mjs?v=27.1.38';
-import {setupMainScreen,openLine,firstShown,countOpenGardenPlots,SOW_ALL_LEVEL} from './main-screen-ui.mjs?v=27.1.38';
-import {framePostcardView,POSTCARD_VIEW_RATIO} from './garden-postcard.mjs?v=27.1.38';
-import {GARDEN_STAGES,gardenStage} from './garden-growth.mjs?v=27.1.38';
-import {mapIdOf,sceneOnMap} from './garden-maps.mjs?v=27.1.38';
-import {planRestore,planTidy,showTidyBar,withMoves} from './garden-tidy.mjs?v=27.1.38';
-import {$,el,holdImages,releaseImages,closeOnBackdrop,icon,button,num,purse,say,duration,hours,realHours,setServerGrowth,plantingAction,serverRefusal,levelUnlockVisual,visualItemIcon} from './ui-utils.mjs?v=27.1.38';
-import {roamPhase} from './garden-roam.mjs?v=27.1.38';
-import {setSowWater,waterPer} from './water-crop-art.mjs?v=27.1.38';
-import {atmosphereConfig,nextAtmosphereMode,weatherConfig,nextWeatherMode} from './garden-atmosphere.mjs?v=27.1.38';
-import {createGardenAudio,comboStep} from './garden-audio.mjs?v=27.1.38';
-import {triggerDecorToy,triggerHerdCall,spawnSnowBurst,spawnConfettiBurst,spawnTapFirework} from './garden-toys.mjs?v=27.1.38';
-import {createJuice,rewardDeltas} from './garden-juice.mjs?v=27.1.38';
-import {createPlaytestLog,deviceContext} from './garden-playtest.mjs?v=27.1.38';
-import {TUTORIAL_LINES,TUTORIAL_GUEST,TUTORIAL_PLOT,REPLAY_STEPS,REPLAY_STEP_MS,tutorialEligible,tutorialStart,letterGreeting,SEASON_LETTER,RELEASE_ID,RELEASE_LETTER,loadTutorial,saveTutorial,advanceTutorial} from './garden-tutorial.mjs?v=27.1.38';
-import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.38';
-import {loadVisualPrefs,saveVisualPrefs,createHpvnBridge,VISUAL_PREFS_STORAGE_KEY} from './hpvn-bridge.mjs?v=27.1.38';
-import {QUALITY,pickQuality,lowerQuality,tooSlow,normalizeGraphics} from './graphics-quality.mjs?v=27.1.38';
-import {HONOR_GARDENS,buildHonorGardenSnapshot,loadTourProgress,helpHonorGarden} from './garden-tour.mjs?v=27.1.38';
-import {evaluateAchievements,selectKeeperTitle,claimAchievementReward,useServerAchievements,ACHIEVEMENTS_STORAGE_KEY} from './garden-achievements.mjs?v=27.1.38';
-import {vnDayKey,eventConfig,loadEventState,saveEventState,recordFestivalAction,claimEventMilestone,hasClaimableEventMilestone,useServerFestival,useServerBonding,festivalMilestone,evaluateCreatureAffinity,recordCreatureAffinity,claimAffinityGift} from './garden-events.mjs?v=27.1.38';
-import {iconButton,pixelIcon,setAction,tanSucMark} from './pixel-icons.mjs?v=27.1.38';
-import {dayWeatherChip,weatherChip,weatherOwlText,tiredPlots,seedTiredTag,tiredLabel} from './garden-weather-ui.mjs?v=27.1.38';
-import {nextGoal} from './next-goal.mjs?v=27.1.38';
-import {openToday} from './garden-today.mjs?v=27.1.38';
-import {GUIDE,guideFacts,guideAutoDone,nextLesson} from './garden-guide.mjs?v=27.1.38';
-import {createMissions} from './garden-missions-ui.mjs?v=27.1.38';
-import {createHagridWork} from './garden-work-ui.mjs?v=27.1.38';
-import {openSoilGuide,SOIL_GUIDE} from './garden-soil-guide.mjs?v=27.1.38';
-import {buildVisitSnapshot,renderMemberVisits,nextVisit,newHelpers,visitBannerParts,avatarSrc,openMailbox,openGuestbook} from './garden-visits-ui.mjs?v=27.1.38';
-import {openGiftSheet,giftChoices,giftLabel,GIFT_LEVEL} from './garden-gift-ui.mjs?v=27.1.38';
-import {renderAskTab,openAskSheet,openHelpSheet,openAskGuide,askChoices,askLine,helpToast} from './garden-ask-ui.mjs?v=27.1.38';
-import {FIRE_BANNER,fireTimeLeft} from './garden-fire.mjs?v=27.1.38';
-import {createFireSheet,fireOutPrice} from './garden-fire-ui.mjs?v=27.1.38';
-import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.38';
-import {loadPanelStyles} from './panel-styles.mjs?v=27.1.38';
-import {loadOwlQuests,saveOwlQuests,setOwlQuestContext,syncQuestsWithGardenState,recordOwlQuestAction,claimOwlQuest,claimDailyGrandChest,hasClaimableQuest,useServerDaily,allDailyTasks,questAmounts as questAmountsFor} from './garden-quests.mjs?v=27.1.38';
+import {refreshPremiumControls} from './garden-premium-controls.mjs?v=27.1.39';
+import * as liveWallet from './garden-emulator-client.mjs?v=27.1.39';
+import {setupPetControls,renderPetCareButtons,petControlState,petIcon} from './pet-controls.mjs?v=27.1.39';
+import {openGardenLayout} from './garden-layout-ui.mjs?v=27.1.39';
+import {changeDefaultDecorationVisibility} from './default-decor-actions.mjs?v=27.1.39';
+import {CREATURE_HOMES_LEVEL,resolveCreatureHomes,spotPoint,swapHome,homeChoices,openCreatureHomes} from './creature-homes.mjs?v=27.1.39';
+import {GREENHOUSE_GROUND,openPlot,storedSet} from './stored-buildings.mjs?v=27.1.39';
+import {isDefaultDecorHidden,defaultDecorSpot} from './default-decor.mjs?v=27.1.39';
+import {setupGardenControls} from './garden-controls-ui.mjs?v=27.1.39';
+import {configureGardenStorage,applyGardenReward} from './garden-storage.mjs?v=27.1.39';
+import {setupWorkTrays,buildChoice,fillPlotPlan} from './work-trays.mjs?v=27.1.39';
+import {createOrchardDock,edgeProgress,harvestText as orchardHarvestText,harvestSummaryText as orchardHarvestSummary,ripeCount as orchardRipeCount} from './garden-orchard-ui.mjs?v=27.1.39';
+import {createOrchardShakeModal,createOrchardBrewModal,brewResultText as orchardBrewText} from './garden-orchard-modals.mjs?v=27.1.39';
+import {createPondDock,createCastGame,POND_LEVEL,POND_TIERS,pondReceiptText,px as pondPx} from './garden-pond-ui.mjs?v=27.1.39';
+import {decorOnGround,decorSpotProblem,groundRect,showDecorationPlacement,showVisualLayoutModal,defaultDecorItem,defaultDecorHome,decorFootprint} from './decor-placement-ui.mjs?v=27.1.39';
+import {auditGardenOverlaps,blockingDecorOnGround,planOverlapResolution} from './garden-spatial-registry.mjs?v=27.1.39';
+import {decorLabelFor,decorPlaceFields,decorSpot,decorUndoFields,decorFootprintRect,withDecorCopies} from './decor-runtime.mjs?v=27.1.39';
+import {setupWizardUI} from './wizard-ui.mjs?v=27.1.39';
+import {WIZARD_LAYOUT} from './wizard-scenery.mjs?v=27.1.39';
+import {SPRING_ASSETS,inSpring,springWeather,springEvent} from './spring-products.mjs?v=27.1.39';
+import {showStore} from './garden-store-ui.mjs?v=27.1.39';
+import {setupProfile} from './profile-ui.mjs?v=27.1.39';
+import * as E from './progression-engine.mjs?v=27.1.39';
+import {createGarden,iso,plotCorners,plotCellPosition,clientToWorld} from './scene-renderer.mjs?v=27.1.39';
+import {elfLine,elfShiftText} from './garden-elves.mjs?v=27.1.39';
+import {setupCamera} from './camera.mjs?v=27.1.39';
+import {createPanels} from './progression-panels.mjs?v=27.1.39';
+import {openGardenRenameDialog,cleanGardenName} from './garden-menu-ui.mjs?v=27.1.39';
+import {setupMainScreen,openLine,firstShown,countOpenGardenPlots,SOW_ALL_LEVEL} from './main-screen-ui.mjs?v=27.1.39';
+import {framePostcardView,POSTCARD_VIEW_RATIO} from './garden-postcard.mjs?v=27.1.39';
+import {GARDEN_STAGES,gardenStage} from './garden-growth.mjs?v=27.1.39';
+import {mapIdOf,sceneOnMap} from './garden-maps.mjs?v=27.1.39';
+import {planRestore,planTidy,showTidyBar,withMoves} from './garden-tidy.mjs?v=27.1.39';
+import {$,el,holdImages,releaseImages,closeOnBackdrop,icon,button,num,purse,say,duration,hours,realHours,setServerGrowth,plantingAction,serverRefusal,levelUnlockVisual,visualItemIcon} from './ui-utils.mjs?v=27.1.39';
+import {roamPhase} from './garden-roam.mjs?v=27.1.39';
+import {setSowWater,waterPer} from './water-crop-art.mjs?v=27.1.39';
+import {atmosphereConfig,nextAtmosphereMode,weatherConfig,nextWeatherMode} from './garden-atmosphere.mjs?v=27.1.39';
+import {createGardenAudio,comboStep} from './garden-audio.mjs?v=27.1.39';
+import {triggerDecorToy,triggerHerdCall,spawnSnowBurst,spawnConfettiBurst,spawnTapFirework} from './garden-toys.mjs?v=27.1.39';
+import {createJuice,rewardDeltas} from './garden-juice.mjs?v=27.1.39';
+import {createPlaytestLog,deviceContext} from './garden-playtest.mjs?v=27.1.39';
+import {TUTORIAL_LINES,TUTORIAL_GUEST,TUTORIAL_PLOT,REPLAY_STEPS,REPLAY_STEP_MS,tutorialEligible,tutorialStart,letterGreeting,SEASON_LETTER,RELEASE_ID,RELEASE_LETTER,loadTutorial,saveTutorial,advanceTutorial} from './garden-tutorial.mjs?v=27.1.39';
+import {showHagridLetter} from './hagrid-letter-ui.mjs?v=27.1.39';
+import {loadVisualPrefs,saveVisualPrefs,createHpvnBridge,VISUAL_PREFS_STORAGE_KEY} from './hpvn-bridge.mjs?v=27.1.39';
+import {QUALITY,pickQuality,lowerQuality,tooSlow,normalizeGraphics} from './graphics-quality.mjs?v=27.1.39';
+import {HONOR_GARDENS,buildHonorGardenSnapshot,loadTourProgress,helpHonorGarden} from './garden-tour.mjs?v=27.1.39';
+import {evaluateAchievements,selectKeeperTitle,claimAchievementReward,useServerAchievements,ACHIEVEMENTS_STORAGE_KEY} from './garden-achievements.mjs?v=27.1.39';
+import {vnDayKey,eventConfig,loadEventState,saveEventState,recordFestivalAction,claimEventMilestone,hasClaimableEventMilestone,useServerFestival,useServerBonding,festivalMilestone,evaluateCreatureAffinity,recordCreatureAffinity,claimAffinityGift} from './garden-events.mjs?v=27.1.39';
+import {iconButton,pixelIcon,setAction,tanSucMark} from './pixel-icons.mjs?v=27.1.39';
+import {dayWeatherChip,weatherChip,weatherOwlText,tiredPlots,seedTiredTag,tiredLabel} from './garden-weather-ui.mjs?v=27.1.39';
+import {nextGoal} from './next-goal.mjs?v=27.1.39';
+import {openToday} from './garden-today.mjs?v=27.1.39';
+import {GUIDE,guideFacts,guideAutoDone,nextLesson} from './garden-guide.mjs?v=27.1.39';
+import {createMissions} from './garden-missions-ui.mjs?v=27.1.39';
+import {createHagridWork} from './garden-work-ui.mjs?v=27.1.39';
+import {openSoilGuide,SOIL_GUIDE} from './garden-soil-guide.mjs?v=27.1.39';
+import {buildVisitSnapshot,renderMemberVisits,nextVisit,newHelpers,visitBannerParts,avatarSrc,openMailbox,openGuestbook} from './garden-visits-ui.mjs?v=27.1.39';
+import {openGiftSheet,giftChoices,giftLabel,GIFT_LEVEL} from './garden-gift-ui.mjs?v=27.1.39';
+import {renderAskTab,openAskSheet,openHelpSheet,openAskGuide,askChoices,askLine,helpToast} from './garden-ask-ui.mjs?v=27.1.39';
+import {FIRE_BANNER,fireTimeLeft} from './garden-fire.mjs?v=27.1.39';
+import {createFireSheet,fireOutPrice} from './garden-fire-ui.mjs?v=27.1.39';
+import {imagePack,runtimeImageUrl} from './runtime-image-url.mjs?v=27.1.39';
+import {loadPanelStyles} from './panel-styles.mjs?v=27.1.39';
+import {loadOwlQuests,saveOwlQuests,setOwlQuestContext,syncQuestsWithGardenState,recordOwlQuestAction,claimOwlQuest,claimDailyGrandChest,hasClaimableQuest,useServerDaily,allDailyTasks,questAmounts as questAmountsFor} from './garden-quests.mjs?v=27.1.39';
 // Owner 21/11/2026: a long press on the garden or on text must not select it or open the browser menu (misclicks);
 // typing fields keep both (mobile-game.css allows selection there too).
 const typing=e=>e.target.closest?.('input,textarea,[contenteditable]');
@@ -71,11 +71,11 @@ for(const type of ['contextmenu','selectstart','dragstart'])document.addEventLis
 holdImages();
 document.querySelectorAll('[data-px]').forEach(n=>n.replaceWith(pixelIcon(n.dataset.px,Number(n.dataset.scale)||2)));
 const fixtureWallet=document.documentElement.dataset.wallet==='fixture';
-const {createEmulatorClient,createHpvnClient,hpvnTicket}=fixtureWallet?await import('../qa-v19/fixture-wallet.mjs?v=27.1.38'):liveWallet;
+const {createEmulatorClient,createHpvnClient,hpvnTicket}=fixtureWallet?await import('../qa-v19/fixture-wallet.mjs?v=27.1.39'):liveWallet;
 // In HPVN the shell's ticket connects the member's real garden and Gringotts wallet.
 const hpvnNonce=!fixtureWallet&&hpvnTicket?.()||null;
 // ?contest=xmas2026: the member's contest garden on hagridContest (garden-contest.mjs), loaded only then.
-const contestKit=!fixtureWallet&&new URLSearchParams(location.search).has('contest')?await import('./garden-contest.mjs?v=27.1.38'):null;
+const contestKit=!fixtureWallet&&new URLSearchParams(location.search).has('contest')?await import('./garden-contest.mjs?v=27.1.39'):null;
 const contest=contestKit?.contestQuery(location.search)||null;
 if(contest)document.documentElement.classList.add('contest-garden');
 // The shell already keeps the notch, side and home-bar insets clear, and iOS hands the frame the screen's
@@ -191,30 +191,31 @@ let tidyView=null,mapTap=null,decorAssets=withDecorCopies(new Map()),previewDeco
 let localDecorRotations={...savedPrefs.storeRotations},earnedDecorRotations={...savedPrefs.earnedRotations},creatureFacings={...savedPrefs.creatureFacings},creatureCoats={...savedPrefs.creatureCoats};
 let atmosphereMode=query.get('atmo')||savedPrefs.atmosphereMode||'day';
 // Owner 07/12/2026: the contest garden starts in snow (a member's own pick, kept in its scene, still wins).
-let weatherMode=query.get('weather')||(contest?'snow':savedPrefs.weatherMode)||'clear';
-let eventMode=query.get('event')||savedPrefs.eventMode||loadEventState().activeEventId||'event_halloween';
+const springOn=!contest&&inSpring(query.get('springDate')||vnDayKey()),seasonWeather=m=>springOn?springWeather(m):m,seasonEvent=m=>springOn?springEvent(m):m;
+let weatherMode=seasonWeather(query.get('weather')||(contest?'snow':savedPrefs.weatherMode)||'clear');
+let eventMode=seasonEvent(query.get('event')||savedPrefs.eventMode||loadEventState().activeEventId||'event_halloween');
 function persistPrefs(){saveVisualPrefs({storeRotations:localDecorRotations,earnedRotations:earnedDecorRotations,creatureFacings,creatureCoats,atmosphereMode,weatherMode,eventMode,soundEnabled:audio.enabled,motionEnabled,propsVisible,grid,gardenName,plotNames,autoZoom,graphics:graphicsPref});pushScene();}
 // With a wallet the scene is kept with the garden (server setScene): a reload or another device opens it and visitors see it.
 // The device copy above stays the fallback offline; ?atmo/?weather/?event (QA) win over the server for this load only.
 let sentScene='';const sceneQuery=['atmo','weather','event'].some(k=>query.has(k));
 function pushScene(){if(!connected||!walletReady||!wallet?.scene||sceneQuery)return;const scene={weather:weatherMode,atmosphere:atmosphereMode,event:eventMode},key=JSON.stringify(scene);if(key===sentScene)return;sentScene=key;wallet.scene(scene).catch(e=>{sentScene='';console.warn('Chưa lưu được khung cảnh',e);});}
-function adoptServerScene(){const s=wallet?.snapshot?.garden?.decorations?.scene;if(sceneQuery)return;if(!s)return pushScene();atmosphereMode=atmosphereConfig(s.atmosphere).id;weatherMode=weatherConfig(s.weather).id;eventMode=eventConfig(s.event).id;if(weatherMode==='snow'&&!winterKit)loadWinterKit();sentScene=JSON.stringify({weather:weatherMode,atmosphere:atmosphereMode,event:eventMode});persistPrefs();syncHudV20Buttons();}
+function adoptServerScene(){const s=wallet?.snapshot?.garden?.decorations?.scene;if(sceneQuery)return;if(!s)return pushScene();atmosphereMode=atmosphereConfig(s.atmosphere).id;weatherMode=seasonWeather(weatherConfig(s.weather).id);eventMode=seasonEvent(eventConfig(s.event).id);if(weatherMode==='snow'&&!winterKit)loadWinterKit();sentScene=JSON.stringify({weather:weatherMode,atmosphere:atmosphereMode,event:eventMode});persistPrefs();syncHudV20Buttons();}
 function currentDecorations(){if(activeTourSnapshot)return activeTourSnapshot.decorations;const base=wallet?.snapshot?.garden?.decorations;if(!base)return undefined;// With a wallet the server stores each item's facing (placeDecoration `facing`); it wins over the device copy.
  return {...base,rotations:{...localDecorRotations,...(base.rotations||{})}};}
 function currentCreatureFacings(){if(activeTourSnapshot)return activeTourSnapshot.creatureFacings;return {...(state?.creatureFacings||{}),...creatureFacings};}
 // 25.0 S3: winter by the VN calendar (QA: ?winterDate=2026-12-15); rare coats are worn only while unlocked.
 // 25.0 S3: garden-winter.mjs loads after the first frame (outside December 5 s later, after the dock's images); winter and rare coats show from then on (QA ?winterDate=2026-12-15).
 // 25.0 S6 friends: 10 s after the first frame, off the LCP path
-let friendsKit=null;const loadFriendsKit=()=>import('./garden-friends.mjs?v=27.1.38').then(m=>{friendsKit=m;}).catch(()=>{});
+let friendsKit=null;const loadFriendsKit=()=>import('./garden-friends.mjs?v=27.1.39').then(m=>{friendsKit=m;}).catch(()=>{});
 // 25.0 S7 «Gia tinh đón đông» + V27.2 «Mùa Đông Rừng Cấm 2026»: imported once server sends `xmas`.
-let xmasKit=null,xmasLoading=false,xmasCare=null;const syncXmas=()=>{const v=connected&&walletReady&&(wallet.snapshot?.xmas||activeTourSnapshot?.visit?.xmas);if(!v)return;if(!xmasKit){if(!xmasLoading){xmasLoading=true;import('./garden-xmas.mjs?v=27.1.38').then(m=>{xmasKit=m;syncXmas();}).catch(()=>{xmasLoading=false;});}return;}xmasCare?.sync();const own=wallet.snapshot?.xmas;const nudge=own?xmasKit.xmasNudge(own):'',key='hagrid-xmas-nudge';if(nudge&&localStorage.getItem(key)!==wallet.snapshot.dayKey+nudge){localStorage.setItem(key,wallet.snapshot.dayKey+nudge);message(nudge);}};
-const openXmas=()=>{if(!xmasKit){import('./garden-xmas.mjs?v=27.1.38').then(m=>{xmasKit=m;openXmas();}).catch(weakNet);return;}xmasCare??=xmasKit.createXmasCare({getSnapshot:()=>(connected&&walletReady?wallet.snapshot:null),act:serverClaim,notify:message,onAudio:k=>audio.play(k),onPostcard:stamped=>{if(hpvnNonce){shareToFloo(stamped);}else{const a=document.createElement('a');a.download='buu-thiep-noel-2026.png';a.href=stamped.toDataURL('image/png');a.click();message('Đã lưu Bưu thiếp Mùa Đông Rừng Cấm 2026!');}}});xmasCare.open();};
+let xmasKit=null,xmasLoading=false,xmasCare=null;const syncXmas=()=>{const v=connected&&walletReady&&(wallet.snapshot?.xmas||activeTourSnapshot?.visit?.xmas);if(!v)return;if(!xmasKit){if(!xmasLoading){xmasLoading=true;import('./garden-xmas.mjs?v=27.1.39').then(m=>{xmasKit=m;syncXmas();}).catch(()=>{xmasLoading=false;});}return;}xmasCare?.sync();const own=wallet.snapshot?.xmas;const nudge=own?xmasKit.xmasNudge(own):'',key='hagrid-xmas-nudge';if(nudge&&localStorage.getItem(key)!==wallet.snapshot.dayKey+nudge){localStorage.setItem(key,wallet.snapshot.dayKey+nudge);message(nudge);}};
+const openXmas=()=>{if(!xmasKit){import('./garden-xmas.mjs?v=27.1.39').then(m=>{xmasKit=m;openXmas();}).catch(weakNet);return;}xmasCare??=xmasKit.createXmasCare({getSnapshot:()=>(connected&&walletReady?wallet.snapshot:null),act:serverClaim,notify:message,onAudio:k=>audio.play(k),onPostcard:stamped=>{if(hpvnNonce){shareToFloo(stamped);}else{const a=document.createElement('a');a.download='buu-thiep-noel-2026.png';a.href=stamped.toDataURL('image/png');a.click();message('Đã lưu Bưu thiếp Mùa Đông Rừng Cấm 2026!');}}});xmasCare.open();};
 // «Trứng rồng thời Lý» and «Rồng ban phúc» (server garden-dragon-core): garden-dragon.mjs draws them, imported once a garden on screen has one.
 var dragonKit=null,dragonLoading=false; // var: draw() may run before this line
 function currentDragon(){return activeTourSnapshot?activeTourSnapshot.visit?.dragon||null:connected&&walletReady?wallet.snapshot?.dragon||null:null;}
 function syncDragon(){
  const view=currentDragon();if(!view)return;
- if(!dragonKit){if(!dragonLoading){dragonLoading=true;import('./garden-dragon.mjs?v=27.1.38').then(m=>{dragonKit=m;syncDragon();draw();}).catch(()=>{dragonLoading=false;});}return;}
+ if(!dragonKit){if(!dragonLoading){dragonLoading=true;import('./garden-dragon.mjs?v=27.1.39').then(m=>{dragonKit=m;syncDragon();draw();}).catch(()=>{dragonLoading=false;});}return;}
  const text=activeTourSnapshot?'':dragonKit.dragonNudge(view),key='hagrid-dragon-nudge',seen=text&&wallet.snapshot.dayKey+text;
  if(text&&localStorage.getItem(key)!==seen){localStorage.setItem(key,seen);message(text);}
 }
@@ -231,7 +232,7 @@ async function tapFriendSnowman(){const t=activeTourSnapshot?.tour;if(!t?.member
 // «Cỏ sau mưa» (server garden-grass-core): a tuft on up to three bare plots, +1 Nước tưới each. The weeds are the ones under a ma lùm.
 var grassKit=null,grassKitLoading=false; // var: draw() may run before this line
 function currentGrass(){return !activeTourSnapshot&&connected&&walletReady&&wallet.snapshot?.grass||[];}
-function grassRender(){const plots=currentGrass();if(!plots.length)return null;if(!grassKit){if(!grassKitLoading){grassKitLoading=true;import('./garden-duty-art.mjs?v=27.1.38').then(m=>{grassKit=m;draw();}).catch(()=>{grassKitLoading=false;});}return null;}return {kit:grassKit,plots};}
+function grassRender(){const plots=currentGrass();if(!plots.length)return null;if(!grassKit){if(!grassKitLoading){grassKitLoading=true;import('./garden-duty-art.mjs?v=27.1.39').then(m=>{grassKit=m;draw();}).catch(()=>{grassKitLoading=false;});}return null;}return {kit:grassKit,plots};}
 async function tapGrass(plotIndex){const r=await serverClaim({action:'grass',plotIndex},'harvest');if(r.ok)message('Nhổ cỏ, +1 Nước tưới',{px:'water'});}
 async function tapSnowdrift(slot){if(!connected||!walletReady||busy)return;const res=await serverClaim({action:'xmas',kind:'snowdrift',slot});if(res?.ok&&res.receipt?.xmas){const r=res.receipt.xmas;const spots=[[8,2],[11.5,2],[14,2]];audio.play('snow');spawnSnowBurst(iso(...(spots[slot]||[11.5,2])));message(`❄ Gom đống tuyết (${r.today}/${r.cap}): +1 Bông tuyết +${r.water}💧${r.crackerEarned?' · Tặng thêm +1 Pháo Nổ Phù Thủy!':''}`);}}
 async function tapSantaGnome(){if(!connected||!walletReady||busy)return;const res=await serverClaim({action:'xmas',kind:'santaGnome'});if(res?.ok&&res.receipt?.xmas){const r=res.receipt.xmas;audio.play('cracker');spawnConfettiBurst(iso(10,1.5));message(`🎅 Bắt gọn Ma Lùm Mũ Noel! +4 Bí ngô, +4 Cúc, +3 Dâu, +1 Pháo Nổ & +${r.cup} điểm Cúp!`);}}
@@ -239,8 +240,8 @@ function callHerdWhistle(){if(activeTourSnapshot)return;audio.play('whistle');re
 function tapSkyFirework(clientX,clientY){if(activeTourSnapshot||!connected||!walletReady||!wallet.snapshot?.xmas?.newYear)return false;if(new Date(Date.now()+252e5).getUTCHours()<18)return false;const xy=renderer?.toWorld?.(clientX,clientY);if(!xy)return false;audio.play('cracker');spawnTapFirework(xy,wallet.snapshot?.xmas?.fest?.snowman?.house||wallet.snapshot?.houseCup?.house||'default');return true;}
 // Spring sky, 02/01–30/04 by the VN calendar (QA: ?springDate=2027-03-20); the contest garden keeps its snow.
 // The garden waits for it (it loads beside the decor list): a first ground without it was built and thrown away, ~0.6 s.
-let springKit=null;const springReady=!contest&&inSpring(query.get('springDate')||vnDayKey())?import('./garden-spring.mjs?v=27.1.38').then(m=>{springKit=m;}).catch(()=>{}):null;
-let winterKit=null;const loadWinterKit=()=>import('./garden-winter.mjs?v=27.1.38').then(m=>{winterKit=m;if(loaded)draw();}).catch(()=>{});
+let springKit=null;const springReady=springOn?import('./garden-spring.mjs?v=27.1.39').then(m=>{springKit=m;}).catch(()=>{}):null;
+let winterKit=null;const loadWinterKit=()=>import('./garden-winter.mjs?v=27.1.39').then(m=>{winterKit=m;if(loaded)draw();}).catch(()=>{});
 // Snow or winter: imported now, beside the first server read, so the first frame already has it (a ground built without it was thrown away, 16/11/2026).
 // Its pictures' pack is asked for with it, not a round trip later (gói ảnh, 24/12/2026).
 const winterSoon=Boolean(contest)||weatherMode==='snow'||Boolean(query.get('winterDate'))||new Date(Date.now()+252e5).getUTCMonth()===11;if(winterSoon){loadWinterKit();imagePack('environment/winter/hut-snow.png');}
@@ -266,7 +267,7 @@ function roamRender(){
 /** A tap on a creature whose hour is over brings it home (server tendCreature 'roam'); true when the tap is used up. */
 async function roamHome(sp){const until=moodOf(sp)?.roamUntil;if(!until||Date.now()+serverOffset<until)return false;
  const r=await serverClaim({action:'tendCreature',species:sp,kind:'roam'},'care');
- if(r.ok&&r.receipt?.tend){const {tendText}=await import('./garden-mood-ui.mjs?v=27.1.38');message(tendText(r.receipt.tend,s=>E.CREATURE[s]?.label||s));petControls?.refresh();draw();}return true;}
+ if(r.ok&&r.receipt?.tend){const {tendText}=await import('./garden-mood-ui.mjs?v=27.1.39');message(tendText(r.receipt.tend,s=>E.CREATURE[s]?.label||s));petControls?.refresh();draw();}return true;}
 function moodOf(sp){return connected&&walletReady&&!activeTourSnapshot?wallet.snapshot?.mood?.creatures?.[sp]||null:null;}
 function getAchievementExtra(){const prog=loadTourProgress();const evState=loadEventState();return {decorations:wallet?.snapshot?.garden?.decorations,helpedGardensCount:prog.helpedIds.length,eventPoints:evState.points};}
 function currentKeeperTitle(){const summary=evaluateAchievements(state,getAchievementExtra());return summary.activeTitle;}
@@ -274,13 +275,13 @@ function setDefaultDecorVisibility(id,visible){return changeDefaultDecorationVis
 function rotateEarnedDecoration(id){if(activeTourSnapshot)return;const cur=(earnedDecorRotations[id]||state?.decorationRotations?.[id])==='right'?'right':'default';const next=cur==='right'?'default':'right';earnedDecorRotations={...(state?.decorationRotations||{}),...earnedDecorRotations,[id]:next};if(state)state.decorationRotations=earnedDecorRotations;persistPrefs();audio.play('rotate');recordFestivalAction('rotate');freeTap('rotate');wizard?.recordQuestAction?.('rotate');syncHudV20Buttons();draw();const entry=DB.decorations.find(d=>d.id===id);message(`Đã xoay ${entry?.label||id} sang ${next==='right'?'Góc nhìn qua phải ↗':'Góc hiện tại ↖'}.`);}
 function rotateCreatureFacing(speciesId=species){if(activeTourSnapshot)return;const cur=currentCreatureFacings()[speciesId]==='right'?'right':'default';const next=cur==='right'?'default':'right';creatureFacings={...currentCreatureFacings(),[speciesId]:next};if(state)state.creatureFacings=creatureFacings;persistPrefs();audio.play('rotate');recordFestivalAction('rotate');freeTap('rotate');wizard?.recordQuestAction?.('rotate');syncHudV20Buttons();draw();const entry=CREATURE[speciesId];message(`Đã đổi hướng ${entry?.label||speciesId} sang ${next==='right'?'Góc nhìn qua phải ↗':'Góc chuẩn ↖'}.`);}
 function setAtmosphere(mode){atmosphereMode=atmosphereConfig(mode).id;persistPrefs();audio.play('owl');syncHudV20Buttons();draw();return atmosphereMode;}
-function setWeather(mode){const next=weatherConfig(mode).id;if(next!==weatherMode){weatherMode=next;if(next==='snow'&&!winterKit)loadWinterKit();persistPrefs();audio.play('owl');recordOwlQuestAction('weatherChange',1);syncHudV20Buttons();draw();}return weatherMode;}
+function setWeather(mode){const next=seasonWeather(weatherConfig(mode).id);if(next!==weatherMode){weatherMode=next;if(next==='snow'&&!winterKit)loadWinterKit();persistPrefs();audio.play('owl');recordOwlQuestAction('weatherChange',1);syncHudV20Buttons();draw();}return weatherMode;}
 function cycleAtmosphere(){return setAtmosphere(nextAtmosphereMode(atmosphereMode));}
 function cycleWeather(){return setWeather(nextWeatherMode(weatherMode));}
 // One festival at a time, picked by the calendar (core-design.md): the theme below only dresses the scene,
 // so it earns no festival points and sends no freeAction, with or without a wallet.
-function setEventScene(mode){eventMode=eventConfig(mode).id;const evState=loadEventState();evState.activeEventId=eventMode;saveEventState(evState);persistPrefs();syncHudV20Buttons();draw();return eventMode;}
-function applyEventTheme(cfg){const target=eventConfig(cfg?.id||eventMode);eventMode=target.id;atmosphereMode=target.recommendedAtmosphere||'night';weatherMode=target.recommendedWeather||'autumn';if(weatherMode==='snow'&&!winterKit)loadWinterKit();const evState=loadEventState();evState.activeEventId=target.id;saveEventState(evState);persistPrefs();audio.play('owl');syncHudV20Buttons();draw();message('Đã đổi cảnh lễ hội.');return {eventMode,atmosphereMode,weatherMode};}
+function setEventScene(mode){eventMode=seasonEvent(eventConfig(mode).id);const evState=loadEventState();evState.activeEventId=eventMode;saveEventState(evState);persistPrefs();syncHudV20Buttons();draw();return eventMode;}
+function applyEventTheme(cfg){const target=eventConfig(cfg?.id||eventMode);eventMode=seasonEvent(target.id);atmosphereMode=target.recommendedAtmosphere||'night';weatherMode=seasonWeather(target.recommendedWeather||'autumn');if(weatherMode==='snow'&&!winterKit)loadWinterKit();const evState=loadEventState();evState.activeEventId=target.id;saveEventState(evState);persistPrefs();audio.play('owl');syncHudV20Buttons();draw();message('Đã đổi cảnh lễ hội.');return {eventMode,atmosphereMode,weatherMode};}
 function toggleAudio(){const on=audio.toggle();persistPrefs();syncHudV20Buttons();if(on)audio.play('care');message(on?'🔊 Đã bật âm thanh khu vườn.':'🔇 Đã tắt âm thanh khu vườn.');return on;}
 // «Gieo» takes the free cells of the chosen row; from level 130 (owner 13/11/2026) those of the whole plot.
 const FILL_PLOT_LEVEL=130,logical=()=>E.nowFor(state,Date.now()),chosen=()=>E.lineCells('horizontal',line),sowPlace=()=>state.level>=FILL_PLOT_LEVEL?[0,1,2,3,4,5,6,7,8]:chosen(),sowCells=()=>{const p=state.plots[selectedPlot],t=logical();return sowPlace().filter(i=>!p.slots[i]&&!(p.cooldowns[i]>t));},owned=id=>state.creatures.find(e=>e.species===id);
@@ -291,7 +292,7 @@ function message(text,refusal=null,action=null){const prefix=/^[\p{Extended_Pict
 function weakNet(){message('Mạng yếu nên bảng này chưa mở được.',null,{label:'Tải lại',run:()=>location.reload()});}
 function need(kit){if(!kit)weakNet();return kit;}
 addEventListener('unhandledrejection',e=>{if(/\bimport(ed|ing)\b/i.test(e.reason?.message||''))weakNet();});
-const hpvnBridge=createHpvnBridge({getState:()=>state,getStage:()=>renderer?.growthStage?.(),getAtmosphere:()=>atmosphereConfig(atmosphereMode),getWeather:()=>weatherConfig(weatherMode),getEvent:()=>eventConfig(eventMode),getKeeperTitle:()=>currentKeeperTitle().badge,onSetAtmosphere:m=>{atmosphereMode=atmosphereConfig(m).id;persistPrefs();syncHudV20Buttons();draw();},onSetWeather:m=>{weatherMode=weatherConfig(m).id;if(weatherMode==='snow'&&!winterKit)loadWinterKit();persistPrefs();syncHudV20Buttons();draw();},onSetEvent:m=>{setEventScene(m);},onStartTour:id=>startTour(id),onStopTour:()=>stopTour(),notify:message});
+const hpvnBridge=createHpvnBridge({getState:()=>state,getStage:()=>renderer?.growthStage?.(),getAtmosphere:()=>atmosphereConfig(atmosphereMode),getWeather:()=>weatherConfig(weatherMode),getEvent:()=>eventConfig(eventMode),getKeeperTitle:()=>currentKeeperTitle().badge,onSetAtmosphere:m=>{atmosphereMode=atmosphereConfig(m).id;persistPrefs();syncHudV20Buttons();draw();},onSetWeather:m=>{weatherMode=seasonWeather(weatherConfig(m).id);if(weatherMode==='snow'&&!winterKit)loadWinterKit();persistPrefs();syncHudV20Buttons();draw();},onSetEvent:m=>{setEventScene(m);},onStartTour:id=>startTour(id),onStopTour:()=>stopTour(),notify:message});
 // Audit J (owner 05/11/2026): a free tap counts once the thing happened. ponytail: the server cannot see these three; a forged request still counts.
 function countTap(kind){recordFestivalAction(kind);freeTap(kind);recordOwlQuestAction(kind,1);syncHudV20Buttons();}
 // «Khoe vườn» (owner 09/11/2026): the postcard goes as a tiny WebP (640 px, q 0.55) instead of the long line.
@@ -355,7 +356,7 @@ function postcardPresets(){
  return list;
 }
 async function capturePostcardRect(rect){
- const {captureView,centeredFrame}=contestKit||await import('./garden-contest.mjs?v=27.1.38');
+ const {captureView,centeredFrame}=contestKit||await import('./garden-contest.mjs?v=27.1.39');
  draw();
  const vp=$('cameraViewport'),world=$('world');
  if(!vp||!world)return null;
@@ -511,7 +512,7 @@ function helpAsk(uid,name,ask,after){
   message(helpToast(res.help,name,askLabel));guideEvent('ask');after?.();}});
 }
 // Thương hội (owner 21/11/2026): the reply of a post, accept or cancel is the new snapshot, adopted like any wallet write.
-function openTrade(){import('./garden-trade-ui.mjs?v=27.1.38').then(m=>{if(document.querySelector('.trade-sheet[open]'))return;m.openTradeHall({client:wallet,snapshot:()=>wallet.snapshot,items,labels,onChanged:()=>{acceptWallet(state,'',false);audio.play('buy');}});guideEvent('panel:trade');}).catch(()=>message('Chưa mở được Thương hội. Con thử lại sau giây lát.'));}
+function openTrade(){import('./garden-trade-ui.mjs?v=27.1.39').then(m=>{if(document.querySelector('.trade-sheet[open]'))return;m.openTradeHall({client:wallet,snapshot:()=>wallet.snapshot,items,labels,onChanged:()=>{acceptWallet(state,'',false);audio.play('buy');}});guideEvent('panel:trade');}).catch(()=>message('Chưa mở được Thương hội. Con thử lại sau giây lát.'));}
 function stopTour(){
  if(!activeTourSnapshot||activeTourSnapshot.tour.contest)return;
  flooBurst();
@@ -658,14 +659,14 @@ function syncWeather(){const w=!activeTourSnapshot&&connected&&walletReady?walle
 function currentDuty(){return !activeTourSnapshot&&connected&&walletReady?wallet.snapshot?.duty:null;}
 // The scene art (garden-duty-art) is imported only once a garden has the duty tier (25.0 speed budget).
 let dutyKit=null,dutyKitLoading=false;
-function dutyRender(){const d=currentDuty();if(!d?.on)return null;if(!dutyKit){if(!dutyKitLoading){dutyKitLoading=true;import('./garden-duty-art.mjs?v=27.1.38').then(m=>{dutyKit=m;draw();}).catch(()=>{dutyKitLoading=false;});}return null;}return {kit:dutyKit,wilt:new Set((d.wilted||[]).map(w=>w.plot+':'+w.slot)),dead:new Map((d.dead||[]).map(x=>[x.plot+':'+x.slot,x.species])),sick:new Set((d.sick||[]).map(s=>s.species)),gnomes:(d.gnomes||[]).map(g=>g.plot).filter(p=>!gnomeHidden.has('duty:'+p))};}
-const dutyUi=()=>import('./garden-duty-ui.mjs?v=27.1.38');
+function dutyRender(){const d=currentDuty();if(!d?.on)return null;if(!dutyKit){if(!dutyKitLoading){dutyKitLoading=true;import('./garden-duty-art.mjs?v=27.1.39').then(m=>{dutyKit=m;draw();}).catch(()=>{dutyKitLoading=false;});}return null;}return {kit:dutyKit,wilt:new Set((d.wilted||[]).map(w=>w.plot+':'+w.slot)),dead:new Map((d.dead||[]).map(x=>[x.plot+':'+x.slot,x.species])),sick:new Set((d.sick||[]).map(s=>s.species)),gnomes:(d.gnomes||[]).map(g=>g.plot).filter(p=>!gnomeHidden.has('duty:'+p))};}
+const dutyUi=()=>import('./garden-duty-ui.mjs?v=27.1.39');
 // Season 2 «Tài năng sinh vật» (garden-skills-ui, loaded after the first wallet accept): pen and plot marks, the lines
 // for passive skills that ran since the last snapshot, bác Hagrid's season letter once.
 let skillsKit=null,skillsLoading=false,lastSkills=null,skillMarks=null,skillMarksAt=0;
 function syncSkills(){
  const snap=wallet?.snapshot;if(!snap?.skills)return;
- if(!skillsKit){if(!skillsLoading){skillsLoading=true;import('./garden-skills-ui.mjs?v=27.1.38').then(m=>{skillsKit=m;syncSkills();draw();}).catch(()=>{skillsLoading=false;});}return;}
+ if(!skillsKit){if(!skillsLoading){skillsLoading=true;import('./garden-skills-ui.mjs?v=27.1.39').then(m=>{skillsKit=m;syncSkills();draw();}).catch(()=>{skillsLoading=false;});}return;}
 const runs=skillsKit.passiveRuns({skills:lastSkills},snap);lastSkills=snap.skills;skillMarksAt=0;
  for(const [sp] of runs)renderer?.animate('care',{species:sp});
  if(runs.length)setTimeout(()=>message('✨ '+runs.map(r=>r[1]).join(' ')),1400);
@@ -699,7 +700,7 @@ function dutyTap(plot){const d=currentDuty(),kind=d?.gnomes?.some(g=>g.plot===pl
 // round, let go. The server gets only {action:'gnome', slot} / the duty claim; metres, combo and best stay here.
 var gnomeKit=null,gnomeKitLoading=false,gnomeHeld=null,gnomeFlights=[],gnomeHidden=new Set(),gnomeMemo={}; // var: draw() may run before this line
 function currentGnome(){return !activeTourSnapshot&&connected&&walletReady?wallet.snapshot?.gnome||null:null;}
-function gnomeRender(){const v=currentGnome();if(!v&&!currentDuty()?.gnomes?.length)return null;if(!gnomeKit){if(!gnomeKitLoading){gnomeKitLoading=true;import('./garden-gnome.mjs?v=27.1.38').then(m=>{gnomeKit=m;draw();}).catch(()=>{gnomeKitLoading=false;});}return null;}
+function gnomeRender(){const v=currentGnome();if(!v&&!currentDuty()?.gnomes?.length)return null;if(!gnomeKit){if(!gnomeKitLoading){gnomeKitLoading=true;import('./garden-gnome.mjs?v=27.1.39').then(m=>{gnomeKit=m;draw();}).catch(()=>{gnomeKitLoading=false;});}return null;}
  const now=performance.now(),skip=new Set([...gnomeHidden].filter(k=>k.startsWith('toss:')).map(k=>+k.slice(5)));gnomeFlights=gnomeFlights.filter(f=>now<f.t0+f.dur);
  const sprites=gnomeFlights.map(f=>{const k=(now-f.t0)/f.dur;return {file:f.file,xy:gnomeKit.arcPoint(f.from,f.to,k,f.peak),flip:Math.floor(k*8)%2===1};});
  if(gnomeHeld?.at)sprites.push({file:gnomeHeld.file,xy:gnomeHeld.at,flip:false});
@@ -740,7 +741,7 @@ function syncDuty(){syncWeather();const d=currentDuty(),now=Date.now(),tile=$('d
 var pumpkinKit=null,pumpkinKitLoading=false; // var: draw() may run before this line
 function currentPumpkin(){return !activeTourSnapshot&&connected&&walletReady?wallet.snapshot?.pumpkin||null:null;}
 function pumpkinRender(){const host=activeTourSnapshot?.visit?.pumpkin,v=currentPumpkin();if(!host&&!v)return null;
- if(!pumpkinKit){if(!pumpkinKitLoading){pumpkinKitLoading=true;import('./garden-pumpkin.mjs?v=27.1.38').then(m=>{pumpkinKit=m;draw();}).catch(()=>{pumpkinKitLoading=false;});}return null;}
+ if(!pumpkinKit){if(!pumpkinKitLoading){pumpkinKitLoading=true;import('./garden-pumpkin.mjs?v=27.1.39').then(m=>{pumpkinKit=m;draw();}).catch(()=>{pumpkinKitLoading=false;});}return null;}
  if(host)return {kit:pumpkinKit,kg:host.kg,cracked:host.cracked,gnome:false,place:pumpkinPlace};
  const p=v.pumpkin,careDue=!!p&&!v.weighed&&!p.cracked&&(p.today?.length||0)<4;
  return {kit:pumpkinKit,kg:p?p.kg:null,cracked:!!p?.cracked,weighed:!!v.weighed,claim:Boolean(v.claimWeek),careDue,gnome:!!p&&!v.weighed&&!p.cracked&&!p.today?.includes('gnome')&&!gnomeHidden.has('pumpkin'),place:pumpkinPlace};}
@@ -749,7 +750,7 @@ function pumpkinPlace(){return pumpkinPatchAt=pumpkinKit.PUMPKIN_PATCH;}
 // Section 4 «Công trình chung» + «Thẻ tem cú» (snapshot.works on a read and after a gift; snapshot.stamps always): the week's
 // finished parts stand beside the hut in every garden (the viewer's own week, also on a visit); a tap opens the frame.
 var worksKit=null,worksKitLoading=false; // var: draw() may run before this line
-function loadWorksKit(){if(!worksKit&&!worksKitLoading){worksKitLoading=true;import('./garden-works.mjs?v=27.1.38').then(m=>{worksKit=m;draw();}).catch(()=>{worksKitLoading=false;});}return worksKit;}
+function loadWorksKit(){if(!worksKit&&!worksKitLoading){worksKitLoading=true;import('./garden-works.mjs?v=27.1.39').then(m=>{worksKit=m;draw();}).catch(()=>{worksKitLoading=false;});}return worksKit;}
 const currentWorks=()=>connected&&walletReady?wallet.snapshot?.works||null:null,currentStamps=()=>connected&&walletReady?wallet.snapshot?.stamps||null:null;
 let worksSpotKey='',worksSpotAt=[];
 // A part is about 120 × 110 native px on screen: reject a spot whose drawn box overlaps Hagrid, Fang or the owl post, so it
@@ -766,7 +767,7 @@ function openWorksBox(tab){if(!need(loadWorksKit())||(!currentWorks()&&!currentS
 // Section 5 «Khách quý ghé vườn» (snapshot.guests; a visit carries visit.guest while the host's visitor is in): the visitor
 // stands on a free 2×2 near the hut; a tap shows a small scene and records a page (server: once a VN day, own and friend).
 var guestKit=null,guestKitLoading=false; // var: draw() may run before this line
-function loadGuestKit(){if(!guestKit&&!guestKitLoading){guestKitLoading=true;import('./garden-guests.mjs?v=27.1.38').then(m=>{guestKit=m;draw();}).catch(()=>{guestKitLoading=false;});}return guestKit;}
+function loadGuestKit(){if(!guestKit&&!guestKitLoading){guestKitLoading=true;import('./garden-guests.mjs?v=27.1.39').then(m=>{guestKit=m;draw();}).catch(()=>{guestKitLoading=false;});}return guestKit;}
 function currentGuests(){return connected&&walletReady?wallet.snapshot?.guests||null:null;}
 var guestSpotKey='',guestSpotAt=null,guestBowedAt=0;
 function guestWho(){const now=Date.now()+serverOffset;if(activeTourSnapshot){const g=activeTourSnapshot.tour?.member&&activeTourSnapshot.visit?.guest;return g&&now<g.until?g.who:null;}
@@ -787,7 +788,7 @@ async function guestTap(){const who=guestWho();if(!who||!need(loadGuestKit()))re
 var mysteryKit=null,mysteryKitLoading=false,mysterySpotsKey='',mysterySpotsAt=null,mysteryReady=null,mysteryBook=null; // var: draw() may run before this line
 function currentMystery(){return !activeTourSnapshot&&connected&&walletReady?wallet.snapshot?.mystery||null:null;}
 function mysteryCoop(){return currentMystery()&&mysterySpotsAt?.coop?[mysterySpotsAt.coop]:[];}
-function loadMysteryKit(){if(!mysteryKit&&!mysteryKitLoading){mysteryKitLoading=true;import('./garden-mystery-ui.mjs?v=27.1.38').then(m=>{mysteryKit=m;draw();}).catch(()=>{mysteryKitLoading=false;});}return mysteryKit;}
+function loadMysteryKit(){if(!mysteryKit&&!mysteryKitLoading){mysteryKitLoading=true;import('./garden-mystery-ui.mjs?v=27.1.39').then(m=>{mysteryKit=m;draw();}).catch(()=>{mysteryKitLoading=false;});}return mysteryKit;}
 function mysteryRender(){const v=currentMystery();if(!v||v.opensAt)return null;const kit=loadMysteryKit(),scene=kit?.mysteryScene(v);
  return {away:v.away,kit,scene,place:(map,stage,st,decorations)=>{const pk=pumpkinPatchAt?[pumpkinPatchAt]:[],key=JSON.stringify([scene.clue,scene.ginny,stage?.id,st.plots?.length,st.layout,decorations?.placements,decorations?.positions,pk]);
   if(key!==mysterySpotsKey){mysterySpotsKey=key;mysterySpotsAt=kit.mysterySpots(scene,(c,r,n)=>decorSpotProblem(c,r,{map,stage,state:st,decorations,itemId:'mystery',footprint:[n,n]}),pk);}return mysterySpotsAt;}};}
@@ -807,7 +808,7 @@ async function mysteryTap(what){const v=currentMystery(),scene=mysteryKit?.myste
 // creature hiding on the player's own map.
 var weekKit=null,weekKitLoading=false,hiddenKey='',hiddenAt=null; // var: draw() may run before this line
 const currentWeek=()=>connected&&walletReady?wallet.snapshot?.week||null:null;
-function loadWeekKit(){if(!weekKit&&!weekKitLoading&&currentWeek()){weekKitLoading=true;import('./garden-week-ui.mjs?v=27.1.38').then(m=>{weekKit=m;missions.sync();draw();}).catch(()=>{weekKitLoading=false;});}return weekKit;}
+function loadWeekKit(){if(!weekKit&&!weekKitLoading&&currentWeek()){weekKitLoading=true;import('./garden-week-ui.mjs?v=27.1.39').then(m=>{weekKit=m;missions.sync();draw();}).catch(()=>{weekKitLoading=false;});}return weekKit;}
 function hiddenRender(){const v=currentWeek();if(activeTourSnapshot||!Number.isInteger(v?.spot)||!loadWeekKit()||weekKit.weekStale(v,Date.now()+serverOffset))return null;
  return {species:v.id,art:weekKit.hiddenArt(v.id),place:(map,stage,st,decorations)=>{const key=JSON.stringify([v.week,v.day,v.spot,stage?.id,st.plots?.length,st.layout,decorations?.placements,decorations?.positions]);
   if(key!==hiddenKey){hiddenKey=key;hiddenAt=weekKit.hiddenSpot(v.spot,stage,(c,r)=>decorSpotProblem(c,r,{map,stage,state:st,decorations,itemId:'week_hidden',footprint:[1,1]}));}return hiddenAt;}};}
@@ -816,7 +817,7 @@ const weekAct=command=>serverClaim({action:'week',week:currentWeek()?.week,...co
 // «Sổ Việc Rừng Cấm» and «Nhà kính số ba» (snapshot.book, snapshot.greenhouse; plan 24/12/2026 part E).
 var bookKit=null,bookKitLoading=false,greenhouseKit=null,greenhouseBox=null;
 const currentBook=()=>connected&&walletReady?wallet.snapshot?.book||null:null,currentGreenhouse=()=>connected&&walletReady?wallet.snapshot?.greenhouse||null:null;
-function loadBookKit(){if(!bookKit&&!bookKitLoading&&currentBook()){bookKitLoading=true;import('./garden-book-ui.mjs?v=27.1.38').then(m=>{bookKit=m;missions.sync();}).catch(()=>{bookKitLoading=false;});}return bookKit;}
+function loadBookKit(){if(!bookKit&&!bookKitLoading&&currentBook()){bookKitLoading=true;import('./garden-book-ui.mjs?v=27.1.39').then(m=>{bookKit=m;missions.sync();}).catch(()=>{bookKitLoading=false;});}return bookKit;}
 const bookAct=command=>serverClaim({action:'book',...command},command.op==='gold'?'levelUp':'care').then(r=>{if(!r.ok)return r;
  const done=r.receipt?.book,text=bookKit.bookReceiptText(done);if(text)message(text);
  if(done?.op==='read'){showHagridLetter({...bookKit.chapterLetter(done),onDone:()=>showHagridLetter(bookKit.sceneLetter(done))});return r;}
@@ -826,7 +827,7 @@ const bookPanel={kit:loadBookKit,act:bookAct,ctx:more=>({...more,items,level:sta
  greenhouseIcon:(id,size)=>{const trait=id.startsWith('gh_')&&currentGreenhouse()?.crops?.find(c=>c.id===id)?.trait;return trait?bookKit.bookImage(trait,size):null;}})};
 const greenhouseMemory={get(k){try{return JSON.parse(localStorage.getItem(`hagrid-${k}`));}catch{return null;}},set(k,v){try{localStorage.setItem(`hagrid-${k}`,JSON.stringify(v));}catch{}}};
 function openGreenhouse(){if(!currentGreenhouse()||activeTourSnapshot)return false;
- (greenhouseKit?Promise.resolve(greenhouseKit):import('./garden-greenhouse-ui.mjs?v=27.1.38')).then(m=>{greenhouseKit=m;if(document.querySelector('.greenhouse-dialog'))return;audio.play('care');
+ (greenhouseKit?Promise.resolve(greenhouseKit):import('./garden-greenhouse-ui.mjs?v=27.1.39')).then(m=>{greenhouseKit=m;if(document.querySelector('.greenhouse-dialog'))return;audio.play('care');
   greenhouseBox=m.openGreenhouse({view:currentGreenhouse,now:()=>Date.now()+serverOffset,night:()=>atmosphereMode==='night',level:()=>state.level,spendable:getGalleons,letter:showHagridLetter,memory:greenhouseMemory,
    send:c=>serverClaim({action:'greenhouse',...c},c.op==='harvest'?'harvest':'care').then(r=>{if(r.ok)message(m.greenhouseReceiptText({...c,...r.receipt?.greenhouse},currentGreenhouse()));return r;})});
  }).catch(()=>message('Chưa mở được nhà kính. Con thử lại sau giây lát.'));return true;}
@@ -873,7 +874,7 @@ function frameNotice(){const v=wallet?.snapshot?.flooFrames;if(!connected||!wall
  d.addEventListener('cancel',e=>{e.preventDefault();close();});closeOnBackdrop(d,close);document.body.append(d);d.showModal();}
 function focusPumpkinYard(){const xy=iso(-8.5,6.5);camera?.centerAt?.(xy[0],xy[1]-20,Math.max(1.15,camera?.scale?.()||1.15));}
 function openPumpkinBox(tab){const view=currentPumpkin();if(!view){message(connected?'Vườn Bí Rợ bự chảng mở từ cấp 30 — mỗi tuần gieo một hạt bí cạnh chòi bác Hagrid.':'Vườn Bí Rợ bự chảng dành cho thành viên HPVN từ cấp 30.');return;}
- if(!pumpkinKit){import('./garden-pumpkin.mjs?v=27.1.38').then(m=>{pumpkinKit=m;draw();openPumpkinBox(tab);}).catch(weakNet);return;}
+ if(!pumpkinKit){import('./garden-pumpkin.mjs?v=27.1.39').then(m=>{pumpkinKit=m;draw();openPumpkinBox(tab);}).catch(weakNet);return;}
  audio.play('care');
  pumpkinKit.openPumpkin({items,frame:flooFrame,view,getView:currentPumpkin,dayKey:new Date(Date.now()+serverOffset+7*3600000).toISOString().slice(0,10),inventory:()=>state.inventory,
   claim:c=>serverClaim(c,'care').then(async r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));if(r.ok&&c.care==='claim')await wallet.frame('hagrid-bi-ro').catch(()=>null);/* the weekly frame goes on as it is won */draw();return r;}),board:d=>wallet.pumpkinBoard(d),cheer:target=>serverClaim({action:'pumpkin',care:'cheer',target},'care').then(r=>{if(r.ok)message(pumpkinKit.pumpkinReceiptText(r.receipt?.pumpkin));return r;}),admin:!!wallet?.snapshot?.saleAdmin,gnome:pumpkinGnomeHint},tab);}
@@ -887,14 +888,14 @@ function pumpkinVisitTap(){const p=activeTourSnapshot?.visit?.pumpkin,t=activeTo
 // visitors (visit.nightPond, host), no gift.
 var nightKit=null,nightKitLoading=false,nightHidden=new Set(); // var: draw() may run before this line
 function currentNight(){return activeTourSnapshot?activeTourSnapshot.visit?.nightPond||null:connected&&walletReady?wallet.snapshot?.nightPond||null:null;}
-function loadNightKit(){if(!nightKit&&!nightKitLoading){nightKitLoading=true;import('./garden-night-pond.mjs?v=27.1.38').then(m=>{nightKit=m;draw();}).catch(()=>{nightKitLoading=false;});}return nightKit;}
+function loadNightKit(){if(!nightKit&&!nightKitLoading){nightKitLoading=true;import('./garden-night-pond.mjs?v=27.1.39').then(m=>{nightKit=m;draw();}).catch(()=>{nightKitLoading=false;});}return nightKit;}
 function nightRender(){const v=currentNight();if(!v||!loadNightKit())return null;return {kit:nightKit,visitors:nightKit.visitorsHere(v,Date.now()+serverOffset,nightHidden)};}
 // Mở rộng 2 D «Kệ kỷ vật» (snapshot.shelf from level 50): the server owns the six slots (only things the garden has,
 // fence #77); the game draws them in the placed shelf's cubbies and sends {action:'shelf', slots}. Outside build mode a
 // tap on the shelf opens it. Visiting: the host's shelf (visit.shelf), read only.
 var shelfKit=null,shelfKitLoading=false; // var: draw() may run before this line
 function currentShelf(){const v=activeTourSnapshot?activeTourSnapshot.visit?.shelf||null:connected&&walletReady?wallet.snapshot?.shelf||null:null;return v?.unlocked?v:null;}
-function loadShelfKit(){if(!shelfKit&&!shelfKitLoading){shelfKitLoading=true;import('./garden-shelf.mjs?v=27.1.38').then(m=>{shelfKit=m;draw();}).catch(()=>{shelfKitLoading=false;});}return shelfKit;}
+function loadShelfKit(){if(!shelfKit&&!shelfKitLoading){shelfKitLoading=true;import('./garden-shelf.mjs?v=27.1.39').then(m=>{shelfKit=m;draw();}).catch(()=>{shelfKitLoading=false;});}return shelfKit;}
 function shelfRender(){const v=currentShelf();if(!v||!loadShelfKit())return null;return {kit:shelfKit,view:v};}
 function openShelf(){const v=currentShelf();if(!v||!need(loadShelfKit()))return;const host=!!activeTourSnapshot;audio.play('care');
  shelfKit.openShelf(v,{readonly:host,title:host?`Kệ kỷ vật của ${activeTourSnapshot.tour.ownerName}`:'Kệ kỷ vật',decorAsset:id=>decorAssets.get(id),
@@ -1352,7 +1353,7 @@ function loadTheRest(now=false){
  releaseImages(!restLoaded);
 }
 function bootDraws(){if(!hpvnNonce)return;const boot=setInterval(()=>{if(gardenShown)return clearInterval(boot);if(!document.hidden)draw();},80);}
-function draw(clock=performance.now()){if(hpvnNonce&&!walletReady)return;const renderState=activeTourSnapshot?activeTourSnapshot.state:tidyView?.state??state;const renderAtmo=activeTourSnapshot?activeTourSnapshot.atmosphereMode:atmosphereMode;const renderWeather=activeTourSnapshot?activeTourSnapshot.weatherMode:weatherMode==='clear'&&!currentWinter()?.active&&currentDayWeather()?.today==='rain'?'rain':weatherMode;const renderEarnedRot=activeTourSnapshot?activeTourSnapshot.decorationRotations:{...(state?.decorationRotations||{}),...earnedDecorRotations};renderer?.render(renderState,{friendsKit,dragonKit,dragon:currentDragon(),xmasKit,xmas:activeTourSnapshot?activeTourSnapshot.visit?.xmas||null:connected&&walletReady?wallet.snapshot?.xmas:null,visitSnowman:activeTourSnapshot?activeTourSnapshot.visit?.snowman||null:null,allFriends:query.get('friends')==='all',labelScale:1/(camera?.scale?.()||1),norbert:!activeTourSnapshot&&connected&&walletReady&&!!wallet.snapshot?.mood?.norbert,elfWork:activeTourSnapshot?[]:(connected&&walletReady?wallet.snapshot?.elves?.jobs?.map(j=>j.kind):null)||[],selectedPlot,line:activeTourSnapshot||mode!=='plant'?[]:$('plantDock').classList.contains('is-care')?chosen():sowCells(),now:Date.now(),clock:(!motionEnabled||motionMedia.matches)?0:clock,animationClock:clock,propsVisible,grid,gardenName,plotNames:plotNames&&!tidyView,decorations:tidyView?.decorations??currentDecorations(),decorationRotations:renderEarnedRot,creatureFacings:currentCreatureFacings(),creatureAffinities:currentCreatureAffinities(),creatureCoats:currentCreatureCoats(),winter:currentWinter(),winterKit,springKit,previewDecoration,previewLayout,atmosphereMode:renderAtmo,weatherMode:renderWeather,eventMode:activeTourSnapshot?.eventMode||eventMode,fire:currentFire(),duty:dutyRender(),grass:grassRender(),roam:roamRender(),gnomes:gnomeRender(),pumpkin:pumpkinRender(),works:worksRender(),guest:guestRender(),mystery:mysteryRender(),hidden:hiddenRender(),nightPond:nightRender(),shelf:shelfRender(),skillMarks:currentSkillMarks(),tiredPlots:tiredPlots(currentSoil()),pond:activeTourSnapshot?activeTourSnapshot.visit?.pond||null:currentPond(),orchard:activeTourSnapshot?activeTourSnapshot.visit?.orchard||null:connected&&walletReady?wallet.snapshot?.orchard||null:null,...(activeTourSnapshot?{}:tutorialRenderOptions())});loadTheRest();placeTutorialBubble();if(hpvnNonce&&walletReady&&!gardenShown&&renderer?.groundShown?.()){gardenShown=true;parent.postMessage({channel:'hpvn-game',nonce:hpvnNonce,action:'shown'},'*');}const stage=renderer?.growthStage?.();if(stage&&(!connected||walletReady)&&stage.id!==lastGardenStage){const previous=lastGardenStage;lastGardenStage=stage.id;syncGardenTitleReadout();$('plotsButton').title='Giai đoạn '+stage.id+'/'+GARDEN_STAGES.length+' · '+stage.name;if(!activeTourSnapshot&&previous&&stage.id>previous){camera?.overview();message('Khu vườn đã mở rộng · '+stage.name+'.');}}}
+function draw(clock=performance.now()){if(hpvnNonce&&!walletReady)return;const renderState=activeTourSnapshot?activeTourSnapshot.state:tidyView?.state??state;const renderAtmo=activeTourSnapshot?activeTourSnapshot.atmosphereMode:atmosphereMode;const renderWeather=activeTourSnapshot?activeTourSnapshot.weatherMode:weatherMode==='clear'&&!currentWinter()?.active&&currentDayWeather()?.today==='rain'?'rain':weatherMode;const renderEarnedRot=activeTourSnapshot?activeTourSnapshot.decorationRotations:{...(state?.decorationRotations||{}),...earnedDecorRotations};renderer?.render(renderState,{friendsKit,dragonKit,dragon:currentDragon(),xmasKit,xmas:activeTourSnapshot?activeTourSnapshot.visit?.xmas||null:connected&&walletReady?wallet.snapshot?.xmas:null,visitSnowman:activeTourSnapshot?activeTourSnapshot.visit?.snowman||null:null,allFriends:query.get('friends')==='all',labelScale:1/(camera?.scale?.()||1),norbert:!activeTourSnapshot&&connected&&walletReady&&!!wallet.snapshot?.mood?.norbert,elfWork:activeTourSnapshot?[]:(connected&&walletReady?wallet.snapshot?.elves?.jobs?.map(j=>j.kind):null)||[],selectedPlot,line:activeTourSnapshot||mode!=='plant'?[]:$('plantDock').classList.contains('is-care')?chosen():sowCells(),now:Date.now(),clock:(!motionEnabled||motionMedia.matches)?0:clock,animationClock:clock,propsVisible,grid,gardenName,plotNames:plotNames&&!tidyView,decorations:tidyView?.decorations??currentDecorations(),decorationRotations:renderEarnedRot,creatureFacings:currentCreatureFacings(),creatureAffinities:currentCreatureAffinities(),creatureCoats:currentCreatureCoats(),winter:currentWinter(),winterKit,springKit,previewDecoration,previewLayout,atmosphereMode:renderAtmo,weatherMode:seasonWeather(renderWeather),eventMode:seasonEvent(activeTourSnapshot?.eventMode||eventMode),fire:currentFire(),duty:dutyRender(),grass:grassRender(),roam:roamRender(),gnomes:gnomeRender(),pumpkin:pumpkinRender(),works:worksRender(),guest:guestRender(),mystery:mysteryRender(),hidden:hiddenRender(),nightPond:nightRender(),shelf:shelfRender(),skillMarks:currentSkillMarks(),tiredPlots:tiredPlots(currentSoil()),pond:activeTourSnapshot?activeTourSnapshot.visit?.pond||null:currentPond(),orchard:activeTourSnapshot?activeTourSnapshot.visit?.orchard||null:connected&&walletReady?wallet.snapshot?.orchard||null:null,...(activeTourSnapshot?{}:tutorialRenderOptions())});loadTheRest();placeTutorialBubble();if(hpvnNonce&&walletReady&&!gardenShown&&renderer?.groundShown?.()){gardenShown=true;parent.postMessage({channel:'hpvn-game',nonce:hpvnNonce,action:'shown'},'*');}const stage=renderer?.growthStage?.();if(stage&&(!connected||walletReady)&&stage.id!==lastGardenStage){const previous=lastGardenStage;lastGardenStage=stage.id;syncGardenTitleReadout();$('plotsButton').title='Giai đoạn '+stage.id+'/'+GARDEN_STAGES.length+' · '+stage.name;if(!activeTourSnapshot&&previous&&stage.id>previous){camera?.overview();message('Khu vườn đã mở rộng · '+stage.name+'.');}}}
 const elfTaps={};
 // Knits (and so the wage box) open with Giỏ đan của Hermione.
 const ELF_CARE_LEVEL=DB.recipes.find(r=>r.id==='elf_sock').level;
@@ -1365,14 +1366,14 @@ function openVisualLayout(){
   preview:val=>{previewLayout=val;draw();},
  });
 }
-panels=createPanels({storeAllDecor:connected?()=>storeAllDecor():null,getKeepsakes:keepsakeView,openGuide:openSoilGuide,setDefaultDecorVisibility,placeDefault:(id,label)=>{panels.close();openDefaultDecoration({id,label});},getGuide:guideState,E,items,labels,layoutSlots,decorAssets,getDecorations:currentDecorations,openDecorate:openDecoration,quickRotateDecor:async(itemId,facing)=>{const spot=decorSpot(currentDecorations(),itemId),blocked=spot&&decorSpotProblem(spot[0],spot[1],{map,stage:renderer?.growthStage?.(),state,decorations:currentDecorations(),itemId,facing,asset:decorAssets.get(itemId),iso,assetOf:id=>decorAssets.get(id)});if(blocked){message(`Không xoay tại chỗ được: ${blocked} Bấm «Đặt» để dời món sang chỗ khác.`);return;}const prior=structuredClone(currentDecorations()??{});localDecorRotations[itemId]=facing;persistPrefs();audio.play('rotate');recordFestivalAction('rotate');wizard?.recordQuestAction?.('rotate');const at=decorSpot(currentDecorations(),itemId);if(wallet&&at){try{const before=state;await wallet.act({action:'placeDecoration',...decorPlaceFields(prior,itemId,at,facing)});acceptWallet(before,'',false);}catch(e){showRefusal(e);return;}}syncHudV20Buttons();draw();const turned=`Đã xoay sang ${facing==='right'?'Góc nhìn qua phải ↗':'Góc hiện tại ↖'}.`;if(wallet&&at)offerDecorUndo(prior,itemId,turned);else message(turned);},getEarnedDecorRotations:()=>({...state?.decorationRotations,...earnedDecorRotations}),rotateEarnedDecoration,getCreatureFacings:currentCreatureFacings,rotateCreatureFacing,getAffinityMap:()=>currentAffinitySummary().bySpeciesMap,openVisualLayout,openDecorDock:()=>{panels.close();setMode('build');workTrays.selectDecor(null);},getPostcard:postcardOptions,getAtmosphere:()=>atmosphereConfig(atmosphereMode),cycleAtmosphere,onSetAtmosphere:setAtmosphere,getWeather:()=>weatherConfig(weatherMode),cycleWeather,onSetWeather:setWeather,getEvent:()=>eventConfig(eventMode),onApplyEventTheme:applyEventTheme,onClaimEventMilestone:handleClaimEventMilestone,onClaimDailyQuest:handleClaimDailyQuest,onClaimGrandChest:handleClaimGrandChest,onPetCreature:handlePetCreature,onPetHerd:handlePetHerd,openCreature:sp=>connected?openMoodCare(sp):selectCreature(sp),onClaimAffinityGift:handleClaimAffinityGift,getActiveTourId:()=>activeTourSnapshot?.tour?.id||null,startTour,stopTour,helpTour,memberVisits:connected?close=>renderMemberVisits({level:state.level,helpers:wallet?.snapshot?.helpers||[],mailUnread:wallet?.snapshot?.mailUnread||0,mailRecent:wallet?.snapshot?.mailRecent||[],giftsWaiting:wallet?.snapshot?.giftsWaiting||0,openMail:()=>{close();openMail();},asks:state.level>=GIFT_LEVEL?askTab:null,load:data=>wallet.visit(data),onVisit:(uid,queue)=>{close();startVisit(uid,queue);}}):null,getAchievementExtra,canArrangeHomes,openCreatureHomes:()=>{openCreatureHome(null);},getXmas:()=>(connected&&walletReady?wallet.snapshot?.xmas||null:null),openXmas:connected?()=>{panels.close();openXmas();}:null,getDragon:()=>(activeTourSnapshot?null:currentDragon()),openDragon:connected?()=>{panels.close();openMoodCare('ly');}:null,openElfCare:connected?()=>{panels.close();openElfCare();}:null,getGardenName:activeGardenName,openRenameGarden:()=>openRenameGarden(),onSelectTitle:handleSelectTitle,onClaimAchievement:handleClaimAchievement,getSoundEnabled:()=>audio.enabled,toggleAudio,shareToFloo,getState:()=>state,getGardenStage:()=>renderer?.growthStage?.(),run,notify:message,selectCrop,selectCreature,focusPlot,camera,getSelection:()=>({selectedPlot,cells:chosen(),seed,species}),getSession:()=>({session,qa,saveAvailable,saveProblem,connected,isPreview:!!wallet?.isPreview}),getSupplies:currentSupplies,getGalleons,openStore:f=>openStore(f),openProfile:connected?null:()=>{panels.close();profileUI.show();},openHagridLetter:()=>openHagridLetter('keepsake'),replayTutorial,switchSession,exportSave,getViewPreferences:()=>({motionEnabled,systemReducedMotion:motionMedia.matches,propsVisible,grid,gardenName,plotNames,autoZoom,graphics:graphicsPref,graphicsLevel}),setGraphics,toggleMotion:()=>{if(motionMedia.matches)return false;motionEnabled=!motionEnabled;persistPrefs();syncMotionPreference();draw();return motionEnabled;},toggleProps:()=>{propsVisible=!propsVisible;persistPrefs();draw();return propsVisible;},toggleGrid:()=>{grid=!grid;persistPrefs();draw();return grid;},toggleGardenName:()=>{gardenName=!gardenName;persistPrefs();draw();return gardenName;},togglePlotNames:()=>{plotNames=!plotNames;persistPrefs();draw();return plotNames;},toggleAutoZoom:()=>{autoZoom=!autoZoom;persistPrefs();return autoZoom;},tickTimers,exportPlaytest:playtest.enabled?exportPlaytest:null});
+panels=createPanels({springOn,storeAllDecor:connected?()=>storeAllDecor():null,getKeepsakes:keepsakeView,openGuide:openSoilGuide,setDefaultDecorVisibility,placeDefault:(id,label)=>{panels.close();openDefaultDecoration({id,label});},getGuide:guideState,E,items,labels,layoutSlots,decorAssets,getDecorations:currentDecorations,openDecorate:openDecoration,quickRotateDecor:async(itemId,facing)=>{const spot=decorSpot(currentDecorations(),itemId),blocked=spot&&decorSpotProblem(spot[0],spot[1],{map,stage:renderer?.growthStage?.(),state,decorations:currentDecorations(),itemId,facing,asset:decorAssets.get(itemId),iso,assetOf:id=>decorAssets.get(id)});if(blocked){message(`Không xoay tại chỗ được: ${blocked} Bấm «Đặt» để dời món sang chỗ khác.`);return;}const prior=structuredClone(currentDecorations()??{});localDecorRotations[itemId]=facing;persistPrefs();audio.play('rotate');recordFestivalAction('rotate');wizard?.recordQuestAction?.('rotate');const at=decorSpot(currentDecorations(),itemId);if(wallet&&at){try{const before=state;await wallet.act({action:'placeDecoration',...decorPlaceFields(prior,itemId,at,facing)});acceptWallet(before,'',false);}catch(e){showRefusal(e);return;}}syncHudV20Buttons();draw();const turned=`Đã xoay sang ${facing==='right'?'Góc nhìn qua phải ↗':'Góc hiện tại ↖'}.`;if(wallet&&at)offerDecorUndo(prior,itemId,turned);else message(turned);},getEarnedDecorRotations:()=>({...state?.decorationRotations,...earnedDecorRotations}),rotateEarnedDecoration,getCreatureFacings:currentCreatureFacings,rotateCreatureFacing,getAffinityMap:()=>currentAffinitySummary().bySpeciesMap,openVisualLayout,openDecorDock:()=>{panels.close();setMode('build');workTrays.selectDecor(null);},getPostcard:postcardOptions,getAtmosphere:()=>atmosphereConfig(atmosphereMode),cycleAtmosphere,onSetAtmosphere:setAtmosphere,getWeather:()=>weatherConfig(weatherMode),cycleWeather,onSetWeather:setWeather,getEvent:()=>eventConfig(eventMode),onApplyEventTheme:applyEventTheme,onClaimEventMilestone:handleClaimEventMilestone,onClaimDailyQuest:handleClaimDailyQuest,onClaimGrandChest:handleClaimGrandChest,onPetCreature:handlePetCreature,onPetHerd:handlePetHerd,openCreature:sp=>connected?openMoodCare(sp):selectCreature(sp),onClaimAffinityGift:handleClaimAffinityGift,getActiveTourId:()=>activeTourSnapshot?.tour?.id||null,startTour,stopTour,helpTour,memberVisits:connected?close=>renderMemberVisits({level:state.level,helpers:wallet?.snapshot?.helpers||[],mailUnread:wallet?.snapshot?.mailUnread||0,mailRecent:wallet?.snapshot?.mailRecent||[],giftsWaiting:wallet?.snapshot?.giftsWaiting||0,openMail:()=>{close();openMail();},asks:state.level>=GIFT_LEVEL?askTab:null,load:data=>wallet.visit(data),onVisit:(uid,queue)=>{close();startVisit(uid,queue);}}):null,getAchievementExtra,canArrangeHomes,openCreatureHomes:()=>{openCreatureHome(null);},getXmas:()=>(connected&&walletReady?wallet.snapshot?.xmas||null:null),openXmas:connected?()=>{panels.close();openXmas();}:null,getDragon:()=>(activeTourSnapshot?null:currentDragon()),openDragon:connected?()=>{panels.close();openMoodCare('ly');}:null,openElfCare:connected?()=>{panels.close();openElfCare();}:null,getGardenName:activeGardenName,openRenameGarden:()=>openRenameGarden(),onSelectTitle:handleSelectTitle,onClaimAchievement:handleClaimAchievement,getSoundEnabled:()=>audio.enabled,toggleAudio,shareToFloo,getState:()=>state,getGardenStage:()=>renderer?.growthStage?.(),run,notify:message,selectCrop,selectCreature,focusPlot,camera,getSelection:()=>({selectedPlot,cells:chosen(),seed,species}),getSession:()=>({session,qa,saveAvailable,saveProblem,connected,isPreview:!!wallet?.isPreview}),getSupplies:currentSupplies,getGalleons,openStore:f=>openStore(f),openProfile:connected?null:()=>{panels.close();profileUI.show();},openHagridLetter:()=>openHagridLetter('keepsake'),replayTutorial,switchSession,exportSave,getViewPreferences:()=>({motionEnabled,systemReducedMotion:motionMedia.matches,propsVisible,grid,gardenName,plotNames,autoZoom,graphics:graphicsPref,graphicsLevel}),setGraphics,toggleMotion:()=>{if(motionMedia.matches)return false;motionEnabled=!motionEnabled;persistPrefs();syncMotionPreference();draw();return motionEnabled;},toggleProps:()=>{propsVisible=!propsVisible;persistPrefs();draw();return propsVisible;},toggleGrid:()=>{grid=!grid;persistPrefs();draw();return grid;},toggleGardenName:()=>{gardenName=!gardenName;persistPrefs();draw();return gardenName;},togglePlotNames:()=>{plotNames=!plotNames;persistPrefs();draw();return plotNames;},toggleAutoZoom:()=>{autoZoom=!autoZoom;persistPrefs();return autoZoom;},tickTimers,exportPlaytest:playtest.enabled?exportPlaytest:null});
 const hagridWork=createHagridWork({getSnapshot:()=>(connected&&walletReady?wallet.snapshot:null),deliver:orderId=>serverClaim({action:'deliverOrder',orderId}),challenge:fields=>serverClaim({action:'challenge',...fields}),setFrame:async frameKey=>{try{return await wallet.frame(frameKey);}catch(e){showRefusal(e);return {ok:false};}},items,notify:message,cupGardens:()=>state.level>=10?wallet.visit({tab:'cup'}).then(r=>r.cup):null,cupVisit:uid=>startVisit(uid)});
 // Admin-only: the ACP module loads when an admin first opens it (25.0 speed budget).
-const saleAcp={open(){import('./garden-sale-acp-ui.mjs?v=27.1.38').then(m=>{saleAcp.open=m.createSaleAcp({call:data=>wallet.sales(data),notify:message}).open;saleAcp.open();}).catch(e=>message('Không mở được ACP: '+e.message));}};
+const saleAcp={open(){import('./garden-sale-acp-ui.mjs?v=27.1.39').then(m=>{saleAcp.open=m.createSaleAcp({call:data=>wallet.sales(data),notify:message}).open;saleAcp.open();}).catch(e=>message('Không mở được ACP: '+e.message));}};
 // «Gia tinh trông vườn» panel, loaded on the first elf tap (25.0 speed budget).
 let elfCare=null,quickSkills=null,endgamePanel=null;
 async function openElfCare(tab){
- elfCare??=(await import('./garden-elves-ui.mjs?v=27.1.38')).createElfCare({
+ elfCare??=(await import('./garden-elves-ui.mjs?v=27.1.39')).createElfCare({
   getSnapshot:()=>(connected&&walletReady?wallet.snapshot:null),
   fill:(itemId,amount)=>serverClaim({action:'fillElfWages',itemId,amount}),
   act:cmd=>serverClaim({action:'elf',...cmd}),
@@ -1384,7 +1385,7 @@ async function openElfCare(tab){
 }
 async function openQuickSkills(){
  if(!connected||!walletReady)return;
- quickSkills??=(await import('./garden-skills-quick-ui.mjs?v=27.1.38')).createQuickSkills({
+ quickSkills??=(await import('./garden-skills-quick-ui.mjs?v=27.1.39')).createQuickSkills({
   getSnapshot:()=>wallet.snapshot,
   useSkill:(s,target)=>serverClaim({action:'skill',species:s,...(target===undefined?{}:{target})}),
   setAuto:auto=>serverClaim({action:'skillConfig',auto}),
@@ -1395,7 +1396,7 @@ async function openQuickSkills(){
 }
 async function openEndgame(tab){
  if(!connected||!walletReady)return;
- endgamePanel??=(await import('./garden-endgame-ui.mjs?v=27.1.38')).createEndgamePanel({
+ endgamePanel??=(await import('./garden-endgame-ui.mjs?v=27.1.39')).createEndgamePanel({
   getSnapshot:()=>wallet.snapshot,
   actEndgame:cmd=>serverClaim({action:'endgame',...cmd}),
   actAlchemy:cmd=>serverClaim({action:'alchemy',...cmd}),
@@ -1409,7 +1410,7 @@ async function openEndgame(tab){
 let moodCare=null;
 async function openMoodCare(sp=species){
  if(!connected||!walletReady)return;
- moodCare??=(await import('./garden-mood-ui.mjs?v=27.1.38')).createMoodCare({getSnapshot:()=>wallet.snapshot,tend:(s,kind)=>serverClaim({action:'tendCreature',species:s,kind}),useSkill:(s,target)=>serverClaim({action:'skill',species:s,...(target===undefined?{}:{target})}),usePremium:id=>serverClaim({action:'usePremium',itemId:id}),openStore:id=>openStore('all',document.activeElement,id),openGuide:tab=>openSoilGuide(tab,keepsakeView()),items,notify:message,
+ moodCare??=(await import('./garden-mood-ui.mjs?v=27.1.39')).createMoodCare({getSnapshot:()=>wallet.snapshot,tend:(s,kind)=>serverClaim({action:'tendCreature',species:s,kind}),useSkill:(s,target)=>serverClaim({action:'skill',species:s,...(target===undefined?{}:{target})}),usePremium:id=>serverClaim({action:'usePremium',itemId:id}),openStore:id=>openStore('all',document.activeElement,id),openGuide:tab=>openSoilGuide(tab,keepsakeView()),items,notify:message,
   onSkill:r=>{renderer?.animate(r.species==='merfolk'?'sing':'care',{species:r.species});skillMarksAt=0;petControls?.refresh();},
   onDragon:dragonAct,
   labelOf:s=>E.CREATURE[s]?.label||(s==='ly'?'Rồng Lý':'Norbert'),bondOf:s=>wallet.snapshot?.bonding?.creatures?.find(c=>c.species===s)?.level||1,
@@ -1477,7 +1478,7 @@ $('plantButton').onclick=async()=>{
  }
  afterSow(before);
 };
-if($('plantAllButton'))$('plantAllButton').onclick=async()=>(await import('./garden-sow-all-ui.mjs?v=27.1.38')).openSowAllDialog({
+if($('plantAllButton'))$('plantAllButton').onclick=async()=>(await import('./garden-sow-all-ui.mjs?v=27.1.39')).openSowAllDialog({
  state,getState:()=>state,items,wallet,connected,decorations:currentDecorations(),initialSeed:seed,now:logical(),busy:busy||Boolean(workTrays?.isRunning()),
  onBuyCharm:connected?()=>buyStoreItem('sow_charm',1):null,
  onOpenStore:tab=>openStore(tab,$('plantAllButton')),
@@ -1599,7 +1600,7 @@ function applyInitialView(){
  else if(view==='decor'&&loaded&&walletReady){const item=decorAssets.get('decor_broom_rack')||decorAssets.values().next().value;if(item)openDecoration(item);}
 }
 // HPVN's game frame forbids fetch (CSP connect-src in an opaque sandbox); its copy ships the manifest as a script.
-(window.FARM_DECOR_MANIFEST?Promise.resolve(window.FARM_DECOR_MANIFEST):fetch('./decor-assets-manifest.json?v=27.1.38').then(r=>{if(!r.ok)throw Error('Thiếu bộ tranh trang trí.');return r.json();})).then(async manifest=>{await springReady;const itemsV=[...manifest.items,...SPRING_ASSETS].map(a=>({...a,file:addV(a.file),frames:Array.isArray(a.frames)?a.frames.map(addV):undefined,rightFile:addV(a.rightFile),rightFrames:Array.isArray(a.rightFrames)?a.rightFrames.map(addV):undefined}));decorAssets.clear();for(const a of itemsV)decorAssets.set(a.id,a);return createGarden($('world'),{decorAssets:itemsV,quality:graphicsLevel,winterFiles:()=>[...winterSoon&&winterKit?.WINTER_FILES||[],...springKit?.springFiles(moonlit())||[]],groundHost:hpvnNonce?op=>wallet.host('ground',op):null});}).then(r=>{renderer=r;loaded=true;setTimeout(loadFriendsKit,10000);if(!winterSoon)setTimeout(loadWinterKit,5000);refresh();frameHagrid();panels?.refresh();hpvnBridge.notifyReady({level:state.level,atmosphereMode,weatherMode,eventMode,keeperTitle:currentKeeperTitle().badge});if((query.get('view')==='decor'||query.get('view')==='layout'||query.get('view')==='postcard'||query.get('view')==='events'||query.get('tour'))&&walletReady)applyInitialView();if(!setupTutorial()){const canCare=state.plots.some(p=>p.slots.some(e=>e&&!E.growth(e,E.nowFor(state,Date.now())).mature))&&(!connected||walletReady&&careLeft()>0);const text=saveProblem||(session==='lab'?'Phiên thử cấp '+state.level:canCare?'Chạm cây để chăm.':'');if(text)message(text);}if(walletReady)syncHelpers('');let last=0;function frame(t){requestAnimationFrame(frame);if((t-last>=QUALITY[graphicsLevel].frameMs||gnomeBusy())&&!document.hidden){last=t;lastClock=t;const t0=performance.now();draw(t);if(graphicsSamples&&(gardenShown||!hpvnNonce))sampleGraphics(performance.now()-t0,t);}}requestAnimationFrame(frame);bootDraws();setInterval(()=>{if(!document.hidden)refresh();},1000);}).catch(e=>{message('Không mở được cảnh vườn: '+e.message);console.error(e);loadTheRest(true);if(hpvnNonce&&!gardenShown){gardenShown=true;parent.postMessage({channel:'hpvn-game',nonce:hpvnNonce,action:'shown'},'*');}}); // lift HPVN's cover so the error shows (tải nhẹ 07/12/2026)
+(window.FARM_DECOR_MANIFEST?Promise.resolve(window.FARM_DECOR_MANIFEST):fetch('./decor-assets-manifest.json?v=27.1.39').then(r=>{if(!r.ok)throw Error('Thiếu bộ tranh trang trí.');return r.json();})).then(async manifest=>{await springReady;const itemsV=[...manifest.items,...SPRING_ASSETS].map(a=>({...a,file:addV(a.file),frames:Array.isArray(a.frames)?a.frames.map(addV):undefined,rightFile:addV(a.rightFile),rightFrames:Array.isArray(a.rightFrames)?a.rightFrames.map(addV):undefined}));decorAssets.clear();for(const a of itemsV)decorAssets.set(a.id,a);return createGarden($('world'),{decorAssets:itemsV,quality:graphicsLevel,winterFiles:()=>[...winterSoon&&winterKit?.WINTER_FILES||[],...springKit?.springFiles(moonlit())||[]],groundHost:hpvnNonce?op=>wallet.host('ground',op):null});}).then(r=>{renderer=r;loaded=true;setTimeout(loadFriendsKit,10000);if(!winterSoon)setTimeout(loadWinterKit,5000);refresh();frameHagrid();panels?.refresh();hpvnBridge.notifyReady({level:state.level,atmosphereMode,weatherMode,eventMode,keeperTitle:currentKeeperTitle().badge});if((query.get('view')==='decor'||query.get('view')==='layout'||query.get('view')==='postcard'||query.get('view')==='events'||query.get('tour'))&&walletReady)applyInitialView();if(!setupTutorial()){const canCare=state.plots.some(p=>p.slots.some(e=>e&&!E.growth(e,E.nowFor(state,Date.now())).mature))&&(!connected||walletReady&&careLeft()>0);const text=saveProblem||(session==='lab'?'Phiên thử cấp '+state.level:canCare?'Chạm cây để chăm.':'');if(text)message(text);}if(walletReady)syncHelpers('');let last=0;function frame(t){requestAnimationFrame(frame);if((t-last>=QUALITY[graphicsLevel].frameMs||gnomeBusy())&&!document.hidden){last=t;lastClock=t;const t0=performance.now();draw(t);if(graphicsSamples&&(gardenShown||!hpvnNonce))sampleGraphics(performance.now()-t0,t);}}requestAnimationFrame(frame);bootDraws();setInterval(()=>{if(!document.hidden)refresh();},1000);}).catch(e=>{message('Không mở được cảnh vườn: '+e.message);console.error(e);loadTheRest(true);if(hpvnNonce&&!gardenShown){gardenShown=true;parent.postMessage({channel:'hpvn-game',nonce:hpvnNonce,action:'shown'},'*');}}); // lift HPVN's cover so the error shows (tải nhẹ 07/12/2026)
 
 // Hagrid's letters go out on the level-up that crosses their level, never from storage: inside HPVN localStorage is
 // an in-memory stand-in (index.html), so a «seen» flag there is gone on the next visit and the letter came back.
