@@ -195,6 +195,7 @@ export function showDecorationPlacement({item,map,assetOf,getState,getStage,getD
   input?.dispose();
   bar.remove();
   document.body.classList.remove('placing-decor');
+  camera?.refit?.();
   onClose?.();
  }
 
@@ -206,6 +207,7 @@ export function showDecorationPlacement({item,map,assetOf,getState,getStage,getD
   at=next;delete hint.dataset.error;sync(false);
  }});
  bar.querySelector('.decor-bar-grid').prepend(input.tools);
+ camera?.refit?.();
  setTapHandler?.(input.onTap);
  // a mid-screen start is already in view: the camera stays unless the nearest free spot moved it
  sync(!!at&&!sameSpot(at,fromView));

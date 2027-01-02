@@ -118,9 +118,9 @@ export function bookCells(book, fresh = null) {
 /** Item rows of a receipt ({fish: 3}) as [id, count, label]. */
 export const receiptItems = items => Object.entries(items || {}).filter(([, n]) => n > 0).map(([id, n]) => [id, n, itemDisplayName(id, id)]);
 
-/** Toast after «Kéo lưới» / «Gặt luống»: data only. */
+/** Toast after «Kéo lưới» / «Gặt luống»: data only. A netted carp lands in the bag as «Cá nhỏ»: say so (ticket #141). */
 export function pondReceiptText(receipt) {
- const rows = receiptItems(receipt?.items).map(([, n, label]) => `${label} ×${num(n)}`);
+ const rows = receiptItems(receipt?.items).map(([id, n, label]) => `${label}${receipt.kind === 'net' && id === 'fish' ? ' từ cá chép' : ''} ×${num(n)}`);
  return rows.length ? rows.join(' · ') : '';
 }
 

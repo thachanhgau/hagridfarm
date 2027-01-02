@@ -10,16 +10,19 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   // The visit card covers the map like the HUD on wide screens (top) and like a dock on phones (bottom).
   const top=Math.max(48,...visible(".hud button").map(r=>r.bottom-vr.top),...visible("#tourBanner").filter(r=>r.top-vr.top<vr.height/2).map(r=>r.bottom-vr.top));
   const docks=visible("#mainBar, #playDock, #moreSheet, #selectionHint, #tourBanner").filter(r=>r.top-vr.top>top);
-  const bottom=Math.max(top+60,Math.min(vr.height-8,...docks.map(r=>r.top-vr.top)));
+  const dock=Math.max(top+60,Math.min(vr.height-8,...docks.map(r=>r.top-vr.top)));
+  // The placing panel (ticket #140): the garden's edge can be dragged above it, and the overview fits above it unless
+  // that leaves a strip (a phone on its side).
+  const bar=Math.min(...visible(".decor-bar").map(r=>r.top-vr.top)),floor=Math.min(dock,Math.max(top,bar)),bottom=bar-top>=vr.height*.4?floor:dock;
   const left=0,right=vr.width;
   const bounds={left:b.left,right:b.right,top:b.top,bottom:b.bottom};
   const rawFit=Math.min(1.5,(right-left)/(bounds.right-bounds.left),(bottom-top)/(bounds.bottom-bounds.top));
   fitScale=rawFit*.8;
-  return {bounds,left,right,top,bottom};
+  return {bounds,left,right,top,bottom,floor};
  }
  function apply(){
   const w=viewport.clientWidth,h=viewport.clientHeight;
-  const {bounds:ob,left,right,top,bottom}=overviewFrame();
+  const {bounds:ob,left,right,top,bottom,floor}=overviewFrame();
   camera.scale=clamp(camera.scale,fitScale,2.4);
   const b=getRenderer()?.growthBounds?.()??{left:0,top:0,right:map.width,bottom:map.height};
   const sky=skyRoom()*camera.scale; // page sky shown above the map, in map px (the spring moon)
@@ -31,14 +34,14 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
    const cx=(left+right)/2-(b.left+b.right)/2*camera.scale;
    const cy=(top+bottom)/2-(b.top+b.bottom)/2*camera.scale;
    const minX=Math.min(cx,w-b.right*camera.scale-24),maxX=Math.max(cx,24-b.left*camera.scale);
-   const minY=Math.min(cy,bottom-b.bottom*camera.scale-12),maxY=Math.max(cy,top-b.top*camera.scale+12)+sky;
+   const minY=Math.min(cy,floor-b.bottom*camera.scale-12),maxY=Math.max(cy,top-b.top*camera.scale+12)+sky;
    camera.x=clamp(camera.x,minX,maxX);
    camera.y=clamp(camera.y,minY,maxY);
   }
   if(map.width*camera.scale>=w-1)camera.x=clamp(camera.x,w-map.width*camera.scale,0);
   // Owner 13/11/2026: the map's edges may come out from under the HUD and the dock (pet dock, store tray), so a pen or
   // plot at the edge can always be dragged into the open part of the screen; past the map the forest backdrop shows.
-  if(map.height*camera.scale>=(bottom-top)-1)camera.y=clamp(camera.y,bottom-map.height*camera.scale,top+sky);
+  if(map.height*camera.scale>=(bottom-top)-1)camera.y=clamp(camera.y,floor-map.height*camera.scale,top+sky);
   canvas.style.transform=`translate(${camera.x}px,${camera.y}px) scale(${camera.scale})`;
   viewport.style.setProperty("--forest-scale",camera.scale);
   viewport.style.setProperty("--forest-x",camera.x+"px");
@@ -126,5 +129,5 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   const dy=bottom>safeBottom?Math.min(0,Math.max(safeBottom-bottom,safeTop-top)):bottom<safeTop?safeTop-top:0;
   if(dx||dy)glide(()=>{frameFirstPlot=false;camera.x+=dx;camera.y+=dy;apply();},260);
  }
- return {reveal,focusPlot,focusCreature,overview,centerAt,zoom,fullscreen,glide,frameWorld,scale:()=>camera.scale};
+ return {reveal,focusPlot,focusCreature,overview,centerAt,zoom,fullscreen,glide,frameWorld,refit:()=>frameOverview?overview():apply(),scale:()=>camera.scale};
 }

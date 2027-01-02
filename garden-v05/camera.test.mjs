@@ -88,6 +88,29 @@ test('a garden corner at the map edge can be dragged out from under the dock',()
  }finally{globalThis.document=oldDocument;globalThis.ResizeObserver=oldObserver;}
 });
 
+test('the placing panel never hides the garden edge (ticket #140)',()=>{
+ const oldDocument=globalThis.document,oldObserver=globalThis.ResizeObserver;
+ try{
+  globalThis.ResizeObserver=class{observe(){}};
+  for(const [width,height] of [[1396,719],[390,844],[667,375]]){
+   const buttons=new Map(),b={left:0,top:0,right:2560,bottom:1440};let bars=[];
+   const el=(top,bottom)=>({hidden:false,getClientRects:()=>[1],getBoundingClientRect:()=>({top,bottom,left:0,right:width,width})});
+   const hud=el(8,60),dock=el(height-90,height-10),bar=el(height-240,height-10);
+   globalThis.document={querySelectorAll:s=>s.includes('hud')?[hud]:s.includes('playDock')?[dock]:s==='.decor-bar'?bars:[],getElementById:id=>{if(id==='playDock')return dock;if(!buttons.has(id))buttons.set(id,{setAttribute(){}});return buttons.get(id);},addEventListener(){}};
+   const viewport={clientWidth:width,clientHeight:height,dataset:{},style:{setProperty(){}},getBoundingClientRect:()=>({top:0,left:0,width,height}),addEventListener(){},classList:{add(){},remove(){}}},at=()=>JSON.parse(viewport.dataset.camera);
+   const camera=setupCamera({viewport,canvas:{style:{}},map:{width:2560,height:1440,plots:[{col:0,row:0}],creatureSpots:[[0,0]],objects:[],props:[]},iso:()=>[0,0],plotCorners:()=>[],getRenderer:()=>({growthBounds:()=>b}),getSelectedPlot:()=>0,notify(){},onPick(){}});
+   camera.overview();const open=at();
+   bars=[bar];camera.refit();
+   if(height>400)assert.ok(1440*at().scale+at().y<=height-240,'overview fits above the panel');
+   else assert.deepEqual(at(),open,'a phone on its side keeps its overview');
+   camera.centerAt(2560,2880,2.4);
+   assert.ok(1440*at().scale+at().y<=height-240,'the bottom corner comes out above the panel');
+   camera.overview();bars=[];camera.refit();
+   assert.deepEqual(at(),open,'closing the panel brings the view back');
+  }
+ }finally{globalThis.document=oldDocument;globalThis.ResizeObserver=oldObserver;}
+});
+
 test('a spin (gnome toss) never reaches a plot tap or pick, held or missed',()=>{
  const oldDocument=globalThis.document,oldObserver=globalThis.ResizeObserver;
  try{
