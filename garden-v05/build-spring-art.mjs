@@ -13,16 +13,15 @@ function ink(data,W,H){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0
 
 // 112 pieces: sets A (Tết ở Hogsmeade), D (lối đi, đèn) and E (Làng quê, ids sp_vn_) of mon-do.txt. Kept in step with spring-products.mjs CANVAS.
 const CANVAS={'1x1':[64,96],'2x1':[96,112],'3x1':[128,128],'2x2':[128,160],'3x2':[160,192],'3x3':[192,208]};
-const plan=(await text(path.join(hpvnn,'docs/plans/2027-01-01-hagrid-mua-xuan/mon-do.txt'))).split('\n'),ramps={},rows=[];
-for(const l of (await text(path.join(art,'mau.txt'))).split('\n')){const a=l.trim().split(/\s+/);if(/^sp_/.test(a[0]))ramps[a[0]]=a.slice(1,4);}
+const plan=(await text(path.join(hpvnn,'docs/plans/2027-01-01-hagrid-mua-xuan/mon-do.txt'))).split('\n'),rows=[];
 let set='';for(const l of plan){const h=l.match(/^## (\w)/);if(h)set=h[1];if(!/^sp_/.test(l)||!/[ADE]/.test(set))continue;
- const [id,label,size,lore,draw]=l.split('|').map(s=>s.trim().normalize('NFC')),own=draw.match(/^\[(\w+ \w+ \w+)\]/);rows.push({id,label,size,lore,ramps:own?own[1].split(' '):ramps[id]});}
+ const [id,label,size,lore]=l.split('|').map(s=>s.trim().normalize('NFC'));rows.push({id,label,size,lore});}
 if(rows.length!==112)throw Error('112 pieces expected, '+rows.length);
 const village=r=>r.id.startsWith('sp_vn_');rows.sort((a,b)=>village(b)-village(a)); // the newest set heads the store's list; same order in garden-spring-rows.js
 const out=await Promise.all([0,1,2,3].map(async lane=>{const done=[];for(const [i,r]of rows.entries()){if(i%4!==lane)continue;
  const [W,H]=CANVAS[r.size],row=[r.id,r.label,r.size,r.lore];
  for(const side of ['left','right'])for(const d of [1,2]){
-  const {data,info}=await sharp((await convert(path.join(art,'tranh',r.id+'.png'),side,r.size,r.ramps,d)).png).ensureAlpha().raw().toBuffer({resolveWithObject:true}),b=ink(data,info.width,info.height);
+  const {data,info}=await sharp((await convert(path.join(art,'tranh',r.id+'.png'),side,r.size,d)).png).ensureAlpha().raw().toBuffer({resolveWithObject:true}),b=ink(data,info.width,info.height);
   const input=await sharp(data,{raw:info}).extract({left:b.x,top:b.y,width:b.w,height:b.h}).png().toBuffer(),name=r.id+(side==='right'?'_right':'');
   await save(d===1?`decor-assets/native/${name}.png`:`decor-assets/hd/${name}.webp`,sharp({create:{width:W*d,height:H*d,channels:4,background:blank}}).composite([{input,left:Math.floor((W*d-b.w)/2),top:H*d-4*d-b.h}]));
   if(d===1)row.push(b.w,b.h);

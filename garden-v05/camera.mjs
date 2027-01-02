@@ -17,7 +17,7 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
   const left=0,right=vr.width;
   const bounds={left:b.left,right:b.right,top:b.top,bottom:b.bottom};
   const rawFit=Math.min(1.5,(right-left)/(bounds.right-bounds.left),(bottom-top)/(bounds.bottom-bounds.top));
-  fitScale=rawFit*.8;
+  fitScale=rawFit*(vr.height>vr.width?.96:.8); // a phone held upright: the garden takes the whole width
   return {bounds,left,right,top,bottom,floor};
  }
  function apply(){
@@ -102,6 +102,20 @@ export function setupCamera({viewport,canvas,map,iso,plotCorners,getRenderer,onP
  viewport.onpointerdown=e=>{if(e.button!==0)return;frameFirstPlot=false;if(camera.scale>fitScale+1e-4)frameOverview=false;viewport.setPointerCapture(e.pointerId);pointers.set(e.pointerId,local(e));start();const target=getDragTarget?.();if(pointers.size===1&&target?.hit(e.clientX,e.clientY))gesture={kind:"item",target,start:local(e),moved:false};viewport.classList.add("dragging");};
  viewport.onpointermove=e=>{if(!pointers.has(e.pointerId)||!gesture)return;const p=local(e);pointers.set(e.pointerId,p);const ps=[...pointers.values()];if(gesture.kind==="item"&&ps.length===1){gesture.moved ||=Math.hypot(p.x-gesture.start.x,p.y-gesture.start.y)>4;if(gesture.moved)gesture.target.move(e.clientX,e.clientY);return;}if(ps.length>=2&&gesture.kind==="pinch"){frameOverview=false;const[a,b]=ps,mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},scale=clamp(gesture.scale*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,gesture.distance),fitScale,2.4),r=scale/gesture.scale;camera.scale=scale;camera.x=mid.x-(gesture.mid.x-gesture.x)*r;camera.y=mid.y-(gesture.mid.y-gesture.y)*r;if(camera.scale<=fitScale+1e-4)frameOverview=true;}else if(gesture.kind==="pan"){const dx=p.x-gesture.start.x,dy=p.y-gesture.start.y;gesture.moved ||=Math.hypot(dx,dy)>6;if(camera.scale>fitScale+1e-4){camera.x=gesture.x+dx;camera.y=gesture.y+dy;}}apply();};
  function end(e){if(!pointers.has(e.pointerId))return;if(gesture?.kind==="item"){if(e.type==="pointerup")gesture.target.end();else gesture.target.cancel();}const tap=e.type==="pointerup"&&gesture?.kind==="pan"&&!gesture.moved&&pointers.size===1;if(tap&&!onTap?.(e.clientX,e.clientY)){const hit=getRenderer()?.pick(e.clientX,e.clientY);if(hit)onPick(hit);}pointers.delete(e.pointerId);const wasPinch=gesture?.kind==="pinch";start();if(wasPinch&&gesture)gesture.moved=true;if(!pointers.size)viewport.classList.remove("dragging");}
+ // Ticket #157: two fingers rarely both miss the buttons over the garden. A finger resting on one joins the pinch as soon
+ // as a second finger is down; alone it still taps the button. The page itself never zooms (gesturestart is Safari's),
+ // because inside the garden nothing could zoom it back.
+ const resting=new Map(),shell=viewport.parentElement,OVER=".hud,.garden-title,#selectionHint,#toast,.side-stack,#mainBar,#playDock";
+ shell?.addEventListener("pointerdown",e=>{
+  if(e.pointerType!=="touch")return;
+  if(!viewport.contains(e.target)&&e.target.closest(OVER))resting.set(e.pointerId,e);
+  if(!resting.size||resting.size+pointers.size<2)return;
+  for(const [id,at] of resting){try{viewport.setPointerCapture(id);}catch{continue;}pointers.set(id,local(at));}
+  resting.clear();frameFirstPlot=false;start();viewport.classList.add("dragging");
+ });
+ shell?.addEventListener("pointermove",e=>{if(resting.has(e.pointerId))resting.set(e.pointerId,e);});
+ for(const type of ["pointerup","pointercancel"])shell?.addEventListener(type,e=>resting.delete(e.pointerId));
+ document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
  viewport.onpointerup=end;viewport.onpointercancel=end;viewport.onlostpointercapture=e=>{if(!pointers.delete(e.pointerId))return;start();if(gesture)gesture.moved=true;else viewport.classList.remove("dragging");};
  viewport.addEventListener("wheel",e=>{e.preventDefault();const p=local(e);zoom(e.deltaY<0?1.1:1/1.1,p.x,p.y);},{passive:false});
  viewport.onkeydown=e=>{const moves={ArrowLeft:[35,0],ArrowRight:[-35,0],ArrowUp:[0,35],ArrowDown:[0,-35]};if(moves[e.key]){e.preventDefault();if(camera.scale>fitScale+1e-4){frameFirstPlot=false;frameOverview=false;camera.x+=moves[e.key][0];camera.y+=moves[e.key][1];apply();}}if(["+","=","-"].includes(e.key)){e.preventDefault();zoom(e.key==="-"?.8:1.25);}};

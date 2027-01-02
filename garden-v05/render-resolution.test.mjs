@@ -1,9 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {surfaceDensity,drawArguments,visibleDraw} from './render-resolution.mjs';
-test('Retina surface is bounded by pixel area and mobile memory, logical coordinates stay independent',()=>{
- assert.equal(surfaceDensity(2560,1440,2,false),2);
- assert.equal(surfaceDensity(2560,1440,3,true),1.25); // tải nhẹ 07/12/2026: phone canvas 3200×1800 (was 3840×2160, ~33 MB)
- assert.ok(10000*10000*surfaceDensity(10000,10000,4,false)**2<=16_000_000);
+test('Retina surface is a whole number bounded by pixel area, logical coordinates stay independent',()=>{
+ assert.equal(surfaceDensity(2560,1440,2),2);
+ // Art exists at 1× and 2× only, so a fraction in between breaks its grains (owner 02/01/2027 «mờ quá»).
+ assert.deepEqual([0,1,1.25,1.5,2.625,3].map(dpr=>surfaceDensity(2560,1440,dpr)),[1,1,1,2,2,2]);
+ assert.equal(surfaceDensity(2560,1440,3,1),1);
+ assert.equal(surfaceDensity(3200,1800,3),1); // 2× would pass 16 MP
 });
 test('HD source rectangles scale while destination and world anchors remain unchanged',()=>{
  const native={width:192,height:512};

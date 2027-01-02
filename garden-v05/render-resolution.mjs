@@ -1,8 +1,10 @@
 // Higher-density pixels never change world geometry or hit-test coordinates.
 export const ART_SOURCE=Symbol('garden art source');
-export function surfaceDensity(width,height,dpr=1,mobile=false,maxDensity=2){
- const wanted=Math.min(mobile?1.25:2,maxDensity,Math.max(1,Number(dpr)||1));
- return Math.floor(Math.min(wanted,Math.sqrt(16_000_000/(width*height)),8192/Math.max(width,height))*4096)/4096;
+// Whole numbers only: the art is drawn at 1× and 2× and sampled nearest, so 1.25 kept every fourth grain double and ate
+// the eyes and thin lines of the 2× art (owner 02/01/2027 «mờ quá»).
+export function surfaceDensity(width,height,dpr=1,maxDensity=2){
+ const wanted=Math.min(maxDensity,Math.round(Number(dpr)||1));
+ return Math.max(1,Math.floor(Math.min(wanted,Math.sqrt(16_000_000/(width*height)),8192/Math.max(width,height))));
 }
 export function drawArguments(args,native,density){
  if(args.length===2)return [...args,native.width,native.height];
@@ -28,7 +30,7 @@ export function hdSrcset(file,art,imageUrl){const record=art[artKey(file)],cell=
 export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,effects={},imageUrl,imagePack=()=>null,onReady=()=>{},ready=()=>true,maxDensity=2,hdMB=null}={}){
  const view=canvas.ownerDocument?.defaultView||globalThis,mobile=(view.innerWidth||1280)<=820;
  const context=canvas.getContext('2d');
- const wantedDensity=()=>enabled&&context.setTransform?surfaceDensity(world.width,world.height,pixelRatio??view.devicePixelRatio??1,mobile,maxDensity):1;
+ const wantedDensity=()=>enabled&&context.setTransform?surfaceDensity(world.width,world.height,pixelRatio??view.devicePixelRatio??1,maxDensity):1;
  let density=wantedDensity();
  canvas.width=Math.round(world.width*density);canvas.height=Math.round(world.height*density);
  if(canvas.style&&!canvas.style.width)canvas.style.width=world.width+'px';
@@ -78,7 +80,7 @@ export function createResolution(canvas,world,{art={},enabled=true,pixelRatio,ef
  function trim(weight){while(cache.size&&bytes+weight>budget){const oldest=cache.keys().next().value;bytes-=cache.get(oldest).weight;cache.delete(oldest);budgetFallbacks.add(oldest);}}
  // The pre-composited ground: a whole-world layer at the surface density. It is the size of the surface itself, which
  // surfaceDensity caps at 16 MP, so it has its own allowance next to the HD image budget (owner left the call to us
- // 15/11/2026: 44 MB extra at 2560×1440 on desktop, 18 MB on phones). adopt() gives a layer's context the same HD swap
+ // 15/11/2026: 44 MB extra at 2560×1440 over density 1). adopt() gives a layer's context the same HD swap
  // with no visibility test; once every HD image it asked for has settled and one landed, onSharper() rebuilds it.
  // The rebuild itself passes sharper=null: it draws the HD already cached and asks for nothing, so it is the last one
  // (audit 19/11/2026: a pan reopened admission, the rebuild asked again, evicted, landed, rebuilt — 4 ground builds

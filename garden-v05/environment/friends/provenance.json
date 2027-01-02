@@ -1,140 +1,8 @@
 {
   "export": {
     "tool": "build-elf-art.mjs",
-    "method": "area average to a reference ink height, palette24 (redmean), lone pixels absorbed unless a strong accent, #231F2E rim",
+    "method": "reduced to a reference ink height, 40 colours per sheet, each grain the colour that fills most of it (hagrid-item-art.cjs)",
     "elves": [
-      {
-        "id": "hermione",
-        "canvas": {
-          "width": 80,
-          "height": 80,
-          "pivotX": 40,
-          "pivotY": 76
-        },
-        "sheets": [
-          {
-            "master": "environment/friends/masters/hermione.png",
-            "masterSha256": "6102616410b0c700bf77ae72098bba34b0a63d29d10e69e28a3a2779c4768763",
-            "scale": 0.1576,
-            "frames": [
-              {
-                "file": "environment/friends/hermione/idle.png",
-                "cell": [
-                  0,
-                  0
-                ],
-                "sha256": "fbcee05e9a755c0d622829fa0bc9bbac21eab6c1e30d63dc0c9fdbfc0b21cd3e"
-              },
-              {
-                "file": "environment/friends/hermione/walk-1.png",
-                "cell": [
-                  512,
-                  0
-                ],
-                "sha256": "45f0e59f809034d4600f5987a90139fc71c095a847bcda8766d1650f2c396a8c"
-              },
-              {
-                "file": "environment/friends/hermione/walk-2.png",
-                "cell": [
-                  1024,
-                  0
-                ],
-                "sha256": "00d95d67fb2b0ee55acf98e7d4a62e389333be70cbe53129da1b1eb9d82d4f37"
-              },
-              {
-                "file": "environment/friends/hermione/read.png",
-                "cell": [
-                  0,
-                  512
-                ],
-                "sha256": "390cd1d931a2d656b4633b64090c7303fb7cf5a2f87b7d5e6fb4a53e314c97e1"
-              },
-              {
-                "file": "environment/friends/hermione/knit.png",
-                "cell": [
-                  512,
-                  512
-                ],
-                "sha256": "4f2f54fa028330d0609e4b467ad68b203d127f5a847c8b7c9539d97490f6e150"
-              },
-              {
-                "file": "environment/friends/hermione/snowball.png",
-                "cell": [
-                  1024,
-                  512
-                ],
-                "sha256": "9ed1feea62f4d2c0f0ef4a94d7ebe934f4baf907807052b7a4300f2f864f1a38"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "luna",
-        "canvas": {
-          "width": 80,
-          "height": 80,
-          "pivotX": 40,
-          "pivotY": 76
-        },
-        "sheets": [
-          {
-            "master": "environment/friends/masters/luna.png",
-            "masterSha256": "6ef5d3e857be955e70850cbe77625f5014a24099c07e41660008411f79ac52d2",
-            "scale": 0.1557,
-            "frames": [
-              {
-                "file": "environment/friends/luna/idle.png",
-                "cell": [
-                  0,
-                  0
-                ],
-                "sha256": "e5fffb6a40ed308ca283ebd905160c684951f6a87e2693010d0275bf6c916af4"
-              },
-              {
-                "file": "environment/friends/luna/walk-1.png",
-                "cell": [
-                  512,
-                  0
-                ],
-                "sha256": "75d80e95e672cac388551efb7044561d8cbf49cd2bf9f3e7316a718d7edb006b"
-              },
-              {
-                "file": "environment/friends/luna/walk-2.png",
-                "cell": [
-                  1024,
-                  0
-                ],
-                "sha256": "6050b43961c6abf57f4f6d687589ff4f32c54474d412125e34d3233568afb280"
-              },
-              {
-                "file": "environment/friends/luna/feed.png",
-                "cell": [
-                  0,
-                  512
-                ],
-                "sha256": "2f42d0dcd49f159cb3eec7dc2426809c39dc61b82a212651d166d797f0a19e94"
-              },
-              {
-                "file": "environment/friends/luna/read.png",
-                "cell": [
-                  512,
-                  512
-                ],
-                "sha256": "eb9b8991dc320872ea66fe9808a439d9cbbe0376d262f47ccb4942415f4c561f"
-              },
-              {
-                "file": "environment/friends/luna/cheer.png",
-                "cell": [
-                  1024,
-                  512
-                ],
-                "sha256": "e9a8e468c3380c7a0f082c0f176a53ebf0e675f90f5dc6661a8359e7c3af7dbd"
-              }
-            ]
-          }
-        ]
-      },
       {
         "id": "harry",
         "canvas": {
@@ -155,7 +23,7 @@
                   0,
                   0
                 ],
-                "sha256": "40aa6989894f86f8fb32d99a33da0f18f22f6728fb070e7a952377f5718d2bbf"
+                "sha256": "a2fd680988a996bdd4332817d933ebc84d23a0d8a7980cd0725fd26c5e4fc417"
               },
               {
                 "file": "environment/friends/harry/walk-1.png",
@@ -163,7 +31,7 @@
                   512,
                   0
                 ],
-                "sha256": "777732015372ad68f35a1b8361dd9f116617c17c5927de6b3a4005e0b468ab58"
+                "sha256": "b4634a3c4016ac8734d9471dc32fa359ea84fefb37ed99be7f699d591f67eacb"
               },
               {
                 "file": "environment/friends/harry/walk-2.png",
@@ -171,7 +39,7 @@
                   1024,
                   0
                 ],
-                "sha256": "fd511e6cd7ca86decba84b0e9ce450686e54eb7ace4b4b9b6fe70ce3047d44b7"
+                "sha256": "22fa36896d163dcbc5108ef389114d6632c728e44416e99fc6f9ee038b32530b"
               },
               {
                 "file": "environment/friends/harry/fly-throw.png",
@@ -179,7 +47,7 @@
                   0,
                   512
                 ],
-                "sha256": "3ce7dec5bdf724910172d4fb948bd93bec82c1df8e13dcc0a3094ab86f453b87"
+                "sha256": "189fd3f39476f99c47e51f7a5a22af03654de3107669e7d48643d8796e4782d8"
               },
               {
                 "file": "environment/friends/harry/fly-catch.png",
@@ -187,7 +55,7 @@
                   512,
                   512
                 ],
-                "sha256": "943a5c659079795f3340458858722e6cef827cfd9b74267cbb9d0b6c63508a9c"
+                "sha256": "12c9c9413481ace170f50830bee593e584c34ee79e6e2983e835f75aa149cb5d"
               },
               {
                 "file": "environment/friends/harry/snowball.png",
@@ -195,7 +63,7 @@
                   1024,
                   512
                 ],
-                "sha256": "a6a20a1291f87cc91657dd63c63501f2d0f604bea0c24d72b39d86ec61b99193"
+                "sha256": "b32613ec4ef3681a6e6c20c0500f29ebedac1fc670a0925efea47e6a1bc2a0a4"
               }
             ]
           }
@@ -221,7 +89,7 @@
                   0,
                   0
                 ],
-                "sha256": "d5c3d74b26fa6b002f065fe9d527900a03870a0083b9672abc95466dd932c129"
+                "sha256": "f66ab4ce7b326585e2286a8626692eb241569ace84e03626c5e98cb595e69d42"
               },
               {
                 "file": "environment/friends/ron/walk-1.png",
@@ -229,7 +97,7 @@
                   512,
                   0
                 ],
-                "sha256": "e463f8839b4398302ab0181806432a683a5d6e2f5ca7388b559489c38fbd4ce8"
+                "sha256": "4d614d923a5098b589aa7aaa7d5492c2b72dd4370584b497fa903ba7b5656d31"
               },
               {
                 "file": "environment/friends/ron/walk-2.png",
@@ -237,7 +105,7 @@
                   1024,
                   0
                 ],
-                "sha256": "d3290499ca3ad2afe5d84b2c01b998bd9982e01b9c901937d75b95005ebd2125"
+                "sha256": "500ceb21eeca94c072c7074e470133928b6da9c1495a5795d87cf1bda93498b7"
               },
               {
                 "file": "environment/friends/ron/fly-throw.png",
@@ -245,7 +113,7 @@
                   0,
                   512
                 ],
-                "sha256": "db66b3fccd70a1afeae3375cef23788b4a96a63c213ca6619984db17923fb919"
+                "sha256": "11b7d4d975b1952e5340b6e1b40de156d08259a71e71ca8c0729e1b9797d6150"
               },
               {
                 "file": "environment/friends/ron/fly-catch.png",
@@ -253,7 +121,7 @@
                   512,
                   512
                 ],
-                "sha256": "f2e9ee9cc273330cd2c313c267f37b6157f720d755fc3fd5a733662ad33508e4"
+                "sha256": "41ddf49672eb9a9d25cd1fb1aa4fd86c63513f0184867e8fffd8aef5e53ca540"
               },
               {
                 "file": "environment/friends/ron/snowball.png",
@@ -261,7 +129,73 @@
                   1024,
                   512
                 ],
-                "sha256": "ce4c18120c04a5719272c81cece3e4892498617aab8aacc22391df42f540663e"
+                "sha256": "305628cca7b02c3a0d59093527280de83c8ac8d23041febd339931489ca53944"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hermione",
+        "canvas": {
+          "width": 80,
+          "height": 80,
+          "pivotX": 40,
+          "pivotY": 76
+        },
+        "sheets": [
+          {
+            "master": "environment/friends/masters/hermione.png",
+            "masterSha256": "6102616410b0c700bf77ae72098bba34b0a63d29d10e69e28a3a2779c4768763",
+            "scale": 0.1576,
+            "frames": [
+              {
+                "file": "environment/friends/hermione/idle.png",
+                "cell": [
+                  0,
+                  0
+                ],
+                "sha256": "b52fb6b4035d8702c32b67aec0b6a3c0f44f07c572f577d24fe80f2af4a7f07b"
+              },
+              {
+                "file": "environment/friends/hermione/walk-1.png",
+                "cell": [
+                  512,
+                  0
+                ],
+                "sha256": "2da7ddd2457bd36ff03ad08950310ba670309e4fe5c6fca6ec8bea383ac0d613"
+              },
+              {
+                "file": "environment/friends/hermione/walk-2.png",
+                "cell": [
+                  1024,
+                  0
+                ],
+                "sha256": "5692d5d30b40a08d13d23530220c26a8920ca2e661fcd957f1cd863e27a52e61"
+              },
+              {
+                "file": "environment/friends/hermione/read.png",
+                "cell": [
+                  0,
+                  512
+                ],
+                "sha256": "4c77e605200d6a9b200108574dd8652995348c6ed9f1650ec8b57afc0a791b48"
+              },
+              {
+                "file": "environment/friends/hermione/knit.png",
+                "cell": [
+                  512,
+                  512
+                ],
+                "sha256": "a4fb8c16380aed4ad7a51d6100d2045ed74e28b0b6390f4f0178a1052a96f7f7"
+              },
+              {
+                "file": "environment/friends/hermione/snowball.png",
+                "cell": [
+                  1024,
+                  512
+                ],
+                "sha256": "45b0db891e7ff5668d69756a3f8de5becf995c81c8d58a00014cb716c3e774d9"
               }
             ]
           }
@@ -287,7 +221,7 @@
                   0,
                   0
                 ],
-                "sha256": "09f126b8e300b00dc6be38d498f7272bc2467c926ad30a7e7f40fe6b0114dbf4"
+                "sha256": "94bcb6791cd1922a3daae2b0738238703dffece58d74bfbfa3b914c0ce89a0a0"
               },
               {
                 "file": "environment/friends/neville/walk-1.png",
@@ -295,7 +229,7 @@
                   512,
                   0
                 ],
-                "sha256": "afe1ae493cb4724dbf0209b8da234f5cf489df6c57f2880a100ccdc92d700f5f"
+                "sha256": "28e9212566f7d72ba3acc006c70bf3bbcd8b3875a0ddf43e722246c06e9f2e0d"
               },
               {
                 "file": "environment/friends/neville/walk-2.png",
@@ -303,7 +237,7 @@
                   1024,
                   0
                 ],
-                "sha256": "54356632444466bf22daf56ad86854ff0b1643b92cc9919f34e6cc722ef0e2f2"
+                "sha256": "650fcc19d05193b808db840e7844a5d382551a99111d959243bec9c6ad1a752d"
               },
               {
                 "file": "environment/friends/neville/tend.png",
@@ -311,7 +245,7 @@
                   0,
                   512
                 ],
-                "sha256": "579950f75811b37b68bcbb5a6fcdb7fc5463931cd62ba559c5d243a7e240916a"
+                "sha256": "2bb270de190d1ab8bae717cedc4682b4fb4ee47d5c8669427d2f64e1d2524ff3"
               },
               {
                 "file": "environment/friends/neville/pull.png",
@@ -319,7 +253,7 @@
                   512,
                   512
                 ],
-                "sha256": "c8ac520eba772bd249715505e8b1444c39ab256c971c16e19ec38e5eb3bac714"
+                "sha256": "4631603ae2d906a3bd78ded50bab306f42e266d3d198f6380e3bbfafa349607c"
               },
               {
                 "file": "environment/friends/neville/cheer.png",
@@ -327,7 +261,73 @@
                   1024,
                   512
                 ],
-                "sha256": "d2bf2eab74e5d639178208032d7e83a49f223e54c565d9ac3106e420b14e5999"
+                "sha256": "dc562f711cc825f652ed7ebbe576eb22216848df26aa69da089ca77a50c1355e"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "luna",
+        "canvas": {
+          "width": 80,
+          "height": 80,
+          "pivotX": 40,
+          "pivotY": 76
+        },
+        "sheets": [
+          {
+            "master": "environment/friends/masters/luna.png",
+            "masterSha256": "6ef5d3e857be955e70850cbe77625f5014a24099c07e41660008411f79ac52d2",
+            "scale": 0.1557,
+            "frames": [
+              {
+                "file": "environment/friends/luna/idle.png",
+                "cell": [
+                  0,
+                  0
+                ],
+                "sha256": "3831c285bebae0be050ccf012d374f1843207af6bfb46607cc34155e8dd2032d"
+              },
+              {
+                "file": "environment/friends/luna/walk-1.png",
+                "cell": [
+                  512,
+                  0
+                ],
+                "sha256": "9b04b9d1fe33847b246f32ebbbd2a4874d285a045928ae09e133b289227eb898"
+              },
+              {
+                "file": "environment/friends/luna/walk-2.png",
+                "cell": [
+                  1024,
+                  0
+                ],
+                "sha256": "8acf88dfe42a29c3f3fb25d8c8ca2984a85d47594cf3f021fbdf0763ced0dead"
+              },
+              {
+                "file": "environment/friends/luna/feed.png",
+                "cell": [
+                  0,
+                  512
+                ],
+                "sha256": "53b0bc5e334b766ef1c61b580168e35b03e1dd05b9635f1aaec4191d82c34566"
+              },
+              {
+                "file": "environment/friends/luna/read.png",
+                "cell": [
+                  512,
+                  512
+                ],
+                "sha256": "9dddc35ddc333592bf0608a47ee00de5e7e85a8a88138689d3f7717dcf9e8d54"
+              },
+              {
+                "file": "environment/friends/luna/cheer.png",
+                "cell": [
+                  1024,
+                  512
+                ],
+                "sha256": "284a7e3806587ffbadee9fd0458f5a6cbd114b28a27f8325d0a96a80f1a5d2dd"
               }
             ]
           }
@@ -353,7 +353,7 @@
                   0,
                   0
                 ],
-                "sha256": "bbcabc30e9b0aaa21e376713c4e3dbde348990e3224518dc178c70fc34ca65f0"
+                "sha256": "b990c96742a8ee0e15b56232a7c26a1fb1b6934ccd172fbebbdd520822cebb4f"
               },
               {
                 "file": "environment/friends/ginny/walk-1.png",
@@ -361,7 +361,7 @@
                   512,
                   0
                 ],
-                "sha256": "c71ea251305e10705469c3a81a09499c6fa774035a56934770e36c75dd9e89ad"
+                "sha256": "26901467603e3f9f4c75e622c37192bb40e502e02d97ca1a63201af0ead3444b"
               },
               {
                 "file": "environment/friends/ginny/walk-2.png",
@@ -369,7 +369,7 @@
                   1024,
                   0
                 ],
-                "sha256": "752703d6b94333375633ce3e7e9451192643b1f57629f8a281db6ce1b4e8ad85"
+                "sha256": "194a5238f46db416bf493ab583782044691412bcdfd689cb8fec66e5fa170b7c"
               },
               {
                 "file": "environment/friends/ginny/snowball.png",
@@ -377,7 +377,7 @@
                   0,
                   512
                 ],
-                "sha256": "9cefccfbf14da96260db263e055cd6c807f7d7eb2574bdffaf895e374bf9352c"
+                "sha256": "50b4388e1c15479ef85861cfb643e8628df651e282cf573a34452c4a514c71a3"
               },
               {
                 "file": "environment/friends/ginny/fly-throw.png",
@@ -385,7 +385,7 @@
                   512,
                   512
                 ],
-                "sha256": "63eb9cb5c7b3ddb0e207db744a768c6d9627a7fe3d7bc6d7416e8a3a6cf56d66"
+                "sha256": "e2eab03bbc210e4b71e3ee1c9b9a64d8a992baef144504184c98cc4df92c7b87"
               },
               {
                 "file": "environment/friends/ginny/cheer.png",
@@ -393,7 +393,7 @@
                   1024,
                   512
                 ],
-                "sha256": "07379f7187682103b72c2764c3192961c32acb6aeb98a19718209ee25db8962b"
+                "sha256": "5b09a6712f2ee2034cebebcb9610c04e6994c6151c792d732226966da2beec7b"
               }
             ]
           }
@@ -419,7 +419,7 @@
                   0,
                   0
                 ],
-                "sha256": "7dce6b471c0281fb00c0e4a9f101bc004adbbdce5365cf878ccab0085b7a6782"
+                "sha256": "0bc34a2ea7e87674ca60d8c4a96d9e1d2c2b68fc4ee46a5dc5df6b78300fd6a0"
               },
               {
                 "file": "environment/friends/fred/walk-1.png",
@@ -427,7 +427,7 @@
                   512,
                   0
                 ],
-                "sha256": "6e19238fc3776da9f5384e2ca2d7de5f93607c3c93461660d40e577d8b989530"
+                "sha256": "edb30de7756209b5ae5cb330cbcfd4d27e316cc3c09adf52714210f27c5dc974"
               },
               {
                 "file": "environment/friends/fred/walk-2.png",
@@ -435,7 +435,7 @@
                   1024,
                   0
                 ],
-                "sha256": "3bfc9351d6cfba5358022b774f5ef36afe60246e0aace239bfe4c5445675b529"
+                "sha256": "fd22443fb4fc3b50f5078a01c30ffa4f5bf95cabdd956ba11e1421d94fac5312"
               },
               {
                 "file": "environment/friends/fred/light.png",
@@ -443,7 +443,7 @@
                   0,
                   512
                 ],
-                "sha256": "4314204b4a4338b03e31de69d49c5c622b5584865967611a0f423b391224bd9e"
+                "sha256": "f02f4ca9d931344fb3e3b7fc2ac48d705eb1365e597676f743fc1d59b173d51b"
               },
               {
                 "file": "environment/friends/fred/cheer.png",
@@ -451,7 +451,7 @@
                   512,
                   512
                 ],
-                "sha256": "6475541a03968b22883640a70028d17fd668c460a54073712e45393d11ad2d77"
+                "sha256": "d46f74010a390690d2e7115aa380110ab48253e8b0855cc0863965d72c542712"
               },
               {
                 "file": "environment/friends/fred/wave.png",
@@ -459,7 +459,7 @@
                   1024,
                   512
                 ],
-                "sha256": "e83e620aff5d72649f60f363d9eab908bbb071199369f4c44d3bfa98668c5543"
+                "sha256": "162a12de47097c59073275365962234590145dcfd1847fd408124f626a34d62b"
               }
             ]
           }

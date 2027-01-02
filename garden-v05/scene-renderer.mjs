@@ -1320,6 +1320,9 @@ export async function createGarden(canvas, options = {}) {
   let activeAnimations = [];
   let guestActor = null; // tutorial visitor; never part of state.creatures
   let speechScale = 1; // tutorial text stays readable when zoomed out
+  // Zoomed out to the whole garden on a phone the signs are wider than what they name and pile up (ticket #157): there only
+  // what asks for the player (ripe, chosen, being built) keeps one, in its shortest words.
+  const FAR_SIGNS = 3.2;
   let labelScale = 1; // plot tags keep ~10 screen px at any zoom (floor .8 when zoomed in)
   let authoredEffectEventIds = new Set();
 
@@ -1795,6 +1798,7 @@ export async function createGarden(canvas, options = {}) {
       const text=construction&&!construction.ready?`${name} · ${Math.round(construction.progress*100)}%`:(isBuilt||queued)?name:`Lv ${pen.requiredLevel}`;
       // Season 2: a star for a ready skill, Kneazle's meal-done and sick-soon marks, from the pen's residents.
       const marks=isBuilt&&skillMarks?.pens.size?[...new Set(habitatResidents(pen,landCreatures(state),creaturePoints,iso).flatMap(r=>skillMarks.pens.get(r.species)||[]))]:null;
+      if(labelScale>FAR_SIGNS&&construction.ready&&!marks?.length)continue;
       const boxes=plotSign(context,[[text,isBuilt||queued?'#f5d69a':'#a6b1ae']],Math.round(x),Math.round(y),px,null,marks);
       // The plaque stays above the pen's rails, but a creature standing in front of it (feet lower on screen) covers it
       // again (owner 13/11/2026): redraw those creatures clipped to the plaque, so nothing else is painted twice.
@@ -2335,6 +2339,7 @@ export async function createGarden(canvas, options = {}) {
     // Each plot has a little wooden sign planted at its west corner (owner 05/11/2026), sorted with the sprites: whatever
     // stands in front of it covers it. Built plots say how they are doing: ripe count, or the time to the first ripe crop.
     // Settings «Tên thửa» (21/11/2026) hides these signs; the HUD still names the selected plot.
+    const far = labelScale > FAR_SIGNS;
     const beds = map.layoutMap === 'l' ? new Map() : null; // «Chữ L»: one sign for a bed of three; a field the member picked keeps its own
     for (let index = 0; options.plotNames !== false && index < map.plots.length; index += 1) {
       const plot = map.plots[index];
@@ -2359,15 +2364,18 @@ export async function createGarden(canvas, options = {}) {
         }
         parts = [[`Thửa ${index + 1}`, selected ? '#FFC36B' : '#F5D69A'], [ripe ? ` · chín ${ripe}` : slots.length ? ` · ${shortTime(left)}` : '', ripe ? '#FFC36B' : '#A6B1AE']];
         if (ripe) rule = '#FFC36B';
+        if (far && ripe) parts = [[`Chín ${ripe}`, '#FFC36B']];
       }
+      if (far && !rule) continue;
       const built = plotIsBuilt(state, index, logicalNow);
       const mark = built ? [tiredPlots.has(index) && 'tired', skillMarks?.plots.get(index)] : null; // level 160+: the next harvest is cut; Kneazle: wilts soon
       objects.push({kind: 'sign', id: `sign:${index}`, xy: [x, y], draw: ctx => plotSign(ctx, parts, x, y, px, rule, mark)});
     }
     for (const [n, bed] of beds ?? []) {
       if (bed.plot === map.plots[selectedPlot]) continue;
+      if (far && !bed.ripe) continue;
       const px = Math.ceil(11 * labelScale), [x, y] = plotCorners(bed.plot)[3];
-      const parts = [[`Luống ${n}`, '#F5D69A'], [bed.ripe ? ` · chín ${bed.ripe}` : bed.planted ? ` · ${shortTime(bed.left)}` : '', bed.ripe ? '#FFC36B' : '#A6B1AE']];
+      const parts = far ? [[`Chín ${bed.ripe}`, '#FFC36B']] : [[`Luống ${n}`, '#F5D69A'], [bed.ripe ? ` · chín ${bed.ripe}` : bed.planted ? ` · ${shortTime(bed.left)}` : '', bed.ripe ? '#FFC36B' : '#A6B1AE']];
       objects.push({kind: 'sign', id: `sign:bed:${n}`, xy: [x, y], draw: ctx => plotSign(ctx, parts, x, y, px, bed.ripe ? '#FFC36B' : null, bed.marks)});
     }
     // 25.0 S5: ma lùm chewing in the weeds of their plot, in the depth-sorted pass so the night tint covers them.
@@ -2474,7 +2482,7 @@ export async function createGarden(canvas, options = {}) {
         const locked = Number(state?.level || 1) < 30;
         parts = [['Vườn Bí Rợ', locked ? '#A6B1AE' : '#F5D69A'], [locked ? ' · Lv 30' : '', '#A6B1AE']];
       }
-      objects.push({kind: 'sign', id: 'sign:pumpkin', xy: [sx, sy], feet: PUMPKIN_YARD_SPOTS.sign, draw: ctx => plotSign(ctx, parts, sx, sy, px, rule)});
+      if (!far || rule) objects.push({kind: 'sign', id: 'sign:pumpkin', xy: [sx, sy], feet: PUMPKIN_YARD_SPOTS.sign, draw: ctx => plotSign(ctx, parts, sx, sy, px, rule)});
     }
     // Section 4: each finished part of the week's project on its own 2×2 beside the hut (nothing drawn until its art loads).
     works?.spots.forEach((P, i) => {

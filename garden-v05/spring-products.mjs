@@ -87,7 +87,7 @@ export const SPRING_ROWS=[
  ["sp_lucky_tree","Cây lì xì","1x1","Hái một bao. Có bao đựng đúng một đồng Knut.",56,74,56,77],
  ["sp_fw_dragon","Pháo rồng lửa nhà Weasley","2x2","Năm ngoái một con chui vào phòng giám thị.",103,150,105,150],
  ["sp_fw_wheel","Bánh xe pháo hồng","1x1","Quay vòng vòng, đuổi cũng không đi.",56,82,56,84],
- ["sp_fw_string","Dây pháo đỏ treo cành","1x1","Nổ rồi lại liền. Khỏi quét xác.",55,79,56,81],
+ ["sp_fw_string","Dây pháo đỏ treo cành","1x1","Nổ rồi lại liền. Khỏi quét xác.",56,79,56,81],
  ["sp_fw_rockets","Giá pháo thăng thiên","1x1","Cấm châm khi có cú bay ngang.",56,83,56,82],
  ["sp_lantern_star","Đèn ông sao giấy kiếng","1x1","Năm cánh, đủ màu bốn Nhà cộng thêm một.",44,88,42,88],
  ["sp_lantern_carp","Đèn cá chép","1x1","Vẫy đuôi khi gió lên.",56,81,56,81],

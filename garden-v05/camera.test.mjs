@@ -129,3 +129,27 @@ test('a spin (gnome toss) never reaches a plot tap or pick, held or missed',()=>
   }
  }finally{globalThis.document=oldDocument;globalThis.ResizeObserver=oldObserver;}
 });
+
+test('a finger on a button joins the pinch when a second one lands, alone it stays a tap (ticket #157)',()=>{
+ const oldDocument=globalThis.document,oldObserver=globalThis.ResizeObserver;
+ try{
+  const buttons=new Map(),on={},captured=[];
+  globalThis.document={querySelectorAll:()=>[],getElementById:id=>{if(id==='playDock')return null;if(!buttons.has(id))buttons.set(id,{setAttribute(){}});return buttons.get(id);},addEventListener(){}};
+  globalThis.ResizeObserver=class{observe(){}};
+  const garden={},viewport={clientWidth:390,clientHeight:844,dataset:{},style:{setProperty(){}},getBoundingClientRect:()=>({top:0,left:0,width:390,height:844}),setPointerCapture:id=>captured.push(id),addEventListener(){},contains:t=>t===garden,classList:{add(){},remove(){}},
+   parentElement:{addEventListener:(type,f)=>(on[type]??=[]).push(f)}};
+  const camera=setupCamera({viewport,canvas:{style:{}},map:{width:2560,height:1440,objects:[],props:[]},iso:()=>[0,0],getRenderer:()=>({growthBounds:()=>({left:0,top:0,right:2560,bottom:1440})}),onPick(){}});
+  camera.overview();camera.zoom(4);
+  const button={closest:s=>s.includes('#mainBar')?button:null},panel={closest:()=>null},scale=()=>JSON.parse(viewport.dataset.camera).scale;
+  // A press inside the garden reaches the viewport first, then the shell, like in the page.
+  const press=(id,x,y,target)=>{const e={pointerId:id,clientX:x,clientY:y,button:0,pointerType:'touch',type:'pointerdown',target};if(target===garden)viewport.onpointerdown(e);on.pointerdown.forEach(f=>f(e));};
+  const move=(id,x,y)=>viewport.onpointermove({pointerId:id,clientX:x,clientY:y,type:'pointermove'}),lift=id=>{const e={pointerId:id,clientX:0,clientY:0,type:'pointerup'};viewport.onpointerup(e);on.pointerup.forEach(f=>f(e));};
+  for(const [name,first,second] of [['button, then garden',button,garden],['garden, then button',garden,button],['two buttons',button,button]]){
+   camera.overview();camera.zoom(4);const before=scale();captured.length=0;
+   press(1,150,700,first);assert.deepEqual(captured,first===button?[]:[1],name+': one finger on a button is left to the button');
+   press(2,250,700,second);move(1,100,700);move(2,300,700);
+   assert.ok(scale()>before*1.5,name+': spreading two fingers zooms in');lift(1);lift(2);
+  }
+  const before=scale();press(1,150,700,panel);press(2,250,700,panel);move(1,50,700);move(2,350,700);assert.equal(scale(),before,'a panel keeps its own fingers');
+ }finally{globalThis.document=oldDocument;globalThis.ResizeObserver=oldObserver;}
+});

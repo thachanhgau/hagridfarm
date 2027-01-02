@@ -448,8 +448,393 @@
   ],
   "export": {
     "tool": "build-elf-art.mjs",
-    "method": "area average to a reference ink height, palette24 (redmean), lone pixels absorbed unless a strong accent, #231F2E rim",
+    "method": "reduced to a reference ink height, 40 colours per sheet, each grain the colour that fills most of it (hagrid-item-art.cjs)",
     "elves": [
+      {
+        "id": "dobby",
+        "canvas": {
+          "width": 80,
+          "height": 80,
+          "pivotX": 40,
+          "pivotY": 76
+        },
+        "sheets": [
+          {
+            "master": "environment/elves/masters/v3-dobby.png",
+            "masterSha256": "5e93f85b619d6898dd872563d99b02d5654d69fa1d3b4babb8081f0b5cca7367",
+            "scale": 0.1263,
+            "frames": [
+              {
+                "file": "environment/elves/dobby/idle.png",
+                "cell": [
+                  0,
+                  0
+                ],
+                "sha256": "80401850126a573c7fd1124b222f9786f761685872fb458df8448377bbb31347"
+              },
+              {
+                "file": "environment/elves/dobby/walk-1.png",
+                "cell": [
+                  512,
+                  0
+                ],
+                "sha256": "48f04eca1a97d24c03ae89c2205df51b863a9a49d55237d2c53f05a6393b15ac"
+              },
+              {
+                "file": "environment/elves/dobby/walk-2.png",
+                "cell": [
+                  1024,
+                  0
+                ],
+                "sha256": "4d069468c8bb0ec82067d766407831b1b45e7244ccb5f2a15eb6793e348c0edb"
+              },
+              {
+                "file": "environment/elves/dobby/sweep.png",
+                "cell": [
+                  0,
+                  512
+                ],
+                "sha256": "90fd2248412d8bb81a1facc23f04b3569515750426f2be8cc4702b080f6cba05"
+              },
+              {
+                "file": "environment/elves/dobby/water.png",
+                "cell": [
+                  512,
+                  512
+                ],
+                "sha256": "f93820e6b907408b93de6f182221b591a97392180f3888860bfbed5224dfac45"
+              },
+              {
+                "file": "environment/elves/dobby/carry.png",
+                "cell": [
+                  1024,
+                  512
+                ],
+                "sha256": "57b037e785954c8fba23c1015f188eb1c315c7f0d594eabf0c79f546c8f6e667"
+              }
+            ]
+          },
+          {
+            "master": "environment/elves/masters/v3-dobby-extra.png",
+            "masterSha256": "ae8ffa11e2ddd8347ba4661890658c60fd70cb9b16d4fbbfef6bcb6cc1f56b79",
+            "scale": 0.1237,
+            "frames": [
+              {
+                "file": "environment/elves/dobby/sleep.png",
+                "cell": [
+                  0,
+                  0
+                ],
+                "sha256": "db3335e4e225de9b82820941f7158783a8257a89e1b1322b3e5fd619474f8ce5"
+              },
+              {
+                "file": "environment/elves/dobby/feed.png",
+                "cell": [
+                  512,
+                  0
+                ],
+                "sha256": "889660ed32441315d6d688a8098267454cf547af9afdac8b72351c4a851c38e4"
+              },
+              {
+                "file": "environment/elves/dobby/harvest.png",
+                "cell": [
+                  1024,
+                  0
+                ],
+                "sha256": "c36b78ca6826ba0f407fafbedde9169de140866bf075fee02db3c696a61fb165"
+              },
+              {
+                "file": "environment/elves/dobby/cheer.png",
+                "cell": [
+                  0,
+                  512
+                ],
+                "sha256": "b5079cc611e17da8c944d7e76127b1995219503532257fb735814c520b890d73"
+              },
+              {
+                "file": "environment/elves/dobby/hat.png",
+                "cell": [
+                  512,
+                  512
+                ],
+                "sha256": "9a328c777a29a8499a356b94df742376b5effd53dd2f6761706b683201a664c2"
+              },
+              {
+                "file": "environment/elves/dobby/sock.png",
+                "cell": [
+                  1024,
+                  512
+                ],
+                "sha256": "b726336562b1c893aa1641818819d0c1e56830e4f1f3782f5b16d6fc5a634acd"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "winky",
+        "canvas": {
+          "width": 80,
+          "height": 80,
+          "pivotX": 40,
+          "pivotY": 76
+        },
+        "sheets": [
+          {
+            "master": "environment/elves/masters/v3-winky.png",
+            "masterSha256": "cf2309bc18719c03eb89e1d17e9f2d8c28ba6e80acb2dedd3fac8ae81b7b840c",
+            "scale": 0.114,
+            "frames": [
+              {
+                "file": "environment/elves/winky/idle.png",
+                "cell": [
+                  0,
+                  0
+                ],
+                "sha256": "b388b0d8e122c72f829efd7ca66be00bf342522cd349dd26369e818be0753001"
+              },
+              {
+                "file": "environment/elves/winky/walk-1.png",
+                "cell": [
+                  512,
+                  0
+                ],
+                "sha256": "4490a6d1a1f86135ad4783fca2e2fae6f74d352d718d805a1efe58d259c4c7bb"
+              },
+              {
+                "file": "environment/elves/winky/walk-2.png",
+                "cell": [
+                  1024,
+                  0
+                ],
+                "sha256": "1c03c45a3d8867c0fba4ad6fe3812db9c0f6b66d54015556cd2089b751e6148f"
+              },
+              {
+                "file": "environment/elves/winky/water.png",
+                "cell": [
+                  0,
+                  512
+                ],
+                "sha256": "894daafc1a6fa4475e78b95aa3e9bfb1ddc139dcd780c91a3ee2b7165cb096f3"
+              },
+              {
+                "file": "environment/elves/winky/carry.png",
+                "cell": [
+                  512,
+                  512
+                ],
+                "sha256": "d6b5f4e1c4e482ab9abb66bbfc632539d9e9b8224400adf14776f1f5c137f711"
+              },
+              {
+                "file": "environment/elves/winky/sleep.png",
+                "cell": [
+                  1024,
+                  512
+                ],
+                "sha256": "b66be28bc556e3df5b1afc0e0bd69e8c4f9d746a048c712fb1361cd42f7b56db"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kitchen-a",
+        "canvas": {
+          "width": 80,
+          "height": 80,
+          "pivotX": 40,
+          "pivotY": 76
+        },
+        "sheets": [
+          {
+            "master": "environment/elves/masters/v3-kitchen-a.png",
+            "masterSha256": "e87100b811df7ab9b7ad987c456f4d8e1781b3b5286981d277dbc2adca60b931",
+            "scale": 0.1296,
+            "frames": [
+              {
+                "file": "environment/elves/kitchen-a/idle.png",
+                "cell": [
+                  0,
+                  0
+                ],
+                "sha256": "d6fcafefec682c5ea3c0b63c65fa030a77fe3ec7c300d28ca8e34372d86e5239"
+              },
+              {
+                "file": "environment/elves/kitchen-a/walk-1.png",
+                "cell": [
+                  512,
+                  0
+                ],
+                "sha256": "40767e65aafa14d8bb3bbecce0390ea3ccd9e1e09d7bb2958f0ade6413bd5e57"
+              },
+              {
+                "file": "environment/elves/kitchen-a/walk-2.png",
+                "cell": [
+                  1024,
+                  0
+                ],
+                "sha256": "41c851754585c8db2b4ca346ee01be10d049ee20e277d0bb085ad781a94dacff"
+              },
+              {
+                "file": "environment/elves/kitchen-a/sweep.png",
+                "cell": [
+                  0,
+                  512
+                ],
+                "sha256": "45f0f23c88f5f36d9caa32b8cccaaefed008ed97327d113ffbc798736597a583"
+              },
+              {
+                "file": "environment/elves/kitchen-a/carry.png",
+                "cell": [
+                  512,
+                  512
+                ],
+                "sha256": "76d12bead760bd398930afe2004bf7b30e655522bd2b4657d373b02b9b6c80ee"
+              },
+              {
+                "file": "environment/elves/kitchen-a/sleep.png",
+                "cell": [
+                  1024,
+                  512
+                ],
+                "sha256": "122d1dd0aae035cd87f6fd162653e774c0fb981017779f5d779d8eab8499e4ff"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kitchen-b",
+        "canvas": {
+          "width": 80,
+          "height": 80,
+          "pivotX": 40,
+          "pivotY": 76
+        },
+        "sheets": [
+          {
+            "master": "environment/elves/masters/v3-kitchen-b.png",
+            "masterSha256": "88b0ce3d536add03b10926881e88be6ac6fadfbeaf4d32e077a25c0cab7cb9be",
+            "scale": 0.1222,
+            "frames": [
+              {
+                "file": "environment/elves/kitchen-b/idle.png",
+                "cell": [
+                  0,
+                  0
+                ],
+                "sha256": "aae9f59a9573fd75317a9aa4f8e636a3342bf0de1e24f104d3f7f8b9415b74da"
+              },
+              {
+                "file": "environment/elves/kitchen-b/walk-1.png",
+                "cell": [
+                  512,
+                  0
+                ],
+                "sha256": "444abf24850f9f9056fdcff98e310feb1ef9b027efb5dd84a9b6d05c6c5bcefe"
+              },
+              {
+                "file": "environment/elves/kitchen-b/walk-2.png",
+                "cell": [
+                  1024,
+                  0
+                ],
+                "sha256": "c7f4d28b5424eaef3ca16be1d896fb36d57795840f42da6313d970659312c60a"
+              },
+              {
+                "file": "environment/elves/kitchen-b/sweep.png",
+                "cell": [
+                  0,
+                  512
+                ],
+                "sha256": "2c61384c1b856b06d851ed0f4aa6c06fc54ede0c2a2122dea2a99eabb211ecd9"
+              },
+              {
+                "file": "environment/elves/kitchen-b/water.png",
+                "cell": [
+                  512,
+                  512
+                ],
+                "sha256": "e9ee744f6e0a8ca4afaec773263a35aa065db1b27efd16141ada962cfa3b588f"
+              },
+              {
+                "file": "environment/elves/kitchen-b/sleep.png",
+                "cell": [
+                  1024,
+                  512
+                ],
+                "sha256": "b7bef03137c9bea0637f9471c2717df541b8499b35f99174cbf783b7215ab471"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "norbert",
+        "canvas": {
+          "width": 80,
+          "height": 80,
+          "pivotX": 40,
+          "pivotY": 76
+        },
+        "sheets": [
+          {
+            "master": "environment/elves/masters/v4-norbert.png",
+            "masterSha256": "ad5dde3ea99b066d6d0b5297096a5c5c54f64ef1403480eb0630e25530874378",
+            "scale": 0.1462,
+            "frames": [
+              {
+                "file": "environment/elves/norbert/idle.png",
+                "cell": [
+                  0,
+                  0
+                ],
+                "sha256": "254dff2c6047006a99b80b1f2b46b6d03ae45393522312d12a606b0ff6953dbb"
+              },
+              {
+                "file": "environment/elves/norbert/walk-1.png",
+                "cell": [
+                  512,
+                  0
+                ],
+                "sha256": "4d63b31c0d05dc232270e5618b2c9f8665153edfb390c20e39e11ec642deb98c"
+              },
+              {
+                "file": "environment/elves/norbert/walk-2.png",
+                "cell": [
+                  1024,
+                  0
+                ],
+                "sha256": "7802c7956cc28650b29a4904468db8448ec3102dc23acfaec59740bd3f805968"
+              },
+              {
+                "file": "environment/elves/norbert/sleep.png",
+                "cell": [
+                  0,
+                  512
+                ],
+                "sha256": "27f0bf259051a33fc6c349e483c3b8483afcad3e5032f591d15248c295187a1a"
+              },
+              {
+                "file": "environment/elves/norbert/play.png",
+                "cell": [
+                  512,
+                  512
+                ],
+                "sha256": "45da1898f2e6e50cca12a50d5bc44d998ac5117779b80c68ae13674797c2299e"
+              },
+              {
+                "file": "environment/elves/norbert/puff.png",
+                "cell": [
+                  1024,
+                  512
+                ],
+                "sha256": "dc1ab2ded627991f8a90a08ca8f56eaeaf7f9e6ad8064274e0c3bb9e26eb3ac4"
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "ma-lum",
         "canvas": {
@@ -470,7 +855,7 @@
                   0,
                   0
                 ],
-                "sha256": "3b8f8b3d603a2d87d7fa656245fe99ca21b7d3324c86d8fc7b56fe8015234cec"
+                "sha256": "4d9467b2b4afc58394fc7ab0894513e4d827b94cdfc59b4503d61eed7df5aa69"
               },
               {
                 "file": "environment/elves/ma-lum/chew-1.png",
@@ -478,7 +863,7 @@
                   512,
                   0
                 ],
-                "sha256": "d55d2a4c02e872eb753c0fa14f538a733d193e39a438e9f9e1e61e49548610aa"
+                "sha256": "aff977e331f8b90a55701b311542c2df329f81d8965dcd39dc33b5ddb44ccb33"
               },
               {
                 "file": "environment/elves/ma-lum/chew-2.png",
@@ -486,7 +871,7 @@
                   0,
                   512
                 ],
-                "sha256": "39c0ebb6cfc0abac55f6f292bcc9c57c5fbe23aee7113129cfd49ca2aba3f89b"
+                "sha256": "a1626a8a8445dbea67a5ad982e4ec8bf4f524402cdab950538ef8e7e5dbbe8a9"
               },
               {
                 "file": "environment/elves/ma-lum/flung.png",
@@ -494,7 +879,7 @@
                   512,
                   512
                 ],
-                "sha256": "6d92ad679f24fe72412537f10aa11451573a7b1fff30a5c8aa3a641cf42e1e4f"
+                "sha256": "9dcea1b9eb7b6b144fcb37f6cad20050bfd3c3b2e71f2e94fda82fba6c0c4fee"
               }
             ]
           }

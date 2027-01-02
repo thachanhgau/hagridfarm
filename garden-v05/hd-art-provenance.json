@@ -9900,324 +9900,324 @@
       "sha256": "68288e27355ab7a9659d5040cd006e42cbe98376e6e2b559ac0bf211288ad25b"
     },
     "environment/elves/dobby/carry.png": {
-      "file": "decor-assets/hd/df7ec0205ed555987a1ae13c.webp",
+      "file": "decor-assets/hd/068406c8434df440481dba32.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1758,
-      "sha256": "df7ec0205ed555987a1ae13c3b3cd01b90cd978619ee21d9b4f6c0de0305e67b"
+      "bytes": 1828,
+      "sha256": "068406c8434df440481dba323a2aed4a688b36d366d3ddfa3cda1295dbb9f59c"
     },
     "environment/elves/dobby/cheer.png": {
-      "file": "decor-assets/hd/5bfa227566980cb32c2c49f1.webp",
+      "file": "decor-assets/hd/40a22b1b5abf51eae962340d.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1814,
-      "sha256": "5bfa227566980cb32c2c49f1d1cf6dc068c77a758c67d7af12afa72ded0439f8"
+      "bytes": 1734,
+      "sha256": "40a22b1b5abf51eae962340de13dfeb12c703975bb381e92dae5e5e19bf4c5d3"
     },
     "environment/elves/dobby/feed.png": {
-      "file": "decor-assets/hd/31846e31793a2a8687d19a5e.webp",
+      "file": "decor-assets/hd/399e3a2441c2cb27506a4280.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1926,
-      "sha256": "31846e31793a2a8687d19a5e9653bbb6e08de67d16154cb7cf72a97e11f5ec6d"
+      "bytes": 1930,
+      "sha256": "399e3a2441c2cb27506a428017b934c85e25e681c0a57fd11042126d2b57289b"
     },
     "environment/elves/dobby/harvest.png": {
-      "file": "decor-assets/hd/0826ce1a140155945f1d46ba.webp",
+      "file": "decor-assets/hd/0d8c72c181d009597b793c3b.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 2046,
-      "sha256": "0826ce1a140155945f1d46ba323b7485cc637777c18580e80d483d7ed3bdc0e9"
+      "bytes": 2022,
+      "sha256": "0d8c72c181d009597b793c3bc18bdcd42678a3831e0693cca4119ad96eeafce2"
     },
     "environment/elves/dobby/hat.png": {
-      "file": "decor-assets/hd/2d81f8cd1e847c63e6c051c9.webp",
+      "file": "decor-assets/hd/5aa5f205d1a6809fc0e29538.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1854,
-      "sha256": "2d81f8cd1e847c63e6c051c9c2db80f2b6475284634fd2386c1711f870ed94f0"
+      "bytes": 1908,
+      "sha256": "5aa5f205d1a6809fc0e29538539253962cb819cc40dbe8b2463d8a239778a689"
     },
     "environment/elves/dobby/idle.png": {
-      "file": "decor-assets/hd/ed7f3f0d3ac7c694830dc507.webp",
+      "file": "decor-assets/hd/e632310c5e1289338a246bb0.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1442,
-      "sha256": "ed7f3f0d3ac7c694830dc507aaf7645d935270f9c13e533720b2c526f9935485"
+      "bytes": 1504,
+      "sha256": "e632310c5e1289338a246bb0c10a884f7e3231149a594b997f6d96a53f3771b0"
     },
     "environment/elves/dobby/sleep.png": {
-      "file": "decor-assets/hd/85c81f3fe9cd2f526447fd6f.webp",
+      "file": "decor-assets/hd/cc8bed0537ca16181053a738.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1432,
-      "sha256": "85c81f3fe9cd2f526447fd6f5eecef9bd2eb1b717cf4efadbaeaced9f169c847"
+      "bytes": 1510,
+      "sha256": "cc8bed0537ca16181053a73879c4beca64fcd13a46c583b238aacce693ec8f78"
     },
     "environment/elves/dobby/sock.png": {
-      "file": "decor-assets/hd/e69a2818ae3b6e3b7f48b5ae.webp",
+      "file": "decor-assets/hd/7a1406dd9d4d5d47be239140.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1898,
-      "sha256": "e69a2818ae3b6e3b7f48b5aec24b7bdd29968b4d2cff9d3ca2d58c9b9b68dbd5"
+      "bytes": 1858,
+      "sha256": "7a1406dd9d4d5d47be2391403001739d198ba57e6ab586176d8f5f0a4e659dde"
     },
     "environment/elves/dobby/sweep.png": {
-      "file": "decor-assets/hd/ede1969352cc0080cf8a0b25.webp",
+      "file": "decor-assets/hd/894d60a21747a9b95560903a.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1852,
-      "sha256": "ede1969352cc0080cf8a0b255cb23904a69d92cad83858bac088ee1dc579c240"
+      "bytes": 1888,
+      "sha256": "894d60a21747a9b95560903a02418497cccd8cc269040e03d5b3f3e3d629917e"
     },
     "environment/elves/dobby/walk-1.png": {
-      "file": "decor-assets/hd/fd6ef2badd420945354bee4d.webp",
+      "file": "decor-assets/hd/364941be24d2a95ad561d213.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1668,
-      "sha256": "fd6ef2badd420945354bee4dc7a66bfa9a861dac39d8ae1f8b105e8bdd8d5529"
+      "bytes": 1722,
+      "sha256": "364941be24d2a95ad561d21360e3824521f70bf2fbaaa715727a0c5ba5838445"
     },
     "environment/elves/dobby/walk-2.png": {
-      "file": "decor-assets/hd/a502a9dfb92fcd99d79184e4.webp",
+      "file": "decor-assets/hd/d4fb492aa171e7c910a05837.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1626,
-      "sha256": "a502a9dfb92fcd99d79184e43f07dfeff16405938d172cd8b6b831e2e9f3a0eb"
+      "bytes": 1630,
+      "sha256": "d4fb492aa171e7c910a058370ac8bb3c6f869bd912d154671d80f8a2c9cd61e6"
     },
     "environment/elves/dobby/water.png": {
-      "file": "decor-assets/hd/903abba428b109004d2e419e.webp",
+      "file": "decor-assets/hd/1fca2eb46850f14db639999b.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1870,
-      "sha256": "903abba428b109004d2e419ed3319ac888dd27dbdb7a7ce5331de7e0d6e5e1f1"
+      "bytes": 1874,
+      "sha256": "1fca2eb46850f14db639999bdd7204bc923b017dcd0c8ff17e3063cd2b1baf82"
     },
     "environment/elves/kitchen-a/carry.png": {
-      "file": "decor-assets/hd/b148418edd432aedb9206904.webp",
+      "file": "decor-assets/hd/462072082adad45bb5901d4d.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1766,
-      "sha256": "b148418edd432aedb92069044451d00b0eb87adf7ca2e3f9428d8c1a5be0e180"
+      "bytes": 1844,
+      "sha256": "462072082adad45bb5901d4d5455ba30beb261cceebced5d5f54d38ae8f15941"
     },
     "environment/elves/kitchen-a/idle.png": {
-      "file": "decor-assets/hd/32b1a0669100c8d620833d5b.webp",
+      "file": "decor-assets/hd/d9f075007dd49c420f980bcb.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1702,
-      "sha256": "32b1a0669100c8d620833d5bd461e1feac765605c631c3037c71abcde8c3fb8a"
+      "bytes": 1778,
+      "sha256": "d9f075007dd49c420f980bcb362f1a9ed281a3816f5e782c725050810b43c0e2"
     },
     "environment/elves/kitchen-a/sleep.png": {
-      "file": "decor-assets/hd/cd7faef790b13dbaed367330.webp",
+      "file": "decor-assets/hd/7bbc416c3f6a1f16b1a3f7a7.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1750,
-      "sha256": "cd7faef790b13dbaed3673303ff1bf5a7a8ef328a8999bfe074432cba117ba55"
+      "bytes": 1874,
+      "sha256": "7bbc416c3f6a1f16b1a3f7a7e59385b072f364fcb8dc8736994e67d60b3cd7ed"
     },
     "environment/elves/kitchen-a/sweep.png": {
-      "file": "decor-assets/hd/538ce363b2bad8720a02c130.webp",
+      "file": "decor-assets/hd/5fbdf2cfcd11a0aa65d288d7.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1956,
-      "sha256": "538ce363b2bad8720a02c1305412c8b6d2f2968902c903eae3d97803ad70586d"
+      "bytes": 2234,
+      "sha256": "5fbdf2cfcd11a0aa65d288d7b4b7e839d8242c946089b5419a188c66c7418566"
     },
     "environment/elves/kitchen-a/walk-1.png": {
-      "file": "decor-assets/hd/367792fdc944273b46a42ffa.webp",
+      "file": "decor-assets/hd/e8c97970a0c4c0acbc18e6ba.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1902,
-      "sha256": "367792fdc944273b46a42ffa1f26d2f42d4895e147f4ea347c7126148968b8f4"
+      "bytes": 1914,
+      "sha256": "e8c97970a0c4c0acbc18e6ba6e75b20223214f032f2758178a3491b51186dca0"
     },
     "environment/elves/kitchen-a/walk-2.png": {
-      "file": "decor-assets/hd/0b2777d836b5a878ab0a82fc.webp",
+      "file": "decor-assets/hd/53441dac9400bde5f3cfd317.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1824,
-      "sha256": "0b2777d836b5a878ab0a82fc5be859a15232d58f6619c305da614ab5d69454f8"
+      "bytes": 1896,
+      "sha256": "53441dac9400bde5f3cfd3174ff8504284cd4ba3d7e5d97e5b2f4b870c295c88"
     },
     "environment/elves/kitchen-b/idle.png": {
-      "file": "decor-assets/hd/7ab49d785b99fbaa9525524a.webp",
+      "file": "decor-assets/hd/7e8c927be317c9f5527ae726.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1640,
-      "sha256": "7ab49d785b99fbaa9525524ad9cb9a359d2a8663a8deb648f6183cc8d55899c2"
+      "bytes": 1500,
+      "sha256": "7e8c927be317c9f5527ae7267e89bbedad7d825f24d03a9437e50c9b580ce791"
     },
     "environment/elves/kitchen-b/sleep.png": {
-      "file": "decor-assets/hd/2dd490779e7c27943a89b202.webp",
+      "file": "decor-assets/hd/fa806cc8ea720f429a21a34a.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1484,
-      "sha256": "2dd490779e7c27943a89b202945df353579168908d5c37b49cbc41d8cc74c474"
+      "bytes": 1300,
+      "sha256": "fa806cc8ea720f429a21a34a2a23e523768957f4ca741adf1f54cce2b29cbd01"
     },
     "environment/elves/kitchen-b/sweep.png": {
-      "file": "decor-assets/hd/f2f8d3861db541a36466ea6b.webp",
+      "file": "decor-assets/hd/e9e981d6566a2f178c10123d.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1894,
-      "sha256": "f2f8d3861db541a36466ea6b7af9983b03e98a1e1bb22c9e6238a906c645a876"
+      "bytes": 1810,
+      "sha256": "e9e981d6566a2f178c10123dd35d3d2a6dcfab06109e2992a98b5bec9fa29805"
     },
     "environment/elves/kitchen-b/walk-1.png": {
-      "file": "decor-assets/hd/a1f43d8778128ff11e38be3a.webp",
+      "file": "decor-assets/hd/0317844632cf3ff4a6500577.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1668,
-      "sha256": "a1f43d8778128ff11e38be3a51f925a85878faa9fcbf339622e51611e268c1ef"
+      "bytes": 1510,
+      "sha256": "0317844632cf3ff4a6500577571e3a6b43fff06d38c06f9b2744cbf5c93a2c78"
     },
     "environment/elves/kitchen-b/walk-2.png": {
-      "file": "decor-assets/hd/ce5ca86a298d1d8a3aa75808.webp",
+      "file": "decor-assets/hd/c71165476f3f61cda306fa11.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1634,
-      "sha256": "ce5ca86a298d1d8a3aa75808d9b882ec1092271ab52dfde2861fd735be455a2c"
+      "bytes": 1466,
+      "sha256": "c71165476f3f61cda306fa115121de07264a2fe0918934e0b95f1f5f1d5874ef"
     },
     "environment/elves/kitchen-b/water.png": {
-      "file": "decor-assets/hd/919261413eba318c60a311f1.webp",
+      "file": "decor-assets/hd/71c748d9d5000e5ee721182f.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1782,
-      "sha256": "919261413eba318c60a311f1bdeb4801d16df64cfa692cc17f7fa72f01db3b0f"
+      "bytes": 1780,
+      "sha256": "71c748d9d5000e5ee721182fafddbeb4b49d8008b845c5df27de1bedd24ccfc3"
     },
     "environment/elves/ma-lum/chew-1.png": {
-      "file": "decor-assets/hd/8311a48e43813c2679f4b5f9.webp",
+      "file": "decor-assets/hd/cde31ff7c1a61ee08166c5bb.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 1090,
+      "sha256": "cde31ff7c1a61ee08166c5bbaef6a566b04361572bf0b029fe469c31b253441c"
+    },
+    "environment/elves/ma-lum/chew-2.png": {
+      "file": "decor-assets/hd/917b502d7c1adbc6be1f2137.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 1106,
+      "sha256": "917b502d7c1adbc6be1f21372b134b9a1cd020e80152119ac72f0798cf517fab"
+    },
+    "environment/elves/ma-lum/flung.png": {
+      "file": "decor-assets/hd/41c37971fa50f79174eeccd5.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 944,
+      "sha256": "41c37971fa50f79174eeccd5634efb4986ea66ecc3a2f1cd8caa73f800eda703"
+    },
+    "environment/elves/ma-lum/idle.png": {
+      "file": "decor-assets/hd/5147a1156a27d18db44e2523.webp",
       "density": 2,
       "width": 80,
       "height": 80,
       "bytes": 1064,
-      "sha256": "8311a48e43813c2679f4b5f9ac81d4c87ad5267eb2f704d0d6985507d818d1bd"
-    },
-    "environment/elves/ma-lum/chew-2.png": {
-      "file": "decor-assets/hd/de67c007a258b1dda4d217e2.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1066,
-      "sha256": "de67c007a258b1dda4d217e27607276a5cb998d71d886eb21c9e56c450999946"
-    },
-    "environment/elves/ma-lum/flung.png": {
-      "file": "decor-assets/hd/e7d614a67d47b7cafe0163ab.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 854,
-      "sha256": "e7d614a67d47b7cafe0163abb54c2c8f1f1c8cd35ca0d175d6b6dde75c77c22e"
-    },
-    "environment/elves/ma-lum/idle.png": {
-      "file": "decor-assets/hd/5358e2798c43db52f0514c30.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1044,
-      "sha256": "5358e2798c43db52f0514c30792e1581f201414753524585355f28c7e88259cd"
+      "sha256": "5147a1156a27d18db44e25239231d481c84d64cf4b45b25f6c514c2578c56445"
     },
     "environment/elves/norbert/idle.png": {
-      "file": "decor-assets/hd/fcd7d73f7fa3cd4a059ec06a.webp",
+      "file": "decor-assets/hd/a593157e1c72bbc967bc462f.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1210,
-      "sha256": "fcd7d73f7fa3cd4a059ec06ada7d2d22d1696110e30b6a0ffc14f75c54188aab"
+      "bytes": 1722,
+      "sha256": "a593157e1c72bbc967bc462f66bd461241c7cce7816d625d8236c1a6b5f229d2"
     },
     "environment/elves/norbert/play.png": {
-      "file": "decor-assets/hd/2f8a2200005af3378623bb00.webp",
+      "file": "decor-assets/hd/7fd0beb35ef4a8b25ea81536.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1656,
-      "sha256": "2f8a2200005af3378623bb006c1de897691870022eecc2bc39e381fdc95e6d80"
+      "bytes": 2130,
+      "sha256": "7fd0beb35ef4a8b25ea81536a3647775782b67564cea58a03c4466b3c90370ae"
     },
     "environment/elves/norbert/puff.png": {
-      "file": "decor-assets/hd/6287d34f7763fe5027f7184c.webp",
+      "file": "decor-assets/hd/3bcb88f477ae6b98c2e0c811.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 1966,
+      "sha256": "3bcb88f477ae6b98c2e0c811a9b80fd20ec8676353105ef08310edac2ac51175"
+    },
+    "environment/elves/norbert/sleep.png": {
+      "file": "decor-assets/hd/001c69e62ac76255cff43cdd.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 1456,
+      "sha256": "001c69e62ac76255cff43cdd182594ee7f7a5957253d1814165c55aff924ec0a"
+    },
+    "environment/elves/norbert/walk-1.png": {
+      "file": "decor-assets/hd/feb86c422c53c0dcafa826d9.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 1770,
+      "sha256": "feb86c422c53c0dcafa826d9475e24b94d61ad2b41cbb16fe4d7a507c8ccc883"
+    },
+    "environment/elves/norbert/walk-2.png": {
+      "file": "decor-assets/hd/96dbafd672eb6bc029b0a659.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 1674,
+      "sha256": "96dbafd672eb6bc029b0a6596dbe08576e47b28b19ec8f558f06bb33556c728d"
+    },
+    "environment/elves/winky/carry.png": {
+      "file": "decor-assets/hd/91dd2e3eedae0d8bfa9b6870.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 1486,
+      "sha256": "91dd2e3eedae0d8bfa9b6870423290786cc0a71a817e816e49f9750833d836ac"
+    },
+    "environment/elves/winky/idle.png": {
+      "file": "decor-assets/hd/6e1cf140d471e6a7b99010db.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 1232,
+      "sha256": "6e1cf140d471e6a7b99010db8645ca5f3c51b94c6b4faf0a1bcace83a179ab29"
+    },
+    "environment/elves/winky/sleep.png": {
+      "file": "decor-assets/hd/146c7a422137a5b709dc3479.webp",
       "density": 2,
       "width": 80,
       "height": 80,
       "bytes": 1332,
-      "sha256": "6287d34f7763fe5027f7184cecb4d94914d18dbeab1fa00c6a124a9bd266b7e0"
-    },
-    "environment/elves/norbert/sleep.png": {
-      "file": "decor-assets/hd/aedbd69c40c4e0caa3ffd3a6.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1010,
-      "sha256": "aedbd69c40c4e0caa3ffd3a64c8250756a4d31d092b591f795d532488c149ced"
-    },
-    "environment/elves/norbert/walk-1.png": {
-      "file": "decor-assets/hd/20011111ed77a5fab9433d1e.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1290,
-      "sha256": "20011111ed77a5fab9433d1e567ecfaa4d2544401b179e76ed46ea7374bc65ba"
-    },
-    "environment/elves/norbert/walk-2.png": {
-      "file": "decor-assets/hd/e21ae6d9c2341eb6f5a04117.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1238,
-      "sha256": "e21ae6d9c2341eb6f5a04117b26445658ec8b45abb86a3a56b8e0e6cac0d70b8"
-    },
-    "environment/elves/winky/carry.png": {
-      "file": "decor-assets/hd/6f1265df04700b4d26c78a17.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1452,
-      "sha256": "6f1265df04700b4d26c78a177ecc8aeeda41ad3e0dc99d02fc08e608dcd77a77"
-    },
-    "environment/elves/winky/idle.png": {
-      "file": "decor-assets/hd/cbb06bdd6b17d9fc7de00b68.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1226,
-      "sha256": "cbb06bdd6b17d9fc7de00b68bb34b2063d8c2723900befff1d075c55efa088af"
-    },
-    "environment/elves/winky/sleep.png": {
-      "file": "decor-assets/hd/83bbcf962ff1d1585fdeb6e8.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1382,
-      "sha256": "83bbcf962ff1d1585fdeb6e8a5758366a7d857f8d2b86a92e7e5060d1358d9ba"
+      "sha256": "146c7a422137a5b709dc3479840e1bfb0b2751151545836e527c0c00f2391591"
     },
     "environment/elves/winky/walk-1.png": {
-      "file": "decor-assets/hd/99025ff5a66d224508f72b3e.webp",
+      "file": "decor-assets/hd/4a72b87bc0b3f6557c1175c8.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1390,
-      "sha256": "99025ff5a66d224508f72b3e80f3dca4c96ed052a3c5d13aef6ecbf9b1534bd0"
+      "bytes": 1420,
+      "sha256": "4a72b87bc0b3f6557c1175c85446d97424be7813edffab061d70e57418d45dd1"
     },
     "environment/elves/winky/walk-2.png": {
-      "file": "decor-assets/hd/34fb09fdddf8b0de4c274268.webp",
+      "file": "decor-assets/hd/23903c79c77b2ad61853d3ae.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1328,
-      "sha256": "34fb09fdddf8b0de4c274268796798b54c2beca78175d417b490506a9c1c471a"
+      "bytes": 1402,
+      "sha256": "23903c79c77b2ad61853d3aecbacb42427154caf6e084eccd03c294b4a760a6a"
     },
     "environment/elves/winky/water.png": {
-      "file": "decor-assets/hd/7625ab0995b418a3d3d4047e.webp",
+      "file": "decor-assets/hd/ec9414d055e5fcbc879a9662.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1516,
-      "sha256": "7625ab0995b418a3d3d4047e301a655cd0279b491c5995e6f0d72737f2569956"
+      "bytes": 1518,
+      "sha256": "ec9414d055e5fcbc879a96622476c9941cc78b436a34fd5ec51f6d2728ebebe5"
     },
     "environment/forest-v06/grove.png": {
       "file": "decor-assets/hd/405c5b720a0c1b3ce7b56d2e.webp",
@@ -10252,340 +10252,340 @@
       "sha256": "2ec5622bb17f2951fe1866b6fe7780fcc64459124018d6332a35b0a7ca1f5748"
     },
     "environment/friends/fred/cheer.png": {
-      "file": "decor-assets/hd/1e11600ef647ce3873013ebc.webp",
+      "file": "decor-assets/hd/2ea6aedfcf017158bbe2a9fd.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1862,
-      "sha256": "1e11600ef647ce3873013ebc102b6bf97385cbf6f025902f35d880e9bc1d1770"
+      "bytes": 2608,
+      "sha256": "2ea6aedfcf017158bbe2a9fd3458392cbd736f00629ae0755bcdce5edcc95540"
     },
     "environment/friends/fred/idle.png": {
-      "file": "decor-assets/hd/5a0b79eae9576bd9d35c9aa8.webp",
+      "file": "decor-assets/hd/ed9814314c27058e88354677.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1508,
-      "sha256": "5a0b79eae9576bd9d35c9aa891314b9309fc21012c4c1adf282adb255b23200c"
+      "bytes": 2112,
+      "sha256": "ed9814314c27058e883546776f7179431dd2e2554df85082e70201f674a46408"
     },
     "environment/friends/fred/light.png": {
-      "file": "decor-assets/hd/39baa769716322defa137665.webp",
+      "file": "decor-assets/hd/39d306586674f9e31b37d22c.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1862,
-      "sha256": "39baa769716322defa137665cab7e504909f2ee5ca070125533bfb8228ff2fe4"
+      "bytes": 2734,
+      "sha256": "39d306586674f9e31b37d22c159e744251ca53c81d6cbe734229723d2d03165a"
     },
     "environment/friends/fred/walk-1.png": {
-      "file": "decor-assets/hd/b7a3346cc62f7428c897c056.webp",
+      "file": "decor-assets/hd/e4f6fdc295aeae2f9220e20e.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1578,
-      "sha256": "b7a3346cc62f7428c897c0561a0c9d4e8f5fcf03b87dccbe9e8a0e57080f4831"
+      "bytes": 2302,
+      "sha256": "e4f6fdc295aeae2f9220e20e38695aee9d24f990add251dd124471c01ea6bff7"
     },
     "environment/friends/fred/walk-2.png": {
-      "file": "decor-assets/hd/7a8e9a66f0fec15747e22b04.webp",
+      "file": "decor-assets/hd/0933a43112040c5ee097488b.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1554,
-      "sha256": "7a8e9a66f0fec15747e22b047f3260b8fc500816a3411061a48b5d02fedc6045"
+      "bytes": 2306,
+      "sha256": "0933a43112040c5ee097488b92c0df2ce6658b246c565c371ff13ea679877d31"
     },
     "environment/friends/fred/wave.png": {
-      "file": "decor-assets/hd/4d1cc6872defc0cd12c14960.webp",
+      "file": "decor-assets/hd/e996a1947d881086435c55a0.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1720,
-      "sha256": "4d1cc6872defc0cd12c14960b3957e782220362038f6e54e01d066bc26b8ab70"
+      "bytes": 2378,
+      "sha256": "e996a1947d881086435c55a02ab9f92895d0be7eacae4d3d7bba4503fa2efcaf"
     },
     "environment/friends/ginny/cheer.png": {
-      "file": "decor-assets/hd/35d50084a62f48940f0fee27.webp",
+      "file": "decor-assets/hd/c84f192f2b913891d7562a28.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1600,
-      "sha256": "35d50084a62f48940f0fee274725637b327821978c6c1a7e07c48f166c66bbe7"
+      "bytes": 2016,
+      "sha256": "c84f192f2b913891d7562a28a036094fc03fb4cb00f020f9e06ada5bb3461eac"
     },
     "environment/friends/ginny/fly-throw.png": {
-      "file": "decor-assets/hd/eeef69a07a4b610427dd6dff.webp",
+      "file": "decor-assets/hd/139bba667b44b9ff77dd972f.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1922,
-      "sha256": "eeef69a07a4b610427dd6dff068560c668c57f0f6cb648af8e09f66bccc8123e"
+      "bytes": 2608,
+      "sha256": "139bba667b44b9ff77dd972f69bca2b2f81eadc35c882355e61572074f981bd9"
     },
     "environment/friends/ginny/idle.png": {
-      "file": "decor-assets/hd/c4be2ac4e0fe1f03f6d80ebe.webp",
+      "file": "decor-assets/hd/4176539b850de5a2adc5e837.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1472,
-      "sha256": "c4be2ac4e0fe1f03f6d80ebed243b10ca9c77b5ff5de49994ea23bf850592c6f"
+      "bytes": 1794,
+      "sha256": "4176539b850de5a2adc5e837077457c2971b850114b9f99fab1abbecebe0d734"
     },
     "environment/friends/ginny/snowball.png": {
-      "file": "decor-assets/hd/b2484744e937fb14db255349.webp",
+      "file": "decor-assets/hd/49de6d750cc64c949c4cdb6d.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1672,
-      "sha256": "b2484744e937fb14db255349e5e1377b52a7877f7577213c74f7dc220c536669"
+      "bytes": 2334,
+      "sha256": "49de6d750cc64c949c4cdb6d109378b8186b5fda5e090948c90ee4a4f195f301"
     },
     "environment/friends/ginny/walk-1.png": {
-      "file": "decor-assets/hd/4fffa445ed1711cf40db2e78.webp",
+      "file": "decor-assets/hd/ca9c094366e1001bb2b2b467.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1528,
-      "sha256": "4fffa445ed1711cf40db2e7826f11f72b2cb3283cf02d5d02082dc8d4e8714cb"
+      "bytes": 1934,
+      "sha256": "ca9c094366e1001bb2b2b46726d7d59b5e9e49b20e4838d8fdb8421a9f52693f"
     },
     "environment/friends/ginny/walk-2.png": {
-      "file": "decor-assets/hd/a04fc90e9853fbb4a0a76e0e.webp",
+      "file": "decor-assets/hd/cfeea178f7e15644ae996b77.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1540,
-      "sha256": "a04fc90e9853fbb4a0a76e0ef3f9449b5fecf5c2fe59c4aab767da60de9d795f"
+      "bytes": 1942,
+      "sha256": "cfeea178f7e15644ae996b77c3c4a5b6416b70a0e2058a5887107bebea11d8cb"
     },
     "environment/friends/harry/fly-catch.png": {
-      "file": "decor-assets/hd/189c1164e3fcbe1c4cdde3c3.webp",
+      "file": "decor-assets/hd/9a6202d2d0ba9fd5fc4638ac.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1676,
-      "sha256": "189c1164e3fcbe1c4cdde3c3402fb2e4fec5f99a20a920500f86cd3953cbe748"
+      "bytes": 2580,
+      "sha256": "9a6202d2d0ba9fd5fc4638ac57b13c7ea29a91e8755e99904013453aa114428a"
     },
     "environment/friends/harry/fly-throw.png": {
-      "file": "decor-assets/hd/1066ac8127ade9b7ecad992a.webp",
+      "file": "decor-assets/hd/5b8707cc29fee6100eba2519.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1770,
-      "sha256": "1066ac8127ade9b7ecad992a80a444c6d9aaec55ac0b78d4e1caf4e1c2d42aee"
+      "bytes": 2700,
+      "sha256": "5b8707cc29fee6100eba25194172ee31997eb151b952a90b682f4782c4afe03a"
     },
     "environment/friends/harry/idle.png": {
-      "file": "decor-assets/hd/69fbce27918019a644b9f708.webp",
+      "file": "decor-assets/hd/dea6d55a521cb58ea1485d42.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1334,
-      "sha256": "69fbce27918019a644b9f7080ac9f7ebbb93ee0d5195516006161079656ee093"
+      "bytes": 2012,
+      "sha256": "dea6d55a521cb58ea1485d42da133a21a5aba559f6fb01846d0a49a8d45f483c"
     },
     "environment/friends/harry/snowball.png": {
-      "file": "decor-assets/hd/7d9d8dcbd1bd137267d08674.webp",
+      "file": "decor-assets/hd/8c7dd8edc1b326c9a19f979b.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1512,
-      "sha256": "7d9d8dcbd1bd137267d08674336f8af8e34fe9ec658dbbece0eb5c3b93445c0a"
+      "bytes": 2158,
+      "sha256": "8c7dd8edc1b326c9a19f979bbf11f0334a9fb64ea680ece6f684de32ce1254ba"
     },
     "environment/friends/harry/walk-1.png": {
-      "file": "decor-assets/hd/9402847020f5bfd519a829ec.webp",
+      "file": "decor-assets/hd/49d90aa3f62041988560a7e4.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1308,
-      "sha256": "9402847020f5bfd519a829ecdfa9c7f5a0b8684702b856532b8d9f4135465b47"
+      "bytes": 1992,
+      "sha256": "49d90aa3f62041988560a7e4f4eee58b56c5678db9902e0d06950e82aef4d139"
     },
     "environment/friends/harry/walk-2.png": {
-      "file": "decor-assets/hd/e0636bbcc68b715db8009813.webp",
+      "file": "decor-assets/hd/b531e8f30a236cee0dc1a00f.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1320,
-      "sha256": "e0636bbcc68b715db8009813f868788c465fb3bb6c107836c09bb7b51d0b85ea"
+      "bytes": 1932,
+      "sha256": "b531e8f30a236cee0dc1a00f2988569efa59f903b24c70517ea393b94998a3e2"
     },
     "environment/friends/hermione/idle.png": {
-      "file": "decor-assets/hd/5f3a3b14e7cefe68cc3932c7.webp",
+      "file": "decor-assets/hd/1bb7443c564a98ec2ddb6467.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1598,
-      "sha256": "5f3a3b14e7cefe68cc3932c7c3dd1f3a2a46fd805e54babe739803f23148471a"
+      "bytes": 2274,
+      "sha256": "1bb7443c564a98ec2ddb6467df9396f8f0fdc20729d3aad910f78e6f8173d6b6"
     },
     "environment/friends/hermione/knit.png": {
-      "file": "decor-assets/hd/60ecdabc4c20cf2a8afd0682.webp",
+      "file": "decor-assets/hd/0c30d53ab1562d868fa89e36.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1800,
-      "sha256": "60ecdabc4c20cf2a8afd0682b6147ced6e565735cfba8e361af499f042065da1"
+      "bytes": 2678,
+      "sha256": "0c30d53ab1562d868fa89e36897c91072d5b2c40a0a543ee02dca291a5b15bd9"
     },
     "environment/friends/hermione/read.png": {
-      "file": "decor-assets/hd/cab8d679815e1a2dc3ccc937.webp",
+      "file": "decor-assets/hd/e5672f2f3286bff10a8b9fff.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1724,
-      "sha256": "cab8d679815e1a2dc3ccc9373ae0ddc7cf58a3b383067e6c842e2c7a3defdcb6"
+      "bytes": 2380,
+      "sha256": "e5672f2f3286bff10a8b9fff79c89769521cdeeca61e5eca02ad6ba33ff4c87f"
     },
     "environment/friends/hermione/snowball.png": {
-      "file": "decor-assets/hd/9942c62a6443f430b08e0b2e.webp",
+      "file": "decor-assets/hd/89d4c6909ca0c2293f9b29ad.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1882,
-      "sha256": "9942c62a6443f430b08e0b2e5c391987e0162f3248e565605b61d23ac264cf05"
+      "bytes": 2752,
+      "sha256": "89d4c6909ca0c2293f9b29adb201c0dcf896b49c121fa42dbc8b5bbac6d1c9b5"
     },
     "environment/friends/hermione/walk-1.png": {
-      "file": "decor-assets/hd/26140ef1d7fcad3af8e270c1.webp",
+      "file": "decor-assets/hd/8925e3c71e8c1b7db961baba.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1734,
-      "sha256": "26140ef1d7fcad3af8e270c1216442ea1ec882f67ee4a65d9c76714395bd59e0"
+      "bytes": 2544,
+      "sha256": "8925e3c71e8c1b7db961baba7341664c80e5366a977ef3ef1d5e90d2ea7980a9"
     },
     "environment/friends/hermione/walk-2.png": {
-      "file": "decor-assets/hd/55ada8e21aafb864e7d5691c.webp",
+      "file": "decor-assets/hd/4064fa60bb1e2804edf36de1.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1734,
-      "sha256": "55ada8e21aafb864e7d5691ce0c2b7d064f72ad10eae5c30d585857b874e068c"
+      "bytes": 2482,
+      "sha256": "4064fa60bb1e2804edf36de1728caca41abf92c74d923a6c5b1601d164853aa0"
     },
     "environment/friends/luna/cheer.png": {
-      "file": "decor-assets/hd/ef5b3a8ef4cfa95a147928d8.webp",
+      "file": "decor-assets/hd/26118b00dc4ff1473524b510.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1868,
-      "sha256": "ef5b3a8ef4cfa95a147928d851ace209d8cf29fcbc33380056fa34dde60b292d"
+      "bytes": 2130,
+      "sha256": "26118b00dc4ff1473524b5109200c4c0b7ffc8b3694d061851275846ff67fabb"
     },
     "environment/friends/luna/feed.png": {
-      "file": "decor-assets/hd/d7ca8eee39f31d8c29d51493.webp",
+      "file": "decor-assets/hd/f183e6155230c9afa2825106.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1756,
-      "sha256": "d7ca8eee39f31d8c29d51493523f6ecac30eb6fe159d2e1118476a925efe6f2e"
+      "bytes": 1982,
+      "sha256": "f183e6155230c9afa28251060fec8d23c138ddb1c564ff2de43c54f98dc0e3de"
     },
     "environment/friends/luna/idle.png": {
-      "file": "decor-assets/hd/fd21e3aaa6d19e5b19cfd57d.webp",
+      "file": "decor-assets/hd/0cd09f3d82ebd1508c345545.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1694,
-      "sha256": "fd21e3aaa6d19e5b19cfd57db78eb89bca536f81628ede0aeb0fac40fab64cc8"
+      "bytes": 1954,
+      "sha256": "0cd09f3d82ebd1508c3455454f46ceaec08849b58ff763104961b303101403e4"
     },
     "environment/friends/luna/read.png": {
-      "file": "decor-assets/hd/f100f649ade5d8c2bae15b85.webp",
+      "file": "decor-assets/hd/14061d192dde9d965ecf840c.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1788,
-      "sha256": "f100f649ade5d8c2bae15b850418962b4528ba4030ddc6ecc076d15149166b21"
+      "bytes": 1938,
+      "sha256": "14061d192dde9d965ecf840cdd575d119913b4de88eb6b883dc12e953e1c9d89"
     },
     "environment/friends/luna/walk-1.png": {
-      "file": "decor-assets/hd/0ce54b1a7f9050d849b24a30.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1868,
-      "sha256": "0ce54b1a7f9050d849b24a300428a0db81a10d599d7888f205ae6dc26a04578f"
-    },
-    "environment/friends/luna/walk-2.png": {
-      "file": "decor-assets/hd/201a0260081412108b4a57c7.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1864,
-      "sha256": "201a0260081412108b4a57c73e5de67a6f12f85bc89f9a87cb30fa74cdcd22fd"
-    },
-    "environment/friends/neville/cheer.png": {
-      "file": "decor-assets/hd/b8e672a2c12bc067e18e4f06.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1894,
-      "sha256": "b8e672a2c12bc067e18e4f061e9727a43669722bcaba5017a05c39548affa264"
-    },
-    "environment/friends/neville/idle.png": {
-      "file": "decor-assets/hd/919b2cdd56ca284e76685e62.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1740,
-      "sha256": "919b2cdd56ca284e76685e620d5e93810f1e02ed46944387aa08bddddb51c0cc"
-    },
-    "environment/friends/neville/pull.png": {
-      "file": "decor-assets/hd/e7e26fcb0cb1fb2e3d771fe6.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 2370,
-      "sha256": "e7e26fcb0cb1fb2e3d771fe6907e5a0409b35af67567ffdb7b69fe0353261681"
-    },
-    "environment/friends/neville/tend.png": {
-      "file": "decor-assets/hd/e62b5a1b0762edafbf12cc79.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 2104,
-      "sha256": "e62b5a1b0762edafbf12cc79c987da298a18b4d0a9bad7c8771c0dccd84906b4"
-    },
-    "environment/friends/neville/walk-1.png": {
-      "file": "decor-assets/hd/3ea70e94832aa6209e9d6329.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1754,
-      "sha256": "3ea70e94832aa6209e9d63299c376aaf5ffd35dd3bc7cd210c839ed4caeab790"
-    },
-    "environment/friends/neville/walk-2.png": {
-      "file": "decor-assets/hd/210ee0599add860fd4f49287.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 1716,
-      "sha256": "210ee0599add860fd4f49287ec54c2245970ed097db90974d5186fe952a1472f"
-    },
-    "environment/friends/ron/fly-catch.png": {
-      "file": "decor-assets/hd/ec63d21e9c120e1102e16d12.webp",
-      "density": 2,
-      "width": 80,
-      "height": 80,
-      "bytes": 2014,
-      "sha256": "ec63d21e9c120e1102e16d12352b437d1298b9340863343c0864c3b316e15a5c"
-    },
-    "environment/friends/ron/fly-throw.png": {
-      "file": "decor-assets/hd/f81e104ebd6931d98d52f853.webp",
+      "file": "decor-assets/hd/0392aaeb54638800965a3645.webp",
       "density": 2,
       "width": 80,
       "height": 80,
       "bytes": 2110,
-      "sha256": "f81e104ebd6931d98d52f8536f8a8cf4ed83255ca0054a573850c32f0607559d"
+      "sha256": "0392aaeb54638800965a36450473f4dc495381922c1fe76440a0b8c8c6d1793d"
+    },
+    "environment/friends/luna/walk-2.png": {
+      "file": "decor-assets/hd/2213db3f726088bcff8075bf.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 2064,
+      "sha256": "2213db3f726088bcff8075bf71831405b859eae799c7ad612a81bcbfbede96ba"
+    },
+    "environment/friends/neville/cheer.png": {
+      "file": "decor-assets/hd/3c85b88773f713d759496e21.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 2236,
+      "sha256": "3c85b88773f713d759496e21aa5d4903e693803de5015c8db99e224f97223326"
+    },
+    "environment/friends/neville/idle.png": {
+      "file": "decor-assets/hd/1da0bbc78b19d9a87cea775f.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 2048,
+      "sha256": "1da0bbc78b19d9a87cea775fae7ffe5b7d7a67e04fc13dbb7862a2a61cfd6bd6"
+    },
+    "environment/friends/neville/pull.png": {
+      "file": "decor-assets/hd/b05e3698a2331d60695c6d49.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 2830,
+      "sha256": "b05e3698a2331d60695c6d49738d95eae6a2a805e021d74dc21087a5c7b10ca6"
+    },
+    "environment/friends/neville/tend.png": {
+      "file": "decor-assets/hd/f0963e305ba2eca716f8dad4.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 2636,
+      "sha256": "f0963e305ba2eca716f8dad4097c77b59380ccca43bfe8125d1758a705904484"
+    },
+    "environment/friends/neville/walk-1.png": {
+      "file": "decor-assets/hd/e0046841d3e92c3738c27e8f.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 2086,
+      "sha256": "e0046841d3e92c3738c27e8fdb3e3548ce9ac89385624367fc8729feba410eca"
+    },
+    "environment/friends/neville/walk-2.png": {
+      "file": "decor-assets/hd/32a5f5fbb001c1a6ca42f25c.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 2112,
+      "sha256": "32a5f5fbb001c1a6ca42f25c76f13e0f3d151174954ab3b4412c1e571919ccb1"
+    },
+    "environment/friends/ron/fly-catch.png": {
+      "file": "decor-assets/hd/5e8dc689d248618f2f3d447d.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 2894,
+      "sha256": "5e8dc689d248618f2f3d447d9287a9a3a81033dda829d7e03169244563952791"
+    },
+    "environment/friends/ron/fly-throw.png": {
+      "file": "decor-assets/hd/ca0d0574fade52933401ec9a.webp",
+      "density": 2,
+      "width": 80,
+      "height": 80,
+      "bytes": 3034,
+      "sha256": "ca0d0574fade52933401ec9ac9f16ed9a43dacfd66cc4abd9106e1918a34910d"
     },
     "environment/friends/ron/idle.png": {
-      "file": "decor-assets/hd/68657af4baaf55d9c9a6f135.webp",
+      "file": "decor-assets/hd/52aae43cdacbcf678945fc15.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1558,
-      "sha256": "68657af4baaf55d9c9a6f1353bba4be95269a97cd1848eb8863872dfdf1806ca"
+      "bytes": 2142,
+      "sha256": "52aae43cdacbcf678945fc15ff627a3798e85ecd75b16199925f1b248e0f46fb"
     },
     "environment/friends/ron/snowball.png": {
-      "file": "decor-assets/hd/5aba79c8ef7fc373b4409231.webp",
+      "file": "decor-assets/hd/0ece8dbc67e2600a406ddc80.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1778,
-      "sha256": "5aba79c8ef7fc373b4409231bfd3563d4d2bb1079f9ddea069df66c730e4ea5d"
+      "bytes": 2388,
+      "sha256": "0ece8dbc67e2600a406ddc80f742a88c1bf1694a88f9dbbef8a3e0c62c78fb30"
     },
     "environment/friends/ron/walk-1.png": {
-      "file": "decor-assets/hd/389e34e82ff5b7fa14e517b0.webp",
+      "file": "decor-assets/hd/0728553a9b7a281650a4f6d1.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1600,
-      "sha256": "389e34e82ff5b7fa14e517b08b54e1fa72a4123e0baf352b696f58174b58ddff"
+      "bytes": 2168,
+      "sha256": "0728553a9b7a281650a4f6d1f4bbd6d3a531e44032f1f5995e5a522264823a3f"
     },
     "environment/friends/ron/walk-2.png": {
-      "file": "decor-assets/hd/958fe5eb7a429b1027611137.webp",
+      "file": "decor-assets/hd/5d94d750350efe382c4478a9.webp",
       "density": 2,
       "width": 80,
       "height": 80,
-      "bytes": 1514,
-      "sha256": "958fe5eb7a429b102761113798eceef080a62de0328d9d47de55e2fe4e90f21e"
+      "bytes": 2150,
+      "sha256": "5d94d750350efe382c4478a9e51032572dd882b6b9b593d63f95095bfbdb4996"
     },
     "environment/layers/hagrid-farm-sign.png": {
       "file": "decor-assets/hd/dafa3a40aae74f7b72bfb10c.webp",
@@ -13498,7 +13498,7 @@
       "totalFrames": 8
     }
   },
-  "runtimeBytes": 11307742,
+  "runtimeBytes": 11341834,
   "provenance": [
     {
       "native": "isometric-hd-assets/published-native/decor_pumpkin_lantern/frame-0.png",
@@ -69228,7 +69228,7 @@
     },
     {
       "native": "environment/elves/dobby/idle.png",
-      "file": "decor-assets/hd/ed7f3f0d3ac7c694830dc507.webp",
+      "file": "decor-assets/hd/e632310c5e1289338a246bb0.webp",
       "master": "environment/elves/masters/v3-dobby.png",
       "masterSha256": "5e93f85b619d6898dd872563d99b02d5654d69fa1d3b4babb8081f0b5cca7367",
       "cell": [
@@ -69240,7 +69240,7 @@
     },
     {
       "native": "environment/elves/dobby/walk-1.png",
-      "file": "decor-assets/hd/fd6ef2badd420945354bee4d.webp",
+      "file": "decor-assets/hd/364941be24d2a95ad561d213.webp",
       "master": "environment/elves/masters/v3-dobby.png",
       "masterSha256": "5e93f85b619d6898dd872563d99b02d5654d69fa1d3b4babb8081f0b5cca7367",
       "cell": [
@@ -69252,7 +69252,7 @@
     },
     {
       "native": "environment/elves/dobby/walk-2.png",
-      "file": "decor-assets/hd/a502a9dfb92fcd99d79184e4.webp",
+      "file": "decor-assets/hd/d4fb492aa171e7c910a05837.webp",
       "master": "environment/elves/masters/v3-dobby.png",
       "masterSha256": "5e93f85b619d6898dd872563d99b02d5654d69fa1d3b4babb8081f0b5cca7367",
       "cell": [
@@ -69264,7 +69264,7 @@
     },
     {
       "native": "environment/elves/dobby/sweep.png",
-      "file": "decor-assets/hd/ede1969352cc0080cf8a0b25.webp",
+      "file": "decor-assets/hd/894d60a21747a9b95560903a.webp",
       "master": "environment/elves/masters/v3-dobby.png",
       "masterSha256": "5e93f85b619d6898dd872563d99b02d5654d69fa1d3b4babb8081f0b5cca7367",
       "cell": [
@@ -69276,7 +69276,7 @@
     },
     {
       "native": "environment/elves/dobby/water.png",
-      "file": "decor-assets/hd/903abba428b109004d2e419e.webp",
+      "file": "decor-assets/hd/1fca2eb46850f14db639999b.webp",
       "master": "environment/elves/masters/v3-dobby.png",
       "masterSha256": "5e93f85b619d6898dd872563d99b02d5654d69fa1d3b4babb8081f0b5cca7367",
       "cell": [
@@ -69288,7 +69288,7 @@
     },
     {
       "native": "environment/elves/dobby/carry.png",
-      "file": "decor-assets/hd/df7ec0205ed555987a1ae13c.webp",
+      "file": "decor-assets/hd/068406c8434df440481dba32.webp",
       "master": "environment/elves/masters/v3-dobby.png",
       "masterSha256": "5e93f85b619d6898dd872563d99b02d5654d69fa1d3b4babb8081f0b5cca7367",
       "cell": [
@@ -69300,7 +69300,7 @@
     },
     {
       "native": "environment/elves/dobby/sleep.png",
-      "file": "decor-assets/hd/85c81f3fe9cd2f526447fd6f.webp",
+      "file": "decor-assets/hd/cc8bed0537ca16181053a738.webp",
       "master": "environment/elves/masters/v3-dobby-extra.png",
       "masterSha256": "ae8ffa11e2ddd8347ba4661890658c60fd70cb9b16d4fbbfef6bcb6cc1f56b79",
       "cell": [
@@ -69312,7 +69312,7 @@
     },
     {
       "native": "environment/elves/dobby/feed.png",
-      "file": "decor-assets/hd/31846e31793a2a8687d19a5e.webp",
+      "file": "decor-assets/hd/399e3a2441c2cb27506a4280.webp",
       "master": "environment/elves/masters/v3-dobby-extra.png",
       "masterSha256": "ae8ffa11e2ddd8347ba4661890658c60fd70cb9b16d4fbbfef6bcb6cc1f56b79",
       "cell": [
@@ -69324,7 +69324,7 @@
     },
     {
       "native": "environment/elves/dobby/harvest.png",
-      "file": "decor-assets/hd/0826ce1a140155945f1d46ba.webp",
+      "file": "decor-assets/hd/0d8c72c181d009597b793c3b.webp",
       "master": "environment/elves/masters/v3-dobby-extra.png",
       "masterSha256": "ae8ffa11e2ddd8347ba4661890658c60fd70cb9b16d4fbbfef6bcb6cc1f56b79",
       "cell": [
@@ -69336,7 +69336,7 @@
     },
     {
       "native": "environment/elves/dobby/cheer.png",
-      "file": "decor-assets/hd/5bfa227566980cb32c2c49f1.webp",
+      "file": "decor-assets/hd/40a22b1b5abf51eae962340d.webp",
       "master": "environment/elves/masters/v3-dobby-extra.png",
       "masterSha256": "ae8ffa11e2ddd8347ba4661890658c60fd70cb9b16d4fbbfef6bcb6cc1f56b79",
       "cell": [
@@ -69348,7 +69348,7 @@
     },
     {
       "native": "environment/elves/dobby/hat.png",
-      "file": "decor-assets/hd/2d81f8cd1e847c63e6c051c9.webp",
+      "file": "decor-assets/hd/5aa5f205d1a6809fc0e29538.webp",
       "master": "environment/elves/masters/v3-dobby-extra.png",
       "masterSha256": "ae8ffa11e2ddd8347ba4661890658c60fd70cb9b16d4fbbfef6bcb6cc1f56b79",
       "cell": [
@@ -69360,7 +69360,7 @@
     },
     {
       "native": "environment/elves/dobby/sock.png",
-      "file": "decor-assets/hd/e69a2818ae3b6e3b7f48b5ae.webp",
+      "file": "decor-assets/hd/7a1406dd9d4d5d47be239140.webp",
       "master": "environment/elves/masters/v3-dobby-extra.png",
       "masterSha256": "ae8ffa11e2ddd8347ba4661890658c60fd70cb9b16d4fbbfef6bcb6cc1f56b79",
       "cell": [
@@ -69372,7 +69372,7 @@
     },
     {
       "native": "environment/elves/winky/idle.png",
-      "file": "decor-assets/hd/cbb06bdd6b17d9fc7de00b68.webp",
+      "file": "decor-assets/hd/6e1cf140d471e6a7b99010db.webp",
       "master": "environment/elves/masters/v3-winky.png",
       "masterSha256": "cf2309bc18719c03eb89e1d17e9f2d8c28ba6e80acb2dedd3fac8ae81b7b840c",
       "cell": [
@@ -69384,7 +69384,7 @@
     },
     {
       "native": "environment/elves/winky/walk-1.png",
-      "file": "decor-assets/hd/99025ff5a66d224508f72b3e.webp",
+      "file": "decor-assets/hd/4a72b87bc0b3f6557c1175c8.webp",
       "master": "environment/elves/masters/v3-winky.png",
       "masterSha256": "cf2309bc18719c03eb89e1d17e9f2d8c28ba6e80acb2dedd3fac8ae81b7b840c",
       "cell": [
@@ -69396,7 +69396,7 @@
     },
     {
       "native": "environment/elves/winky/walk-2.png",
-      "file": "decor-assets/hd/34fb09fdddf8b0de4c274268.webp",
+      "file": "decor-assets/hd/23903c79c77b2ad61853d3ae.webp",
       "master": "environment/elves/masters/v3-winky.png",
       "masterSha256": "cf2309bc18719c03eb89e1d17e9f2d8c28ba6e80acb2dedd3fac8ae81b7b840c",
       "cell": [
@@ -69408,7 +69408,7 @@
     },
     {
       "native": "environment/elves/winky/water.png",
-      "file": "decor-assets/hd/7625ab0995b418a3d3d4047e.webp",
+      "file": "decor-assets/hd/ec9414d055e5fcbc879a9662.webp",
       "master": "environment/elves/masters/v3-winky.png",
       "masterSha256": "cf2309bc18719c03eb89e1d17e9f2d8c28ba6e80acb2dedd3fac8ae81b7b840c",
       "cell": [
@@ -69420,7 +69420,7 @@
     },
     {
       "native": "environment/elves/winky/carry.png",
-      "file": "decor-assets/hd/6f1265df04700b4d26c78a17.webp",
+      "file": "decor-assets/hd/91dd2e3eedae0d8bfa9b6870.webp",
       "master": "environment/elves/masters/v3-winky.png",
       "masterSha256": "cf2309bc18719c03eb89e1d17e9f2d8c28ba6e80acb2dedd3fac8ae81b7b840c",
       "cell": [
@@ -69432,7 +69432,7 @@
     },
     {
       "native": "environment/elves/winky/sleep.png",
-      "file": "decor-assets/hd/83bbcf962ff1d1585fdeb6e8.webp",
+      "file": "decor-assets/hd/146c7a422137a5b709dc3479.webp",
       "master": "environment/elves/masters/v3-winky.png",
       "masterSha256": "cf2309bc18719c03eb89e1d17e9f2d8c28ba6e80acb2dedd3fac8ae81b7b840c",
       "cell": [
@@ -69444,7 +69444,7 @@
     },
     {
       "native": "environment/elves/kitchen-a/idle.png",
-      "file": "decor-assets/hd/32b1a0669100c8d620833d5b.webp",
+      "file": "decor-assets/hd/d9f075007dd49c420f980bcb.webp",
       "master": "environment/elves/masters/v3-kitchen-a.png",
       "masterSha256": "e87100b811df7ab9b7ad987c456f4d8e1781b3b5286981d277dbc2adca60b931",
       "cell": [
@@ -69456,7 +69456,7 @@
     },
     {
       "native": "environment/elves/kitchen-a/walk-1.png",
-      "file": "decor-assets/hd/367792fdc944273b46a42ffa.webp",
+      "file": "decor-assets/hd/e8c97970a0c4c0acbc18e6ba.webp",
       "master": "environment/elves/masters/v3-kitchen-a.png",
       "masterSha256": "e87100b811df7ab9b7ad987c456f4d8e1781b3b5286981d277dbc2adca60b931",
       "cell": [
@@ -69468,7 +69468,7 @@
     },
     {
       "native": "environment/elves/kitchen-a/walk-2.png",
-      "file": "decor-assets/hd/0b2777d836b5a878ab0a82fc.webp",
+      "file": "decor-assets/hd/53441dac9400bde5f3cfd317.webp",
       "master": "environment/elves/masters/v3-kitchen-a.png",
       "masterSha256": "e87100b811df7ab9b7ad987c456f4d8e1781b3b5286981d277dbc2adca60b931",
       "cell": [
@@ -69480,7 +69480,7 @@
     },
     {
       "native": "environment/elves/kitchen-a/sweep.png",
-      "file": "decor-assets/hd/538ce363b2bad8720a02c130.webp",
+      "file": "decor-assets/hd/5fbdf2cfcd11a0aa65d288d7.webp",
       "master": "environment/elves/masters/v3-kitchen-a.png",
       "masterSha256": "e87100b811df7ab9b7ad987c456f4d8e1781b3b5286981d277dbc2adca60b931",
       "cell": [
@@ -69492,7 +69492,7 @@
     },
     {
       "native": "environment/elves/kitchen-a/carry.png",
-      "file": "decor-assets/hd/b148418edd432aedb9206904.webp",
+      "file": "decor-assets/hd/462072082adad45bb5901d4d.webp",
       "master": "environment/elves/masters/v3-kitchen-a.png",
       "masterSha256": "e87100b811df7ab9b7ad987c456f4d8e1781b3b5286981d277dbc2adca60b931",
       "cell": [
@@ -69504,7 +69504,7 @@
     },
     {
       "native": "environment/elves/kitchen-a/sleep.png",
-      "file": "decor-assets/hd/cd7faef790b13dbaed367330.webp",
+      "file": "decor-assets/hd/7bbc416c3f6a1f16b1a3f7a7.webp",
       "master": "environment/elves/masters/v3-kitchen-a.png",
       "masterSha256": "e87100b811df7ab9b7ad987c456f4d8e1781b3b5286981d277dbc2adca60b931",
       "cell": [
@@ -69516,7 +69516,7 @@
     },
     {
       "native": "environment/elves/kitchen-b/idle.png",
-      "file": "decor-assets/hd/7ab49d785b99fbaa9525524a.webp",
+      "file": "decor-assets/hd/7e8c927be317c9f5527ae726.webp",
       "master": "environment/elves/masters/v3-kitchen-b.png",
       "masterSha256": "88b0ce3d536add03b10926881e88be6ac6fadfbeaf4d32e077a25c0cab7cb9be",
       "cell": [
@@ -69528,7 +69528,7 @@
     },
     {
       "native": "environment/elves/kitchen-b/walk-1.png",
-      "file": "decor-assets/hd/a1f43d8778128ff11e38be3a.webp",
+      "file": "decor-assets/hd/0317844632cf3ff4a6500577.webp",
       "master": "environment/elves/masters/v3-kitchen-b.png",
       "masterSha256": "88b0ce3d536add03b10926881e88be6ac6fadfbeaf4d32e077a25c0cab7cb9be",
       "cell": [
@@ -69540,7 +69540,7 @@
     },
     {
       "native": "environment/elves/kitchen-b/walk-2.png",
-      "file": "decor-assets/hd/ce5ca86a298d1d8a3aa75808.webp",
+      "file": "decor-assets/hd/c71165476f3f61cda306fa11.webp",
       "master": "environment/elves/masters/v3-kitchen-b.png",
       "masterSha256": "88b0ce3d536add03b10926881e88be6ac6fadfbeaf4d32e077a25c0cab7cb9be",
       "cell": [
@@ -69552,7 +69552,7 @@
     },
     {
       "native": "environment/elves/kitchen-b/sweep.png",
-      "file": "decor-assets/hd/f2f8d3861db541a36466ea6b.webp",
+      "file": "decor-assets/hd/e9e981d6566a2f178c10123d.webp",
       "master": "environment/elves/masters/v3-kitchen-b.png",
       "masterSha256": "88b0ce3d536add03b10926881e88be6ac6fadfbeaf4d32e077a25c0cab7cb9be",
       "cell": [
@@ -69564,7 +69564,7 @@
     },
     {
       "native": "environment/elves/kitchen-b/water.png",
-      "file": "decor-assets/hd/919261413eba318c60a311f1.webp",
+      "file": "decor-assets/hd/71c748d9d5000e5ee721182f.webp",
       "master": "environment/elves/masters/v3-kitchen-b.png",
       "masterSha256": "88b0ce3d536add03b10926881e88be6ac6fadfbeaf4d32e077a25c0cab7cb9be",
       "cell": [
@@ -69576,7 +69576,7 @@
     },
     {
       "native": "environment/elves/kitchen-b/sleep.png",
-      "file": "decor-assets/hd/2dd490779e7c27943a89b202.webp",
+      "file": "decor-assets/hd/fa806cc8ea720f429a21a34a.webp",
       "master": "environment/elves/masters/v3-kitchen-b.png",
       "masterSha256": "88b0ce3d536add03b10926881e88be6ac6fadfbeaf4d32e077a25c0cab7cb9be",
       "cell": [
@@ -69588,7 +69588,7 @@
     },
     {
       "native": "environment/elves/norbert/idle.png",
-      "file": "decor-assets/hd/fcd7d73f7fa3cd4a059ec06a.webp",
+      "file": "decor-assets/hd/a593157e1c72bbc967bc462f.webp",
       "master": "environment/elves/masters/v4-norbert.png",
       "masterSha256": "ad5dde3ea99b066d6d0b5297096a5c5c54f64ef1403480eb0630e25530874378",
       "cell": [
@@ -69600,7 +69600,7 @@
     },
     {
       "native": "environment/elves/norbert/walk-1.png",
-      "file": "decor-assets/hd/20011111ed77a5fab9433d1e.webp",
+      "file": "decor-assets/hd/feb86c422c53c0dcafa826d9.webp",
       "master": "environment/elves/masters/v4-norbert.png",
       "masterSha256": "ad5dde3ea99b066d6d0b5297096a5c5c54f64ef1403480eb0630e25530874378",
       "cell": [
@@ -69612,7 +69612,7 @@
     },
     {
       "native": "environment/elves/norbert/walk-2.png",
-      "file": "decor-assets/hd/e21ae6d9c2341eb6f5a04117.webp",
+      "file": "decor-assets/hd/96dbafd672eb6bc029b0a659.webp",
       "master": "environment/elves/masters/v4-norbert.png",
       "masterSha256": "ad5dde3ea99b066d6d0b5297096a5c5c54f64ef1403480eb0630e25530874378",
       "cell": [
@@ -69624,7 +69624,7 @@
     },
     {
       "native": "environment/elves/norbert/sleep.png",
-      "file": "decor-assets/hd/aedbd69c40c4e0caa3ffd3a6.webp",
+      "file": "decor-assets/hd/001c69e62ac76255cff43cdd.webp",
       "master": "environment/elves/masters/v4-norbert.png",
       "masterSha256": "ad5dde3ea99b066d6d0b5297096a5c5c54f64ef1403480eb0630e25530874378",
       "cell": [
@@ -69636,7 +69636,7 @@
     },
     {
       "native": "environment/elves/norbert/play.png",
-      "file": "decor-assets/hd/2f8a2200005af3378623bb00.webp",
+      "file": "decor-assets/hd/7fd0beb35ef4a8b25ea81536.webp",
       "master": "environment/elves/masters/v4-norbert.png",
       "masterSha256": "ad5dde3ea99b066d6d0b5297096a5c5c54f64ef1403480eb0630e25530874378",
       "cell": [
@@ -69648,7 +69648,7 @@
     },
     {
       "native": "environment/elves/norbert/puff.png",
-      "file": "decor-assets/hd/6287d34f7763fe5027f7184c.webp",
+      "file": "decor-assets/hd/3bcb88f477ae6b98c2e0c811.webp",
       "master": "environment/elves/masters/v4-norbert.png",
       "masterSha256": "ad5dde3ea99b066d6d0b5297096a5c5c54f64ef1403480eb0630e25530874378",
       "cell": [
@@ -69660,7 +69660,7 @@
     },
     {
       "native": "environment/elves/ma-lum/idle.png",
-      "file": "decor-assets/hd/5358e2798c43db52f0514c30.webp",
+      "file": "decor-assets/hd/5147a1156a27d18db44e2523.webp",
       "master": "environment/duty/masters/ma-lum.png",
       "masterSha256": "dbad462d998ac9f608d7fdf9846ffd9a61b9e7fd969c7da320522ed15de1a0c1",
       "cell": [
@@ -69672,7 +69672,7 @@
     },
     {
       "native": "environment/elves/ma-lum/chew-1.png",
-      "file": "decor-assets/hd/8311a48e43813c2679f4b5f9.webp",
+      "file": "decor-assets/hd/cde31ff7c1a61ee08166c5bb.webp",
       "master": "environment/duty/masters/ma-lum.png",
       "masterSha256": "dbad462d998ac9f608d7fdf9846ffd9a61b9e7fd969c7da320522ed15de1a0c1",
       "cell": [
@@ -69684,7 +69684,7 @@
     },
     {
       "native": "environment/elves/ma-lum/chew-2.png",
-      "file": "decor-assets/hd/de67c007a258b1dda4d217e2.webp",
+      "file": "decor-assets/hd/917b502d7c1adbc6be1f2137.webp",
       "master": "environment/duty/masters/ma-lum.png",
       "masterSha256": "dbad462d998ac9f608d7fdf9846ffd9a61b9e7fd969c7da320522ed15de1a0c1",
       "cell": [
@@ -69696,7 +69696,7 @@
     },
     {
       "native": "environment/elves/ma-lum/flung.png",
-      "file": "decor-assets/hd/e7d614a67d47b7cafe0163ab.webp",
+      "file": "decor-assets/hd/41c37971fa50f79174eeccd5.webp",
       "master": "environment/duty/masters/ma-lum.png",
       "masterSha256": "dbad462d998ac9f608d7fdf9846ffd9a61b9e7fd969c7da320522ed15de1a0c1",
       "cell": [
@@ -69708,7 +69708,7 @@
     },
     {
       "native": "environment/friends/harry/idle.png",
-      "file": "decor-assets/hd/69fbce27918019a644b9f708.webp",
+      "file": "decor-assets/hd/dea6d55a521cb58ea1485d42.webp",
       "master": "environment/friends/masters/harry.png",
       "masterSha256": "63ecf2187d540b0dc8eeb8b033061ee3c7ab64195e368b91e8377cbdae00d8af",
       "cell": [
@@ -69720,7 +69720,7 @@
     },
     {
       "native": "environment/friends/harry/walk-1.png",
-      "file": "decor-assets/hd/9402847020f5bfd519a829ec.webp",
+      "file": "decor-assets/hd/49d90aa3f62041988560a7e4.webp",
       "master": "environment/friends/masters/harry.png",
       "masterSha256": "63ecf2187d540b0dc8eeb8b033061ee3c7ab64195e368b91e8377cbdae00d8af",
       "cell": [
@@ -69732,7 +69732,7 @@
     },
     {
       "native": "environment/friends/harry/walk-2.png",
-      "file": "decor-assets/hd/e0636bbcc68b715db8009813.webp",
+      "file": "decor-assets/hd/b531e8f30a236cee0dc1a00f.webp",
       "master": "environment/friends/masters/harry.png",
       "masterSha256": "63ecf2187d540b0dc8eeb8b033061ee3c7ab64195e368b91e8377cbdae00d8af",
       "cell": [
@@ -69744,7 +69744,7 @@
     },
     {
       "native": "environment/friends/harry/fly-throw.png",
-      "file": "decor-assets/hd/1066ac8127ade9b7ecad992a.webp",
+      "file": "decor-assets/hd/5b8707cc29fee6100eba2519.webp",
       "master": "environment/friends/masters/harry.png",
       "masterSha256": "63ecf2187d540b0dc8eeb8b033061ee3c7ab64195e368b91e8377cbdae00d8af",
       "cell": [
@@ -69756,7 +69756,7 @@
     },
     {
       "native": "environment/friends/harry/fly-catch.png",
-      "file": "decor-assets/hd/189c1164e3fcbe1c4cdde3c3.webp",
+      "file": "decor-assets/hd/9a6202d2d0ba9fd5fc4638ac.webp",
       "master": "environment/friends/masters/harry.png",
       "masterSha256": "63ecf2187d540b0dc8eeb8b033061ee3c7ab64195e368b91e8377cbdae00d8af",
       "cell": [
@@ -69768,7 +69768,7 @@
     },
     {
       "native": "environment/friends/harry/snowball.png",
-      "file": "decor-assets/hd/7d9d8dcbd1bd137267d08674.webp",
+      "file": "decor-assets/hd/8c7dd8edc1b326c9a19f979b.webp",
       "master": "environment/friends/masters/harry.png",
       "masterSha256": "63ecf2187d540b0dc8eeb8b033061ee3c7ab64195e368b91e8377cbdae00d8af",
       "cell": [
@@ -69780,7 +69780,7 @@
     },
     {
       "native": "environment/friends/ron/idle.png",
-      "file": "decor-assets/hd/68657af4baaf55d9c9a6f135.webp",
+      "file": "decor-assets/hd/52aae43cdacbcf678945fc15.webp",
       "master": "environment/friends/masters/ron.png",
       "masterSha256": "17e8740112bf7cf8cdf44227f7a3aa720b0cd1924db5290f1ee83fb72ef8e840",
       "cell": [
@@ -69792,7 +69792,7 @@
     },
     {
       "native": "environment/friends/ron/walk-1.png",
-      "file": "decor-assets/hd/389e34e82ff5b7fa14e517b0.webp",
+      "file": "decor-assets/hd/0728553a9b7a281650a4f6d1.webp",
       "master": "environment/friends/masters/ron.png",
       "masterSha256": "17e8740112bf7cf8cdf44227f7a3aa720b0cd1924db5290f1ee83fb72ef8e840",
       "cell": [
@@ -69804,7 +69804,7 @@
     },
     {
       "native": "environment/friends/ron/walk-2.png",
-      "file": "decor-assets/hd/958fe5eb7a429b1027611137.webp",
+      "file": "decor-assets/hd/5d94d750350efe382c4478a9.webp",
       "master": "environment/friends/masters/ron.png",
       "masterSha256": "17e8740112bf7cf8cdf44227f7a3aa720b0cd1924db5290f1ee83fb72ef8e840",
       "cell": [
@@ -69816,7 +69816,7 @@
     },
     {
       "native": "environment/friends/ron/fly-throw.png",
-      "file": "decor-assets/hd/f81e104ebd6931d98d52f853.webp",
+      "file": "decor-assets/hd/ca0d0574fade52933401ec9a.webp",
       "master": "environment/friends/masters/ron.png",
       "masterSha256": "17e8740112bf7cf8cdf44227f7a3aa720b0cd1924db5290f1ee83fb72ef8e840",
       "cell": [
@@ -69828,7 +69828,7 @@
     },
     {
       "native": "environment/friends/ron/fly-catch.png",
-      "file": "decor-assets/hd/ec63d21e9c120e1102e16d12.webp",
+      "file": "decor-assets/hd/5e8dc689d248618f2f3d447d.webp",
       "master": "environment/friends/masters/ron.png",
       "masterSha256": "17e8740112bf7cf8cdf44227f7a3aa720b0cd1924db5290f1ee83fb72ef8e840",
       "cell": [
@@ -69840,7 +69840,7 @@
     },
     {
       "native": "environment/friends/ron/snowball.png",
-      "file": "decor-assets/hd/5aba79c8ef7fc373b4409231.webp",
+      "file": "decor-assets/hd/0ece8dbc67e2600a406ddc80.webp",
       "master": "environment/friends/masters/ron.png",
       "masterSha256": "17e8740112bf7cf8cdf44227f7a3aa720b0cd1924db5290f1ee83fb72ef8e840",
       "cell": [
@@ -69852,7 +69852,7 @@
     },
     {
       "native": "environment/friends/hermione/idle.png",
-      "file": "decor-assets/hd/5f3a3b14e7cefe68cc3932c7.webp",
+      "file": "decor-assets/hd/1bb7443c564a98ec2ddb6467.webp",
       "master": "environment/friends/masters/hermione.png",
       "masterSha256": "6102616410b0c700bf77ae72098bba34b0a63d29d10e69e28a3a2779c4768763",
       "cell": [
@@ -69864,7 +69864,7 @@
     },
     {
       "native": "environment/friends/hermione/walk-1.png",
-      "file": "decor-assets/hd/26140ef1d7fcad3af8e270c1.webp",
+      "file": "decor-assets/hd/8925e3c71e8c1b7db961baba.webp",
       "master": "environment/friends/masters/hermione.png",
       "masterSha256": "6102616410b0c700bf77ae72098bba34b0a63d29d10e69e28a3a2779c4768763",
       "cell": [
@@ -69876,7 +69876,7 @@
     },
     {
       "native": "environment/friends/hermione/walk-2.png",
-      "file": "decor-assets/hd/55ada8e21aafb864e7d5691c.webp",
+      "file": "decor-assets/hd/4064fa60bb1e2804edf36de1.webp",
       "master": "environment/friends/masters/hermione.png",
       "masterSha256": "6102616410b0c700bf77ae72098bba34b0a63d29d10e69e28a3a2779c4768763",
       "cell": [
@@ -69888,7 +69888,7 @@
     },
     {
       "native": "environment/friends/hermione/read.png",
-      "file": "decor-assets/hd/cab8d679815e1a2dc3ccc937.webp",
+      "file": "decor-assets/hd/e5672f2f3286bff10a8b9fff.webp",
       "master": "environment/friends/masters/hermione.png",
       "masterSha256": "6102616410b0c700bf77ae72098bba34b0a63d29d10e69e28a3a2779c4768763",
       "cell": [
@@ -69900,7 +69900,7 @@
     },
     {
       "native": "environment/friends/hermione/knit.png",
-      "file": "decor-assets/hd/60ecdabc4c20cf2a8afd0682.webp",
+      "file": "decor-assets/hd/0c30d53ab1562d868fa89e36.webp",
       "master": "environment/friends/masters/hermione.png",
       "masterSha256": "6102616410b0c700bf77ae72098bba34b0a63d29d10e69e28a3a2779c4768763",
       "cell": [
@@ -69912,7 +69912,7 @@
     },
     {
       "native": "environment/friends/hermione/snowball.png",
-      "file": "decor-assets/hd/9942c62a6443f430b08e0b2e.webp",
+      "file": "decor-assets/hd/89d4c6909ca0c2293f9b29ad.webp",
       "master": "environment/friends/masters/hermione.png",
       "masterSha256": "6102616410b0c700bf77ae72098bba34b0a63d29d10e69e28a3a2779c4768763",
       "cell": [
@@ -69924,7 +69924,7 @@
     },
     {
       "native": "environment/friends/neville/idle.png",
-      "file": "decor-assets/hd/919b2cdd56ca284e76685e62.webp",
+      "file": "decor-assets/hd/1da0bbc78b19d9a87cea775f.webp",
       "master": "environment/friends/masters/neville.png",
       "masterSha256": "e97ec0ff52fca6cf7c1e14a1f5b6cea4aa47a55db67fae039c6a1438384a12df",
       "cell": [
@@ -69936,7 +69936,7 @@
     },
     {
       "native": "environment/friends/neville/walk-1.png",
-      "file": "decor-assets/hd/3ea70e94832aa6209e9d6329.webp",
+      "file": "decor-assets/hd/e0046841d3e92c3738c27e8f.webp",
       "master": "environment/friends/masters/neville.png",
       "masterSha256": "e97ec0ff52fca6cf7c1e14a1f5b6cea4aa47a55db67fae039c6a1438384a12df",
       "cell": [
@@ -69948,7 +69948,7 @@
     },
     {
       "native": "environment/friends/neville/walk-2.png",
-      "file": "decor-assets/hd/210ee0599add860fd4f49287.webp",
+      "file": "decor-assets/hd/32a5f5fbb001c1a6ca42f25c.webp",
       "master": "environment/friends/masters/neville.png",
       "masterSha256": "e97ec0ff52fca6cf7c1e14a1f5b6cea4aa47a55db67fae039c6a1438384a12df",
       "cell": [
@@ -69960,7 +69960,7 @@
     },
     {
       "native": "environment/friends/neville/tend.png",
-      "file": "decor-assets/hd/e62b5a1b0762edafbf12cc79.webp",
+      "file": "decor-assets/hd/f0963e305ba2eca716f8dad4.webp",
       "master": "environment/friends/masters/neville.png",
       "masterSha256": "e97ec0ff52fca6cf7c1e14a1f5b6cea4aa47a55db67fae039c6a1438384a12df",
       "cell": [
@@ -69972,7 +69972,7 @@
     },
     {
       "native": "environment/friends/neville/pull.png",
-      "file": "decor-assets/hd/e7e26fcb0cb1fb2e3d771fe6.webp",
+      "file": "decor-assets/hd/b05e3698a2331d60695c6d49.webp",
       "master": "environment/friends/masters/neville.png",
       "masterSha256": "e97ec0ff52fca6cf7c1e14a1f5b6cea4aa47a55db67fae039c6a1438384a12df",
       "cell": [
@@ -69984,7 +69984,7 @@
     },
     {
       "native": "environment/friends/neville/cheer.png",
-      "file": "decor-assets/hd/b8e672a2c12bc067e18e4f06.webp",
+      "file": "decor-assets/hd/3c85b88773f713d759496e21.webp",
       "master": "environment/friends/masters/neville.png",
       "masterSha256": "e97ec0ff52fca6cf7c1e14a1f5b6cea4aa47a55db67fae039c6a1438384a12df",
       "cell": [
@@ -69996,7 +69996,7 @@
     },
     {
       "native": "environment/friends/luna/idle.png",
-      "file": "decor-assets/hd/fd21e3aaa6d19e5b19cfd57d.webp",
+      "file": "decor-assets/hd/0cd09f3d82ebd1508c345545.webp",
       "master": "environment/friends/masters/luna.png",
       "masterSha256": "6ef5d3e857be955e70850cbe77625f5014a24099c07e41660008411f79ac52d2",
       "cell": [
@@ -70008,7 +70008,7 @@
     },
     {
       "native": "environment/friends/luna/walk-1.png",
-      "file": "decor-assets/hd/0ce54b1a7f9050d849b24a30.webp",
+      "file": "decor-assets/hd/0392aaeb54638800965a3645.webp",
       "master": "environment/friends/masters/luna.png",
       "masterSha256": "6ef5d3e857be955e70850cbe77625f5014a24099c07e41660008411f79ac52d2",
       "cell": [
@@ -70020,7 +70020,7 @@
     },
     {
       "native": "environment/friends/luna/walk-2.png",
-      "file": "decor-assets/hd/201a0260081412108b4a57c7.webp",
+      "file": "decor-assets/hd/2213db3f726088bcff8075bf.webp",
       "master": "environment/friends/masters/luna.png",
       "masterSha256": "6ef5d3e857be955e70850cbe77625f5014a24099c07e41660008411f79ac52d2",
       "cell": [
@@ -70032,7 +70032,7 @@
     },
     {
       "native": "environment/friends/luna/feed.png",
-      "file": "decor-assets/hd/d7ca8eee39f31d8c29d51493.webp",
+      "file": "decor-assets/hd/f183e6155230c9afa2825106.webp",
       "master": "environment/friends/masters/luna.png",
       "masterSha256": "6ef5d3e857be955e70850cbe77625f5014a24099c07e41660008411f79ac52d2",
       "cell": [
@@ -70044,7 +70044,7 @@
     },
     {
       "native": "environment/friends/luna/read.png",
-      "file": "decor-assets/hd/f100f649ade5d8c2bae15b85.webp",
+      "file": "decor-assets/hd/14061d192dde9d965ecf840c.webp",
       "master": "environment/friends/masters/luna.png",
       "masterSha256": "6ef5d3e857be955e70850cbe77625f5014a24099c07e41660008411f79ac52d2",
       "cell": [
@@ -70056,7 +70056,7 @@
     },
     {
       "native": "environment/friends/luna/cheer.png",
-      "file": "decor-assets/hd/ef5b3a8ef4cfa95a147928d8.webp",
+      "file": "decor-assets/hd/26118b00dc4ff1473524b510.webp",
       "master": "environment/friends/masters/luna.png",
       "masterSha256": "6ef5d3e857be955e70850cbe77625f5014a24099c07e41660008411f79ac52d2",
       "cell": [
@@ -70068,7 +70068,7 @@
     },
     {
       "native": "environment/friends/ginny/idle.png",
-      "file": "decor-assets/hd/c4be2ac4e0fe1f03f6d80ebe.webp",
+      "file": "decor-assets/hd/4176539b850de5a2adc5e837.webp",
       "master": "environment/friends/masters/ginny.png",
       "masterSha256": "fe8bc740b49bf842c51775feafe143fa5c4d088954678df6c1171d869d0cad49",
       "cell": [
@@ -70080,7 +70080,7 @@
     },
     {
       "native": "environment/friends/ginny/walk-1.png",
-      "file": "decor-assets/hd/4fffa445ed1711cf40db2e78.webp",
+      "file": "decor-assets/hd/ca9c094366e1001bb2b2b467.webp",
       "master": "environment/friends/masters/ginny.png",
       "masterSha256": "fe8bc740b49bf842c51775feafe143fa5c4d088954678df6c1171d869d0cad49",
       "cell": [
@@ -70092,7 +70092,7 @@
     },
     {
       "native": "environment/friends/ginny/walk-2.png",
-      "file": "decor-assets/hd/a04fc90e9853fbb4a0a76e0e.webp",
+      "file": "decor-assets/hd/cfeea178f7e15644ae996b77.webp",
       "master": "environment/friends/masters/ginny.png",
       "masterSha256": "fe8bc740b49bf842c51775feafe143fa5c4d088954678df6c1171d869d0cad49",
       "cell": [
@@ -70104,7 +70104,7 @@
     },
     {
       "native": "environment/friends/ginny/snowball.png",
-      "file": "decor-assets/hd/b2484744e937fb14db255349.webp",
+      "file": "decor-assets/hd/49de6d750cc64c949c4cdb6d.webp",
       "master": "environment/friends/masters/ginny.png",
       "masterSha256": "fe8bc740b49bf842c51775feafe143fa5c4d088954678df6c1171d869d0cad49",
       "cell": [
@@ -70116,7 +70116,7 @@
     },
     {
       "native": "environment/friends/ginny/fly-throw.png",
-      "file": "decor-assets/hd/eeef69a07a4b610427dd6dff.webp",
+      "file": "decor-assets/hd/139bba667b44b9ff77dd972f.webp",
       "master": "environment/friends/masters/ginny.png",
       "masterSha256": "fe8bc740b49bf842c51775feafe143fa5c4d088954678df6c1171d869d0cad49",
       "cell": [
@@ -70128,7 +70128,7 @@
     },
     {
       "native": "environment/friends/ginny/cheer.png",
-      "file": "decor-assets/hd/35d50084a62f48940f0fee27.webp",
+      "file": "decor-assets/hd/c84f192f2b913891d7562a28.webp",
       "master": "environment/friends/masters/ginny.png",
       "masterSha256": "fe8bc740b49bf842c51775feafe143fa5c4d088954678df6c1171d869d0cad49",
       "cell": [
@@ -70140,7 +70140,7 @@
     },
     {
       "native": "environment/friends/fred/idle.png",
-      "file": "decor-assets/hd/5a0b79eae9576bd9d35c9aa8.webp",
+      "file": "decor-assets/hd/ed9814314c27058e88354677.webp",
       "master": "environment/friends/masters/fred.png",
       "masterSha256": "e9efda647cec10b3c81efd5136f6c79627d9558e51a24e98de782cfe65aa7337",
       "cell": [
@@ -70152,7 +70152,7 @@
     },
     {
       "native": "environment/friends/fred/walk-1.png",
-      "file": "decor-assets/hd/b7a3346cc62f7428c897c056.webp",
+      "file": "decor-assets/hd/e4f6fdc295aeae2f9220e20e.webp",
       "master": "environment/friends/masters/fred.png",
       "masterSha256": "e9efda647cec10b3c81efd5136f6c79627d9558e51a24e98de782cfe65aa7337",
       "cell": [
@@ -70164,7 +70164,7 @@
     },
     {
       "native": "environment/friends/fred/walk-2.png",
-      "file": "decor-assets/hd/7a8e9a66f0fec15747e22b04.webp",
+      "file": "decor-assets/hd/0933a43112040c5ee097488b.webp",
       "master": "environment/friends/masters/fred.png",
       "masterSha256": "e9efda647cec10b3c81efd5136f6c79627d9558e51a24e98de782cfe65aa7337",
       "cell": [
@@ -70176,7 +70176,7 @@
     },
     {
       "native": "environment/friends/fred/light.png",
-      "file": "decor-assets/hd/39baa769716322defa137665.webp",
+      "file": "decor-assets/hd/39d306586674f9e31b37d22c.webp",
       "master": "environment/friends/masters/fred.png",
       "masterSha256": "e9efda647cec10b3c81efd5136f6c79627d9558e51a24e98de782cfe65aa7337",
       "cell": [
@@ -70188,7 +70188,7 @@
     },
     {
       "native": "environment/friends/fred/cheer.png",
-      "file": "decor-assets/hd/1e11600ef647ce3873013ebc.webp",
+      "file": "decor-assets/hd/2ea6aedfcf017158bbe2a9fd.webp",
       "master": "environment/friends/masters/fred.png",
       "masterSha256": "e9efda647cec10b3c81efd5136f6c79627d9558e51a24e98de782cfe65aa7337",
       "cell": [
@@ -70200,7 +70200,7 @@
     },
     {
       "native": "environment/friends/fred/wave.png",
-      "file": "decor-assets/hd/4d1cc6872defc0cd12c14960.webp",
+      "file": "decor-assets/hd/e996a1947d881086435c55a0.webp",
       "master": "environment/friends/masters/fred.png",
       "masterSha256": "e9efda647cec10b3c81efd5136f6c79627d9558e51a24e98de782cfe65aa7337",
       "cell": [
