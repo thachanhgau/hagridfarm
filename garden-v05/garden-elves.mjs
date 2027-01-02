@@ -78,6 +78,8 @@ export function elfPose(id, clock, stops = ELVES[id].stops) {
 }
 
 const MARGIN = 0.25; // tiles kept between a walker's feet and a footprint
+/** Ground rect of a 2×2 stand named by its back cell (works parts, the henhouse), for `blocked`. */
+export const standRect = ({col, row}) => ({c0: col - 0.5, c1: col + 1.5, r0: row - 0.5, r1: row + 1.5});
 const WAIT_MS = 1600; // the look at the blocking piece before turning back
 const inside = ([c, r], R) => c > R.c0 - MARGIN && c < R.c1 + MARGIN && r > R.r0 - MARGIN && r < R.r1 + MARGIN;
 // Where segment a→b first enters ground rect R grown by MARGIN (0..1), or null (Liang–Barsky; grazing an edge is free).

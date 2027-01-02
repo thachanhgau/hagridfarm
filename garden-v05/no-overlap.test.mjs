@@ -7,7 +7,9 @@ import fs from 'node:fs';
 import scene from './scene-data.json' with {type: 'json'};
 import {depthSort, decorFootprintRect, facedDecorAsset} from './decor-runtime.mjs';
 import {decorationPlacements} from './default-decor.mjs';
-import {ELVES, NORBERT, clearStops, elfPose} from './garden-elves.mjs';
+import {ELVES, NORBERT, clearStops, elfPose, standRect} from './garden-elves.mjs';
+import {WORKS_HOMES} from './garden-works.mjs';
+import {DRAGON} from './garden-dragon.mjs';
 import {FRIENDS} from './garden-friends.mjs';
 import {COMPLETE_SCENERY} from './complete-object-art.mjs';
 import {sceneryGroundRect} from './garden-object-metrics.mjs';
@@ -78,4 +80,15 @@ test('§4 a decoration dropped on a route turns the walker back before its footp
     if (!cleared) continue; // every stop covered: not drawn
     for (let t = 0; t < 120000; t += 37) assert.ok(!inRect(elfPose(id, t, cleared), R), `${id} inside ${JSON.stringify(R)} at ${t}`);
   }
+});
+
+test('§4 walkers keep off the three works parts and are still drawn', () => {
+  const blocked = WORKS_HOMES.map(standRect);
+  for (const [id, stops] of [...walkers, ['ly', DRAGON.stops]]) {
+    const cleared = clearStops(stops, blocked);
+    assert.ok(cleared, `${id} has nowhere left to walk`);
+    for (let t = 0; t < 120000; t += 37) assert.ok(!blocked.some((R) => inRect(elfPose(id, t, cleared), R)), `${id} on a works part at ${t}`);
+  }
+  // The renderer hands both kinds of stand to every walker.
+  assert.match(fs.readFileSync(new URL('./scene-renderer.mjs', import.meta.url), 'utf8'), /works\?\.spots \?\? \[\].*mysterySpots\?\.coop.*\.map\(standRect\)/);
 });

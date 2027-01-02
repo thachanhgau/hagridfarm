@@ -33,7 +33,7 @@ import {drawScenicTerrain,drawScenicBackdrop} from './scenic-terrain.mjs?v=27.1.
 import {drawToyEffects} from './garden-toys.mjs?v=27.1.43';
 import {decorObjects,decorFootprintRect,depthSort,footLift,orientedFootprint,railNeighbours,withDecorCopies} from './decor-runtime.mjs?v=27.1.43';
 import {wizardObjects,wizardTargets} from './wizard-scenery.mjs?v=27.1.43';
-import {elfObjects,norbertObject,CHEER_MS} from './garden-elves.mjs?v=27.1.43';
+import {elfObjects,norbertObject,standRect,CHEER_MS} from './garden-elves.mjs?v=27.1.43';
 import {SPRING_NIGHT_TINT,backdropTints,drawAtmosphereOverlay,hagridSpeechFor,drawHagridSpeechBubble,drawCreatureBubble} from './garden-atmosphere.mjs?v=27.1.43';
 import {drawEventOverlay,eventConfig} from './garden-events.mjs?v=27.1.43';
 import {drawGardenFire,fireSpots} from './garden-fire.mjs?v=27.1.43';
@@ -2188,8 +2188,8 @@ export async function createGarden(canvas, options = {}) {
       ))
       : [];
     const cheering = Object.fromEntries(Object.entries(elfCheers).filter(([, until]) => until > performance.now()));
-    // Walkers turn back at a placed decoration's footprint (no-overlap rule §4).
-    const coop = mysterySpots?.coop, blocked = [...[...storeDecorationObjects, ...earnedDecorationObjects].map(groundOf).filter(Boolean), ...(coop ? [{c0: coop.col - 0.5, c1: coop.col + 1.5, r0: coop.row - 0.5, r1: coop.row + 1.5}] : [])];
+    // Walkers turn back at a placed decoration, the week's works parts and the henhouse (no-overlap rule §4).
+    const blocked = [...[...storeDecorationObjects, ...earnedDecorationObjects].map(groundOf).filter(Boolean), ...[...(works?.spots ?? []), ...(mysterySpots?.coop ? [mysterySpots.coop] : [])].map(standRect)];
     elfList = propsVisible ? elfObjects(iso, clock, {night: atmosphereMode === 'night', cheering, work: options.elfWork, blocked}) : [];
     const norbert = propsVisible && options.norbert && norbertObject(iso, clock, {night: atmosphereMode === 'night', cheering: !!cheering.norbert, blocked});
     if (norbert) elfList.push(norbert);
