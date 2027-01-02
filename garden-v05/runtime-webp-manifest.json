@@ -5,7 +5,7 @@
     "exactTransparentRgb": true,
     "decodedRgbaIdentical": true
   },
-  "revision": "0c0b3c57241b",
+  "revision": "6b8855f4637b",
   "sourceFolders": [
     "native",
     "native-levels",
@@ -26412,6 +26412,286 @@
       "sha256": "572ba2d798e4f4781bb1354771af2a920783b489bf22e6c42777228a8caa54cd"
     },
     {
+      "source": "environment/spring/bang_ten.png",
+      "file": "runtime-webp/environment/spring/bang_ten.webp",
+      "width": 208,
+      "height": 255,
+      "sourceBytes": 6851,
+      "bytes": 4824,
+      "sourceSha256": "1f9fda94fdc81c8f43671c2ca949f12f1a6a0152a5deed141ee5838665edb9af",
+      "sha256": "aab87316b11910b51c4649417f4a3b592cb5f9a948854b03cce67112cc6d0b24"
+    },
+    {
+      "source": "environment/spring/cloud_long_dem.png",
+      "file": "runtime-webp/environment/spring/cloud_long_dem.webp",
+      "width": 162,
+      "height": 58,
+      "sourceBytes": 857,
+      "bytes": 572,
+      "sourceSha256": "c7d3246e7f210d8e560d3addc54cb2675fa849ad72365cc4b788dc88e7593359",
+      "sha256": "3cc1cac2c2f913b6099e4a291c87707fad8122c0e2b7fb02478867896ee9d5ae"
+    },
+    {
+      "source": "environment/spring/cloud_long.png",
+      "file": "runtime-webp/environment/spring/cloud_long.webp",
+      "width": 162,
+      "height": 58,
+      "sourceBytes": 857,
+      "bytes": 568,
+      "sourceSha256": "24bf0ccb479fcaee1f6b8e5fba0acc3f6ee634f1ddcf909074a08be94fde2d1a",
+      "sha256": "1590ce44affd1648af35243bf54937503cf2a0e93f88ef5bb776bc70b3cb47ea"
+    },
+    {
+      "source": "environment/spring/cloud_round_dem.png",
+      "file": "runtime-webp/environment/spring/cloud_round_dem.webp",
+      "width": 108,
+      "height": 62,
+      "sourceBytes": 597,
+      "bytes": 384,
+      "sourceSha256": "d9e634c924c53716548b0cacdbb3f327d1fc38496f2f85de6f32655f0decdc7d",
+      "sha256": "c626cdaf108d516d1374cb40c7f28d66693fd283baae0a84140601530df9aa04"
+    },
+    {
+      "source": "environment/spring/cloud_round.png",
+      "file": "runtime-webp/environment/spring/cloud_round.webp",
+      "width": 108,
+      "height": 62,
+      "sourceBytes": 597,
+      "bytes": 382,
+      "sourceSha256": "fae17851245d502cfa50612b421a493adfa994fb3ccbce498feebb8124522d37",
+      "sha256": "b5287fcd2f8f64bd9036f4dc705daddb1aa472e64d348c36c1c0979675af7ee0"
+    },
+    {
+      "source": "environment/spring/crane_down.png",
+      "file": "runtime-webp/environment/spring/crane_down.webp",
+      "width": 56,
+      "height": 38,
+      "sourceBytes": 851,
+      "bytes": 582,
+      "sourceSha256": "02531e7e5d08c89afa184cf1262ddf875c08fce4aed40a8a02f0f67c99c4b77e",
+      "sha256": "78f746dd0d37dbc3de74c6f03c6764b2d59c1f7d07e22e022b77919d50c65fea"
+    },
+    {
+      "source": "environment/spring/crane_up.png",
+      "file": "runtime-webp/environment/spring/crane_up.webp",
+      "width": 55,
+      "height": 45,
+      "sourceBytes": 918,
+      "bytes": 622,
+      "sourceSha256": "fd7be301b94ef3b1243c8239f29b601cbf0123c4bb39679b5189d4f40f771640",
+      "sha256": "0fc418cee652773af5729e37221c4188b96b893e7fdb6b269755e6f4221be4ba"
+    },
+    {
+      "source": "environment/spring/den.png",
+      "file": "runtime-webp/environment/spring/den.webp",
+      "width": 150,
+      "height": 132,
+      "sourceBytes": 1733,
+      "bytes": 1188,
+      "sourceSha256": "a1e77a81a54316022ee635dadc13137e9bfe521e83ec77489c05efec373c5ff5",
+      "sha256": "2aa7d4d1bfaf1f6d614eb00024bd2b3a9b17ccb7d84d75fd09634731cc32f090"
+    },
+    {
+      "source": "environment/spring/may_chan_dem.png",
+      "file": "runtime-webp/environment/spring/may_chan_dem.webp",
+      "width": 1180,
+      "height": 330,
+      "sourceBytes": 14662,
+      "bytes": 9170,
+      "sourceSha256": "598c481c660001c36525c3a5c28d5967b4c554db65bb1bce0e67b5e6ecdfe1b8",
+      "sha256": "b1981262da15e891e11af0b2ac25efd4f6cde2f7c71905ccc8e136602f5a4063"
+    },
+    {
+      "source": "environment/spring/may_chan.png",
+      "file": "runtime-webp/environment/spring/may_chan.webp",
+      "width": 1180,
+      "height": 330,
+      "sourceBytes": 14668,
+      "bytes": 9168,
+      "sourceSha256": "e11d92baf49de9516af75badd0e13c935a8da4240a8e5a723c764afdd824d9ef",
+      "sha256": "6e042719a41f1bcc7f5f3ac1962b722dbe8888d9de4d7910a6c72724d877f9f0"
+    },
+    {
+      "source": "environment/spring/nen_troi_dem.png",
+      "file": "runtime-webp/environment/spring/nen_troi_dem.webp",
+      "width": 2560,
+      "height": 1440,
+      "sourceBytes": 276995,
+      "bytes": 179740,
+      "sourceSha256": "46fa9617b938429150fc23c199c367d48b3e855cc79d32484c8866889061323f",
+      "sha256": "fbf7105fa452229776f73a02cc0af1929743502699ce6a20640ccefdcfda9087"
+    },
+    {
+      "source": "environment/spring/nen_troi.png",
+      "file": "runtime-webp/environment/spring/nen_troi.webp",
+      "width": 2560,
+      "height": 1440,
+      "sourceBytes": 273882,
+      "bytes": 176048,
+      "sourceSha256": "cbd1148b422a71ae1588c43b6e798311a1f05044a5d5e47bd7f8f6344d4b6c2c",
+      "sha256": "77993f49ce548a66b2001e402d55b9f0a29b0918f23bad0a511e54395b75f5cc"
+    },
+    {
+      "source": "environment/spring/rong/con-idle.png",
+      "file": "runtime-webp/environment/spring/rong/con-idle.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 1760,
+      "bytes": 1300,
+      "sourceSha256": "649e5be393353c03c1855557641ed82a63378fe81cb5631258fbc498ddb4c8a0",
+      "sha256": "a30acb70c13437ea6ff5c405675182f48ae52bf4de9de2a401ccbe31cec018d3"
+    },
+    {
+      "source": "environment/spring/rong/con-play.png",
+      "file": "runtime-webp/environment/spring/rong/con-play.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 1910,
+      "bytes": 1302,
+      "sourceSha256": "5d388e3761bf9e984dc9ad1ad222331ac8b96dc64eecb910d7f4f91e4d610f8f",
+      "sha256": "d43c05138c8ffa4f45f834335b346ec376c722d45edd5190ae383c3d0abfc1dd"
+    },
+    {
+      "source": "environment/spring/rong/con-puff.png",
+      "file": "runtime-webp/environment/spring/rong/con-puff.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 1742,
+      "bytes": 1218,
+      "sourceSha256": "851b997901c78071c5726c7552a3586a5f9e823edf6c27c8978b7b74e19c7fc7",
+      "sha256": "556ec8624c6e0db9c3d8f1f0edecbe8c5a26e72998a3c383cdb0b975fa1317b2"
+    },
+    {
+      "source": "environment/spring/rong/con-sleep.png",
+      "file": "runtime-webp/environment/spring/rong/con-sleep.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 1608,
+      "bytes": 1154,
+      "sourceSha256": "50b04ff033ecff131f612ceac4d877d52d910e12373929c81bcb89a8db7d2eea",
+      "sha256": "8485e7a648bd9941f6c643f515e77d11804b966f5808e6605f1b2fe8ecf9def4"
+    },
+    {
+      "source": "environment/spring/rong/con-walk-1.png",
+      "file": "runtime-webp/environment/spring/rong/con-walk-1.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 1749,
+      "bytes": 1330,
+      "sourceSha256": "c92af4c24178b85d15703dadc3c5cf21617aba963410affe2065bbd1abf9cad0",
+      "sha256": "e0402a7d0cfa54281fb547cd0060f64ebc5ab3357b110f693ab7124c58e49461"
+    },
+    {
+      "source": "environment/spring/rong/con-walk-2.png",
+      "file": "runtime-webp/environment/spring/rong/con-walk-2.webp",
+      "width": 112,
+      "height": 112,
+      "sourceBytes": 1740,
+      "bytes": 1322,
+      "sourceSha256": "7312d5db751bcdd8e7bfa59bf5a3ee0a4a811538bbb85de9702506adf7413649",
+      "sha256": "98981c02bc7e8f03f1f177bb7424623c2d60dbf2c0f84c8f4b8bdff3f207e91b"
+    },
+    {
+      "source": "environment/spring/rong/lon.png",
+      "file": "runtime-webp/environment/spring/rong/lon.webp",
+      "width": 384,
+      "height": 256,
+      "sourceBytes": 7554,
+      "bytes": 4824,
+      "sourceSha256": "7058f0389bad9560d186a2195c517589a95975c9f0bf60cafaef35e88cf56681",
+      "sha256": "9a0d4d00a0ec013b15788360c4a2a45f99a8768e81fd8158d32e350a5304e64c"
+    },
+    {
+      "source": "environment/spring/rong/trung-0.png",
+      "file": "runtime-webp/environment/spring/rong/trung-0.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 1439,
+      "bytes": 1058,
+      "sourceSha256": "2c8ac61da420dd904ad878b32f5904e01dd4a45cd950679510cbf62dfdf368a0",
+      "sha256": "5001daf7a08fb7f49e80aed4e9d23fe85aad8aebea1b3745c5ae1ef5515efddd"
+    },
+    {
+      "source": "environment/spring/rong/trung-1.png",
+      "file": "runtime-webp/environment/spring/rong/trung-1.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 1448,
+      "bytes": 1092,
+      "sourceSha256": "8014c81a57a0f51b208e37feb746c657b8734401a131e82b29ee34858db41e39",
+      "sha256": "674783b95e720a9766f7e64be4d3dd33eae3cb403f20cc2db287e1eea288a192"
+    },
+    {
+      "source": "environment/spring/rong/trung-2.png",
+      "file": "runtime-webp/environment/spring/rong/trung-2.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 1653,
+      "bytes": 1216,
+      "sourceSha256": "c517e93ea8ec278df77d5623b9604ff31016dd6bb66024174bb7ee0b4ec0d3cc",
+      "sha256": "8acf64df85ce4affc1a93045b06c62274eb104a37e251c7b30e00f33aaa8442f"
+    },
+    {
+      "source": "environment/spring/rong/trung-3.png",
+      "file": "runtime-webp/environment/spring/rong/trung-3.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 1625,
+      "bytes": 1084,
+      "sourceSha256": "74393ac5e9358cea023d4a26a50a19c23bed59a47343569b82818ec58a876675",
+      "sha256": "f4c2c8cf1b1fd58f4425c60cccf580cf7cc6e65f9ebb00e34c474469c1481d6f"
+    },
+    {
+      "source": "environment/spring/rong/trung-vo.png",
+      "file": "runtime-webp/environment/spring/rong/trung-vo.webp",
+      "width": 96,
+      "height": 96,
+      "sourceBytes": 1360,
+      "bytes": 1002,
+      "sourceSha256": "07b8ce02d02eb910763c56812aed2bc09fb8a4c24ff10cc4d5200697308548f4",
+      "sha256": "85106d8e87e42bc8a3ecb6f590a03c51030165e6e5be154c721944807225648c"
+    },
+    {
+      "source": "environment/spring/torii.png",
+      "file": "runtime-webp/environment/spring/torii.webp",
+      "width": 188,
+      "height": 233,
+      "sourceBytes": 5268,
+      "bytes": 3498,
+      "sourceSha256": "bfc2bdce67335bd167e3f86709f8f0ea33bd83d72d8a672dc4ca1512e270c0ec",
+      "sha256": "97175c5a365d8d53573f5d03bf4b568278fef45689966641ced59a2a04e5b532"
+    },
+    {
+      "source": "environment/spring/toro.png",
+      "file": "runtime-webp/environment/spring/toro.webp",
+      "width": 45,
+      "height": 85,
+      "sourceBytes": 1321,
+      "bytes": 954,
+      "sourceSha256": "45c0b16324685d59e41e9a288462db606e946a59e4459731071a76f5c4ce856e",
+      "sha256": "29dad4de3795339f09f6a90343dea58353e551baf52762d37f5a86122b233ae5"
+    },
+    {
+      "source": "environment/spring/trang_nen.png",
+      "file": "runtime-webp/environment/spring/trang_nen.webp",
+      "width": 600,
+      "height": 416,
+      "sourceBytes": 13338,
+      "bytes": 8590,
+      "sourceSha256": "30ff12f58e2cd797c8d687f411c358c6ecb355c03671e775b8dcd42875aefd51",
+      "sha256": "aa3be344b96d8ff099671bd8b7163308e3fc02581df14c5eef43432b4f06489b"
+    },
+    {
+      "source": "environment/spring/trang.png",
+      "file": "runtime-webp/environment/spring/trang.webp",
+      "width": 600,
+      "height": 416,
+      "sourceBytes": 13343,
+      "bytes": 8600,
+      "sourceSha256": "250a4e339eb7c45e095c30838041c4202c3ec2f564d7d76b5c3f862de409ace3",
+      "sha256": "8a73f84eecb1ad3852d29f5c66f81962a9aa692c3dd86c1fe09b62f05c2c0dd8"
+    },
+    {
       "source": "environment/statue-night/ev_dark_dobby_red_right-n0.png",
       "file": "runtime-webp/environment/statue-night/ev_dark_dobby_red_right-n0.webp",
       "width": 128,
@@ -39010,11 +39290,11 @@
     }
   ],
   "totals": {
-    "converted": 2742,
+    "converted": 2770,
     "existingWebp": 2313,
-    "originalBytes": 40719178,
-    "webpBytes": 34802734,
-    "savedBytes": 5916444,
-    "savedPercent": 14.53
+    "originalBytes": 41371504,
+    "webpBytes": 35225526,
+    "savedBytes": 6145978,
+    "savedPercent": 14.86
   }
 }
